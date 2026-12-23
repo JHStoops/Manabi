@@ -1,0 +1,851 @@
+# C2 unit 263. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:habits-c2
+section: es-en:c2-1
+title: Second nature
+status: published
+lessons:
+  - key: es-en:c2:habits-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:habituar
+      - es:word:abstención
+      - es:word:abusar
+      - es:word:ayuno
+      - es:word:hambriento
+      - es:word:hambruna
+      - es:word:golosina
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resentimiento
+              match: resentment
+              item: es:word:resentimiento
+            - term: enemistad
+              match: enmity
+              item: es:word:enemistad
+            - term: riña
+              match: fight
+              item: es:word:riña
+            - term: disputa
+              match: dispute
+              item: es:word:disputa
+            - term: enojo
+              match: anger
+              item: es:word:enojo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: traidor
+              match: traitor
+              item: es:word:traidor
+            - term: apaciguar
+              match: to calm down
+              item: es:word:apaciguar
+            - term: tregua
+              match: truce
+              item: es:word:tregua
+            - term: lidiar
+              match: to deal with
+              item: es:word:lidiar
+            - term: resentimiento
+              match: resentment
+              item: es:word:resentimiento
+  - key: es-en:c2:habits-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:saciar
+      - es:word:chicle
+      - es:word:jengibre
+      - es:word:mostaza
+      - es:word:ahumado
+      - es:word:manjar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cólera
+              match: anger
+              item: es:word:cólera
+            - term: recelo
+              match: mistrust
+              item: es:word:recelo
+            - term: reprochar
+              match: to reproach
+              item: es:word:reprochar
+            - term: escrúpulo
+              match: scruple
+              item: es:word:escrúpulo
+            - term: maldad
+              match: evil
+              item: es:word:maldad
+  - key: es-en:c2:habits-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:rancio
+      - es:word:tazón
+      - es:word:cuenco
+      - es:word:paleta
+      - es:word:panadero
+      - es:word:corteza
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vicioso
+              match: depraved
+              item: es:word:vicioso
+            - term: maltrato
+              match: abuse
+              item: es:word:maltrato
+            - term: insensible
+              match: insensitive
+              item: es:word:insensible
+            - term: desinterés
+              match: disinterest
+              item: es:word:desinterés
+            - term: lastimar
+              match: to hurt
+              item: es:word:lastimar
+  - key: es-en:c2:habits-c2:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:pepita
+      - es:word:caparazón
+      - es:word:ingesta
+      - es:word:nutrir
+      - es:word:chorro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acosar
+              match: to harass
+              item: es:word:acosar
+            - term: acoso
+              match: harassment
+              item: es:word:acoso
+            - term: humillante
+              match: humiliating
+              item: es:word:humillante
+            - term: injuria
+              match: insult
+              item: es:word:injuria
+            - term: bofetada
+              match: slap
+              item: es:word:bofetada
+  - key: es-en:c2:habits-c2:soler-acostumbrar
+    type: grammar
+    title: 'Acostumbro madrugar, me da por: ways to say "usually"'
+    status: published
+    items:
+      - es:grammar:soler-acostumbrar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm in the habit of getting up early. (use
+            acostumbrar)”?
+          options:
+            - text: Me acostumbro madrugar.
+            - text: Acostumbro madrugar.
+            - text: Estoy acostumbro a madrugar.
+            - text: Acostumbro madrugando.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My grandfather has taken to making bread. (use
+            dar)”?
+          options:
+            - text: Mi abuelo ha dado por hacer pan.
+            - text: A mi abuelo lo ha dado por hacer pan.
+            - text: A mi abuelo le ha dado para hacer pan.
+            - text: A mi abuelo le ha dado por hacer pan.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm used to the noise. (a woman)”?
+          options:
+            - text: Acostumbro el ruido.
+            - text: Estoy acostumbrada al ruido.
+            - text: Suelo al ruido.
+            - text: Estoy acostumbrada el ruido.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He's forever complaining. (Latin America; use
+            vivir)”?
+          options:
+            - text: Vive quejándose.
+            - text: Vive de quejar.
+            - text: Vive a quejarse.
+            - text: Vive quejado.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Tengo por costumbre no cenar.” mean?
+          options:
+            - text: I am not used to having no dinner.
+            - text: I have dinner out of habit.
+            - text: I make it a rule not to have dinner.
+            - text: It is a custom to have no dinner.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se quitó del chicle.” mean?
+          options:
+            - text: He took the gum off.
+            - text: He stole some gum.
+            - text: He got rid of the gum on his shoe.
+            - text: He gave up chewing gum.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Me habitué a los sabores ahumados.” mean?
+          options:
+            - text: I live in a smoky flat.
+            - text: I usually smoke.
+            - text: I got used to smoky flavors.
+            - text: I grew tired of smoky flavors.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which tense of “soler” does not exist in practice?
+          options:
+            - text: the present
+            - text: the future
+            - text: the imperfect
+            - text: (all exist)
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“De niña ___ en Quito.” (for years: a state) Which one is natural?'
+          options:
+            - text: vivía
+            - text: solía vivir
+            - text: acostumbraba vivir
+            - text: vivió soliendo
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Le dio ___ comer jengibre.” Which word fits?
+          options:
+            - text: a
+            - text: de
+            - text: para
+            - text: por
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We usually eat late. (use soler)
+          before: ''
+          after: ' comer tarde.'
+          accept:
+            - text: Solemos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They used to fast on Fridays. (use soler)
+          before: ''
+          after: ' ayunar los viernes.'
+          accept:
+            - text: Solían
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You will get used to mustard. (to a friend; use acostumbrarse)
+          before: 'Te '
+          after: ' a la mostaza.'
+          accept:
+            - text: acostumbrarás
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She has taken to eating nothing but fruit. (use dar)
+          before: 'Le ha '
+          after: ' por comer solo fruta.'
+          accept:
+            - text: dado
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have lost the habit of writing by hand. (use costumbre)
+          before: 'He perdido la '
+          after: ' de escribir a mano.'
+          accept:
+            - text: costumbre
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He does not usually abuse alcohol. (use soler, abusar)
+          before: 'No '
+          after: ' abusar del alcohol.'
+          accept:
+            - text: suele
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The baker is used to getting up at four. (a man; use el panadero,
+            acostumbrado, levantarse)
+          answer:
+            text: El panadero está acostumbrado a levantarse a las cuatro.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: panadero
+                base: panadero
+                reading: panadero
+                item: es:word:panadero
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: acostumbrado
+                base: acostumbrado
+                reading: acostumbrado
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: levantarse
+                base: levantar
+                reading: levantarse
+                item: es:word:levantar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'She has taken to painting everything blue. (use dar: preterite, pintar,
+            lo… todo)'
+          answer:
+            text: Le dio por pintarlo todo de azul.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: pintarlo
+                base: pintar
+                reading: pintarlo
+                item: es:word:pintar
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: azul
+                base: azul
+                reading: azul
+                item: es:word:azul
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We are not used to the heat. (use acostumbrado, el calor)
+          answer:
+            text: No estamos acostumbrados al calor.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estamos
+                base: estar
+                reading: estamos
+                item: es:word:estar
+              - surface: acostumbrados
+                base: acostumbrado
+                reading: acostumbrados
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: calor
+                base: calor
+                reading: calor
+                item: es:word:calor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What do you usually have for breakfast? (to a friend; use soler)
+          answer:
+            text: ¿Qué sueles desayunar?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: sueles
+                base: soler
+                reading: sueles
+                item: es:word:soler
+              - surface: desayunar
+                base: desayunar
+                reading: desayunar
+                item: es:word:desayunar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My neighbor is forever singing. (a woman; Latin America; use vivir)
+          answer:
+            text: Mi vecina vive cantando.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: vecina
+                base: vecino
+                reading: vecina
+                item: es:word:vecino
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: cantando
+                base: cantar
+                reading: cantando
+                item: es:word:cantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: In this house we are in the habit of eating together. (use acostumbrar,
+            juntos)
+          answer:
+            text: En esta casa acostumbramos comer juntos.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: acostumbramos
+                base: acostumbrar
+                reading: acostumbramos
+                item: es:word:acostumbrar
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+              - surface: juntos
+                base: junto
+                reading: juntos
+                item: es:word:junto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: I make it a rule never to lend money. (use tener por costumbre, no,
+            prestar)
+          answer:
+            text: Tengo por costumbre no prestar dinero.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: costumbre
+                base: costumbre
+                reading: costumbre
+                item: es:word:costumbre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: prestar
+                base: prestar
+                reading: prestar
+                item: es:word:prestar
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c2:habits-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:habits-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Many people have nothing to eat. There is a…”?
+          options:
+            - text: golosina
+            - text: ingesta
+            - text: hambruna
+            - text: corteza
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Le ha dado por el ayuno y vive hambriento.” mean?
+          options:
+            - text: He fasted because there was hunger.
+            - text: He is used to hunger, so he fasts.
+            - text: He has taken to fasting and is always hungry.
+            - text: He gave food to hungry people.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Old butter that tastes bad is…
+          options:
+            - text: ahumada
+            - text: nutrida
+            - text: saciada
+            - text: rancia
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A small deep dish for soup is a…
+          options:
+            - text: corteza
+            - text: caparazón
+            - text: cuenco
+            - text: chicle
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She is in the habit of chewing gum. (use acostumbrar)
+          before: ''
+          after: ' masticar chicle.'
+          accept:
+            - text: Acostumbra
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That meal did not satisfy my hunger. (use saciar)
+          before: 'Esa comida no '
+          after: ' mi hambre.'
+          accept:
+            - text: sació
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The turtle hides in its shell. (use caparazón)
+          before: 'La tortuga se esconde en su '
+          after: .
+          accept:
+            - text: caparazón
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not abuse sugar. (to a friend; use abusar, el azúcar)
+          answer:
+            text: No abuses del azúcar.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: abuses
+                base: abusar
+                reading: abuses
+                item: es:word:abusar
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: azúcar
+                base: azúcar
+                reading: azúcar
+                item: es:word:azúcar
+          distractors:
+            - surface: abusas
+              base: abusar
+              reading: abusas
+              item: es:word:abusar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The baker usually gives us sweets. (a woman; use la panadera, soler,
+            regalar, golosina)
+          answer:
+            text: La panadera suele regalarnos golosinas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: panadera
+                base: panadero
+                reading: panadera
+                item: es:word:panadero
+              - surface: suele
+                base: soler
+                reading: suele
+                item: es:word:soler
+              - surface: regalarnos
+                base: regalar
+                reading: regalarnos
+                item: es:word:regalar
+              - surface: golosinas
+                base: golosina
+                reading: golosinas
+                item: es:word:golosina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anestesia
+              match: anesthesia
+              item: es:word:anestesia
+            - term: analgésico
+              match: analgesic
+              item: es:word:analgésico
+            - term: narcótico
+              match: narcotic
+              item: es:word:narcótico
+            - term: jarabe
+              match: syrup
+              item: es:word:jarabe
+            - term: insulina
+              match: insulin
+              item: es:word:insulina
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prótesis
+              match: prosthesis
+              item: es:word:prótesis
+            - term: injerto
+              match: grafting
+              item: es:word:injerto
+            - term: quirúrgico
+              match: surgical
+              item: es:word:quirúrgico
+            - term: terapeuta
+              match: therapist
+              item: es:word:terapeuta
+            - term: psiquiatría
+              match: psychiatry
+              item: es:word:psiquiatría
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: psiquiátrico
+              match: psychiatric
+              item: es:word:psiquiátrico
+            - term: vacunar
+              match: to vaccinate
+              item: es:word:vacunar
+            - term: varilla
+              match: rod
+              item: es:word:varilla
+            - term: venda
+              match: bandage
+              item: es:word:venda
+            - term: antidepresivo
+              match: antidepressant
+              item: es:word:antidepresivo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: depresivo
+              match: depressive
+              item: es:word:depresivo
+            - term: alucinación
+              match: hallucination
+              item: es:word:alucinación
+            - term: delirio
+              match: delirium
+              item: es:word:delirio
+            - term: fobia
+              match: phobia
+              item: es:word:fobia
+            - term: paranoia
+              match: paranoia
+              item: es:word:paranoia
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trauma
+              match: trauma
+              item: es:word:trauma
+            - term: cuerdo
+              match: sane
+              item: es:word:cuerdo
+            - term: invalidez
+              match: disability
+              item: es:word:invalidez
+            - term: prescripción
+              match: prescription
+              item: es:word:prescripción
+            - term: hospitalario
+              match: hospitable
+              item: es:word:hospitalario
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: discapacidad
+              match: disability
+              item: es:word:discapacidad
+            - term: espinal
+              match: spinal
+              item: es:word:espinal
+            - term: lumbar
+              match: lumbar
+              item: es:word:lumbar
+            - term: óseo
+              match: bone
+              item: es:word:óseo
+            - term: vascular
+              match: vascular
+              item: es:word:vascular

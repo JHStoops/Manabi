@@ -1,0 +1,937 @@
+# C2 unit 279. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:crime-c2
+section: es-en:c2-3
+title: True crime
+status: published
+lessons:
+  - key: es-en:c2:crime-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:terrorismo
+      - es:word:sangriento
+      - es:word:delatar
+      - es:word:dañino
+      - es:word:veneno
+      - es:word:macabro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estipular
+              match: to stipulate
+              item: es:word:estipular
+            - term: contractual
+              match: contractual
+              item: es:word:contractual
+            - term: vinculante
+              match: binding
+              item: es:word:vinculante
+            - term: cesión
+              match: transfer
+              item: es:word:cesión
+            - term: aval
+              match: endorsement
+              item: es:word:aval
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resguardo
+              match: receipt
+              item: es:word:resguardo
+            - term: regir
+              match: to govern
+              item: es:word:regir
+            - term: ordenanza
+              match: ordinance
+              item: es:word:ordenanza
+            - term: supuesto
+              match: supposed
+              item: es:word:supuesto
+            - term: lícito
+              match: lawful
+              item: es:word:lícito
+  - key: es-en:c2:crime-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:espeluznante
+      - es:word:cautivar
+      - es:word:magnate
+      - es:word:matriz
+      - es:word:gueto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: avalar
+              match: to endorse
+              item: es:word:avalar
+            - term: honorario
+              match: honorary
+              item: es:word:honorario
+            - term: inhabilitar
+              match: to disqualify
+              item: es:word:inhabilitar
+            - term: incumplir
+              match: to break
+              item: es:word:incumplir
+            - term: incompatibilidad
+              match: incompatibility
+              item: es:word:incompatibilidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: adscribir
+              match: to assign
+              item: es:word:adscribir
+            - term: estipular
+              match: to stipulate
+              item: es:word:estipular
+            - term: contractual
+              match: contractual
+              item: es:word:contractual
+            - term: vinculante
+              match: binding
+              item: es:word:vinculante
+            - term: cesión
+              match: transfer
+              item: es:word:cesión
+  - key: es-en:c2:crime-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:antisocial
+      - es:word:marginalidad
+      - es:word:policial
+      - es:word:inspeccionar
+      - es:word:incursión
+      - es:word:implicación
+      - es:word:impedido
+      - es:word:repentino
+      - es:word:acallar
+      - es:word:esparcir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vigencia
+              match: validity
+              item: es:word:vigencia
+            - term: revocar
+              match: to revoke
+              item: es:word:revocar
+            - term: suscripción
+              match: subscription
+              item: es:word:suscripción
+            - term: copyright
+              match: copyright
+              item: es:word:copyright
+            - term: titularidad
+              match: ownership
+              item: es:word:titularidad
+  - key: es-en:c2:crime-c2:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:mendigo
+      - es:word:accidentar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: patente
+              match: patent
+              item: es:word:patente
+            - term: patentar
+              match: to patent
+              item: es:word:patentar
+            - term: adjudicación
+              match: award
+              item: es:word:adjudicación
+            - term: expropiación
+              match: expropriation
+              item: es:word:expropiación
+            - term: expensas
+              match: expenses
+              item: es:word:expensas
+  - key: es-en:c2:crime-c2:uncertain-reporting
+    type: grammar
+    title: 'Dizque, que si, según él: reporting what is only claimed'
+    status: published
+    items:
+      - es:grammar:uncertain-reporting
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Supposedly he was ill. (Latin America; one word)”?
+          options:
+            - text: Dicequé estaba enfermo.
+            - text: Dizque estaba enfermo.
+            - text: Dicho que estaba enfermo.
+            - text: Diga que estaba enfermo.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “According to him, he was at home at that time.”?
+          options:
+            - text: Según le, a esa hora estaba en casa.
+            - text: Según él, a esa hora estaba en casa.
+            - text: Según su, a esa hora estuviera en casa.
+            - text: Según él, a esa hora esté en casa.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Rumor has it that he fled.”?
+          options:
+            - text: Corre el rumor que huyera.
+            - text: Anda el rumor en que huyó.
+            - text: Corre el rumor de que huyó.
+            - text: Corre un rumor a que huyó.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the self-styled king”?
+          options:
+            - text: el rey de autoproclamar
+            - text: el autoproclamando rey
+            - text: el autoproclamo rey
+            - text: el autoproclamado rey
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Que si el tráfico, que si la lluvia…” mean?
+          options:
+            - text: If there is traffic, it is because of the rain.
+            - text: He asks if there is traffic or rain.
+            - text: He always has some excuse.
+            - text: Yes to the traffic, and yes to the rain.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Me vino con que había perdido el dinero.” mean?
+          options:
+            - text: He came with the money that I had lost.
+            - text: He came to me with a story about losing the money.
+            - text: He came to help me look for the money.
+            - text: He lost the money when he came to see me.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “un dizque experto” mean?
+          options:
+            - text: an expert who talks a lot
+            - text: an expert on proverbs
+            - text: an old expert
+            - text: a so-called expert
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“Según ella, no ___ nada.” (her version: she knew) Which form fits
+            best?'
+          options:
+            - text: sepa
+            - text: sabía
+            - text: supiera de
+            - text: sabrá que
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “dizque” tells you that the speaker…
+          options:
+            - text: is sure
+            - text: saw it
+            - text: is joking about himself
+            - text: does not vouch for it
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Se rumorea que lo ___.” (they are going to arrest him) Which one fits?
+          options:
+            - text: van a arrestar
+            - text: vayan a arrestar
+            - text: fueran a arrestar
+            - text: ir a arrestar
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Supposedly it was an accident. (Latin America; one word)
+          before: ''
+          after: ' fue un accidente.'
+          accept:
+            - text: Dizque
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: According to her, the magnate gave her the poison. (use ella)
+          before: 'Según '
+          after: ', el magnate le dio el veneno.'
+          accept:
+            - text: ella
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I heard it said that the beggar was a spy. (use oír)
+          before: ''
+          after: ' decir que el mendigo era espía.'
+          accept:
+            - text: Oí
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Rumor has it that they will close the factory. (use rumorearse)
+          before: 'Se '
+          after: ' que cerrarán la fábrica.'
+          accept:
+            - text: rumorea
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Money this, his health that: excuses! (use que)'
+          before: 'Que '
+          after: ' el dinero, que si la salud: ¡excusas!'
+          accept:
+            - text: si
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The so-called king of the ghetto was arrested. (use llamar)
+          before: 'El '
+          after: ' rey del gueto fue arrestado.'
+          accept:
+            - text: llamado
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'According to the police, there were no injured people. (use según,
+            haber: imperfect, herido)'
+          answer:
+            text: Según la policía, no había heridos.
+            tiles:
+              - surface: según
+                base: según
+                reading: según
+                item: es:word:según
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: policía
+                base: policía
+                reading: policía
+                item: es:word:policía
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: heridos
+                base: herir
+                reading: heridos
+                item: es:word:herir
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: tenían
+              base: tener
+              reading: tenían
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'They came to us with a story that the car had broken down. (use venir:
+            preterite, con que, romperse: había)'
+          answer:
+            text: Nos vinieron con que el coche se había roto.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: vinieron
+                base: venir
+                reading: vinieron
+                item: es:word:venir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: roto
+                base: romper
+                reading: roto
+                item: es:word:romper
+          distractors:
+            - surface: hubo
+              base: haber
+              reading: hubo
+              item: es:word:haber
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Supposedly he is going to change. (Latin America; use dizque, ir a)
+          answer:
+            text: Dizque va a cambiar.
+            tiles:
+              - surface: dizque
+                base: dizque
+                reading: dizque
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cambiar
+                base: cambiar
+                reading: cambiar
+                item: es:word:cambiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Rumor has it that she knows the murderer. (use correr, conocer, el
+            asesino)
+          answer:
+            text: Corre el rumor de que conoce al asesino.
+            tiles:
+              - surface: corre
+                base: correr
+                reading: corre
+                item: es:word:correr
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: rumor
+                base: rumor
+                reading: rumor
+                item: es:word:rumor
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: conoce
+                base: conocer
+                reading: conoce
+                item: es:word:conocer
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: asesino
+                base: asesino
+                reading: asesino
+                item: es:word:asesino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'According to him, nobody had touched the body. (use tocar: había, el
+            cuerpo)'
+          answer:
+            text: Según él, nadie había tocado el cuerpo.
+            tiles:
+              - surface: según
+                base: según
+                reading: según
+                item: es:word:según
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: tocado
+                base: tocar
+                reading: tocado
+                item: es:word:tocar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cuerpo
+                base: cuerpo
+                reading: cuerpo
+                item: es:word:cuerpo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'I had heard say that he was dangerous. (use oír: había, decir, ser:
+            imperfect)'
+          answer:
+            text: Había oído decir que era peligroso.
+            tiles:
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: oído
+                base: oír
+                reading: oído
+                item: es:word:oír
+              - surface: decir
+                base: decir
+                reading: decir
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: peligroso
+                base: peligroso
+                reading: peligroso
+                item: es:word:peligroso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The supposed expert lied. (use supuesto)
+          answer:
+            text: El supuesto experto mintió.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: supuesto
+                base: supuesto
+                reading: supuesto
+                item: es:word:supuesto
+              - surface: experto
+                base: experto
+                reading: experto
+                item: es:word:experto
+              - surface: mintió
+                base: mentir
+                reading: mintió
+                item: es:word:mentir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: es-en:c2:crime-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:crime-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A man who asks for money in the street is a…”?
+          options:
+            - text: magnate
+            - text: delator
+            - text: gueto
+            - text: mendigo
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Dizque lo mataron con veneno; una muerte espeluznante.” mean?
+          options:
+            - text: They say that he sold poison to killers.
+            - text: He said that poison was a terrible death.
+            - text: They supposedly poisoned him; a hair-raising death.
+            - text: He was certainly killed by a poisonous animal.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'It makes your hair stand on end: it is…'
+          options:
+            - text: impedido
+            - text: espeluznante
+            - text: policial
+            - text: antisocial
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Telling the police about a friend is to… him.
+          options:
+            - text: cautivar
+            - text: delatar
+            - text: accidentar
+            - text: esparcir
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: According to him, it was a sudden death. (use repentino)
+          before: 'Según él, fue una muerte '
+          after: .
+          accept:
+            - text: repentina
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They tried to silence the witness. (use acallar)
+          before: 'Intentaron '
+          after: ' al testigo.'
+          accept:
+            - text: acallar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The police inspected the car. (use inspeccionar)
+          before: 'La policía '
+          after: ' el coche.'
+          accept:
+            - text: inspeccionó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Terrorism leaves deep wounds. (use el terrorismo, dejar, herida,
+            profundo)
+          answer:
+            text: El terrorismo deja heridas profundas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: terrorismo
+                base: terrorismo
+                reading: terrorismo
+                item: es:word:terrorismo
+              - surface: deja
+                base: dejar
+                reading: deja
+                item: es:word:dejar
+              - surface: heridas
+                base: herida
+                reading: heridas
+                item: es:word:herida
+              - surface: profundas
+                base: profundo
+                reading: profundas
+                item: es:word:profundo
+          distractors:
+            - surface: dejan
+              base: dejar
+              reading: dejan
+              item: es:word:dejar
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Rumor has it that the magnate is in bankruptcy. (use correr el rumor,
+            estar en la ruina)
+          answer:
+            text: Corre el rumor de que el magnate está en la ruina.
+            tiles:
+              - surface: corre
+                base: correr
+                reading: corre
+                item: es:word:correr
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: rumor
+                base: rumor
+                reading: rumor
+                item: es:word:rumor
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: magnate
+                base: magnate
+                reading: magnate
+                item: es:word:magnate
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ruina
+                base: ruina
+                reading: ruina
+                item: es:word:ruina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sublevación
+              match: uprising
+              item: es:word:sublevación
+            - term: disturbio
+              match: disturbance
+              item: es:word:disturbio
+            - term: milicia
+              match: militia
+              item: es:word:milicia
+            - term: guerrero
+              match: warrior
+              item: es:word:guerrero
+            - term: trinchera
+              match: trench
+              item: es:word:trinchera
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: batallón
+              match: battalion
+              item: es:word:batallón
+            - term: pelotón
+              match: squad
+              item: es:word:pelotón
+            - term: escopeta
+              match: shotgun
+              item: es:word:escopeta
+            - term: pólvora
+              match: gunpowder
+              item: es:word:pólvora
+            - term: balazo
+              match: gunshot
+              item: es:word:balazo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apuñalar
+              match: to stab
+              item: es:word:apuñalar
+            - term: puñal
+              match: dagger
+              item: es:word:puñal
+            - term: emboscada
+              match: ambush
+              item: es:word:emboscada
+            - term: estallido
+              match: explosion
+              item: es:word:estallido
+            - term: tirano
+              match: tyrant
+              item: es:word:tirano
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: autoritarismo
+              match: authoritarianism
+              item: es:word:autoritarismo
+            - term: opresión
+              match: oppression
+              item: es:word:opresión
+            - term: represivo
+              match: repressive
+              item: es:word:represivo
+            - term: segregación
+              match: segregation
+              item: es:word:segregación
+            - term: saqueo
+              match: looting
+              item: es:word:saqueo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cabecilla
+              match: ringleader
+              item: es:word:cabecilla
+            - term: imposición
+              match: imposition
+              item: es:word:imposición
+            - term: sumiso
+              match: submissive
+              item: es:word:sumiso
+            - term: tortura
+              match: torture
+              item: es:word:tortura
+            - term: ultimátum
+              match: ultimatum
+              item: es:word:ultimátum
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: devastar
+              match: to devastate
+              item: es:word:devastar
+            - term: asaltar
+              match: to rob
+              item: es:word:asaltar
+            - term: simpatizante
+              match: sympathizer
+              item: es:word:simpatizante
+            - term: lesionar
+              match: to injure
+              item: es:word:lesionar
+            - term: elector
+              match: voter
+              item: es:word:elector

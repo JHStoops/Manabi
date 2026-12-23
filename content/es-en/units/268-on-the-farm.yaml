@@ -1,0 +1,866 @@
+# C2 unit 268. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:on-the-farm
+section: es-en:c2-2
+title: The farm year
+status: published
+lessons:
+  - key: es-en:c2:on-the-farm:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:abono
+      - es:word:abonar
+      - es:word:estiércol
+      - es:word:fertilizante
+      - es:word:arado
+      - es:word:agronomía
+      - es:word:vacuno
+      - es:word:porcino
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: habituar
+              match: to get used to
+              item: es:word:habituar
+            - term: abstención
+              match: abstention
+              item: es:word:abstención
+            - term: abusar
+              match: to abuse
+              item: es:word:abusar
+            - term: ayuno
+              match: fasting
+              item: es:word:ayuno
+            - term: hambriento
+              match: hungry
+              item: es:word:hambriento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuenco
+              match: bowl
+              item: es:word:cuenco
+            - term: paleta
+              match: popsicle
+              item: es:word:paleta
+            - term: panadero
+              match: baker
+              item: es:word:panadero
+            - term: corteza
+              match: bark
+              item: es:word:corteza
+            - term: pepita
+              match: seed
+              item: es:word:pepita
+  - key: es-en:c2:on-the-farm:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:yegua
+      - es:word:camada
+      - es:word:manada
+      - es:word:cerda
+      - es:word:liebre
+      - es:word:ganso
+      - es:word:oca
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hambruna
+              match: famine
+              item: es:word:hambruna
+            - term: golosina
+              match: candy
+              item: es:word:golosina
+            - term: saciar
+              match: to satisfy
+              item: es:word:saciar
+            - term: chicle
+              match: chewing gum
+              item: es:word:chicle
+            - term: jengibre
+              match: ginger
+              item: es:word:jengibre
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: caparazón
+              match: shell
+              item: es:word:caparazón
+            - term: ingesta
+              match: intake
+              item: es:word:ingesta
+            - term: nutrir
+              match: to nourish
+              item: es:word:nutrir
+            - term: chorro
+              match: jet
+              item: es:word:chorro
+            - term: habituar
+              match: to get used to
+              item: es:word:habituar
+  - key: es-en:c2:on-the-farm:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:hoz
+      - es:word:pasto
+      - es:word:cercar
+      - es:word:regadío
+      - es:word:mayoral
+      - es:word:fundo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mostaza
+              match: mustard
+              item: es:word:mostaza
+            - term: ahumado
+              match: smoked
+              item: es:word:ahumado
+            - term: manjar
+              match: delicacy
+              item: es:word:manjar
+            - term: rancio
+              match: rancid
+              item: es:word:rancio
+            - term: tazón
+              match: bowl
+              item: es:word:tazón
+  - key: es-en:c2:on-the-farm:agreement-c2
+    type: grammar
+    title: 'Soy yo quien lo dice, tú y él saben: tricky agreement'
+    status: published
+    items:
+      - es:grammar:agreement-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm the one who says it.”?
+          options:
+            - text: Soy yo quien lo dice.
+            - text: Soy yo quien lo decimos.
+            - text: Es yo quien lo digo.
+            - text: Es yo quien lo dice.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You and I know it. (to a friend)”?
+          options:
+            - text: Tú y yo lo saben.
+            - text: Tú y yo lo sé.
+            - text: Tú y yo lo sabemos.
+            - text: Tú y yo lo sabes.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We are the ones who pay.”?
+          options:
+            - text: Somos nosotros los que pagamos.
+            - text: Es nosotros los que pagan de.
+            - text: Somos nosotros los que paga.
+            - text: Son nosotros los que pagamos.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We Mexicans are like that.”?
+          options:
+            - text: Los mexicanos son así nosotros.
+            - text: Los mexicanos somos así.
+            - text: Nosotros mexicanos son así.
+            - text: Los mexicanos estamos así ellos.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Fue uno de los que ayudaron.” mean?
+          options:
+            - text: He was the only one who helped.
+            - text: One of them was helped.
+            - text: They helped one of those people.
+            - text: He was one of the people who helped.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Sembrar y regar cansa.” mean?
+          options:
+            - text: They are tired of sowing and watering.
+            - text: He sows and waters when he is tired.
+            - text: Sowing and watering is tiring.
+            - text: Do not sow and water when you are tired.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “con mucha fuerza y valor” mean?
+          options:
+            - text: with great strength and courage
+            - text: with a lot of strength but little courage
+            - text: with the value of strength
+            - text: with strength and many values
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“Me ___ el campo y el silencio.” (I like: one mood) Which is natural?'
+          options:
+            - text: gusta
+            - text: gusto
+            - text: gustamos
+            - text: gustar
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “una yegua y un toro ___” (both black) Which form fits?
+          options:
+            - text: negros
+            - text: negras
+            - text: negra
+            - text: negro y
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Tú y él ___ mucho.” (Latin America; work) Which form fits?
+          options:
+            - text: trabajas
+            - text: trabaja
+            - text: trabajamos
+            - text: trabajan
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She is the one who decides. (use decidir)
+          before: 'Es ella quien '
+          after: .
+          accept:
+            - text: decide
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am the one who looks after the herd. (use quien, cuidar)
+          before: 'Soy yo quien '
+          after: ' la manada.'
+          accept:
+            - text: cuida
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She is one of those who arrived first. (use llegar)
+          before: 'Es una de las que '
+          after: ' primero.'
+          accept:
+            - text: llegaron
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Your brother and I are friends. (to a friend; use ser)
+          before: 'Tu hermano y yo '
+          after: ' amigos.'
+          accept:
+            - text: somos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He has white cows and horses. (all of them white; use blanco)
+          before: 'Tiene vacas y caballos '
+          after: .
+          accept:
+            - text: blancos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We farmers get up early. (use levantarse)
+          before: 'Los agricultores nos '
+          after: ' temprano.'
+          accept:
+            - text: levantamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You are the one who is right. (to a friend; use quien, tener razón)
+          answer:
+            text: Eres tú quien tiene razón.
+            tiles:
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: razón
+                base: razón
+                reading: razón
+                item: es:word:razón
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: tienes
+              base: tener
+              reading: tienes
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The coming and going of cars annoys the mare. (use el ir y venir,
+            molestar a)
+          answer:
+            text: El ir y venir de coches molesta a la yegua.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ir
+                base: ir
+                reading: ir
+                item: es:word:ir
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: venir
+                base: venir
+                reading: venir
+                item: es:word:venir
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: coches
+                base: coche
+                reading: coches
+                item: es:word:coche
+              - surface: molesta
+                base: molestar
+                reading: molesta
+                item: es:word:molestar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: yegua
+                base: yegua
+                reading: yegua
+                item: es:word:yegua
+          distractors:
+            - surface: molestan
+              base: molestar
+              reading: molestan
+              item: es:word:molestar
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'It was my parents who planted this tree. (use ser: preterite, los que,
+            plantar)'
+          answer:
+            text: Fueron mis padres los que plantaron este árbol.
+            tiles:
+              - surface: fueron
+                base: ser
+                reading: fueron
+                item: es:word:ser
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: plantaron
+                base: plantar
+                reading: plantaron
+                item: es:word:plantar
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: árbol
+                base: árbol
+                reading: árbol
+                item: es:word:árbol
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You and she must talk. (to a friend; Latin America; use tener que)
+          answer:
+            text: Tú y ella tienen que hablar.
+            tiles:
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hablar
+                base: hablar
+                reading: hablar
+                item: es:word:hablar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We Spaniards eat late. (use comer, tarde)
+          answer:
+            text: Los españoles comemos tarde.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: españoles
+                base: español
+                reading: españoles
+                item: es:word:español
+              - surface: comemos
+                base: comer
+                reading: comemos
+                item: es:word:comer
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: It takes time and patience. (use hacer falta, singular)
+          answer:
+            text: Hace falta tiempo y paciencia.
+            tiles:
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: falta
+                base: falta
+                reading: falta
+                item: es:word:falta
+              - surface: tiempo
+                base: tiempo
+                reading: tiempo
+                item: es:word:tiempo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: paciencia
+                base: paciencia
+                reading: paciencia
+                item: es:word:paciencia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Neither he nor she knows it. (use saber, plural)
+          answer:
+            text: Ni él ni ella lo saben.
+            tiles:
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: saben
+                base: saber
+                reading: saben
+                item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 2
+              - 1
+              - 4
+              - 5
+  - key: es-en:c2:on-the-farm:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:on-the-farm:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A group of wolves or elephants is a…”?
+          options:
+            - text: manada
+            - text: camada
+            - text: hoz
+            - text: arado
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Soy yo quien abona la tierra con estiércol.” mean?
+          options:
+            - text: I am the one who pays for the land.
+            - text: The soil is fertilized by my horse.
+            - text: I am the one who fertilizes the soil with manure.
+            - text: I sell manure to those who have land.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A female horse is a…
+          options:
+            - text: liebre
+            - text: oca
+            - text: yegua
+            - text: cerda
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The puppies that are born together are a…
+          options:
+            - text: camada
+            - text: manada
+            - text: mayoral
+            - text: pasto
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They cut the grass with a sickle. (use hoz)
+          before: 'Cortaron el pasto con una '
+          after: .
+          accept:
+            - text: hoz
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You and I will fence the land. (to a friend; use cercar)
+          before: 'Tú y yo '
+          after: ' el terreno.'
+          accept:
+            - text: cercaremos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'These lands are irrigated: it is a zone of irrigation. (use regadío)'
+          before: 'Es una zona de '
+          after: .
+          accept:
+            - text: regadío
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hare is faster than the goose. (use la liebre, el ganso)
+          answer:
+            text: La liebre es más rápida que el ganso.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: liebre
+                base: liebre
+                reading: liebre
+                item: es:word:liebre
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: rápida
+                base: rápido
+                reading: rápida
+                item: es:word:rápido
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ganso
+                base: ganso
+                reading: ganso
+                item: es:word:ganso
+          distractors:
+            - surface: rápido
+              base: rápido
+              reading: rápido
+              item: es:word:rápido
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The farm uses natural fertilizer. (use la granja, usar, fertilizante)
+          answer:
+            text: La granja usa fertilizante natural.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: granja
+                base: granja
+                reading: granja
+                item: es:word:granja
+              - surface: usa
+                base: usar
+                reading: usa
+                item: es:word:usar
+              - surface: fertilizante
+                base: fertilizante
+                reading: fertilizante
+                item: es:word:fertilizante
+              - surface: natural
+                base: natural
+                reading: natural
+                item: es:word:natural
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sudadera
+              match: sweatshirt
+              item: es:word:sudadera
+            - term: calzón
+              match: underpants
+              item: es:word:calzón
+            - term: calza
+              match: leggings
+              item: es:word:calza
+            - term: atuendo
+              match: outfit
+              item: es:word:atuendo
+            - term: faja
+              match: strip
+              item: es:word:faja
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: manto
+              match: cloak
+              item: es:word:manto
+            - term: tinta
+              match: ink
+              item: es:word:tinta
+            - term: tintar
+              match: to dye
+              item: es:word:tintar
+            - term: granate
+              match: maroon
+              item: es:word:granate
+            - term: púrpura
+              match: purple
+              item: es:word:púrpura
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: marfil
+              match: ivory
+              item: es:word:marfil
+            - term: amarillento
+              match: yellowish
+              item: es:word:amarillento
+            - term: esmalte
+              match: enamel
+              item: es:word:esmalte
+            - term: rayar
+              match: to scratch
+              item: es:word:rayar
+            - term: raso
+              match: flat
+              item: es:word:raso
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: llavero
+              match: keychain
+              item: es:word:llavero
+            - term: modestia
+              match: modesty
+              item: es:word:modestia
+            - term: varita
+              match: wand
+              item: es:word:varita
+            - term: suavidad
+              match: smoothness
+              item: es:word:suavidad
+            - term: delicadeza
+              match: delicacy
+              item: es:word:delicadeza
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pudor
+              match: modesty
+              item: es:word:pudor
+            - term: fragancia
+              match: fragrance
+              item: es:word:fragancia
+            - term: artefacto
+              match: device
+              item: es:word:artefacto
+            - term: engranaje
+              match: gear
+              item: es:word:engranaje
+            - term: hélice
+              match: propeller
+              item: es:word:hélice

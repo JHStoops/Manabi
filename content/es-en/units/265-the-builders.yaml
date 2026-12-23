@@ -1,0 +1,856 @@
+# C2 unit 265. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:the-builders
+section: es-en:c2-2
+title: On the building site
+status: published
+lessons:
+  - key: es-en:c2:the-builders:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:albañil
+      - es:word:hormigón
+      - es:word:cimiento
+      - es:word:edificación
+      - es:word:edificar
+      - es:word:carpintero
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cesárea
+              match: Caesarean section
+              item: es:word:cesárea
+            - term: obstetricia
+              match: obstetrics
+              item: es:word:obstetricia
+            - term: fetal
+              match: fetal
+              item: es:word:fetal
+            - term: fecundación
+              match: fertilization
+              item: es:word:fecundación
+            - term: aborto
+              match: abortion
+              item: es:word:aborto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: congregación
+              match: congregation
+              item: es:word:congregación
+            - term: reverendo
+              match: Reverend
+              item: es:word:reverendo
+            - term: penitencia
+              match: penance
+              item: es:word:penitencia
+            - term: pecador
+              match: sinner
+              item: es:word:pecador
+            - term: herejía
+              match: heresy
+              item: es:word:herejía
+  - key: es-en:c2:the-builders:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:carpintería
+      - es:word:plomo
+      - es:word:latón
+      - es:word:lámina
+      - es:word:molde
+      - es:word:remate
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bautismo
+              match: baptism
+              item: es:word:bautismo
+            - term: eucaristía
+              match: Eucharist
+              item: es:word:eucaristía
+            - term: sacramento
+              match: sacrament
+              item: es:word:sacramento
+            - term: ataúd
+              match: coffin
+              item: es:word:ataúd
+            - term: autopsia
+              match: autopsy
+              item: es:word:autopsia
+  - key: es-en:c2:the-builders:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:derrumbar
+      - es:word:derrumbe
+      - es:word:desplomar
+      - es:word:desplome
+      - es:word:grieta
+      - es:word:fisura
+      - es:word:rotura
+      - es:word:hoyo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: purgatorio
+              match: purgatory
+              item: es:word:purgatorio
+            - term: angélica
+              match: angelica
+              item: es:word:angélica
+            - term: resucitar
+              match: to resurrect
+              item: es:word:resucitar
+            - term: evangelización
+              match: evangelization
+              item: es:word:evangelización
+            - term: clérigo
+              match: clergyman
+              item: es:word:clérigo
+  - key: es-en:c2:the-builders:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:hondo
+      - es:word:solidez
+      - es:word:dureza
+      - es:word:grosor
+      - es:word:anchura
+      - es:word:diámetro
+      - es:word:forrar
+      - es:word:soltura
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: clero
+              match: clergy
+              item: es:word:clero
+            - term: sacerdotal
+              match: priestly
+              item: es:word:sacerdotal
+            - term: parroquia
+              match: parish
+              item: es:word:parroquia
+            - term: ermita
+              match: hermitage
+              item: es:word:ermita
+            - term: retablo
+              match: altarpiece
+              item: es:word:retablo
+  - key: es-en:c2:the-builders:passive-c2
+    type: grammar
+    title: 'Va incluido, viene dado, darse por vencido: more ways to be'
+    status: published
+    items:
+      - es:grammar:passive-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The screws are included. (use ir)”?
+          options:
+            - text: Los tornillos van incluidos.
+            - text: Los tornillos van incluyendo.
+            - text: Los tornillos van a incluido.
+            - text: Los tornillos se van incluidos de.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They declared the works finished.”?
+          options:
+            - text: Dieron por terminado las obras.
+            - text: Dieron por terminadas las obras.
+            - text: Se dieron por terminar las obras.
+            - text: Dieron terminadas por las obras.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He gave up. (use darse)”?
+          options:
+            - text: Se dio por vencer.
+            - text: Dio por vencido.
+            - text: Se dio en vencido.
+            - text: Se dio por vencido.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The thickness is determined by the weight.”?
+          options:
+            - text: El grosor viene dando por el peso.
+            - text: El grosor viene dado por el peso.
+            - text: El grosor va a dar por el peso.
+            - text: El grosor viene dada del peso.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El edificio se vino abajo.” mean?
+          options:
+            - text: The building was lowered.
+            - text: He came down from the building.
+            - text: The building collapsed.
+            - text: They came to the lower building.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lo dieron por muerto.” mean?
+          options:
+            - text: They gave him up for dead.
+            - text: They gave him to the dead.
+            - text: They killed him for it.
+            - text: They gave him death.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No se dio por aludida.” mean?
+          options:
+            - text: She was not mentioned.
+            - text: She did not give an answer.
+            - text: She did not take the hint.
+            - text: Nobody talked about her.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Las piezas ___ numeradas.” (from the factory) Which form fits?
+          options:
+            - text: se dan
+            - text: hacen
+            - text: vienen
+            - text: hay
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Van ___ cien casas.” (sold so far) Which form fits?
+          options:
+            - text: vendiendo
+            - text: vendido
+            - text: vender
+            - text: vendidas
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Anda muy ___.” (he is busy) Which form fits?
+          options:
+            - text: ocupando
+            - text: ocupar
+            - text: ocupado
+            - text: ocupadamente
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The carpenter is rather absent-minded these days. (use andar, distraído)
+          before: 'El carpintero '
+          after: ' distraído.'
+          accept:
+            - text: anda
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I consider the matter settled. (use dar, cerrar)
+          before: ''
+          after: ' por cerrado el asunto.'
+          accept:
+            - text: Doy
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The two bricklayers gave up. (use vencido)
+          before: 'Los dos albañiles se dieron por '
+          after: .
+          accept:
+            - text: vencidos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The price is set by the market. (use venir)
+          before: 'El precio '
+          after: ' dado por el mercado.'
+          accept:
+            - text: viene
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Breakfast is included. (use ir)
+          before: 'El desayuno '
+          after: ' incluido.'
+          accept:
+            - text: va
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When he heard it, he fell apart. (use abajo)
+          before: 'Al oírlo, se vino '
+          after: .
+          accept:
+            - text: abajo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'They gave the two children up for lost. (use dar: preterite, perdido)'
+          answer:
+            text: Dieron por perdidos a los dos niños.
+            tiles:
+              - surface: dieron
+                base: dar
+                reading: dieron
+                item: es:word:dar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: perdidos
+                base: perder
+                reading: perdidos
+                item: es:word:perder
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+          distractors:
+            - surface: perdido
+              base: perder
+              reading: perdido
+              item: es:word:perder
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The wall came down in the night. (use el muro, venirse, por la noche)
+          answer:
+            text: El muro se vino abajo por la noche.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: muro
+                base: muro
+                reading: muro
+                item: es:word:muro
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: vino
+                base: venir
+                reading: vino
+                item: es:word:venir
+              - surface: abajo
+                base: abajo
+                reading: abajo
+                item: es:word:abajo
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: fue
+              base: ser
+              reading: fue
+              item: es:word:ser
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 6
+              - 7
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The nails come in a box. (use el clavo, venir, metido)
+          answer:
+            text: Los clavos vienen metidos en una caja.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: clavos
+                base: clavo
+                reading: clavos
+                item: es:word:clavo
+              - surface: vienen
+                base: venir
+                reading: vienen
+                item: es:word:venir
+              - surface: metidos
+                base: meter
+                reading: metidos
+                item: es:word:meter
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: caja
+                base: caja
+                reading: caja
+                item: es:word:caja
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Never give up. (to a friend; use darse, vencer)
+          answer:
+            text: Nunca te des por vencido.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: des
+                base: dar
+                reading: des
+                item: es:word:dar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: vencido
+                base: vencer
+                reading: vencido
+                item: es:word:vencer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She took the hint. (use darse, aludir)
+          answer:
+            text: Se dio por aludida.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: aludida
+                base: aludido
+                reading: aludida
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: So far fifty bricks have been laid. (use ir, poner, ladrillo)
+          answer:
+            text: Van puestos cincuenta ladrillos.
+            tiles:
+              - surface: van
+                base: ir
+                reading: van
+                item: es:word:ir
+              - surface: puestos
+                base: puesto
+                reading: puestos
+                item: es:word:puesto
+              - surface: cincuenta
+                base: cincuenta
+                reading: cincuenta
+                item: es:word:cincuenta
+              - surface: ladrillos
+                base: ladrillo
+                reading: ladrillos
+                item: es:word:ladrillo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'We considered ourselves invited. (use darse, invitar: preterite)'
+          answer:
+            text: Nos dimos por invitados.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: dimos
+                base: dar
+                reading: dimos
+                item: es:word:dar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: invitados
+                base: invitado
+                reading: invitados
+                item: es:word:invitado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c2:the-builders:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:the-builders:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A long thin crack in a wall is a…”?
+          options:
+            - text: molde
+            - text: lámina
+            - text: remate
+            - text: grieta
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El albañil dio por terminado el cimiento.” mean?
+          options:
+            - text: The bricklayer gave up on the foundation.
+            - text: The bricklayer was given the foundations.
+            - text: The foundation was finished by another bricklayer.
+            - text: The bricklayer considered the foundation finished.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The distance across a circle is its…
+          options:
+            - text: dureza
+            - text: hondo
+            - text: latón
+            - text: diámetro
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A person who works with wood is a…
+          options:
+            - text: albañil
+            - text: molde
+            - text: carpintero
+            - text: gremio
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'The building collapsed. (use derrumbarse: preterite)'
+          before: 'El edificio se '
+          after: .
+          accept:
+            - text: derrumbó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The holes are included in the plan. (use ir)
+          before: 'Los hoyos '
+          after: ' incluidos en el plano.'
+          accept:
+            - text: van
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Lead is a heavy metal. (use plomo)
+          before: 'El '
+          after: ' es un metal pesado.'
+          accept:
+            - text: plomo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The wall is a meter thick. (use el muro, un metro de grosor)
+          answer:
+            text: El muro tiene un metro de grosor.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: muro
+                base: muro
+                reading: muro
+                item: es:word:muro
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: metro
+                base: metro
+                reading: metro
+                item: es:word:metro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: grosor
+                base: grosor
+                reading: grosor
+                item: es:word:grosor
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: grueso
+              base: grueso
+              reading: grueso
+              item: es:word:grueso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They lined the box with paper. (use forrar, de)
+          answer:
+            text: Forraron la caja de papel.
+            tiles:
+              - surface: forraron
+                base: forrar
+                reading: forraron
+                item: es:word:forrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: caja
+                base: caja
+                reading: caja
+                item: es:word:caja
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: papel
+                base: papel
+                reading: papel
+                item: es:word:papel
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aposento
+              match: room
+              item: es:word:aposento
+            - term: gabinete
+              match: cabinet
+              item: es:word:gabinete
+            - term: lavadero
+              match: laundry room
+              item: es:word:lavadero
+            - term: gallinero
+              match: henhouse
+              item: es:word:gallinero
+            - term: viga
+              match: beam
+              item: es:word:viga
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vidriera
+              match: stained glass window
+              item: es:word:vidriera
+            - term: callejón
+              match: alley
+              item: es:word:callejón
+            - term: hilera
+              match: row
+              item: es:word:hilera
+            - term: puntilla
+              match: lace trim
+              item: es:word:puntilla
+            - term: cojín
+              match: cushion
+              item: es:word:cojín
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cochera
+              match: garage
+              item: es:word:cochera
+            - term: barrote
+              match: bar
+              item: es:word:barrote
+            - term: tornillo
+              match: screw
+              item: es:word:tornillo
+            - term: tuerca
+              match: nut
+              item: es:word:tuerca
+            - term: gancho
+              match: hook
+              item: es:word:gancho
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estaca
+              match: stake
+              item: es:word:estaca
+            - term: hacha
+              match: ax
+              item: es:word:hacha
+            - term: maza
+              match: mace
+              item: es:word:maza
+            - term: basurero
+              match: garbage collector
+              item: es:word:basurero
+            - term: papelera
+              match: wastebasket
+              item: es:word:papelera
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: choza
+              match: hut
+              item: es:word:choza
+            - term: caserío
+              match: farmhouse
+              item: es:word:caserío
+            - term: baúl
+              match: trunk
+              item: es:word:baúl
+            - term: nicho
+              match: niche
+              item: es:word:nicho
+            - term: habituar
+              match: to get used to
+              item: es:word:habituar

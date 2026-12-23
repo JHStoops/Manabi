@@ -1,0 +1,775 @@
+# C2 unit 306. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:the-newsroom
+section: es-en:c2-6
+title: The newsroom
+status: published
+lessons:
+  - key: es-en:c2:the-newsroom:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:censurar
+      - es:word:titulado
+      - es:word:inédito
+      - es:word:exclusiva
+      - es:word:exclusividad
+      - es:word:comunicacional
+      - es:word:correspondencia
+      - es:word:relator
+      - es:word:comparativo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: grabado
+              match: engraving
+              item: es:word:grabado
+            - term: collage
+              match: collage
+              item: es:word:collage
+            - term: busto
+              match: bust
+              item: es:word:busto
+            - term: iconografía
+              match: iconography
+              item: es:word:iconografía
+            - term: simbolismo
+              match: symbolism
+              item: es:word:simbolismo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rústico
+              match: rustic
+              item: es:word:rústico
+            - term: solemne
+              match: solemn
+              item: es:word:solemne
+            - term: curvar
+              match: to bend
+              item: es:word:curvar
+            - term: encarnar
+              match: to embody
+              item: es:word:encarnar
+            - term: inaugural
+              match: inaugural
+              item: es:word:inaugural
+  - key: es-en:c2:the-newsroom:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:desacreditar
+      - es:word:distorsión
+      - es:word:exageración
+      - es:word:desvelar
+      - es:word:eludir
+      - es:word:especular
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: simbología
+              match: symbols
+              item: es:word:simbología
+            - term: expositor
+              match: exhibitor
+              item: es:word:expositor
+            - term: ilustrador
+              match: illustrator
+              item: es:word:ilustrador
+            - term: ilustración
+              match: illustration
+              item: es:word:ilustración
+            - term: plantel
+              match: staff
+              item: es:word:plantel
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: efímero
+              match: short-lived
+              item: es:word:efímero
+            - term: irreal
+              match: unreal
+              item: es:word:irreal
+            - term: ordinario
+              match: ordinary
+              item: es:word:ordinario
+            - term: grabado
+              match: engraving
+              item: es:word:grabado
+            - term: collage
+              match: collage
+              item: es:word:collage
+  - key: es-en:c2:the-newsroom:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:creíble
+      - es:word:relucir
+      - es:word:reconsiderar
+      - es:word:ratificar
+      - es:word:pauta
+      - es:word:exponente
+      - es:word:negativa
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: romería
+              match: religious pilgrimage
+              item: es:word:romería
+            - term: romero
+              match: rosemary
+              item: es:word:romero
+            - term: enmarcar
+              match: to frame
+              item: es:word:enmarcar
+            - term: admirable
+              match: admirable
+              item: es:word:admirable
+            - term: innovar
+              match: to innovate
+              item: es:word:innovar
+  - key: es-en:c2:the-newsroom:headline-grammar
+    type: grammar
+    title: 'Muere el poeta: how headlines are written'
+    status: published
+    items:
+      - es:grammar:headline-grammar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Poet dies. (a headline)”?
+          options:
+            - text: Murió poeta el
+            - text: Poeta que muere es
+            - text: El poeta ha sido muerto
+            - text: Muere el poeta
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Two suspects arrested (a headline)”?
+          options:
+            - text: Detenido dos sospechosos
+            - text: Detenidos dos sospechosos
+            - text: Dos sospechosos deteniendo
+            - text: Son detenido dos sospechosos
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Bank robbed (a headline)”?
+          options:
+            - text: Roba un banco se
+            - text: Roban un banco
+            - text: Un banco roban ser
+            - text: Robando banco un
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the alleged thief”?
+          options:
+            - text: el ladrón presumido
+            - text: el presunto ladrón
+            - text: el presumible de ladrón
+            - text: el alegado ladrón
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Hallada una carta inédita” mean?
+          options:
+            - text: They found a letter that nobody had sent
+            - text: A letter has found its reader
+            - text: An unpublished letter has been found
+            - text: The letter was published
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Sube la gasolina” mean?
+          options:
+            - text: Gasoline is above
+            - text: Put the gasoline up there
+            - text: Gasoline prices rise
+            - text: He gets into the car for gasoline
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El ministro dimitiría esta semana” mean?
+          options:
+            - text: The minister would resign if he could
+            - text: The minister resigned this week
+            - text: The minister will not resign this week
+            - text: The minister is said to be resigning this week
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 'In the article below the headline “Muere el poeta” you read:'
+          options:
+            - text: El poeta muere ayer.
+            - text: El poeta morirá ayer.
+            - text: El poeta moría ayer de.
+            - text: El poeta murió ayer.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which headline follows Spanish rules for capitals?
+          options:
+            - text: Sube El Precio Del Pan
+            - text: sube el Precio del Pan
+            - text: Sube el Precio del Pan
+            - text: Sube el precio del pan
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ una carta de Cervantes” (found) Which form fits?
+          options:
+            - text: Hallado
+            - text: Hallada
+            - text: Hallar
+            - text: Hallando
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Argentina wins the final (use ganar)
+          before: ''
+          after: ' Argentina la final'
+          accept:
+            - text: Gana
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Three paintings stolen (use robar, plural verb)
+          before: ''
+          after: ' tres cuadros'
+          accept:
+            - text: Roban
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Six tourists rescued (use rescatar: participle)'
+          before: ''
+          after: ' seis turistas'
+          accept:
+            - text: Rescatados
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'School closed because of the snow (use cerrar: participle)'
+          before: ''
+          after: ' una escuela por la nieve'
+          accept:
+            - text: Cerrada
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The spokesman resigns (use dimitir)
+          before: ''
+          after: ' el portavoz'
+          accept:
+            - text: Dimite
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The alleged author denies everything (a man; use presunto)
+          before: 'El '
+          after: ' autor lo niega todo'
+          accept:
+            - text: presunto
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: as a headline
+          word: El rey murió.
+          accept:
+            - text: Muere el rey
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: as a headline
+          word: Los precios bajaron.
+          accept:
+            - text: Bajan los precios
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: as a headline
+          word: Dos barcos fueron hallados.
+          accept:
+            - text: Hallados dos barcos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'Unpublished novel by Cortázar found. (use hallar: participle, inédito,
+            de)'
+          answer:
+            text: Hallada una novela inédita de Cortázar.
+            tiles:
+              - surface: hallada
+                base: hallar
+                reading: hallada
+                item: es:word:hallar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: novela
+                base: novela
+                reading: novela
+                item: es:word:novela
+              - surface: inédita
+                base: inédito
+                reading: inédita
+                item: es:word:inédito
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Cortázar
+                base: Cortázar
+                reading: Cortázar
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: hallado
+              base: hallar
+              reading: hallado
+              item: es:word:hallar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The president travels to Peru. (verb first)
+          answer:
+            text: Viaja el presidente a Perú.
+            tiles:
+              - surface: viaja
+                base: viajar
+                reading: viaja
+                item: es:word:viajar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: presidente
+                base: presidente
+                reading: presidente
+                item: es:word:presidente
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: Perú
+                base: Perú
+                reading: Perú
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Bread prices go up. (use subir, el precio)
+          answer:
+            text: Sube el precio del pan.
+            tiles:
+              - surface: sube
+                base: subir
+                reading: sube
+                item: es:word:subir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: precio
+                base: precio
+                reading: precio
+                item: es:word:precio
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'Ten people arrested in Chile. (use detener: participle first)'
+          answer:
+            text: Detenidas diez personas en Chile.
+            tiles:
+              - surface: detenidas
+                base: detener
+                reading: detenidas
+                item: es:word:detener
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: Chile
+                base: Chile
+                reading: Chile
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Doctors' strike in the whole country. (no verb; use huelga, todo el
+            país)
+          answer:
+            text: Huelga de médicos en todo el país.
+            tiles:
+              - surface: huelga
+                base: huelga
+                reading: huelga
+                item: es:word:huelga
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: médicos
+                base: médico
+                reading: médicos
+                item: es:word:médico
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+  - key: es-en:c2:the-newsroom:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:the-newsroom:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “News that only one newspaper has is an…”?
+          options:
+            - text: pauta
+            - text: exclusiva
+            - text: negativa
+            - text: exponente
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Censurado un reportaje inédito” mean?
+          options:
+            - text: An unpublished report has been censored
+            - text: The report about the censor is new
+            - text: The censor wrote a new report
+            - text: They report that nobody is censored
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: To avoid a question with skill is to… it.
+          options:
+            - text: ratificar
+            - text: reconsiderar
+            - text: eludir
+            - text: desvelar
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A story that you can believe is…
+          options:
+            - text: creíble
+            - text: inédita
+            - text: especular
+            - text: negativa
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'The spokesman ratified the agreement. (use ratificar: preterite)'
+          before: 'El portavoz '
+          after: ' el acuerdo.'
+          accept:
+            - text: ratificó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'The reporter revealed the secret. (use desvelar: preterite)'
+          before: 'El reportero '
+          after: ' el secreto.'
+          accept:
+            - text: desveló
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Two journalists arrested (a headline; use detener: participle)'
+          before: ''
+          after: ' dos periodistas'
+          accept:
+            - text: Detenidos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They want to discredit the witness. (a man; use desacreditar a, el
+            testigo)
+          answer:
+            text: Quieren desacreditar al testigo.
+            tiles:
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: desacreditar
+                base: desacreditar
+                reading: desacreditar
+                item: es:word:desacreditar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: testigo
+                base: testigo
+                reading: testigo
+                item: es:word:testigo
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The headline is an exaggeration. (use el titular, exageración)
+          answer:
+            text: El titular es una exageración.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: titular
+                base: titular
+                reading: titular
+                item: es:word:titular
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: exageración
+                base: exageración
+                reading: exageración
+                item: es:word:exageración
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reportar
+              match: to report
+              item: es:word:reportar
+            - term: remarcar
+              match: to stress
+              item: es:word:remarcar
+            - term: post
+              match: post
+              item: es:word:post
+            - term: alfabético
+              match: alphabetic
+              item: es:word:alfabético
+            - term: borrón
+              match: smudge
+              item: es:word:borrón
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barajar
+              match: to shuffle
+              item: es:word:barajar
+            - term: can
+              match: dog
+              item: es:word:can
+            - term: acuñar
+              match: to coin
+              item: es:word:acuñar
+            - term: cifrar
+              match: to encode
+              item: es:word:cifrar
+            - term: descartar
+              match: to rule out
+              item: es:word:descartar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: omitir
+              match: to omit
+              item: es:word:omitir
+            - term: instar
+              match: to urge
+              item: es:word:instar
+            - term: insinuación
+              match: hint
+              item: es:word:insinuación
+            - term: dialogar
+              match: to talk
+              item: es:word:dialogar
+            - term: impreso
+              match: printed
+              item: es:word:impreso
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: poste
+              match: post
+              item: es:word:poste
+            - term: postor
+              match: bidder
+              item: es:word:postor
+            - term: mutual
+              match: mutual
+              item: es:word:mutual
+            - term: presencial
+              match: in-person
+              item: es:word:presencial
+            - term: manifestante
+              match: protester
+              item: es:word:manifestante
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cotidianidad
+              match: everyday life
+              item: es:word:cotidianidad
+            - term: conveniencia
+              match: convenience
+              item: es:word:conveniencia
+            - term: felicitación
+              match: congratulations
+              item: es:word:felicitación
+            - term: nochebuena
+              match: Christmas Eve
+              item: es:word:nochebuena
+            - term: bolita
+              match: small ball
+              item: es:word:bolita
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: informalidad
+              match: informality
+              item: es:word:informalidad
+            - term: goleador
+              match: goalscorer
+              item: es:word:goleador
+            - term: córner
+              match: corner kick
+              item: es:word:córner
+            - term: penalti
+              match: penalty
+              item: es:word:penalti
+            - term: rematar
+              match: to finish off
+              item: es:word:rematar

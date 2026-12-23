@@ -1,0 +1,873 @@
+# C2 unit 271. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:woods-and-weather
+section: es-en:c2-2
+title: Into the woods
+status: published
+lessons:
+  - key: es-en:c2:woods-and-weather:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:matorral
+      - es:word:higuera
+      - es:word:laurel
+      - es:word:roble
+      - es:word:césped
+      - es:word:pinar
+      - es:word:lodo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: artefacto
+              match: device
+              item: es:word:artefacto
+            - term: engranaje
+              match: gear
+              item: es:word:engranaje
+            - term: hélice
+              match: propeller
+              item: es:word:hélice
+            - term: válvula
+              match: valve
+              item: es:word:válvula
+            - term: reactor
+              match: reactor
+              item: es:word:reactor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: defectuoso
+              match: defective
+              item: es:word:defectuoso
+            - term: intermitente
+              match: intermittent
+              item: es:word:intermitente
+            - term: traba
+              match: obstacle
+              item: es:word:traba
+            - term: trabar
+              match: to jam
+              item: es:word:trabar
+            - term: serrar
+              match: to saw
+              item: es:word:serrar
+  - key: es-en:c2:woods-and-weather:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:arcilla
+      - es:word:bochornoso
+      - es:word:crepúsculo
+      - es:word:avecinar
+      - es:word:avalancha
+      - es:word:aluvión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: interruptor
+              match: light switch
+              item: es:word:interruptor
+            - term: dinamita
+              match: dynamite
+              item: es:word:dinamita
+            - term: pegamento
+              match: glue
+              item: es:word:pegamento
+            - term: pega
+              match: snag
+              item: es:word:pega
+            - term: destapar
+              match: to uncover
+              item: es:word:destapar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: torno
+              match: lathe
+              item: es:word:torno
+            - term: accionar
+              match: to activate
+              item: es:word:accionar
+            - term: articulación
+              match: joint
+              item: es:word:articulación
+            - term: artefacto
+              match: device
+              item: es:word:artefacto
+            - term: engranaje
+              match: gear
+              item: es:word:engranaje
+  - key: es-en:c2:woods-and-weather:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:torbellino
+      - es:word:meteorológico
+      - es:word:sísmico
+      - es:word:epicentro
+      - es:word:seno
+      - es:word:estático
+      - es:word:simio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enderezar
+              match: to straighten
+              item: es:word:enderezar
+            - term: cegar
+              match: to blind
+              item: es:word:cegar
+            - term: afinar
+              match: to tune
+              item: es:word:afinar
+            - term: sellar
+              match: to seal
+              item: es:word:sellar
+            - term: tajo
+              match: cut
+              item: es:word:tajo
+  - key: es-en:c2:woods-and-weather:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:gorila
+      - es:word:chamán
+      - es:word:piar
+      - es:word:ladrar
+      - es:word:jaula
+      - es:word:cobra
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: destreza
+              match: skill
+              item: es:word:destreza
+            - term: hábil
+              match: skillful
+              item: es:word:hábil
+            - term: habilitar
+              match: to enable
+              item: es:word:habilitar
+            - term: gremio
+              match: guild
+              item: es:word:gremio
+            - term: gremial
+              match: union
+              item: es:word:gremial
+  - key: es-en:c2:woods-and-weather:literary-adjectives
+    type: grammar
+    title: 'La blanca nieve: the adjective that comes first in literature'
+    status: published
+    items:
+      - es:grammar:literary-adjectives
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the white snow (poetic)”?
+          options:
+            - text: la nieve la blanca
+            - text: la blanco nieve
+            - text: la blanca nieve
+            - text: el blanca nieve
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the white shirt, not the blue one”?
+          options:
+            - text: la blanca camisa
+            - text: la camisa blanca
+            - text: la blanca camisa no azul
+            - text: blanca la camisa
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “seismic activity”?
+          options:
+            - text: la sísmica actividad
+            - text: la actividad sísmica
+            - text: la actividad de sísmica
+            - text: sísmica la actividad
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “a cold autumn wind”?
+          options:
+            - text: un otoñal viento frío de
+            - text: un otoñal frío viento
+            - text: un frío viento otoñal
+            - text: un viento otoñal de frío que
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Es un simple roble.” mean?
+          options:
+            - text: It is an easy oak.
+            - text: It is an oak with one branch.
+            - text: It is just an oak.
+            - text: It is the simplest of the oaks.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Nos llegó la triste noticia.” mean?
+          options:
+            - text: We were sad when the news arrived.
+            - text: It was the news that was sad, not the film.
+            - text: The sad news reached us.
+            - text: Our news made him sad.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No lo sé a ciencia cierta.” mean?
+          options:
+            - text: I know nothing about science.
+            - text: Science does not know it.
+            - text: I do not know it for certain.
+            - text: I am certain that it is not science.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Why does a poet write “el feroz león”?
+          options:
+            - text: 'All lions are fierce: it paints.'
+            - text: To tell it from a gentle lion.
+            - text: It is a mistake.
+            - text: To say that it is a small lion.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “un ___” (a man with no money) Which one is right?
+          options:
+            - text: pobre hombre
+            - text: pobre de hombre
+            - text: hombre de pobre
+            - text: hombre pobre
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In an essay on law, “constitutional reform” is…
+          options:
+            - text: la constitucional reforma
+            - text: la reforma de constitucional
+            - text: la reforma constitucional
+            - text: constitucional la reforma
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The green meadows of my land (poetic; use verde)
+          before: 'Las '
+          after: ' praderas de mi tierra'
+          accept:
+            - text: verdes
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A terrible storm destroyed the harvest. (use terrible)
+          before: 'Una '
+          after: ' tormenta destruyó la cosecha.'
+          accept:
+            - text: terrible
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It was a hot August night. (use caluroso first)
+          before: 'Era una '
+          after: ' noche de agosto.'
+          accept:
+            - text: calurosa
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She crossed the dark forest. (poetic; use oscuro)
+          before: 'Cruzó el '
+          after: ' bosque.'
+          accept:
+            - text: oscuro
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We spent three days on the high seas. (use alto)
+          before: 'Pasamos tres días en '
+          after: ' mar.'
+          accept:
+            - text: alta
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: One fine day he disappeared. (use bueno)
+          before: 'Un '
+          after: ' día desapareció.'
+          accept:
+            - text: buen
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The slow river crosses the sleeping valley. (poetic; use lento, cruzar,
+            dormido)
+          answer:
+            text: El lento río cruza el dormido valle.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: lento
+                base: lento
+                reading: lento
+                item: es:word:lento
+              - surface: río
+                base: río
+                reading: río
+                item: es:word:río
+              - surface: cruza
+                base: cruzar
+                reading: cruza
+                item: es:word:cruzar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dormido
+                base: dormido
+                reading: dormido
+              - surface: valle
+                base: valle
+                reading: valle
+                item: es:word:valle
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: lentamente
+              base: lentamente
+              reading: lentamente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will never forget that sad look. (use olvidar, aquella, mirada)
+          answer:
+            text: Nunca olvidaré aquella triste mirada.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: olvidaré
+                base: olvidar
+                reading: olvidaré
+                item: es:word:olvidar
+              - surface: aquella
+                base: aquel
+                reading: aquella
+                item: es:word:aquel
+              - surface: triste
+                base: triste
+                reading: triste
+                item: es:word:triste
+              - surface: mirada
+                base: mirada
+                reading: mirada
+                item: es:word:mirada
+          distractors:
+            - surface: aquel
+              base: aquel
+              reading: aquel
+              item: es:word:aquel
+            - surface: mirar
+              base: mirar
+              reading: mirar
+              item: es:word:mirar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The poor child has no family. (to be pitied; use el niño)
+          answer:
+            text: El pobre niño no tiene familia.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pobre
+                base: pobre
+                reading: pobre
+                item: es:word:pobre
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: familia
+                base: familia
+                reading: familia
+                item: es:word:familia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The old oak fell last night. (poetic; use viejo, el roble, anoche)
+          answer:
+            text: El viejo roble cayó anoche.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viejo
+                base: viejo
+                reading: viejo
+                item: es:word:viejo
+              - surface: roble
+                base: roble
+                reading: roble
+                item: es:word:roble
+              - surface: cayó
+                base: caer
+                reading: cayó
+                item: es:word:caer
+              - surface: anoche
+                base: anoche
+                reading: anoche
+                item: es:word:anoche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I prefer the red car. (use el coche)
+          answer:
+            text: Prefiero el coche rojo.
+            tiles:
+              - surface: prefiero
+                base: preferir
+                reading: prefiero
+                item: es:word:preferir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+              - surface: rojo
+                base: rojo
+                reading: rojo
+                item: es:word:rojo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'A faint light came in through the window. (use débil first, entrar:
+            imperfect, por)'
+          answer:
+            text: Una débil luz entraba por la ventana.
+            tiles:
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: débil
+                base: débil
+                reading: débil
+                item: es:word:débil
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+              - surface: entraba
+                base: entrar
+                reading: entraba
+                item: es:word:entrar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ventana
+                base: ventana
+                reading: ventana
+                item: es:word:ventana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: It is a beautiful tropical island. (use hermoso, isla)
+          answer:
+            text: Es una hermosa isla tropical.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: hermosa
+                base: hermoso
+                reading: hermosa
+                item: es:word:hermoso
+              - surface: isla
+                base: isla
+                reading: isla
+                item: es:word:isla
+              - surface: tropical
+                base: tropical
+                reading: tropical
+                item: es:word:tropical
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:woods-and-weather:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:woods-and-weather:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The place on the surface above an earthquake is
+            the…”?
+          options:
+            - text: crepúsculo
+            - text: epicentro
+            - text: torbellino
+            - text: aluvión
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Bajo el pálido crepúsculo se avecinaba la tormenta.” mean?
+          options:
+            - text: The storm passed at dawn.
+            - text: Under the pale twilight the storm was drawing near.
+            - text: The pale storm turned into twilight.
+            - text: The neighbors were afraid of the storm.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Very hot, heavy weather is…
+          options:
+            - text: sísmico
+            - text: estático
+            - text: lodo
+            - text: bochornoso
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Birds in the forest…
+          options:
+            - text: pían
+            - text: ladran
+            - text: avecinan
+            - text: taponan
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The avalanche covered the village. (use avalancha)
+          before: 'La '
+          after: ' cubrió el pueblo.'
+          accept:
+            - text: avalancha
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The dogs bark at the moon. (use ladrar)
+          before: 'Los perros '
+          after: ' a la luna.'
+          accept:
+            - text: ladran
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The gorilla lives in a cage. (use jaula)
+          before: 'El gorila vive en una '
+          after: .
+          accept:
+            - text: jaula
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The path was full of mud. (use el camino, lodo)
+          answer:
+            text: El camino estaba lleno de lodo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: camino
+                base: camino
+                reading: camino
+                item: es:word:camino
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: lleno
+                base: lleno
+                reading: lleno
+                item: es:word:lleno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: lodo
+                base: lodo
+                reading: lodo
+                item: es:word:lodo
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: con
+              base: con
+              reading: con
+              item: es:word:con
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The tall oaks gave shade. (poetic; use alto first, roble, dar:
+            imperfect)'
+          answer:
+            text: Los altos robles daban sombra.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: altos
+                base: alto
+                reading: altos
+                item: es:word:alto
+              - surface: robles
+                base: roble
+                reading: robles
+                item: es:word:roble
+              - surface: daban
+                base: dar
+                reading: daban
+                item: es:word:dar
+              - surface: sombra
+                base: sombra
+                reading: sombra
+                item: es:word:sombra
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: oleaje
+              match: swell
+              item: es:word:oleaje
+            - term: litoral
+              match: coast
+              item: es:word:litoral
+            - term: brisa
+              match: breeze
+              item: es:word:brisa
+            - term: neblina
+              match: mist
+              item: es:word:neblina
+            - term: cascada
+              match: waterfall
+              item: es:word:cascada
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estanque
+              match: pond
+              item: es:word:estanque
+            - term: foso
+              match: pit
+              item: es:word:foso
+            - term: riachuelo
+              match: small stream
+              item: es:word:riachuelo
+            - term: cauce
+              match: riverbed
+              item: es:word:cauce
+            - term: barranca
+              match: ravine
+              item: es:word:barranca
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ultramar
+              match: overseas
+              item: es:word:ultramar
+            - term: navío
+              match: ship
+              item: es:word:navío
+            - term: anguila
+              match: eel
+              item: es:word:anguila
+            - term: cisne
+              match: swan
+              item: es:word:cisne
+            - term: avestruz
+              match: ostrich
+              item: es:word:avestruz
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rinoceronte
+              match: rhinoceros
+              item: es:word:rinoceronte
+            - term: cuervo
+              match: raven
+              item: es:word:cuervo
+            - term: cigüeña
+              match: stork
+              item: es:word:cigüeña
+            - term: ruiseñor
+              match: nightingale
+              item: es:word:ruiseñor
+            - term: medusa
+              match: jellyfish
+              item: es:word:medusa
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: oruga
+              match: caterpillar
+              item: es:word:oruga
+            - term: avispa
+              match: wasp
+              item: es:word:avispa
+            - term: víbora
+              match: viper
+              item: es:word:víbora
+            - term: colmena
+              match: beehive
+              item: es:word:colmena
+            - term: larva
+              match: larva
+              item: es:word:larva

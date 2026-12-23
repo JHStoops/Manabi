@@ -1,0 +1,872 @@
+# C2 unit 258. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:grudges
+section: es-en:c2-1
+title: Bad blood
+status: published
+lessons:
+  - key: es-en:c2:grudges:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:resentimiento
+      - es:word:enemistad
+      - es:word:riña
+      - es:word:disputa
+      - es:word:enojo
+      - es:word:cólera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: proseguir
+              match: to continue
+              item: es:word:proseguir
+            - term: ausente
+              match: absent
+              item: es:word:ausente
+            - term: satisfactorio
+              match: satisfactory
+              item: es:word:satisfactorio
+            - term: generosidad
+              match: generosity
+              item: es:word:generosidad
+            - term: enérgico
+              match: energetic
+              item: es:word:enérgico
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enloquecer
+              match: to drive crazy
+              item: es:word:enloquecer
+            - term: empinar
+              match: to raise
+              item: es:word:empinar
+            - term: bombín
+              match: bowler hat
+              item: es:word:bombín
+            - term: franja
+              match: strip
+              item: es:word:franja
+            - term: franquista
+              match: Francoist
+              item: es:word:franquista
+  - key: es-en:c2:grudges:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:recelo
+      - es:word:reprochar
+      - es:word:escrúpulo
+      - es:word:maldad
+      - es:word:vicioso
+      - es:word:maltrato
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: severo
+              match: severe
+              item: es:word:severo
+            - term: espía
+              match: spy
+              item: es:word:espía
+            - term: idear
+              match: to devise
+              item: es:word:idear
+            - term: respetable
+              match: respectable
+              item: es:word:respetable
+            - term: dominante
+              match: dominant
+              item: es:word:dominante
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: donante
+              match: donor
+              item: es:word:donante
+            - term: reproductivo
+              match: reproductive
+              item: es:word:reproductivo
+            - term: fracasar
+              match: to fail
+              item: es:word:fracasar
+            - term: alimenticio
+              match: food
+              item: es:word:alimenticio
+            - term: proseguir
+              match: to continue
+              item: es:word:proseguir
+  - key: es-en:c2:grudges:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:insensible
+      - es:word:desinterés
+      - es:word:lastimar
+      - es:word:acosar
+      - es:word:acoso
+      - es:word:humillante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: escandaloso
+              match: scandalous
+              item: es:word:escandaloso
+            - term: áspero
+              match: rough
+              item: es:word:áspero
+            - term: plácido
+              match: placid
+              item: es:word:plácido
+            - term: puñado
+              match: handful
+              item: es:word:puñado
+            - term: radicar
+              match: to lie in
+              item: es:word:radicar
+  - key: es-en:c2:grudges:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:injuria
+      - es:word:bofetada
+      - es:word:traidor
+      - es:word:apaciguar
+      - es:word:tregua
+      - es:word:lidiar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: expulsión
+              match: expulsion
+              item: es:word:expulsión
+            - term: transparencia
+              match: transparency
+              item: es:word:transparencia
+            - term: preservar
+              match: to preserve
+              item: es:word:preservar
+            - term: sexualidad
+              match: sexuality
+              item: es:word:sexualidad
+            - term: rascar
+              match: to scratch
+              item: es:word:rascar
+  - key: es-en:c2:grudges:ethic-dative-c2
+    type: grammar
+    title: 'No te me vayas, me le dijeron: pronouns piled up for feeling'
+    status: published
+    items:
+      - es:grammar:ethic-dative-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Don't you die on me! (to a friend)”?
+          options:
+            - text: ¡No me te mueras!
+            - text: ¡No te mueras me!
+            - text: ¡No me mueras te!
+            - text: ¡No te me mueras!
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Look after him for me. (to a friend)”?
+          options:
+            - text: Cuídamelo.
+            - text: Cuídalome.
+            - text: Me cuídalo.
+            - text: Cuídametelo que.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My daughter has gone and got married.”?
+          options:
+            - text: Me se casó la hija.
+            - text: Se me casó la hija.
+            - text: Se casó me la hija.
+            - text: Me casó se la hija.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I went up to him. (parts of Latin America)”?
+          options:
+            - text: Le me acerqué.
+            - text: Me lo le acerqué.
+            - text: Me le acerqué.
+            - text: Se me acerqué.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El niño no me come.” mean?
+          options:
+            - text: My child is not eating, and it worries me.
+            - text: The child does not want to eat me.
+            - text: My child does not eat with me.
+            - text: The child has not eaten my food.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No te me enojes.” mean?
+          options:
+            - text: I am not cross with you.
+            - text: You never make me cross.
+            - text: Please do not be cross with me.
+            - text: Do not make yourself angry with him.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se nos fue el abuelo.” mean?
+          options:
+            - text: We lost our grandfather.
+            - text: Our grandfather went with us.
+            - text: We went to our grandfather.
+            - text: Our grandfather took our things.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: If you take “me” out of “No te me caigas”, you lose…
+          options:
+            - text: the person who may fall
+            - text: the order
+            - text: the negation
+            - text: the feeling
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does it not belong?
+          options:
+            - text: at home
+            - text: in a letter to a friend
+            - text: in a contract
+            - text: in a song
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which order is right?
+          options:
+            - text: me te se
+            - text: se te me
+            - text: te se me
+            - text: me se te
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do not give up on me now. (to a friend; use rendirse)
+          before: 'No te '
+          after: ' rindas ahora.'
+          accept:
+            - text: me
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My son has turned vicious on me. (use volverse)
+          before: 'Mi hijo se '
+          after: ' ha vuelto vicioso.'
+          accept:
+            - text: me
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Eat it all up for me, dear. (to a child; use comer, te… lo)
+          before: Cómete
+          after: ' todo, cariño.'
+          accept:
+            - text: melo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do not cry on me. (to a friend; use llorar)
+          before: 'No me '
+          after: .
+          accept:
+            - text: llores
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'I told her that I loved her: I declared myself. (parts of Latin
+            America)'
+          before: 'Me '
+          after: ' declaré.'
+          accept:
+            - text: le
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The baby has fallen asleep on us. (use dormirse)
+          before: 'Se '
+          after: ' ha dormido el bebé.'
+          accept:
+            - text: nos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not get lost on me. (to a friend; use perderse)
+          answer:
+            text: No te me pierdas.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: pierdas
+                base: perder
+                reading: pierdas
+                item: es:word:perder
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: mí
+              base: mí
+              reading: mí
+              item: es:word:mí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'The dog has died on us. (use morirse: preterite)'
+          answer:
+            text: Se nos murió el perro.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: murió
+                base: morir
+                reading: murió
+                item: es:word:morir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+          distractors:
+            - surface: nuestro
+              base: nuestro
+              reading: nuestro
+              item: es:word:nuestro
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not leave me now. (to a friend; use irse, te me)
+          answer:
+            text: No te me vayas ahora.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: vayas
+                base: ir
+                reading: vayas
+                item: es:word:ir
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'My children have grown up on me. (use el hijo, crecer: preterite, se
+            me)'
+          answer:
+            text: Se me crecieron los hijos.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: crecieron
+                base: crecer
+                reading: crecieron
+                item: es:word:crecer
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Take good care of the plants for me. (to a friend; use cuidar, me, bien)
+          answer:
+            text: Cuídame bien las plantas.
+            tiles:
+              - surface: cuídame
+                base: cuidar
+                reading: cuídame
+                item: es:word:cuidar
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: plantas
+                base: planta
+                reading: plantas
+                item: es:word:planta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The car has broken down on us again. (use el coche, romperse, otra vez)
+          answer:
+            text: Se nos ha roto otra vez el coche.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: roto
+                base: romper
+                reading: roto
+                item: es:word:romper
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Do not come to me with stories. (to a friend; use venir, cuento)
+          answer:
+            text: No me vengas con cuentos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: vengas
+                base: venir
+                reading: vengas
+                item: es:word:venir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: cuentos
+                base: cuento
+                reading: cuentos
+                item: es:word:cuento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:grudges:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:grudges:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A slap in the face is a…”?
+          options:
+            - text: tregua
+            - text: riña
+            - text: bofetada
+            - text: injuria
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'What does “No te me pongas así: solo fue una riña.” mean?'
+          options:
+            - text: 'Please do not be like that with me: it was only a quarrel.'
+            - text: You are not on my side in the quarrel.
+            - text: Do not put me in a quarrel.
+            - text: I did not start the quarrel, you did.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A pause in a war is a…
+          options:
+            - text: cólera
+            - text: disputa
+            - text: recelo
+            - text: tregua
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone who betrays his friends is a…
+          options:
+            - text: traidor
+            - text: tutor
+            - text: testigo
+            - text: cenizo
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He had no scruples. (use escrúpulo)
+          before: 'No tenía '
+          after: .
+          accept:
+            - text: escrúpulos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She reproached me for my lack of interest. (use reprochar)
+          before: 'Me '
+          after: ' mi desinterés.'
+          accept:
+            - text: reprochó
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do not hurt yourself on me. (to a friend; use lastimarse)
+          before: 'No te '
+          after: ' lastimes.'
+          accept:
+            - text: me
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The enmity between the two families is old. (use la enemistad, antiguo)
+          answer:
+            text: La enemistad entre las dos familias es antigua.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: enemistad
+                base: enemistad
+                reading: enemistad
+                item: es:word:enemistad
+              - surface: entre
+                base: entre
+                reading: entre
+                item: es:word:entre
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: familias
+                base: familia
+                reading: familias
+                item: es:word:familia
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: antigua
+                base: antiguo
+                reading: antigua
+                item: es:word:antiguo
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'His words were humiliating. (use la palabra, ser: preterite,
+            humillante)'
+          answer:
+            text: Sus palabras fueron humillantes.
+            tiles:
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: palabras
+                base: palabra
+                reading: palabras
+                item: es:word:palabra
+              - surface: fueron
+                base: ser
+                reading: fueron
+                item: es:word:ser
+              - surface: humillantes
+                base: humillante
+                reading: humillantes
+                item: es:word:humillante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arrepentimiento
+              match: regret
+              item: es:word:arrepentimiento
+            - term: perplejo
+              match: perplexed
+              item: es:word:perplejo
+            - term: deseoso
+              match: desirous
+              item: es:word:deseoso
+            - term: expectación
+              match: expectation
+              item: es:word:expectación
+            - term: pesimismo
+              match: pessimism
+              item: es:word:pesimismo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: envidiable
+              match: enviable
+              item: es:word:envidiable
+            - term: excitación
+              match: excitement
+              item: es:word:excitación
+            - term: predisposición
+              match: predisposition
+              item: es:word:predisposición
+            - term: anormal
+              match: abnormal
+              item: es:word:anormal
+            - term: espontaneidad
+              match: spontaneity
+              item: es:word:espontaneidad
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ferviente
+              match: fervent
+              item: es:word:ferviente
+            - term: inquietar
+              match: to worry
+              item: es:word:inquietar
+            - term: aterrar
+              match: to terrify
+              item: es:word:aterrar
+            - term: ostentar
+              match: to hold
+              item: es:word:ostentar
+            - term: complacer
+              match: to please
+              item: es:word:complacer
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: poseído
+              match: possessed
+              item: es:word:poseído
+            - term: odioso
+              match: hateful
+              item: es:word:odioso
+            - term: irritante
+              match: irritating
+              item: es:word:irritante
+            - term: irrespetuoso
+              match: disrespectful
+              item: es:word:irrespetuoso
+            - term: piedad
+              match: pity
+              item: es:word:piedad
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: súplica
+              match: plea
+              item: es:word:súplica
+            - term: seducción
+              match: seduction
+              item: es:word:seducción
+            - term: ingenioso
+              match: ingenious
+              item: es:word:ingenioso
+            - term: expresivo
+              match: expressive
+              item: es:word:expresivo
+            - term: inimaginable
+              match: unimaginable
+              item: es:word:inimaginable

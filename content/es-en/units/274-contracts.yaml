@@ -1,0 +1,943 @@
+# C2 unit 274. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:contracts
+section: es-en:c2-3
+title: The small print
+status: published
+lessons:
+  - key: es-en:c2:contracts:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:estipular
+      - es:word:contractual
+      - es:word:vinculante
+      - es:word:cesión
+      - es:word:aval
+      - es:word:avalar
+      - es:word:honorario
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: insular
+              match: insular
+              item: es:word:insular
+            - term: alberca
+              match: swimming pool
+              item: es:word:alberca
+            - term: dique
+              match: dike
+              item: es:word:dique
+            - term: crecida
+              match: flood
+              item: es:word:crecida
+            - term: atrio
+              match: atrium
+              item: es:word:atrio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estéril
+              match: sterile
+              item: es:word:estéril
+            - term: aproximación
+              match: approximation
+              item: es:word:aproximación
+            - term: insular
+              match: insular
+              item: es:word:insular
+            - term: alberca
+              match: swimming pool
+              item: es:word:alberca
+            - term: dique
+              match: dike
+              item: es:word:dique
+  - key: es-en:c2:contracts:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:inhabilitar
+      - es:word:incumplir
+      - es:word:incompatibilidad
+      - es:word:vigencia
+      - es:word:revocar
+      - es:word:suscripción
+      - es:word:copyright
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cúpula
+              match: dome
+              item: es:word:cúpula
+            - term: vacacional
+              match: vacation
+              item: es:word:vacacional
+            - term: vivencia
+              match: experience
+              item: es:word:vivencia
+            - term: víveres
+              match: provisions
+              item: es:word:víveres
+            - term: espino
+              match: hawthorn
+              item: es:word:espino
+  - key: es-en:c2:contracts:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:titularidad
+      - es:word:patente
+      - es:word:patentar
+      - es:word:adjudicación
+      - es:word:expropiación
+      - es:word:expensas
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: veta
+              match: vein
+              item: es:word:veta
+            - term: presenciar
+              match: to witness
+              item: es:word:presenciar
+            - term: marea
+              match: tide
+              item: es:word:marea
+            - term: accidentado
+              match: rugged
+              item: es:word:accidentado
+            - term: divisar
+              match: to make out
+              item: es:word:divisar
+  - key: es-en:c2:contracts:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:resguardo
+      - es:word:regir
+      - es:word:ordenanza
+      - es:word:supuesto
+      - es:word:lícito
+      - es:word:adscribir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cazadora
+              match: jacket
+              item: es:word:cazadora
+            - term: aventurar
+              match: to venture
+              item: es:word:aventurar
+            - term: traspasar
+              match: to transfer
+              item: es:word:traspasar
+            - term: traspaso
+              match: transfer
+              item: es:word:traspaso
+            - term: volcar
+              match: to knock over
+              item: es:word:volcar
+  - key: es-en:c2:contracts:prepositional-phrases-c2
+    type: grammar
+    title: 'En aras de, a tenor de, en virtud de: formal prepositions'
+    status: published
+    items:
+      - es:grammar:prepositional-phrases-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “by virtue of this contract”?
+          options:
+            - text: en la virtud de este contrato
+            - text: por virtudes este contrato
+            - text: en virtud de este contrato
+            - text: en virtud a de este contrato
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “for the sake of peace”?
+          options:
+            - text: en aras la paz
+            - text: a las aras por la paz
+            - text: en aras de la paz
+            - text: en aras que la paz
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “at the company's expense”?
+          options:
+            - text: en expensas de la empresa
+            - text: a expensas de la empresa
+            - text: a expensa la empresa
+            - text: por expensas a la empresa
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “in the light of the data”?
+          options:
+            - text: a la luz de los datos
+            - text: en la luz de los datos
+            - text: a luz los datos
+            - text: con la luz a los datos
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Vivían al margen de la ley.” mean?
+          options:
+            - text: They lived outside the law.
+            - text: They lived near a court.
+            - text: They wrote on the edge of the law.
+            - text: They lived by the law.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se revocó a instancias de la fiscalía.” mean?
+          options:
+            - text: The prosecution revoked it in some instances.
+            - text: It was revoked at the request of the prosecution.
+            - text: It was revoked in spite of the prosecution.
+            - text: The prosecution was revoked.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ahorran en detrimento de la calidad.” mean?
+          options:
+            - text: They save so that quality improves.
+            - text: Quality helps them save.
+            - text: They save, and quality suffers.
+            - text: They save in order to have better quality.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which noun goes well with “en aras de”?
+          options:
+            - text: la justicia
+            - text: un café
+            - text: los zapatos
+            - text: mi primo
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “en materia ___ patentes” Which word fits?
+          options:
+            - text: a
+            - text: por
+            - text: de
+            - text: con
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “con arreglo ___ la ley” Which word fits?
+          options:
+            - text: de
+            - text: en
+            - text: a
+            - text: con
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: By virtue of the law, you have that right. (polite; use virtud)
+          before: 'En '
+          after: ' de la ley, usted tiene ese derecho.'
+          accept:
+            - text: virtud
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For the sake of transparency, they published it. (use aras)
+          before: 'En '
+          after: ' de la transparencia, lo publicaron.'
+          accept:
+            - text: aras
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As regards the fees, there is no agreement. (use tocante)
+          before: 'En lo '
+          after: ' a los honorarios, no hay acuerdo.'
+          accept:
+            - text: tocante
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Judging by what was stipulated, he must pay. (use tenor)
+          before: 'A '
+          after: ' de lo estipulado, debe pagar.'
+          accept:
+            - text: tenor
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: At the request of the client, they canceled it. (use petición)
+          before: 'A '
+          after: ' del cliente, lo cancelaron.'
+          accept:
+            - text: petición
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She lives at her parents' expense. (use expensas)
+          before: 'Vive a '
+          after: ' de sus padres.'
+          accept:
+            - text: expensas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'They acted in accordance with the rules. (use actuar, con arreglo a, la
+            norma: plural)'
+          answer:
+            text: Actuaron con arreglo a las normas.
+            tiles:
+              - surface: actuaron
+                base: actuar
+                reading: actuaron
+                item: es:word:actuar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: arreglo
+                base: arreglo
+                reading: arreglo
+                item: es:word:arreglo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: normas
+                base: norma
+                reading: normas
+                item: es:word:norma
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He is an expert in matters of copyright. (use en materia de, copyright)
+          answer:
+            text: Es experto en materia de copyright.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: experto
+                base: experto
+                reading: experto
+                item: es:word:experto
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: materia
+                base: materia
+                reading: materia
+                item: es:word:materia
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: copyright
+                base: copyright
+                reading: copyright
+                item: es:word:copyright
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In view of the results, we will revoke the contract. (use en vista de,
+            revocar)
+          answer:
+            text: En vista de los resultados, revocaremos el contrato.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: vista
+                base: vista
+                reading: vista
+                item: es:word:vista
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: resultados
+                base: resultado
+                reading: resultados
+                item: es:word:resultado
+              - surface: revocaremos
+                base: revocar
+                reading: revocaremos
+                item: es:word:revocar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: contrato
+                base: contrato
+                reading: contrato
+                item: es:word:contrato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He sacrificed everything for the sake of freedom. (use sacrificar, lo…
+            todo, en aras de)
+          answer:
+            text: Lo sacrificó todo en aras de la libertad.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: sacrificó
+                base: sacrificar
+                reading: sacrificó
+                item: es:word:sacrificar
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: aras
+                base: ara
+                reading: aras
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: libertad
+                base: libertad
+                reading: libertad
+                item: es:word:libertad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'The company works outside the rules. (use al margen de, la norma:
+            plural)'
+          answer:
+            text: La empresa trabaja al margen de las normas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: empresa
+                base: empresa
+                reading: empresa
+                item: es:word:empresa
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: margen
+                base: margen
+                reading: margen
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: normas
+                base: norma
+                reading: normas
+                item: es:word:norma
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: In the light of the facts, he is innocent. (use a la luz de, el hecho,
+            inocente)
+          answer:
+            text: A la luz de los hechos, es inocente.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: hechos
+                base: hecho
+                reading: hechos
+                item: es:word:hecho
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: inocente
+                base: inocente
+                reading: inocente
+                item: es:word:inocente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: It was done at the request of the judge. (a woman; use hacerse, a
+            instancias de)
+          answer:
+            text: Se hizo a instancias de la jueza.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: hizo
+                base: hacer
+                reading: hizo
+                item: es:word:hacer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: instancias
+                base: instancia
+                reading: instancias
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: jueza
+                base: juez
+                reading: jueza
+                item: es:word:juez
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+  - key: es-en:c2:contracts:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:contracts:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You invented a machine, and only you may sell it.
+            You have a…”?
+          options:
+            - text: cesión
+            - text: ordenanza
+            - text: patente
+            - text: suscripción
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “En virtud de esta cláusula, el aval sigue vigente.” mean?
+          options:
+            - text: Under this clause, the guarantee is still in force.
+            - text: This clause revokes the guarantee.
+            - text: The guarantee is a virtue of the contract.
+            - text: The clause has no guarantee.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A contract that you must obey is…
+          options:
+            - text: lícito
+            - text: adscrito
+            - text: revocado
+            - text: vinculante
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To do less than the contract says is to… it.
+          options:
+            - text: incumplir
+            - text: estipular
+            - text: avalar
+            - text: regir
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The contract stipulates the fees. (use honorario)
+          before: 'El contrato estipula los '
+          after: .
+          accept:
+            - text: honorarios
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For the sake of clarity, keep the receipt. (polite; use aras)
+          before: 'En '
+          after: ' de la claridad, guarde el resguardo.'
+          accept:
+            - text: aras
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The judge revoked the license. (a man; use revocar)
+          before: 'El juez '
+          after: ' la licencia.'
+          accept:
+            - text: revocó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The magazine subscription is expensive. (use la suscripción a, la
+            revista)
+          answer:
+            text: La suscripción a la revista es cara.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: suscripción
+                base: suscripción
+                reading: suscripción
+                item: es:word:suscripción
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: revista
+                base: revista
+                reading: revista
+                item: es:word:revista
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cara
+                base: caro
+                reading: cara
+                item: es:word:caro
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: caro
+              base: caro
+              reading: caro
+              item: es:word:caro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The ordinance is no longer in force. (use la ordenanza, ya no, estar
+            vigente)
+          answer:
+            text: La ordenanza ya no está vigente.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ordenanza
+                base: ordenanza
+                reading: ordenanza
+                item: es:word:ordenanza
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: vigente
+                base: vigente
+                reading: vigente
+                item: es:word:vigente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fiscalía
+              match: prosecutor's office
+              item: es:word:fiscalía
+            - term: letrado
+              match: lawyer
+              item: es:word:letrado
+            - term: alegato
+              match: plea
+              item: es:word:alegato
+            - term: alegar
+              match: to claim
+              item: es:word:alegar
+            - term: absolver
+              match: to acquit
+              item: es:word:absolver
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enjuiciar
+              match: to put on trial
+              item: es:word:enjuiciar
+            - term: sentenciar
+              match: to sentence
+              item: es:word:sentenciar
+            - term: arrestar
+              match: to arrest
+              item: es:word:arrestar
+            - term: encarcelar
+              match: to imprison
+              item: es:word:encarcelar
+            - term: privación
+              match: deprivation
+              item: es:word:privación
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reo
+              match: convict
+              item: es:word:reo
+            - term: infracción
+              match: offense
+              item: es:word:infracción
+            - term: infringir
+              match: to break
+              item: es:word:infringir
+            - term: testificar
+              match: to testify
+              item: es:word:testificar
+            - term: perito
+              match: expert
+              item: es:word:perito
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: procesal
+              match: procedural
+              item: es:word:procesal
+            - term: coacción
+              match: coercion
+              item: es:word:coacción
+            - term: delictivo
+              match: criminal
+              item: es:word:delictivo
+            - term: agravante
+              match: aggravating factor
+              item: es:word:agravante
+            - term: inocencia
+              match: innocence
+              item: es:word:inocencia
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: indagar
+              match: to investigate
+              item: es:word:indagar
+            - term: indagación
+              match: investigation
+              item: es:word:indagación
+            - term: interrogar
+              match: to interrogate
+              item: es:word:interrogar
+            - term: interrogante
+              match: question
+              item: es:word:interrogante
+            - term: acusado
+              match: defendant
+              item: es:word:acusado

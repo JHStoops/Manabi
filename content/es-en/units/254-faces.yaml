@@ -1,0 +1,844 @@
+# C2 unit 254. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:faces
+section: es-en:c2-1
+title: A face in the crowd
+status: published
+lessons:
+  - key: es-en:c2:faces:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:párpado
+      - es:word:pupila
+      - es:word:tez
+      - es:word:nuca
+      - es:word:muslo
+      - es:word:glúteo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acera
+              match: sidewalk
+              item: es:word:acera
+            - term: cuesta
+              match: slope
+              item: es:word:cuesta
+            - term: ribera
+              match: bank
+              item: es:word:ribera
+            - term: arreglo
+              match: repair
+              item: es:word:arreglo
+            - term: vial
+              match: road
+              item: es:word:vial
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: socialización
+              match: socialization
+              item: es:word:socialización
+            - term: privilegio
+              match: privilege
+              item: es:word:privilegio
+            - term: estatus
+              match: status
+              item: es:word:estatus
+            - term: estabilidad
+              match: stability
+              item: es:word:estabilidad
+            - term: mayoritario
+              match: majority
+              item: es:word:mayoritario
+  - key: es-en:c2:faces:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:costado
+      - es:word:costilla
+      - es:word:moño
+      - es:word:rizo
+      - es:word:lacio
+      - es:word:escote
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: valla
+              match: fence
+              item: es:word:valla
+            - term: mostrador
+              match: counter
+              item: es:word:mostrador
+            - term: vigilancia
+              match: surveillance
+              item: es:word:vigilancia
+            - term: asequible
+              match: affordable
+              item: es:word:asequible
+            - term: aspirador
+              match: vacuum cleaner
+              item: es:word:aspirador
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: proximidad
+              match: proximity
+              item: es:word:proximidad
+            - term: partícipe
+              match: participant
+              item: es:word:partícipe
+            - term: interacción
+              match: interaction
+              item: es:word:interacción
+            - term: empotrar
+              match: to embed
+              item: es:word:empotrar
+            - term: acera
+              match: sidewalk
+              item: es:word:acera
+  - key: es-en:c2:faces:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cana
+      - es:word:chato
+      - es:word:silueta
+      - es:word:talante
+      - es:word:talle
+      - es:word:porte
+      - es:word:parecido
+      - es:word:apuesto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ventilador
+              match: fan
+              item: es:word:ventilador
+            - term: escaso
+              match: scarce
+              item: es:word:escaso
+            - term: huésped
+              match: guest
+              item: es:word:huésped
+            - term: convidar
+              match: to invite
+              item: es:word:convidar
+            - term: reencontrar
+              match: to meet again
+              item: es:word:reencontrar
+  - key: es-en:c2:faces:ser-estar-c2
+    type: grammar
+    title: 'Está que trina, es de admirar: fixed uses of ser and estar'
+    status: published
+    items:
+      - es:grammar:ser-estar-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She's hopping mad.”?
+          options:
+            - text: Está que trina.
+            - text: Es que trina.
+            - text: Está trinar.
+            - text: Es de trinar que.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It was to be expected.”?
+          options:
+            - text: Era de esperar.
+            - text: Estaba de esperar.
+            - text: Era para esperado.
+            - text: Era que esperar.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It's not such a big deal.”?
+          options:
+            - text: No es para tanto.
+            - text: No está para tanto.
+            - text: No es de tanto.
+            - text: No es por tanto que.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He's the kind who never laughs.”?
+          options:
+            - text: Está de los que nunca se ríen.
+            - text: Es del que nunca se ríen.
+            - text: Es de los que nunca se ríen.
+            - text: Es de quien nunca ríense.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No estoy para bromas.” mean?
+          options:
+            - text: I am not here to be laughed at.
+            - text: I do not understand jokes.
+            - text: I am not the one who tells jokes.
+            - text: I am in no mood for jokes.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Qué fue de aquel chico tan apuesto?” mean?
+          options:
+            - text: What became of that handsome boy?
+            - text: What did that handsome boy do wrong?
+            - text: Whose was that handsome boy?
+            - text: What was that handsome boy like?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “La discusión está que arde.” mean?
+          options:
+            - text: They argue about the fire.
+            - text: The argument is red-hot.
+            - text: The argument has burned out.
+            - text: They are arguing about what is burning.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es de suponer que ya ___.” (she knows) Which one fits?
+          options:
+            - text: lo sabiendo
+            - text: saberlo
+            - text: la supiera sido
+            - text: lo sabe
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Estoy ___ irme.” (half inclined) Which word fits?
+          options:
+            - text: de
+            - text: en
+            - text: por
+            - text: con
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Es ___ llorar.” (enough to make you cry) Which word fits?
+          options:
+            - text: por
+            - text: para
+            - text: que
+            - text: en
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Her courage is to be admired. (use admirar)
+          before: 'Su valor es '
+          after: ' admirar.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Your father can hardly stand. (to a friend; use caerse)
+          before: 'Tu padre está que se '
+          after: .
+          accept:
+            - text: cae
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am one of those who get up early. (use madrugar)
+          before: 'Soy de los que '
+          after: .
+          accept:
+            - text: madrugan
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What will become of us? (use ser)
+          before: '¿Qué '
+          after: ' de nosotros?'
+          accept:
+            - text: será
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: That was enough to make you laugh. (use reírse)
+          before: 'Eso era '
+          after: ' reírse.'
+          accept:
+            - text: para
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The profile is, presumably, hers. (use suponer)
+          before: 'La silueta es, es de '
+          after: ', la suya.'
+          accept:
+            - text: suponer
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandfather is in no mood for parties. (use fiesta)
+          answer:
+            text: Mi abuelo no está para fiestas.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: fiestas
+                base: fiesta
+                reading: fiestas
+                item: es:word:fiesta
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It was to be expected that she would cry. (use llorar, -ra)
+          answer:
+            text: Era de esperar que llorara.
+            tiles:
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: esperar
+                base: esperar
+                reading: esperar
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: llorara
+                base: llorar
+                reading: llorara
+                item: es:word:llorar
+          distractors:
+            - surface: estaba
+              base: estar
+              reading: estaba
+              item: es:word:estar
+            - surface: lloró
+              base: llorar
+              reading: lloró
+              item: es:word:llorar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is not such a big deal. (use tanto)
+          answer:
+            text: No es para tanto.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The boss is hopping mad. (a woman; use trinar)
+          answer:
+            text: La jefa está que trina.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: jefa
+                base: jefe
+                reading: jefa
+                item: es:word:jefe
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: trina
+                base: trinar
+                reading: trina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She is one of those who never forget a face. (use olvidar)
+          answer:
+            text: Es de las que nunca olvidan una cara.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: olvidan
+                base: olvidar
+                reading: olvidan
+                item: es:word:olvidar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cara
+                base: cara
+                reading: cara
+                item: es:word:cara
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'What became of your sister? (to a friend; use ser: preterite)'
+          answer:
+            text: ¿Qué fue de tu hermana?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: His talent is to be envied. (use el talento, envidiar)
+          answer:
+            text: Su talento es de envidiar.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: talento
+                base: talento
+                reading: talento
+                item: es:word:talento
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: envidiar
+                base: envidiar
+                reading: envidiar
+                item: es:word:envidiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:c2:faces:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:faces:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The small round center of your eye is the…”?
+          options:
+            - text: nuca
+            - text: pupila
+            - text: costilla
+            - text: cana
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'What does “Mi tía está que trina: le salió una cana.” mean?'
+          options:
+            - text: My aunt sings when she combs her white hair.
+            - text: 'My aunt is furious: she has found a white hair.'
+            - text: My aunt is happy to have white hair.
+            - text: My aunt has cut off her white hair.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Hair that is not curly is…
+          options:
+            - text: chato
+            - text: apuesto
+            - text: rizo
+            - text: lacio
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The back of your neck is the…
+          options:
+            - text: tez
+            - text: sien
+            - text: muslo
+            - text: nuca
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The likeness between the brothers is to be noted. (use parecido)
+          before: 'El '
+          after: ' entre los hermanos es de notar.'
+          accept:
+            - text: parecido
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He has a broken rib. (use costilla)
+          before: 'Tiene una '
+          after: ' rota.'
+          accept:
+            - text: costilla
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She wears her hair in a bun. (use moño)
+          before: 'Lleva un '
+          after: .
+          accept:
+            - text: moño
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: His eyelids closed. (use cerrarse, párpado)
+          answer:
+            text: Se le cerraron los párpados.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: cerraron
+                base: cerrar
+                reading: cerraron
+                item: es:word:cerrar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: párpados
+                base: párpado
+                reading: párpados
+                item: es:word:párpado
+          distractors:
+            - surface: sus
+              base: su
+              reading: sus
+              item: es:word:su
+            - surface: cerró
+              base: cerrar
+              reading: cerró
+              item: es:word:cerrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The dress has a very low neckline. (use el escote, muy bajo)
+          answer:
+            text: El vestido tiene un escote muy bajo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vestido
+                base: vestido
+                reading: vestido
+                item: es:word:vestido
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: escote
+                base: escote
+                reading: escote
+                item: es:word:escote
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bajo
+                base: bajo
+                reading: bajo
+                item: es:word:bajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: proseguir
+              match: to continue
+              item: es:word:proseguir
+            - term: ausente
+              match: absent
+              item: es:word:ausente
+            - term: satisfactorio
+              match: satisfactory
+              item: es:word:satisfactorio
+            - term: generosidad
+              match: generosity
+              item: es:word:generosidad
+            - term: enérgico
+              match: energetic
+              item: es:word:enérgico
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: severo
+              match: severe
+              item: es:word:severo
+            - term: espía
+              match: spy
+              item: es:word:espía
+            - term: idear
+              match: to devise
+              item: es:word:idear
+            - term: respetable
+              match: respectable
+              item: es:word:respetable
+            - term: dominante
+              match: dominant
+              item: es:word:dominante
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: escandaloso
+              match: scandalous
+              item: es:word:escandaloso
+            - term: áspero
+              match: rough
+              item: es:word:áspero
+            - term: plácido
+              match: placid
+              item: es:word:plácido
+            - term: puñado
+              match: handful
+              item: es:word:puñado
+            - term: radicar
+              match: to lie in
+              item: es:word:radicar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: expulsión
+              match: expulsion
+              item: es:word:expulsión
+            - term: transparencia
+              match: transparency
+              item: es:word:transparencia
+            - term: preservar
+              match: to preserve
+              item: es:word:preservar
+            - term: sexualidad
+              match: sexuality
+              item: es:word:sexualidad
+            - term: rascar
+              match: to scratch
+              item: es:word:rascar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enloquecer
+              match: to drive crazy
+              item: es:word:enloquecer
+            - term: empinar
+              match: to raise
+              item: es:word:empinar
+            - term: bombín
+              match: bowler hat
+              item: es:word:bombín
+            - term: franja
+              match: strip
+              item: es:word:franja
+            - term: franquista
+              match: Francoist
+              item: es:word:franquista
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: donante
+              match: donor
+              item: es:word:donante
+            - term: reproductivo
+              match: reproductive
+              item: es:word:reproductivo
+            - term: fracasar
+              match: to fail
+              item: es:word:fracasar
+            - term: alimenticio
+              match: food
+              item: es:word:alimenticio
+            - term: queja
+              match: complaint
+              item: es:word:queja

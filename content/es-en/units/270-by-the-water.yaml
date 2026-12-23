@@ -1,0 +1,886 @@
+# C2 unit 270. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:by-the-water
+section: es-en:c2-2
+title: By the water
+status: published
+lessons:
+  - key: es-en:c2:by-the-water:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:oleaje
+      - es:word:litoral
+      - es:word:brisa
+      - es:word:neblina
+      - es:word:cascada
+      - es:word:estanque
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: albañil
+              match: bricklayer
+              item: es:word:albañil
+            - term: hormigón
+              match: concrete
+              item: es:word:hormigón
+            - term: cimiento
+              match: foundation
+              item: es:word:cimiento
+            - term: edificación
+              match: building
+              item: es:word:edificación
+            - term: edificar
+              match: to build
+              item: es:word:edificar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hondo
+              match: deep
+              item: es:word:hondo
+            - term: solidez
+              match: solidity
+              item: es:word:solidez
+            - term: dureza
+              match: hardness
+              item: es:word:dureza
+            - term: grosor
+              match: thickness
+              item: es:word:grosor
+            - term: anchura
+              match: width
+              item: es:word:anchura
+  - key: es-en:c2:by-the-water:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:foso
+      - es:word:riachuelo
+      - es:word:cauce
+      - es:word:barranca
+      - es:word:ultramar
+      - es:word:navío
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: carpintero
+              match: carpenter
+              item: es:word:carpintero
+            - term: carpintería
+              match: carpentry
+              item: es:word:carpintería
+            - term: plomo
+              match: lead
+              item: es:word:plomo
+            - term: latón
+              match: brass
+              item: es:word:latón
+            - term: lámina
+              match: sheet
+              item: es:word:lámina
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diámetro
+              match: diameter
+              item: es:word:diámetro
+            - term: forrar
+              match: to line
+              item: es:word:forrar
+            - term: soltura
+              match: fluency
+              item: es:word:soltura
+            - term: albañil
+              match: bricklayer
+              item: es:word:albañil
+            - term: hormigón
+              match: concrete
+              item: es:word:hormigón
+  - key: es-en:c2:by-the-water:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:anguila
+      - es:word:cisne
+      - es:word:avestruz
+      - es:word:rinoceronte
+      - es:word:cuervo
+      - es:word:cigüeña
+      - es:word:ruiseñor
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: molde
+              match: mold
+              item: es:word:molde
+            - term: remate
+              match: auction
+              item: es:word:remate
+            - term: derrumbar
+              match: to demolish
+              item: es:word:derrumbar
+            - term: derrumbe
+              match: collapse
+              item: es:word:derrumbe
+            - term: desplomar
+              match: to collapse
+              item: es:word:desplomar
+  - key: es-en:c2:by-the-water:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:medusa
+      - es:word:oruga
+      - es:word:avispa
+      - es:word:víbora
+      - es:word:colmena
+      - es:word:larva
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desplome
+              match: collapse
+              item: es:word:desplome
+            - term: grieta
+              match: crack
+              item: es:word:grieta
+            - term: fisura
+              match: fissure
+              item: es:word:fisura
+            - term: rotura
+              match: breakage
+              item: es:word:rotura
+            - term: hoyo
+              match: hole
+              item: es:word:hoyo
+  - key: es-en:c2:by-the-water:relative-adverb-c2
+    type: grammar
+    title: 'De donde, por donde, allá donde: where, with a preposition'
+    status: published
+    items:
+      - es:grammar:relative-adverb-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the village I come from”?
+          options:
+            - text: el pueblo donde vengo de
+            - text: el pueblo de donde vengo
+            - text: el pueblo que vengo de
+            - text: el pueblo cual vengo
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the place we're going to”?
+          options:
+            - text: el lugar donde vamos a
+            - text: el lugar adonde vamos
+            - text: el lugar que vamos a
+            - text: el lugar en donde vamos de
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As far as I know, nobody has seen the swans.”?
+          options:
+            - text: Hasta donde yo sé, nadie ha visto los cisnes.
+            - text: Tan lejos como sé, nadie ha visto los cisnes.
+            - text: Hasta donde yo sepa que, nadie ha visto los cisnes.
+            - text: Por donde sé hasta, nadie ha visto los cisnes.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the shore we were walking along”?
+          options:
+            - text: la orilla donde caminábamos por
+            - text: la orilla que caminábamos por
+            - text: la orilla cuando caminábamos
+            - text: la orilla por donde caminábamos
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Allá donde vayas, te seguiré.” mean?
+          options:
+            - text: I followed you to where you went.
+            - text: You go there, and I will go home.
+            - text: Wherever you go, I will follow you.
+            - text: I will follow you if you go away.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Comimos donde mi tía.” mean?
+          options:
+            - text: We ate where my aunt was born.
+            - text: My aunt ate with us.
+            - text: We ate at my aunt's.
+            - text: We asked my aunt where to eat.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No hay huellas, de donde se deduce que no pasó nadie.” mean?
+          options:
+            - text: There are no footprints where nobody has come from.
+            - text: Nobody knows where the footprints come from.
+            - text: There are no footprints, so it follows that nobody came by.
+            - text: Nobody came by because there were footprints.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “cuando la guerra” means…
+          options:
+            - text: whenever there is war
+            - text: when will the war be?
+            - text: since the war
+            - text: at the time of the war
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿___ vas?” Which one is right in a question?
+          options:
+            - text: Adonde
+            - text: Donde que
+            - text: A donde que
+            - text: Adónde
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Iré allá donde me ___.” (they send me, not known) Which form fits?
+          options:
+            - text: mandan a
+            - text: manden
+            - text: mandarán
+            - text: mandaron
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The bridge that we passed under is Roman. (use debajo)
+          before: 'El puente por '
+          after: ' del que pasamos es romano.'
+          accept:
+            - text: debajo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is the window that the thief came in through.
+          before: 'Esta es la ventana '
+          after: ' donde entró el ladrón.'
+          accept:
+            - text: por
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not know where that smell comes from.
+          before: 'No sé de '
+          after: ' viene ese olor.'
+          accept:
+            - text: dónde
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The city that they were heading towards was far away. (use hacia)
+          before: 'La ciudad '
+          after: ' donde iban estaba lejos.'
+          accept:
+            - text: hacia
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: As far as I remember, there was a waterfall here. (use recordar)
+          before: ''
+          after: ' donde recuerdo, aquí había una cascada.'
+          accept:
+            - text: Hasta
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Where there is smoke, there is fire.
+          before: ''
+          after: ' hay humo, hay fuego.'
+          accept:
+            - text: Donde
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The country where he comes from has no coast. (use el país, venir,
+            costa)
+          answer:
+            text: El país de donde viene no tiene costa.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: viene
+                base: venir
+                reading: viene
+                item: es:word:venir
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: costa
+                base: costa
+                reading: costa
+                item: es:word:costa
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'Wherever I go, I hear the breeze. (a fact; use allá, ir: present, oír,
+            la brisa)'
+          answer:
+            text: Allá donde voy, oigo la brisa.
+            tiles:
+              - surface: allá
+                base: allá
+                reading: allá
+                item: es:word:allá
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: oigo
+                base: oír
+                reading: oigo
+                item: es:word:oír
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: brisa
+                base: brisa
+                reading: brisa
+                item: es:word:brisa
+          distractors:
+            - surface: adonde
+              base: adonde
+              reading: adonde
+              item: es:word:adonde
+            - surface: vaya
+              base: ir
+              reading: vaya
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'This is the path that we came by. (use el camino, venir: preterite)'
+          answer:
+            text: Este es el camino por donde vinimos.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: camino
+                base: camino
+                reading: camino
+                item: es:word:camino
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: vinimos
+                base: venir
+                reading: vinimos
+                item: es:word:venir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She lives by the church. (use donde + noun)
+          answer:
+            text: Vive donde la iglesia.
+            tiles:
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: iglesia
+                base: iglesia
+                reading: iglesia
+                item: es:word:iglesia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I will go as far as you go. (to a friend; use llegar, hasta donde,
+            subjunctive)
+          answer:
+            text: Llegaré hasta donde llegues.
+            tiles:
+              - surface: llegaré
+                base: llegar
+                reading: llegaré
+                item: es:word:llegar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: llegues
+                base: llegar
+                reading: llegues
+                item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The river where we used to swim is dry. (use en donde, nadar, estar)
+          answer:
+            text: El río en donde nadábamos está seco.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: río
+                base: río
+                reading: río
+                item: es:word:río
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: nadábamos
+                base: nadar
+                reading: nadábamos
+                item: es:word:nadar
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: seco
+                base: seco
+                reading: seco
+                item: es:word:seco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'Plant it where there is sun. (to a friend; use plantar, lo, haber:
+            subjunctive)'
+          answer:
+            text: Plántalo donde haya sol.
+            tiles:
+              - surface: plántalo
+                base: plantar
+                reading: plántalo
+                item: es:word:plantar
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c2:by-the-water:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:by-the-water:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Bees live in a…”?
+          options:
+            - text: medusa
+            - text: larva
+            - text: colmena
+            - text: cascada
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El riachuelo por donde pasaban las anguilas está seco.” mean?
+          options:
+            - text: The eels dried up the stream.
+            - text: The stream the eels used to pass through is dry.
+            - text: The eels pass by the dry stream.
+            - text: The stream passed where the eels were.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A big white bird with a long neck that swims is a…
+          options:
+            - text: cuervo
+            - text: ruiseñor
+            - text: cisne
+            - text: avestruz
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The deep ditch around a castle is its…
+          options:
+            - text: foso
+            - text: cauce
+            - text: oleaje
+            - text: litoral
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The fog hid the coast. (use neblina)
+          before: 'La '
+          after: ' ocultaba el litoral.'
+          accept:
+            - text: neblina
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The viper bit him in the leg. (use víbora)
+          before: 'La '
+          after: ' lo mordió en la pierna.'
+          accept:
+            - text: víbora
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As far as I know, the caterpillar turns into a butterfly. (use donde)
+          before: 'Hasta '
+          after: ' sé, la oruga se convierte en mariposa.'
+          accept:
+            - text: donde
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Jellyfish have no brain. (use medusa, cerebro)
+          answer:
+            text: Las medusas no tienen cerebro.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: medusas
+                base: medusa
+                reading: medusas
+                item: es:word:medusa
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: cerebro
+                base: cerebro
+                reading: cerebro
+                item: es:word:cerebro
+          distractors:
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The stork builds its nest in the tower. (use la cigüeña, hacer, nido)
+          answer:
+            text: La cigüeña hace su nido en la torre.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cigüeña
+                base: cigüeña
+                reading: cigüeña
+                item: es:word:cigüeña
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: nido
+                base: nido
+                reading: nido
+                item: es:word:nido
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: torre
+                base: torre
+                reading: torre
+                item: es:word:torre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 0
+              - 7
+              - 2
+              - 3
+              - 4
+              - 6
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: insular
+              match: insular
+              item: es:word:insular
+            - term: alberca
+              match: swimming pool
+              item: es:word:alberca
+            - term: dique
+              match: dike
+              item: es:word:dique
+            - term: crecida
+              match: flood
+              item: es:word:crecida
+            - term: atrio
+              match: atrium
+              item: es:word:atrio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cúpula
+              match: dome
+              item: es:word:cúpula
+            - term: vacacional
+              match: vacation
+              item: es:word:vacacional
+            - term: vivencia
+              match: experience
+              item: es:word:vivencia
+            - term: víveres
+              match: provisions
+              item: es:word:víveres
+            - term: espino
+              match: hawthorn
+              item: es:word:espino
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: veta
+              match: vein
+              item: es:word:veta
+            - term: presenciar
+              match: to witness
+              item: es:word:presenciar
+            - term: marea
+              match: tide
+              item: es:word:marea
+            - term: accidentado
+              match: rugged
+              item: es:word:accidentado
+            - term: divisar
+              match: to make out
+              item: es:word:divisar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cazadora
+              match: jacket
+              item: es:word:cazadora
+            - term: aventurar
+              match: to venture
+              item: es:word:aventurar
+            - term: traspasar
+              match: to transfer
+              item: es:word:traspasar
+            - term: traspaso
+              match: transfer
+              item: es:word:traspaso
+            - term: volcar
+              match: to knock over
+              item: es:word:volcar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estéril
+              match: sterile
+              item: es:word:estéril
+            - term: aproximación
+              match: approximation
+              item: es:word:aproximación
+            - term: abono
+              match: season ticket
+              item: es:word:abono
+            - term: abonar
+              match: to pay
+              item: es:word:abonar
+            - term: estiércol
+              match: manure
+              item: es:word:estiércol

@@ -1,0 +1,758 @@
+# C2 unit 307. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:food-critic
+section: es-en:c2-6
+title: The critic at the table
+status: published
+lessons:
+  - key: es-en:c2:food-critic:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:jabonar
+      - es:word:mortero
+      - es:word:tripa
+      - es:word:panza
+      - es:word:ahogado
+      - es:word:sofocar
+      - es:word:horroroso
+      - es:word:adecuado
+      - es:word:fundido
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cinematografía
+              match: cinematography
+              item: es:word:cinematografía
+            - term: rodaje
+              match: filming
+              item: es:word:rodaje
+            - term: televidente
+              match: TV viewer
+              item: es:word:televidente
+            - term: plató
+              match: film set
+              item: es:word:plató
+            - term: casting
+              match: casting
+              item: es:word:casting
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tempo
+              match: tempo
+              item: es:word:tempo
+            - term: conmemorativo
+              match: commemorative
+              item: es:word:conmemorativo
+            - term: entusiasta
+              match: enthusiastic
+              item: es:word:entusiasta
+            - term: floreciente
+              match: blooming
+              item: es:word:floreciente
+            - term: auge
+              match: boom
+              item: es:word:auge
+  - key: es-en:c2:food-critic:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:decepcionante
+      - es:word:confortable
+      - es:word:atraso
+      - es:word:abrumar
+      - es:word:descuidar
+      - es:word:despistado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diapositiva
+              match: slide
+              item: es:word:diapositiva
+            - term: comentarista
+              match: commentator
+              item: es:word:comentarista
+            - term: certamen
+              match: contest
+              item: es:word:certamen
+            - term: promocional
+              match: promotional
+              item: es:word:promocional
+            - term: farsante
+              match: fraud
+              item: es:word:farsante
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: renombre
+              match: renown
+              item: es:word:renombre
+            - term: boga
+              match: vogue
+              item: es:word:boga
+            - term: cinematografía
+              match: cinematography
+              item: es:word:cinematografía
+            - term: rodaje
+              match: filming
+              item: es:word:rodaje
+            - term: televidente
+              match: TV viewer
+              item: es:word:televidente
+  - key: es-en:c2:food-critic:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:distraído
+      - es:word:inofensivo
+      - es:word:recorte
+      - es:word:amargar
+      - es:word:incompetencia
+      - es:word:incompetente
+      - es:word:excremento
+      - es:word:pienso
+      - es:word:panal
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trance
+              match: trance
+              item: es:word:trance
+            - term: ovación
+              match: ovation
+              item: es:word:ovación
+            - term: corear
+              match: to chant
+              item: es:word:corear
+            - term: cantor
+              match: singer
+              item: es:word:cantor
+            - term: soplo
+              match: puff
+              item: es:word:soplo
+  - key: es-en:c2:food-critic:taste-and-smell
+    type: grammar
+    title: 'Sabe a gloria, huele a quemado: describing taste and smell'
+    status: published
+    items:
+      - es:grammar:taste-and-smell
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It smells of burning.”?
+          options:
+            - text: Huele de quemado.
+            - text: Huele a quemado.
+            - text: Huela a quemar.
+            - text: Olé quemado a.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It tastes heavenly.”?
+          options:
+            - text: Sabe la gloria.
+            - text: Sabe a gloria.
+            - text: Sabe de gloria.
+            - text: Sepa a gloria.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I smell a rat. (it seems a lie to me)”?
+          options:
+            - text: Me huelo una rata a.
+            - text: Me huele a mentira.
+            - text: Huelo mentira de mí.
+            - text: Me huele la rata.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It does not taste of anything.”?
+          options:
+            - text: No sabe a nada.
+            - text: No sabe nada.
+            - text: Sabe a nada.
+            - text: No sabe de algo.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “La función me supo a poco.” mean?
+          options:
+            - text: I wanted the show to last longer.
+            - text: I knew little about the show.
+            - text: The show tasted bad.
+            - text: Only a few people knew about the show.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ya me lo olía.” mean?
+          options:
+            - text: I had a feeling about it.
+            - text: I smelled it already.
+            - text: It smelled of me.
+            - text: I am tired of the smell.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Aquí huele a cerrado.” mean?
+          options:
+            - text: They are closed here.
+            - text: The perfume shop is closed.
+            - text: It is stuffy in here.
+            - text: It smells good in here.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “sabe a rayos” =
+          options:
+            - text: it's hot
+            - text: it's awful
+            - text: it's electric
+            - text: it's heavenly
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No creo que ___ a pescado.” (taste) Which form fits?
+          options:
+            - text: sabe
+            - text: sepa
+            - text: saba
+            - text: supiera de
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Food without salt is…
+          options:
+            - text: jugosa
+            - text: sosa
+            - text: crujiente
+            - text: rancia
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The street smells of rain. (use oler)
+          before: 'La calle '
+          after: ' a lluvia.'
+          accept:
+            - text: huele
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We smell of smoke. (use oler)
+          before: ''
+          after: ' a humo.'
+          accept:
+            - text: Olemos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The soup tasted of garlic. (use saber: imperfect)'
+          before: 'La sopa '
+          after: ' a ajo.'
+          accept:
+            - text: sabía
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The bread is crunchy.
+          before: 'El pan está '
+          after: .
+          accept:
+            - text: crujiente
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The meat is just right. (use punto)
+          before: 'La carne está en su '
+          after: .
+          accept:
+            - text: punto
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It has a touch of lemon. (use toque)
+          before: 'Tiene un '
+          after: ' de limón.'
+          accept:
+            - text: toque
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: it (now)
+          word: oler
+          accept:
+            - text: huele
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: they (now)
+          word: oler
+          accept:
+            - text: huelen
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: it (preterite)
+          word: saber
+          accept:
+            - text: supo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This cream smells of honey. (use la crema, la miel)
+          answer:
+            text: Esta crema huele a miel.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: crema
+                base: crema
+                reading: crema
+                item: es:word:crema
+              - surface: huele
+                base: oler
+                reading: huele
+                item: es:word:oler
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: miel
+                base: miel
+                reading: miel
+                item: es:word:miel
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The house smelled of coffee. (use oler: imperfect)'
+          answer:
+            text: La casa olía a café.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: olía
+                base: oler
+                reading: olía
+                item: es:word:oler
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The dessert is soft on the palate. (use el postre, ser suave, el
+            paladar)
+          answer:
+            text: El postre es suave al paladar.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: postre
+                base: postre
+                reading: postre
+                item: es:word:postre
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: suave
+                base: suave
+                reading: suave
+                item: es:word:suave
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: paladar
+                base: paladar
+                reading: paladar
+                item: es:word:paladar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: This wine tastes of wood. (use la madera)
+          answer:
+            text: Este vino sabe a madera.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: vino
+                base: vino
+                reading: vino
+                item: es:word:vino
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: madera
+                base: madera
+                reading: madera
+                item: es:word:madera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Your hands smell of onion. (to a friend; use la cebolla)
+          answer:
+            text: Tus manos huelen a cebolla.
+            tiles:
+              - surface: tus
+                base: tu
+                reading: tus
+                item: es:word:tu
+              - surface: manos
+                base: mano
+                reading: manos
+                item: es:word:mano
+              - surface: huelen
+                base: oler
+                reading: huelen
+                item: es:word:oler
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cebolla
+                base: cebolla
+                reading: cebolla
+                item: es:word:cebolla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:c2:food-critic:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:food-critic:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Bees keep their honey in a…”?
+          options:
+            - text: mortero
+            - text: pienso
+            - text: panal
+            - text: recorte
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El postre estaba bien, pero nos supo a poco.” mean?
+          options:
+            - text: We knew little about the good dessert.
+            - text: The dessert was good, but we wanted more.
+            - text: The dessert was good, but it tasted of nothing.
+            - text: They told us little about the dessert.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A waiter who cannot do the job is…
+          options:
+            - text: incompetente
+            - text: inofensivo
+            - text: confortable
+            - text: fundido
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something worse than you had hoped is…
+          options:
+            - text: adecuado
+            - text: decepcionante
+            - text: inofensivo
+            - text: confortable
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The kitchen smells of melted cheese. (use fundir)
+          before: 'La cocina huele a queso '
+          after: .
+          accept:
+            - text: fundido
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The soup was horrible. (use horroroso)
+          before: 'La sopa estaba '
+          after: .
+          accept:
+            - text: horrorosa
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That comment ruined my dinner: it embittered it. (use amargar:
+            preterite)'
+          before: 'Ese comentario me '
+          after: ' la cena.'
+          accept:
+            - text: amargó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The chef is absent-minded: he forgot the salt. (use despistado,
+            olvidar: preterite)'
+          answer:
+            text: 'El cocinero es despistado: olvidó la sal.'
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cocinero
+                base: cocinero
+                reading: cocinero
+                item: es:word:cocinero
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: despistado
+                base: despistado
+                reading: despistado
+                item: es:word:despistado
+              - surface: olvidó
+                base: olvidar
+                reading: olvidó
+                item: es:word:olvidar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sal
+                base: sal
+                reading: sal
+                item: es:word:sal
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My belly hurts. (use doler, la panza)
+          answer:
+            text: Me duele la panza.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: duele
+                base: doler
+                reading: duele
+                item: es:word:doler
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: panza
+                base: panza
+                reading: panza
+                item: es:word:panza
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: censurar
+              match: to censor
+              item: es:word:censurar
+            - term: titulado
+              match: graduate
+              item: es:word:titulado
+            - term: inédito
+              match: unpublished
+              item: es:word:inédito
+            - term: exclusiva
+              match: exclusive
+              item: es:word:exclusiva
+            - term: exclusividad
+              match: exclusivity
+              item: es:word:exclusividad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comunicacional
+              match: communicational
+              item: es:word:comunicacional
+            - term: correspondencia
+              match: correspondence
+              item: es:word:correspondencia
+            - term: relator
+              match: rapporteur
+              item: es:word:relator
+            - term: comparativo
+              match: comparative
+              item: es:word:comparativo
+            - term: desacreditar
+              match: to discredit
+              item: es:word:desacreditar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: distorsión
+              match: distortion
+              item: es:word:distorsión
+            - term: exageración
+              match: exaggeration
+              item: es:word:exageración
+            - term: desvelar
+              match: to reveal
+              item: es:word:desvelar
+            - term: eludir
+              match: to avoid
+              item: es:word:eludir
+            - term: especular
+              match: to speculate
+              item: es:word:especular
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: creíble
+              match: credible
+              item: es:word:creíble
+            - term: relucir
+              match: to shine
+              item: es:word:relucir
+            - term: reconsiderar
+              match: to reconsider
+              item: es:word:reconsiderar
+            - term: ratificar
+              match: to ratify
+              item: es:word:ratificar
+            - term: pauta
+              match: guideline
+              item: es:word:pauta
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: exponente
+              match: exponent
+              item: es:word:exponente
+            - term: negativa
+              match: refusal
+              item: es:word:negativa
+            - term: reportar
+              match: to report
+              item: es:word:reportar
+            - term: remarcar
+              match: to stress
+              item: es:word:remarcar
+            - term: post
+              match: post
+              item: es:word:post

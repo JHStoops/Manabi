@@ -1,0 +1,940 @@
+# C2 unit 288. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:space-and-time
+section: es-en:c2-4
+title: Space and time
+status: published
+lessons:
+  - key: es-en:c2:space-and-time:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:astrónomo
+      - es:word:telescopio
+      - es:word:cosmos
+      - es:word:planetario
+      - es:word:cohete
+      - es:word:elevación
+      - es:word:péndulo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aerolínea
+              match: airline
+              item: es:word:aerolínea
+            - term: aeronave
+              match: aircraft
+              item: es:word:aeronave
+            - term: aduanero
+              match: customs
+              item: es:word:aduanero
+            - term: despegue
+              match: takeoff
+              item: es:word:despegue
+            - term: transportista
+              match: carrier
+              item: es:word:transportista
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: circundante
+              match: surrounding
+              item: es:word:circundante
+            - term: adyacente
+              match: adjacent
+              item: es:word:adyacente
+            - term: aledaño
+              match: neighboring
+              item: es:word:aledaño
+            - term: hinchada
+              match: fans
+              item: es:word:hinchada
+            - term: aerolínea
+              match: airline
+              item: es:word:aerolínea
+  - key: es-en:c2:space-and-time:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:abismo
+      - es:word:magnetismo
+      - es:word:luminosidad
+      - es:word:espectro
+      - es:word:sinfín
+      - es:word:finito
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tractor
+              match: tractor
+              item: es:word:tractor
+            - term: vehicular
+              match: vehicular
+              item: es:word:vehicular
+            - term: conducción
+              match: driving
+              item: es:word:conducción
+            - term: rotación
+              match: rotation
+              item: es:word:rotación
+            - term: radar
+              match: radar
+              item: es:word:radar
+  - key: es-en:c2:space-and-time:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:intervalo
+      - es:word:transcurso
+      - es:word:instancia
+      - es:word:antaño
+      - es:word:naciente
+      - es:word:eventual
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rampa
+              match: ramp
+              item: es:word:rampa
+            - term: pasarela
+              match: catwalk
+              item: es:word:pasarela
+            - term: desembarco
+              match: landing
+              item: es:word:desembarco
+            - term: emplazamiento
+              match: site
+              item: es:word:emplazamiento
+            - term: itinerante
+              match: itinerant
+              item: es:word:itinerante
+  - key: es-en:c2:space-and-time:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:cronológico
+      - es:word:secular
+      - es:word:sexenio
+      - es:word:décima
+      - es:word:anteayer
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: transitar
+              match: to travel
+              item: es:word:transitar
+            - term: paradero
+              match: whereabouts
+              item: es:word:paradero
+            - term: viable
+              match: viable
+              item: es:word:viable
+            - term: retardo
+              match: delay
+              item: es:word:retardo
+            - term: retorno
+              match: return
+              item: es:word:retorno
+  - key: es-en:c2:space-and-time:time-phrases-c2
+    type: grammar
+    title: 'A estas alturas, para entonces: placing events in time with style'
+    status: published
+    items:
+      - es:grammar:time-phrases-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “At this stage, there's nothing to be done.”?
+          options:
+            - text: En esta altura, ya no hay remedio.
+            - text: A estas altas, ya no hay remedio.
+            - text: Por estas alturas que, ya no hay remedio.
+            - text: A estas alturas, ya no hay remedio.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He became rich overnight.”?
+          options:
+            - text: Se hizo rico sobre la noche.
+            - text: Se hizo rico por la noche y mañana.
+            - text: Se hizo rico de la noche a la mañana.
+            - text: Se hizo rico en la noche a mañana.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “By then, the comet will have gone by.”?
+          options:
+            - text: Para entonces, el cometa habrá pasado.
+            - text: Por entonces que, el cometa haya pasado.
+            - text: Para luego, el cometa ha pasado ya.
+            - text: Para entonces, el cometa hubo pasado.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “sooner or later”?
+          options:
+            - text: temprano o más tarde
+            - text: tarde o temprano
+            - text: más pronto o luego
+            - text: pronto o tardío
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “A la larga, saldrá más barato.” mean?
+          options:
+            - text: If it is long, it will be cheaper.
+            - text: In the long run, it will be cheaper.
+            - text: The long one will be cheaper.
+            - text: It will take long, but it is cheap.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Cambió el plan a última hora.” mean?
+          options:
+            - text: He changed the plan every hour.
+            - text: The last plan was an hour long.
+            - text: He changed the time of the last plan.
+            - text: He changed the plan at the last minute.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Por aquel entonces no había luz eléctrica.” mean?
+          options:
+            - text: By then there will be no electric light.
+            - text: From then on there was no electric light.
+            - text: Back then there was no electric light.
+            - text: That is why there was no electric light.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “en un santiamén” means…
+          options:
+            - text: in a church
+            - text: never
+            - text: on a saint's day
+            - text: very quickly
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Para entonces ya se ___ ido.” (a past story) Which form fits?
+          options:
+            - text: habrán
+            - text: habían
+            - text: hayan
+            - text: hubieran de
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “de vez en ___” Which word fits?
+          options:
+            - text: vez
+            - text: tiempo
+            - text: cuando
+            - text: momento
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: By then we will have finished. (use entonces)
+          before: ''
+          after: ' entonces habremos terminado.'
+          accept:
+            - text: Para
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He calls from time to time. (use vez)
+          before: 'Llama de '
+          after: ' en cuando.'
+          accept:
+            - text: vez
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In the short term, nothing will change. (use plazo)
+          before: 'A corto '
+          after: ', no cambiará nada.'
+          accept:
+            - text: plazo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: At this stage nobody believes in him. (use altura)
+          before: 'A estas '
+          after: ', nadie cree en él.'
+          accept:
+            - text: alturas
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: First thing in the morning they launched the rocket. (use hora)
+          before: 'A primera '
+          after: ' lanzaron el cohete.'
+          accept:
+            - text: hora
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The days pass; meanwhile, we wait. (one word; use tanto)
+          before: 'Los días pasan; '
+          after: ', esperamos.'
+          accept:
+            - text: entretanto
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Sooner or later they will reach Mars. (use llegar a, Marte)
+          answer:
+            text: Tarde o temprano llegarán a Marte.
+            tiles:
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: temprano
+                base: temprano
+                reading: temprano
+                item: es:word:temprano
+              - surface: llegarán
+                base: llegar
+                reading: llegarán
+                item: es:word:llegar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: Marte
+                base: Marte
+                reading: Marte
+          distractors:
+            - surface: luego
+              base: luego
+              reading: luego
+              item: es:word:luego
+            - surface: pronto
+              base: pronto
+              reading: pronto
+              item: es:word:pronto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She learned to use the telescope in no time. (use en un santiamén)
+          answer:
+            text: Aprendió a usar el telescopio en un santiamén.
+            tiles:
+              - surface: aprendió
+                base: aprender
+                reading: aprendió
+                item: es:word:aprender
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: usar
+                base: usar
+                reading: usar
+                item: es:word:usar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: telescopio
+                base: telescopio
+                reading: telescopio
+                item: es:word:telescopio
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: santiamén
+                base: santiamén
+                reading: santiamén
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: santo
+              base: santo
+              reading: santo
+              item: es:word:santo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'He disappeared overnight. (use desaparecer: preterite)'
+          answer:
+            text: Desapareció de la noche a la mañana.
+            tiles:
+              - surface: desapareció
+                base: desaparecer
+                reading: desapareció
+                item: es:word:desaparecer
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In the long run, truth wins. (use la larga, ganar)
+          answer:
+            text: A la larga, gana la verdad.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: larga
+                base: largo
+                reading: larga
+                item: es:word:largo
+              - surface: gana
+                base: ganar
+                reading: gana
+                item: es:word:ganar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Back then I was a student. (use aquel, ser)
+          answer:
+            text: Por aquel entonces yo era estudiante.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: aquel
+                base: aquel
+                reading: aquel
+                item: es:word:aquel
+              - surface: entonces
+                base: entonces
+                reading: entonces
+                item: es:word:entonces
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: estudiante
+                base: estudiante
+                reading: estudiante
+                item: es:word:estudiante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: They canceled the flight at the last minute. (use cancelar)
+          answer:
+            text: Cancelaron el vuelo a última hora.
+            tiles:
+              - surface: cancelaron
+                base: cancelar
+                reading: cancelaron
+                item: es:word:cancelar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vuelo
+                base: vuelo
+                reading: vuelo
+                item: es:word:vuelo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: última
+                base: último
+                reading: última
+                item: es:word:último
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: By then it had already stopped raining. (use dejar de)
+          answer:
+            text: Para entonces ya había dejado de llover.
+            tiles:
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: entonces
+                base: entonces
+                reading: entonces
+                item: es:word:entonces
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: dejado
+                base: dejar
+                reading: dejado
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: llover
+                base: llover
+                reading: llover
+                item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+  - key: es-en:c2:space-and-time:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:space-and-time:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You look at the stars through a…”?
+          options:
+            - text: péndulo
+            - text: espectro
+            - text: cohete
+            - text: telescopio
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Para entonces, el cohete habrá salido del sistema solar.”
+            mean?
+          options:
+            - text: By then, the rocket will have left the solar system.
+            - text: By then, the rocket had left the solar system.
+            - text: The rocket will leave as soon as the sun goes down.
+            - text: Then the rocket came out of the sun.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'In the order in which things happened: in… order'
+          options:
+            - text: secular
+            - text: planetario
+            - text: cronológico
+            - text: finito
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The day before yesterday we saw an eclipse. (one word)
+          before: ''
+          after: ' vimos un eclipse.'
+          accept:
+            - text: Anteayer
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In days gone by, people feared the comets. (use antaño)
+          before: ''
+          after: ', la gente temía a los cometas.'
+          accept:
+            - text: Antaño
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: At this stage, nobody doubts it. (use altura)
+          before: 'A estas '
+          after: ', nadie lo duda.'
+          accept:
+            - text: alturas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cosmos has no center. (use el cosmos)
+          answer:
+            text: El cosmos no tiene centro.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cosmos
+                base: cosmos
+                reading: cosmos
+                item: es:word:cosmos
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: centro
+                base: centro
+                reading: centro
+                item: es:word:centro
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The astronomer studied the spectrum of the star. (a woman; use la
+            astrónoma, estudiar: preterite)'
+          answer:
+            text: La astrónoma estudió el espectro de la estrella.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: astrónoma
+                base: astrónomo
+                reading: astrónoma
+                item: es:word:astrónomo
+              - surface: estudió
+                base: estudiar
+                reading: estudió
+                item: es:word:estudiar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: espectro
+                base: espectro
+                reading: espectro
+                item: es:word:espectro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: estrella
+                base: estrella
+                reading: estrella
+                item: es:word:estrella
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: procesador
+              match: processor
+              item: es:word:procesador
+            - term: procesado
+              match: defendant
+              item: es:word:procesado
+            - term: programador
+              match: programmer
+              item: es:word:programador
+            - term: codificar
+              match: to encode
+              item: es:word:codificar
+            - term: cibernética
+              match: cybernetics
+              item: es:word:cibernética
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: interconexión
+              match: interconnection
+              item: es:word:interconexión
+            - term: conector
+              match: connector
+              item: es:word:conector
+            - term: desarrollador
+              match: developer
+              item: es:word:desarrollador
+            - term: píxel
+              match: pixel
+              item: es:word:píxel
+            - term: bit
+              match: bit
+              item: es:word:bit
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: smartphone
+              match: smartphone
+              item: es:word:smartphone
+            - term: multimedia
+              match: multimedia
+              item: es:word:multimedia
+            - term: blogger
+              match: blogger
+              item: es:word:blogger
+            - term: etiquetar
+              match: to label
+              item: es:word:etiquetar
+            - term: etiquetado
+              match: labelling
+              item: es:word:etiquetado
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: compacto
+              match: compact
+              item: es:word:compacto
+            - term: vulnerabilidad
+              match: vulnerability
+              item: es:word:vulnerabilidad
+            - term: cuantitativo
+              match: quantitative
+              item: es:word:cuantitativo
+            - term: cualitativo
+              match: qualitative
+              item: es:word:cualitativo
+            - term: medición
+              match: measurement
+              item: es:word:medición
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cociente
+              match: quotient
+              item: es:word:cociente
+            - term: numérico
+              match: numerical
+              item: es:word:numérico
+            - term: listado
+              match: list
+              item: es:word:listado
+            - term: listón
+              match: strip of wood
+              item: es:word:listón
+            - term: recopilación
+              match: compilation
+              item: es:word:recopilación
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: actualización
+              match: update
+              item: es:word:actualización
+            - term: configuración
+              match: configuration
+              item: es:word:configuración
+            - term: compilación
+              match: compilation
+              item: es:word:compilación
+            - term: prototipo
+              match: prototype
+              item: es:word:prototipo
+            - term: accesibilidad
+              match: accessibility
+              item: es:word:accesibilidad
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: confidencialidad
+              match: confidentiality
+              item: es:word:confidencialidad
+            - term: causal
+              match: causal
+              item: es:word:causal
+            - term: causante
+              match: cause
+              item: es:word:causante
+            - term: hipotético
+              match: hypothetical
+              item: es:word:hipotético
+            - term: aparente
+              match: apparent
+              item: es:word:aparente

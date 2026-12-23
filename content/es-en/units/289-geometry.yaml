@@ -1,0 +1,788 @@
+# C2 unit 289. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:geometry
+section: es-en:c2-4
+title: Shapes and measures
+status: published
+lessons:
+  - key: es-en:c2:geometry:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:curvo
+      - es:word:curvatura
+      - es:word:triangular
+      - es:word:horizontal
+      - es:word:transversal
+      - es:word:lateral
+      - es:word:lineal
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nitrógeno
+              match: nitrogen
+              item: es:word:nitrógeno
+            - term: nitrato
+              match: nitrate
+              item: es:word:nitrato
+            - term: carbonato
+              match: carbonate
+              item: es:word:carbonato
+            - term: sodio
+              match: sodium
+              item: es:word:sodio
+            - term: potasio
+              match: potassium
+              item: es:word:potasio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sustrato
+              match: substratum
+              item: es:word:sustrato
+            - term: absorción
+              match: absorption
+              item: es:word:absorción
+            - term: oxigenar
+              match: to oxygenate
+              item: es:word:oxigenar
+            - term: inerte
+              match: inert
+              item: es:word:inerte
+            - term: dilatar
+              match: to dilate
+              item: es:word:dilatar
+  - key: es-en:c2:geometry:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:piramidal
+      - es:word:oval
+      - es:word:ángulo
+      - es:word:arista
+      - es:word:simetría
+      - es:word:prisma
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: litio
+              match: lithium
+              item: es:word:litio
+            - term: aluminio
+              match: aluminium
+              item: es:word:aluminio
+            - term: óxido
+              match: rust
+              item: es:word:óxido
+            - term: ozono
+              match: ozone
+              item: es:word:ozono
+            - term: acetato
+              match: acetate
+              item: es:word:acetato
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dispersar
+              match: to disperse
+              item: es:word:dispersar
+            - term: dispersión
+              match: dispersion
+              item: es:word:dispersión
+            - term: disipar
+              match: to dissipate
+              item: es:word:disipar
+            - term: térmico
+              match: thermal
+              item: es:word:térmico
+            - term: volátil
+              match: volatile
+              item: es:word:volátil
+  - key: es-en:c2:geometry:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:tope
+      - es:word:billón
+      - es:word:desproporcionar
+      - es:word:fraccionar
+      - es:word:margen
+      - es:word:perforación
+      - es:word:dorso
+      - es:word:sendos
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hidrocarburo
+              match: hydrocarbon
+              item: es:word:hidrocarburo
+            - term: gel
+              match: gel
+              item: es:word:gel
+            - term: fierro
+              match: iron
+              item: es:word:fierro
+            - term: toxina
+              match: toxin
+              item: es:word:toxina
+            - term: sedimento
+              match: sediment
+              item: es:word:sedimento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vibración
+              match: vibration
+              item: es:word:vibración
+            - term: vibrante
+              match: vibrant
+              item: es:word:vibrante
+            - term: impureza
+              match: impurity
+              item: es:word:impureza
+            - term: nitrógeno
+              match: nitrogen
+              item: es:word:nitrógeno
+            - term: nitrato
+              match: nitrate
+              item: es:word:nitrato
+  - key: es-en:c2:geometry:numbers-c2
+    type: grammar
+    title: 'Un sinfín, por enésima vez, cuatro gatos: amounts with style'
+    status: published
+    items:
+      - es:grammar:numbers-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There was hardly anyone there.”?
+          options:
+            - text: Había pocos gatos cuatro.
+            - text: Había cuatro gatos.
+            - text: Estaban cuatro de gatos.
+            - text: Había un gato de personas.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm telling you for the umpteenth time. (to a
+            friend)”?
+          options:
+            - text: Te lo digo por la n vez.
+            - text: Te lo digo por enésimo tiempo.
+            - text: Te lo digo por enésima vez.
+            - text: Te lo digo para enésimas veces.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “eight divided by two”?
+          options:
+            - text: ocho por dos
+            - text: ocho en dos
+            - text: ocho para dos
+            - text: ocho entre dos
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “a countless number of shapes”?
+          options:
+            - text: un sinfín formas
+            - text: una sin fin de formas
+            - text: un sinfín de formas
+            - text: sinfines formas
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Llovía a mares.” mean?
+          options:
+            - text: It rained over the sea.
+            - text: It rained in several seas.
+            - text: It was pouring down.
+            - text: It was raining near the coast.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se cuentan con los dedos de una mano.” mean?
+          options:
+            - text: They count on their fingers.
+            - text: They tell stories with their hands.
+            - text: There are thousands of them.
+            - text: There are very few of them.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se lo dije infinidad de veces.” mean?
+          options:
+            - text: I told him about infinity.
+            - text: I never told him.
+            - text: I told him countless times.
+            - text: I told him once and for all.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 5² is read…
+          options:
+            - text: cinco cuadrados
+            - text: cinco por cuadro
+            - text: cinco al cuadrado
+            - text: dos veces cinco
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 3 × 4 is read…
+          options:
+            - text: tres para cuatro
+            - text: tres por cuatro
+            - text: tres con cuatro
+            - text: tres entre cuatro
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “el siglo XXI” is read…
+          options:
+            - text: el siglo vigésimo uno
+            - text: el siglo veintiunavo
+            - text: el siglo veinte y primero de
+            - text: el siglo veintiuno
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There were loads of tourists. (use montón)
+          before: 'Había un '
+          after: ' de turistas.'
+          accept:
+            - text: montón
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She lost by a hundredth of a second. (use cien)
+          before: 'Perdió por una '
+          after: ' de segundo.'
+          accept:
+            - text: centésima
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Seven minus two is five.
+          before: 'Siete '
+          after: ' dos son cinco.'
+          accept:
+            - text: menos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The square root of nine is three. (use raíz)
+          before: 'La '
+          after: ' cuadrada de nueve es tres.'
+          accept:
+            - text: raíz
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In round numbers, there are a thousand. (use redondo)
+          before: 'En números '
+          after: ', hay mil.'
+          accept:
+            - text: redondos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There is a countless number of angles. (use sinfín)
+          before: 'Hay un '
+          after: ' de ángulos.'
+          accept:
+            - text: sinfín
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: the hundredth part
+          word: cien
+          accept:
+            - text: la centésima parte
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: the tenth part
+          word: diez
+          accept:
+            - text: la décima parte
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They had problems by the ton. (use a montones)
+          answer:
+            text: Tenían problemas a montones.
+            tiles:
+              - surface: tenían
+                base: tener
+                reading: tenían
+                item: es:word:tener
+              - surface: problemas
+                base: problema
+                reading: problemas
+                item: es:word:problema
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: montones
+                base: montón
+                reading: montones
+                item: es:word:montón
+          distractors:
+            - surface: montón
+              base: montón
+              reading: montón
+              item: es:word:montón
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The angle measures ninety degrees. (use el ángulo, medir)
+          answer:
+            text: El ángulo mide noventa grados.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ángulo
+                base: ángulo
+                reading: ángulo
+                item: es:word:ángulo
+              - surface: mide
+                base: medir
+                reading: mide
+                item: es:word:medir
+              - surface: noventa
+                base: noventa
+                reading: noventa
+                item: es:word:noventa
+              - surface: grados
+                base: grado
+                reading: grados
+                item: es:word:grado
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: nueve
+              base: nueve
+              reading: nueve
+              item: es:word:nueve
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Two times six is twelve. (use por, ser: plural)'
+          answer:
+            text: Dos por seis son doce.
+            tiles:
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: doce
+                base: doce
+                reading: doce
+                item: es:word:doce
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I have told you countless times. (to a friend; use infinidad de)
+          answer:
+            text: Te lo he dicho infinidad de veces.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: he
+                base: haber
+                reading: he
+                item: es:word:haber
+              - surface: dicho
+                base: decir
+                reading: dicho
+                item: es:word:decir
+              - surface: infinidad
+                base: infinidad
+                reading: infinidad
+                item: es:word:infinidad
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: veces
+                base: vez
+                reading: veces
+                item: es:word:vez
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Half of ten is five. (use la mitad)
+          answer:
+            text: La mitad de diez es cinco.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mitad
+                base: mitad
+                reading: mitad
+                item: es:word:mitad
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c2:geometry:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:geometry:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A figure with three sides is…”?
+          options:
+            - text: triangular
+            - text: oval
+            - text: curva
+            - text: horizontal
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El prisma tiene un sinfín de caras laterales.” mean?
+          options:
+            - text: The prism has no end.
+            - text: The prism has no sides at all.
+            - text: The prism has countless sides.
+            - text: The prism is a face with no end.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: When both halves are the same, there is…
+          options:
+            - text: perforación
+            - text: curvatura
+            - text: simetría
+            - text: margen
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A line that goes from left to right, like the horizon, is…
+          options:
+            - text: piramidal
+            - text: oval
+            - text: curva
+            - text: horizontal
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Write your name on the back of the photo. (to a friend; use dorso)
+          before: 'Escribe tu nombre en el '
+          after: ' de la foto.'
+          accept:
+            - text: dorso
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Each side is half the base. (use la mitad)
+          before: 'Cada lado es la '
+          after: ' de la base.'
+          accept:
+            - text: mitad
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They left a wide margin. (use margen)
+          before: 'Dejaron un '
+          after: ' amplio.'
+          accept:
+            - text: margen
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The line forms a right angle. (use la línea, formar, recto)
+          answer:
+            text: La línea forma un ángulo recto.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: línea
+                base: línea
+                reading: línea
+                item: es:word:línea
+              - surface: forma
+                base: formar
+                reading: forma
+                item: es:word:formar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: ángulo
+                base: ángulo
+                reading: ángulo
+                item: es:word:ángulo
+              - surface: recto
+                base: recto
+                reading: recto
+                item: es:word:recto
+          distractors:
+            - surface: derecho
+              base: derecho
+              reading: derecho
+              item: es:word:derecho
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The two edges are equal. (use la arista, igual)
+          answer:
+            text: Las dos aristas son iguales.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: aristas
+                base: arista
+                reading: aristas
+                item: es:word:arista
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: iguales
+                base: igual
+                reading: iguales
+                item: es:word:igual
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: astrónomo
+              match: astronomer
+              item: es:word:astrónomo
+            - term: telescopio
+              match: telescope
+              item: es:word:telescopio
+            - term: cosmos
+              match: cosmos
+              item: es:word:cosmos
+            - term: planetario
+              match: planetary
+              item: es:word:planetario
+            - term: cohete
+              match: rocket
+              item: es:word:cohete
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: elevación
+              match: elevation
+              item: es:word:elevación
+            - term: péndulo
+              match: pendulum
+              item: es:word:péndulo
+            - term: abismo
+              match: abyss
+              item: es:word:abismo
+            - term: magnetismo
+              match: magnetism
+              item: es:word:magnetismo
+            - term: luminosidad
+              match: brightness
+              item: es:word:luminosidad
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: espectro
+              match: spectrum
+              item: es:word:espectro
+            - term: sinfín
+              match: endless number
+              item: es:word:sinfín
+            - term: finito
+              match: finite
+              item: es:word:finito
+            - term: intervalo
+              match: interval
+              item: es:word:intervalo
+            - term: transcurso
+              match: course
+              item: es:word:transcurso
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instancia
+              match: request
+              item: es:word:instancia
+            - term: antaño
+              match: long ago
+              item: es:word:antaño
+            - term: naciente
+              match: nascent
+              item: es:word:naciente
+            - term: eventual
+              match: temporary
+              item: es:word:eventual
+            - term: cronológico
+              match: chronological
+              item: es:word:cronológico
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: secular
+              match: secular
+              item: es:word:secular
+            - term: sexenio
+              match: six-year period
+              item: es:word:sexenio
+            - term: décima
+              match: tenth
+              item: es:word:décima
+            - term: anteayer
+              match: the day before yesterday
+              item: es:word:anteayer
+            - term: procesador
+              match: processor
+              item: es:word:procesador

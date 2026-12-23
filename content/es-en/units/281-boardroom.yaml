@@ -1,0 +1,952 @@
+# C2 unit 281. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:boardroom
+section: es-en:c2-3
+title: In the boardroom
+status: published
+lessons:
+  - key: es-en:c2:boardroom:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:gerencia
+      - es:word:directiva
+      - es:word:corporativo
+      - es:word:consultoría
+      - es:word:conglomerado
+      - es:word:asesoramiento
+      - es:word:logística
+      - es:word:logístico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prefectura
+              match: prefecture
+              item: es:word:prefectura
+            - term: mandatario
+              match: president
+              item: es:word:mandatario
+            - term: delegado
+              match: delegate
+              item: es:word:delegado
+            - term: delegar
+              match: to delegate
+              item: es:word:delegar
+            - term: diputación
+              match: provincial council
+              item: es:word:diputación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cédula
+              match: ID card
+              item: es:word:cédula
+            - term: folio
+              match: folio
+              item: es:word:folio
+            - term: centralización
+              match: centralization
+              item: es:word:centralización
+            - term: descentralizar
+              match: to decentralize
+              item: es:word:descentralizar
+            - term: descentralización
+              match: decentralization
+              item: es:word:descentralización
+  - key: es-en:c2:boardroom:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:planeamiento
+      - es:word:posicionamiento
+      - es:word:optimizar
+      - es:word:optimización
+      - es:word:competitividad
+      - es:word:competer
+      - es:word:sondeo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: senador
+              match: senator
+              item: es:word:senador
+            - term: secretariado
+              match: secretariat
+              item: es:word:secretariado
+            - term: subsecretario
+              match: undersecretary
+              item: es:word:subsecretario
+            - term: subdirector
+              match: assistant director
+              item: es:word:subdirector
+            - term: lugarteniente
+              match: lieutenant
+              item: es:word:lugarteniente
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gobernabilidad
+              match: governability
+              item: es:word:gobernabilidad
+            - term: interino
+              match: temporary
+              item: es:word:interino
+            - term: prefectura
+              match: prefecture
+              item: es:word:prefectura
+            - term: mandatario
+              match: president
+              item: es:word:mandatario
+            - term: delegado
+              match: delegate
+              item: es:word:delegado
+  - key: es-en:c2:boardroom:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cooperativo
+      - es:word:colaborativo
+      - es:word:aplazar
+      - es:word:posponer
+      - es:word:priorizar
+      - es:word:prioritario
+      - es:word:suministro
+      - es:word:almacenar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comarcal
+              match: district
+              item: es:word:comarcal
+            - term: departamental
+              match: departmental
+              item: es:word:departamental
+            - term: autonómico
+              match: regional
+              item: es:word:autonómico
+            - term: consistorio
+              match: town council
+              item: es:word:consistorio
+            - term: burócrata
+              match: bureaucrat
+              item: es:word:burócrata
+  - key: es-en:c2:boardroom:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:almacenamiento
+      - es:word:abasto
+      - es:word:suscitar
+      - es:word:fomento
+      - es:word:factoría
+      - es:word:operario
+      - es:word:contratación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: distrital
+              match: district
+              item: es:word:distrital
+            - term: decretar
+              match: to decree
+              item: es:word:decretar
+            - term: acta
+              match: minutes
+              item: es:word:acta
+            - term: acreditación
+              match: accreditation
+              item: es:word:acreditación
+            - term: certificación
+              match: certification
+              item: es:word:certificación
+  - key: es-en:c2:boardroom:connectors-c2
+    type: grammar
+    title: 'Habida cuenta de, toda vez que: given, in formal writing'
+    status: published
+    items:
+      - es:grammar:connectors-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “in view of the demand (use cuenta)”?
+          options:
+            - text: habida cuenta de la demanda
+            - text: habido cuenta de la demanda
+            - text: habiendo cuenta la demanda
+            - text: habida de cuenta la demanda
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “given the results”?
+          options:
+            - text: dado los resultados
+            - text: dados los resultados
+            - text: dando los resultados
+            - text: dados a los resultados
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Hence the delay.”?
+          options:
+            - text: De ahí que el retraso.
+            - text: De allí el retraso es.
+            - text: Por ahí el retraso.
+            - text: De ahí el retraso.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “insofar as we can”?
+          options:
+            - text: a la medida que podamos en
+            - text: en la medida que en podemos
+            - text: en la medida en que podamos
+            - text: a medida de que podamos
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No se pagó, toda vez que no hubo entrega.” mean?
+          options:
+            - text: It was not paid every time there was a delivery.
+            - text: It was not paid, since there was no delivery.
+            - text: It was paid only once, on delivery.
+            - text: Whenever it is not paid, there is no delivery.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Subió la demanda; por ende, subieron los precios.” mean?
+          options:
+            - text: Demand rose in the end, but prices did not.
+            - text: Demand rose; therefore prices rose.
+            - text: Demand rose because prices rose.
+            - text: Demand rose where prices rose.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Dado que no hay fondos, se aplaza el proyecto.” mean?
+          options:
+            - text: If there are no funds, the project will be postponed.
+            - text: They gave no funds to postpone the project.
+            - text: The project gave no funds.
+            - text: As there are no funds, the project is postponed.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ la situación, conviene esperar.” Which form fits?
+          options:
+            - text: Dado
+            - text: Dado que
+            - text: Dada
+            - text: Dando
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same as “por consiguiente”?
+          options:
+            - text: por cuanto
+            - text: por ende
+            - text: por cierto
+            - text: por si acaso
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“Mejoramos a medida que ___.” (as we practice: a fact)'
+          options:
+            - text: practiquemos de
+            - text: practicamos
+            - text: practicar
+            - text: practicáramos
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In view of the fact that costs are rising, we must save. (use habido)
+          before: ''
+          after: ' cuenta de que suben los costos, hay que ahorrar.'
+          accept:
+            - text: Habida
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Given the urgency, we will hire more staff. (use dar)
+          before: ''
+          after: ' la urgencia, contrataremos a más personal.'
+          accept:
+            - text: Dada
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He is not competent; consequently, he cannot sign. (use consiguiente)
+          before: 'No es competente; por '
+          after: ', no puede firmar.'
+          accept:
+            - text: consiguiente
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'The machine is old: hence the breakdowns.'
+          before: 'La máquina es vieja: de '
+          after: ' las averías.'
+          accept:
+            - text: ahí
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We will help insofar as it is possible. (use medida; ser)
+          before: 'Ayudaremos en la '
+          after: ' en que sea posible.'
+          accept:
+            - text: medida
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The contract is void, since nobody signed it. (use vez)
+          before: 'El contrato es nulo, toda '
+          after: ' que nadie lo firmó.'
+          accept:
+            - text: vez
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Given the risks, they postponed the opening. (use dar, el riesgo,
+            aplazar, la inauguración)
+          answer:
+            text: Dados los riesgos, aplazaron la inauguración.
+            tiles:
+              - surface: dados
+                base: dar
+                reading: dados
+                item: es:word:dar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: riesgos
+                base: riesgo
+                reading: riesgos
+                item: es:word:riesgo
+              - surface: aplazaron
+                base: aplazar
+                reading: aplazaron
+                item: es:word:aplazar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: inauguración
+                base: inauguración
+                reading: inauguración
+                item: es:word:inauguración
+          distractors:
+            - surface: dado
+              base: dar
+              reading: dado
+              item: es:word:dar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Consequently, the plan is not possible. (use en consecuencia)
+          answer:
+            text: En consecuencia, el plan no es posible.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: consecuencia
+                base: consecuencia
+                reading: consecuencia
+                item: es:word:consecuencia
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: plan
+                base: plan
+                reading: plan
+                item: es:word:plan
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: posible
+                base: posible
+                reading: posible
+                item: es:word:posible
+          distractors:
+            - surface: consecuente
+              base: consecuente
+              reading: consecuente
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Given that nobody objects, we approve the budget. (use dado que,
+            oponerse, aprobar, el presupuesto)
+          answer:
+            text: Dado que nadie se opone, aprobamos el presupuesto.
+            tiles:
+              - surface: dado
+                base: dar
+                reading: dado
+                item: es:word:dar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: opone
+                base: oponer
+                reading: opone
+                item: es:word:oponer
+              - surface: aprobamos
+                base: aprobar
+                reading: aprobamos
+                item: es:word:aprobar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: presupuesto
+                base: presupuesto
+                reading: presupuesto
+                item: es:word:presupuesto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Hence his interest in the company. (use de ahí, por)
+          answer:
+            text: De ahí su interés por la empresa.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ahí
+                base: ahí
+                reading: ahí
+                item: es:word:ahí
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: interés
+                base: interés
+                reading: interés
+                item: es:word:interés
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: empresa
+                base: empresa
+                reading: empresa
+                item: es:word:empresa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: So then, let us begin. (use así pues, empezar)
+          answer:
+            text: Así pues, empecemos.
+            tiles:
+              - surface: así
+                base: así
+                reading: así
+                item: es:word:así
+              - surface: pues
+                base: pues
+                reading: pues
+                item: es:word:pues
+              - surface: empecemos
+                base: empezar
+                reading: empecemos
+                item: es:word:empezar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Prices will fall insofar as supply increases. (use bajar, en la medida
+            en que, aumentar, la oferta)
+          answer:
+            text: Los precios bajarán en la medida en que aumente la oferta.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: precios
+                base: precio
+                reading: precios
+                item: es:word:precio
+              - surface: bajarán
+                base: bajar
+                reading: bajarán
+                item: es:word:bajar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: medida
+                base: medida
+                reading: medida
+                item: es:word:medida
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: aumente
+                base: aumentar
+                reading: aumente
+                item: es:word:aumentar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: oferta
+                base: oferta
+                reading: oferta
+                item: es:word:oferta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: In view of his age, they did not hire him. (use habida cuenta de,
+            contratar)
+          answer:
+            text: Habida cuenta de su edad, no lo contrataron.
+            tiles:
+              - surface: habida
+                base: haber
+                reading: habida
+                item: es:word:haber
+              - surface: cuenta
+                base: contar
+                reading: cuenta
+                item: es:word:contar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: edad
+                base: edad
+                reading: edad
+                item: es:word:edad
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: contrataron
+                base: contratar
+                reading: contrataron
+                item: es:word:contratar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:boardroom:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:boardroom:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “To decide what comes first is to…”?
+          options:
+            - text: almacenar
+            - text: posponer
+            - text: priorizar
+            - text: suscitar
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Habida cuenta de los sondeos, la directiva aplazó la
+            contratación.” mean?
+          options:
+            - text: In view of the surveys, the management postponed the hiring.
+            - text: The management hired somebody to carry out surveys.
+            - text: The surveys were postponed by the management.
+            - text: The management counted the results of the surveys.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: To leave something for later is to… it.
+          options:
+            - text: posponer
+            - text: optimizar
+            - text: suscitar
+            - text: fomentar
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A person who works in a factory is an…
+          options:
+            - text: directiva
+            - text: conglomerado
+            - text: operario
+            - text: sondeo
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Given the lack of supplies, the factory closed. (use dar)
+          before: ''
+          after: ' la falta de suministros, la factoría cerró.'
+          accept:
+            - text: Dada
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They store the goods here. (use almacenar)
+          before: 'Aquí '
+          after: ' la mercancía.'
+          accept:
+            - text: almacenan
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Logistics is a priority. (use prioritario)
+          before: 'La logística es '
+          after: .
+          accept:
+            - text: prioritaria
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The proposal gave rise to doubts. (use la propuesta, suscitar, duda)
+          answer:
+            text: La propuesta suscitó dudas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: propuesta
+                base: propuesta
+                reading: propuesta
+                item: es:word:propuesta
+              - surface: suscitó
+                base: suscitar
+                reading: suscitó
+                item: es:word:suscitar
+              - surface: dudas
+                base: duda
+                reading: dudas
+                item: es:word:duda
+          distractors:
+            - surface: suscitaron
+              base: suscitar
+              reading: suscitaron
+              item: es:word:suscitar
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The company offers advice. (use ofrecer, asesoramiento)
+          answer:
+            text: La empresa ofrece asesoramiento.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: empresa
+                base: empresa
+                reading: empresa
+                item: es:word:empresa
+              - surface: ofrece
+                base: ofrecer
+                reading: ofrece
+                item: es:word:ofrecer
+              - surface: asesoramiento
+                base: asesoramiento
+                reading: asesoramiento
+                item: es:word:asesoramiento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: accionista
+              match: shareholder
+              item: es:word:accionista
+            - term: cotización
+              match: price
+              item: es:word:cotización
+            - term: cotizar
+              match: to be quoted
+              item: es:word:cotizar
+            - term: bancarrota
+              match: bankruptcy
+              item: es:word:bancarrota
+            - term: monetario
+              match: monetary
+              item: es:word:monetario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: monopolio
+              match: monopoly
+              item: es:word:monopolio
+            - term: recesión
+              match: recession
+              item: es:word:recesión
+            - term: devaluación
+              match: devaluation
+              item: es:word:devaluación
+            - term: fluctuación
+              match: fluctuation
+              item: es:word:fluctuación
+            - term: superávit
+              match: surplus
+              item: es:word:superávit
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tesorería
+              match: treasury
+              item: es:word:tesorería
+            - term: tesorero
+              match: treasurer
+              item: es:word:tesorero
+            - term: presupuestario
+              match: budgetary
+              item: es:word:presupuestario
+            - term: trimestre
+              match: quarter
+              item: es:word:trimestre
+            - term: rentable
+              match: profitable
+              item: es:word:rentable
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rentabilidad
+              match: profitability
+              item: es:word:rentabilidad
+            - term: subsidio
+              match: subsidy
+              item: es:word:subsidio
+            - term: subvencionar
+              match: to subsidize
+              item: es:word:subvencionar
+            - term: privatizar
+              match: to privatize
+              item: es:word:privatizar
+            - term: recaudación
+              match: collection
+              item: es:word:recaudación
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: facturación
+              match: check-in
+              item: es:word:facturación
+            - term: excedente
+              match: surplus
+              item: es:word:excedente
+            - term: neto
+              match: net
+              item: es:word:neto
+            - term: porcentual
+              match: percentage
+              item: es:word:porcentual
+            - term: nómina
+              match: payroll
+              item: es:word:nómina
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anticipo
+              match: advance
+              item: es:word:anticipo
+            - term: ofertar
+              match: to offer
+              item: es:word:ofertar
+            - term: sectorial
+              match: sector
+              item: es:word:sectorial
+            - term: terrorismo
+              match: terrorism
+              item: es:word:terrorismo
+            - term: sangriento
+              match: bloody
+              item: es:word:sangriento

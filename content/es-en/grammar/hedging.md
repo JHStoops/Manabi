@@ -42,6 +42,7 @@ detection:
 related:
   - es:grammar:conditional-press
   - es:grammar:independent-subjunctive
+  - es:grammar:degree-of-certainty
 ---
 
 A careful writer shows how much ground there is under each sentence.

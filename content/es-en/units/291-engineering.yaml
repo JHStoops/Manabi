@@ -1,0 +1,707 @@
+# C2 unit 291. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:engineering
+section: es-en:c2-4
+title: Built to last
+status: published
+lessons:
+  - key: es-en:c2:engineering:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:refrigeración
+      - es:word:radiador
+      - es:word:electrónica
+      - es:word:transformador
+      - es:word:transmisor
+      - es:word:transmisión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: causal
+              match: causal
+              item: es:word:causal
+            - term: causante
+              match: cause
+              item: es:word:causante
+            - term: hipotético
+              match: hypothetical
+              item: es:word:hipotético
+            - term: aparente
+              match: apparent
+              item: es:word:aparente
+            - term: aparentar
+              match: to pretend
+              item: es:word:aparentar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instrumental
+              match: instrumental
+              item: es:word:instrumental
+            - term: prevalecer
+              match: to prevail
+              item: es:word:prevalecer
+            - term: predecesor
+              match: predecessor
+              item: es:word:predecesor
+            - term: química
+              match: chemistry
+              item: es:word:química
+            - term: colateral
+              match: collateral
+              item: es:word:colateral
+  - key: es-en:c2:engineering:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:receptor
+      - es:word:repuesto
+      - es:word:elasticidad
+      - es:word:acústico
+      - es:word:armónico
+      - es:word:armónica
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inercia
+              match: inertia
+              item: es:word:inercia
+            - term: infalible
+              match: infallible
+              item: es:word:infalible
+            - term: coincidencia
+              match: coincidence
+              item: es:word:coincidencia
+            - term: incierto
+              match: uncertain
+              item: es:word:incierto
+            - term: consistencia
+              match: consistency
+              item: es:word:consistencia
+  - key: es-en:c2:engineering:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:factible
+      - es:word:factibilidad
+      - es:word:estructurar
+      - es:word:fragilidad
+      - es:word:agilidad
+      - es:word:celeridad
+      - es:word:capacitar
+      - es:word:capacitación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: complejidad
+              match: complexity
+              item: es:word:complejidad
+            - term: intencional
+              match: intentional
+              item: es:word:intencional
+            - term: reconocible
+              match: recognizable
+              item: es:word:reconocible
+            - term: sistémico
+              match: systemic
+              item: es:word:sistémico
+            - term: metodología
+              match: methodology
+              item: es:word:metodología
+  - key: es-en:c2:engineering:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:versátil
+      - es:word:rotar
+      - es:word:transferir
+      - es:word:tensar
+      - es:word:tenso
+      - es:word:tendido
+      - es:word:calificación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: formulación
+              match: formulation
+              item: es:word:formulación
+            - term: indirecto
+              match: indirect
+              item: es:word:indirecto
+            - term: inclusive
+              match: inclusive
+              item: es:word:inclusive
+            - term: influjo
+              match: influence
+              item: es:word:influjo
+            - term: interferir
+              match: to interfere
+              item: es:word:interferir
+  - key: es-en:c2:engineering:suffix-ble-dad
+    type: grammar
+    title: 'Viable, viabilidad: chains of words from one root'
+    status: published
+    items:
+      - es:grammar:suffix-ble-dad
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “fragile → the noun”?
+          options:
+            - text: la fragileza
+            - text: la fragilidad
+            - text: la fragilitud
+            - text: el fragilismo
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “that cannot be broken”?
+          options:
+            - text: irrompible
+            - text: inrompible
+            - text: desrompible
+            - text: imrompible
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “to speed up (from ágil)”?
+          options:
+            - text: agilificar
+            - text: agilizar
+            - text: enagilecer
+            - text: agilar
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “transferable”?
+          options:
+            - text: transferable
+            - text: transferiblo
+            - text: transferizo
+            - text: transferible
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No es factible.” mean?
+          options:
+            - text: It cannot be done.
+            - text: It is not a fact.
+            - text: It is not a factory.
+            - text: It has not been made.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Hay que simplificar el diseño.” mean?
+          options:
+            - text: The design is very simple.
+            - text: We must pretend to design it.
+            - text: The design must be made simpler.
+            - text: The design has to be copied.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El material se endurece.” mean?
+          options:
+            - text: The material gets hard.
+            - text: The material is hard to find.
+            - text: The material lasts long.
+            - text: The material makes it difficult.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “viable” → noun
+          options:
+            - text: viabledad
+            - text: viablez
+            - text: viablura
+            - text: viabilidad
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “largo” → verb
+          options:
+            - text: larguizar
+            - text: largificar
+            - text: enlarguecer
+            - text: alargar
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “estable” → “to make stable”
+          options:
+            - text: estabilificar
+            - text: establecer
+            - text: enestabilar
+            - text: estabilizar
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'They studied the feasibility of the bridge. (use factible: the noun)'
+          before: 'Estudiaron la '
+          after: ' del puente.'
+          accept:
+            - text: factibilidad
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The structure is unstable. (use estable)
+          before: 'La estructura es '
+          after: .
+          accept:
+            - text: inestable
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The elasticity of the cable surprised us. (use elástico: the noun)'
+          before: 'La '
+          after: ' del cable nos sorprendió.'
+          accept:
+            - text: elasticidad
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'This machine is very reliable: its reliability is famous. (use fiable:
+            the noun)'
+          before: 'La '
+          after: ' de esta máquina es famosa.'
+          accept:
+            - text: fiabilidad
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'This plastic can be recycled: it is… (use reciclar)'
+          before: 'Este plástico es '
+          after: .
+          accept:
+            - text: reciclable
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'Practice makes you rich in ideas: it enriches you. (to a friend; use
+            rico: the verb)'
+          before: 'La práctica te '
+          after: .
+          accept:
+            - text: enriquece
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: noun
+          word: posible
+          accept:
+            - text: la posibilidad
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: noun
+          word: ágil
+          accept:
+            - text: la agilidad
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: opposite
+          word: legal
+          accept:
+            - text: ilegal
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: verb
+          word: simple
+          accept:
+            - text: simplificar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The viability of the project is not clear. (use la viabilidad, estar
+            claro)
+          answer:
+            text: La viabilidad del proyecto no está clara.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: viabilidad
+                base: viabilidad
+                reading: viabilidad
+                item: es:word:viabilidad
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: proyecto
+                base: proyecto
+                reading: proyecto
+                item: es:word:proyecto
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: clara
+                base: claro
+                reading: clara
+                item: es:word:claro
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: viable
+              base: viable
+              reading: viable
+              item: es:word:viable
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They want to speed up the process. (use agilizar, el proceso)
+          answer:
+            text: Quieren agilizar el proceso.
+            tiles:
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: agilizar
+                base: agilizar
+                reading: agilizar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: proceso
+                base: proceso
+                reading: proceso
+                item: es:word:proceso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The tickets are not transferable. (use la entrada, transferible)
+          answer:
+            text: Las entradas no son transferibles.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: entradas
+                base: entrada
+                reading: entradas
+                item: es:word:entrada
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: transferibles
+                base: transferible
+                reading: transferibles
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:c2:engineering:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:engineering:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A new part to replace a broken one is a…”?
+          options:
+            - text: repuesto
+            - text: radiador
+            - text: receptor
+            - text: tendido
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “La fragilidad del transmisor pone en duda la factibilidad del
+            proyecto.” mean?
+          options:
+            - text: The project proves that the transmitter is fragile.
+            - text: The transmitter is strong, so the project is feasible.
+            - text: The feasibility of the project broke the transmitter.
+            - text: Because the transmitter is so fragile, the project may not be feasible.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A tool that can do many different things is…
+          options:
+            - text: tensa
+            - text: versátil
+            - text: acústica
+            - text: armónica
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To teach people a skill for their job is to… them.
+          options:
+            - text: rotar
+            - text: tensar
+            - text: capacitar
+            - text: transferir
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The wheels rotate slowly. (use rotar)
+          before: 'Las ruedas '
+          after: ' despacio.'
+          accept:
+            - text: rotan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The plan is feasible. (use factible)
+          before: 'El plan es '
+          after: .
+          accept:
+            - text: factible
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They transferred the data to the receiver. (use transferir)
+          before: ''
+          after: ' los datos al receptor.'
+          accept:
+            - text: Transfirieron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The refrigeration of the engine has failed. (use la refrigeración, el
+            motor, fallar)
+          answer:
+            text: La refrigeración del motor ha fallado.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: refrigeración
+                base: refrigeración
+                reading: refrigeración
+                item: es:word:refrigeración
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: motor
+                base: motor
+                reading: motor
+                item: es:word:motor
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: fallado
+                base: fallar
+                reading: fallado
+                item: es:word:fallar
+          distractors:
+            - surface: fallada
+              base: fallar
+              reading: fallada
+              item: es:word:fallar
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He plays the harmonica. (use tocar, la armónica)
+          answer:
+            text: Toca la armónica.
+            tiles:
+              - surface: toca
+                base: tocar
+                reading: toca
+                item: es:word:tocar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: armónica
+                base: armónica
+                reading: armónica
+                item: es:word:armónica
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: deforestación
+              match: deforestation
+              item: es:word:deforestación
+            - term: residual
+              match: residual
+              item: es:word:residual
+            - term: desperdicio
+              match: waste
+              item: es:word:desperdicio
+            - term: desperdiciar
+              match: to waste
+              item: es:word:desperdiciar
+            - term: drenaje
+              match: drainage
+              item: es:word:drenaje
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: saneamiento
+              match: sanitation
+              item: es:word:saneamiento
+            - term: hídrico
+              match: water
+              item: es:word:hídrico
+            - term: inagotable
+              match: inexhaustible
+              item: es:word:inagotable
+            - term: exploración
+              match: exploration
+              item: es:word:exploración
+            - term: perdurar
+              match: to last
+              item: es:word:perdurar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atenuar
+              match: to lessen
+              item: es:word:atenuar
+            - term: afluencia
+              match: influx
+              item: es:word:afluencia
+            - term: proliferación
+              match: proliferation
+              item: es:word:proliferación
+            - term: nefasto
+              match: disastrous
+              item: es:word:nefasto
+            - term: alarmante
+              match: alarming
+              item: es:word:alarmante
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: drástico
+              match: drastic
+              item: es:word:drástico
+            - term: paulatino
+              match: gradual
+              item: es:word:paulatino
+            - term: ineludible
+              match: unavoidable
+              item: es:word:ineludible
+            - term: aberrante
+              match: aberrant
+              item: es:word:aberrante
+            - term: preventivo
+              match: preventive
+              item: es:word:preventivo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: regulador
+              match: regulatory
+              item: es:word:regulador
+            - term: plagar
+              match: to plague
+              item: es:word:plagar
+            - term: curvo
+              match: curved
+              item: es:word:curvo
+            - term: curvatura
+              match: curvature
+              item: es:word:curvatura
+            - term: triangular
+              match: triangular
+              item: es:word:triangular

@@ -1,0 +1,891 @@
+# C2 unit 284. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:elements
+section: es-en:c2-4
+title: Elements and compounds
+status: published
+lessons:
+  - key: es-en:c2:elements:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:nitrógeno
+      - es:word:nitrato
+      - es:word:carbonato
+      - es:word:sodio
+      - es:word:potasio
+      - es:word:litio
+      - es:word:aluminio
+      - es:word:óxido
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: terrorismo
+              match: terrorism
+              item: es:word:terrorismo
+            - term: sangriento
+              match: bloody
+              item: es:word:sangriento
+            - term: delatar
+              match: to give away
+              item: es:word:delatar
+            - term: dañino
+              match: harmful
+              item: es:word:dañino
+            - term: veneno
+              match: poison
+              item: es:word:veneno
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: esparcir
+              match: to scatter
+              item: es:word:esparcir
+            - term: mendigo
+              match: beggar
+              item: es:word:mendigo
+            - term: accidentar
+              match: to have an accident
+              item: es:word:accidentar
+            - term: terrorismo
+              match: terrorism
+              item: es:word:terrorismo
+            - term: sangriento
+              match: bloody
+              item: es:word:sangriento
+  - key: es-en:c2:elements:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:ozono
+      - es:word:acetato
+      - es:word:hidrocarburo
+      - es:word:gel
+      - es:word:fierro
+      - es:word:toxina
+      - es:word:sedimento
+      - es:word:sustrato
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: macabro
+              match: macabre
+              item: es:word:macabro
+            - term: espeluznante
+              match: hair-raising
+              item: es:word:espeluznante
+            - term: cautivar
+              match: to captivate
+              item: es:word:cautivar
+            - term: magnate
+              match: magnate
+              item: es:word:magnate
+            - term: matriz
+              match: womb
+              item: es:word:matriz
+  - key: es-en:c2:elements:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:absorción
+      - es:word:oxigenar
+      - es:word:inerte
+      - es:word:dilatar
+      - es:word:dispersar
+      - es:word:dispersión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gueto
+              match: ghetto
+              item: es:word:gueto
+            - term: antisocial
+              match: antisocial
+              item: es:word:antisocial
+            - term: marginalidad
+              match: marginality
+              item: es:word:marginalidad
+            - term: policial
+              match: police
+              item: es:word:policial
+            - term: inspeccionar
+              match: to inspect
+              item: es:word:inspeccionar
+  - key: es-en:c2:elements:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:disipar
+      - es:word:térmico
+      - es:word:volátil
+      - es:word:vibración
+      - es:word:vibrante
+      - es:word:impureza
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: incursión
+              match: raid
+              item: es:word:incursión
+            - term: implicación
+              match: implication
+              item: es:word:implicación
+            - term: impedido
+              match: disabled
+              item: es:word:impedido
+            - term: repentino
+              match: sudden
+              item: es:word:repentino
+            - term: acallar
+              match: to silence
+              item: es:word:acallar
+  - key: es-en:c2:elements:conditional-definition
+    type: grammar
+    title: 'Si se calienta, se dilata: laws of nature and definitions'
+    status: published
+    items:
+      - es:grammar:conditional-definition
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If a metal is heated, it expands.”?
+          options:
+            - text: Si un metal se calienta, se dilata.
+            - text: Si un metal se caliente, se dilata.
+            - text: Si un metal se calentaba, se dilatará.
+            - text: Si un metal calienta, dilatarse.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Let x be a real number.”?
+          options:
+            - text: Es x un número real que.
+            - text: Sea x un número real.
+            - text: Deja x ser un número real.
+            - text: Seamos x un número real.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Water is made up of hydrogen and oxygen. (use
+            constar)”?
+          options:
+            - text: El agua consta en hidrógeno y oxígeno.
+            - text: El agua consta con hidrógeno y oxígeno.
+            - text: El agua se consta hidrógeno y oxígeno.
+            - text: El agua consta de hidrógeno y oxígeno.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Water boils at a hundred degrees.”?
+          options:
+            - text: El agua hierve en cien grados.
+            - text: El agua hierva a cien grados.
+            - text: El agua hierve de cien grados.
+            - text: El agua hierve a cien grados.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “En ausencia de luz, la planta muere.” mean?
+          options:
+            - text: The plant dies when there is light.
+            - text: A dead plant gives no light.
+            - text: The plant that is missing needs light.
+            - text: Without light, the plant dies.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se define como la distancia entre dos puntos.” mean?
+          options:
+            - text: It defines two distant points.
+            - text: They found the distance between two points.
+            - text: The points are defined by a line.
+            - text: It is defined as the distance between two points.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Supongamos que la temperatura sea constante.” mean?
+          options:
+            - text: We suppose that the temperature was constant.
+            - text: Let us suppose that the temperature is constant.
+            - text: The temperature must always be constant.
+            - text: They say that the temperature is constant.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“Siempre que ___, el camino se inunda.” (each time: a fact) Which form
+            fits?'
+          options:
+            - text: llueva
+            - text: lloviera
+            - text: lloverá
+            - text: llueve
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Siempre y cuando no ___ la presión.” (provided that) Which form fits?
+          options:
+            - text: varía
+            - text: variará
+            - text: varió
+            - text: varíe
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “A if and only if B” =
+          options:
+            - text: A solo y si B
+            - text: A si y solo si B
+            - text: A si solamente B y
+            - text: A si o si B
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If sodium touches water, it burns. (use arder)
+          before: 'Si el sodio toca el agua, '
+          after: .
+          accept:
+            - text: arde
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That mixture is called “bronze”. (use denominar)
+          before: 'Esa mezcla se '
+          after: ' «bronce».'
+          accept:
+            - text: denomina
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The gas is made up of two elements. (use componer)
+          before: 'El gas se '
+          after: ' de dos elementos.'
+          accept:
+            - text: compone
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Each time it rains, the sediment rises. (use llover)
+          before: 'Cada vez que '
+          after: ', sube el sedimento.'
+          accept:
+            - text: llueve
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In the presence of oxygen, iron rusts. (use presencia)
+          before: 'En '
+          after: ' de oxígeno, el hierro se oxida.'
+          accept:
+            - text: presencia
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Suppose that x is equal to two. (use ser, subjunctive)
+          before: 'Supongamos que x '
+          after: ' igual a dos.'
+          accept:
+            - text: sea
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: At zero degrees, water freezes. (use congelarse)
+          answer:
+            text: A cero grados, el agua se congela.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cero
+                base: cero
+                reading: cero
+                item: es:word:cero
+              - surface: grados
+                base: grado
+                reading: grados
+                item: es:word:grado
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: congela
+                base: congelar
+                reading: congela
+                item: es:word:congelar
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: congele
+              base: congelar
+              reading: congele
+              item: es:word:congelar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Ozone is a gas that absorbs light. (use el ozono, absorber)
+          answer:
+            text: El ozono es un gas que absorbe luz.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ozono
+                base: ozono
+                reading: ozono
+                item: es:word:ozono
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: gas
+                base: gas
+                reading: gas
+                item: es:word:gas
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: absorbe
+                base: absorber
+                reading: absorbe
+                item: es:word:absorber
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: absorba
+              base: absorber
+              reading: absorba
+              item: es:word:absorber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If it is heated, it melts. (use calentarse, fundirse)
+          answer:
+            text: Si se calienta, se funde.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: calienta
+                base: calentar
+                reading: calienta
+                item: es:word:calentar
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: funde
+                base: fundar
+                reading: funde
+                item: es:word:fundar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 4
+              - 0
+              - 3
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'When a volatile liquid evaporates, it cools the air. (use evaporarse,
+            enfriar: enfría)'
+          answer:
+            text: Cuando un líquido volátil se evapora, enfría el aire.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: líquido
+                base: líquido
+                reading: líquido
+                item: es:word:líquido
+              - surface: volátil
+                base: volátil
+                reading: volátil
+                item: es:word:volátil
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: evapora
+                base: evaporar
+                reading: evapora
+                item: es:word:evaporar
+              - surface: enfría
+                base: enfriar
+                reading: enfría
+                item: es:word:enfriar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: aire
+                base: aire
+                reading: aire
+                item: es:word:aire
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 4
+              - 5
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The device consists of three parts. (use el aparato, constar)
+          answer:
+            text: El aparato consta de tres partes.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: aparato
+                base: aparato
+                reading: aparato
+                item: es:word:aparato
+              - surface: consta
+                base: constar
+                reading: consta
+                item: es:word:constar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: partes
+                base: parte
+                reading: partes
+                item: es:word:parte
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: It works only if there is electricity. (use funcionar, haber)
+          answer:
+            text: Funciona solo si hay electricidad.
+            tiles:
+              - surface: funciona
+                base: funcionar
+                reading: funciona
+                item: es:word:funcionar
+              - surface: solo
+                base: solo
+                reading: solo
+                item: es:word:solo
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: electricidad
+                base: electricidad
+                reading: electricidad
+                item: es:word:electricidad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Without oxygen there is no fire. (use en ausencia de)
+          answer:
+            text: En ausencia de oxígeno no hay fuego.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: ausencia
+                base: ausencia
+                reading: ausencia
+                item: es:word:ausencia
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: oxígeno
+                base: oxígeno
+                reading: oxígeno
+                item: es:word:oxígeno
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: fuego
+                base: fuego
+                reading: fuego
+                item: es:word:fuego
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c2:elements:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:elements:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A light, silvery metal used for cans and planes
+            is…”?
+          options:
+            - text: nitrógeno
+            - text: ozono
+            - text: aluminio
+            - text: sedimento
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Si se calienta, el gas se dispersa.” mean?
+          options:
+            - text: If it is heated, the gas spreads out.
+            - text: If the gas spreads, it gets hot.
+            - text: The gas heats what it touches.
+            - text: The gas would spread if they heated it.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A gas that reacts with nothing is…
+          options:
+            - text: volátil
+            - text: inerte
+            - text: vibrante
+            - text: térmico
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A poison made by a living thing is a…
+          options:
+            - text: impureza
+            - text: dispersión
+            - text: acetato
+            - text: toxina
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Metals expand with heat. (use dilatarse)
+          before: 'Los metales se '
+          after: ' con el calor.'
+          accept:
+            - text: dilatan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Milk contains potassium. (use potasio)
+          before: 'La leche contiene '
+          after: .
+          accept:
+            - text: potasio
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Petrol is a mixture of hydrocarbons. (use hidrocarburo)
+          before: 'La gasolina es una mezcla de '
+          after: .
+          accept:
+            - text: hidrocarburos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The clouds dispersed. (use la nube, disiparse: preterite)'
+          answer:
+            text: Las nubes se disiparon.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: nubes
+                base: nube
+                reading: nubes
+                item: es:word:nube
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: disiparon
+                base: disipar
+                reading: disiparon
+                item: es:word:disipar
+          distractors:
+            - surface: disipó
+              base: disipar
+              reading: disipó
+              item: es:word:disipar
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Batteries contain lithium. (use la batería, contener, litio)
+          answer:
+            text: Las baterías contienen litio.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: baterías
+                base: batería
+                reading: baterías
+                item: es:word:batería
+              - surface: contienen
+                base: contener
+                reading: contienen
+                item: es:word:contener
+              - surface: litio
+                base: litio
+                reading: litio
+                item: es:word:litio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aerolínea
+              match: airline
+              item: es:word:aerolínea
+            - term: aeronave
+              match: aircraft
+              item: es:word:aeronave
+            - term: aduanero
+              match: customs
+              item: es:word:aduanero
+            - term: despegue
+              match: takeoff
+              item: es:word:despegue
+            - term: transportista
+              match: carrier
+              item: es:word:transportista
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tractor
+              match: tractor
+              item: es:word:tractor
+            - term: vehicular
+              match: vehicular
+              item: es:word:vehicular
+            - term: conducción
+              match: driving
+              item: es:word:conducción
+            - term: rotación
+              match: rotation
+              item: es:word:rotación
+            - term: radar
+              match: radar
+              item: es:word:radar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rampa
+              match: ramp
+              item: es:word:rampa
+            - term: pasarela
+              match: catwalk
+              item: es:word:pasarela
+            - term: desembarco
+              match: landing
+              item: es:word:desembarco
+            - term: emplazamiento
+              match: site
+              item: es:word:emplazamiento
+            - term: itinerante
+              match: itinerant
+              item: es:word:itinerante
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: transitar
+              match: to travel
+              item: es:word:transitar
+            - term: paradero
+              match: whereabouts
+              item: es:word:paradero
+            - term: viable
+              match: viable
+              item: es:word:viable
+            - term: retardo
+              match: delay
+              item: es:word:retardo
+            - term: retorno
+              match: return
+              item: es:word:retorno
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: circundante
+              match: surrounding
+              item: es:word:circundante
+            - term: adyacente
+              match: adjacent
+              item: es:word:adyacente
+            - term: aledaño
+              match: neighboring
+              item: es:word:aledaño
+            - term: hinchada
+              match: fans
+              item: es:word:hinchada
+            - term: industrializar
+              match: to industrialize
+              item: es:word:industrializar

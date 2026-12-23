@@ -1,0 +1,785 @@
+# C2 unit 313. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:loose-ends
+section: es-en:c2-7
+title: The last stretch
+status: published
+lessons:
+  - key: es-en:c2:loose-ends:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:entramado
+      - es:word:enredo
+      - es:word:encierro
+      - es:word:descontrol
+      - es:word:descontrolar
+      - es:word:degenerado
+      - es:word:destructivo
+      - es:word:destructor
+      - es:word:depuración
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: chisme
+              match: gossip
+              item: es:word:chisme
+            - term: tirado
+              match: dirt cheap
+              item: es:word:tirado
+            - term: heavy
+              match: heavy
+              item: es:word:heavy
+            - term: hembra
+              match: female
+              item: es:word:hembra
+            - term: maña
+              match: knack
+              item: es:word:maña
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: uh
+              match: ugh
+              item: es:word:uh
+            - term: etcétera
+              match: et cetera
+              item: es:word:etcétera
+            - term: encendido
+              match: ignition
+              item: es:word:encendido
+            - term: colisión
+              match: collision
+              item: es:word:colisión
+            - term: quemado
+              match: burnt
+              item: es:word:quemado
+  - key: es-en:c2:loose-ends:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:desempeño
+      - es:word:desnudez
+      - es:word:ausentar
+      - es:word:cese
+      - es:word:impotente
+      - es:word:implante
+      - es:word:esclerosis
+      - es:word:tenia
+      - es:word:enclavar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: quimera
+              match: chimera
+              item: es:word:quimera
+            - term: capricho
+              match: whim
+              item: es:word:capricho
+            - term: casual
+              match: chance
+              item: es:word:casual
+            - term: garrote
+              match: club
+              item: es:word:garrote
+            - term: paliza
+              match: beating
+              item: es:word:paliza
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: despejar
+              match: to clear
+              item: es:word:despejar
+            - term: desplegar
+              match: to unfold
+              item: es:word:desplegar
+            - term: chisme
+              match: gossip
+              item: es:word:chisme
+            - term: tirado
+              match: dirt cheap
+              item: es:word:tirado
+            - term: heavy
+              match: heavy
+              item: es:word:heavy
+  - key: es-en:c2:loose-ends:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:retar
+      - es:word:ultimar
+      - es:word:sobremanera
+      - es:word:súbito
+      - es:word:seguimiento
+      - es:word:supervisión
+      - es:word:perfilar
+      - es:word:copar
+      - es:word:inmerso
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: palito
+              match: small stick
+              item: es:word:palito
+            - term: pito
+              match: whistle
+              item: es:word:pito
+            - term: flechar
+              match: to shoot with an arrow
+              item: es:word:flechar
+            - term: galón
+              match: gallon
+              item: es:word:galón
+            - term: ejem
+              match: ahem
+              item: es:word:ejem
+  - key: es-en:c2:loose-ends:c2-registers
+    type: grammar
+    title: The same thing in four registers
+    status: published
+    items:
+      - es:grammar:c2-registers
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Which one is formal?”?
+          options:
+            - text: Uf, no puedo, ¿eh?
+            - text: Ni hablar, tío.
+            - text: No me será posible asistir.
+            - text: Es que no me va bien.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Which one is familiar?”?
+          options:
+            - text: Le agradecería su colaboración.
+            - text: Oye, ¿me echas una mano?
+            - text: Se ruega colaboración.
+            - text: ¿Podría usted ayudarme?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means ““We don't accept cards” on a formal sign”?
+          options:
+            - text: No me traigas tarjetas.
+            - text: No se admiten tarjetas.
+            - text: Tarjetas, ni hablar.
+            - text: Es que no queremos tarjetas.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means ““to ask for” in an official letter”?
+          options:
+            - text: pedir un montón
+            - text: rogar por
+            - text: sacar
+            - text: solicitar
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se ruega guarden silencio.” mean?
+          options:
+            - text: Please be silent.
+            - text: They guard the silence.
+            - text: It is said that they are silent.
+            - text: They asked for silence, but nobody listened.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lamento comunicarle que no hay plazas.” mean?
+          options:
+            - text: I am sorry that you cannot communicate.
+            - text: I am sorry to tell you that there are no places.
+            - text: I regret telling you where the square is.
+            - text: They complain that there are no squares.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se iniciará posteriormente.” mean?
+          options:
+            - text: It began at the back.
+            - text: It will be the last to begin.
+            - text: It will begin later.
+            - text: It began too late.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “estirar la pata” is…
+          options:
+            - text: familiar, for “to die”
+            - text: formal, for “to die”
+            - text: neutral, for “to walk”
+            - text: literary, for “to rest”
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Le ruego que se largue” is funny because it…
+          options:
+            - text: is too long
+            - text: is an old form
+            - text: mixes two registers
+            - text: has no verb
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The best register is…
+          options:
+            - text: the highest
+            - text: the one that fits
+            - text: the oldest
+            - text: the shortest
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I would be grateful if you told me the time. (formal; use agradecer)
+          before: 'Le '
+          after: ' que me dijera la hora.'
+          accept:
+            - text: agradecería
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'His grandfather passed away. (formal; use fallecer: preterite)'
+          before: 'Su abuelo '
+          after: .
+          accept:
+            - text: falleció
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They like it a lot. (familiar; use montón)
+          before: 'Les gusta un '
+          after: .
+          accept:
+            - text: montón
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'On his arrival, he greeted everyone. (use llegar: the noun)'
+          before: 'A su '
+          after: ', saludó a todos.'
+          accept:
+            - text: llegada
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Smoking is not permitted. (formal sign; use permitir)
+          before: 'No se '
+          after: ' fumar.'
+          accept:
+            - text: permite
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'Hey, wait for me! (to a friend; use oír: command)'
+          before: ¡
+          after: ', espérame!'
+          accept:
+            - text: Oye
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: formal
+          word: empezar
+          accept:
+            - text: iniciar
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: formal
+          word: pedir
+          accept:
+            - text: solicitar
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: neutral
+          word: fallecer
+          accept:
+            - text: morir
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am sorry to inform you that the course is full. (formal, usted; use
+            lamentar, comunicar, le, completo)
+          answer:
+            text: Lamento comunicarle que el curso está completo.
+            tiles:
+              - surface: lamento
+                base: lamentar
+                reading: lamento
+                item: es:word:lamentar
+              - surface: comunicarle
+                base: comunicar
+                reading: comunicarle
+                item: es:word:comunicar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: curso
+                base: curso
+                reading: curso
+                item: es:word:curso
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: completo
+                base: completo
+                reading: completo
+                item: es:word:completo
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: siento
+              base: sentir
+              reading: siento
+              item: es:word:sentir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I would be grateful if you answered me soon. (usted; use agradecer,
+            contestar, pronto)
+          answer:
+            text: Le agradecería que me contestara pronto.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: agradecería
+                base: agradecer
+                reading: agradecería
+                item: es:word:agradecer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: contestara
+                base: contestar
+                reading: contestara
+                item: es:word:contestar
+              - surface: pronto
+                base: pronto
+                reading: pronto
+                item: es:word:pronto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Hey, give me a hand. (to a friend; use oye, echar)
+          answer:
+            text: Oye, échame una mano.
+            tiles:
+              - surface: oye
+                base: oír
+                reading: oye
+                item: es:word:oír
+              - surface: échame
+                base: echar
+                reading: échame
+                item: es:word:echar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: mano
+                base: mano
+                reading: mano
+                item: es:word:mano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'It will not be possible for me to go. (formal; use ser: future,
+            posible, me, ir)'
+          answer:
+            text: No me será posible ir.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: será
+                base: ser
+                reading: será
+                item: es:word:ser
+              - surface: posible
+                base: posible
+                reading: posible
+                item: es:word:posible
+              - surface: ir
+                base: ir
+                reading: ir
+                item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'Congratulations: you have reached the end! (to a friend; use
+            enhorabuena, llegar a, el final)'
+          answer:
+            text: 'Enhorabuena: ¡has llegado al final!'
+            tiles:
+              - surface: enhorabuena
+                base: enhorabuena
+                reading: enhorabuena
+                item: es:word:enhorabuena
+              - surface: has
+                base: haber
+                reading: has
+                item: es:word:haber
+              - surface: llegado
+                base: llegar
+                reading: llegado
+                item: es:word:llegar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:loose-ends:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:loose-ends:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Something sudden is…”?
+          options:
+            - text: impotente
+            - text: súbito
+            - text: inmerso
+            - text: enclavado
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Le agradecería que ultimara los detalles.” mean?
+          options:
+            - text: I thanked him for the last details.
+            - text: I would be grateful if you put the final touches to the details.
+            - text: He would thank me for giving him the details.
+            - text: The last detail was that he thanked her.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A net of many connected things is an…
+          options:
+            - text: encierro
+            - text: cese
+            - text: entramado
+            - text: implante
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To say “I bet you can't do it!” to someone is to… them.
+          options:
+            - text: ausentar
+            - text: perfilar
+            - text: copar
+            - text: retar
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: His performance in the job is excellent. (use desempeño)
+          before: 'Su '
+          after: ' en el trabajo es excelente.'
+          accept:
+            - text: desempeño
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The change delighted us greatly. (literary; use sobremanera)
+          before: 'El cambio nos encantó '
+          after: .
+          accept:
+            - text: sobremanera
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She is immersed in her work. (use inmerso)
+          before: 'Está '
+          after: ' en su trabajo.'
+          accept:
+            - text: inmersa
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The follow-up of the patients is essential. (use seguimiento, el
+            paciente, fundamental)
+          answer:
+            text: El seguimiento de los pacientes es fundamental.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: seguimiento
+                base: seguimiento
+                reading: seguimiento
+                item: es:word:seguimiento
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: pacientes
+                base: paciente
+                reading: pacientes
+                item: es:word:paciente
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: fundamental
+                base: fundamental
+                reading: fundamental
+                item: es:word:fundamental
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The tangle has a solution. (use el enredo, tener solución)
+          answer:
+            text: El enredo tiene solución.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: enredo
+                base: enredo
+                reading: enredo
+                item: es:word:enredo
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: solución
+                base: solución
+                reading: solución
+                item: es:word:solución
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: adrede
+              match: on purpose
+              item: es:word:adrede
+            - term: arbitrario
+              match: arbitrary
+              item: es:word:arbitrario
+            - term: aplicable
+              match: applicable
+              item: es:word:aplicable
+            - term: concerniente
+              match: concerning
+              item: es:word:concerniente
+            - term: respectivo
+              match: respective
+              item: es:word:respectivo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sobrante
+              match: leftover
+              item: es:word:sobrante
+            - term: pensante
+              match: thinking
+              item: es:word:pensante
+            - term: imperante
+              match: prevailing
+              item: es:word:imperante
+            - term: prominente
+              match: prominent
+              item: es:word:prominente
+            - term: predominio
+              match: ascendancy
+              item: es:word:predominio
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: eminente
+              match: eminent
+              item: es:word:eminente
+            - term: inusual
+              match: unusual
+              item: es:word:inusual
+            - term: ingente
+              match: huge
+              item: es:word:ingente
+            - term: inmediación
+              match: surroundings
+              item: es:word:inmediación
+            - term: tradicionalmente
+              match: traditionally
+              item: es:word:tradicionalmente
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lentamente
+              match: slowly
+              item: es:word:lentamente
+            - term: catalogar
+              match: to catalogue
+              item: es:word:catalogar
+            - term: denominador
+              match: denominator
+              item: es:word:denominador
+            - term: designación
+              match: designation
+              item: es:word:designación
+            - term: diferenciación
+              match: differentiation
+              item: es:word:diferenciación
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: distanciar
+              match: to distance
+              item: es:word:distanciar
+            - term: distar
+              match: to be far from
+              item: es:word:distar
+            - term: especialización
+              match: specialization
+              item: es:word:especialización
+            - term: estimación
+              match: estimation
+              item: es:word:estimación
+            - term: englobar
+              match: to include
+              item: es:word:englobar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: insertar
+              match: to insert
+              item: es:word:insertar
+            - term: adverso
+              match: adverse
+              item: es:word:adverso
+            - term: calamidad
+              match: calamity
+              item: es:word:calamidad
+            - term: colapsar
+              match: to collapse
+              item: es:word:colapsar
+            - term: fiasco
+              match: fiasco
+              item: es:word:fiasco

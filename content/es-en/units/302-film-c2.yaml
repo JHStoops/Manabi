@@ -1,0 +1,774 @@
+# C2 unit 302. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:film-c2
+section: es-en:c2-6
+title: Lights, camera
+status: published
+lessons:
+  - key: es-en:c2:film-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:cinematografía
+      - es:word:rodaje
+      - es:word:televidente
+      - es:word:plató
+      - es:word:casting
+      - es:word:diapositiva
+      - es:word:comentarista
+      - es:word:certamen
+      - es:word:promocional
+      - es:word:farsante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: multilateral
+              match: multilateral
+              item: es:word:multilateral
+            - term: unilateral
+              match: unilateral
+              item: es:word:unilateral
+            - term: transnacional
+              match: transnational
+              item: es:word:transnacional
+            - term: internacionalización
+              match: internationalization
+              item: es:word:internacionalización
+            - term: mediación
+              match: mediation
+              item: es:word:mediación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: subyacente
+              match: underlying
+              item: es:word:subyacente
+            - term: fundamentar
+              match: to base
+              item: es:word:fundamentar
+            - term: fortalecimiento
+              match: strengthening
+              item: es:word:fortalecimiento
+            - term: valoración
+              match: assessment
+              item: es:word:valoración
+            - term: valorización
+              match: increase in value
+              item: es:word:valorización
+  - key: es-en:c2:film-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:trance
+      - es:word:ovación
+      - es:word:corear
+      - es:word:cantor
+      - es:word:soplo
+      - es:word:tempo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: intermediación
+              match: intermediation
+              item: es:word:intermediación
+            - term: negociador
+              match: negotiator
+              item: es:word:negociador
+            - term: adhesión
+              match: support
+              item: es:word:adhesión
+            - term: patrocinio
+              match: sponsorship
+              item: es:word:patrocinio
+            - term: auspicio
+              match: auspices
+              item: es:word:auspicio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: valía
+              match: worth
+              item: es:word:valía
+            - term: cúmulo
+              match: accumulation
+              item: es:word:cúmulo
+            - term: estamento
+              match: social class
+              item: es:word:estamento
+            - term: comparecer
+              match: to appear
+              item: es:word:comparecer
+            - term: multilateral
+              match: multilateral
+              item: es:word:multilateral
+  - key: es-en:c2:film-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:conmemorativo
+      - es:word:entusiasta
+      - es:word:floreciente
+      - es:word:auge
+      - es:word:renombre
+      - es:word:boga
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mecenas
+              match: patron
+              item: es:word:mecenas
+            - term: aliado
+              match: ally
+              item: es:word:aliado
+            - term: encomienda
+              match: package
+              item: es:word:encomienda
+            - term: comendador
+              match: commander
+              item: es:word:comendador
+            - term: asistencial
+              match: welfare
+              item: es:word:asistencial
+  - key: es-en:c2:film-c2:adverbs-c2
+    type: grammar
+    title: 'Sobremanera, a duras penas: adverbs that lift a style'
+    status: published
+    items:
+      - es:grammar:adverbs-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We only just finished the shooting.”?
+          options:
+            - text: Terminamos el rodaje con penas duros.
+            - text: Terminamos a dura pena de rodaje.
+            - text: Terminamos el rodaje a duras penas.
+            - text: Terminamos el rodaje durante penas.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He accepted, grumbling.”?
+          options:
+            - text: Aceptó en regañadientes.
+            - text: Aceptó a regañadientes.
+            - text: Aceptó de dientes.
+            - text: Aceptó regañando dientes a.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “slowly and solemnly”?
+          options:
+            - text: lenta y solemnemente
+            - text: lentamente y solemne
+            - text: lento y solemnemente
+            - text: lentas y solemnementes
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I saw the whole film in one go.”?
+          options:
+            - text: Vi toda la película en una tira.
+            - text: Vi toda la película de un tirón.
+            - text: Vi toda la película por un tirón.
+            - text: Vi toda la película a una vez de.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “La crítica le dolió sobremanera.” mean?
+          options:
+            - text: The review hardly hurt him.
+            - text: The review hurt his hand.
+            - text: The review hurt him greatly.
+            - text: The review was in bad taste.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Entró de puntillas.” mean?
+          options:
+            - text: She came in on time.
+            - text: She came in on tiptoe.
+            - text: She came in at the point.
+            - text: She came in with a needle.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Con Marta estoy a mis anchas.” mean?
+          options:
+            - text: I am as wide as Marta.
+            - text: I feel at ease with Marta.
+            - text: Marta gives me space to work.
+            - text: I am tired of Marta.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ buen grado” Which word fits?
+          options:
+            - text: de
+            - text: a
+            - text: con
+            - text: por
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “de reojo” is a way of…
+          options:
+            - text: walking
+            - text: eating
+            - text: looking
+            - text: singing
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “a escondidas” ≠
+          options:
+            - text: a tientas
+            - text: sin cesar
+            - text: a gatas
+            - text: a las claras
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They applauded without stopping. (use cesar)
+          before: 'Aplaudieron sin '
+          after: .
+          accept:
+            - text: cesar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He did it unwillingly. (use gana)
+          before: 'Lo hizo de mala '
+          after: .
+          accept:
+            - text: gana
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I looked for the lamp, feeling my way in the dark.
+          before: 'Busqué la lámpara a '
+          after: .
+          accept:
+            - text: tientas
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She knows the whole role by heart. (use memoria)
+          before: 'Se sabe todo el papel de '
+          after: .
+          accept:
+            - text: memoria
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Clearly and briefly. (use claro)
+          before: ''
+          after: ' y brevemente.'
+          accept:
+            - text: Clara
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They smoke in secret. (use esconder)
+          before: 'Fuman a '
+          after: .
+          accept:
+            - text: escondidas
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: adverb
+          word: solemne
+          accept:
+            - text: solemnemente
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 'two adverbs: firme + claro'
+          word: firme, claro
+          accept:
+            - text: firme y claramente
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The TV viewers voted in secret. (use el televidente, votar: preterite,
+            escondidas)'
+          answer:
+            text: Los televidentes votaron a escondidas.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: televidentes
+                base: televidente
+                reading: televidentes
+                item: es:word:televidente
+              - surface: votaron
+                base: votar
+                reading: votaron
+                item: es:word:votar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: escondidas
+                base: esconder
+                reading: escondidas
+                item: es:word:esconder
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: secretas
+              base: secreto
+              reading: secretas
+              item: es:word:secreto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The film pleased us greatly. (use gustar: preterite, sobremanera)'
+          answer:
+            text: La película nos gustó sobremanera.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: gustó
+                base: gustar
+                reading: gustó
+                item: es:word:gustar
+              - surface: sobremanera
+                base: sobremanera
+                reading: sobremanera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The baby goes on all fours. (use ir, gatas)
+          answer:
+            text: El bebé va a gatas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: gatas
+                base: gato
+                reading: gatas
+                item: es:word:gato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'I slept ten hours in one go. (use dormir: preterite, tirón)'
+          answer:
+            text: Dormí diez horas de un tirón.
+            tiles:
+              - surface: dormí
+                base: dormir
+                reading: dormí
+                item: es:word:dormir
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: horas
+                base: hora
+                reading: horas
+                item: es:word:hora
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: tirón
+                base: tirón
+                reading: tirón
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: He can barely walk. (use poder, caminar, duras penas)
+          answer:
+            text: Puede caminar a duras penas.
+            tiles:
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: caminar
+                base: caminar
+                reading: caminar
+                item: es:word:caminar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: duras
+                base: duro
+                reading: duras
+                item: es:word:duro
+              - surface: penas
+                base: pena
+                reading: penas
+                item: es:word:pena
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:c2:film-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:film-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “An audience that claps on its feet gives an…”?
+          options:
+            - text: ovación
+            - text: auge
+            - text: certamen
+            - text: casting
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “A duras penas acabamos el rodaje en el plató.” mean?
+          options:
+            - text: We finished filming because it was too hard.
+            - text: We never finished filming on the plateau.
+            - text: Filming in the studio was a punishment.
+            - text: We only just finished filming in the studio.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A person who watches television is a…
+          options:
+            - text: cantor
+            - text: televidente
+            - text: comentarista
+            - text: farsante
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something popular now is “en…”
+          options:
+            - text: boga
+            - text: soplo
+            - text: tempo
+            - text: trance
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The director was greatly moved. (use sobremanera)
+          before: 'El director se emocionó '
+          after: .
+          accept:
+            - text: sobremanera
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'The industry is at its peak: it is booming. (use auge)'
+          before: 'La industria está en '
+          after: .
+          accept:
+            - text: auge
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The audience sang along: they chorused the song. (use corear:
+            preterite)'
+          before: 'El público '
+          after: ' la canción.'
+          accept:
+            - text: coreó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The contest attracts fans from all over the world. (use el certamen,
+            atraer, entusiasta)
+          answer:
+            text: El certamen atrae a entusiastas de todo el mundo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: certamen
+                base: certamen
+                reading: certamen
+                item: es:word:certamen
+              - surface: atrae
+                base: atraer
+                reading: atrae
+                item: es:word:atraer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: entusiastas
+                base: entusiasta
+                reading: entusiastas
+                item: es:word:entusiasta
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mundo
+                base: mundo
+                reading: mundo
+                item: es:word:mundo
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The commentator is an impostor. (a man; use farsante)
+          answer:
+            text: El comentarista es un farsante.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: comentarista
+                base: comentarista
+                reading: comentarista
+                item: es:word:comentarista
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: farsante
+                base: farsante
+                reading: farsante
+                item: es:word:farsante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: grabado
+              match: engraving
+              item: es:word:grabado
+            - term: collage
+              match: collage
+              item: es:word:collage
+            - term: busto
+              match: bust
+              item: es:word:busto
+            - term: iconografía
+              match: iconography
+              item: es:word:iconografía
+            - term: simbolismo
+              match: symbolism
+              item: es:word:simbolismo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: simbología
+              match: symbols
+              item: es:word:simbología
+            - term: expositor
+              match: exhibitor
+              item: es:word:expositor
+            - term: ilustrador
+              match: illustrator
+              item: es:word:ilustrador
+            - term: ilustración
+              match: illustration
+              item: es:word:ilustración
+            - term: plantel
+              match: staff
+              item: es:word:plantel
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: romería
+              match: religious pilgrimage
+              item: es:word:romería
+            - term: romero
+              match: rosemary
+              item: es:word:romero
+            - term: enmarcar
+              match: to frame
+              item: es:word:enmarcar
+            - term: admirable
+              match: admirable
+              item: es:word:admirable
+            - term: innovar
+              match: to innovate
+              item: es:word:innovar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rústico
+              match: rustic
+              item: es:word:rústico
+            - term: solemne
+              match: solemn
+              item: es:word:solemne
+            - term: curvar
+              match: to bend
+              item: es:word:curvar
+            - term: encarnar
+              match: to embody
+              item: es:word:encarnar
+            - term: inaugural
+              match: inaugural
+              item: es:word:inaugural
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: efímero
+              match: short-lived
+              item: es:word:efímero
+            - term: irreal
+              match: unreal
+              item: es:word:irreal
+            - term: ordinario
+              match: ordinary
+              item: es:word:ordinario
+            - term: narrativa
+              match: narrative
+              item: es:word:narrativa
+            - term: rima
+              match: rhyme
+              item: es:word:rima

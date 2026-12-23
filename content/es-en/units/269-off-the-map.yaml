@@ -1,0 +1,832 @@
+# C2 unit 269. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:off-the-map
+section: es-en:c2-2
+title: Off the beaten track
+status: published
+lessons:
+  - key: es-en:c2:off-the-map:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:insular
+      - es:word:alberca
+      - es:word:dique
+      - es:word:crecida
+      - es:word:atrio
+      - es:word:cúpula
+      - es:word:vacacional
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aposento
+              match: room
+              item: es:word:aposento
+            - term: gabinete
+              match: cabinet
+              item: es:word:gabinete
+            - term: lavadero
+              match: laundry room
+              item: es:word:lavadero
+            - term: gallinero
+              match: henhouse
+              item: es:word:gallinero
+            - term: viga
+              match: beam
+              item: es:word:viga
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estaca
+              match: stake
+              item: es:word:estaca
+            - term: hacha
+              match: ax
+              item: es:word:hacha
+            - term: maza
+              match: mace
+              item: es:word:maza
+            - term: basurero
+              match: garbage collector
+              item: es:word:basurero
+            - term: papelera
+              match: wastebasket
+              item: es:word:papelera
+  - key: es-en:c2:off-the-map:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:vivencia
+      - es:word:víveres
+      - es:word:espino
+      - es:word:veta
+      - es:word:presenciar
+      - es:word:marea
+      - es:word:accidentado
+      - es:word:divisar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vidriera
+              match: stained glass window
+              item: es:word:vidriera
+            - term: callejón
+              match: alley
+              item: es:word:callejón
+            - term: hilera
+              match: row
+              item: es:word:hilera
+            - term: puntilla
+              match: lace trim
+              item: es:word:puntilla
+            - term: cojín
+              match: cushion
+              item: es:word:cojín
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: choza
+              match: hut
+              item: es:word:choza
+            - term: caserío
+              match: farmhouse
+              item: es:word:caserío
+            - term: baúl
+              match: trunk
+              item: es:word:baúl
+            - term: nicho
+              match: niche
+              item: es:word:nicho
+            - term: aposento
+              match: room
+              item: es:word:aposento
+  - key: es-en:c2:off-the-map:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cazadora
+      - es:word:aventurar
+      - es:word:traspasar
+      - es:word:traspaso
+      - es:word:volcar
+      - es:word:estéril
+      - es:word:aproximación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cochera
+              match: garage
+              item: es:word:cochera
+            - term: barrote
+              match: bar
+              item: es:word:barrote
+            - term: tornillo
+              match: screw
+              item: es:word:tornillo
+            - term: tuerca
+              match: nut
+              item: es:word:tuerca
+            - term: gancho
+              match: hook
+              item: es:word:gancho
+  - key: es-en:c2:off-the-map:movement-verbs-c2
+    type: grammar
+    title: 'Subió corriendo, cruzó a nado: where first, then how'
+    status: published
+    items:
+      - es:grammar:movement-verbs-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He ran up the stairs.”?
+          options:
+            - text: Corrió arriba las escaleras.
+            - text: Corrió subiendo de las escaleras.
+            - text: Subió corrido las escaleras.
+            - text: Subió las escaleras corriendo.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She swam across the river.”?
+          options:
+            - text: Nadó a través cruzado el río.
+            - text: Cruzó el río a nado.
+            - text: Nadó cruz el río.
+            - text: Cruzó el río nadado.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They tiptoed out.”?
+          options:
+            - text: Salieron de puntillas.
+            - text: Puntillaron fuera.
+            - text: Salieron en puntas que.
+            - text: Puntearon salir.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He kicked the door open.”?
+          options:
+            - text: Abrió la puerta de una patada.
+            - text: Pateó la puerta abierta.
+            - text: Pateó abrir la puerta.
+            - text: Abrió la puerta pateada.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Pasó de largo sin mirarnos.” mean?
+          options:
+            - text: He went straight past without looking at us.
+            - text: He took a long time to look at us.
+            - text: He looked at us for a long while.
+            - text: He passed us a long thing without looking.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El barco se fue mar adentro.” mean?
+          options:
+            - text: The boat sank in the sea.
+            - text: The boat came in from the sea.
+            - text: The sea came into the boat.
+            - text: The boat went out to sea.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Buscó la luz a tientas.” mean?
+          options:
+            - text: He felt around in the dark for the light.
+            - text: He looked for the light at night with a torch.
+            - text: He was tempted to turn on the light.
+            - text: He tried to buy a lamp.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In “Subió corriendo”, the direction is in…
+          options:
+            - text: the gerund
+            - text: a preposition
+            - text: the subject
+            - text: the verb
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “They flew back” =
+          options:
+            - text: Volaron atrás de
+            - text: Volaron espalda
+            - text: Volvieron en avión
+            - text: Atrás volaron en
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “calle ___” (up the street) Which word fits?
+          options:
+            - text: encima
+            - text: arriba
+            - text: sobre
+            - text: alto
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The child crawled into the room. (use entrar, a gatas)
+          before: 'El niño '
+          after: ' a gatas en el cuarto.'
+          accept:
+            - text: entró
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They crossed the desert on horseback. (use caballo)
+          before: 'Cruzaron el desierto '
+          after: ' caballo.'
+          accept:
+            - text: a
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'We drifted downriver. (use ir: preterite, río)'
+          before: 'Fuimos río '
+          after: .
+          accept:
+            - text: abajo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She ran out into the street. (use correr)
+          before: 'Salió '
+          after: ' a la calle.'
+          accept:
+            - text: corriendo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He walked back home. (use volver, pie)
+          before: 'Volvió a casa a '
+          after: .
+          accept:
+            - text: pie
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He was pacing from one side to the other. (use lado)
+          before: 'Caminaba de un '
+          after: ' a otro.'
+          accept:
+            - text: lado
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The thief ran away. (use el ladrón, irse: preterite, correr)'
+          answer:
+            text: El ladrón se fue corriendo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ladrón
+                base: ladrón
+                reading: ladrón
+                item: es:word:ladrón
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fue
+                base: ir
+                reading: fue
+                item: es:word:ir
+              - surface: corriendo
+                base: correr
+                reading: corriendo
+                item: es:word:correr
+          distractors:
+            - surface: corrió
+              base: correr
+              reading: corrió
+              item: es:word:correr
+            - surface: lejos
+              base: lejos
+              reading: lejos
+              item: es:word:lejos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They swam to the island. (no border crossed; use nadar)
+          answer:
+            text: Nadaron hasta la isla.
+            tiles:
+              - surface: nadaron
+                base: nadar
+                reading: nadaron
+                item: es:word:nadar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: isla
+                base: isla
+                reading: isla
+                item: es:word:isla
+          distractors:
+            - surface: nado
+              base: nadar
+              reading: nado
+              item: es:word:nadar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'She jumped into the water. (use meterse: preterite, de un salto)'
+          answer:
+            text: Se metió en el agua de un salto.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: metió
+                base: meter
+                reading: metió
+                item: es:word:meter
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: salto
+                base: salto
+                reading: salto
+                item: es:word:salto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We walked around the lake. (use rodear, el lago, a pie)
+          answer:
+            text: Rodeamos el lago a pie.
+            tiles:
+              - surface: rodeamos
+                base: rodear
+                reading: rodeamos
+                item: es:word:rodear
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: lago
+                base: lago
+                reading: lago
+                item: es:word:lago
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: pie
+                base: pie
+                reading: pie
+                item: es:word:pie
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She danced down the stairs. (use bajar, las escaleras, bailar)
+          answer:
+            text: Bajó las escaleras bailando.
+            tiles:
+              - surface: bajó
+                base: bajar
+                reading: bajó
+                item: es:word:bajar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: escaleras
+                base: escalera
+                reading: escaleras
+                item: es:word:escalera
+              - surface: bailando
+                base: bailar
+                reading: bailando
+                item: es:word:bailar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'The dog swam across the lake. (use cruzar, nadar: gerund)'
+          answer:
+            text: El perro cruzó el lago nadando.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: cruzó
+                base: cruzar
+                reading: cruzó
+                item: es:word:cruzar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: lago
+                base: lago
+                reading: lago
+                item: es:word:lago
+              - surface: nadando
+                base: nadar
+                reading: nadando
+                item: es:word:nadar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: They came in on tiptoe.
+          answer:
+            text: Entraron de puntillas.
+            tiles:
+              - surface: entraron
+                base: entrar
+                reading: entraron
+                item: es:word:entrar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: puntillas
+                base: puntilla
+                reading: puntillas
+                item: es:word:puntilla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:c2:off-the-map:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:off-the-map:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The sea rises and falls twice a day. That is
+            the…”?
+          options:
+            - text: veta
+            - text: cúpula
+            - text: marea
+            - text: crecida
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Cruzamos el dique a pie y divisamos una cúpula.” mean?
+          options:
+            - text: We walked under the dome to the dam.
+            - text: We saw the dam from the dome.
+            - text: We stopped at the dam and drew a dome.
+            - text: We crossed the dam on foot and made out a dome.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Land where nothing grows is…
+          options:
+            - text: estéril
+            - text: insular
+            - text: vacacional
+            - text: accidentada
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The food that you take on a long journey is your…
+          options:
+            - text: vivencias
+            - text: alberca
+            - text: víveres
+            - text: espinos
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The guide witnessed the accident. (a man; use presenciar)
+          before: 'El guía '
+          after: ' el accidente.'
+          accept:
+            - text: presenció
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'We walked upriver: it was a holiday experience. (use arriba)'
+          before: 'Fuimos río '
+          after: ': fue una vivencia inolvidable.'
+          accept:
+            - text: arriba
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The rain made the river rise and the canoe turn over. (use volcar)
+          before: 'La crecida del río hizo '
+          after: ' la canoa.'
+          accept:
+            - text: volcar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Nobody ventures beyond the bridge. (use aventurarse, más allá de)
+          answer:
+            text: Nadie se aventura más allá del puente.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: aventura
+                base: aventurar
+                reading: aventura
+                item: es:word:aventurar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: allá
+                base: allá
+                reading: allá
+                item: es:word:allá
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: puente
+                base: puente
+                reading: puente
+                item: es:word:puente
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: aventure
+              base: aventurar
+              reading: aventure
+              item: es:word:aventurar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The terrain is very rough. (use el terreno, accidentado)
+          answer:
+            text: El terreno es muy accidentado.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: terreno
+                base: terreno
+                reading: terreno
+                item: es:word:terreno
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: accidentado
+                base: accidentado
+                reading: accidentado
+                item: es:word:accidentado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abono
+              match: season ticket
+              item: es:word:abono
+            - term: abonar
+              match: to pay
+              item: es:word:abonar
+            - term: estiércol
+              match: manure
+              item: es:word:estiércol
+            - term: fertilizante
+              match: fertilizer
+              item: es:word:fertilizante
+            - term: arado
+              match: plow
+              item: es:word:arado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: agronomía
+              match: agronomy
+              item: es:word:agronomía
+            - term: vacuno
+              match: bovine
+              item: es:word:vacuno
+            - term: porcino
+              match: pig
+              item: es:word:porcino
+            - term: yegua
+              match: mare
+              item: es:word:yegua
+            - term: camada
+              match: litter
+              item: es:word:camada
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: manada
+              match: herd
+              item: es:word:manada
+            - term: cerda
+              match: sow
+              item: es:word:cerda
+            - term: liebre
+              match: hare
+              item: es:word:liebre
+            - term: ganso
+              match: goose
+              item: es:word:ganso
+            - term: hoz
+              match: sickle
+              item: es:word:hoz
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: oca
+              match: goose
+              item: es:word:oca
+            - term: pasto
+              match: grass
+              item: es:word:pasto
+            - term: cercar
+              match: to fence in
+              item: es:word:cercar
+            - term: regadío
+              match: irrigated land
+              item: es:word:regadío
+            - term: mayoral
+              match: farm manager
+              item: es:word:mayoral
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fundo
+              match: country estate
+              item: es:word:fundo
+            - term: sudadera
+              match: sweatshirt
+              item: es:word:sudadera
+            - term: calzón
+              match: underpants
+              item: es:word:calzón
+            - term: calza
+              match: leggings
+              item: es:word:calza
+            - term: atuendo
+              match: outfit
+              item: es:word:atuendo

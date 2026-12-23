@@ -1,0 +1,897 @@
+# C2 unit 275. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:legislation
+section: es-en:c2-3
+title: Making laws
+status: published
+lessons:
+  - key: es-en:c2:legislation:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:legislar
+      - es:word:legislación
+      - es:word:legalización
+      - es:word:legitimar
+      - es:word:parlamentario
+      - es:word:denegar
+      - es:word:demandante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: oleaje
+              match: swell
+              item: es:word:oleaje
+            - term: litoral
+              match: coast
+              item: es:word:litoral
+            - term: brisa
+              match: breeze
+              item: es:word:brisa
+            - term: neblina
+              match: mist
+              item: es:word:neblina
+            - term: cascada
+              match: waterfall
+              item: es:word:cascada
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rinoceronte
+              match: rhinoceros
+              item: es:word:rinoceronte
+            - term: cuervo
+              match: raven
+              item: es:word:cuervo
+            - term: cigüeña
+              match: stork
+              item: es:word:cigüeña
+            - term: ruiseñor
+              match: nightingale
+              item: es:word:ruiseñor
+            - term: medusa
+              match: jellyfish
+              item: es:word:medusa
+  - key: es-en:c2:legislation:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:ordenación
+      - es:word:multar
+      - es:word:sancionar
+      - es:word:retención
+      - es:word:cancelación
+      - es:word:asegurador
+      - es:word:solvencia
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estanque
+              match: pond
+              item: es:word:estanque
+            - term: foso
+              match: pit
+              item: es:word:foso
+            - term: riachuelo
+              match: small stream
+              item: es:word:riachuelo
+            - term: cauce
+              match: riverbed
+              item: es:word:cauce
+            - term: barranca
+              match: ravine
+              item: es:word:barranca
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: oruga
+              match: caterpillar
+              item: es:word:oruga
+            - term: avispa
+              match: wasp
+              item: es:word:avispa
+            - term: víbora
+              match: viper
+              item: es:word:víbora
+            - term: colmena
+              match: beehive
+              item: es:word:colmena
+            - term: larva
+              match: larva
+              item: es:word:larva
+  - key: es-en:c2:legislation:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:divisa
+      - es:word:patrimonial
+      - es:word:portador
+      - es:word:limitado
+      - es:word:lineamiento
+      - es:word:infiltrar
+      - es:word:tenencia
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ultramar
+              match: overseas
+              item: es:word:ultramar
+            - term: navío
+              match: ship
+              item: es:word:navío
+            - term: anguila
+              match: eel
+              item: es:word:anguila
+            - term: cisne
+              match: swan
+              item: es:word:cisne
+            - term: avestruz
+              match: ostrich
+              item: es:word:avestruz
+  - key: es-en:c2:legislation:se-constitutive
+    type: grammar
+    title: 'Se entiende por, tendrá la consideración de: defining terms'
+    status: published
+    items:
+      - es:grammar:se-constitutive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “For the purposes of this law, “minor” means…”?
+          options:
+            - text: A efecto esta ley, entiende para «menor»…
+            - text: En efectos de esta ley, se entiende «menor» a…
+            - text: A efectos de esta ley, se entiende por «menor»…
+            - text: Por efectos de esta ley, es entendido para «menor»…
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The sale is prohibited. (law; use quedar)”?
+          options:
+            - text: Queda prohibido la venta.
+            - text: Queda prohibida la venta.
+            - text: Queda prohibir la venta.
+            - text: Se queda prohibida a la venta.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “unless otherwise agreed”?
+          options:
+            - text: salvo pacto en contrario
+            - text: salvo pacto al otro
+            - text: salvo que pacto contrario
+            - text: salvo en pacto contra
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “anyone who infringes this rule”?
+          options:
+            - text: todo aquel que infringe a esta norma
+            - text: todo aquel que infrinja esta norma
+            - text: todos aquel que infrinja esta norma
+            - text: todo aquello que infrinja esta norma
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El demandante presentará la solicitud por escrito.” mean?
+          options:
+            - text: The claimant may submit the request in writing.
+            - text: The claimant must submit the request in writing.
+            - text: The claimant is probably writing the request.
+            - text: The claimant wrote the request.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Tendrá la consideración de infracción grave.” mean?
+          options:
+            - text: It shall be deemed a serious offence.
+            - text: They will consider a serious offence.
+            - text: It is serious to be considerate.
+            - text: It will have serious considerations.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Quedan canceladas todas las licencias.” mean?
+          options:
+            - text: All licenses are hereby canceled.
+            - text: All the canceled licenses stay here.
+            - text: There are no canceled licenses left.
+            - text: They will stay until all the licenses are canceled.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ prohibidas las armas.” Which form fits?
+          options:
+            - text: Queda
+            - text: Quedas
+            - text: Quedan
+            - text: Quedar
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: In a law, “pagará” means…
+          options:
+            - text: must pay
+            - text: will probably pay
+            - text: would like to pay
+            - text: is paying now
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Se ___ por «valores» los siguientes documentos.” Which form fits?
+          options:
+            - text: entiende a
+            - text: entendemos
+            - text: entender
+            - text: entienden
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: For the purposes of this contract… (use efecto)
+          before: 'A '
+          after: ' de este contrato…'
+          accept:
+            - text: efectos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: By “solvency” is meant the ability to pay. (use entender)
+          before: 'Se '
+          after: ' por «solvencia» la capacidad de pagar.'
+          accept:
+            - text: entiende
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Smoking is hereby prohibited. (use quedar)
+          before: ''
+          after: ' prohibido fumar.'
+          accept:
+            - text: Queda
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'The bearer must show the document. (law; use deber: future)'
+          before: 'El portador '
+          after: ' mostrar el documento.'
+          accept:
+            - text: deberá
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Anyone who does not comply will be fined. (use multar)
+          before: 'Todo aquel que incumpla será '
+          after: .
+          accept:
+            - text: multado
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The contract shall be deemed void. (use considerar, future)
+          before: 'El contrato se '
+          after: ' nulo.'
+          accept:
+            - text: considerará
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The holding of weapons is prohibited. (use quedar prohibido, la
+            tenencia, el arma)
+          answer:
+            text: Queda prohibida la tenencia de armas.
+            tiles:
+              - surface: queda
+                base: quedar
+                reading: queda
+                item: es:word:quedar
+              - surface: prohibida
+                base: prohibir
+                reading: prohibida
+                item: es:word:prohibir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tenencia
+                base: tenencia
+                reading: tenencia
+                item: es:word:tenencia
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: armas
+                base: arma
+                reading: armas
+                item: es:word:arma
+          distractors:
+            - surface: prohibido
+              base: prohibir
+              reading: prohibido
+              item: es:word:prohibir
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Unless otherwise agreed, each party will pay half. (use pacto, la parte,
+            la mitad)
+          answer:
+            text: Salvo pacto en contrario, cada parte pagará la mitad.
+            tiles:
+              - surface: salvo
+                base: salvo
+                reading: salvo
+                item: es:word:salvo
+              - surface: pacto
+                base: pacto
+                reading: pacto
+                item: es:word:pacto
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: contrario
+                base: contrario
+                reading: contrario
+                item: es:word:contrario
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: parte
+                base: parte
+                reading: parte
+                item: es:word:parte
+              - surface: pagará
+                base: pagar
+                reading: pagará
+                item: es:word:pagar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mitad
+                base: mitad
+                reading: mitad
+                item: es:word:mitad
+          distractors:
+            - surface: sin
+              base: sin
+              reading: sin
+              item: es:word:sin
+            - surface: contra
+              base: contra
+              reading: contra
+              item: es:word:contra
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The rules shall be published in May. (law; use publicar: future with
+            se)'
+          answer:
+            text: Las normas se publicarán en mayo.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: normas
+                base: norma
+                reading: normas
+                item: es:word:norma
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: publicarán
+                base: publicar
+                reading: publicarán
+                item: es:word:publicar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mayo
+                base: mayo
+                reading: mayo
+                item: es:word:mayo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: All payments are hereby canceled. (use quedar, cancelar, los pagos)
+          answer:
+            text: Quedan cancelados todos los pagos.
+            tiles:
+              - surface: quedan
+                base: quedar
+                reading: quedan
+                item: es:word:quedar
+              - surface: cancelados
+                base: cancelado
+                reading: cancelados
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: pagos
+                base: pago
+                reading: pagos
+                item: es:word:pago
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: This does not mean that it is legal. (use ello, significar, ser legal)
+          answer:
+            text: Ello no significa que sea legal.
+            tiles:
+              - surface: ello
+                base: ello
+                reading: ello
+                item: es:word:ello
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: significa
+                base: significar
+                reading: significa
+                item: es:word:significar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: legal
+                base: legal
+                reading: legal
+                item: es:word:legal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'The judge may refuse the request. (law; use el juez, poder: future,
+            denegar)'
+          answer:
+            text: El juez podrá denegar la solicitud.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: juez
+                base: juez
+                reading: juez
+                item: es:word:juez
+              - surface: podrá
+                base: poder
+                reading: podrá
+                item: es:word:poder
+              - surface: denegar
+                base: denegar
+                reading: denegar
+                item: es:word:denegar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: solicitud
+                base: solicitud
+                reading: solicitud
+                item: es:word:solicitud
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'By “tenant” is meant whoever pays the rent. (use entender, «inquilino»,
+            quien, pagar: subjunctive, el alquiler)'
+          answer:
+            text: Se entiende por «inquilino» quien pague el alquiler.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: entiende
+                base: entender
+                reading: entiende
+                item: es:word:entender
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: inquilino
+                base: inquilino
+                reading: inquilino
+                item: es:word:inquilino
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: pague
+                base: pagar
+                reading: pague
+                item: es:word:pagar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: alquiler
+                base: alquiler
+                reading: alquiler
+                item: es:word:alquiler
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: es-en:c2:legislation:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:legislation:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Making something legal is its…”?
+          options:
+            - text: retención
+            - text: cancelación
+            - text: legalización
+            - text: tenencia
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Queda denegada la solicitud del demandante.” mean?
+          options:
+            - text: The claimant refuses to make a request.
+            - text: The claimant may repeat the request.
+            - text: The claimant's request is refused.
+            - text: The request is still on the claimant's desk.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Dollars and euros are…
+          options:
+            - text: divisas
+            - text: aseguradores
+            - text: lineamientos
+            - text: ordenaciones
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone who can pay their debts has…
+          options:
+            - text: retención
+            - text: solvencia
+            - text: ordenación
+            - text: tenencia
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: By “bearer” is meant whoever has the document. (use entender)
+          before: 'Se '
+          after: ' por «portador» quien tenga el documento.'
+          accept:
+            - text: entiende
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Parliament has legislated on the matter. (use legislar)
+          before: 'El parlamento ha '
+          after: ' sobre el asunto.'
+          accept:
+            - text: legislado
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They fined him. (use multar)
+          before: 'Lo '
+          after: .
+          accept:
+            - text: multaron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Liability is limited. (use la responsabilidad, estar limitado)
+          answer:
+            text: La responsabilidad está limitada.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: responsabilidad
+                base: responsabilidad
+                reading: responsabilidad
+                item: es:word:responsabilidad
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: limitada
+                base: limitado
+                reading: limitada
+                item: es:word:limitado
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: limitar
+              base: limitar
+              reading: limitar
+              item: es:word:limitar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'They sanctioned the company. (use sancionar a: preterite)'
+          answer:
+            text: Sancionaron a la empresa.
+            tiles:
+              - surface: sancionaron
+                base: sancionar
+                reading: sancionaron
+                item: es:word:sancionar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: empresa
+                base: empresa
+                reading: empresa
+                item: es:word:empresa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estipular
+              match: to stipulate
+              item: es:word:estipular
+            - term: contractual
+              match: contractual
+              item: es:word:contractual
+            - term: vinculante
+              match: binding
+              item: es:word:vinculante
+            - term: cesión
+              match: transfer
+              item: es:word:cesión
+            - term: aval
+              match: endorsement
+              item: es:word:aval
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: avalar
+              match: to endorse
+              item: es:word:avalar
+            - term: honorario
+              match: honorary
+              item: es:word:honorario
+            - term: inhabilitar
+              match: to disqualify
+              item: es:word:inhabilitar
+            - term: incumplir
+              match: to break
+              item: es:word:incumplir
+            - term: incompatibilidad
+              match: incompatibility
+              item: es:word:incompatibilidad
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vigencia
+              match: validity
+              item: es:word:vigencia
+            - term: revocar
+              match: to revoke
+              item: es:word:revocar
+            - term: suscripción
+              match: subscription
+              item: es:word:suscripción
+            - term: copyright
+              match: copyright
+              item: es:word:copyright
+            - term: titularidad
+              match: ownership
+              item: es:word:titularidad
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: patente
+              match: patent
+              item: es:word:patente
+            - term: patentar
+              match: to patent
+              item: es:word:patentar
+            - term: adjudicación
+              match: award
+              item: es:word:adjudicación
+            - term: expropiación
+              match: expropriation
+              item: es:word:expropiación
+            - term: expensas
+              match: expenses
+              item: es:word:expensas
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resguardo
+              match: receipt
+              item: es:word:resguardo
+            - term: regir
+              match: to govern
+              item: es:word:regir
+            - term: ordenanza
+              match: ordinance
+              item: es:word:ordenanza
+            - term: supuesto
+              match: supposed
+              item: es:word:supuesto
+            - term: lícito
+              match: lawful
+              item: es:word:lícito
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: adscribir
+              match: to assign
+              item: es:word:adscribir
+            - term: fiscalía
+              match: prosecutor's office
+              item: es:word:fiscalía
+            - term: letrado
+              match: lawyer
+              item: es:word:letrado
+            - term: alegato
+              match: plea
+              item: es:word:alegato
+            - term: alegar
+              match: to claim
+              item: es:word:alegar

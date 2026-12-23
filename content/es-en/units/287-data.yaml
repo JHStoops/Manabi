@@ -1,0 +1,784 @@
+# C2 unit 287. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:data
+section: es-en:c2-4
+title: Data
+status: published
+lessons:
+  - key: es-en:c2:data:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:procesador
+      - es:word:procesado
+      - es:word:programador
+      - es:word:codificar
+      - es:word:cibernética
+      - es:word:interconexión
+      - es:word:conector
+      - es:word:desarrollador
+      - es:word:píxel
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: industrializar
+              match: to industrialize
+              item: es:word:industrializar
+            - term: redistribución
+              match: redistribution
+              item: es:word:redistribución
+            - term: diversificación
+              match: diversification
+              item: es:word:diversificación
+            - term: enriquecimiento
+              match: enrichment
+              item: es:word:enriquecimiento
+            - term: dinamismo
+              match: dynamism
+              item: es:word:dinamismo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: profesionalidad
+              match: professionalism
+              item: es:word:profesionalidad
+            - term: regularización
+              match: regularisation
+              item: es:word:regularización
+            - term: empuje
+              match: drive
+              item: es:word:empuje
+            - term: autosuficiente
+              match: self-sufficient
+              item: es:word:autosuficiente
+            - term: finalización
+              match: completion
+              item: es:word:finalización
+  - key: es-en:c2:data:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:bit
+      - es:word:smartphone
+      - es:word:multimedia
+      - es:word:blogger
+      - es:word:etiquetar
+      - es:word:etiquetado
+      - es:word:compacto
+      - es:word:vulnerabilidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: urbanismo
+              match: city planning
+              item: es:word:urbanismo
+            - term: demografía
+              match: demography
+              item: es:word:demografía
+            - term: consumismo
+              match: consumerism
+              item: es:word:consumismo
+            - term: asignación
+              match: allocation
+              item: es:word:asignación
+            - term: movilización
+              match: mobilization
+              item: es:word:movilización
+  - key: es-en:c2:data:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cuantitativo
+      - es:word:cualitativo
+      - es:word:medición
+      - es:word:cociente
+      - es:word:numérico
+      - es:word:listado
+      - es:word:listón
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: socioeconómico
+              match: socioeconomic
+              item: es:word:socioeconómico
+            - term: mejoramiento
+              match: improvement
+              item: es:word:mejoramiento
+            - term: terciario
+              match: tertiary
+              item: es:word:terciario
+            - term: organizacional
+              match: organizational
+              item: es:word:organizacional
+            - term: cualificación
+              match: qualification
+              item: es:word:cualificación
+  - key: es-en:c2:data:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:recopilación
+      - es:word:actualización
+      - es:word:configuración
+      - es:word:compilación
+      - es:word:prototipo
+      - es:word:accesibilidad
+      - es:word:confidencialidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: perfeccionamiento
+              match: improvement
+              item: es:word:perfeccionamiento
+            - term: organizativo
+              match: organizational
+              item: es:word:organizativo
+            - term: acondicionamiento
+              match: conditioning
+              item: es:word:acondicionamiento
+            - term: jerárquico
+              match: hierarchical
+              item: es:word:jerárquico
+            - term: junta
+              match: board
+              item: es:word:junta
+  - key: es-en:c2:data:compound-adjectives
+    type: grammar
+    title: 'Socioeconómico, teórico-práctico: two adjectives in one'
+    status: published
+    items:
+      - es:grammar:compound-adjectives
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “theoretical and practical classes”?
+          options:
+            - text: clases teóricas-prácticas
+            - text: clases teórica-prácticas
+            - text: clases teórico-prácticas
+            - text: clases teórico-práctico
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “socio-economic data”?
+          options:
+            - text: datos socios-económicos
+            - text: datos sociaeconómicos
+            - text: datos socio-económico
+            - text: datos socioeconómicos
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She was left open-mouthed.”?
+          options:
+            - text: Se quedó boquiabierta.
+            - text: Se quedó bocabierta.
+            - text: Se quedó boca-abierto.
+            - text: Se quedó boquiabierto.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the firewalls”?
+          options:
+            - text: los cortasfuegos
+            - text: los cortafuegos
+            - text: los cortafuegoses
+            - text: las cortafuegas
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “la frontera franco-española” mean?
+          options:
+            - text: the border of Spain with a free country
+            - text: the honest Spanish border
+            - text: the border between France and Spain
+            - text: the border where they speak French in Spain
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “un vocabulario trilingüe” mean?
+          options:
+            - text: a vocabulary in three languages
+            - text: a vocabulary for three years
+            - text: a vocabulary with three words
+            - text: a vocabulary for three people
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Volvió cabizbajo.” mean?
+          options:
+            - text: He came back with a short head.
+            - text: He came back downcast.
+            - text: He came back below.
+            - text: He came back on his head.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “ex” + “primer ministro” is written…
+          options:
+            - text: exprimer ministro
+            - text: ex-primer-ministro
+            - text: exprimerministro
+            - text: ex primer ministro
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: In “teórico-prácticas”, which part agrees?
+          options:
+            - text: only the first
+            - text: both
+            - text: neither
+            - text: only the last
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “ciber” + “ataque” =
+          options:
+            - text: ciber-ataque
+            - text: ciber ataque
+            - text: cíberataque
+            - text: ciberataque
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'My sister is red-haired. (use pelo, rojo: one word)'
+          before: 'Mi hermana es '
+          after: .
+          accept:
+            - text: pelirroja
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a sociocultural phenomenon.
+          before: 'Es un fenómeno '
+          after: .
+          accept:
+            - text: sociocultural
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They signed the Mexican-Colombian agreement. (between the two; use
+            mexicano)
+          before: 'Firmaron el acuerdo '
+          after: -colombiano.
+          accept:
+            - text: mexicano
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The analysis is qualitative and quantitative at once. (use cualitativo)
+          before: 'El análisis es '
+          after: -cuantitativo.
+          accept:
+            - text: cualitativo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The screen savers are free. (use the noun with salvar)
+          before: 'Los '
+          after: ' son gratis.'
+          accept:
+            - text: salvapantallas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We were left open-mouthed. (men)
+          before: 'Nos quedamos '
+          after: .
+          accept:
+            - text: boquiabiertos
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 'one word: boca + abierto, woman'
+          word: boquiabierto
+          accept:
+            - text: boquiabierta
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: plural
+          word: el abrelatas
+          accept:
+            - text: los abrelatas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The course is theoretical and practical. (use teórico-práctico)
+          answer:
+            text: El curso es teórico-práctico.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: curso
+                base: curso
+                reading: curso
+                item: es:word:curso
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: teórico-práctico
+                base: teórico-práctico
+                reading: teórico-práctico
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: práctica
+              base: práctica
+              reading: práctica
+              item: es:word:práctica
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The socio-economic level influences health. (use el nivel, influir en)
+          answer:
+            text: El nivel socioeconómico influye en la salud.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: nivel
+                base: nivel
+                reading: nivel
+                item: es:word:nivel
+              - surface: socioeconómico
+                base: socioeconómico
+                reading: socioeconómico
+                item: es:word:socioeconómico
+              - surface: influye
+                base: influir
+                reading: influye
+                item: es:word:influir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: salud
+                base: salud
+                reading: salud
+                item: es:word:salud
+          distractors:
+            - surface: social
+              base: social
+              reading: social
+              item: es:word:social
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The interconnection of the devices failed. (use interconexión,
+            dispositivo, fallar: preterite)'
+          answer:
+            text: La interconexión de los dispositivos falló.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: interconexión
+                base: interconexión
+                reading: interconexión
+                item: es:word:interconexión
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: dispositivos
+                base: dispositivo
+                reading: dispositivos
+                item: es:word:dispositivo
+              - surface: falló
+                base: fallar
+                reading: falló
+                item: es:word:fallar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The red-haired programmer updated the system. (a woman; use la
+            programadora, actualizar)
+          answer:
+            text: La programadora pelirroja actualizó el sistema.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: programadora
+                base: programador
+                reading: programadora
+                item: es:word:programador
+              - surface: pelirroja
+                base: pelirrojo
+                reading: pelirroja
+                item: es:word:pelirrojo
+              - surface: actualizó
+                base: actualizar
+                reading: actualizó
+                item: es:word:actualizar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sistema
+                base: sistema
+                reading: sistema
+                item: es:word:sistema
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: He was left open-mouthed. (use quedarse)
+          answer:
+            text: Se quedó boquiabierto.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: quedó
+                base: quedar
+                reading: quedó
+                item: es:word:quedar
+              - surface: boquiabierto
+                base: boquiabierto
+                reading: boquiabierto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:c2:data:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:data:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A first model, made to test an idea, is a…”?
+          options:
+            - text: píxel
+            - text: prototipo
+            - text: listón
+            - text: cociente
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “La medición cuantitativa requiere una metodología clara.”
+            mean?
+          options:
+            - text: Clear methods need no measurements.
+            - text: The method measures the quantity of light.
+            - text: The measurement of quality is not clear.
+            - text: Quantitative measurement needs a clear method.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: To put a label on something is to… it.
+          options:
+            - text: codificar
+            - text: compilar
+            - text: etiquetar
+            - text: simular
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Keeping data secret is…
+          options:
+            - text: accesibilidad
+            - text: confidencialidad
+            - text: actualización
+            - text: recopilación
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The programmer coded the messages. (a man; use codificar)
+          before: 'El programador '
+          after: ' los mensajes.'
+          accept:
+            - text: codificó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are theoretical and practical exercises. (use práctico)
+          before: Son ejercicios teórico-
+          after: .
+          accept:
+            - text: prácticos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The update of the system takes an hour. (use actualización)
+          before: 'La '
+          after: ' del sistema tarda una hora.'
+          accept:
+            - text: actualización
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The settings are easy to change. (use la configuración, ser fácil de,
+            cambiar)
+          answer:
+            text: La configuración es fácil de cambiar.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: configuración
+                base: configuración
+                reading: configuración
+                item: es:word:configuración
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cambiar
+                base: cambiar
+                reading: cambiar
+                item: es:word:cambiar
+          distractors:
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The developer discovered the vulnerability. (a man; use el
+            desarrollador, descubrir: preterite)'
+          answer:
+            text: El desarrollador descubrió la vulnerabilidad.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: desarrollador
+                base: desarrollador
+                reading: desarrollador
+                item: es:word:desarrollador
+              - surface: descubrió
+                base: descubrir
+                reading: descubrió
+                item: es:word:descubrir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: vulnerabilidad
+                base: vulnerabilidad
+                reading: vulnerabilidad
+                item: es:word:vulnerabilidad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: causal
+              match: causal
+              item: es:word:causal
+            - term: causante
+              match: cause
+              item: es:word:causante
+            - term: hipotético
+              match: hypothetical
+              item: es:word:hipotético
+            - term: aparente
+              match: apparent
+              item: es:word:aparente
+            - term: aparentar
+              match: to pretend
+              item: es:word:aparentar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inercia
+              match: inertia
+              item: es:word:inercia
+            - term: infalible
+              match: infallible
+              item: es:word:infalible
+            - term: coincidencia
+              match: coincidence
+              item: es:word:coincidencia
+            - term: incierto
+              match: uncertain
+              item: es:word:incierto
+            - term: consistencia
+              match: consistency
+              item: es:word:consistencia
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: complejidad
+              match: complexity
+              item: es:word:complejidad
+            - term: intencional
+              match: intentional
+              item: es:word:intencional
+            - term: reconocible
+              match: recognizable
+              item: es:word:reconocible
+            - term: sistémico
+              match: systemic
+              item: es:word:sistémico
+            - term: metodología
+              match: methodology
+              item: es:word:metodología
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: formulación
+              match: formulation
+              item: es:word:formulación
+            - term: indirecto
+              match: indirect
+              item: es:word:indirecto
+            - term: inclusive
+              match: inclusive
+              item: es:word:inclusive
+            - term: influjo
+              match: influence
+              item: es:word:influjo
+            - term: interferir
+              match: to interfere
+              item: es:word:interferir
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instrumental
+              match: instrumental
+              item: es:word:instrumental
+            - term: prevalecer
+              match: to prevail
+              item: es:word:prevalecer
+            - term: predecesor
+              match: predecessor
+              item: es:word:predecesor
+            - term: química
+              match: chemistry
+              item: es:word:química
+            - term: colateral
+              match: collateral
+              item: es:word:colateral

@@ -1,0 +1,824 @@
+# C2 unit 295. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:rhetoric
+section: es-en:c2-5
+title: The art of persuasion
+status: published
+lessons:
+  - key: es-en:c2:rhetoric:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:persuadir
+      - es:word:persuasión
+      - es:word:convencimiento
+      - es:word:argumentación
+      - es:word:contrapunto
+      - es:word:retórica
+      - es:word:metáfora
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: deforestación
+              match: deforestation
+              item: es:word:deforestación
+            - term: residual
+              match: residual
+              item: es:word:residual
+            - term: desperdicio
+              match: waste
+              item: es:word:desperdicio
+            - term: desperdiciar
+              match: to waste
+              item: es:word:desperdiciar
+            - term: drenaje
+              match: drainage
+              item: es:word:drenaje
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: regulador
+              match: regulatory
+              item: es:word:regulador
+            - term: plagar
+              match: to plague
+              item: es:word:plagar
+            - term: deforestación
+              match: deforestation
+              item: es:word:deforestación
+            - term: residual
+              match: residual
+              item: es:word:residual
+            - term: desperdicio
+              match: waste
+              item: es:word:desperdicio
+  - key: es-en:c2:rhetoric:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:sátira
+      - es:word:aludir
+      - es:word:connotación
+      - es:word:recalcar
+      - es:word:hincapié
+      - es:word:contradecir
+      - es:word:rotundo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: saneamiento
+              match: sanitation
+              item: es:word:saneamiento
+            - term: hídrico
+              match: water
+              item: es:word:hídrico
+            - term: inagotable
+              match: inexhaustible
+              item: es:word:inagotable
+            - term: exploración
+              match: exploration
+              item: es:word:exploración
+            - term: perdurar
+              match: to last
+              item: es:word:perdurar
+  - key: es-en:c2:rhetoric:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:explícito
+      - es:word:coherencia
+      - es:word:conjunción
+      - es:word:sustantivo
+      - es:word:condicional
+      - es:word:textual
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atenuar
+              match: to lessen
+              item: es:word:atenuar
+            - term: afluencia
+              match: influx
+              item: es:word:afluencia
+            - term: proliferación
+              match: proliferation
+              item: es:word:proliferación
+            - term: nefasto
+              match: disastrous
+              item: es:word:nefasto
+            - term: alarmante
+              match: alarming
+              item: es:word:alarmante
+  - key: es-en:c2:rhetoric:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:tentativa
+      - es:word:plausible
+      - es:word:erróneo
+      - es:word:falsedad
+      - es:word:veracidad
+      - es:word:imparcialidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: drástico
+              match: drastic
+              item: es:word:drástico
+            - term: paulatino
+              match: gradual
+              item: es:word:paulatino
+            - term: ineludible
+              match: unavoidable
+              item: es:word:ineludible
+            - term: aberrante
+              match: aberrant
+              item: es:word:aberrante
+            - term: preventivo
+              match: preventive
+              item: es:word:preventivo
+  - key: es-en:c2:rhetoric:irony-c2
+    type: grammar
+    title: 'Menuda ayuda, valiente amigo: irony with ordinary words'
+    status: published
+    items:
+      - es:grammar:irony-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A fine friend you are! (irony)”?
+          options:
+            - text: ¡Amigo valiente!
+            - text: ¡Valiente amigo!
+            - text: ¡Amigo muy fino que!
+            - text: ¡Eres amigo valiente!
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Some help! (irony)”?
+          options:
+            - text: ¡Menuda ayuda!
+            - text: ¡Ayuda alguna!
+            - text: ¡Poco de ayuda!
+            - text: ¡Ayuda menuda!
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “That's all I needed!”?
+          options:
+            - text: ¡Todo que necesité!
+            - text: ¡El que me faltaba todo!
+            - text: ¡Lo que me faltaba!
+            - text: ¡Lo que me falté!
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “As if it were that easy!”?
+          options:
+            - text: ¡Como si es tan fácil!
+            - text: ¡Como si sea tan fácil!
+            - text: ¡Como si era tan fácil!
+            - text: ¡Como si fuera tan fácil!
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El muy cínico me dio la mano.” mean?
+          options:
+            - text: The cynic had the nerve to shake my hand.
+            - text: A very cynical hand touched me.
+            - text: I gave my hand to a cynic.
+            - text: He is very cynical about shaking hands.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¡Mira que eres pesado!” mean?
+          options:
+            - text: Look how much you weigh!
+            - text: Look, you are heavy!
+            - text: You really are a pain!
+            - text: See if you can lift it!
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¡Pues sí que empezamos bien!” mean?
+          options:
+            - text: What a bad start!
+            - text: What a good start!
+            - text: We should start well!
+            - text: So we did start!
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “un amigo valiente” is…
+          options:
+            - text: a bad friend
+            - text: a brave friend
+            - text: a false friend
+            - text: a fine friend, I don't think
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¡Vaya argumento!” may be…
+          options:
+            - text: only praise
+            - text: only scorn
+            - text: a command
+            - text: praise or scorn
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Claro, como tú no ___ que pagarlo…” (you do not have to) Which form
+            fits?
+          options:
+            - text: tengas
+            - text: tuvieras de
+            - text: tienes
+            - text: tener
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A nice way of thanking me! (irony; use bonito)
+          before: ¡
+          after: ' manera de darme las gracias!'
+          accept:
+            - text: Bonita
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As if I did not know it! (use saber, -ra or -se)
+          before: '¡Como si no lo '
+          after: '!'
+          accept:
+            - text: supiera
+            - text: supiese
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The fool believed it. (a man; use muy)
+          before: 'El '
+          after: ' tonto se lo creyó.'
+          accept:
+            - text: muy
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: That is all we needed! (use faltar)
+          before: '¡Lo que nos '
+          after: '!'
+          accept:
+            - text: faltaba
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You really are clumsy! (to a friend; use mira que, ser)
+          before: '¡Mira que '
+          after: ' torpe!'
+          accept:
+            - text: eres
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Some metaphor! (irony; use menudo)
+          before: ¡
+          after: ' metáfora!'
+          accept:
+            - text: Menuda
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'Some party that was! (irony; use valiente, ser: preterite, aquella)'
+          answer:
+            text: ¡Valiente fiesta fue aquella!
+            tiles:
+              - surface: valiente
+                base: valiente
+                reading: valiente
+                item: es:word:valiente
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: aquella
+                base: aquel
+                reading: aquella
+                item: es:word:aquel
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Of course, since you are rich, you do not care. (to a friend; use como,
+            importar)
+          answer:
+            text: Claro, como eres rico, no te importa.
+            tiles:
+              - surface: claro
+                base: claro
+                reading: claro
+                item: es:word:claro
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: rico
+                base: rico
+                reading: rico
+                item: es:word:rico
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: importa
+                base: importar
+                reading: importa
+                item: es:word:importar
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: porque
+              base: porque
+              reading: porque
+              item: es:word:porque
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The liar swore that it was true. (a man; use muy mentiroso, jurar:
+            preterite, ser verdad)'
+          answer:
+            text: El muy mentiroso juró que era verdad.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: mentiroso
+                base: mentiroso
+                reading: mentiroso
+                item: es:word:mentiroso
+              - surface: juró
+                base: jurar
+                reading: juró
+                item: es:word:jurar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As if I had time! (use tener, -ra)
+          answer:
+            text: ¡Como si tuviera tiempo!
+            tiles:
+              - surface: como
+                base: comer
+                reading: como
+                item: es:word:comer
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: tuviera
+                base: tener
+                reading: tuviera
+                item: es:word:tener
+              - surface: tiempo
+                base: tiempo
+                reading: tiempo
+                item: es:word:tiempo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: A fine doctor he is! (irony; use valiente)
+          answer:
+            text: ¡Valiente médico es!
+            tiles:
+              - surface: valiente
+                base: valiente
+                reading: valiente
+                item: es:word:valiente
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'Well, that was a great idea! (irony; use pues sí que, ser: preterite,
+            buena)'
+          answer:
+            text: ¡Pues sí que fue buena idea!
+            tiles:
+              - surface: pues
+                base: pues
+                reading: pues
+                item: es:word:pues
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: buena
+                base: bueno
+                reading: buena
+                item: es:word:bueno
+              - surface: idea
+                base: idea
+                reading: idea
+                item: es:word:idea
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Rain! That is all we needed! (use lluvia, faltar)
+          answer:
+            text: ¡Lluvia! ¡Lo que nos faltaba!
+            tiles:
+              - surface: lluvia
+                base: lluvia
+                reading: lluvia
+                item: es:word:lluvia
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: faltaba
+                base: faltar
+                reading: faltaba
+                item: es:word:faltar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:rhetoric:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:rhetoric:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means ““Life is a journey” is a…”?
+          options:
+            - text: sátira
+            - text: metáfora
+            - text: conjunción
+            - text: falsedad
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “¡Menuda argumentación! No persuade a nadie.” mean?
+          options:
+            - text: It is a small argument, but it persuades everybody.
+            - text: Some argument! It convinces nobody.
+            - text: 'What a fine argument: nobody could say no.'
+            - text: Nobody argued, but they were persuaded.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: To say the opposite of what you said before is to… yourself.
+          options:
+            - text: recalcar
+            - text: contradecir
+            - text: aludir
+            - text: persuadir
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something said clearly and openly is…
+          options:
+            - text: explícito
+            - text: plausible
+            - text: erróneo
+            - text: textual
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The author puts stress on veracity. (use hincapié)
+          before: 'El autor hace '
+          after: ' en la veracidad.'
+          accept:
+            - text: hincapié
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He gave me a flat no. (use rotundo)
+          before: 'Me dio un no '
+          after: .
+          accept:
+            - text: rotundo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As if it were true! (use ser, -ra or -se)
+          before: '¡Como si '
+          after: ' verdad!'
+          accept:
+            - text: fuera
+            - text: fuese
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The satire alludes to the president. (use la sátira, aludir)
+          answer:
+            text: La sátira alude al presidente.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sátira
+                base: sátira
+                reading: sátira
+                item: es:word:sátira
+              - surface: alude
+                base: aludir
+                reading: alude
+                item: es:word:aludir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: presidente
+                base: presidente
+                reading: presidente
+                item: es:word:presidente
+          distractors:
+            - surface: aluden
+              base: aludir
+              reading: aluden
+              item: es:word:aludir
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The hypothesis is plausible but wrong. (use erróneo)
+          answer:
+            text: La hipótesis es plausible pero errónea.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: hipótesis
+                base: hipótesis
+                reading: hipótesis
+                item: es:word:hipótesis
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: plausible
+                base: plausible
+                reading: plausible
+                item: es:word:plausible
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: errónea
+                base: erróneo
+                reading: errónea
+                item: es:word:erróneo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: adepto
+              match: supporter
+              item: es:word:adepto
+            - term: beato
+              match: blessed
+              item: es:word:beato
+            - term: bendecir
+              match: to bless
+              item: es:word:bendecir
+            - term: predicar
+              match: to preach
+              item: es:word:predicar
+            - term: ortodoxia
+              match: orthodoxy
+              item: es:word:ortodoxia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ortodoxo
+              match: orthodox
+              item: es:word:ortodoxo
+            - term: teológico
+              match: theological
+              item: es:word:teológico
+            - term: pío
+              match: pious
+              item: es:word:pío
+            - term: fetiche
+              match: fetish
+              item: es:word:fetiche
+            - term: prodigio
+              match: prodigy
+              item: es:word:prodigio
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mediocridad
+              match: mediocrity
+              item: es:word:mediocridad
+            - term: pasividad
+              match: passivity
+              item: es:word:pasividad
+            - term: autenticidad
+              match: authenticity
+              item: es:word:autenticidad
+            - term: autocrítica
+              match: self-criticism
+              item: es:word:autocrítica
+            - term: tolerar
+              match: to tolerate
+              item: es:word:tolerar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dominación
+              match: domination
+              item: es:word:dominación
+            - term: trasfondo
+              match: background
+              item: es:word:trasfondo
+            - term: impronta
+              match: mark
+              item: es:word:impronta
+            - term: profundización
+              match: deepening
+              item: es:word:profundización
+            - term: temático
+              match: thematic
+              item: es:word:temático
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bagaje
+              match: background
+              item: es:word:bagaje
+            - term: neutro
+              match: neutral
+              item: es:word:neutro
+            - term: azotar
+              match: to whip
+              item: es:word:azotar
+            - term: vano
+              match: vain
+              item: es:word:vano
+            - term: dogma
+              match: dogma
+              item: es:word:dogma

@@ -1,0 +1,881 @@
+# C2 unit 278. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:rebellion
+section: es-en:c2-3
+title: Uprising
+status: published
+lessons:
+  - key: es-en:c2:rebellion:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:sublevación
+      - es:word:disturbio
+      - es:word:milicia
+      - es:word:guerrero
+      - es:word:trinchera
+      - es:word:batallón
+      - es:word:pelotón
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fiscalía
+              match: prosecutor's office
+              item: es:word:fiscalía
+            - term: letrado
+              match: lawyer
+              item: es:word:letrado
+            - term: alegato
+              match: plea
+              item: es:word:alegato
+            - term: alegar
+              match: to claim
+              item: es:word:alegar
+            - term: absolver
+              match: to acquit
+              item: es:word:absolver
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: indagar
+              match: to investigate
+              item: es:word:indagar
+            - term: indagación
+              match: investigation
+              item: es:word:indagación
+            - term: interrogar
+              match: to interrogate
+              item: es:word:interrogar
+            - term: interrogante
+              match: question
+              item: es:word:interrogante
+            - term: acusado
+              match: defendant
+              item: es:word:acusado
+  - key: es-en:c2:rebellion:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:escopeta
+      - es:word:pólvora
+      - es:word:balazo
+      - es:word:apuñalar
+      - es:word:puñal
+      - es:word:emboscada
+      - es:word:estallido
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enjuiciar
+              match: to put on trial
+              item: es:word:enjuiciar
+            - term: sentenciar
+              match: to sentence
+              item: es:word:sentenciar
+            - term: arrestar
+              match: to arrest
+              item: es:word:arrestar
+            - term: encarcelar
+              match: to imprison
+              item: es:word:encarcelar
+            - term: privación
+              match: deprivation
+              item: es:word:privación
+  - key: es-en:c2:rebellion:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:tirano
+      - es:word:autoritarismo
+      - es:word:opresión
+      - es:word:represivo
+      - es:word:segregación
+      - es:word:saqueo
+      - es:word:cabecilla
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reo
+              match: convict
+              item: es:word:reo
+            - term: infracción
+              match: offense
+              item: es:word:infracción
+            - term: infringir
+              match: to break
+              item: es:word:infringir
+            - term: testificar
+              match: to testify
+              item: es:word:testificar
+            - term: perito
+              match: expert
+              item: es:word:perito
+  - key: es-en:c2:rebellion:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:imposición
+      - es:word:sumiso
+      - es:word:tortura
+      - es:word:ultimátum
+      - es:word:devastar
+      - es:word:asaltar
+      - es:word:simpatizante
+      - es:word:lesionar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: procesal
+              match: procedural
+              item: es:word:procesal
+            - term: coacción
+              match: coercion
+              item: es:word:coacción
+            - term: delictivo
+              match: criminal
+              item: es:word:delictivo
+            - term: agravante
+              match: aggravating factor
+              item: es:word:agravante
+            - term: inocencia
+              match: innocence
+              item: es:word:inocencia
+  - key: es-en:c2:rebellion:historic-infinitive
+    type: grammar
+    title: 'Y ella a reír: the infinitive that tells a story'
+    status: published
+    items:
+      - es:grammar:historic-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A shot rang out, and off they all ran.”?
+          options:
+            - text: Sonó un tiro, y todos corriendo a.
+            - text: Sonó un tiro, y todos a correr.
+            - text: Sonó un tiro, y a todos correr de.
+            - text: Sonó un tiro, y todos de correr.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I told her the plan, and she just laughed.”?
+          options:
+            - text: Le conté el plan, y a ella reír.
+            - text: Le conté el plan, y ella reír de.
+            - text: Le conté el plan, y ella riendo a.
+            - text: Le conté el plan, y ella a reír.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She just upped and quit. (Latin America)”?
+          options:
+            - text: Agarró a renunciar y.
+            - text: Agarrando y renunció.
+            - text: Agarró y renunció.
+            - text: Agarró que renunció.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The tyrant had only to come in, and everybody fell
+            silent.”?
+          options:
+            - text: Fue entrar el tirano y callarse todos.
+            - text: Fue entrado el tirano y callados todos.
+            - text: Fue el tirano entrar callarse a todos.
+            - text: Era entrando el tirano y callándose todos.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Yo quería dormir, y ellos dale a cantar.” mean?
+          options:
+            - text: I wanted to sleep, and they let me.
+            - text: They wanted me to sing before I slept.
+            - text: They sang so that I could sleep.
+            - text: I wanted to sleep, and they just went on singing.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Fue y se lo contó a todos.” mean?
+          options:
+            - text: He was the one that everybody talked about.
+            - text: He went out and counted everybody.
+            - text: He went and told everybody.
+            - text: He told everybody that he was leaving.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Unos a huir, otros a luchar.” mean?
+          options:
+            - text: Some had to help the others fight.
+            - text: One fled from the other.
+            - text: They fled first and then fought.
+            - text: Some fled, others fought.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where does “y todos a correr” belong?
+          options:
+            - text: in a contract
+            - text: in a medical report
+            - text: in a lively story
+            - text: in a law
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “agarró y se fue” adds…
+          options:
+            - text: a hand
+            - text: a date
+            - text: politeness
+            - text: surprise
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “y ella ___ llorar” (off she went, crying) Which word fits?
+          options:
+            - text: de
+            - text: por
+            - text: en
+            - text: a
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'The alarm rang, and the soldiers off to the trenches: to run. (use
+            correr)'
+          before: 'Sonó la alarma, y los soldados a '
+          after: .
+          accept:
+            - text: correr
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He saw the gun and burst into tears. (use echarse)
+          before: 'Vio la escopeta y se '
+          after: ' a llorar.'
+          accept:
+            - text: echó
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: And there they were, on and on shouting. (use dale)
+          before: 'Y ellos '
+          after: ' a gritar.'
+          accept:
+            - text: dale
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Some attacking, others hiding. (use otro)
+          before: 'Unos a atacar, '
+          after: ' a esconderse.'
+          accept:
+            - text: otros
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I just upped and told him the truth. (Latin America; use agarrar)
+          before: ''
+          after: ' y le dije la verdad.'
+          accept:
+            - text: Agarré
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The moment she saw him, she fell in love. (use ser)
+          before: ''
+          after: ' verlo y enamorarse.'
+          accept:
+            - text: Fue
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The captain shouted, and everybody off to work. (use gritar, trabajar)
+          answer:
+            text: El capitán gritó, y todos a trabajar.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: capitán
+                base: capitán
+                reading: capitán
+                item: es:word:capitán
+              - surface: gritó
+                base: gritar
+                reading: gritó
+                item: es:word:gritar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+          distractors:
+            - surface: trabajan
+              base: trabajar
+              reading: trabajan
+              item: es:word:trabajar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He went and sold the house. (use ir y, vender)
+          answer:
+            text: Fue y vendió la casa.
+            tiles:
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: vendió
+                base: vender
+                reading: vendió
+                item: es:word:vender
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: vender
+              base: vender
+              reading: vender
+              item: es:word:vender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I explained it to him, and he just laughed. (use explicar, se lo, él,
+            reír)
+          answer:
+            text: Se lo expliqué, y él a reír.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: expliqué
+                base: explicar
+                reading: expliqué
+                item: es:word:explicar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: reír
+                base: reír
+                reading: reír
+                item: es:word:reír
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She just upped and left. (Latin America; use agarrar, irse)
+          answer:
+            text: Agarró y se fue.
+            tiles:
+              - surface: agarró
+                base: agarrar
+                reading: agarró
+                item: es:word:agarrar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fue
+                base: ir
+                reading: fue
+                item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'The moment the rebel arrived, the riot began. (use ser: preterite,
+            llegar el rebelde, empezar el disturbio)'
+          answer:
+            text: Fue llegar el rebelde y empezar el disturbio.
+            tiles:
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: rebelde
+                base: rebelde
+                reading: rebelde
+                item: es:word:rebelde
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: empezar
+                base: empezar
+                reading: empezar
+                item: es:word:empezar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: disturbio
+                base: disturbio
+                reading: disturbio
+                item: es:word:disturbio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Some were crying, others were singing. (use the infinitives with a)
+          answer:
+            text: Unos a llorar, otros a cantar.
+            tiles:
+              - surface: unos
+                base: un
+                reading: unos
+                item: es:word:un
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: llorar
+                base: llorar
+                reading: llorar
+                item: es:word:llorar
+              - surface: otros
+                base: otro
+                reading: otros
+                item: es:word:otro
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cantar
+                base: cantar
+                reading: cantar
+                item: es:word:cantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 1
+              - 5
+              - 0
+              - 4
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'The people started to run. (use la gente, echarse a: preterite)'
+          answer:
+            text: La gente se echó a correr.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: echó
+                base: echar
+                reading: echó
+                item: es:word:echar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: correr
+                base: correr
+                reading: correr
+                item: es:word:correr
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+  - key: es-en:c2:rebellion:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:rebellion:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Soldiers dig it in the ground to hide from
+            bullets. It is a…”?
+          options:
+            - text: milicia
+            - text: pólvora
+            - text: tribuna
+            - text: trinchera
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Estalló la sublevación, y todos a asaltar el palacio.” mean?
+          options:
+            - text: The palace was destroyed before the uprising.
+            - text: Everybody left the palace to join the uprising.
+            - text: The uprising ended when they stormed the palace.
+            - text: The uprising broke out, and off everybody went to storm the palace.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A ruler who takes away all freedom is a…
+          options:
+            - text: guerrero
+            - text: tirano
+            - text: simpatizante
+            - text: cabecilla
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A knife that is used as a weapon is a…
+          options:
+            - text: balazo
+            - text: puñal
+            - text: batallón
+            - text: saqueo
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They set an ambush for the battalion. (use emboscada)
+          before: 'Le tendieron una '
+          after: ' al batallón.'
+          accept:
+            - text: emboscada
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The war devastated the region. (use devastar)
+          before: 'La guerra '
+          after: ' la región.'
+          accept:
+            - text: devastó
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I told them the ultimatum, and they just laughed. (use reír)
+          before: 'Les di el ultimátum, y ellos a '
+          after: .
+          accept:
+            - text: reír
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Torture is a crime. (use la tortura)
+          answer:
+            text: La tortura es un crimen.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tortura
+                base: tortura
+                reading: tortura
+                item: es:word:tortura
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: crimen
+                base: crimen
+                reading: crimen
+                item: es:word:crimen
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Segregation ended late. (use la segregación, terminar)
+          answer:
+            text: La segregación terminó tarde.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: segregación
+                base: segregación
+                reading: segregación
+                item: es:word:segregación
+              - surface: terminó
+                base: terminar
+                reading: terminó
+                item: es:word:terminar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: elector
+              match: voter
+              item: es:word:elector
+            - term: electorado
+              match: electorate
+              item: es:word:electorado
+            - term: votación
+              match: vote
+              item: es:word:votación
+            - term: precandidato
+              match: potential candidate
+              item: es:word:precandidato
+            - term: reelegir
+              match: to reelect
+              item: es:word:reelegir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: escaño
+              match: seat in parliament
+              item: es:word:escaño
+            - term: mitin
+              match: rally
+              item: es:word:mitin
+            - term: pregón
+              match: proclamation
+              item: es:word:pregón
+            - term: opositor
+              match: opponent
+              item: es:word:opositor
+            - term: pluralidad
+              match: plurality
+              item: es:word:pluralidad
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: unanimidad
+              match: unanimity
+              item: es:word:unanimidad
+            - term: tribuna
+              match: platform
+              item: es:word:tribuna
+            - term: orador
+              match: speaker
+              item: es:word:orador
+            - term: oratoria
+              match: oratory
+              item: es:word:oratoria
+            - term: elocuencia
+              match: eloquence
+              item: es:word:elocuencia
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: demagogia
+              match: demagoguery
+              item: es:word:demagogia
+            - term: demócrata
+              match: democratic
+              item: es:word:demócrata
+            - term: veto
+              match: veto
+              item: es:word:veto
+            - term: consenso
+              match: consensus
+              item: es:word:consenso
+            - term: desacuerdo
+              match: disagreement
+              item: es:word:desacuerdo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inestabilidad
+              match: instability
+              item: es:word:inestabilidad
+            - term: credibilidad
+              match: credibility
+              item: es:word:credibilidad
+            - term: impopular
+              match: unpopular
+              item: es:word:impopular
+            - term: dimitir
+              match: to resign
+              item: es:word:dimitir
+            - term: dirigencia
+              match: leadership
+              item: es:word:dirigencia
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ideológico
+              match: ideological
+              item: es:word:ideológico
+            - term: conservadurismo
+              match: conservatism
+              item: es:word:conservadurismo
+            - term: liberalismo
+              match: liberalism
+              item: es:word:liberalismo
+            - term: comunismo
+              match: communism
+              item: es:word:comunismo
+            - term: prefectura
+              match: prefecture
+              item: es:word:prefectura
