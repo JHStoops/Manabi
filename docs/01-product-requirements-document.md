@@ -15,7 +15,7 @@ Manabi is a self-hosted, Duolingo-style language learning web app that puts voca
 | Topic | Decision |
 | --- | --- |
 | First language | Japanese, taught from English |
-| Course depth | Kana through JLPT N1, all in v1.0 (owner decision, 2026-12-22) |
+| Course depth | Japanese: kana through JLPT N1. Spanish: CEFR A1 through C2. All in v1.0 (owner decisions, 2026-12-22 and 2026-12-23) |
 | Content source | Open datasets for kanji, vocab and sentences; grammar lessons hand-authored in an admin editor |
 | Access | Reachable over the internet, invite-only accounts |
 | Look and feel | Gamified and colorful like Duolingo, with no mascot characters |
@@ -173,7 +173,7 @@ Each requirement has an ID that the Product Spec, SDD and SRS trace back to. Pri
 
 ## 5. Release scope
 
-v1.0 ships the full platform with Japanese content through N1 (owner decision, 2026-12-22; it was N5 before, then N3).
+v1.0 ships the full platform with Japanese content through N1 (owner decision, 2026-12-22; it was N5 before, then N3) and Spanish content from A1 through C2 (owner decision, 2026-12-23, #522). The Spanish course teaches Latin American Spanish as its standard; answers in the Spanish of Spain are accepted.
 
 | Release | What it adds |
 | --- | --- |
@@ -181,9 +181,9 @@ v1.0 ships the full platform with Japanese content through N1 (owner decision, 2
 | M1 Core loop | Learning path, lesson player with the core exercise types, kana course, XP and streaks |
 | M2 Depth | Kanji pages and lessons, stroke animation and drawing, grammar lessons and reference, spaced-repetition reviews |
 | M3 Sound and social | Audio and listening exercises, leaderboard, friends, achievements, themes |
-| v1.0 | M0 to M3 complete, Japanese kana plus N5 to N1 content published, content authoring guide written, family invited |
+| v1.0 | M0 to M3 complete, Japanese kana plus N5 to N1 content and Spanish A1 to C2 content published, content authoring guide written, family invited |
 | v1.x content | Unit test-outs; dictionary polish |
-| v2 candidates | Second language, mobile app, items from the ideas backlog |
+| v2 candidates | Third language, mobile app, items from the ideas backlog |
 
 **Japanese course size (approximate, for planning)**
 
@@ -220,6 +220,9 @@ The JLPT publishes no official lists, so these counts follow widely used communi
 | KanjiVG | Stroke order paths for animation and drawing checks | CC BY-SA 3.0 | Attribution; share-alike |
 | Tatoeba | Example sentences with English translations | CC BY 2.0 FR | Attribution per sentence source |
 | JLPT Resources lists by Jonathan Waller (tanos.co.uk) | Assigning kanji, vocab and grammar to N5 to N1; the site is offline, so a parsed copy is kept in the repository | CC BY | Attribution |
+| ELELex (CEFRLex project, CENTAL, UCLouvain) | Assigning Spanish words to A1 to C1, and choosing the C2 words; a cleaned copy is kept in the repository | CC BY-NC-SA 4.0 | Attribution, share-alike, **no commercial use** |
+| English Wiktionary, extracted by kaikki.org | Spanish-English dictionary: meanings, parts of speech, gender, forms | CC BY-SA and GFDL | Attribution, share-alike |
+| Plan Curricular del Instituto Cervantes | Checking which level a Spanish grammar point belongs to | All rights reserved | Reference only: no text or examples are copied |
 
 The app needs an About page crediting these sources. A private family deployment is low risk, but share-alike matters if the content packs are ever published.
 
@@ -262,7 +265,7 @@ None of these are in v1; they are parked here to draw from later. Add to the lis
 | Security | Progressive delay after failed sign-in attempts, on top of the NFR-12 rate limit (deferred from SDD section 11) |
 | Platform | Native mobile app; offline lessons that sync later |
 | Platform | Single sign-on with the home server's identity provider |
-| Languages | Second course (for example Chinese, Korean or Spanish); base languages other than English |
+| Languages | Third course (for example Chinese or Korean); base languages other than English |
 | Content | Shareable course packs so friends running their own server can import yours |
 | Insights | Personal stats: accuracy by exercise type, weakest kanji, time studied |
 | Onboarding | Placement test at first sign-in that suggests a starting unit |
@@ -276,7 +279,7 @@ None of these are in v1; they are parked here to draw from later. Add to the lis
 - Audio comes from free text-to-speech: clips generated on the home server and cached, falling back to the voice built into the learner's device. Nothing is recorded by hand.
 - Speech recognition is out of v1.
 - The leaderboard is one weekly board for the whole invited group, not tiered leagues.
-- v1 launches with kana plus N5 to N1 content.
+- v1 launches with Japanese (kana plus N5 to N1) and Spanish (A1 to C2) content.
 
 **Open questions**
 
@@ -285,3 +288,4 @@ None of these are in v1; they are parked here to draw from later. Add to the lis
 - [ ] Email: decided. Assume email is available at release for invites and password resets.
 - [ ] Child accounts: decided. Not tracked.
 - [ ] JLPT level lists: decided. Jonathan Waller's JLPT Resources lists (tanos.co.uk), which cover vocabulary, kanji and grammar for N5 through N1 under CC BY.
+- [x] Spanish level lists: decided 2026-12-23. ELELex (CENTAL, UCLouvain), CC BY-NC-SA 4.0, cleaned and committed with its own licence. It forbids commercial use and stops at C1; the C2 words are our own choice.

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { findBlockedWords } from '@manabi/core';
 import type { GrammarPointPatterns, LanguagePlugin } from '@manabi/core';
-import { wordKey, type LevelWord } from './levelLists';
+import type { LevelWord } from './levelLists';
 import { segmentSentence } from './segmentation';
 
 /** One side of a Tatoeba pair (DR-11). */
@@ -207,7 +207,7 @@ export async function parseTatoeba(
         .map((m) => m.word);
       if (!word) unknown.set(tile.base, tile.reading);
       else worst = Math.max(worst, rank(word));
-      return { ...tile, word: word ? wordKey(word) : null };
+      return { ...tile, word: word ? plugin.wordKey(word) : null };
     });
     if (failed.length === 0) {
       if (isBlocked) {

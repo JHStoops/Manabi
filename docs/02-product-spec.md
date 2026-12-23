@@ -428,7 +428,7 @@ A new language is a content pack plus a small language plugin; the learner exper
 
 | Part | What it provides | Japanese | A language like Spanish |
 | --- | --- | --- | --- |
-| Content pack | Course tree, items, sentences, grammar points | Kana, N5 to N1 | Its own units and items |
+| Content pack | Course tree, items, sentences, grammar points | Kana, N5 to N1 | A1 to C2 |
 | Scripts | Which writing systems exist and how to show readings | Hiragana, katakana, kanji, furigana | Latin only, no readings |
 | Character study | Whether character pages, stroke animation and drawing are on | On | Off |
 | Input help | How typed answers are assisted | Romaji-to-kana | Accent-key helper |
@@ -436,6 +436,6 @@ A new language is a content pack plus a small language plugin; the learner exper
 | Word breaking | How a sentence splits into tappable words and tiles | Tiles stored with each sentence and authored exercise answer: seeded at import or on save by a morphological analyzer, corrected by authors | Spaces |
 | Item fields | Extra facts an item carries | On and kun readings, pitch (later) | Gender, plural |
 | Voice | Which text-to-speech voice to use | Japanese voice | Spanish voice |
-| Levels | The level framework for sections | JLPT N5 to N1 | CEFR A1 to B1 |
+| Levels | The level framework for sections | JLPT N5 to N1 | CEFR A1 to C2 |
 
 A learner can enroll in more than one course and switches between them from the Learn tab. The streak and daily goal are shared across courses. XP totals, level, reviews and progress are per course, so a learner can be level 40 in Japanese and level 75 in Spanish. The weekly leaderboard counts XP from all courses.

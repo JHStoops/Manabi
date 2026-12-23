@@ -94,7 +94,7 @@ export default function AboutPage() {
         {datasets?.length === 0 && <p>{t('about.noDatasets')}</p>}
         <ul>
           {datasets?.map((d) => (
-            <li key={d.importer}>
+            <li key={`${d.importer}:${d.attribution}`}>
               {t('about.dataset', {
                 attribution: d.attribution,
                 version: d.datasetVersion,

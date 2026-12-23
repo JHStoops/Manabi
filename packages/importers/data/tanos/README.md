@@ -130,7 +130,7 @@ reading together, or marks the pair as not common, unless it is listed as kept u
 ## Adding a level
 
 Save the level's kanji and vocabulary pages from the Wayback Machine, write the two files in the
-format above, list the snapshots and any fixes here, then raise `LEVEL_CEILING` and run the
+format above, list the snapshots and any fixes here, then raise the Japanese level in `LEVEL_CEILING` and run the
 import again.
 
 Only raising the ceiling is supported (SDD section 10): lowering `LEVEL_CEILING` does not remove

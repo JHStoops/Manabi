@@ -106,3 +106,10 @@ describe('spanish stub plugin', () => {
     expect(spanish.teachingCard({ ...items[0]!, data: {} }, 'A1').term).toBe('es:word:agua');
   });
 });
+
+test('a word is keyed by itself, a phrase without its spaces (DR-02, #523)', () => {
+  expect(spanish.wordKey({ written: 'café', reading: 'café' })).toBe('es:word:café');
+  expect(spanish.wordKey({ written: 'a través de', reading: 'a través de' })).toBe(
+    'es:word:a_través_de',
+  );
+});

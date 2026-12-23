@@ -118,7 +118,13 @@ const envSchema = z
     // and clients cannot spoof it with their own X-Forwarded-For. Setting NPM's address instead
     // also stops other LAN peers from faking X-Forwarded-Proto.
     TRUST_PROXY: trustProxySchema.prefault('1'),
-    LEVEL_CEILING: levelCodeSchema.default('N1'),
+    // One level per language, comma separated; a language not named has no ceiling (#523).
+    LEVEL_CEILING: z
+      .string()
+      .default('N1,C2')
+      .refine((v) => v.split(',').every((code) => levelCodeSchema.safeParse(code.trim()).success), {
+        message: 'Expected level codes separated by commas, for example N1,C2',
+      }),
     DATASETS_DIR: z.string().min(1).default('./datasets'),
     DUMPS_DIR: z.string().min(1).default('./dumps'),
     APP_VERSION: z.string().min(1).default('dev'),

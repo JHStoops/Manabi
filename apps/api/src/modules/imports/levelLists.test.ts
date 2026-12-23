@@ -5,7 +5,7 @@ import { query } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { findItemByKey, seedCourse } from '../../test/fixtures';
 import { insertItem, setItemOverrides } from '../content/queries';
-import { importKanjidic2, importLevelLists } from './service';
+import { importKanjidic2, importLevelLists, listDatasets } from './service';
 
 const FIXTURES = join(__dirname, '../../../../../packages/importers/fixtures');
 const dir = join(FIXTURES, 'tanos');
@@ -119,6 +119,24 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
     } finally {
       for (const spy of network) spy.mockRestore();
     }
+  });
+
+  it("reads the lists of the course's language (#523)", async () => {
+    await query(
+      pool(),
+      `INSERT INTO courses (key, target_lang, base_lang, plugin, title, status)
+       VALUES ('es-en', 'es', 'en', 'es', 'Spanish', 'published')`,
+    );
+    const summary = await importLevelLists(pool(), { courseKey: 'es-en', ceiling: 'N1,A1' });
+    expect(summary).toMatchObject({ licence: 'CC BY-NC-SA 4.0', levels: ['A1'], added: 1265 });
+    expect(await words()).toContainEqual({ level_code: 'A1', written: 'perro', reading: 'perro' });
+    // FR-230, NFR-62: the About page credits both languages' lists, not only the last import.
+    await seedCourse(pool());
+    await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N5,A1' });
+    expect((await listDatasets(pool())).map((d) => d.licence).sort()).toEqual([
+      'CC BY',
+      'CC BY-NC-SA 4.0',
+    ]);
   });
 
   it('records a failed run for a ceiling that is not a level', async () => {

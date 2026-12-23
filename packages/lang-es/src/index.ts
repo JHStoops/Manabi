@@ -111,6 +111,8 @@ export const spanish: LanguagePlugin = {
   readingOf: surfaces,
   itemReading: (item) => (item.type === 'word' ? (wordOf(item)?.word ?? null) : null),
   voicedItemTypes: ['word'],
+  // A phrase such as "a través de" is one word item; keys have no spaces (DR-02).
+  wordKey: ({ written }) => `es:word:${written.replace(/ /g, '_')}`,
   analyzer: null,
   segment: (tokens) =>
     tokens.map((t) => ({ surface: t.surface, base: t.surface, reading: t.surface, counted: true })),
