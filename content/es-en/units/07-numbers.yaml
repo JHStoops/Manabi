@@ -1,0 +1,1157 @@
+# A1 unit 7. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:numbers
+section: es-en:a1-1
+title: From zero to twenty
+status: published
+lessons:
+  - key: es-en:a1:numbers:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:número
+      - es:word:cero
+      - es:word:uno
+      - es:word:dos
+      - es:word:tres
+      - es:word:cuatro
+      - es:word:cinco
+      - es:word:seis
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: me
+              match: me
+              item: es:word:me
+            - term: te
+              match: you
+              item: es:word:te
+            - term: se
+              match: himself
+              item: es:word:se
+            - term: llamar
+              match: to call
+              item: es:word:llamar
+            - term: cómo
+              match: how
+              item: es:word:cómo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mucho gusto
+              match: nice to meet you, pleased to meet you
+              item: es:word:mucho_gusto
+            - term: bien
+              match: well
+              item: es:word:bien
+            - term: mal
+              match: badly
+              item: es:word:mal
+            - term: chico
+              match: boy
+              item: es:word:chico
+            - term: el
+              match: the
+              item: es:word:el
+  - key: es-en:a1:numbers:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:siete
+      - es:word:ocho
+      - es:word:nueve
+      - es:word:diez
+      - es:word:once
+      - es:word:doce
+      - es:word:trece
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: qué
+              match: what
+              item: es:word:qué
+            - term: nombre
+              match: name
+              item: es:word:nombre
+            - term: de
+              match: of
+              item: es:word:de
+            - term: él
+              match: he
+              item: es:word:él
+            - term: ella
+              match: she
+              item: es:word:ella
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mi
+              match: my
+              item: es:word:mi
+            - term: tu
+              match: your
+              item: es:word:tu
+            - term: cuál
+              match: which
+              item: es:word:cuál
+            - term: me
+              match: me
+              item: es:word:me
+            - term: te
+              match: you
+              item: es:word:te
+  - key: es-en:a1:numbers:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:catorce
+      - es:word:quince
+      - es:word:dieciséis
+      - es:word:diecisiete
+      - es:word:dieciocho
+      - es:word:diecinueve
+      - es:word:veinte
+      - es:word:cuánto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nosotros
+              match: we
+              item: es:word:nosotros
+            - term: ellos
+              match: they
+              item: es:word:ellos
+            - term: ustedes
+              match: you
+              item: es:word:ustedes
+            - term: apellido
+              match: last name
+              item: es:word:apellido
+            - term: también
+              match: also
+              item: es:word:también
+  - key: es-en:a1:numbers:numbers-20
+    type: grammar
+    title: Counting to twenty
+    status: published
+    items:
+      - es:grammar:numbers-20
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “seven chairs”?
+          options:
+            - text: seis sillas
+            - text: siete silla
+            - text: siete sillas
+            - text: sietes sillas
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “one table”?
+          options:
+            - text: uno mesa
+            - text: una mesa
+            - text: un mesa
+            - text: unos mesa
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “fifteen students”?
+          options:
+            - text: cinco estudiantes
+            - text: catorce estudiantes
+            - text: quince estudiante
+            - text: quince estudiantes
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “thirteen books”?
+          options:
+            - text: trece libros
+            - text: tres libros
+            - text: treces libros
+            - text: doce libros
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “doce” mean?
+          options:
+            - text: '12'
+            - text: '2'
+            - text: '11'
+            - text: '20'
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “dieciséis” mean?
+          options:
+            - text: '6'
+            - text: '10'
+            - text: '17'
+            - text: '16'
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “catorce” mean?
+          options:
+            - text: '14'
+            - text: '4'
+            - text: '13'
+            - text: '40'
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: nueve + uno =
+          options:
+            - text: diez
+            - text: once
+            - text: ocho
+            - text: nueve
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: once + ocho =
+          options:
+            - text: dieciocho
+            - text: nueve
+            - text: veinte
+            - text: diecinueve
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What comes after “diecisiete”?
+          options:
+            - text: dieciséis
+            - text: siete
+            - text: diecinueve
+            - text: dieciocho
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: '5'
+          before: ''
+          after: ''
+          accept:
+            - text: cinco
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 11 students
+          before: ''
+          after: ' estudiantes'
+          accept:
+            - text: once
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 20 chairs
+          before: ''
+          after: ' sillas'
+          accept:
+            - text: veinte
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 1 book
+          before: ''
+          after: ' libro'
+          accept:
+            - text: un
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 8 keys
+          before: ''
+          after: ' llaves'
+          accept:
+            - text: ocho
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: '18'
+          before: ''
+          after: ''
+          accept:
+            - text: dieciocho
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: '0'
+          before: ''
+          after: ''
+          accept:
+            - text: cero
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: three brothers and one sister
+          answer:
+            text: Tres hermanos y una hermana.
+            tiles:
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: hermanos
+                base: hermano
+                reading: hermanos
+                item: es:word:hermano
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: uno
+              base: uno
+              reading: uno
+              item: es:word:uno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We are twelve friends.
+          answer:
+            text: Somos doce amigos.
+            tiles:
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: doce
+                base: doce
+                reading: doce
+                item: es:word:doce
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+          distractors:
+            - surface: dos
+              base: dos
+              reading: dos
+              item: es:word:dos
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The number is nine, two, six.
+          answer:
+            text: El número es nueve, dos, seis.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: número
+                base: número
+                reading: número
+                item: es:word:número
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nueve
+                base: nueve
+                reading: nueve
+                item: es:word:nueve
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+          distractors:
+            - surface: siete
+              base: siete
+              reading: siete
+              item: es:word:siete
+            - surface: nuevo
+              base: nuevo
+              reading: nuevo
+              item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: They are ten new books.
+          answer:
+            text: Son diez libros nuevos.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+              - surface: nuevos
+                base: nuevo
+                reading: nuevos
+                item: es:word:nuevo
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: nuevo
+              base: nuevo
+              reading: nuevo
+              item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There are fourteen of us.
+          answer:
+            text: Nosotros somos catorce.
+            tiles:
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: catorce
+                base: catorce
+                reading: catorce
+                item: es:word:catorce
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They are my four cousins.
+          answer:
+            text: Ellos son mis cuatro primos.
+            tiles:
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: primos
+                base: primo
+                reading: primos
+                item: es:word:primo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:numbers:cuanto-how-many
+    type: grammar
+    title: How many? How much?
+    status: published
+    items:
+      - es:grammar:cuanto-how-many
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How many of you are there?”?
+          options:
+            - text: ¿Cuántos son ustedes?
+            - text: ¿Cuánto son ustedes?
+            - text: ¿Cómo son ustedes?
+            - text: ¿Quiénes son ustedes?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “How many women?”?
+          options:
+            - text: ¿Cuántos mujeres?
+            - text: ¿Cuánta mujeres?
+            - text: ¿Cuántas mujeres?
+            - text: ¿Qué mujeres?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “How much is it?”?
+          options:
+            - text: ¿Cuántos es?
+            - text: ¿Cuánto es?
+            - text: ¿Cómo es?
+            - text: ¿Cuál es?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “How much is seven and two?”?
+          options:
+            - text: ¿Cuántas es siete y dos?
+            - text: ¿Cuánto es siete y dos?
+            - text: ¿Qué es siete o dos?
+            - text: ¿Cuánto es seis y dos?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Cuántos estudiantes?” mean?
+          options:
+            - text: Who are the students?
+            - text: How are the students?
+            - text: How many students?
+            - text: Where are the students from?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Cuántas llaves?” mean?
+          options:
+            - text: Whose keys are they?
+            - text: Which key is it?
+            - text: Where are the keys?
+            - text: How many keys?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “¿___ libros?” Which word is missing?
+          options:
+            - text: Cuántas
+            - text: Cuántos
+            - text: Cuánto
+            - text: Cuánta
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿___ sillas?” Which word is missing?
+          options:
+            - text: Cuántos
+            - text: Cuántas
+            - text: Cuánto
+            - text: Cuánta
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one answers “¿Cuántos son ustedes?”
+          options:
+            - text: Muy bien.
+            - text: De Perú.
+            - text: Es mi libro.
+            - text: Somos cinco.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one asks for a price?
+          options:
+            - text: ¿Cuánto es?
+            - text: ¿Quién es?
+            - text: ¿De dónde es?
+            - text: ¿Cómo es?
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: How many brothers?
+          before: ¿
+          after: ' hermanos?'
+          accept:
+            - text: Cuántos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: How many people?
+          before: ¿
+          after: ' personas?'
+          accept:
+            - text: Cuántas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How much is ten and ten?
+          before: ¿
+          after: ' es diez y diez?'
+          accept:
+            - text: Cuánto
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: How many countries?
+          before: ¿
+          after: ' países?'
+          accept:
+            - text: Cuántos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How many photos?
+          before: ¿
+          after: ' fotos?'
+          accept:
+            - text: Cuántas
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: how many (books)
+          word: cuánto
+          accept:
+            - text: cuántos
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: how many (tables)
+          word: cuánto
+          accept:
+            - text: cuántas
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: how much
+          word: cuánto
+          accept:
+            - text: cuánto
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: How many are you, four or five? (to a group)
+          answer:
+            text: ¿Cuántos son ustedes, cuatro o cinco?
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: ustedes
+                base: usted
+                reading: ustedes
+                item: es:word:usted
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+          distractors:
+            - surface: cuántas
+              base: cuánto
+              reading: cuántas
+              item: es:word:cuánto
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: How many students? Sixteen.
+          answer:
+            text: ¿Cuántos estudiantes? Dieciséis.
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: estudiantes
+                base: estudiante
+                reading: estudiantes
+                item: es:word:estudiante
+              - surface: dieciséis
+                base: dieciséis
+                reading: dieciséis
+                item: es:word:dieciséis
+          distractors:
+            - surface: cuántas
+              base: cuánto
+              reading: cuántas
+              item: es:word:cuánto
+            - surface: seis
+              base: seis
+              reading: seis
+              item: es:word:seis
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: How much is three and four? Seven.
+          answer:
+            text: ¿Cuánto es tres y cuatro? Siete.
+            tiles:
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: siete
+                base: siete
+                reading: siete
+                item: es:word:siete
+          distractors:
+            - surface: cuántos
+              base: cuánto
+              reading: cuántos
+              item: es:word:cuánto
+            - surface: seis
+              base: seis
+              reading: seis
+              item: es:word:seis
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: How much is five and eight?
+          answer:
+            text: ¿Cuánto es cinco y ocho?
+            tiles:
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+          distractors:
+            - surface: cuántas
+              base: cuánto
+              reading: cuántas
+              item: es:word:cuánto
+            - surface: nueve
+              base: nueve
+              reading: nueve
+              item: es:word:nueve
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How many of us are there? There are thirteen of us.
+          answer:
+            text: ¿Cuántos somos? Somos trece.
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: trece
+                base: trece
+                reading: trece
+                item: es:word:trece
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:numbers:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:numbers:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “eleven women”?
+          options:
+            - text: once mujeres
+            - text: doce mujeres
+            - text: uno mujeres
+            - text: once mujer
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “How many tables? Nineteen.”?
+          options:
+            - text: ¿Cuántos mesas? Diecinueve.
+            - text: ¿Cuántas mesas? Diecinueve.
+            - text: ¿Cuántas mesas? Nueve.
+            - text: ¿Cuánto mesas? Dieciocho.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Son quince niñas y diez niños.” mean?
+          options:
+            - text: There are fifteen girls and ten boys.
+            - text: There are five girls and ten boys.
+            - text: There are fifteen boys and ten girls.
+            - text: There are fourteen girls and two boys.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: doce + tres =
+          options:
+            - text: quince
+            - text: trece
+            - text: catorce
+            - text: cinco
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which number is “diecisiete”?
+          options:
+            - text: '7'
+            - text: '16'
+            - text: '17'
+            - text: '70'
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: '13'
+          before: ''
+          after: ''
+          accept:
+            - text: trece
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: one grandson and two granddaughters
+          before: ''
+          after: ' nieto y dos nietas'
+          accept:
+            - text: un
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What is your phone number? (to a friend)
+          before: '¿Cuál es tu '
+          after: ' de teléfono?'
+          accept:
+            - text: número
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: These four books are cheap.
+          answer:
+            text: Estos cuatro libros son baratos.
+            tiles:
+              - surface: estos
+                base: este
+                reading: estos
+                item: es:word:este
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: baratos
+                base: barato
+                reading: baratos
+                item: es:word:barato
+          distractors:
+            - surface: cuántos
+              base: cuánto
+              reading: cuántos
+              item: es:word:cuánto
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My number is six, zero, five.
+          answer:
+            text: Mi número es seis, cero, cinco.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: número
+                base: número
+                reading: número
+                item: es:word:número
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+              - surface: cero
+                base: cero
+                reading: cero
+                item: es:word:cero
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cosa
+              match: thing
+              item: es:word:cosa
+            - term: este
+              match: this
+              item: es:word:este
+            - term: ese
+              match: that
+              item: es:word:ese
+            - term: libro
+              match: book
+              item: es:word:libro
+            - term: mesa
+              match: table
+              item: es:word:mesa
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: silla
+              match: chair
+              item: es:word:silla
+            - term: bolsa
+              match: bag
+              item: es:word:bolsa
+            - term: papel
+              match: paper
+              item: es:word:papel
+            - term: foto
+              match: photo
+              item: es:word:foto
+            - term: mochila
+              match: backpack
+              item: es:word:mochila
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: llave
+              match: key
+              item: es:word:llave
+            - term: computadora
+              match: computer
+              item: es:word:computadora
+            - term: teléfono
+              match: telephone
+              item: es:word:teléfono
+            - term: lentes
+              match: eyeglasses
+              item: es:word:lentes
+            - term: nuevo
+              match: new
+              item: es:word:nuevo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: grande
+              match: big
+              item: es:word:grande
+            - term: pequeño
+              match: small
+              item: es:word:pequeño
+            - term: útil
+              match: useful
+              item: es:word:útil
+            - term: moderno
+              match: modern
+              item: es:word:moderno
+            - term: antiguo
+              match: old
+              item: es:word:antiguo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: caro
+              match: expensive
+              item: es:word:caro
+            - term: barato
+              match: cheap
+              item: es:word:barato
+            - term: familia
+              match: family
+              item: es:word:familia
+            - term: padre
+              match: father
+              item: es:word:padre
+            - term: madre
+              match: mother
+              item: es:word:madre

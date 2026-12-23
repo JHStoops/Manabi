@@ -1,0 +1,1263 @@
+# A1 unit 12. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:jobs
+section: es-en:a1-1
+title: Jobs
+status: published
+lessons:
+  - key: es-en:a1:jobs:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:trabajo
+      - es:word:trabajar
+      - es:word:oficina
+      - es:word:empresa
+      - es:word:jefe
+      - es:word:secretario
+      - es:word:médico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: número
+              match: number
+              item: es:word:número
+            - term: cero
+              match: zero
+              item: es:word:cero
+            - term: uno
+              match: one
+              item: es:word:uno
+            - term: dos
+              match: two
+              item: es:word:dos
+            - term: tres
+              match: three
+              item: es:word:tres
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: catorce
+              match: fourteen
+              item: es:word:catorce
+            - term: quince
+              match: fifteen
+              item: es:word:quince
+            - term: dieciséis
+              match: sixteen
+              item: es:word:dieciséis
+            - term: diecisiete
+              match: seventeen
+              item: es:word:diecisiete
+            - term: dieciocho
+              match: eighteen
+              item: es:word:dieciocho
+  - key: es-en:a1:jobs:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:abogado
+      - es:word:cocinero
+      - es:word:periodista
+      - es:word:ingeniero
+      - es:word:actor
+      - es:word:cantante
+      - es:word:policía
+      - es:word:mesero
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuatro
+              match: four
+              item: es:word:cuatro
+            - term: cinco
+              match: five
+              item: es:word:cinco
+            - term: seis
+              match: six
+              item: es:word:seis
+            - term: siete
+              match: seven
+              item: es:word:siete
+            - term: ocho
+              match: eight
+              item: es:word:ocho
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diecinueve
+              match: nineteen
+              item: es:word:diecinueve
+            - term: veinte
+              match: twenty
+              item: es:word:veinte
+            - term: cuánto
+              match: how much
+              item: es:word:cuánto
+            - term: número
+              match: number
+              item: es:word:número
+            - term: cero
+              match: zero
+              item: es:word:cero
+  - key: es-en:a1:jobs:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:profesión
+      - es:word:trabajador
+      - es:word:vender
+      - es:word:vendedor
+      - es:word:con
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nueve
+              match: nine
+              item: es:word:nueve
+            - term: diez
+              match: ten
+              item: es:word:diez
+            - term: once
+              match: eleven
+              item: es:word:once
+            - term: doce
+              match: twelve
+              item: es:word:doce
+            - term: trece
+              match: thirteen
+              item: es:word:trece
+  - key: es-en:a1:jobs:jobs-no-article
+    type: grammar
+    title: 'Saying what you do: Soy médica'
+    status: published
+    items:
+      - es:grammar:jobs-no-article
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am a doctor. (a man)”?
+          options:
+            - text: Soy médico.
+            - text: Soy un médico.
+            - text: Soy el médico.
+            - text: Tengo médico.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My sister is a lawyer.”?
+          options:
+            - text: Mi hermana es una abogada.
+            - text: Mi hermana es abogado.
+            - text: Mi hermana tiene abogada.
+            - text: Mi hermana es abogada.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He is a very good cook.”?
+          options:
+            - text: Es un cocinero muy bueno.
+            - text: Es cocinero muy bueno.
+            - text: Es una cocinero muy bueno.
+            - text: Es el cocinero muy buen.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “They are journalists.”?
+          options:
+            - text: Son periodistos.
+            - text: Son unos periodista.
+            - text: Son periodistas.
+            - text: Es periodistas.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi padre es un buen ingeniero.” mean?
+          options:
+            - text: My father is an engineer.
+            - text: My father works for an engineer.
+            - text: My father is a good engineer.
+            - text: My father was an engineer.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Trabaja en una empresa grande.” mean?
+          options:
+            - text: He has a big company.
+            - text: He works at a big company.
+            - text: The company is big.
+            - text: He is a big worker.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Eres secretario o jefe?” mean?
+          options:
+            - text: Are you the boss's secretary?
+            - text: Is he a secretary or a boss?
+            - text: Do you have a secretary?
+            - text: Are you a secretary or a boss?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which job word is the same for a man and a woman?
+          options:
+            - text: abogado
+            - text: periodista
+            - text: vendedor
+            - text: cocinero
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one needs “un”?
+          options:
+            - text: Es ___ médico.
+            - text: Soy ___ actor.
+            - text: Somos ___ abogados.
+            - text: Es ___ médico muy bueno.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is a woman who sells?
+          options:
+            - text: vendedor
+            - text: vendedora
+            - text: vendeda
+            - text: vendera
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am an engineer. (a woman)
+          before: 'Soy '
+          after: .
+          accept:
+            - text: ingeniera
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My boss is a very nice woman.
+          before: 'Mi jefa es '
+          after: ' mujer muy simpática.'
+          accept:
+            - text: una
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She works in an office.
+          before: ''
+          after: ' en una oficina.'
+          accept:
+            - text: Trabaja
+            - text: Ella trabaja
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They sell books.
+          before: ''
+          after: ' libros.'
+          accept:
+            - text: Venden
+            - text: Ellos venden
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Ana is a singer.
+          before: 'Ana es '
+          after: .
+          accept:
+            - text: cantante
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: a woman
+          word: abogado
+          accept:
+            - text: abogada
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: a woman
+          word: trabajador
+          accept:
+            - text: trabajadora
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My uncle is a police officer.
+          answer:
+            text: Mi tío es policía.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: tío
+                base: tío
+                reading: tío
+                item: es:word:tío
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: policía
+                base: policía
+                reading: policía
+                item: es:word:policía
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She is a very young journalist.
+          answer:
+            text: Es una periodista muy joven.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: periodista
+                base: periodista
+                reading: periodista
+                item: es:word:periodista
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: joven
+                base: joven
+                reading: joven
+                item: es:word:joven
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: periódico
+              base: periódico
+              reading: periódico
+              item: es:word:periódico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My husband works with a lawyer.
+          answer:
+            text: Mi marido trabaja con un abogado.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: marido
+                base: marido
+                reading: marido
+                item: es:word:marido
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: abogado
+                base: abogado
+                reading: abogado
+                item: es:word:abogado
+          distractors:
+            - surface: trabajo
+              base: trabajo
+              reading: trabajo
+              item: es:word:trabajo
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The company sells telephones.
+          answer:
+            text: La empresa vende teléfonos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: empresa
+                base: empresa
+                reading: empresa
+                item: es:word:empresa
+              - surface: vende
+                base: vender
+                reading: vende
+                item: es:word:vender
+              - surface: teléfonos
+                base: teléfono
+                reading: teléfonos
+                item: es:word:teléfono
+          distractors:
+            - surface: venda
+              base: vender
+              reading: venda
+              item: es:word:vender
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I am an actor, but I work as a waiter.
+          answer:
+            text: Soy actor, pero trabajo como mesero.
+            tiles:
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: actor
+                base: actor
+                reading: actor
+                item: es:word:actor
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: trabajo
+                base: trabajar
+                reading: trabajo
+                item: es:word:trabajar
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: mesero
+                base: mesero
+                reading: mesero
+                item: es:word:mesero
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Our secretary is a very good worker. (a woman)
+          answer:
+            text: Nuestra secretaria es una trabajadora muy buena.
+            tiles:
+              - surface: nuestra
+                base: nuestro
+                reading: nuestra
+                item: es:word:nuestro
+              - surface: secretaria
+                base: secretario
+                reading: secretaria
+                item: es:word:secretario
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: trabajadora
+                base: trabajador
+                reading: trabajadora
+                item: es:word:trabajador
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: buena
+                base: bueno
+                reading: buena
+                item: es:word:bueno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 4
+  - key: es-en:a1:jobs:question-words
+    type: grammar
+    title: Who, what, where, how?
+    status: published
+    items:
+      - es:grammar:question-words
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Where do you work? (to a friend)”?
+          options:
+            - text: ¿Dónde tú trabaja?
+            - text: ¿Haces dónde trabajas?
+            - text: ¿Dónde trabajas?
+            - text: ¿Quién trabajas?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is your boss? (polite)”?
+          options:
+            - text: ¿Qué es su jefe?
+            - text: ¿Cuál su jefe es?
+            - text: ¿Quiénes es su jefe?
+            - text: ¿Quién es su jefe?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What do they sell?”?
+          options:
+            - text: ¿Cómo venden?
+            - text: ¿Qué venden?
+            - text: ¿Quién venden?
+            - text: ¿Qué vende ellos?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Who do you live with? (to a friend)”?
+          options:
+            - text: ¿Quién vives con?
+            - text: ¿Con qué vives?
+            - text: ¿Con quién vives?
+            - text: ¿Quién con vives?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Cómo se escribe tu apellido?” mean?
+          options:
+            - text: What is your last name?
+            - text: How do you spell your last name?
+            - text: Where do you write your last name?
+            - text: Who writes your last name?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Dónde estudia tu hermano?” mean?
+          options:
+            - text: Where does your brother study?
+            - text: What does your brother study?
+            - text: Who studies with your brother?
+            - text: When does your brother study?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Someone answers “En una oficina.” What was the question?
+          options:
+            - text: ¿Quién trabaja?
+            - text: ¿Dónde trabajas?
+            - text: ¿Qué estudias?
+            - text: ¿Cómo te llamas?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Someone answers “Mi hermana.” What was the question?
+          options:
+            - text: ¿Quién es esa mujer?
+            - text: ¿Qué es eso?
+            - text: ¿Dónde es?
+            - text: ¿Cómo es tu hermana?
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Someone answers “Alto y rubio.” What was the question?
+          options:
+            - text: ¿Quién es tu novio?
+            - text: ¿Dónde es tu novio?
+            - text: ¿Qué estudia tu novio?
+            - text: ¿Cómo es tu novio?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿___ es tu número?” Which word is missing?
+          options:
+            - text: Quién
+            - text: Cuál
+            - text: Dónde
+            - text: Cuáles
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What are you reading? (to a friend)
+          before: ¿
+          after: ' lees?'
+          accept:
+            - text: Qué
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Where do your parents live?
+          before: ¿
+          after: ' viven tus padres?'
+          accept:
+            - text: Dónde
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Who speaks Italian?
+          before: ¿
+          after: ' habla italiano?'
+          accept:
+            - text: Quién
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What is your profession? (polite)
+          before: ¿
+          after: ' es su profesión?'
+          accept:
+            - text: Cuál
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What is the boss like?
+          before: ¿
+          after: ' es el jefe?'
+          accept:
+            - text: Cómo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What does your son study? (polite)
+          answer:
+            text: ¿Qué estudia su hijo?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: estudia
+                base: estudiar
+                reading: estudia
+                item: es:word:estudiar
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+          distractors:
+            - surface: quién
+              base: quién
+              reading: quién
+              item: es:word:quién
+            - surface: estudias
+              base: estudiar
+              reading: estudias
+              item: es:word:estudiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Where does the journalist work?
+          answer:
+            text: ¿Dónde trabaja el periodista?
+            tiles:
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: periodista
+                base: periodista
+                reading: periodista
+                item: es:word:periodista
+          distractors:
+            - surface: cuál
+              base: cuál
+              reading: cuál
+              item: es:word:cuál
+            - surface: trabajo
+              base: trabajo
+              reading: trabajo
+              item: es:word:trabajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Who are those people?
+          answer:
+            text: ¿Quiénes son esas personas?
+            tiles:
+              - surface: quiénes
+                base: quién
+                reading: quiénes
+                item: es:word:quién
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: esas
+                base: ese
+                reading: esas
+                item: es:word:ese
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+          distractors:
+            - surface: quién
+              base: quién
+              reading: quién
+              item: es:word:quién
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Who does she work with?
+          answer:
+            text: ¿Con quién trabaja ella?
+            tiles:
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: What company is it?
+          answer:
+            text: ¿Qué empresa es?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: empresa
+                base: empresa
+                reading: empresa
+                item: es:word:empresa
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+          distractors:
+            - surface: cómo
+              base: cómo
+              reading: cómo
+              item: es:word:cómo
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: How many languages does the singer speak?
+          answer:
+            text: ¿Cuántos idiomas habla el cantante?
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: idiomas
+                base: idioma
+                reading: idiomas
+                item: es:word:idioma
+              - surface: habla
+                base: hablar
+                reading: habla
+                item: es:word:hablar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cantante
+                base: cantante
+                reading: cantante
+                item: es:word:cantante
+          distractors:
+            - surface: cuántas
+              base: cuánto
+              reading: cuántas
+              item: es:word:cuánto
+            - surface: hablan
+              base: hablar
+              reading: hablan
+              item: es:word:hablar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Where does your boss live? (to a friend)
+          answer:
+            text: ¿Dónde vive tu jefe?
+            tiles:
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What is your cook's name? (polite)
+          answer:
+            text: ¿Cómo se llama su cocinero?
+            tiles:
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: llama
+                base: llamar
+                reading: llama
+                item: es:word:llamar
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: cocinero
+                base: cocinero
+                reading: cocinero
+                item: es:word:cocinero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:a1:jobs:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:jobs:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My brother sells computers.”?
+          options:
+            - text: Mi hermano vende computadoras.
+            - text: Mi hermano venda computadoras.
+            - text: Mi hermano vendo computadoras.
+            - text: Mi hermano es vende computadoras.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What is your work like? (to a friend)”?
+          options:
+            - text: ¿Quién es tu trabajo?
+            - text: ¿Dónde es tu trabajo?
+            - text: ¿Cómo tu trabajo es?
+            - text: ¿Cómo es tu trabajo?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “La abogada trabaja con un cantante italiano.” mean?
+          options:
+            - text: The lawyer is an Italian singer.
+            - text: The lawyer works with an Italian singer.
+            - text: The singer works with an Italian lawyer.
+            - text: The lawyer speaks Italian.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where does a secretary work?
+          options:
+            - text: en una oficina
+            - text: en una novela
+            - text: en una revista
+            - text: en una carta
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: A person who writes for a newspaper is a…
+          options:
+            - text: periodista
+            - text: mesero
+            - text: cocinero
+            - text: abogado
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I work with my father.
+          before: ''
+          after: ' con mi padre.'
+          accept:
+            - text: Trabajo
+            - text: Yo trabajo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My mother is a doctor.
+          before: 'Mi madre es '
+          after: .
+          accept:
+            - text: médica
+            - text: doctora
+            - text: médico
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Who is the boss of the company?
+          before: ¿
+          after: ' es el jefe de la empresa?'
+          accept:
+            - text: Quién
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The waiter speaks four languages.
+          answer:
+            text: El mesero habla cuatro idiomas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mesero
+                base: mesero
+                reading: mesero
+                item: es:word:mesero
+              - surface: habla
+                base: hablar
+                reading: habla
+                item: es:word:hablar
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: idiomas
+                base: idioma
+                reading: idiomas
+                item: es:word:idioma
+          distractors:
+            - surface: hablo
+              base: hablar
+              reading: hablo
+              item: es:word:hablar
+            - surface: cuatros
+              base: cuatro
+              reading: cuatros
+              item: es:word:cuatro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The police officer does not answer.
+          answer:
+            text: El policía no contesta.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: policía
+                base: policía
+                reading: policía
+                item: es:word:policía
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: contesta
+                base: contestar
+                reading: contesta
+                item: es:word:contestar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: leer
+              match: to read
+              item: es:word:leer
+            - term: escribir
+              match: to write
+              item: es:word:escribir
+            - term: comprender
+              match: to understand
+              item: es:word:comprender
+            - term: aprender
+              match: to learn
+              item: es:word:aprender
+            - term: vivir
+              match: to live
+              item: es:word:vivir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: verbo
+              match: verb
+              item: es:word:verbo
+            - term: texto
+              match: text
+              item: es:word:texto
+            - term: poco
+              match: little
+              item: es:word:poco
+            - term: mucho
+              match: much
+              item: es:word:mucho
+            - term: todo
+              match: all
+              item: es:word:todo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: siempre
+              match: always
+              item: es:word:siempre
+            - term: nunca
+              match: never
+              item: es:word:nunca
+            - term: ahora
+              match: now
+              item: es:word:ahora
+            - term: revista
+              match: magazine
+              item: es:word:revista
+            - term: novela
+              match: novel
+              item: es:word:novela
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: historia
+              match: story
+              item: es:word:historia
+            - term: carta
+              match: letter
+              item: es:word:carta
+            - term: periódico
+              match: newspaper
+              item: es:word:periódico
+            - term: en
+              match: in
+              item: es:word:en
+            - term: escuela
+              match: school
+              item: es:word:escuela
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuento
+              match: story
+              item: es:word:cuento
+            - term: en
+              match: in
+              item: es:word:en
+            - term: escuela
+              match: school
+              item: es:word:escuela
+            - term: clase
+              match: class
+              item: es:word:clase
+            - term: alumno
+              match: student
+              item: es:word:alumno

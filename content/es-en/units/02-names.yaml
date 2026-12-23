@@ -1,0 +1,1087 @@
+# A1 unit 2. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:names
+section: es-en:a1-1
+title: What's your name?
+status: published
+lessons:
+  - key: es-en:a1:names:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:me
+      - es:word:te
+      - es:word:se
+      - es:word:llamar
+      - es:word:cómo
+      - es:word:qué
+      - es:word:nombre
+      - es:word:de
+  - key: es-en:a1:names:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:él
+      - es:word:ella
+      - es:word:nosotros
+      - es:word:ellos
+      - es:word:ustedes
+      - es:word:apellido
+      - es:word:también
+  - key: es-en:a1:names:me-llamo
+    type: grammar
+    title: My name is…
+    status: published
+    items:
+      - es:grammar:me-llamo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My name is Ana.”?
+          options:
+            - text: Me llama Ana.
+            - text: Te llamas Ana.
+            - text: Se llamo Ana.
+            - text: Me llamo Ana.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What's your name? (to a friend)”?
+          options:
+            - text: ¿Cómo te llamas?
+            - text: ¿Cómo se llama?
+            - text: ¿Cómo me llamo?
+            - text: ¿Qué te llamas?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What is your name, sir?”?
+          options:
+            - text: ¿Cómo te llamas usted?
+            - text: ¿Cómo me llama usted?
+            - text: ¿Cómo llama usted?
+            - text: ¿Cómo se llama usted?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “His name is Carlos.”?
+          options:
+            - text: Se llama Carlos.
+            - text: Te llamas Carlos.
+            - text: Me llamo Carlos.
+            - text: Se llamas Carlos.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Te llamas Marta.” mean?
+          options:
+            - text: My name is Marta.
+            - text: Her name is Marta.
+            - text: You are calling Marta.
+            - text: Your name is Marta.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Cómo se llama ella?” mean?
+          options:
+            - text: What is your name?
+            - text: How is she?
+            - text: Who is she calling?
+            - text: What is her name?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is wrong?
+          options:
+            - text: Me llamo es Luis.
+            - text: Me llamo Luis.
+            - text: Soy Luis.
+            - text: Yo me llamo Luis.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 'Fill the gap: “¿Cómo ___ llamas?”'
+          options:
+            - text: me
+            - text: te
+            - text: se
+            - text: tú
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'Fill the gap: “Yo ___ llamo Pablo.”'
+          options:
+            - text: te
+            - text: se
+            - text: soy
+            - text: me
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Cómo se llama?” can ask for the name of…
+          options:
+            - text: only yourself
+            - text: only a friend
+            - text: only two people
+            - text: you (polite), him, her or a thing
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My name is Pablo.
+          before: 'Me '
+          after: ' Pablo.'
+          accept:
+            - text: llamo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What's your name? (to a friend)
+          before: '¿Cómo te '
+          after: '?'
+          accept:
+            - text: llamas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What is your name, sir?
+          before: '¿Cómo se '
+          after: ' usted, señor?'
+          accept:
+            - text: llama
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My name is Sofía.
+          before: ''
+          after: ' llamo Sofía.'
+          accept:
+            - text: Me
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What is his name?
+          before: '¿Cómo '
+          after: ' llama él?'
+          accept:
+            - text: se
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 'my name is: me…'
+          word: llamar
+          accept:
+            - text: llamo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 'your name is: te…'
+          word: llamar
+          accept:
+            - text: llamas
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: 'his name is: se…'
+          word: llamar
+          accept:
+            - text: llama
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My name is Luis.
+          answer:
+            text: Me llamo Luis.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: llamo
+                base: llamar
+                reading: llamo
+                item: es:word:llamar
+              - surface: Luis
+                base: Luis
+                reading: Luis
+          distractors:
+            - surface: te
+              base: te
+              reading: te
+              item: es:word:te
+            - surface: llama
+              base: llamar
+              reading: llama
+              item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Hi, what's your name? (to a child)
+          answer:
+            text: Hola, ¿cómo te llamas?
+            tiles:
+              - surface: hola
+                base: hola
+                reading: hola
+                item: es:word:hola
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: llamas
+                base: llamar
+                reading: llamas
+                item: es:word:llamar
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: usted
+              base: usted
+              reading: usted
+              item: es:word:usted
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: What is your name? (polite)
+          answer:
+            text: ¿Cómo se llama usted?
+            tiles:
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: llama
+                base: llamar
+                reading: llama
+                item: es:word:llamar
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+          distractors:
+            - surface: te
+              base: te
+              reading: te
+              item: es:word:te
+            - surface: llamas
+              base: llamar
+              reading: llamas
+              item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: What is your name, please? (to a friend)
+          answer:
+            text: ¿Cómo te llamas, por favor?
+            tiles:
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: llamas
+                base: llamar
+                reading: llamas
+                item: es:word:llamar
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Yes, my name is Elena.
+          answer:
+            text: Sí, me llamo Elena.
+            tiles:
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: llamo
+                base: llamar
+                reading: llamo
+                item: es:word:llamar
+              - surface: Elena
+                base: Elena
+                reading: Elena
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:names:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:mucho_gusto
+      - es:word:bien
+      - es:word:mal
+      - es:word:chico
+      - es:word:el
+      - es:word:mi
+      - es:word:tu
+      - es:word:cuál
+  - key: es-en:a1:names:ser-present
+    type: grammar
+    title: 'The verb ser: to be'
+    status: published
+    items:
+      - es:grammar:ser-present
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We are friends.”?
+          options:
+            - text: Somos amigos.
+            - text: Son amigos.
+            - text: Eres amigos.
+            - text: Es amigos.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They are students.”?
+          options:
+            - text: Ellos somos estudiantes.
+            - text: Ellos es estudiantes.
+            - text: Ellos son estudiantes.
+            - text: Ellos eres estudiantes.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is a good friend.”?
+          options:
+            - text: Ella es una buena amiga.
+            - text: Ella eres una buena amiga.
+            - text: Ella soy una buena amiga.
+            - text: Ella son una buena amiga.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You are teachers. (two people)”?
+          options:
+            - text: Usted es profesor.
+            - text: Ustedes somos profesores.
+            - text: Tú eres profesor.
+            - text: Ustedes son profesores.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Él es Luis y ella es Ana.” mean?
+          options:
+            - text: He is Luis and she is Ana.
+            - text: I am Luis and you are Ana.
+            - text: They are friends.
+            - text: She is Luis and he is Ana.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Nosotros somos estudiantes.” mean?
+          options:
+            - text: We are students.
+            - text: They are students.
+            - text: You are students.
+            - text: He is a student.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Son ustedes amigos?” mean?
+          options:
+            - text: Are they students?
+            - text: Are we friends?
+            - text: Is he a friend?
+            - text: Are you friends?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word goes with “nosotros”?
+          options:
+            - text: son
+            - text: es
+            - text: soy
+            - text: somos
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word goes with “ellos”?
+          options:
+            - text: es
+            - text: somos
+            - text: son
+            - text: eres
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 'Ana and Luis: which word do you use for “they”?'
+          options:
+            - text: ellas
+            - text: ellos
+            - text: ustedes
+            - text: nosotros
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We are teachers.
+          before: 'Nosotros '
+          after: ' profesores.'
+          accept:
+            - text: somos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are friends.
+          before: 'Ellos '
+          after: ' amigos.'
+          accept:
+            - text: son
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She is a student.
+          before: 'Ella '
+          after: ' estudiante.'
+          accept:
+            - text: es
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You are students. (to a group)
+          before: 'Ustedes '
+          after: ' estudiantes.'
+          accept:
+            - text: son
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We are Ana and Luis.
+          before: ''
+          after: ' Ana y Luis.'
+          accept:
+            - text: Somos
+            - text: Nosotros somos
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: ser
+          accept:
+            - text: somos
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: ser
+          accept:
+            - text: son
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ella
+          word: ser
+          accept:
+            - text: es
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We are good friends.
+          answer:
+            text: Nosotros somos buenos amigos.
+            tiles:
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: buenos
+                base: bueno
+                reading: buenos
+                item: es:word:bueno
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He is a teacher too.
+          answer:
+            text: Él también es profesor.
+            tiles:
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: también
+                base: también
+                reading: también
+                item: es:word:también
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: ella
+              base: ella
+              reading: ella
+              item: es:word:ella
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+            - - 0
+              - 2
+              - 1
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are not students.
+          answer:
+            text: Ellos no son estudiantes.
+            tiles:
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: estudiantes
+                base: estudiante
+                reading: estudiantes
+                item: es:word:estudiante
+          distractors:
+            - surface: somos
+              base: ser
+              reading: somos
+              item: es:word:ser
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Are you friends of Ana's? (to a group)
+          answer:
+            text: ¿Son ustedes amigos de Ana?
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: ustedes
+                base: usted
+                reading: ustedes
+                item: es:word:usted
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Ana
+                base: Ana
+                reading: Ana
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: usted
+              base: usted
+              reading: usted
+              item: es:word:usted
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 1
+            - - 0
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She is Marta and he is Pablo.
+          answer:
+            text: Ella es Marta y él es Pablo.
+            tiles:
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: Marta
+                base: Marta
+                reading: Marta
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 1
+              - 6
+              - 3
+              - 0
+              - 5
+              - 2
+  - key: es-en:a1:names:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:names:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Nice to meet you. My name is Sofía.”?
+          options:
+            - text: Mucho gusto. Me llamo Sofía.
+            - text: Mucho gusto. Te llamas Sofía.
+            - text: De nada. Me llamo Sofía.
+            - text: Buenas noches. Se llama Sofía.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Someone tells you their name. What do you say?
+          options:
+            - text: De nada.
+            - text: Mal, gracias.
+            - text: Mucho gusto.
+            - text: Hasta luego.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Mi apellido es López.” mean?
+          options:
+            - text: My first name is López.
+            - text: My friend is López.
+            - text: My last name is López.
+            - text: I am Mr. López.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “El chico se llama Diego.” mean?
+          options:
+            - text: The boy calls Diego.
+            - text: My name is Diego.
+            - text: Diego is a good boy.
+            - text: The boy's name is Diego.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What is your last name? (to a friend)
+          before: '¿Cuál es tu '
+          after: '?'
+          accept:
+            - text: apellido
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We are students too.
+          before: 'Nosotros '
+          after: ' somos estudiantes.'
+          accept:
+            - text: también
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are good friends.
+          before: 'Ellos '
+          after: ' buenos amigos.'
+          accept:
+            - text: son
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What are their names?
+          answer:
+            text: ¿Cómo se llaman ellos?
+            tiles:
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: llaman
+                base: llamar
+                reading: llaman
+                item: es:word:llamar
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+          distractors:
+            - surface: te
+              base: te
+              reading: te
+              item: es:word:te
+            - surface: nombre
+              base: nombre
+              reading: nombre
+              item: es:word:nombre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We are Ana and Luis. Nice to meet you.
+          answer:
+            text: Somos Ana y Luis. Mucho gusto.
+            tiles:
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: Luis
+                base: Luis
+                reading: Luis
+              - surface: mucho
+                base: mucho
+                reading: mucho
+              - surface: gusto
+                base: gusto
+                reading: gusto
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: bien
+              base: bien
+              reading: bien
+              item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Very well, thank you. And you? (polite)
+          answer:
+            text: Muy bien, gracias. ¿Y usted?
+            tiles:
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: gracias
+                base: gracias
+                reading: gracias
+                item: es:word:gracias
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+            - term: no
+              match: no
+              item: es:word:no
+            - term: gracias
+              match: thank you
+              item: es:word:gracias
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: yo
+              match: I
+              item: es:word:yo
+            - term: tú
+              match: you
+              item: es:word:tú
+            - term: ser
+              match: to be
+              item: es:word:ser
+            - term: estudiante
+              match: student
+              item: es:word:estudiante
+            - term: profesor
+              match: teacher
+              item: es:word:profesor
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: usted
+              match: you
+              item: es:word:usted
+            - term: amigo
+              match: friend
+              item: es:word:amigo
+            - term: señor
+              match: Mr.
+              item: es:word:señor
+            - term: y
+              match: and
+              item: es:word:y
+            - term: buenos días
+              match: good morning
+              item: es:word:buenos_días
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buenas tardes
+              match: good afternoon
+              item: es:word:buenas_tardes
+            - term: buenas noches
+              match: good night
+              item: es:word:buenas_noches
+            - term: hasta luego
+              match: see you later
+              item: es:word:hasta_luego
+            - term: por favor
+              match: please
+              item: es:word:por_favor
+            - term: de nada
+              match: you're welcome
+              item: es:word:de_nada
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muy
+              match: very
+              item: es:word:muy
+            - term: bueno
+              match: good
+              item: es:word:bueno
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí

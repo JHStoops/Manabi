@@ -1,0 +1,1365 @@
+# A1 unit 3. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:where-from
+section: es-en:a1-1
+title: Where are you from?
+status: published
+lessons:
+  - key: es-en:a1:where-from:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:dónde
+      - es:word:país
+      - es:word:ciudad
+      - es:word:pero
+      - es:word:su
+      - es:word:o
+      - es:word:un
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+            - term: no
+              match: no
+              item: es:word:no
+            - term: gracias
+              match: thank you
+              item: es:word:gracias
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buenas tardes
+              match: good afternoon
+              item: es:word:buenas_tardes
+            - term: buenas noches
+              match: good night
+              item: es:word:buenas_noches
+            - term: hasta luego
+              match: see you later
+              item: es:word:hasta_luego
+            - term: por favor
+              match: please
+              item: es:word:por_favor
+            - term: de nada
+              match: you're welcome
+              item: es:word:de_nada
+  - key: es-en:a1:where-from:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:mexicano
+      - es:word:colombiano
+      - es:word:argentino
+      - es:word:chileno
+      - es:word:peruano
+      - es:word:cubano
+      - es:word:estadounidense
+      - es:word:brasileño
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: yo
+              match: I
+              item: es:word:yo
+            - term: tú
+              match: you
+              item: es:word:tú
+            - term: ser
+              match: to be
+              item: es:word:ser
+            - term: estudiante
+              match: student
+              item: es:word:estudiante
+            - term: profesor
+              match: teacher
+              item: es:word:profesor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muy
+              match: very
+              item: es:word:muy
+            - term: bueno
+              match: good
+              item: es:word:bueno
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+  - key: es-en:a1:where-from:ser-de
+    type: grammar
+    title: Where someone is from
+    status: published
+    items:
+      - es:grammar:ser-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am from Mexico.”?
+          options:
+            - text: Soy México.
+            - text: Soy de México.
+            - text: Es de México.
+            - text: Me llamo México.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Where are you from? (to a friend)”?
+          options:
+            - text: ¿De dónde eres?
+            - text: ¿Dónde eres de?
+            - text: ¿Dónde de eres?
+            - text: ¿De dónde es?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They are from Peru.”?
+          options:
+            - text: Ellos es de Perú.
+            - text: Ellos son Perú.
+            - text: Ellos son de Perú.
+            - text: Ellos somos de Perú.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are not from Spain.”?
+          options:
+            - text: No son de España.
+            - text: Somos no de España.
+            - text: No somos de España.
+            - text: No somos España.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿De qué país es él?” mean?
+          options:
+            - text: What country are you from?
+            - text: Where does he live?
+            - text: What country is he from?
+            - text: What is his name?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ana es de Chile, pero Luis es de Colombia.” mean?
+          options:
+            - text: Ana and Luis are from Chile.
+            - text: Ana is from Chile, but Luis is from Colombia.
+            - text: Luis is from Chile, but Ana is from Colombia.
+            - text: Ana is not from Chile.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you ask an older stranger where they are from?
+          options:
+            - text: ¿De dónde eres?
+            - text: ¿Dónde es usted de?
+            - text: ¿Cómo es usted?
+            - text: ¿De dónde es usted?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿___ dónde son ustedes?” Which word is missing?
+          options:
+            - text: En
+            - text: De
+            - text: Y
+            - text: Qué
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'Someone asks: “¿De dónde eres?” What fits?'
+          options:
+            - text: Muy bien.
+            - text: De México.
+            - text: Me llamo Ana.
+            - text: De nada.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “de” mean in “Soy de Bogotá”?
+          options:
+            - text: and
+            - text: in
+            - text: from
+            - text: to
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am from Ecuador.
+          before: 'Soy '
+          after: ' Ecuador.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Where is she from?
+          before: '¿De '
+          after: ' es ella?'
+          accept:
+            - text: dónde
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Where are you from, sir?
+          before: '¿De dónde '
+          after: ' usted, señor?'
+          accept:
+            - text: es
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are from Mexico City.
+          before: ''
+          after: ' de la Ciudad de México.'
+          accept:
+            - text: Somos
+            - text: Nosotros somos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What city are you from? (to a friend)
+          before: '¿De qué ciudad '
+          after: '?'
+          accept:
+            - text: eres
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: ustedes
+          word: ser
+          accept:
+            - text: son
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am from Colombia.
+          answer:
+            text: Yo soy de Colombia.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Colombia
+                base: Colombia
+                reading: Colombia
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Where are they from?
+          answer:
+            text: ¿De dónde son ellos?
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Pablo is from Peru and Elena is from Chile.
+          answer:
+            text: Pablo es de Perú y Elena es de Chile.
+            tiles:
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Perú
+                base: Perú
+                reading: Perú
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: Elena
+                base: Elena
+                reading: Elena
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Chile
+                base: Chile
+                reading: Chile
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: What country are you from? (polite)
+          answer:
+            text: ¿De qué país es usted?
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I am from Mexico, but my friend is from Cuba.
+          answer:
+            text: Soy de México, pero mi amigo es de Cuba.
+            tiles:
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: México
+                base: México
+                reading: México
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Cuba
+                base: Cuba
+                reading: Cuba
+          distractors:
+            - surface: y
+              base: y
+              reading: y
+              item: es:word:y
+            - surface: somos
+              base: ser
+              reading: somos
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Are you from Argentina? (to a friend)
+          answer:
+            text: ¿Tú eres de Argentina?
+            tiles:
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Argentina
+                base: Argentina
+                reading: Argentina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We are from a city in Colombia.
+          answer:
+            text: Somos de una ciudad de Colombia.
+            tiles:
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Colombia
+                base: Colombia
+                reading: Colombia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:where-from:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:francés
+      - es:word:italiano
+      - es:word:alemán
+      - es:word:chino
+      - es:word:japonés
+      - es:word:portugués
+      - es:word:español
+      - es:word:inglés
+      - es:word:bonito
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: usted
+              match: you
+              item: es:word:usted
+            - term: amigo
+              match: friend
+              item: es:word:amigo
+            - term: señor
+              match: Mr.
+              item: es:word:señor
+            - term: y
+              match: and
+              item: es:word:y
+            - term: buenos días
+              match: good morning
+              item: es:word:buenos_días
+  - key: es-en:a1:where-from:nationality
+    type: grammar
+    title: Mexican, Spanish, French
+    status: published
+    items:
+      - es:grammar:nationality
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana is Mexican.”?
+          options:
+            - text: Ana es mexicana.
+            - text: Ana es mexicano.
+            - text: Ana es de mexicana.
+            - text: Ana son mexicana.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She is Spanish.”?
+          options:
+            - text: Ella es español.
+            - text: Ella es españolo.
+            - text: Ella es española.
+            - text: Ella es España.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He is French.”?
+          options:
+            - text: Él es francesa.
+            - text: Él es Francia.
+            - text: Él es francés.
+            - text: Él es de francés.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I am American. (a woman from the US)”?
+          options:
+            - text: Soy estadounidensa.
+            - text: Soy estadounidenso.
+            - text: Soy estadounidense.
+            - text: Soy Estados Unidos.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “They are Colombian.”?
+          options:
+            - text: Ellos son colombiano.
+            - text: Ellos son colombianos.
+            - text: Ellos es colombianos.
+            - text: Ellos son Colombia.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Marta es peruana, pero Diego es chileno.” mean?
+          options:
+            - text: Marta is Chilean, but Diego is Peruvian.
+            - text: Marta and Diego are from Peru.
+            - text: Marta is Peruvian, but Diego is Chilean.
+            - text: Marta is from Bolivia, but Diego is from Chile.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Eres brasileña?” mean?
+          options:
+            - text: Are you Brazilian? (to a man)
+            - text: Are you Brazilian? (to a woman)
+            - text: Is he Brazilian?
+            - text: Do you speak Portuguese?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Luis is “alemán”. What is Ana, from the same country?
+          options:
+            - text: alemána
+            - text: alemán
+            - text: alemana
+            - text: alemano
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is written correctly in Spanish?
+          options:
+            - text: Soy Cubano.
+            - text: Soy cubano.
+            - text: Soy de cubano.
+            - text: Soy cuba.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word is the same for a man and a woman?
+          options:
+            - text: estadounidense
+            - text: italiano
+            - text: inglés
+            - text: argentino
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She is Italian.
+          before: 'Ella es '
+          after: .
+          accept:
+            - text: italiana
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Carlos is Argentinian.
+          before: 'Carlos es '
+          after: .
+          accept:
+            - text: argentino
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Ana is English.
+          before: 'Ana es '
+          after: .
+          accept:
+            - text: inglesa
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He is Chinese and she is Japanese.
+          before: 'Él es chino y ella es '
+          after: .
+          accept:
+            - text: japonesa
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We are Mexican. (men and women)
+          before: 'Somos '
+          after: .
+          accept:
+            - text: mexicanos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She is Portuguese.
+          before: 'Ella es '
+          after: .
+          accept:
+            - text: portuguesa
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am Cuban. (a woman)
+          answer:
+            text: Yo soy cubana.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: cubana
+                base: cubano
+                reading: cubana
+                item: es:word:cubano
+          distractors:
+            - surface: cubano
+              base: cubano
+              reading: cubano
+              item: es:word:cubano
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My teacher is Spanish. (a man)
+          answer:
+            text: Mi profesor es español.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: español
+                base: español
+                reading: español
+                item: es:word:español
+          distractors:
+            - surface: española
+              base: español
+              reading: española
+              item: es:word:español
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He is not American, he is Brazilian.
+          answer:
+            text: Él no es estadounidense, es brasileño.
+            tiles:
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: estadounidense
+                base: estadounidense
+                reading: estadounidense
+                item: es:word:estadounidense
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: brasileño
+                base: brasileño
+                reading: brasileño
+                item: es:word:brasileño
+          distractors:
+            - surface: brasileña
+              base: brasileño
+              reading: brasileña
+              item: es:word:brasileño
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Sofía is French, but her friend is German. (a man)
+          answer:
+            text: Sofía es francesa, pero su amigo es alemán.
+            tiles:
+              - surface: Sofía
+                base: Sofía
+                reading: Sofía
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: francesa
+                base: francés
+                reading: francesa
+                item: es:word:francés
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: alemán
+                base: alemán
+                reading: alemán
+                item: es:word:alemán
+          distractors:
+            - surface: alemana
+              base: alemán
+              reading: alemana
+              item: es:word:alemán
+            - surface: y
+              base: y
+              reading: y
+              item: es:word:y
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: They are good Argentinian students. (women)
+          answer:
+            text: Ellas son buenas estudiantes argentinas.
+            tiles:
+              - surface: ellas
+                base: ella
+                reading: ellas
+                item: es:word:ella
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: buenas
+                base: bueno
+                reading: buenas
+                item: es:word:bueno
+              - surface: estudiantes
+                base: estudiante
+                reading: estudiantes
+                item: es:word:estudiante
+              - surface: argentinas
+                base: argentino
+                reading: argentinas
+                item: es:word:argentino
+          distractors:
+            - surface: argentinos
+              base: argentino
+              reading: argentinos
+              item: es:word:argentino
+            - surface: somos
+              base: ser
+              reading: somos
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is he Chilean or Peruvian?
+          answer:
+            text: ¿Él es chileno o peruano?
+            tiles:
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: chileno
+                base: chileno
+                reading: chileno
+                item: es:word:chileno
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: peruano
+                base: peruano
+                reading: peruano
+                item: es:word:peruano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+            - - 1
+              - 0
+              - 4
+              - 3
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'I am from Madrid: I am Spanish. (a woman)'
+          answer:
+            text: 'Soy de Madrid: soy española.'
+            tiles:
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Madrid
+                base: Madrid
+                reading: Madrid
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: española
+                base: español
+                reading: española
+                item: es:word:español
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:where-from:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:where-from:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What country are you from? (to a friend)”?
+          options:
+            - text: ¿Qué país eres?
+            - text: ¿De qué país es usted?
+            - text: ¿Dónde país eres?
+            - text: ¿De qué país eres?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My name is Marta and I am from Colombia.”?
+          options:
+            - text: Te llamas Marta y eres de Colombia.
+            - text: Me llamo Marta y soy Colombia.
+            - text: Se llama Marta y es de Colombia.
+            - text: Me llamo Marta y soy de Colombia.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Buenos Aires es una ciudad muy bonita.” mean?
+          options:
+            - text: Buenos Aires is a very big country.
+            - text: I am from Buenos Aires.
+            - text: Buenos Aires is a very pretty city.
+            - text: Buenos Aires is a good name.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone asks “¿De dónde es Elena?” Which answer fits?
+          options:
+            - text: Es peruana.
+            - text: Soy peruana.
+            - text: Es peruano.
+            - text: Se llama Elena.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am Mexican. (a man)
+          before: 'Yo soy '
+          after: .
+          accept:
+            - text: mexicano
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Where are you from? (to a group)
+          before: '¿De '
+          after: ' son ustedes?'
+          accept:
+            - text: dónde
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She is German, but her friend is Chinese. (a woman)
+          before: 'Ella es alemana, '
+          after: ' su amiga es china.'
+          accept:
+            - text: pero
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We are from Peru, but we are Japanese.
+          answer:
+            text: Somos de Perú, pero somos japoneses.
+            tiles:
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Perú
+                base: Perú
+                reading: Perú
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: japoneses
+                base: japonés
+                reading: japoneses
+                item: es:word:japonés
+          distractors:
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+            - surface: japonés
+              base: japonés
+              reading: japonés
+              item: es:word:japonés
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Hi, are you Spanish? (to a girl)
+          answer:
+            text: Hola, ¿eres española?
+            tiles:
+              - surface: hola
+                base: hola
+                reading: hola
+                item: es:word:hola
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: española
+                base: español
+                reading: española
+                item: es:word:español
+          distractors:
+            - surface: español
+              base: español
+              reading: español
+              item: es:word:español
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'He is from Rome: he is Italian.'
+          answer:
+            text: 'Él es de Roma: es italiano.'
+            tiles:
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Roma
+                base: Roma
+                reading: Roma
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: italiano
+                base: italiano
+                reading: italiano
+                item: es:word:italiano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: me
+              match: me
+              item: es:word:me
+            - term: te
+              match: you
+              item: es:word:te
+            - term: se
+              match: himself
+              item: es:word:se
+            - term: llamar
+              match: to call
+              item: es:word:llamar
+            - term: cómo
+              match: how
+              item: es:word:cómo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: qué
+              match: what
+              item: es:word:qué
+            - term: nombre
+              match: name
+              item: es:word:nombre
+            - term: de
+              match: of
+              item: es:word:de
+            - term: él
+              match: he
+              item: es:word:él
+            - term: ella
+              match: she
+              item: es:word:ella
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nosotros
+              match: we
+              item: es:word:nosotros
+            - term: ellos
+              match: they
+              item: es:word:ellos
+            - term: ustedes
+              match: you
+              item: es:word:ustedes
+            - term: apellido
+              match: last name
+              item: es:word:apellido
+            - term: también
+              match: also
+              item: es:word:también
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mucho gusto
+              match: nice to meet you, pleased to meet you
+              item: es:word:mucho_gusto
+            - term: bien
+              match: well
+              item: es:word:bien
+            - term: mal
+              match: badly
+              item: es:word:mal
+            - term: chico
+              match: boy
+              item: es:word:chico
+            - term: el
+              match: the
+              item: es:word:el
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mi
+              match: my
+              item: es:word:mi
+            - term: tu
+              match: your
+              item: es:word:tu
+            - term: cuál
+              match: which
+              item: es:word:cuál
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós

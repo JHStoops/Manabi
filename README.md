@@ -42,6 +42,7 @@ packages/lang-es/   Spanish language plugin
 packages/api-client/ Typed fetch client generated from the OpenAPI document
 packages/importers/ Content importers (KANJIDIC2, JMdict, Wiktionary, ...)
 content/ja-en/      Japanese-from-English content pack
+content/es-en/      Spanish-from-English content pack
 deploy/             Dockerfile, Compose, backup script
 docs/               Planning documents index
 ```

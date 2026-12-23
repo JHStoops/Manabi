@@ -1,0 +1,1375 @@
+# A1 unit 9. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:colors
+section: es-en:a1-1
+title: Colors
+status: published
+lessons:
+  - key: es-en:a1:colors:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:color
+      - es:word:rojo
+      - es:word:azul
+      - es:word:verde
+      - es:word:blanco
+      - es:word:negro
+      - es:word:gris
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hombre
+              match: man
+              item: es:word:hombre
+            - term: mujer
+              match: woman
+              item: es:word:mujer
+            - term: niño
+              match: child
+              item: es:word:niño
+            - term: bebé
+              match: baby
+              item: es:word:bebé
+            - term: persona
+              match: person
+              item: es:word:persona
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: simpático
+              match: nice
+              item: es:word:simpático
+            - term: tímido
+              match: shy
+              item: es:word:tímido
+            - term: rubio
+              match: blond
+              item: es:word:rubio
+            - term: hombre
+              match: man
+              item: es:word:hombre
+            - term: mujer
+              match: woman
+              item: es:word:mujer
+  - key: es-en:a1:colors:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:naranja
+      - es:word:rosa
+      - es:word:moreno
+      - es:word:claro
+      - es:word:oscuro
+      - es:word:vivo
+      - es:word:favorito
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muchacho
+              match: boy
+              item: es:word:muchacho
+            - term: joven
+              match: young
+              item: es:word:joven
+            - term: viejo
+              match: old
+              item: es:word:viejo
+            - term: adulto
+              match: adult
+              item: es:word:adulto
+            - term: gente
+              match: people
+              item: es:word:gente
+  - key: es-en:a1:colors:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:flor
+      - es:word:ropa
+      - es:word:camiseta
+      - es:word:pantalón
+      - es:word:zapato
+      - es:word:chaqueta
+      - es:word:suéter
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: quién
+              match: who
+              item: es:word:quién
+            - term: alto
+              match: tall
+              item: es:word:alto
+            - term: bajo
+              match: short
+              item: es:word:bajo
+            - term: guapo
+              match: handsome
+              item: es:word:guapo
+            - term: inteligente
+              match: intelligent
+              item: es:word:inteligente
+  - key: es-en:a1:colors:no-negation
+    type: grammar
+    title: Saying no
+    status: published
+    items:
+      - es:grammar:no-negation
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am not Mexican. (a man)”?
+          options:
+            - text: Soy no mexicano.
+            - text: Yo soy mexicano no.
+            - text: No soy mexicano.
+            - text: No es mexicano.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The shirt is not white.”?
+          options:
+            - text: La camiseta no es blanca.
+            - text: La camiseta es no blanca.
+            - text: No la camiseta es blanca.
+            - text: La camiseta no es blanco.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “No, I do not have a dog.”?
+          options:
+            - text: No, no tengo perro.
+            - text: No, tengo perro.
+            - text: Tengo no perro.
+            - text: No, no tiene perro.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We do not have red flowers.”?
+          options:
+            - text: Tenemos no flores rojas.
+            - text: No tenemos flores rojas.
+            - text: No tenemos flores rojos.
+            - text: No tienen flores rojas.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mis zapatos no son nuevos.” mean?
+          options:
+            - text: My shoes are new.
+            - text: I do not have new shoes.
+            - text: My shoes are not new.
+            - text: They are not my shoes.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No, no es azul.” mean?
+          options:
+            - text: No, it is not blue.
+            - text: It is blue, no?
+            - text: No, I am not blue.
+            - text: It is not black.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where does “no” go?
+          options:
+            - text: right after the verb
+            - text: at the end
+            - text: before the noun
+            - text: right before the verb
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say “She does not have”?
+          options:
+            - text: tiene no
+            - text: no tiene
+            - text: no tienes
+            - text: no es tiene
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Es gris?” Which answer is right?
+          options:
+            - text: No, no es gris.
+            - text: No, es gris no.
+            - text: No, es gris.
+            - text: Es no gris.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence is negative?
+          options:
+            - text: Ellas son altas.
+            - text: ¿Son altas ellas?
+            - text: Sí, son altas.
+            - text: Ellas no son altas.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am not a teacher.
+          before: ''
+          after: ' soy profesor.'
+          accept:
+            - text: No
+            - text: Yo no
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They do not have a computer.
+          before: 'Ellos '
+          after: ' computadora.'
+          accept:
+            - text: no tienen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The jacket is not black.
+          before: 'La chaqueta '
+          after: ' negra.'
+          accept:
+            - text: no es
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are not brothers.
+          before: ''
+          after: ' hermanos.'
+          accept:
+            - text: No somos
+            - text: Nosotros no somos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: No, she is not my girlfriend.
+          before: 'No, '
+          after: ' es mi novia.'
+          accept:
+            - text: no
+            - text: ella no
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 'no: yo'
+          word: tener
+          accept:
+            - text: no tengo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 'no: ellos'
+          word: ser
+          accept:
+            - text: no son
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: These pants are not green.
+          answer:
+            text: Este pantalón no es verde.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: pantalón
+                base: pantalón
+                reading: pantalón
+                item: es:word:pantalón
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: verde
+                base: verde
+                reading: verde
+                item: es:word:verde
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: nada
+              base: nada
+              reading: nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My phone is not very expensive.
+          answer:
+            text: Mi teléfono no es muy caro.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: caro
+                base: caro
+                reading: caro
+                item: es:word:caro
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: cara
+              base: cara
+              reading: cara
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I do not have a red sweater.
+          answer:
+            text: No tengo un suéter rojo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: suéter
+                base: suéter
+                reading: suéter
+                item: es:word:suéter
+              - surface: rojo
+                base: rojo
+                reading: rojo
+                item: es:word:rojo
+          distractors:
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+            - surface: roja
+              base: rojo
+              reading: roja
+              item: es:word:rojo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: 'No, these flowers are not pink: they are white.'
+          answer:
+            text: 'No, estas flores no son rosas: son blancas.'
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estas
+                base: este
+                reading: estas
+                item: es:word:este
+              - surface: flores
+                base: flor
+                reading: flores
+                item: es:word:flor
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: rosas
+                base: rosa
+                reading: rosas
+                item: es:word:rosa
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: blancas
+                base: blanco
+                reading: blancas
+                item: es:word:blanco
+          distractors:
+            - surface: blancos
+              base: blanco
+              reading: blancos
+              item: es:word:blanco
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The dog is not gray.
+          answer:
+            text: El perro no es gris.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: gris
+                base: gris
+                reading: gris
+                item: es:word:gris
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: No, we are not from Spain.
+          answer:
+            text: No, no somos de España.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: somos
+                base: ser
+                reading: somos
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: España
+                base: España
+                reading: España
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:colors:ser-yes-no
+    type: grammar
+    title: Yes and no questions
+    status: published
+    items:
+      - es:grammar:ser-yes-no
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Is your sweater blue? (to a friend)”?
+          options:
+            - text: ¿Tu suéter es azul?
+            - text: ¿Tu suéter son azul?
+            - text: ¿Tu suéter es azula?
+            - text: ¿Eres tu suéter azul?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you have a white T-shirt? (to a friend)”?
+          options:
+            - text: ¿Tiene una camiseta blanca?
+            - text: ¿Tienes un camiseta blanco?
+            - text: ¿Es una camiseta blanca?
+            - text: ¿Tienes una camiseta blanca?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You are Colombian, aren't you? (to a woman)”?
+          options:
+            - text: Eres colombiana, ¿no?
+            - text: ¿No, eres colombiana?
+            - text: Eres no colombiana.
+            - text: ¿Quién es colombiana?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Are the flowers red?”?
+          options:
+            - text: ¿Es rojas las flores?
+            - text: ¿Son rojas las flores?
+            - text: ¿Son rojos las flores?
+            - text: ¿Hacen las flores rojas?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Es verde o azul?” mean?
+          options:
+            - text: It is green and blue.
+            - text: Is it green and blue?
+            - text: It is not green or blue.
+            - text: Is it green or blue?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Tienen ustedes zapatos negros?” mean?
+          options:
+            - text: Do you have black shoes? (to a group or a shop)
+            - text: Are your shoes black?
+            - text: Do they have black pants?
+            - text: How many black shoes do you have?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does Spanish write at the start of a question?
+          options:
+            - text: ¿
+            - text: '?'
+            - text: ¡
+            - text: nothing
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Es tu chaqueta?” Which answer fits?
+          options:
+            - text: Sí, es mi chaqueta.
+            - text: Sí, es tu chaqueta.
+            - text: No, no soy chaqueta.
+            - text: Es Ana.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is a question?
+          options:
+            - text: ¿El gris es tu color favorito?
+            - text: El gris es tu color favorito.
+            - text: El gris no es tu color favorito.
+            - text: Tu color favorito, el gris.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you turn “Luis es alto” into a question?
+          options:
+            - text: ¿Es alto Luis?
+            - text: ¿Hace Luis alto?
+            - text: ¿Son alto Luis?
+            - text: ¿Quién es alto?
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is not your shirt. It is my shirt.
+          before: 'No '
+          after: ' tu camiseta. Es mi camiseta.'
+          accept:
+            - text: es
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you have dark shoes? (to a friend)
+          before: ¿
+          after: ' zapatos oscuros?'
+          accept:
+            - text: Tienes
+            - text: tú tienes
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Are they Mexican?
+          before: ¿
+          after: ' mexicanos?'
+          accept:
+            - text: Son
+            - text: Ellos son
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You are Pablo, right? (to a friend)
+          before: ''
+          after: ' Pablo, ¿no?'
+          accept:
+            - text: Eres
+            - text: Tú eres
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Is the jacket black or gray?
+          before: '¿La chaqueta es negra '
+          after: ' gris?'
+          accept:
+            - text: o
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Is pink your favorite color?
+          answer:
+            text: ¿Es el rosa tu color favorito?
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: rosa
+                base: rosa
+                reading: rosa
+                item: es:word:rosa
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: color
+                base: color
+                reading: color
+                item: es:word:color
+              - surface: favorito
+                base: favorito
+                reading: favorito
+                item: es:word:favorito
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: tus
+              base: tu
+              reading: tus
+              item: es:word:tu
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Are your brothers dark-haired? (to a friend)
+          answer:
+            text: ¿Son morenos tus hermanos?
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: morenos
+                base: moreno
+                reading: morenos
+                item: es:word:moreno
+              - surface: tus
+                base: tu
+                reading: tus
+                item: es:word:tu
+              - surface: hermanos
+                base: hermano
+                reading: hermanos
+                item: es:word:hermano
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: moreno
+              base: moreno
+              reading: moreno
+              item: es:word:moreno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Yes, these clothes are new.
+          answer:
+            text: Sí, esta ropa es nueva.
+            tiles:
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: ropa
+                base: ropa
+                reading: ropa
+                item: es:word:ropa
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+          distractors:
+            - surface: estas
+              base: este
+              reading: estas
+              item: es:word:este
+            - surface: nuevo
+              base: nuevo
+              reading: nuevo
+              item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Do you have a light-colored sweater? (polite)
+          answer:
+            text: ¿Tiene usted un suéter claro?
+            tiles:
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: suéter
+                base: suéter
+                reading: suéter
+                item: es:word:suéter
+              - surface: claro
+                base: claro
+                reading: claro
+                item: es:word:claro
+          distractors:
+            - surface: tienes
+              base: tener
+              reading: tienes
+              item: es:word:tener
+            - surface: clara
+              base: claro
+              reading: clara
+              item: es:word:claro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 1
+            - - 0
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Are those shoes cheap?
+          answer:
+            text: ¿Son baratos esos zapatos?
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: baratos
+                base: barato
+                reading: baratos
+                item: es:word:barato
+              - surface: esos
+                base: ese
+                reading: esos
+                item: es:word:ese
+              - surface: zapatos
+                base: zapato
+                reading: zapatos
+                item: es:word:zapato
+          distractors:
+            - surface: barata
+              base: barato
+              reading: barata
+              item: es:word:barato
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: Is it a boy or a girl?
+          answer:
+            text: ¿Es un niño o una niña?
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: niña
+                base: niño
+                reading: niña
+                item: es:word:niño
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: y
+              base: y
+              reading: y
+              item: es:word:y
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is your favorite flower the rose? (to a friend)
+          answer:
+            text: ¿Tu flor favorita es la rosa?
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: flor
+                base: flor
+                reading: flor
+                item: es:word:flor
+              - surface: favorita
+                base: favorito
+                reading: favorita
+                item: es:word:favorito
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: rosa
+                base: rosa
+                reading: rosa
+                item: es:word:rosa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do they have white clothes?
+          answer:
+            text: ¿Tienen ellos ropa blanca?
+            tiles:
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+              - surface: ropa
+                base: ropa
+                reading: ropa
+                item: es:word:ropa
+              - surface: blanca
+                base: blanco
+                reading: blanca
+                item: es:word:blanco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+  - key: es-en:a1:colors:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:colors:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The pants are gray and the jacket is blue.”?
+          options:
+            - text: El pantalón es gris y la chaqueta es azula.
+            - text: La pantalón es gris y el chaqueta es azul.
+            - text: El pantalón es gris y la chaqueta son azules.
+            - text: El pantalón es gris y la chaqueta es azul.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What is your favorite color? (to a friend)”?
+          options:
+            - text: ¿Quién es tu color favorito?
+            - text: ¿Cuál es tu color favorita?
+            - text: ¿Cuál es tu color favorito?
+            - text: ¿Dónde es tu color favorito?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “No tengo ropa oscura.” mean?
+          options:
+            - text: I have dark clothes.
+            - text: I do not have light clothes.
+            - text: My clothes are not new.
+            - text: I do not have dark clothes.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The color of snow is…
+          options:
+            - text: blanco
+            - text: negro
+            - text: rojo
+            - text: verde
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Is it orange or red?
+          before: '¿Es '
+          after: ' o rojo?'
+          accept:
+            - text: naranja
+            - text: anaranjado
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My brother is dark-haired.
+          before: 'Mi hermano es '
+          after: .
+          accept:
+            - text: moreno
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not have white shoes.
+          before: ''
+          after: ' tengo zapatos blancos.'
+          accept:
+            - text: No
+            - text: Yo no
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Your sweater is green, isn't it? (to a friend)
+          answer:
+            text: Tu suéter es verde, ¿no?
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: suéter
+                base: suéter
+                reading: suéter
+                item: es:word:suéter
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: verde
+                base: verde
+                reading: verde
+                item: es:word:verde
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+          distractors:
+            - surface: tú
+              base: tú
+              reading: tú
+              item: es:word:tú
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They are very bright colors.
+          answer:
+            text: Son colores muy vivos.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: colores
+                base: color
+                reading: colores
+                item: es:word:color
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: vivos
+                base: vivo
+                reading: vivos
+                item: es:word:vivo
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: viva
+              base: vivo
+              reading: viva
+              item: es:word:vivo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That is not my T-shirt.
+          answer:
+            text: Esa no es mi camiseta.
+            tiles:
+              - surface: esa
+                base: ese
+                reading: esa
+                item: es:word:ese
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: camiseta
+                base: camiseta
+                reading: camiseta
+                item: es:word:camiseta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 1
+              - 2
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tener
+              match: to have
+              item: es:word:tener
+            - term: año
+              match: year
+              item: es:word:año
+            - term: edad
+              match: age
+              item: es:word:edad
+            - term: mayor
+              match: older
+              item: es:word:mayor
+            - term: menos
+              match: less
+              item: es:word:menos
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: más
+              match: more
+              item: es:word:más
+            - term: treinta
+              match: thirty
+              item: es:word:treinta
+            - term: cuarenta
+              match: forty
+              item: es:word:cuarenta
+            - term: cincuenta
+              match: fifty
+              item: es:word:cincuenta
+            - term: sesenta
+              match: sixty
+              item: es:word:sesenta
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: setenta
+              match: seventy
+              item: es:word:setenta
+            - term: ochenta
+              match: eighty
+              item: es:word:ochenta
+            - term: noventa
+              match: ninety
+              item: es:word:noventa
+            - term: cien
+              match: one hundred
+              item: es:word:cien
+            - term: perro
+              match: dog
+              item: es:word:perro
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: animal
+              match: animal
+              item: es:word:animal
+            - term: pájaro
+              match: bird
+              item: es:word:pájaro
+            - term: caballo
+              match: horse
+              item: es:word:caballo
+            - term: vida
+              match: life
+              item: es:word:vida
+            - term: número
+              match: number
+              item: es:word:número
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ave
+              match: bird
+              item: es:word:ave
+            - term: número
+              match: number
+              item: es:word:número
+            - term: cero
+              match: zero
+              item: es:word:cero
+            - term: uno
+              match: one
+              item: es:word:uno
+            - term: dos
+              match: two
+              item: es:word:dos

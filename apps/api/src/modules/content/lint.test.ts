@@ -6,6 +6,7 @@ import { query, queryOne } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import type { ContentPack } from '@manabi/core';
 import { withStory } from '../../test/stories';
+import { spanish } from '@manabi/lang-es';
 import { japanese } from '@manabi/lang-ja';
 import { lintPack, lintWarnings } from './lint';
 import { readPack, writePack } from './packFiles';
@@ -57,6 +58,31 @@ describe('pack lint file checks', () => {
     expect(await lintPack(FIXTURE, null)).toEqual([]);
     expect(await lintPack(join(__dirname, '../../../../../content/ja-en'), null)).toEqual([]);
   }, 30_000); // the whole pack, which grows with each level
+
+  it('passes content/es-en, which has the page its conjugation mode starts from (#528)', async () => {
+    const dir = join(__dirname, '../../../../../content/es-en');
+    expect(await lintPack(dir, null)).toEqual([]);
+    const { items, units } = await readPack(dir);
+    const mode = spanish.practiceModes!.find((m) => m.id === 'conjugation')!;
+    const { teachingItemKey } = mode.options![0]!;
+    expect(items.map((i) => i.key)).toContain(teachingItemKey);
+    const unit = units.filter((u) => u.key.startsWith('es-en:a1:'))[mode.recommendedFrom.unit - 1]!;
+    expect(unit.lessons.flatMap((l) => l.items ?? [])).toContain(teachingItemKey);
+  }, 30_000);
+
+  // Tiles are compared exactly, so “es” and “Es” in one exercise would refuse a right answer.
+  it('content/es-en has no two tiles that differ only in a capital letter (#528)', async () => {
+    const { units } = await readPack(join(__dirname, '../../../../../content/es-en'));
+    const clashes = units
+      .flatMap((u) => u.lessons)
+      .flatMap((l) => l.exercises ?? [])
+      .filter((e) => {
+        const { tiles = [] } = e.payload as { tiles?: { surface: string }[] };
+        const surfaces = new Set(tiles.map((t) => t.surface));
+        return new Set([...surfaces].map((x) => x.toLowerCase())).size < surfaces.size;
+      });
+    expect(clashes.map((e) => e.key)).toEqual([]);
+  }, 30_000);
 
   it('content/ja-en has the grammar point each conjugation form names (#398)', async () => {
     const { items } = await readPack(join(__dirname, '../../../../../content/ja-en'));

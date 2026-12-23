@@ -1,0 +1,992 @@
+# A1 unit 1. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:hello
+section: es-en:a1-1
+title: Hello!
+status: published
+lessons:
+  - key: es-en:a1:hello:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:hola
+      - es:word:adiós
+      - es:word:sí
+      - es:word:no
+      - es:word:gracias
+      - es:word:yo
+      - es:word:tú
+  - key: es-en:a1:hello:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:ser
+      - es:word:usted
+      - es:word:estudiante
+      - es:word:profesor
+      - es:word:amigo
+      - es:word:señor
+      - es:word:y
+  - key: es-en:a1:hello:soy-eres
+    type: grammar
+    title: I am, you are
+    status: published
+    items:
+      - es:grammar:soy-eres
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am a student.”?
+          options:
+            - text: Yo eres estudiante.
+            - text: Yo es estudiante.
+            - text: Yo soy estudiante.
+            - text: Yo ser estudiante.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You are a teacher. (to a friend)”?
+          options:
+            - text: Tú es profesor.
+            - text: Tú soy profesor.
+            - text: Tú eres profesor.
+            - text: Yo soy profesor.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You are a teacher. (to someone you just met)”?
+          options:
+            - text: Usted eres profesor.
+            - text: Usted soy profesor.
+            - text: Tú es profesor.
+            - text: Usted es profesor.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I am Ana.”?
+          options:
+            - text: Soy Ana.
+            - text: Eres Ana.
+            - text: Es Ana.
+            - text: Ser Ana.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Eres estudiante.” mean?
+          options:
+            - text: I am a student.
+            - text: He is a student.
+            - text: You are a student.
+            - text: You are a teacher.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Yo soy profesor.” mean?
+          options:
+            - text: You are a teacher.
+            - text: I am a teacher.
+            - text: I am a student.
+            - text: I am a friend.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Usted es Carlos.” mean?
+          options:
+            - text: I am Carlos.
+            - text: You are Carlos.
+            - text: You are not Carlos.
+            - text: Goodbye, Carlos.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word goes with “yo”?
+          options:
+            - text: eres
+            - text: soy
+            - text: es
+            - text: ser
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word goes with “tú”?
+          options:
+            - text: soy
+            - text: es
+            - text: eres
+            - text: ser
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word goes with “usted”?
+          options:
+            - text: eres
+            - text: es
+            - text: soy
+            - text: ser
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am a student.
+          before: 'Yo '
+          after: ' estudiante.'
+          accept:
+            - text: soy
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You are a student. (tú)
+          before: 'Tú '
+          after: ' estudiante.'
+          accept:
+            - text: eres
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You are a teacher. (usted)
+          before: 'Usted '
+          after: ' profesor.'
+          accept:
+            - text: es
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am Luis.
+          before: ''
+          after: ' Luis.'
+          accept:
+            - text: Soy
+            - text: Yo soy
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You are Ana. (tú)
+          before: ''
+          after: ' Ana.'
+          accept:
+            - text: Eres
+            - text: Tú eres
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: I am (yo)
+          word: ser
+          accept:
+            - text: soy
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: you are (tú)
+          word: ser
+          accept:
+            - text: eres
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: you are (usted)
+          word: ser
+          accept:
+            - text: es
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am a teacher.
+          answer:
+            text: Yo soy profesor.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: No, you are Carlos. (to a friend)
+          answer:
+            text: No, tú eres Carlos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: Carlos
+                base: Carlos
+                reading: Carlos
+          distractors:
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Hi, I am Marta.
+          answer:
+            text: Hola, soy Marta.
+            tiles:
+              - surface: hola
+                base: hola
+                reading: hola
+                item: es:word:hola
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: Marta
+                base: Marta
+                reading: Marta
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: adiós
+              base: adiós
+              reading: adiós
+              item: es:word:adiós
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Yes, I am a student.
+          answer:
+            text: Sí, soy estudiante.
+            tiles:
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: estudiante
+                base: estudiante
+                reading: estudiante
+                item: es:word:estudiante
+          distractors:
+            - surface: no
+              base: no
+              reading: no
+              item: es:word:no
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You are a teacher, Luis. (polite)
+          answer:
+            text: Usted es profesor, Luis.
+            tiles:
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+              - surface: Luis
+                base: Luis
+                reading: Luis
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: es-en:a1:hello:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:buenos_días
+      - es:word:buenas_tardes
+      - es:word:buenas_noches
+      - es:word:hasta_luego
+      - es:word:por_favor
+      - es:word:de_nada
+      - es:word:muy
+      - es:word:bueno
+  - key: es-en:a1:hello:tu-usted
+    type: grammar
+    title: Two words for “you”
+    status: published
+    items:
+      - es:grammar:tu-usted
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You are talking to a friend. Which word do you use for “you”?
+          options:
+            - text: usted
+            - text: tú
+            - text: yo
+            - text: señor
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You are talking to an older man you do not know. Which word do you use
+            for “you”?
+          options:
+            - text: tú
+            - text: yo
+            - text: sí
+            - text: usted
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which question do you ask a child?
+          options:
+            - text: ¿Es usted estudiante?
+            - text: ¿Es estudiante usted, señor?
+            - text: ¿Soy estudiante?
+            - text: ¿Eres estudiante?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which question do you ask a customer you have never met?
+          options:
+            - text: ¿Es usted el señor López?
+            - text: ¿Eres el señor López?
+            - text: ¿Tú eres el señor López?
+            - text: ¿Soy el señor López?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “Good morning, sir. Are you a teacher?”?
+          options:
+            - text: Buenos días, señor. ¿Eres tú profesor?
+            - text: Buenos días, señor. ¿Es usted profesor?
+            - text: Buenas noches, señor. ¿Es usted profesor?
+            - text: Buenos días, señor. ¿Soy profesor?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Hi, Ana. Are you a student?”?
+          options:
+            - text: Hola, Ana. ¿Soy estudiante?
+            - text: Adiós, Ana. ¿Eres estudiante?
+            - text: Hola, Ana. ¿Eres estudiante?
+            - text: Hola, Ana. ¿Es usted profesor?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “No, sir. You are a teacher.”?
+          options:
+            - text: No, señor. Tú es profesor.
+            - text: No, señor. Usted es profesor.
+            - text: No, señor. Usted eres profesor.
+            - text: No, señor. Usted soy profesor.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does “¿Es usted profesor?” mean?
+          options:
+            - text: Are you a teacher? (polite)
+            - text: Are you a teacher? (to a friend)
+            - text: Am I a teacher?
+            - text: You are not a teacher.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Tú eres Luis.” mean?
+          options:
+            - text: You are Luis. (polite)
+            - text: I am Luis.
+            - text: He is Luis.
+            - text: You are Luis. (to a friend)
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “¿Eres Ana?” mean?
+          options:
+            - text: Are you Ana? (polite)
+            - text: Are you Ana? (to someone your age)
+            - text: Am I Ana?
+            - text: Is she Ana?
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Are you a student, Pablo? (a boy of ten)
+          before: Pablo, ¿
+          after: ' estudiante?'
+          accept:
+            - text: eres
+            - text: tú eres
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Are you a teacher, sir?
+          before: Señor, ¿
+          after: ' usted profesor?'
+          accept:
+            - text: es
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You are a teacher. (to a friend)
+          before: ''
+          after: ' eres profesor.'
+          accept:
+            - text: Tú
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You are a teacher. (polite)
+          before: ''
+          after: ' es profesor.'
+          accept:
+            - text: Usted
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Good evening, sir. Are you Carlos?
+          before: 'Buenas noches, señor. ¿Es '
+          after: ' Carlos?'
+          accept:
+            - text: usted
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: you are (tú)
+          word: ser
+          accept:
+            - text: eres
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: you are (usted)
+          word: ser
+          accept:
+            - text: es
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Hi, are you Carlos? (to a boy)
+          answer:
+            text: Hola, ¿eres Carlos?
+            tiles:
+              - surface: hola
+                base: hola
+                reading: hola
+                item: es:word:hola
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: Carlos
+                base: Carlos
+                reading: Carlos
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: usted
+              base: usted
+              reading: usted
+              item: es:word:usted
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Good afternoon, are you a student? (polite)
+          answer:
+            text: Buenas tardes, ¿es usted estudiante?
+            tiles:
+              - surface: buenas tardes
+                base: buenas tardes
+                reading: buenas tardes
+                item: es:word:buenas_tardes
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+              - surface: estudiante
+                base: estudiante
+                reading: estudiante
+                item: es:word:estudiante
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: tú
+              base: tú
+              reading: tú
+              item: es:word:tú
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+            - - 0
+              - 1
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Good evening, are you a teacher? (polite)
+          answer:
+            text: Buenas noches, ¿es usted profesor?
+            tiles:
+              - surface: buenas noches
+                base: buenas noches
+                reading: buenas noches
+                item: es:word:buenas_noches
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+            - - 0
+              - 1
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Good night, sir.
+          answer:
+            text: Buenas noches, señor.
+            tiles:
+              - surface: buenas noches
+                base: buenas noches
+                reading: buenas noches
+                item: es:word:buenas_noches
+              - surface: señor
+                base: señor
+                reading: señor
+                item: es:word:señor
+          distractors:
+            - surface: días
+              base: día
+              reading: días
+            - surface: tú
+              base: tú
+              reading: tú
+              item: es:word:tú
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Are you a student? (polite)
+          answer:
+            text: ¿Es usted estudiante?
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+              - surface: estudiante
+                base: estudiante
+                reading: estudiante
+                item: es:word:estudiante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You are very good, Marta.
+          answer:
+            text: Tú eres muy buena, Marta.
+            tiles:
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: buena
+                base: bueno
+                reading: buena
+                item: es:word:bueno
+              - surface: Marta
+                base: Marta
+                reading: Marta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:hello:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:hello:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Good morning, sir.”?
+          options:
+            - text: Buenas noches, señor.
+            - text: Hasta luego, señor.
+            - text: Buenas tardes, amigo.
+            - text: Buenos días, señor.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “See you later, Ana.”?
+          options:
+            - text: Buenos días, Ana.
+            - text: Hasta luego, Ana.
+            - text: De nada, Ana.
+            - text: Hola, Ana.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Someone says “Gracias”. What do you answer?
+          options:
+            - text: De nada.
+            - text: Por favor.
+            - text: Hasta luego.
+            - text: Buenos días.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: It is ten at night and you are leaving. What do you say?
+          options:
+            - text: Buenos días.
+            - text: Buenas tardes.
+            - text: Hola.
+            - text: Buenas noches.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Soy estudiante y tú eres profesor.” mean?
+          options:
+            - text: You are a student and I am a teacher.
+            - text: We are students and teachers.
+            - text: I am a student and you are a teacher.
+            - text: I am a student and a teacher.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am a teacher.
+          before: ''
+          after: ' profesor.'
+          accept:
+            - text: Soy
+            - text: Yo soy
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Good afternoon. Are you a student? (polite)
+          before: Buenas tardes. ¿
+          after: ' usted estudiante?'
+          accept:
+            - text: Es
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Yes, please.
+          before: 'Sí, '
+          after: .
+          accept:
+            - text: por favor
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: No, thank you. I am a student.
+          answer:
+            text: No, gracias. Soy estudiante.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: gracias
+                base: gracias
+                reading: gracias
+                item: es:word:gracias
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: estudiante
+                base: estudiante
+                reading: estudiante
+                item: es:word:estudiante
+          distractors:
+            - surface: sí
+              base: sí
+              reading: sí
+              item: es:word:sí
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Hi! I am Luis and you are Ana. (to a friend)
+          answer:
+            text: Hola, yo soy Luis y tú eres Ana.
+            tiles:
+              - surface: hola
+                base: hola
+                reading: hola
+                item: es:word:hola
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: Luis
+                base: Luis
+                reading: Luis
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: Ana
+                base: Ana
+                reading: Ana
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: usted
+              base: usted
+              reading: usted
+              item: es:word:usted
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: you are (tú)
+          word: ser
+          accept:
+            - text: eres
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Goodbye and thank you, sir.
+          answer:
+            text: Adiós y gracias, señor.
+            tiles:
+              - surface: adiós
+                base: adiós
+                reading: adiós
+                item: es:word:adiós
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: gracias
+                base: gracias
+                reading: gracias
+                item: es:word:gracias
+              - surface: señor
+                base: señor
+                reading: señor
+                item: es:word:señor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 1
+              - 0
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+            - - 2
+              - 3
+              - 1
+              - 0

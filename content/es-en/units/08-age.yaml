@@ -1,0 +1,1208 @@
+# A1 unit 8. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:age
+section: es-en:a1-1
+title: How old are you?
+status: published
+lessons:
+  - key: es-en:a1:age:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:tener
+      - es:word:año
+      - es:word:edad
+      - es:word:mayor
+      - es:word:menos
+      - es:word:más
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dónde
+              match: where
+              item: es:word:dónde
+            - term: país
+              match: country
+              item: es:word:país
+            - term: ciudad
+              match: city
+              item: es:word:ciudad
+            - term: pero
+              match: but
+              item: es:word:pero
+            - term: su
+              match: his
+              item: es:word:su
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: francés
+              match: French
+              item: es:word:francés
+            - term: italiano
+              match: Italian
+              item: es:word:italiano
+            - term: alemán
+              match: German
+              item: es:word:alemán
+            - term: chino
+              match: Chinese
+              item: es:word:chino
+            - term: japonés
+              match: Japanese
+              item: es:word:japonés
+  - key: es-en:a1:age:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:treinta
+      - es:word:cuarenta
+      - es:word:cincuenta
+      - es:word:sesenta
+      - es:word:setenta
+      - es:word:ochenta
+      - es:word:noventa
+      - es:word:cien
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: o
+              match: or
+              item: es:word:o
+            - term: un
+              match: a
+              item: es:word:un
+            - term: mexicano
+              match: Mexican
+              item: es:word:mexicano
+            - term: colombiano
+              match: Colombian
+              item: es:word:colombiano
+            - term: argentino
+              match: Argentinian
+              item: es:word:argentino
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: portugués
+              match: Portuguese
+              item: es:word:portugués
+            - term: español
+              match: Spanish
+              item: es:word:español
+            - term: inglés
+              match: English
+              item: es:word:inglés
+            - term: bonito
+              match: pretty
+              item: es:word:bonito
+            - term: dónde
+              match: where
+              item: es:word:dónde
+  - key: es-en:a1:age:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:perro
+      - es:word:animal
+      - es:word:pájaro
+      - es:word:caballo
+      - es:word:ave
+      - es:word:vida
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: chileno
+              match: Chilean
+              item: es:word:chileno
+            - term: peruano
+              match: Peruvian
+              item: es:word:peruano
+            - term: cubano
+              match: Cuban
+              item: es:word:cubano
+            - term: estadounidense
+              match: American
+              item: es:word:estadounidense
+            - term: brasileño
+              match: Brazilian
+              item: es:word:brasileño
+  - key: es-en:a1:age:tener-present
+    type: grammar
+    title: 'The verb tener: to have'
+    status: published
+    items:
+      - es:grammar:tener-present
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a dog.”?
+          options:
+            - text: Tiene un perro.
+            - text: Tengo un perro.
+            - text: Tienes un perro.
+            - text: Teno un perro.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you have children? (to a friend)”?
+          options:
+            - text: ¿Tiene hijos?
+            - text: ¿Tengo hijos?
+            - text: ¿Tienes hijos?
+            - text: ¿Tenes hijos?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We have two horses.”?
+          options:
+            - text: Tenemos dos caballos.
+            - text: Tienemos dos caballos.
+            - text: Tienen dos caballos.
+            - text: Tenemos dos caballo.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My aunt has a bird.”?
+          options:
+            - text: Mi tía tiene un pájaro.
+            - text: Mi tía tienes un pájaro.
+            - text: Mi tía tengo un pájaro.
+            - text: Mi tía es un pájaro.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ellos tienen tres hijas.” mean?
+          options:
+            - text: We have three daughters.
+            - text: They are three sisters.
+            - text: They have three daughters.
+            - text: They have three sons and a daughter.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Tiene usted una llave?” mean?
+          options:
+            - text: Do I have a key?
+            - text: Is it your key?
+            - text: Where is your key?
+            - text: Do you have a key? (polite)
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mi papá tiene un teléfono muy viejo.” mean?
+          options:
+            - text: My dad is very old.
+            - text: My dad has a new phone.
+            - text: My dad has a very old phone.
+            - text: I have my dad's old phone.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes with “nosotros”?
+          options:
+            - text: tienen
+            - text: tienemos
+            - text: tengo
+            - text: tenemos
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes with “mis padres”?
+          options:
+            - text: tiene
+            - text: tienen
+            - text: tenemos
+            - text: tienes
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form keeps the plain “e” of tener?
+          options:
+            - text: tienes
+            - text: tenemos
+            - text: tiene
+            - text: tienen
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a brother.
+          before: ''
+          after: ' un hermano.'
+          accept:
+            - text: Tengo
+            - text: Yo tengo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Ana has a new computer.
+          before: 'Ana '
+          after: ' una computadora nueva.'
+          accept:
+            - text: tiene
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We have a big family.
+          before: ''
+          after: ' una familia grande.'
+          accept:
+            - text: Tenemos
+            - text: Nosotros tenemos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They have an old horse.
+          before: 'Ellos '
+          after: ' un caballo viejo.'
+          accept:
+            - text: tienen
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you have my book? (to a friend)
+          before: ¿
+          after: ' mi libro?'
+          accept:
+            - text: Tienes
+            - text: tú tienes
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: tener
+          accept:
+            - text: tengo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: tener
+          accept:
+            - text: tienes
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: tener
+          accept:
+            - text: tenemos
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ustedes
+          word: tener
+          accept:
+            - text: tienen
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My sister has two animals.
+          answer:
+            text: Mi hermana tiene dos animales.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: animales
+                base: animal
+                reading: animales
+                item: es:word:animal
+          distractors:
+            - surface: tienes
+              base: tener
+              reading: tienes
+              item: es:word:tener
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: How many cousins do you have? (to a friend)
+          answer:
+            text: ¿Cuántos primos tienes?
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: primos
+                base: primo
+                reading: primos
+                item: es:word:primo
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+          distractors:
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+            - surface: cuántas
+              base: cuánto
+              reading: cuántas
+              item: es:word:cuánto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I have four chairs and a table.
+          answer:
+            text: Tengo cuatro sillas y una mesa.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: sillas
+                base: silla
+                reading: sillas
+                item: es:word:silla
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          distractors:
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+            - surface: uno
+              base: uno
+              reading: uno
+              item: es:word:uno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Our grandparents have a very pretty dog.
+          answer:
+            text: Nuestros abuelos tienen un perro muy bonito.
+            tiles:
+              - surface: nuestros
+                base: nuestro
+                reading: nuestros
+                item: es:word:nuestro
+              - surface: abuelos
+                base: abuelo
+                reading: abuelos
+                item: es:word:abuelo
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bonito
+                base: bonito
+                reading: bonito
+                item: es:word:bonito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a1:age:tener-age
+    type: grammar
+    title: How old? tener … años
+    status: published
+    items:
+      - es:grammar:tener-age
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am thirty years old.”?
+          options:
+            - text: Tengo treinta años.
+            - text: Soy treinta años.
+            - text: Estoy treinta años.
+            - text: Soy de treinta.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “How old are you? (to a friend)”?
+          options:
+            - text: ¿Cuántos años eres?
+            - text: ¿Cuánto años tienes?
+            - text: ¿Cuántos años tienes?
+            - text: ¿Qué años eres?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My grandmother is eighty years old.”?
+          options:
+            - text: Mi abuela es ochenta años.
+            - text: Mi abuela tiene dieciocho años.
+            - text: Mi abuela está ochenta años.
+            - text: Mi abuela tiene ochenta años.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Mi perro tiene catorce años.” mean?
+          options:
+            - text: I have fourteen dogs.
+            - text: My dog is fourteen.
+            - text: My dog is four.
+            - text: My dog is forty.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Cuántos años tiene su hija?” mean?
+          options:
+            - text: How many daughters do you have?
+            - text: Who is your daughter?
+            - text: How old is your daughter?
+            - text: How old are your children?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Tenemos sesenta y dos años.” mean?
+          options:
+            - text: We are seventy-two.
+            - text: They are sixty-two.
+            - text: We are sixty-two.
+            - text: We are twenty-six.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which verb do you use for age?
+          options:
+            - text: ser
+            - text: tener
+            - text: llamar
+            - text: haber
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which number is “setenta y cinco”?
+          options:
+            - text: '75'
+            - text: '65'
+            - text: '57'
+            - text: '705'
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which number is “cuarenta y seis”?
+          options:
+            - text: '64'
+            - text: '46'
+            - text: '416'
+            - text: '36'
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: cincuenta + cincuenta =
+          options:
+            - text: cien
+            - text: noventa
+            - text: diez
+            - text: sesenta
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am twenty years old.
+          before: ''
+          after: ' veinte años.'
+          accept:
+            - text: Tengo
+            - text: Yo tengo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Pablo is forty years old.
+          before: 'Pablo tiene cuarenta '
+          after: .
+          accept:
+            - text: años
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How old is he?
+          before: '¿Cuántos años '
+          after: ' él?'
+          accept:
+            - text: tiene
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is thirty-three.
+          before: 'Ella tiene treinta '
+          after: ' tres años.'
+          accept:
+            - text: y
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We are ninety years old.
+          before: 'Tenemos '
+          after: ' años.'
+          accept:
+            - text: noventa
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: tener
+          accept:
+            - text: tengo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: usted
+          word: tener
+          accept:
+            - text: tiene
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My brother is fifty years old.
+          answer:
+            text: Mi hermano tiene cincuenta años.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: cincuenta
+                base: cincuenta
+                reading: cincuenta
+                item: es:word:cincuenta
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: quince
+              base: quince
+              reading: quince
+              item: es:word:quince
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: How old are your parents? (to a friend)
+          answer:
+            text: ¿Cuántos años tienen tus padres?
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: tus
+                base: tu
+                reading: tus
+                item: es:word:tu
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am sixty-one.
+          answer:
+            text: Tengo sesenta y un años.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: sesenta
+                base: sesenta
+                reading: sesenta
+                item: es:word:sesenta
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+          distractors:
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+            - surface: setenta
+              base: setenta
+              reading: setenta
+              item: es:word:setenta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The baby is one year old.
+          answer:
+            text: El bebé tiene un año.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: años
+              base: año
+              reading: años
+              item: es:word:año
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: My horse is seven years old and my dog is two.
+          answer:
+            text: Mi caballo tiene siete años y mi perro tiene dos.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: caballo
+                base: caballo
+                reading: caballo
+                item: es:word:caballo
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: siete
+                base: siete
+                reading: siete
+                item: es:word:siete
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Your friend is older: she is seventy.'
+          answer:
+            text: 'Tu amiga es mayor: tiene setenta años.'
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: amiga
+                base: amigo
+                reading: amiga
+                item: es:word:amigo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mayor
+                base: mayor
+                reading: mayor
+                item: es:word:mayor
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: setenta
+                base: setenta
+                reading: setenta
+                item: es:word:setenta
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a1:age:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:age:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How many birds do you have? (polite)”?
+          options:
+            - text: ¿Cuántos pájaros tienes usted?
+            - text: ¿Cuántas pájaros tiene usted?
+            - text: ¿Cuántos pájaros tiene usted?
+            - text: ¿Cuántos pájaros es usted?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “A hundred animals.”?
+          options:
+            - text: Diez animales.
+            - text: Cien animal.
+            - text: Cinco animales.
+            - text: Cien animales.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Mi vida es muy bonita.” mean?
+          options:
+            - text: My wife is very pretty.
+            - text: My house is very pretty.
+            - text: My life is very expensive.
+            - text: My life is very beautiful.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone asks “¿Cuántos años tienes?” Which answer fits?
+          options:
+            - text: Tengo cuarenta años.
+            - text: Soy cuarenta.
+            - text: Tengo cuatro hermanos.
+            - text: Es el cuarenta.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am fifty-eight.
+          before: 'Tengo cincuenta y '
+          after: ' años.'
+          accept:
+            - text: ocho
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They have less, we have more.
+          before: 'Ellos tienen '
+          after: ', nosotros tenemos más.'
+          accept:
+            - text: menos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My older brother has a horse.
+          before: 'Mi hermano '
+          after: ' tiene un caballo.'
+          accept:
+            - text: mayor
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My uncle is sixty years old and has ten animals.
+          answer:
+            text: Mi tío tiene sesenta años y tiene diez animales.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: tío
+                base: tío
+                reading: tío
+                item: es:word:tío
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: sesenta
+                base: sesenta
+                reading: sesenta
+                item: es:word:sesenta
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: animales
+                base: animal
+                reading: animales
+                item: es:word:animal
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: setenta
+              base: setenta
+              reading: setenta
+              item: es:word:setenta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How many years of life does a dog have?
+          answer:
+            text: ¿Cuántos años de vida tiene un perro?
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: vida
+                base: vida
+                reading: vida
+                item: es:word:vida
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: número
+              match: number
+              item: es:word:número
+            - term: cero
+              match: zero
+              item: es:word:cero
+            - term: uno
+              match: one
+              item: es:word:uno
+            - term: dos
+              match: two
+              item: es:word:dos
+            - term: tres
+              match: three
+              item: es:word:tres
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuatro
+              match: four
+              item: es:word:cuatro
+            - term: cinco
+              match: five
+              item: es:word:cinco
+            - term: seis
+              match: six
+              item: es:word:seis
+            - term: siete
+              match: seven
+              item: es:word:siete
+            - term: ocho
+              match: eight
+              item: es:word:ocho
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nueve
+              match: nine
+              item: es:word:nueve
+            - term: diez
+              match: ten
+              item: es:word:diez
+            - term: once
+              match: eleven
+              item: es:word:once
+            - term: doce
+              match: twelve
+              item: es:word:doce
+            - term: trece
+              match: thirteen
+              item: es:word:trece
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: catorce
+              match: fourteen
+              item: es:word:catorce
+            - term: quince
+              match: fifteen
+              item: es:word:quince
+            - term: dieciséis
+              match: sixteen
+              item: es:word:dieciséis
+            - term: diecisiete
+              match: seventeen
+              item: es:word:diecisiete
+            - term: dieciocho
+              match: eighteen
+              item: es:word:dieciocho
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diecinueve
+              match: nineteen
+              item: es:word:diecinueve
+            - term: veinte
+              match: twenty
+              item: es:word:veinte
+            - term: cuánto
+              match: how much
+              item: es:word:cuánto
+            - term: cosa
+              match: thing
+              item: es:word:cosa
+            - term: este
+              match: this
+              item: es:word:este

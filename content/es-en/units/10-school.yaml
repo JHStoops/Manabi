@@ -1,0 +1,1109 @@
+# A1 unit 10. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:school
+section: es-en:a1-1
+title: At school
+status: published
+lessons:
+  - key: es-en:a1:school:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:en
+      - es:word:escuela
+      - es:word:clase
+      - es:word:colegio
+      - es:word:alumno
+      - es:word:maestro
+      - es:word:compañero
+      - es:word:tarea
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: familia
+              match: family
+              item: es:word:familia
+            - term: padre
+              match: father
+              item: es:word:padre
+            - term: madre
+              match: mother
+              item: es:word:madre
+            - term: papá
+              match: dad
+              item: es:word:papá
+            - term: mamá
+              match: mom
+              item: es:word:mamá
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: novio
+              match: boyfriend
+              item: es:word:novio
+            - term: sobrino
+              match: nephew
+              item: es:word:sobrino
+            - term: nieto
+              match: grandson
+              item: es:word:nieto
+            - term: pareja
+              match: couple
+              item: es:word:pareja
+            - term: familia
+              match: family
+              item: es:word:familia
+  - key: es-en:a1:school:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:página
+      - es:word:palabra
+      - es:word:letra
+      - es:word:frase
+      - es:word:ejemplo
+      - es:word:ejercicio
+      - es:word:pregunta
+      - es:word:respuesta
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hijo
+              match: son
+              item: es:word:hijo
+            - term: hermano
+              match: brother
+              item: es:word:hermano
+            - term: nuestro
+              match: our
+              item: es:word:nuestro
+            - term: abuelo
+              match: grandfather
+              item: es:word:abuelo
+            - term: primo
+              match: cousin
+              item: es:word:primo
+  - key: es-en:a1:school:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:estudiar
+      - es:word:hablar
+      - es:word:escuchar
+      - es:word:como
+      - es:word:preguntar
+      - es:word:contestar
+      - es:word:lengua
+      - es:word:idioma
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prima
+              match: cousin
+              item: es:word:prima
+            - term: tío
+              match: uncle
+              item: es:word:tío
+            - term: marido
+              match: husband
+              item: es:word:marido
+            - term: casado
+              match: married
+              item: es:word:casado
+            - term: soltero
+              match: single
+              item: es:word:soltero
+  - key: es-en:a1:school:present-ar
+    type: grammar
+    title: 'Verbs in -ar: hablar'
+    status: published
+    items:
+      - es:grammar:present-ar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I speak Spanish.”?
+          options:
+            - text: Habla español.
+            - text: Hablas español.
+            - text: Hablar español.
+            - text: Hablo español.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you study French? (to a friend)”?
+          options:
+            - text: ¿Estudia francés?
+            - text: ¿Estudias francés?
+            - text: ¿Estudio francés?
+            - text: ¿Eres estudias francés?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We speak two languages.”?
+          options:
+            - text: Hablan dos lenguas.
+            - text: Hablemos dos lenguas.
+            - text: Habla dos lenguas.
+            - text: Hablamos dos lenguas.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The students ask.”?
+          options:
+            - text: Los estudiantes pregunta.
+            - text: Los estudiantes preguntan.
+            - text: Los estudiantes pregunto.
+            - text: Los estudiantes preguntamos.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi hija estudia inglés.” mean?
+          options:
+            - text: My daughter is studying English.
+            - text: My daughter is English.
+            - text: My daughter speaks English.
+            - text: I study English with my daughter.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Habla usted español?” mean?
+          options:
+            - text: Are you Spanish?
+            - text: Do you speak Spanish? (polite)
+            - text: Do they speak Spanish?
+            - text: Does Spanish speak?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El alumno no contesta.” mean?
+          options:
+            - text: The student does not ask.
+            - text: The teacher does not answer.
+            - text: The student is not here.
+            - text: The student does not answer.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which ending goes with “yo”?
+          options:
+            - text: -o
+            - text: -as
+            - text: -a
+            - text: -an
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which ending goes with “ellos”?
+          options:
+            - text: -an
+            - text: -a
+            - text: -amos
+            - text: -as
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “estudiamos” goes with…
+          options:
+            - text: ellos
+            - text: tú
+            - text: nosotros
+            - text: usted
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I study Japanese.
+          before: ''
+          after: ' japonés.'
+          accept:
+            - text: Estudio
+            - text: Yo estudio
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Ana speaks three languages.
+          before: 'Ana '
+          after: ' tres lenguas.'
+          accept:
+            - text: habla
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We listen to the teacher.
+          before: ''
+          after: ' al profesor.'
+          accept:
+            - text: Escuchamos
+            - text: Nosotros escuchamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They speak Italian.
+          before: 'Ellos '
+          after: ' italiano.'
+          accept:
+            - text: hablan
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What do you study? (to a friend)
+          before: '¿Qué '
+          after: '?'
+          accept:
+            - text: estudias
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: escuchar
+          accept:
+            - text: escucho
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: contestar
+          accept:
+            - text: contestas
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: estudiar
+          accept:
+            - text: estudian
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: preguntar
+          accept:
+            - text: preguntamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My classmate speaks Chinese.
+          answer:
+            text: Mi compañero habla chino.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: compañero
+                base: compañero
+                reading: compañero
+                item: es:word:compañero
+              - surface: habla
+                base: hablar
+                reading: habla
+                item: es:word:hablar
+              - surface: chino
+                base: chino
+                reading: chino
+                item: es:word:chino
+          distractors:
+            - surface: hablo
+              base: hablar
+              reading: hablo
+              item: es:word:hablar
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The teacher asks and the student answers.
+          answer:
+            text: La maestra pregunta y el alumno contesta.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: maestra
+                base: maestro
+                reading: maestra
+                item: es:word:maestro
+              - surface: pregunta
+                base: preguntar
+                reading: pregunta
+                item: es:word:preguntar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: alumno
+                base: alumno
+                reading: alumno
+                item: es:word:alumno
+              - surface: contesta
+                base: contestar
+                reading: contesta
+                item: es:word:contestar
+          distractors:
+            - surface: preguntan
+              base: preguntar
+              reading: preguntan
+              item: es:word:preguntar
+            - surface: contestan
+              base: contestar
+              reading: contestan
+              item: es:word:contestar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I do not speak Portuguese.
+          answer:
+            text: No hablo portugués.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hablo
+                base: hablar
+                reading: hablo
+                item: es:word:hablar
+              - surface: portugués
+                base: portugués
+                reading: portugués
+                item: es:word:portugués
+          distractors:
+            - surface: habla
+              base: hablar
+              reading: habla
+              item: es:word:hablar
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We study at a new school.
+          answer:
+            text: Nosotros estudiamos en una escuela nueva.
+            tiles:
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+              - surface: estudiamos
+                base: estudiar
+                reading: estudiamos
+                item: es:word:estudiar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+  - key: es-en:a1:school:subject-dropped
+    type: grammar
+    title: Leaving out yo, tú and the rest
+    status: published
+    items:
+      - es:grammar:subject-dropped
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I speak Spanish. (the usual way)”?
+          options:
+            - text: Yo habla español.
+            - text: Soy hablo español.
+            - text: Hablo español.
+            - text: Hablar español.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a good example.”?
+          options:
+            - text: Lo es un buen ejemplo.
+            - text: El es un buen ejemplo.
+            - text: Ese un buen ejemplo.
+            - text: Es un buen ejemplo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I study, but he does not study.”?
+          options:
+            - text: Estudio, pero no estudio.
+            - text: Yo estudio, pero él no estudia.
+            - text: Yo estudia, pero él no estudio.
+            - text: Yo estudio, pero no él estudio.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Hablamos inglés.” mean?
+          options:
+            - text: They speak English.
+            - text: We speak English.
+            - text: I speak English.
+            - text: You speak English.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Estudian la página diez.” mean?
+          options:
+            - text: I am studying page ten.
+            - text: We have ten pages.
+            - text: Page ten is hard to study.
+            - text: They are studying page ten.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Escuchas?” mean?
+          options:
+            - text: Are you listening?
+            - text: Is he listening?
+            - text: Am I listening?
+            - text: Are they listening?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who is speaking in “Contesto la pregunta”?
+          options:
+            - text: tú
+            - text: yo
+            - text: él
+            - text: nosotros
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Who is it in “Hablas muy bien”?
+          options:
+            - text: tú
+            - text: yo
+            - text: ella
+            - text: ustedes
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: When do you need to say “yo”?
+          options:
+            - text: in every sentence
+            - text: when you compare yourself with someone
+            - text: never
+            - text: only in questions
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say “It is a word”?
+          options:
+            - text: Lo es una palabra.
+            - text: Es una palabra.
+            - text: El es una palabra.
+            - text: Eso una palabra.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We study the word.
+          before: ''
+          after: ' la palabra.'
+          accept:
+            - text: Estudiamos
+            - text: Nosotros estudiamos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I listen to the question.
+          before: ''
+          after: ' la pregunta.'
+          accept:
+            - text: Escucho
+            - text: Yo escucho
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Is it an exercise?
+          before: ¿
+          after: ' un ejercicio?'
+          accept:
+            - text: Es
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I speak English and she speaks French.
+          before: ''
+          after: ' hablo inglés y ella habla francés.'
+          accept:
+            - text: Yo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They answer in Spanish.
+          before: ''
+          after: ' en español.'
+          accept:
+            - text: Contestan
+            - text: Ellos contestan
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: hablar
+          accept:
+            - text: hablo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: estudiar
+          accept:
+            - text: estudias
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I speak three languages.
+          answer:
+            text: Hablo tres idiomas.
+            tiles:
+              - surface: hablo
+                base: hablar
+                reading: hablo
+                item: es:word:hablar
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: idiomas
+                base: idioma
+                reading: idiomas
+                item: es:word:idioma
+          distractors:
+            - surface: hablamos
+              base: hablar
+              reading: hablamos
+              item: es:word:hablar
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We do not listen.
+          answer:
+            text: No escuchamos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: escuchamos
+                base: escuchar
+                reading: escuchamos
+                item: es:word:escuchar
+          distractors:
+            - surface: escuchan
+              base: escuchar
+              reading: escuchan
+              item: es:word:escuchar
+            - surface: somos
+              base: ser
+              reading: somos
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You study and I ask. (to a friend)
+          answer:
+            text: Tú estudias y yo pregunto.
+            tiles:
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: estudias
+                base: estudiar
+                reading: estudias
+                item: es:word:estudiar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: pregunto
+                base: preguntar
+                reading: pregunto
+                item: es:word:preguntar
+          distractors:
+            - surface: pregunta
+              base: pregunta
+              reading: pregunta
+              item: es:word:pregunta
+            - surface: estudia
+              base: estudiar
+              reading: estudia
+              item: es:word:estudiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: It is the teacher's question. (a woman)
+          answer:
+            text: Es la pregunta de la maestra.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: pregunta
+                base: pregunta
+                reading: pregunta
+                item: es:word:pregunta
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: maestra
+                base: maestro
+                reading: maestra
+                item: es:word:maestro
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have homework, but he does not.
+          answer:
+            text: Yo tengo tarea, pero él no.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: tarea
+                base: tarea
+                reading: tarea
+                item: es:word:tarea
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They are the letters of my name.
+          answer:
+            text: Son las letras de mi nombre.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: letras
+                base: letra
+                reading: letras
+                item: es:word:letra
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: nombre
+                base: nombre
+                reading: nombre
+                item: es:word:nombre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:school:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:school:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is studying in your class? (to a friend)”?
+          options:
+            - text: ¿Quién estudias en tu clase?
+            - text: ¿Quién estudia en tu clase?
+            - text: ¿Qué estudia en tu clase?
+            - text: ¿Quién estudiar en tu clase?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My school is very big.”?
+          options:
+            - text: Mi escuela es muy granda.
+            - text: Mis escuela son muy grandes.
+            - text: Mi clase es muy grande.
+            - text: Mi escuela es muy grande.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “La maestra no contesta la pregunta.” mean?
+          options:
+            - text: The teacher does not ask a question.
+            - text: The teacher does not answer the question.
+            - text: The student does not answer the teacher.
+            - text: The teacher has a question.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Pregunta” and “___” go together.
+          options:
+            - text: página
+            - text: respuesta
+            - text: letra
+            - text: clase
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not have homework.
+          before: 'No tengo '
+          after: .
+          accept:
+            - text: tarea
+            - text: tareas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My classmates study German.
+          before: 'Mis compañeros '
+          after: ' alemán.'
+          accept:
+            - text: estudian
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a sentence of ten words.
+          before: 'Es una '
+          after: ' de diez palabras.'
+          accept:
+            - text: frase
+            - text: oración
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We speak Spanish in my class.
+          answer:
+            text: Hablamos español en mi clase.
+            tiles:
+              - surface: hablamos
+                base: hablar
+                reading: hablamos
+                item: es:word:hablar
+              - surface: español
+                base: español
+                reading: español
+                item: es:word:español
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+          distractors:
+            - surface: hablan
+              base: hablar
+              reading: hablan
+              item: es:word:hablar
+            - surface: clases
+              base: clase
+              reading: clases
+              item: es:word:clase
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Your example is very good. (polite)
+          answer:
+            text: Su ejemplo es muy bueno.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: ejemplo
+                base: ejemplo
+                reading: ejemplo
+                item: es:word:ejemplo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bueno
+                base: bueno
+                reading: bueno
+                item: es:word:bueno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: color
+              match: color
+              item: es:word:color
+            - term: rojo
+              match: red
+              item: es:word:rojo
+            - term: azul
+              match: blue
+              item: es:word:azul
+            - term: verde
+              match: green
+              item: es:word:verde
+            - term: blanco
+              match: white
+              item: es:word:blanco
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: negro
+              match: black
+              item: es:word:negro
+            - term: gris
+              match: gray
+              item: es:word:gris
+            - term: naranja
+              match: orange
+              item: es:word:naranja
+            - term: rosa
+              match: pink
+              item: es:word:rosa
+            - term: moreno
+              match: dark-haired
+              item: es:word:moreno
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: claro
+              match: light
+              item: es:word:claro
+            - term: oscuro
+              match: dark
+              item: es:word:oscuro
+            - term: vivo
+              match: bright
+              item: es:word:vivo
+            - term: favorito
+              match: favorite
+              item: es:word:favorito
+            - term: flor
+              match: flower
+              item: es:word:flor
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ropa
+              match: clothes
+              item: es:word:ropa
+            - term: camiseta
+              match: T-shirt
+              item: es:word:camiseta
+            - term: pantalón
+              match: pants
+              item: es:word:pantalón
+            - term: zapato
+              match: shoe
+              item: es:word:zapato
+            - term: chaqueta
+              match: jacket
+              item: es:word:chaqueta
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: suéter
+              match: pullover
+              item: es:word:suéter
+            - term: tener
+              match: to have
+              item: es:word:tener
+            - term: año
+              match: year
+              item: es:word:año
+            - term: edad
+              match: age
+              item: es:word:edad
+            - term: mayor
+              match: older
+              item: es:word:mayor

@@ -1,0 +1,1442 @@
+# A1 unit 20. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:week
+section: es-en:a1-2
+title: Days of the week
+status: published
+lessons:
+  - key: es-en:a1:week:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:día
+      - es:word:semana
+      - es:word:lunes
+      - es:word:martes
+      - es:word:miércoles
+      - es:word:jueves
+      - es:word:viernes
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: contento
+              match: happy
+              item: es:word:contento
+            - term: triste
+              match: sad
+              item: es:word:triste
+            - term: cansado
+              match: tired
+              item: es:word:cansado
+            - term: ocupado
+              match: busy
+              item: es:word:ocupado
+            - term: nervioso
+              match: nervous
+              item: es:word:nervioso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abierto
+              match: open
+              item: es:word:abierto
+            - term: cerrado
+              match: closed
+              item: es:word:cerrado
+            - term: lleno
+              match: full
+              item: es:word:lleno
+            - term: contento
+              match: happy
+              item: es:word:contento
+            - term: triste
+              match: sad
+              item: es:word:triste
+  - key: es-en:a1:week:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:sábado
+      - es:word:domingo
+      - es:word:fin_de_semana
+      - es:word:mes
+      - es:word:cada
+      - es:word:a_veces
+      - es:word:vez
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enojado
+              match: angry
+              item: es:word:enojado
+            - term: preocupado
+              match: worried
+              item: es:word:preocupado
+            - term: hoy
+              match: today
+              item: es:word:hoy
+            - term: así
+              match: like this
+              item: es:word:así
+            - term: más o menos
+              match: more or less
+              item: es:word:más_o_menos
+  - key: es-en:a1:week:on-days
+    type: grammar
+    title: 'El lunes, los lunes: on Monday, on Mondays'
+    status: published
+    items:
+      - es:grammar:on-days
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I work on Saturday. (this week)”?
+          options:
+            - text: Trabajo la sábado.
+            - text: Trabajo los sábados.
+            - text: Trabajo el sábado.
+            - text: Trabajo a sábado.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I work on Saturdays.”?
+          options:
+            - text: Trabajo el sábados.
+            - text: Trabajo los sábado.
+            - text: Trabajo las sábados.
+            - text: Trabajo los sábados.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Today is Wednesday.”?
+          options:
+            - text: Hoy es en miércoles.
+            - text: Hoy hace miércoles.
+            - text: Hoy es miércoles.
+            - text: Hoy tiene miércoles.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no class on Tuesdays.”?
+          options:
+            - text: El martes no hay clase.
+            - text: Los martes no es clase.
+            - text: Las martes no hay clase.
+            - text: Los martes no hay clase.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El domingo comemos con mi tía.” mean?
+          options:
+            - text: On Sundays we eat with my aunt.
+            - text: On Saturday we eat with my aunt.
+            - text: On Sunday we eat with my aunt.
+            - text: On Sunday my aunt works.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los viernes llego tarde a casa.” mean?
+          options:
+            - text: On Friday I get home late.
+            - text: On Thursdays I get home late.
+            - text: On Fridays I am at home.
+            - text: On Fridays I get home late.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Hoy es jueves?” mean?
+          options:
+            - text: Is today Thursday?
+            - text: Is today Tuesday?
+            - text: Is it on Thursdays?
+            - text: Do you work on Thursday?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the plural of “el domingo”?
+          options:
+            - text: los domingo
+            - text: las domingos
+            - text: los domingos
+            - text: el domingos
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the plural of “el lunes”?
+          options:
+            - text: los luneses
+            - text: los lunes
+            - text: las lunes
+            - text: el lunes
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which day comes after “martes”?
+          options:
+            - text: miércoles
+            - text: jueves
+            - text: lunes
+            - text: sábado
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I arrive on Monday. (this week)
+          before: 'Llego '
+          after: ' lunes.'
+          accept:
+            - text: el
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The museum does not open on Mondays.
+          before: 'El museo no abre '
+          after: ' lunes.'
+          accept:
+            - text: los
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Today is Friday.
+          before: 'Hoy '
+          after: ' viernes.'
+          accept:
+            - text: es
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: On Sundays I read the newspaper.
+          before: 'Los '
+          after: ' leo el periódico.'
+          accept:
+            - text: domingos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The concert is on Thursday.
+          before: 'El concierto es '
+          after: ' jueves.'
+          accept:
+            - text: el
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: more than one
+          word: el sábado
+          accept:
+            - text: los sábados
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: more than one
+          word: el viernes
+          accept:
+            - text: los viernes
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: On Saturday there is a concert in the park.
+          answer:
+            text: El sábado hay un concierto en el parque.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sábado
+                base: sábado
+                reading: sábado
+                item: es:word:sábado
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: concierto
+                base: concierto
+                reading: concierto
+                item: es:word:concierto
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 7
+              - 6
+              - 1
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 7
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 0
+              - 7
+              - 2
+              - 3
+              - 4
+              - 6
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: On Tuesdays we speak English.
+          answer:
+            text: Los martes hablamos inglés.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: martes
+                base: martes
+                reading: martes
+                item: es:word:martes
+              - surface: hablamos
+                base: hablar
+                reading: hablamos
+                item: es:word:hablar
+              - surface: inglés
+                base: inglés
+                reading: inglés
+                item: es:word:inglés
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My mother does not work on Thursdays.
+          answer:
+            text: Mi madre no trabaja los jueves.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: jueves
+                base: jueves
+                reading: jueves
+                item: es:word:jueves
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Tomorrow is Sunday.
+          answer:
+            text: Mañana es domingo.
+            tiles:
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: domingo
+                base: domingo
+                reading: domingo
+                item: es:word:domingo
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The store does not open on Sundays.
+          answer:
+            text: La tienda no abre los domingos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: abre
+                base: abrir
+                reading: abre
+                item: es:word:abrir
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: domingos
+                base: domingo
+                reading: domingos
+                item: es:word:domingo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: On Fridays we eat fish.
+          answer:
+            text: Los viernes comemos pescado.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: viernes
+                base: viernes
+                reading: viernes
+                item: es:word:viernes
+              - surface: comemos
+                base: comer
+                reading: comemos
+                item: es:word:comer
+              - surface: pescado
+                base: pescado
+                reading: pescado
+                item: es:word:pescado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:a1:week:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:hacer
+      - es:word:normal
+      - es:word:siguiente
+      - es:word:próximo
+      - es:word:último
+      - es:word:primero
+      - es:word:segundo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: feliz
+              match: happy
+              item: es:word:feliz
+            - term: tan
+              match: so
+              item: es:word:tan
+            - term: sano
+              match: healthy
+              item: es:word:sano
+            - term: solo
+              match: alone
+              item: es:word:solo
+            - term: seguro
+              match: sure
+              item: es:word:seguro
+  - key: es-en:a1:week:frequency
+    type: grammar
+    title: Always, sometimes, never
+    status: published
+    items:
+      - es:grammar:frequency
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I never drink beer.”?
+          options:
+            - text: Nunca bebo cerveza.
+            - text: Nunca no bebo cerveza.
+            - text: Bebo nunca cerveza.
+            - text: A veces bebo cerveza.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Sometimes we eat at the office.”?
+          options:
+            - text: A veces comemos en la oficina.
+            - text: A vez comemos en la oficina.
+            - text: Siempre comemos en la oficina.
+            - text: A veces comer en la oficina.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I study every week.”?
+          options:
+            - text: Estudio cada semana.
+            - text: Estudio cada semanas.
+            - text: Estudio cada la semana.
+            - text: Estudio una vez semana.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “once a month”?
+          options:
+            - text: un vez al mes
+            - text: una vez a el mes
+            - text: una vez al mes
+            - text: una veces al mes
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Casi siempre llego antes de las nueve.” mean?
+          options:
+            - text: I never arrive before nine.
+            - text: I sometimes arrive before nine.
+            - text: I almost always arrive before nine.
+            - text: I almost always arrive after nine.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Trabaja en la tienda dos veces al mes.” mean?
+          options:
+            - text: She works at the store every two months.
+            - text: She works at the store twice a week.
+            - text: She works at the store twice a month.
+            - text: She works at two stores this month.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Siempre hablas español en clase?” mean?
+          options:
+            - text: Do you always speak Spanish in class?
+            - text: Do you sometimes speak Spanish in class?
+            - text: Do you speak Spanish well in class?
+            - text: Do you never speak Spanish in class?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one happens most often?
+          options:
+            - text: casi nunca
+            - text: a veces
+            - text: siempre
+            - text: casi siempre
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Trabajo los lunes, los martes y los jueves.” How often do you work?
+          options:
+            - text: una vez al mes
+            - text: tres veces a la semana
+            - text: nunca
+            - text: cada mes
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the plural of “vez”?
+          options:
+            - text: veces
+            - text: vezes
+            - text: vezs
+            - text: vez
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I never eat meat.
+          before: ''
+          after: ' como carne.'
+          accept:
+            - text: Nunca
+            - text: Yo nunca
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Sometimes I work at home.
+          before: 'A '
+          after: ' trabajo en casa.'
+          accept:
+            - text: veces
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I study every Saturday.
+          before: 'Estudio '
+          after: ' sábado.'
+          accept:
+            - text: cada
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We dance once a week.
+          before: 'Bailamos una '
+          after: ' a la semana.'
+          accept:
+            - text: vez
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They always listen to this song.
+          before: ''
+          after: ' escuchan esta canción.'
+          accept:
+            - text: Siempre
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I eat fish three times a month.
+          before: 'Como pescado tres veces '
+          after: ' mes.'
+          accept:
+            - text: al
+            - text: por
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My brother almost never dances.
+          answer:
+            text: Mi hermano casi nunca baila.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: casi
+                base: casi
+                reading: casi
+                item: es:word:casi
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: baila
+                base: bailar
+                reading: baila
+                item: es:word:bailar
+          distractors:
+            - surface: siempre
+              base: siempre
+              reading: siempre
+              item: es:word:siempre
+            - surface: bailo
+              base: bailar
+              reading: bailo
+              item: es:word:bailar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We always eat at two.
+          answer:
+            text: Siempre comemos a las dos.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: comemos
+                base: comer
+                reading: comemos
+                item: es:word:comer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: cada
+              base: cada
+              reading: cada
+              item: es:word:cada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 1
+              - 0
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I read the newspaper every day.
+          answer:
+            text: Leo el periódico cada día.
+            tiles:
+              - surface: leo
+                base: leer
+                reading: leo
+                item: es:word:leer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: periódico
+                base: periódico
+                reading: periódico
+                item: es:word:periódico
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+          distractors:
+            - surface: días
+              base: día
+              reading: días
+              item: es:word:día
+            - surface: vez
+              base: vez
+              reading: vez
+              item: es:word:vez
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I work at night twice a week.
+          answer:
+            text: Trabajo en la noche dos veces a la semana.
+            tiles:
+              - surface: trabajo
+                base: trabajar
+                reading: trabajo
+                item: es:word:trabajar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: veces
+                base: vez
+                reading: veces
+                item: es:word:vez
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: semana
+                base: semana
+                reading: semana
+                item: es:word:semana
+          distractors:
+            - surface: vez
+              base: vez
+              reading: vez
+              item: es:word:vez
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 8
+              - 0
+              - 1
+              - 7
+              - 3
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 2
+              - 8
+              - 1
+              - 7
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Sometimes there is no bread.
+          answer:
+            text: A veces no hay pan.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: veces
+                base: vez
+                reading: veces
+                item: es:word:vez
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+          distractors:
+            - surface: vez
+              base: vez
+              reading: vez
+              item: es:word:vez
+            - surface: nunca
+              base: nunca
+              reading: nunca
+              item: es:word:nunca
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Sometimes she is sad.
+          answer:
+            text: A veces ella está triste.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: veces
+                base: vez
+                reading: veces
+                item: es:word:vez
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: triste
+                base: triste
+                reading: triste
+                item: es:word:triste
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You always arrive late. (to a friend)
+          answer:
+            text: Siempre llegas tarde.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: llegas
+                base: llegar
+                reading: llegas
+                item: es:word:llegar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+            - - 1
+              - 2
+              - 0
+  - key: es-en:a1:week:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:week:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you do on Saturdays? (to a friend)”?
+          options:
+            - text: ¿Qué hace los sábados?
+            - text: ¿Cuál haces los sábados?
+            - text: ¿Qué haces los sábados?
+            - text: ¿Qué haces el sábados?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The first class is at eight.”?
+          options:
+            - text: El primero clase es a las ocho.
+            - text: La primera clase son las ocho.
+            - text: La primera clase es a las ocho.
+            - text: La una clase es a las ocho.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “El próximo sábado hay una clase de baile.” mean?
+          options:
+            - text: There was a dance class last Saturday.
+            - text: There is a dance class every Saturday.
+            - text: There is no dance class next Saturday.
+            - text: There is a dance class next Saturday.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which two days are the weekend?
+          options:
+            - text: lunes y martes
+            - text: jueves y viernes
+            - text: sábado y domingo
+            - text: domingo y lunes
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Siempre” is the opposite of…
+          options:
+            - text: cada
+            - text: nunca
+            - text: a veces
+            - text: casi
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like Fridays.
+          before: 'Me gustan '
+          after: ' viernes.'
+          accept:
+            - text: los
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What does Ana do on the weekend?
+          before: '¿Qué '
+          after: ' Ana el fin de semana?'
+          accept:
+            - text: hace
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is a concert every month.
+          before: 'Hay un concierto '
+          after: ' mes.'
+          accept:
+            - text: cada
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The class ends at five on Wednesdays.
+          answer:
+            text: La clase termina a las cinco los miércoles.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+              - surface: termina
+                base: terminar
+                reading: termina
+                item: es:word:terminar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: miércoles
+                base: miércoles
+                reading: miércoles
+                item: es:word:miércoles
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 6
+              - 7
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 6
+              - 7
+              - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am almost always busy on Mondays. (a man)
+          answer:
+            text: Casi siempre estoy ocupado los lunes.
+            tiles:
+              - surface: casi
+                base: casi
+                reading: casi
+                item: es:word:casi
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: ocupado
+                base: ocupado
+                reading: ocupado
+                item: es:word:ocupado
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: lunes
+                base: lunes
+                reading: lunes
+                item: es:word:lunes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 2
+              - 0
+              - 1
+              - 3
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hora
+              match: hour
+              item: es:word:hora
+            - term: minuto
+              match: minute
+              item: es:word:minuto
+            - term: medio
+              match: half
+              item: es:word:medio
+            - term: momento
+              match: moment
+              item: es:word:momento
+            - term: tarde
+              match: afternoon
+              item: es:word:tarde
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: noche
+              match: night
+              item: es:word:noche
+            - term: mañana
+              match: morning
+              item: es:word:mañana
+            - term: temprano
+              match: early
+              item: es:word:temprano
+            - term: antes
+              match: before
+              item: es:word:antes
+            - term: después
+              match: after
+              item: es:word:después
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pronto
+              match: soon
+              item: es:word:pronto
+            - term: todavía
+              match: still
+              item: es:word:todavía
+            - term: ya
+              match: already
+              item: es:word:ya
+            - term: empezar
+              match: to begin
+              item: es:word:empezar
+            - term: terminar
+              match: to finish
+              item: es:word:terminar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: llegar
+              match: to arrive
+              item: es:word:llegar
+            - term: abrir
+              match: to open
+              item: es:word:abrir
+            - term: cerrar
+              match: to close
+              item: es:word:cerrar
+            - term: horario
+              match: schedule
+              item: es:word:horario
+            - term: tampoco
+              match: neither
+              item: es:word:tampoco

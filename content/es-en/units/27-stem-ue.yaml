@@ -1,0 +1,1270 @@
+# A1 unit 27. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:stem-ue
+section: es-en:a1-2
+title: What can you do?
+status: published
+lessons:
+  - key: es-en:a1:stem-ue:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:poder
+      - es:word:encontrar
+      - es:word:recordar
+      - es:word:costar
+      - es:word:morir
+      - es:word:soler
+      - es:word:contar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tiempo
+              match: weather
+              item: es:word:tiempo
+            - term: sol
+              match: sun
+              item: es:word:sol
+            - term: calor
+              match: heat
+              item: es:word:calor
+            - term: frío
+              match: cold
+              item: es:word:frío
+            - term: lluvia
+              match: rain
+              item: es:word:lluvia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: temperatura
+              match: temperature
+              item: es:word:temperatura
+            - term: caliente
+              match: hot
+              item: es:word:caliente
+            - term: fresco
+              match: cool
+              item: es:word:fresco
+            - term: seco
+              match: dry
+              item: es:word:seco
+            - term: fuerte
+              match: strong
+              item: es:word:fuerte
+  - key: es-en:a1:stem-ue:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:jugar
+      - es:word:juego
+      - es:word:equipo
+      - es:word:pelota
+      - es:word:partido
+      - es:word:ganar
+      - es:word:piscina
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: viento
+              match: wind
+              item: es:word:viento
+            - term: nieve
+              match: snow
+              item: es:word:nieve
+            - term: primavera
+              match: spring
+              item: es:word:primavera
+            - term: verano
+              match: summer
+              item: es:word:verano
+            - term: otoño
+              match: fall
+              item: es:word:otoño
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: suave
+              match: soft
+              item: es:word:suave
+            - term: tiempo
+              match: weather
+              item: es:word:tiempo
+            - term: sol
+              match: sun
+              item: es:word:sol
+            - term: calor
+              match: heat
+              item: es:word:calor
+            - term: frío
+              match: cold
+              item: es:word:frío
+  - key: es-en:a1:stem-ue:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:nadar
+      - es:word:correr
+      - es:word:saltar
+      - es:word:rápido
+      - es:word:deportista
+      - es:word:gimnasio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: invierno
+              match: winter
+              item: es:word:invierno
+            - term: llover
+              match: to rain
+              item: es:word:llover
+            - term: cielo
+              match: sky
+              item: es:word:cielo
+            - term: nublado
+              match: cloudy
+              item: es:word:nublado
+            - term: clima
+              match: climate
+              item: es:word:clima
+  - key: es-en:a1:stem-ue:stem-ue
+    type: grammar
+    title: 'Puedo, vuelvo: verbs that change o to ue'
+    status: published
+    items:
+      - es:grammar:stem-ue
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I sleep eight hours.”?
+          options:
+            - text: Dormo ocho horas.
+            - text: Duerme ocho horas.
+            - text: Duermo ocho horas.
+            - text: Dormir ocho horas.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “How much do the bikes cost?”?
+          options:
+            - text: ¿Cuánto cuestan las bicicletas?
+            - text: ¿Cuánto costan las bicicletas?
+            - text: ¿Cuánto cuesta las bicicletas?
+            - text: ¿Cuántas cuestan las bicicletas?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We return home at six.”?
+          options:
+            - text: Volvemos a casa a las seis.
+            - text: Vuelvemos a casa a las seis.
+            - text: Vuelven a casa a las seis.
+            - text: Volvemos en casa a las seis.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not remember your name. (to a friend)”?
+          options:
+            - text: No recordo tu nombre.
+            - text: No recuerda tu nombre.
+            - text: No recuerdas tu nombre.
+            - text: No recuerdo tu nombre.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mis hijos juegan en el jardín.” mean?
+          options:
+            - text: My children are sleeping in the garden.
+            - text: My children play a game with me.
+            - text: My children are playing in the garden.
+            - text: My children have a garden.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ana suele correr en la mañana.” mean?
+          options:
+            - text: Ana never runs in the morning.
+            - text: Ana is going to run tomorrow.
+            - text: Ana usually runs in the morning.
+            - text: Ana wants to run in the morning.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No duerme bien.” mean?
+          options:
+            - text: I do not sleep well.
+            - text: He does not feel well.
+            - text: He does not sleep well.
+            - text: He does not want to sleep.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form does not change to “ue”?
+          options:
+            - text: yo
+            - text: usted
+            - text: ellos
+            - text: nosotros
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El equipo ___ el sábado.” (jugar) Which form is right?
+          options:
+            - text: juega
+            - text: juga
+            - text: joga
+            - text: juego
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Yo me ___ tarde.” (acostarse) Which form is right?
+          options:
+            - text: acosto
+            - text: acuesta
+            - text: acostar
+            - text: acuesto
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I return on Friday.
+          before: ''
+          after: ' el viernes.'
+          accept:
+            - text: Vuelvo
+            - text: Regreso
+            - text: Yo vuelvo
+            - text: Yo regreso
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My baby sleeps a lot.
+          before: 'Mi bebé '
+          after: ' mucho.'
+          accept:
+            - text: duerme
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I almost never find my keys.
+          before: 'Casi nunca '
+          after: ' mis llaves.'
+          accept:
+            - text: encuentro
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We play in the park.
+          before: ''
+          after: ' en el parque.'
+          accept:
+            - text: Jugamos
+            - text: Nosotros jugamos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you remember the song? (to a friend)
+          before: ¿
+          after: ' la canción?'
+          accept:
+            - text: Recuerdas
+            - text: tú recuerdas
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: encontrar
+          accept:
+            - text: encuentro
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: dormir
+          accept:
+            - text: dormimos
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: tú
+          word: jugar
+          accept:
+            - text: juegas
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: volver
+          accept:
+            - text: vuelven
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My brothers play soccer on Sundays.
+          answer:
+            text: Mis hermanos juegan fútbol los domingos.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hermanos
+                base: hermano
+                reading: hermanos
+                item: es:word:hermano
+              - surface: juegan
+                base: jugar
+                reading: juegan
+                item: es:word:jugar
+              - surface: fútbol
+                base: fútbol
+                reading: fútbol
+                item: es:word:fútbol
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: domingos
+                base: domingo
+                reading: domingos
+                item: es:word:domingo
+          distractors:
+            - surface: jugan
+              base: jugan
+              reading: jugan
+            - surface: juega
+              base: jugar
+              reading: juega
+              item: es:word:jugar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I usually swim in the pool at the gym.
+          answer:
+            text: Suelo nadar en la piscina del gimnasio.
+            tiles:
+              - surface: suelo
+                base: soler
+                reading: suelo
+                item: es:word:soler
+              - surface: nadar
+                base: nadar
+                reading: nadar
+                item: es:word:nadar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: piscina
+                base: piscina
+                reading: piscina
+                item: es:word:piscina
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: gimnasio
+                base: gimnasio
+                reading: gimnasio
+                item: es:word:gimnasio
+          distractors:
+            - surface: solo
+              base: solo
+              reading: solo
+              item: es:word:solo
+            - surface: nado
+              base: nadar
+              reading: nado
+              item: es:word:nadar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When it rains, we sleep better.
+          answer:
+            text: Cuando llueve, dormimos mejor.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: dormimos
+                base: dormir
+                reading: dormimos
+                item: es:word:dormir
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+          distractors:
+            - surface: duermimos
+              base: duermimos
+              reading: duermimos
+            - surface: llove
+              base: llove
+              reading: llove
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What time do you go to bed? (to a friend)
+          answer:
+            text: ¿A qué hora te acuestas?
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: acuestas
+                base: acostar
+                reading: acuestas
+                item: es:word:acostar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My grandfather tells very good stories.
+          answer:
+            text: Mi abuelo cuenta historias muy buenas.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: cuenta
+                base: contar
+                reading: cuenta
+                item: es:word:contar
+              - surface: historias
+                base: historia
+                reading: historias
+                item: es:word:historia
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: buenas
+                base: bueno
+                reading: buenas
+                item: es:word:bueno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+  - key: es-en:a1:stem-ue:poder-infinitive
+    type: grammar
+    title: ¿Puedo abrir la ventana? can and may
+    status: published
+    items:
+      - es:grammar:poder-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “May I open the window?”?
+          options:
+            - text: ¿Puedo abro la ventana?
+            - text: ¿Puedo abrir la ventana?
+            - text: ¿Puedo a abrir la ventana?
+            - text: ¿Poder abro la ventana?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot go to the party.”?
+          options:
+            - text: No puedo voy a la fiesta.
+            - text: Puedo no voy a la fiesta.
+            - text: No puedo ir a la fiesta.
+            - text: No podo ir a la fiesta.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Can you wait a moment? (polite)”?
+          options:
+            - text: ¿Puede espera un momento?
+            - text: ¿Puedes esperar un momento?
+            - text: ¿Puede esperar un momento?
+            - text: ¿Puedo esperar un momento?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We can play tomorrow.”?
+          options:
+            - text: Podemos jugamos mañana.
+            - text: Puedemos jugar mañana.
+            - text: Podemos jugar mañana.
+            - text: Pueden jugar mañana.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Puedo sentarme aquí?” mean?
+          options:
+            - text: Can you sit here?
+            - text: Do I always sit here?
+            - text: Is there a chair here?
+            - text: May I sit here?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los niños no pueden salir solos.” mean?
+          options:
+            - text: The children do not want to go out alone.
+            - text: The children cannot go out alone.
+            - text: The children are not going out today.
+            - text: Only the children can go out.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Puedes cerrar la puerta, por favor?” mean?
+          options:
+            - text: Can you close the door, please?
+            - text: Can I close the door, please?
+            - text: Is the door closed?
+            - text: Can you open the door, please?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You want to use a friend's phone. What do you say?
+          options:
+            - text: ¿Puedes usar tu teléfono?
+            - text: ¿Uso puedo tu teléfono?
+            - text: ¿Puede usar mi teléfono?
+            - text: ¿Puedo usar tu teléfono?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same as “Me puedo levantar”?
+          options:
+            - text: Puedo levantar.
+            - text: Puede levantarme.
+            - text: Puedo me levantar.
+            - text: Puedo levantarme.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Hoy Luis no ___ jugar.” Which word is missing?
+          options:
+            - text: poder
+            - text: puede
+            - text: pode
+            - text: puedo
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: May I use the computer?
+          before: '¿Puedo '
+          after: ' la computadora?'
+          accept:
+            - text: usar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Can you cook tonight? (to a friend)
+          before: ¿
+          after: ' cocinar esta noche?'
+          accept:
+            - text: Puedes
+            - text: tú puedes
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We cannot find the ball. (use poder)
+          before: 'No '
+          after: ' encontrar la pelota.'
+          accept:
+            - text: podemos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My parents cannot travel this year.
+          before: 'Mis padres no '
+          after: ' viajar este año.'
+          accept:
+            - text: pueden
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I cannot sleep when it is hot.
+          before: 'No puedo '
+          after: ' cuando hace calor.'
+          accept:
+            - text: dormir
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: May I leave my backpack here?
+          answer:
+            text: ¿Puedo dejar mi mochila aquí?
+            tiles:
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: dejar
+                base: dejar
+                reading: dejar
+                item: es:word:dejar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: mochila
+                base: mochila
+                reading: mochila
+                item: es:word:mochila
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: dejo
+              base: dejar
+              reading: dejo
+              item: es:word:dejar
+            - surface: puede
+              base: poder
+              reading: puede
+              item: es:word:poder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Our team can win the game.
+          answer:
+            text: Nuestro equipo puede ganar el partido.
+            tiles:
+              - surface: nuestro
+                base: nuestro
+                reading: nuestro
+                item: es:word:nuestro
+              - surface: equipo
+                base: equipo
+                reading: equipo
+                item: es:word:equipo
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: ganar
+                base: ganar
+                reading: ganar
+                item: es:word:ganar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: partido
+                base: partido
+                reading: partido
+                item: es:word:partido
+          distractors:
+            - surface: gana
+              base: gana
+              reading: gana
+            - surface: pueden
+              base: poder
+              reading: pueden
+              item: es:word:poder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You cannot run in the gym. (to a friend)
+          answer:
+            text: No puedes correr en el gimnasio.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: puedes
+                base: poder
+                reading: puedes
+                item: es:word:poder
+              - surface: correr
+                base: correr
+                reading: correr
+                item: es:word:correr
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gimnasio
+                base: gimnasio
+                reading: gimnasio
+                item: es:word:gimnasio
+          distractors:
+            - surface: corres
+              base: correr
+              reading: corres
+              item: es:word:correr
+            - surface: puede
+              base: poder
+              reading: puede
+              item: es:word:poder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Can you answer the question? (polite)
+          answer:
+            text: ¿Puede contestar la pregunta?
+            tiles:
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: contestar
+                base: contestar
+                reading: contestar
+                item: es:word:contestar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: pregunta
+                base: pregunta
+                reading: pregunta
+                item: es:word:pregunta
+          distractors:
+            - surface: contesta
+              base: contestar
+              reading: contesta
+              item: es:word:contestar
+            - surface: puedes
+              base: poder
+              reading: puedes
+              item: es:word:poder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot go out tonight.
+          answer:
+            text: Esta noche no puedo salir.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: salir
+                base: salir
+                reading: salir
+                item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What time can we begin?
+          answer:
+            text: ¿A qué hora podemos empezar?
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: podemos
+                base: poder
+                reading: podemos
+                item: es:word:poder
+              - surface: empezar
+                base: empezar
+                reading: empezar
+                item: es:word:empezar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: May I sit next to Ana?
+          answer:
+            text: ¿Puedo sentarme al lado de Ana?
+            tiles:
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: sentarme
+                base: sentar
+                reading: sentarme
+                item: es:word:sentar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: lado
+                base: lado
+                reading: lado
+                item: es:word:lado
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Ana
+                base: Ana
+                reading: Ana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: When can you play? (to a friend)
+          answer:
+            text: ¿Cuándo puedes jugar?
+            tiles:
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: puedes
+                base: poder
+                reading: puedes
+                item: es:word:poder
+              - surface: jugar
+                base: jugar
+                reading: jugar
+                item: es:word:jugar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:a1:stem-ue:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:stem-ue:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My sister returns at seven.”?
+          options:
+            - text: Mi hermana vuelve a las siete.
+            - text: Mi hermana volve a las siete.
+            - text: Mi hermana vuelvo a las siete.
+            - text: Mi hermana vuelve en las siete.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Can I play with you? (to a group)”?
+          options:
+            - text: ¿Puedo juego con ustedes?
+            - text: ¿Puede jugar con ustedes?
+            - text: ¿Puedo a jugar con ustedes?
+            - text: ¿Puedo jugar con ustedes?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “El equipo de mi escuela casi siempre gana.” mean?
+          options:
+            - text: My school's team never wins.
+            - text: My school's team almost always loses.
+            - text: My school's team almost always wins.
+            - text: My school almost always has a team.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where do people swim?
+          options:
+            - text: en la pelota
+            - text: en el equipo
+            - text: en el partido
+            - text: en la piscina
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Nosotros ___ mucho.” (dormir) Which form is right?
+          options:
+            - text: dormimos
+            - text: duermimos
+            - text: dormemos
+            - text: duermen
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: How much do these balls cost?
+          before: '¿Cuánto '
+          after: ' estas pelotas?'
+          accept:
+            - text: cuestan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I cannot run very fast.
+          before: 'No '
+          after: ' correr muy rápido.'
+          accept:
+            - text: puedo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They want to play tennis.
+          before: 'Quieren '
+          after: ' tenis.'
+          accept:
+            - text: jugar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I almost never remember that number.
+          answer:
+            text: Casi nunca recuerdo ese número.
+            tiles:
+              - surface: casi
+                base: casi
+                reading: casi
+                item: es:word:casi
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: recuerdo
+                base: recordar
+                reading: recuerdo
+                item: es:word:recordar
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: número
+                base: número
+                reading: número
+                item: es:word:número
+          distractors:
+            - surface: recordo
+              base: recordo
+              reading: recordo
+            - surface: siempre
+              base: siempre
+              reading: siempre
+              item: es:word:siempre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We are going to play on Saturday.
+          answer:
+            text: Vamos a jugar el sábado.
+            tiles:
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: jugar
+                base: jugar
+                reading: jugar
+                item: es:word:jugar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sábado
+                base: sábado
+                reading: sábado
+                item: es:word:sábado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: querer
+              match: to want
+              item: es:word:querer
+            - term: preferir
+              match: to prefer
+              item: es:word:preferir
+            - term: pensar
+              match: to think
+              item: es:word:pensar
+            - term: sentir
+              match: to feel
+              item: es:word:sentir
+            - term: perder
+              match: to lose
+              item: es:word:perder
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comenzar
+              match: to begin
+              item: es:word:comenzar
+            - term: entender
+              match: to understand
+              item: es:word:entender
+            - term: problema
+              match: problem
+              item: es:word:problema
+            - term: solución
+              match: solution
+              item: es:word:solución
+            - term: decisión
+              match: decision
+              item: es:word:decisión
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: consejo
+              match: advice
+              item: es:word:consejo
+            - term: dificultad
+              match: difficulty
+              item: es:word:dificultad
+            - term: duda
+              match: doubt
+              item: es:word:duda
+            - term: razón
+              match: reason
+              item: es:word:razón
+            - term: importante
+              match: important
+              item: es:word:importante
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: necesario
+              match: necessary
+              item: es:word:necesario
+            - term: posible
+              match: possible
+              item: es:word:posible
+            - term: fácil
+              match: easy
+              item: es:word:fácil
+            - term: difícil
+              match: difficult
+              item: es:word:difícil
+            - term: mejor
+              match: better
+              item: es:word:mejor
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: peor
+              match: worse
+              item: es:word:peor
+            - term: despertar
+              match: to wake (someone) up
+              item: es:word:despertar
+            - term: levantar
+              match: to lift
+              item: es:word:levantar
+            - term: acostar
+              match: to put to bed
+              item: es:word:acostar
+            - term: dormir
+              match: to sleep
+              item: es:word:dormir

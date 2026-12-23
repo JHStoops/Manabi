@@ -1,0 +1,1454 @@
+# A1 unit 22. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:weather
+section: es-en:a1-2
+title: The weather
+status: published
+lessons:
+  - key: es-en:a1:weather:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:tiempo
+      - es:word:sol
+      - es:word:calor
+      - es:word:frío
+      - es:word:lluvia
+      - es:word:viento
+      - es:word:nieve
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gustar
+              match: to be pleasing
+              item: es:word:gustar
+            - term: música
+              match: music
+              item: es:word:música
+            - term: película
+              match: movie
+              item: es:word:película
+            - term: deporte
+              match: sport
+              item: es:word:deporte
+            - term: fútbol
+              match: soccer
+              item: es:word:fútbol
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: le
+              match: to him
+              item: es:word:le
+            - term: nos
+              match: us
+              item: es:word:nos
+            - term: nada
+              match: nothing
+              item: es:word:nada
+            - term: chocolate
+              match: chocolate
+              item: es:word:chocolate
+            - term: helado
+              match: ice cream
+              item: es:word:helado
+  - key: es-en:a1:weather:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:primavera
+      - es:word:verano
+      - es:word:otoño
+      - es:word:invierno
+      - es:word:llover
+      - es:word:cielo
+      - es:word:nublado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: baile
+              match: dance
+              item: es:word:baile
+            - term: bailar
+              match: to dance
+              item: es:word:bailar
+            - term: cantar
+              match: to sing
+              item: es:word:cantar
+            - term: canción
+              match: song
+              item: es:word:canción
+            - term: cine
+              match: movie theater
+              item: es:word:cine
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dulce
+              match: sweet
+              item: es:word:dulce
+            - term: aburrido
+              match: boring
+              item: es:word:aburrido
+            - term: divertido
+              match: entertaining
+              item: es:word:divertido
+            - term: gustar
+              match: to be pleasing
+              item: es:word:gustar
+            - term: música
+              match: music
+              item: es:word:música
+  - key: es-en:a1:weather:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:clima
+      - es:word:temperatura
+      - es:word:caliente
+      - es:word:fresco
+      - es:word:seco
+      - es:word:fuerte
+      - es:word:suave
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arte
+              match: art
+              item: es:word:arte
+            - term: figura
+              match: figure
+              item: es:word:figura
+            - term: cuadro
+              match: painting
+              item: es:word:cuadro
+            - term: tenis
+              match: tennis
+              item: es:word:tenis
+            - term: tele
+              match: television
+              item: es:word:tele
+  - key: es-en:a1:weather:weather-hace
+    type: grammar
+    title: 'Hace calor: talking about the weather'
+    status: published
+    items:
+      - es:grammar:weather-hace
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is hot.”?
+          options:
+            - text: Hace calor.
+            - text: Es calor.
+            - text: Hacen calor.
+            - text: Tiene calor.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cold in winter.”?
+          options:
+            - text: En invierno hace frío.
+            - text: En invierno hacen frío.
+            - text: En invierno son frío.
+            - text: En invierno tiene frío.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is raining.”?
+          options:
+            - text: Hace llueve.
+            - text: Llueve.
+            - text: Es llover.
+            - text: Está lluvia.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cloudy today.”?
+          options:
+            - text: Hoy hace nublado.
+            - text: Hoy está nublado.
+            - text: Hoy tiene nublado.
+            - text: Hoy es nublado.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Qué tiempo hace en tu ciudad?” mean?
+          options:
+            - text: What time is it in your city?
+            - text: What is the weather like in your city?
+            - text: What do you do in your city?
+            - text: Is it hot in your city?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Hoy no hace viento.” mean?
+          options:
+            - text: It is not raining today.
+            - text: It is not windy today.
+            - text: It is very windy today.
+            - text: It is not cold today.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “En otoño llueve aquí.” mean?
+          options:
+            - text: It is hot here in the fall.
+            - text: It snows here in the winter.
+            - text: It rains here in the fall.
+            - text: It rains here in the spring.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “En verano ___ sol.” Which word is missing?
+          options:
+            - text: es
+            - text: hace
+            - text: tiene
+            - text: son
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El cielo ___ nublado.” Which word is missing?
+          options:
+            - text: hace
+            - text: tiene
+            - text: hay
+            - text: está
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is about a person, not the weather?
+          options:
+            - text: Hace frío.
+            - text: Tengo frío.
+            - text: Hace fresco.
+            - text: Está nublado.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is sunny today.
+          before: 'Hoy '
+          after: ' sol.'
+          accept:
+            - text: hace
+            - text: hay
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is very windy. (a lot of wind)
+          before: ''
+          after: ' mucho viento.'
+          accept:
+            - text: Hace
+            - text: Hay
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It rains in spring.
+          before: 'En primavera '
+          after: .
+          accept:
+            - text: llueve
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is cloudy.
+          before: ''
+          after: ' nublado.'
+          accept:
+            - text: Está
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is cold at night.
+          before: 'En la noche '
+          after: ' frío.'
+          accept:
+            - text: hace
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is the weather like today?
+          before: '¿Qué '
+          after: ' hace hoy?'
+          accept:
+            - text: tiempo
+            - text: clima
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is hot in Cuba in summer.
+          answer:
+            text: En Cuba hace calor en verano.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: Cuba
+                base: Cuba
+                reading: Cuba
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: calor
+                base: calor
+                reading: calor
+                item: es:word:calor
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: verano
+                base: verano
+                reading: verano
+                item: es:word:verano
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 5
+              - 2
+              - 3
+              - 4
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 5
+              - 4
+              - 1
+            - - 0
+              - 5
+              - 4
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is not cold in this room.
+          answer:
+            text: No hace frío en este cuarto.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: cuarto
+                base: cuarto
+                reading: cuarto
+                item: es:word:cuarto
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When it rains, I read at home.
+          answer:
+            text: Cuando llueve, leo en casa.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: leo
+                base: leer
+                reading: leo
+                item: es:word:leer
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          distractors:
+            - surface: lluvia
+              base: lluvia
+              reading: lluvia
+              item: es:word:lluvia
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: It is cool today, but it is sunny.
+          answer:
+            text: Hoy hace fresco, pero hace sol.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: fresco
+                base: fresco
+                reading: fresco
+                item: es:word:fresco
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 5
+              - 3
+              - 4
+              - 2
+            - - 1
+              - 5
+              - 0
+              - 3
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is cloudy and it is windy.
+          answer:
+            text: Está nublado y hace viento.
+            tiles:
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: nublado
+                base: nublado
+                reading: nublado
+                item: es:word:nublado
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: viento
+                base: viento
+                reading: viento
+                item: es:word:viento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It almost never rains here.
+          answer:
+            text: Aquí casi nunca llueve.
+            tiles:
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+              - surface: casi
+                base: casi
+                reading: casi
+                item: es:word:casi
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Is it raining in your city? (to a friend)
+          answer:
+            text: ¿Llueve en tu ciudad?
+            tiles:
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+          distractors:
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+            - surface: lluvia
+              base: lluvia
+              reading: lluvia
+              item: es:word:lluvia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: es-en:a1:weather:muy-mucho
+    type: grammar
+    title: Muy or mucho?
+    status: published
+    items:
+      - es:grammar:muy-mucho
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is very hot. (the weather)”?
+          options:
+            - text: Hace muy calor.
+            - text: Es muy calor.
+            - text: Hace mucha calores.
+            - text: Hace mucho calor.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The coffee is very hot.”?
+          options:
+            - text: El café está muy caliente.
+            - text: El café está mucho caliente.
+            - text: El café hace mucho calor.
+            - text: El café está mucho calor.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It rains a lot.”?
+          options:
+            - text: Llueve muy.
+            - text: Llueve mucha.
+            - text: Llueve mucho.
+            - text: Muy llueve.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There are many flowers in spring.”?
+          options:
+            - text: En primavera hay muy flores.
+            - text: En primavera hay muchos flores.
+            - text: En primavera hay mucho flores.
+            - text: En primavera hay muchas flores.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Hoy hace mucho viento.” mean?
+          options:
+            - text: It is a little windy today.
+            - text: It is very windy today.
+            - text: It is never windy.
+            - text: It is very cold today.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi hermana canta muy bien.” mean?
+          options:
+            - text: My sister sings very well.
+            - text: My sister sings a lot.
+            - text: My sister likes singing.
+            - text: My sister does not sing well.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Este año hay mucha nieve.” mean?
+          options:
+            - text: There is a lot of snow this year.
+            - text: There is little snow this year.
+            - text: There is a lot of rain this year.
+            - text: The snow is very pretty this year.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El clima es ___ seco.” Which word is missing?
+          options:
+            - text: mucho
+            - text: muy
+            - text: mucha
+            - text: muchos
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Hay ___ días de lluvia.” Which word is missing?
+          options:
+            - text: muy
+            - text: muchas
+            - text: mucho
+            - text: muchos
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say “very much”?
+          options:
+            - text: muy mucho
+            - text: mucho
+            - text: muy
+            - text: mucho muy
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is very cold in winter.
+          before: 'En invierno hace '
+          after: ' frío.'
+          accept:
+            - text: mucho
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The water is very cold.
+          before: 'El agua está '
+          after: ' fría.'
+          accept:
+            - text: muy
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I work a lot.
+          before: 'Trabajo '
+          after: .
+          accept:
+            - text: mucho
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is a lot of rain in April.
+          before: 'En abril hay '
+          after: ' lluvia.'
+          accept:
+            - text: mucha
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The wind is very strong.
+          before: 'El viento es '
+          after: ' fuerte.'
+          accept:
+            - text: muy
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have many friends.
+          before: 'Tengo '
+          after: ' amigos.'
+          accept:
+            - text: muchos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like snow a lot.
+          answer:
+            text: Me gusta mucho la nieve.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: nieve
+                base: nieve
+                reading: nieve
+                item: es:word:nieve
+          distractors:
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+            - surface: gustan
+              base: gustar
+              reading: gustan
+              item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The temperature is very low.
+          answer:
+            text: La temperatura es muy baja.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: temperatura
+                base: temperatura
+                reading: temperatura
+                item: es:word:temperatura
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: baja
+                base: bajo
+                reading: baja
+                item: es:word:bajo
+          distractors:
+            - surface: mucho
+              base: mucho
+              reading: mucho
+              item: es:word:mucho
+            - surface: mucha
+              base: mucho
+              reading: mucha
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In my country it is very sunny.
+          answer:
+            text: En mi país hace mucho sol.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+          distractors:
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My parents arrive very late.
+          answer:
+            text: Mis padres llegan muy tarde.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: llegan
+                base: llegar
+                reading: llegan
+                item: es:word:llegar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          distractors:
+            - surface: mucho
+              base: mucho
+              reading: mucho
+              item: es:word:mucho
+            - surface: mucha
+              base: mucho
+              reading: mucha
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The sky is very dark today.
+          answer:
+            text: El cielo está muy oscuro hoy.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cielo
+                base: cielo
+                reading: cielo
+                item: es:word:cielo
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: oscuro
+                base: oscuro
+                reading: oscuro
+                item: es:word:oscuro
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 5
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+            - - 5
+              - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There are many people in the park.
+          answer:
+            text: Hay mucha gente en el parque.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: mucha
+                base: mucho
+                reading: mucha
+                item: es:word:mucho
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: This summer it rains a lot.
+          answer:
+            text: Este verano llueve mucho.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: verano
+                base: verano
+                reading: verano
+                item: es:word:verano
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:a1:weather:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:weather:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is very cold in January.”?
+          options:
+            - text: En enero hace mucho frío.
+            - text: En enero hace muy frío.
+            - text: En enero es mucho frío.
+            - text: En enero está mucho frío.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What is the weather like in winter?”?
+          options:
+            - text: ¿Qué hora hace en invierno?
+            - text: ¿Cómo hace invierno?
+            - text: ¿Qué tiempo es en invierno?
+            - text: ¿Qué tiempo hace en invierno?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “En mi ciudad no llueve mucho.” mean?
+          options:
+            - text: It rains a lot in my city.
+            - text: It does not rain much in my city.
+            - text: It never rains in my city.
+            - text: It is not very hot in my city.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one falls from the sky and is white?
+          options:
+            - text: la lluvia
+            - text: la nieve
+            - text: el sol
+            - text: el calor
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The sky is cloudy.
+          before: 'El cielo '
+          after: ' nublado.'
+          accept:
+            - text: está
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When it rains, I do not work.
+          before: 'Cuando '
+          after: ', no trabajo.'
+          accept:
+            - text: llueve
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like the climate of this city.
+          answer:
+            text: Me gusta el clima de esta ciudad.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: clima
+                base: clima
+                reading: clima
+                item: es:word:clima
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+          distractors:
+            - surface: gustan
+              base: gustar
+              reading: gustan
+              item: es:word:gustar
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is sunny and the sky is blue.
+          answer:
+            text: Hace sol y el cielo está azul.
+            tiles:
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cielo
+                base: cielo
+                reading: cielo
+                item: es:word:cielo
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: azul
+                base: azul
+                reading: azul
+                item: es:word:azul
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enero
+              match: January
+              item: es:word:enero
+            - term: febrero
+              match: February
+              item: es:word:febrero
+            - term: marzo
+              match: March
+              item: es:word:marzo
+            - term: abril
+              match: April
+              item: es:word:abril
+            - term: mayo
+              match: May
+              item: es:word:mayo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: junio
+              match: June
+              item: es:word:junio
+            - term: julio
+              match: July
+              item: es:word:julio
+            - term: agosto
+              match: August
+              item: es:word:agosto
+            - term: septiembre
+              match: September
+              item: es:word:septiembre
+            - term: octubre
+              match: October
+              item: es:word:octubre
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: noviembre
+              match: November
+              item: es:word:noviembre
+            - term: diciembre
+              match: December
+              item: es:word:diciembre
+            - term: cuándo
+              match: when
+              item: es:word:cuándo
+            - term: cumpleaños
+              match: birthday
+              item: es:word:cumpleaños
+            - term: veintiuno
+              match: twenty-one
+              item: es:word:veintiuno
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: veintidós
+              match: twenty-two
+              item: es:word:veintidós
+            - term: veintitrés
+              match: twenty-three
+              item: es:word:veintitrés
+            - term: veinticuatro
+              match: twenty-four
+              item: es:word:veinticuatro
+            - term: veinticinco
+              match: twenty-five
+              item: es:word:veinticinco
+            - term: veintiséis
+              match: twenty-six
+              item: es:word:veintiséis
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: veintisiete
+              match: twenty-seven
+              item: es:word:veintisiete
+            - term: veintiocho
+              match: twenty-eight
+              item: es:word:veintiocho
+            - term: veintinueve
+              match: twenty-nine
+              item: es:word:veintinueve
+            - term: fiesta
+              match: party
+              item: es:word:fiesta
+            - term: cuando
+              match: when
+              item: es:word:cuando
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: regalo
+              match: gift
+              item: es:word:regalo
+            - term: invitado
+              match: guest
+              item: es:word:invitado
+            - term: invitar
+              match: to invite
+              item: es:word:invitar
+            - term: vacaciones
+              match: vacation
+              item: es:word:vacaciones
+            - term: época
+              match: era
+              item: es:word:época
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: siglo
+              match: century
+              item: es:word:siglo
+            - term: día
+              match: day
+              item: es:word:día
+            - term: semana
+              match: week
+              item: es:word:semana
+            - term: lunes
+              match: Monday
+              item: es:word:lunes
+            - term: martes
+              match: Tuesday
+              item: es:word:martes

@@ -59,6 +59,19 @@ describe('cards', () => {
       'el estudiante, la estudiante',
     ]);
     const luz = word('luz', 'noun', 'light', { gender: 'f', plural: 'luces' });
+    const senses = [
+      ['to open', 'to unlock', 'to start', 'to turn on'],
+      ['to begin', 'to clear', 'x'],
+      ['y'],
+    ];
+    const abrir = word('abrir', 'verb', 'to open');
+    const data = {
+      ...(abrir.data as object),
+      senses: senses.map((meanings) => ({ partsOfSpeech: ['verb'], meanings })),
+    };
+    expect(card({ ...abrir, data })[2]).toBe('to open, to unlock, to start; to begin, to clear');
+    const one = { ...data, senses: data.senses.slice(0, 1) };
+    expect(card({ ...abrir, data: one })[2]).toBe('to open, to unlock, to start, to turn on');
     expect(card(luz)[1]).toBe('las luces');
     const trips = word('vacaciones', 'noun', 'vacation', { gender: 'f', pluralOnly: true });
     expect(card(trips)[0]).toBe('las vacaciones');

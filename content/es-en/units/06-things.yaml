@@ -1,0 +1,1265 @@
+# A1 unit 6. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:things
+section: es-en:a1-1
+title: What is it?
+status: published
+lessons:
+  - key: es-en:a1:things:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:cosa
+      - es:word:este
+      - es:word:ese
+      - es:word:libro
+      - es:word:mesa
+      - es:word:silla
+      - es:word:bolsa
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+            - term: no
+              match: no
+              item: es:word:no
+            - term: gracias
+              match: thank you
+              item: es:word:gracias
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buenas tardes
+              match: good afternoon
+              item: es:word:buenas_tardes
+            - term: buenas noches
+              match: good night
+              item: es:word:buenas_noches
+            - term: hasta luego
+              match: see you later
+              item: es:word:hasta_luego
+            - term: por favor
+              match: please
+              item: es:word:por_favor
+            - term: de nada
+              match: you're welcome
+              item: es:word:de_nada
+  - key: es-en:a1:things:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:papel
+      - es:word:foto
+      - es:word:mochila
+      - es:word:llave
+      - es:word:computadora
+      - es:word:teléfono
+      - es:word:lentes
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: yo
+              match: I
+              item: es:word:yo
+            - term: tú
+              match: you
+              item: es:word:tú
+            - term: ser
+              match: to be
+              item: es:word:ser
+            - term: estudiante
+              match: student
+              item: es:word:estudiante
+            - term: profesor
+              match: teacher
+              item: es:word:profesor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muy
+              match: very
+              item: es:word:muy
+            - term: bueno
+              match: good
+              item: es:word:bueno
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+  - key: es-en:a1:things:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:nuevo
+      - es:word:grande
+      - es:word:pequeño
+      - es:word:útil
+      - es:word:moderno
+      - es:word:antiguo
+      - es:word:caro
+      - es:word:barato
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: usted
+              match: you
+              item: es:word:usted
+            - term: amigo
+              match: friend
+              item: es:word:amigo
+            - term: señor
+              match: Mr.
+              item: es:word:señor
+            - term: y
+              match: and
+              item: es:word:y
+            - term: buenos días
+              match: good morning
+              item: es:word:buenos_días
+  - key: es-en:a1:things:adjective-agreement
+    type: grammar
+    title: Adjectives follow their noun
+    status: published
+    items:
+      - es:grammar:adjective-agreement
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the small table”?
+          options:
+            - text: la mesa pequeña
+            - text: la mesa pequeño
+            - text: la pequeño mesa
+            - text: el mesa pequeño
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The books are cheap.”?
+          options:
+            - text: Los libros son barato.
+            - text: Los libros es baratos.
+            - text: Los libros son baratas.
+            - text: Los libros son baratos.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “a new phone”?
+          options:
+            - text: un teléfono nueva
+            - text: una teléfono nueva
+            - text: un teléfonos nuevo
+            - text: un teléfono nuevo
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The chairs are big.”?
+          options:
+            - text: Las sillas son grandas.
+            - text: Las sillas son grandes.
+            - text: Las sillas son grande.
+            - text: Los sillas son grandes.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “The keys are small.”?
+          options:
+            - text: Las llaves son pequeñas.
+            - text: Las llaves son pequeños.
+            - text: Las llaves es pequeña.
+            - text: Los llaves son pequeños.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Una computadora vieja.” mean?
+          options:
+            - text: A new computer.
+            - text: The old computer.
+            - text: An old computer.
+            - text: Two old computers.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Tus lentes son muy modernos.” mean?
+          options:
+            - text: Your glasses are very modern.
+            - text: Your glasses are very expensive.
+            - text: Your phone is very modern.
+            - text: My glasses are very modern.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El libro es nuevo.” And “la foto…”?
+          options:
+            - text: es nuevo
+            - text: es nueva
+            - text: son nuevas
+            - text: son nuevos
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which adjective is the same for “un libro” and “una mesa”?
+          options:
+            - text: útil
+            - text: nuevo
+            - text: caro
+            - text: antiguo
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where does the adjective usually go?
+          options:
+            - text: before the noun
+            - text: before the article
+            - text: after the noun
+            - text: at the start of the sentence
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The backpack is new.
+          before: 'La mochila es '
+          after: .
+          accept:
+            - text: nueva
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The phones are expensive.
+          before: 'Los teléfonos son '
+          after: .
+          accept:
+            - text: caros
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is an old photo.
+          before: 'Es una foto '
+          after: .
+          accept:
+            - text: antigua
+            - text: vieja
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are useful things.
+          before: 'Son cosas '
+          after: .
+          accept:
+            - text: útiles
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is a modern city.
+          before: 'Es una ciudad '
+          after: .
+          accept:
+            - text: moderna
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: feminine
+          word: caro
+          accept:
+            - text: cara
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: plural
+          word: grande
+          accept:
+            - text: grandes
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: plural
+          word: útil
+          accept:
+            - text: útiles
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bag is very expensive.
+          answer:
+            text: La bolsa es muy cara.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: bolsa
+                base: bolsa
+                reading: bolsa
+                item: es:word:bolsa
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: cara
+                base: caro
+                reading: cara
+                item: es:word:caro
+          distractors:
+            - surface: caro
+              base: caro
+              reading: caro
+              item: es:word:caro
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My computer is small, but useful.
+          answer:
+            text: Mi computadora es pequeña, pero útil.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: computadora
+                base: computadora
+                reading: computadora
+                item: es:word:computadora
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: pequeña
+                base: pequeño
+                reading: pequeña
+                item: es:word:pequeño
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: útil
+                base: útil
+                reading: útil
+                item: es:word:útil
+          distractors:
+            - surface: pequeño
+              base: pequeño
+              reading: pequeño
+              item: es:word:pequeño
+            - surface: útiles
+              base: útil
+              reading: útiles
+              item: es:word:útil
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are cheap glasses.
+          answer:
+            text: Son lentes baratos.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: lentes
+                base: lentes
+                reading: lentes
+                item: es:word:lentes
+              - surface: baratos
+                base: barato
+                reading: baratos
+                item: es:word:barato
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: barata
+              base: barato
+              reading: barata
+              item: es:word:barato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The chair is old and the table is new.
+          answer:
+            text: La silla es vieja y la mesa es nueva.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: silla
+                base: silla
+                reading: silla
+                item: es:word:silla
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: vieja
+                base: viejo
+                reading: vieja
+                item: es:word:viejo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+          distractors:
+            - surface: viejo
+              base: viejo
+              reading: viejo
+              item: es:word:viejo
+            - surface: nuevo
+              base: nuevo
+              reading: nuevo
+              item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 6
+              - 2
+              - 8
+              - 4
+              - 5
+              - 1
+              - 7
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a very old book.
+          answer:
+            text: Es un libro muy antiguo.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: antiguo
+                base: antiguo
+                reading: antiguo
+                item: es:word:antiguo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:things:este-ese
+    type: grammar
+    title: this and that
+    status: published
+    items:
+      - es:grammar:este-ese
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “this book”?
+          options:
+            - text: esta libro
+            - text: este libro
+            - text: ese libro
+            - text: esto libro
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “that table”?
+          options:
+            - text: ese mesa
+            - text: esta mesa
+            - text: esa mesa
+            - text: eso mesa
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “these keys”?
+          options:
+            - text: estas llaves
+            - text: estos llaves
+            - text: esas llaves
+            - text: esta llaves
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Those boys are my cousins.”?
+          options:
+            - text: Estos niños son mis primos.
+            - text: Ese niño es mi primo.
+            - text: Esos niños son mis primos.
+            - text: Esas niños son mis primos.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my mother.”?
+          options:
+            - text: Esta es mi madre.
+            - text: Este es mi madre.
+            - text: Esa mi madre.
+            - text: Estas es mi madre.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ese hombre es mi tío.” mean?
+          options:
+            - text: That man is my uncle.
+            - text: This man is my uncle.
+            - text: Those men are my uncles.
+            - text: Who is that man?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Estos lentes son caros.” mean?
+          options:
+            - text: These glasses are expensive.
+            - text: Those glasses are expensive.
+            - text: These glasses are cheap.
+            - text: This phone is expensive.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: The phone is in your hand. What do you call it?
+          options:
+            - text: ese teléfono
+            - text: esta teléfono
+            - text: este teléfono
+            - text: esos teléfonos
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You introduce your two brothers.
+          options:
+            - text: Este son mis hermanos.
+            - text: Estas son mis hermanos.
+            - text: Esos es mis hermanos.
+            - text: Estos son mis hermanos.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ sillas” (those chairs). Which word is missing?
+          options:
+            - text: Esos
+            - text: Estas
+            - text: Esa
+            - text: Esas
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This table is small.
+          before: ''
+          after: ' mesa es pequeña.'
+          accept:
+            - text: Esta
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That boy is very tall.
+          before: ''
+          after: ' niño es muy alto.'
+          accept:
+            - text: Ese
+            - text: Aquel
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: These books are useful.
+          before: ''
+          after: ' libros son útiles.'
+          accept:
+            - text: Estos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Those photos are old.
+          before: ''
+          after: ' fotos son antiguas.'
+          accept:
+            - text: Esas
+            - text: Aquellas
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This is my husband.
+          before: ''
+          after: ' es mi marido.'
+          accept:
+            - text: Este
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: That backpack is cheap.
+          answer:
+            text: Esa mochila es barata.
+            tiles:
+              - surface: esa
+                base: ese
+                reading: esa
+                item: es:word:ese
+              - surface: mochila
+                base: mochila
+                reading: mochila
+                item: es:word:mochila
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: barata
+                base: barato
+                reading: barata
+                item: es:word:barato
+          distractors:
+            - surface: ese
+              base: ese
+              reading: ese
+              item: es:word:ese
+            - surface: barato
+              base: barato
+              reading: barato
+              item: es:word:barato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is my family.
+          answer:
+            text: Esta es mi familia.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: familia
+                base: familia
+                reading: familia
+                item: es:word:familia
+          distractors:
+            - surface: este
+              base: este
+              reading: este
+              item: es:word:este
+            - surface: mis
+              base: mi
+              reading: mis
+              item: es:word:mi
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: These chairs are very modern.
+          answer:
+            text: Estas sillas son muy modernas.
+            tiles:
+              - surface: estas
+                base: este
+                reading: estas
+                item: es:word:este
+              - surface: sillas
+                base: silla
+                reading: sillas
+                item: es:word:silla
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: modernas
+                base: moderno
+                reading: modernas
+                item: es:word:moderno
+          distractors:
+            - surface: estos
+              base: este
+              reading: estos
+              item: es:word:este
+            - surface: modernos
+              base: moderno
+              reading: modernos
+              item: es:word:moderno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Who are those people?
+          answer:
+            text: ¿Quiénes son esas personas?
+            tiles:
+              - surface: quiénes
+                base: quién
+                reading: quiénes
+                item: es:word:quién
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: esas
+                base: ese
+                reading: esas
+                item: es:word:ese
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+          distractors:
+            - surface: esos
+              base: ese
+              reading: esos
+              item: es:word:ese
+            - surface: quién
+              base: quién
+              reading: quién
+              item: es:word:quién
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: This is not my paper.
+          answer:
+            text: Este no es mi papel.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: papel
+                base: papel
+                reading: papel
+                item: es:word:papel
+          distractors:
+            - surface: esta
+              base: este
+              reading: esta
+              item: es:word:este
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: That woman is Pablo's grandmother.
+          answer:
+            text: Esa mujer es la abuela de Pablo.
+            tiles:
+              - surface: esa
+                base: ese
+                reading: esa
+                item: es:word:ese
+              - surface: mujer
+                base: mujer
+                reading: mujer
+                item: es:word:mujer
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+          distractors:
+            - surface: ese
+              base: ese
+              reading: ese
+              item: es:word:ese
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This phone is new, but that phone is old.
+          answer:
+            text: Este teléfono es nuevo, pero ese teléfono es viejo.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nuevo
+                base: nuevo
+                reading: nuevo
+                item: es:word:nuevo
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: viejo
+                base: viejo
+                reading: viejo
+                item: es:word:viejo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: These are my keys.
+          answer:
+            text: Estas son mis llaves.
+            tiles:
+              - surface: estas
+                base: este
+                reading: estas
+                item: es:word:este
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: llaves
+                base: llave
+                reading: llaves
+                item: es:word:llave
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+  - key: es-en:a1:things:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What is this thing? It is a computer.”?
+          options:
+            - text: ¿Qué es este cosa? Es una computadora.
+            - text: ¿Qué es esta cosa? Es una computadora.
+            - text: ¿Qué es esta cosa? Es un computadora.
+            - text: ¿Quién es esta cosa? Es una computadora.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The table and the chair are new.”?
+          options:
+            - text: La mesa y la silla son nuevas.
+            - text: La mesa y la silla es nueva.
+            - text: La mesa y la silla son nuevos.
+            - text: La mesa y la silla son nueva.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Es una cosa muy útil.” mean?
+          options:
+            - text: It is a very useful thing.
+            - text: It is a very expensive thing.
+            - text: It is a very small thing.
+            - text: They are very useful things.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Caro” is the opposite of…
+          options:
+            - text: grande
+            - text: antiguo
+            - text: nuevo
+            - text: barato
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Nuevo” is the opposite of…
+          options:
+            - text: pequeño
+            - text: viejo
+            - text: caro
+            - text: útil
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: That bag is small.
+          before: ''
+          after: ' bolsa es pequeña.'
+          accept:
+            - text: Esa
+            - text: Aquella
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: These are my glasses.
+          before: ''
+          after: ' son mis lentes.'
+          accept:
+            - text: Estos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are Ana's keys.
+          before: 'Son las '
+          after: ' de Ana.'
+          accept:
+            - text: llaves
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This photo is very pretty.
+          answer:
+            text: Esta foto es muy bonita.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: foto
+                base: foto
+                reading: foto
+                item: es:word:foto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bonita
+                base: bonito
+                reading: bonita
+                item: es:word:bonito
+          distractors:
+            - surface: este
+              base: este
+              reading: este
+              item: es:word:este
+            - surface: bonito
+              base: bonito
+              reading: bonito
+              item: es:word:bonito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandfather's phone is very old.
+          answer:
+            text: El teléfono de mi abuelo es muy antiguo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: antiguo
+                base: antiguo
+                reading: antiguo
+                item: es:word:antiguo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: familia
+              match: family
+              item: es:word:familia
+            - term: padre
+              match: father
+              item: es:word:padre
+            - term: madre
+              match: mother
+              item: es:word:madre
+            - term: papá
+              match: dad
+              item: es:word:papá
+            - term: mamá
+              match: mom
+              item: es:word:mamá
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hijo
+              match: son
+              item: es:word:hijo
+            - term: hermano
+              match: brother
+              item: es:word:hermano
+            - term: nuestro
+              match: our
+              item: es:word:nuestro
+            - term: abuelo
+              match: grandfather
+              item: es:word:abuelo
+            - term: primo
+              match: cousin
+              item: es:word:primo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prima
+              match: cousin
+              item: es:word:prima
+            - term: tío
+              match: uncle
+              item: es:word:tío
+            - term: marido
+              match: husband
+              item: es:word:marido
+            - term: casado
+              match: married
+              item: es:word:casado
+            - term: soltero
+              match: single
+              item: es:word:soltero
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: novio
+              match: boyfriend
+              item: es:word:novio
+            - term: sobrino
+              match: nephew
+              item: es:word:sobrino
+            - term: nieto
+              match: grandson
+              item: es:word:nieto
+            - term: pareja
+              match: couple
+              item: es:word:pareja
+            - term: hombre
+              match: man
+              item: es:word:hombre

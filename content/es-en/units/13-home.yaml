@@ -1,0 +1,1494 @@
+# A1 unit 13. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:home
+section: es-en:a1-1
+title: My home
+status: published
+lessons:
+  - key: es-en:a1:home:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:casa
+      - es:word:apartamento
+      - es:word:cocina
+      - es:word:baño
+      - es:word:sala
+      - es:word:habitación
+      - es:word:cuarto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tener
+              match: to have
+              item: es:word:tener
+            - term: año
+              match: year
+              item: es:word:año
+            - term: edad
+              match: age
+              item: es:word:edad
+            - term: mayor
+              match: older
+              item: es:word:mayor
+            - term: menos
+              match: less
+              item: es:word:menos
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: animal
+              match: animal
+              item: es:word:animal
+            - term: pájaro
+              match: bird
+              item: es:word:pájaro
+            - term: caballo
+              match: horse
+              item: es:word:caballo
+            - term: vida
+              match: life
+              item: es:word:vida
+            - term: tener
+              match: to have
+              item: es:word:tener
+  - key: es-en:a1:home:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:puerta
+      - es:word:ventana
+      - es:word:cama
+      - es:word:espejo
+      - es:word:mueble
+      - es:word:pared
+      - es:word:suelo
+      - es:word:jardín
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: más
+              match: more
+              item: es:word:más
+            - term: treinta
+              match: thirty
+              item: es:word:treinta
+            - term: cuarenta
+              match: forty
+              item: es:word:cuarenta
+            - term: cincuenta
+              match: fifty
+              item: es:word:cincuenta
+            - term: sesenta
+              match: sixty
+              item: es:word:sesenta
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ave
+              match: bird
+              item: es:word:ave
+            - term: tener
+              match: to have
+              item: es:word:tener
+            - term: año
+              match: year
+              item: es:word:año
+            - term: edad
+              match: age
+              item: es:word:edad
+            - term: mayor
+              match: older
+              item: es:word:mayor
+  - key: es-en:a1:home:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:haber
+      - es:word:tocar
+      - es:word:planta
+      - es:word:cómodo
+      - es:word:tranquilo
+      - es:word:luz
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: setenta
+              match: seventy
+              item: es:word:setenta
+            - term: ochenta
+              match: eighty
+              item: es:word:ochenta
+            - term: noventa
+              match: ninety
+              item: es:word:noventa
+            - term: cien
+              match: one hundred
+              item: es:word:cien
+            - term: perro
+              match: dog
+              item: es:word:perro
+  - key: es-en:a1:home:hay
+    type: grammar
+    title: 'There is, there are: hay'
+    status: published
+    items:
+      - es:grammar:hay
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a mirror in the bathroom.”?
+          options:
+            - text: Hay un espejo en el baño.
+            - text: Es un espejo en el baño.
+            - text: Hay el espejo en el baño.
+            - text: Tiene un espejo en el baño.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There are two windows.”?
+          options:
+            - text: Hayan dos ventanas.
+            - text: Son hay dos ventanas.
+            - text: Hay dos ventana.
+            - text: Hay dos ventanas.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Is there a garden?”?
+          options:
+            - text: ¿Hay jardín?
+            - text: ¿Es jardín?
+            - text: ¿Hay el jardín?
+            - text: ¿Son jardín?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There are no chairs in the kitchen.”?
+          options:
+            - text: Hay no sillas en la cocina.
+            - text: No son sillas en la cocina.
+            - text: No hay sillas en la cocina.
+            - text: No hay las sillas en la cocina.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Cuántas camas hay en tu cuarto?” mean?
+          options:
+            - text: Is there a bed in your room?
+            - text: How many rooms do you have?
+            - text: How many beds are there in your room?
+            - text: Whose bed is in your room?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Hay mucha luz en la sala.” mean?
+          options:
+            - text: The living room is very big.
+            - text: There is a lot of light in the living room.
+            - text: There are many living rooms.
+            - text: The light is in the living room.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No hay muebles.” mean?
+          options:
+            - text: It is not my furniture.
+            - text: There is no furniture.
+            - text: There is new furniture.
+            - text: I do not have a house.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Hay” can be followed by…
+          options:
+            - text: la planta
+            - text: una planta
+            - text: mi planta
+            - text: esa planta
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes in “___ muchas cosas” (there are many things)?
+          options:
+            - text: Hayn
+            - text: Hay
+            - text: Hayan
+            - text: Son
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “En la pared ___ un espejo.” Which word is missing?
+          options:
+            - text: hay
+            - text: es
+            - text: tiene
+            - text: son
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a plant in the living room.
+          before: ''
+          after: ' una planta en la sala.'
+          accept:
+            - text: Hay
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There are three doors.
+          before: ''
+          after: ' tres puertas.'
+          accept:
+            - text: Hay
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is no bed in this room.
+          before: ''
+          after: ' cama en este cuarto.'
+          accept:
+            - text: No hay
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: How many people are there in the apartment?
+          before: '¿Cuántas personas '
+          after: ' en el apartamento?'
+          accept:
+            - text: hay
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Is there a bathroom?
+          before: '¿Hay '
+          after: ' baño?'
+          accept:
+            - text: un
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a big mirror on the wall.
+          answer:
+            text: Hay un espejo grande en la pared.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: espejo
+                base: espejo
+                reading: espejo
+                item: es:word:espejo
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: pared
+                base: pared
+                reading: pared
+                item: es:word:pared
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In the apartment there are two bedrooms.
+          answer:
+            text: En el apartamento hay dos habitaciones.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: apartamento
+                base: apartamento
+                reading: apartamento
+                item: es:word:apartamento
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: habitaciones
+                base: habitación
+                reading: habitaciones
+                item: es:word:habitación
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Are there plants in the garden?
+          answer:
+            text: ¿Hay plantas en el jardín?
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: plantas
+                base: planta
+                reading: plantas
+                item: es:word:planta
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jardín
+                base: jardín
+                reading: jardín
+                item: es:word:jardín
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: There is no light in the bathroom.
+          answer:
+            text: No hay luz en el baño.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: baño
+                base: baño
+                reading: baño
+                item: es:word:baño
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: There are many people in my house.
+          answer:
+            text: Hay muchas personas en mi casa.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: muchas
+                base: mucho
+                reading: muchas
+                item: es:word:mucho
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: muchos
+              base: mucho
+              reading: muchos
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a small window in the kitchen.
+          answer:
+            text: Hay una ventana pequeña en la cocina.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: ventana
+                base: ventana
+                reading: ventana
+                item: es:word:ventana
+              - surface: pequeña
+                base: pequeño
+                reading: pequeña
+                item: es:word:pequeño
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: How many chairs are there?
+          answer:
+            text: ¿Cuántas sillas hay?
+            tiles:
+              - surface: cuántas
+                base: cuánto
+                reading: cuántas
+                item: es:word:cuánto
+              - surface: sillas
+                base: silla
+                reading: sillas
+                item: es:word:silla
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: There are ten books and a photo.
+          answer:
+            text: Hay diez libros y una foto.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: foto
+                base: foto
+                reading: foto
+                item: es:word:foto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+  - key: es-en:a1:home:y-e-o
+    type: grammar
+    title: and, or, but
+    status: published
+    items:
+      - es:grammar:y-e-o
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Spanish and English”?
+          options:
+            - text: español y inglés
+            - text: español e inglés
+            - text: español o inglés
+            - text: español pero inglés
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “seven or eight”?
+          options:
+            - text: siete o ocho
+            - text: siete u ocho
+            - text: siete y ocho
+            - text: siete e ocho
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The house is small, but quiet.”?
+          options:
+            - text: La casa es pequeña, pero tranquila.
+            - text: La casa es pequeña, o tranquila.
+            - text: La casa es pequeña y tranquilo.
+            - text: La casa es pequeña, pero tranquilo.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “father and son”?
+          options:
+            - text: padre e hijo
+            - text: padre y hijo
+            - text: padre u hijo
+            - text: padre o hijo
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Es una casa o un apartamento?” mean?
+          options:
+            - text: It is a house and an apartment.
+            - text: Is it a house or an apartment?
+            - text: It is not a house, but an apartment.
+            - text: Is there a house or an apartment?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Es un cuarto tranquilo y cómodo.” mean?
+          options:
+            - text: It is a quiet but small room.
+            - text: The room is not comfortable.
+            - text: Is it a quiet or a comfortable room?
+            - text: It is a quiet and comfortable room.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “mujer ___ hombre” (woman or man). Which word is missing?
+          options:
+            - text: o
+            - text: u
+            - text: e
+            - text: y
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ana ___ Inés” (Ana and Inés). Which word is missing?
+          options:
+            - text: y
+            - text: e
+            - text: u
+            - text: o
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word shows a contrast?
+          options:
+            - text: y
+            - text: e
+            - text: pero
+            - text: o
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: When does “y” become “e”?
+          options:
+            - text: before every vowel
+            - text: before a word that starts with e
+            - text: before a word that starts with i or hi
+            - text: at the end of a sentence
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: a bed and a chair
+          before: 'una cama '
+          after: ' una silla'
+          accept:
+            - text: y
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: mother and daughter
+          before: 'madre '
+          after: ' hija'
+          accept:
+            - text: e
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Is it red or blue?
+          before: '¿Es rojo '
+          after: ' azul?'
+          accept:
+            - text: o
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I have a house, but it is very old.
+          before: 'Tengo una casa, '
+          after: ' es muy vieja.'
+          accept:
+            - text: pero
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: seventy or eighty
+          before: 'setenta '
+          after: ' ochenta'
+          accept:
+            - text: u
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a table and four chairs.
+          answer:
+            text: Hay una mesa y cuatro sillas.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: sillas
+                base: silla
+                reading: sillas
+                item: es:word:silla
+          distractors:
+            - surface: o
+              base: o
+              reading: o
+              item: es:word:o
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The living room is big and comfortable.
+          answer:
+            text: La sala es grande y cómoda.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sala
+                base: sala
+                reading: sala
+                item: es:word:sala
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cómoda
+                base: cómodo
+                reading: cómoda
+                item: es:word:cómodo
+          distractors:
+            - surface: cómodo
+              base: cómodo
+              reading: cómodo
+              item: es:word:cómodo
+            - surface: e
+              base: y
+              reading: e
+              item: es:word:y
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you live in a house or in an apartment? (to a friend)
+          answer:
+            text: ¿Vives en una casa o en un apartamento?
+            tiles:
+              - surface: vives
+                base: vivir
+                reading: vives
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: apartamento
+                base: apartamento
+                reading: apartamento
+                item: es:word:apartamento
+          distractors:
+            - surface: y
+              base: y
+              reading: y
+              item: es:word:y
+            - surface: vive
+              base: vivir
+              reading: vive
+              item: es:word:vivir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 6
+              - 7
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I have a garden, but I do not have plants.
+          answer:
+            text: Tengo un jardín, pero no tengo plantas.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: jardín
+                base: jardín
+                reading: jardín
+                item: es:word:jardín
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: plantas
+                base: planta
+                reading: plantas
+                item: es:word:planta
+          distractors:
+            - surface: o
+              base: o
+              reading: o
+              item: es:word:o
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: They are books in Spanish and in English.
+          answer:
+            text: Son libros en español y en inglés.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: español
+                base: español
+                reading: español
+                item: es:word:español
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: inglés
+                base: inglés
+                reading: inglés
+                item: es:word:inglés
+          distractors:
+            - surface: o
+              base: o
+              reading: o
+              item: es:word:o
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 4
+              - 5
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The door is old, but the windows are new.
+          answer:
+            text: La puerta es vieja, pero las ventanas son nuevas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: vieja
+                base: viejo
+                reading: vieja
+                item: es:word:viejo
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ventanas
+                base: ventana
+                reading: ventanas
+                item: es:word:ventana
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: nuevas
+                base: nuevo
+                reading: nuevas
+                item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He is a father and a son.
+          answer:
+            text: Es padre e hijo.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: e
+                base: y
+                reading: e
+                item: es:word:y
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The kitchen is small, but it has a lot of light.
+          answer:
+            text: La cocina es pequeña, pero tiene mucha luz.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: pequeña
+                base: pequeño
+                reading: pequeña
+                item: es:word:pequeño
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: mucha
+                base: mucho
+                reading: mucha
+                item: es:word:mucho
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: es-en:a1:home:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:home:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In my living room there is a very comfortable
+            chair.”?
+          options:
+            - text: En mi sala hay una silla muy cómoda.
+            - text: En mi sala es una silla muy cómoda.
+            - text: En mi sala hay la silla muy cómoda.
+            - text: En mi sala hay una silla muy cómodo.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The walls of the house are white.”?
+          options:
+            - text: Las paredes de la casa son blancas.
+            - text: Los paredes de la casa son blancos.
+            - text: Las pareds de la casa son blancas.
+            - text: Las paredes de la casa hay blancas.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “No hay ventanas en el baño.” mean?
+          options:
+            - text: The bathroom window is small.
+            - text: The bathroom has a window.
+            - text: There are no windows in the bathroom.
+            - text: There is no bathroom.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: You sleep in the…
+          options:
+            - text: cocina
+            - text: cama
+            - text: puerta
+            - text: pared
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: You cook in the…
+          options:
+            - text: cocina
+            - text: jardín
+            - text: espejo
+            - text: baño
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There are three rooms and a kitchen.
+          before: ''
+          after: ' tres habitaciones y una cocina.'
+          accept:
+            - text: Hay
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a quiet apartment.
+          before: 'Es un apartamento '
+          after: .
+          accept:
+            - text: tranquilo
+            - text: silencioso
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The baby is pretty and intelligent.
+          before: 'El bebé es bonito '
+          after: ' inteligente.'
+          accept:
+            - text: e
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Our garden is small, but pretty.
+          answer:
+            text: Nuestro jardín es pequeño, pero bonito.
+            tiles:
+              - surface: nuestro
+                base: nuestro
+                reading: nuestro
+                item: es:word:nuestro
+              - surface: jardín
+                base: jardín
+                reading: jardín
+                item: es:word:jardín
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: pequeño
+                base: pequeño
+                reading: pequeño
+                item: es:word:pequeño
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: bonito
+                base: bonito
+                reading: bonito
+                item: es:word:bonito
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: pequeña
+              base: pequeño
+              reading: pequeña
+              item: es:word:pequeño
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a mirror on the wall.
+          answer:
+            text: Hay un espejo en la pared.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: espejo
+                base: espejo
+                reading: espejo
+                item: es:word:espejo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: pared
+                base: pared
+                reading: pared
+                item: es:word:pared
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trabajo
+              match: work
+              item: es:word:trabajo
+            - term: trabajar
+              match: to work
+              item: es:word:trabajar
+            - term: oficina
+              match: office
+              item: es:word:oficina
+            - term: empresa
+              match: company
+              item: es:word:empresa
+            - term: jefe
+              match: boss
+              item: es:word:jefe
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: secretario
+              match: secretary
+              item: es:word:secretario
+            - term: médico
+              match: doctor
+              item: es:word:médico
+            - term: abogado
+              match: lawyer
+              item: es:word:abogado
+            - term: cocinero
+              match: cook
+              item: es:word:cocinero
+            - term: periodista
+              match: journalist
+              item: es:word:periodista
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ingeniero
+              match: engineer
+              item: es:word:ingeniero
+            - term: actor
+              match: actor
+              item: es:word:actor
+            - term: cantante
+              match: singer
+              item: es:word:cantante
+            - term: policía
+              match: police
+              item: es:word:policía
+            - term: mesero
+              match: waiter
+              item: es:word:mesero
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: profesión
+              match: profession
+              item: es:word:profesión
+            - term: trabajador
+              match: worker
+              item: es:word:trabajador
+            - term: vender
+              match: to sell
+              item: es:word:vender
+            - term: vendedor
+              match: salesperson
+              item: es:word:vendedor
+            - term: con
+              match: with
+              item: es:word:con

@@ -78,6 +78,25 @@ function extraForms(word: WordData): string | null {
   return forms.join(', ') || null;
 }
 
+const CARD_MEANINGS = 5;
+
+/** The first few meanings, senses apart: a common word has 20, which the word page shows. */
+function firstMeanings(senses: WordData['senses']): string {
+  let left = CARD_MEANINGS;
+  const take = (count: number) => {
+    const taken = Math.min(count, left);
+    left -= taken;
+    return taken;
+  };
+  // Some of each sense first, so that a long first one does not hide the next.
+  const counts = senses.map((s, i) => take(Math.min(s.meanings.length, i === 0 ? 3 : 2)));
+  return senses
+    .map((s, i) => s.meanings.slice(0, counts[i]! + take(s.meanings.length - counts[i]!)))
+    .filter((shown) => shown.length > 0)
+    .map((shown) => shown.join(', '))
+    .join('; ');
+}
+
 /** FR-041: what a teaching card shows for a word or a grammar point. */
 export function teachingCard(item: TeachingCardItem): TeachingCardFields {
   const word = wordOf(item);
@@ -85,7 +104,7 @@ export function teachingCard(item: TeachingCardItem): TeachingCardFields {
     return {
       term: termOf(word),
       reading: extraForms(word),
-      meaning: word.senses.map((s) => s.meanings.join(', ')).join('; '),
+      meaning: firstMeanings(word.senses),
       spoken: spokenOf(word),
       senses: word.senses,
     };

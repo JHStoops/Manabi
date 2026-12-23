@@ -1,0 +1,1278 @@
+# A1 unit 5. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:family
+section: es-en:a1-1
+title: My family
+status: published
+lessons:
+  - key: es-en:a1:family:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:familia
+      - es:word:padre
+      - es:word:madre
+      - es:word:papá
+      - es:word:mamá
+      - es:word:hijo
+      - es:word:hermano
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+            - term: no
+              match: no
+              item: es:word:no
+            - term: gracias
+              match: thank you
+              item: es:word:gracias
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buenas tardes
+              match: good afternoon
+              item: es:word:buenas_tardes
+            - term: buenas noches
+              match: good night
+              item: es:word:buenas_noches
+            - term: hasta luego
+              match: see you later
+              item: es:word:hasta_luego
+            - term: por favor
+              match: please
+              item: es:word:por_favor
+            - term: de nada
+              match: you're welcome
+              item: es:word:de_nada
+  - key: es-en:a1:family:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:nuestro
+      - es:word:abuelo
+      - es:word:primo
+      - es:word:prima
+      - es:word:tío
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: yo
+              match: I
+              item: es:word:yo
+            - term: tú
+              match: you
+              item: es:word:tú
+            - term: ser
+              match: to be
+              item: es:word:ser
+            - term: estudiante
+              match: student
+              item: es:word:estudiante
+            - term: profesor
+              match: teacher
+              item: es:word:profesor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muy
+              match: very
+              item: es:word:muy
+            - term: bueno
+              match: good
+              item: es:word:bueno
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+  - key: es-en:a1:family:possessives
+    type: grammar
+    title: my, your, his, her, our
+    status: published
+    items:
+      - es:grammar:possessives
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “my mother”?
+          options:
+            - text: mis madre
+            - text: mía madre
+            - text: mi madre
+            - text: me madre
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “my brothers”?
+          options:
+            - text: mis hermanos
+            - text: mi hermanos
+            - text: mis hermano
+            - text: míos hermanos
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “our family”?
+          options:
+            - text: nuestro familia
+            - text: nuestra familia
+            - text: nuestras familia
+            - text: su familia
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana's father”?
+          options:
+            - text: Ana's padre
+            - text: el Ana padre
+            - text: el padre de Ana
+            - text: su padre Ana
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Su hija se llama Lucía.” mean?
+          options:
+            - text: My daughter's name is Lucía.
+            - text: Your son's name is Lucio.
+            - text: Her daughter's name is Lucía.
+            - text: Our daughter's name is Lucía.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Quién es tu papá?” mean?
+          options:
+            - text: Who is my dad?
+            - text: Who is your dad?
+            - text: How is your dad?
+            - text: Are you a dad?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Nuestros hijos son estudiantes.” mean?
+          options:
+            - text: Our son is a student.
+            - text: Our children are students.
+            - text: Your children are students.
+            - text: My children are teachers.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 'You ask a friend: “¿Quiénes son ___ padres?” Which word is missing?'
+          options:
+            - text: tu
+            - text: sus
+            - text: tú
+            - text: tus
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'You ask an older woman: “¿Cómo es ___ familia?” Which word is missing?'
+          options:
+            - text: tu
+            - text: mi
+            - text: sus
+            - text: su
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ hermana” (our sister). Which word is missing?
+          options:
+            - text: Nuestra
+            - text: Nuestro
+            - text: Nuestras
+            - text: Nuestros
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My dad is tall.
+          before: ''
+          after: ' papá es alto.'
+          accept:
+            - text: Mi
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: His parents are from Italy.
+          before: ''
+          after: ' padres son de Italia.'
+          accept:
+            - text: Sus
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Our mother is Spanish.
+          before: ''
+          after: ' madre es española.'
+          accept:
+            - text: Nuestra
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What is your brother's name? (to a friend)
+          before: '¿Cómo se llama '
+          after: ' hermano?'
+          accept:
+            - text: tu
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She is Carlos's mother.
+          before: 'Es la madre '
+          after: ' Carlos.'
+          accept:
+            - text: de
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Our son is very shy.
+          answer:
+            text: Nuestro hijo es muy tímido.
+            tiles:
+              - surface: nuestro
+                base: nuestro
+                reading: nuestro
+                item: es:word:nuestro
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: tímido
+                base: tímido
+                reading: tímido
+                item: es:word:tímido
+          distractors:
+            - surface: nuestra
+              base: nuestro
+              reading: nuestra
+              item: es:word:nuestro
+            - surface: tímida
+              base: tímido
+              reading: tímida
+              item: es:word:tímido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Her brother is my friend.
+          answer:
+            text: Su hermano es mi amigo.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+          distractors:
+            - surface: tú
+              base: tú
+              reading: tú
+              item: es:word:tú
+            - surface: mis
+              base: mi
+              reading: mis
+              item: es:word:mi
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Your family is very nice. (to a friend)
+          answer:
+            text: Tu familia es muy simpática.
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: familia
+                base: familia
+                reading: familia
+                item: es:word:familia
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: simpática
+                base: simpático
+                reading: simpática
+                item: es:word:simpático
+          distractors:
+            - surface: tus
+              base: tu
+              reading: tus
+              item: es:word:tu
+            - surface: simpático
+              base: simpático
+              reading: simpático
+              item: es:word:simpático
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: She is Luis's sister.
+          answer:
+            text: Es la hermana de Luis.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Luis
+                base: Luis
+                reading: Luis
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: su
+              base: su
+              reading: su
+              item: es:word:su
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: My mom's name is Elena.
+          answer:
+            text: Mi mamá se llama Elena.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: mamá
+                base: mamá
+                reading: mamá
+                item: es:word:mamá
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: llama
+                base: llamar
+                reading: llama
+                item: es:word:llamar
+              - surface: Elena
+                base: Elena
+                reading: Elena
+          distractors:
+            - surface: me
+              base: me
+              reading: me
+              item: es:word:me
+            - surface: papá
+              base: papá
+              reading: papá
+              item: es:word:papá
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: Our parents are Cuban.
+          answer:
+            text: Nuestros padres son cubanos.
+            tiles:
+              - surface: nuestros
+                base: nuestro
+                reading: nuestros
+                item: es:word:nuestro
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: cubanos
+                base: cubano
+                reading: cubanos
+                item: es:word:cubano
+          distractors:
+            - surface: nuestro
+              base: nuestro
+              reading: nuestro
+              item: es:word:nuestro
+            - surface: cubano
+              base: cubano
+              reading: cubano
+              item: es:word:cubano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Who are your sisters? (polite)
+          answer:
+            text: ¿Quiénes son sus hermanas?
+            tiles:
+              - surface: quiénes
+                base: quién
+                reading: quiénes
+                item: es:word:quién
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: hermanas
+                base: hermano
+                reading: hermanas
+                item: es:word:hermano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My brothers are tall and blond.
+          answer:
+            text: Mis hermanos son altos y rubios.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hermanos
+                base: hermano
+                reading: hermanos
+                item: es:word:hermano
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: altos
+                base: alto
+                reading: altos
+                item: es:word:alto
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: rubios
+                base: rubio
+                reading: rubios
+                item: es:word:rubio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+  - key: es-en:a1:family:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:marido
+      - es:word:casado
+      - es:word:soltero
+      - es:word:novio
+      - es:word:sobrino
+      - es:word:nieto
+      - es:word:pareja
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: usted
+              match: you
+              item: es:word:usted
+            - term: amigo
+              match: friend
+              item: es:word:amigo
+            - term: señor
+              match: Mr.
+              item: es:word:señor
+            - term: y
+              match: and
+              item: es:word:y
+            - term: buenos días
+              match: good morning
+              item: es:word:buenos_días
+  - key: es-en:a1:family:plurals
+    type: grammar
+    title: 'More than one: los and las'
+    status: published
+    items:
+      - es:grammar:plurals
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the boys”?
+          options:
+            - text: los niño
+            - text: el niños
+            - text: los niños
+            - text: las niños
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the cities”?
+          options:
+            - text: las ciudads
+            - text: las ciudades
+            - text: los ciudades
+            - text: la ciudades
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “my grandparents”?
+          options:
+            - text: mis abuelo
+            - text: mis abuelos
+            - text: mi abuelos
+            - text: mis padres
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The women are French.”?
+          options:
+            - text: Las mujers son francesas.
+            - text: Las mujeres es francesa.
+            - text: Las mujeres son francesas.
+            - text: Los mujeres son franceses.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “some cousins (all girls)”?
+          options:
+            - text: unas primas
+            - text: unos primas
+            - text: una primas
+            - text: las primos
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mis tíos son mexicanos.” mean?
+          options:
+            - text: My uncle is Mexican.
+            - text: My children are Mexican.
+            - text: My aunt and uncle are Mexican.
+            - text: My grandparents are Mexican.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los padres de Ana son jóvenes.” mean?
+          options:
+            - text: Ana's father is young.
+            - text: Ana's parents are old.
+            - text: Ana is a young mother.
+            - text: Ana's parents are young.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the plural of “señor”?
+          options:
+            - text: señors
+            - text: señores
+            - text: señoros
+            - text: señor
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the plural of “francés”?
+          options:
+            - text: franceses
+            - text: francéses
+            - text: francess
+            - text: francés
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: One “joven”, two…
+          options:
+            - text: jovens
+            - text: jóvenes
+            - text: jovenes
+            - text: jóvens
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The nephews are students.
+          before: ''
+          after: ' sobrinos son estudiantes.'
+          accept:
+            - text: Los
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The girls are my cousins.
+          before: ''
+          after: ' niñas son mis primas.'
+          accept:
+            - text: Las
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are English. (men)
+          before: 'Ellos son '
+          after: .
+          accept:
+            - text: ingleses
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Mexico and Peru are countries.
+          before: 'México y Perú son '
+          after: .
+          accept:
+            - text: países
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are good teachers.
+          before: 'Son buenos '
+          after: .
+          accept:
+            - text: profesores
+            - text: maestros
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: plural
+          word: nieto
+          accept:
+            - text: nietos
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: plural
+          word: mujer
+          accept:
+            - text: mujeres
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The brothers are single.
+          answer:
+            text: Los hermanos son solteros.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: hermanos
+                base: hermano
+                reading: hermanos
+                item: es:word:hermano
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: solteros
+                base: soltero
+                reading: solteros
+                item: es:word:soltero
+          distractors:
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+            - surface: soltero
+              base: soltero
+              reading: soltero
+              item: es:word:soltero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My grandchildren are very intelligent.
+          answer:
+            text: Mis nietos son muy inteligentes.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: nietos
+                base: nieto
+                reading: nietos
+                item: es:word:nieto
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: inteligentes
+                base: inteligente
+                reading: inteligentes
+                item: es:word:inteligente
+          distractors:
+            - surface: mi
+              base: mi
+              reading: mi
+              item: es:word:mi
+            - surface: inteligente
+              base: inteligente
+              reading: inteligente
+              item: es:word:inteligente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The cities are old.
+          answer:
+            text: Las ciudades son viejas.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ciudades
+                base: ciudad
+                reading: ciudades
+                item: es:word:ciudad
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: viejas
+                base: viejo
+                reading: viejas
+                item: es:word:viejo
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: viejos
+              base: viejo
+              reading: viejos
+              item: es:word:viejo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Ana's aunts are married.
+          answer:
+            text: Las tías de Ana son casadas.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: tías
+                base: tío
+                reading: tías
+                item: es:word:tío
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: casadas
+                base: casado
+                reading: casadas
+                item: es:word:casado
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: casado
+              base: casado
+              reading: casado
+              item: es:word:casado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: They are a very young couple.
+          answer:
+            text: Son una pareja muy joven.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: pareja
+                base: pareja
+                reading: pareja
+                item: es:word:pareja
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: joven
+                base: joven
+                reading: joven
+                item: es:word:joven
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: jóvenes
+              base: joven
+              reading: jóvenes
+              item: es:word:joven
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The young people are Colombian.
+          answer:
+            text: Los jóvenes son colombianos.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: jóvenes
+                base: joven
+                reading: jóvenes
+                item: es:word:joven
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: colombianos
+                base: colombiano
+                reading: colombianos
+                item: es:word:colombiano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:family:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:family:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Your boyfriend is very nice. (to a friend)”?
+          options:
+            - text: Su novio es muy simpático.
+            - text: Tú novio es muy simpático.
+            - text: Tu novio es muy simpático.
+            - text: Tus novios es muy simpático.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My grandmother is from Spain.”?
+          options:
+            - text: Mi abuelo es de España.
+            - text: Mi abuela es de España.
+            - text: Mis abuela es de España.
+            - text: Me abuela es de España.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Su marido es italiano.” mean?
+          options:
+            - text: Her boyfriend is Italian.
+            - text: Her husband is Italian.
+            - text: His wife is Italian.
+            - text: My husband is Italian.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Soy soltera.” mean?
+          options:
+            - text: I am married. (a woman)
+            - text: I am single. (a woman)
+            - text: I am single. (a man)
+            - text: She is single.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: The son of your brother is your…
+          options:
+            - text: primo
+            - text: nieto
+            - text: sobrino
+            - text: tío
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: The parents of your mother are your…
+          options:
+            - text: tíos
+            - text: hijos
+            - text: sobrinos
+            - text: abuelos
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My aunt is a teacher.
+          before: 'Mi '
+          after: ' es profesora.'
+          accept:
+            - text: tía
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Our cousins are French. (men, or men and women)
+          before: ''
+          after: ' primos son franceses.'
+          accept:
+            - text: Nuestros
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My sister is married and my brother is single.
+          answer:
+            text: Mi hermana es casada y mi hermano es soltero.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: casada
+                base: casado
+                reading: casada
+                item: es:word:casado
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: soltero
+                base: soltero
+                reading: soltero
+                item: es:word:soltero
+          distractors:
+            - surface: casado
+              base: casado
+              reading: casado
+              item: es:word:casado
+            - surface: soltera
+              base: soltero
+              reading: soltera
+              item: es:word:soltero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 6
+              - 2
+              - 8
+              - 4
+              - 5
+              - 1
+              - 7
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Your son and your daughter are tall. (to a friend)
+          answer:
+            text: Tu hijo y tu hija son altos.
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: hija
+                base: hijo
+                reading: hija
+                item: es:word:hijo
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: altos
+                base: alto
+                reading: altos
+                item: es:word:alto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 2
+              - 3
+              - 1
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hombre
+              match: man
+              item: es:word:hombre
+            - term: mujer
+              match: woman
+              item: es:word:mujer
+            - term: niño
+              match: child
+              item: es:word:niño
+            - term: bebé
+              match: baby
+              item: es:word:bebé
+            - term: persona
+              match: person
+              item: es:word:persona
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muchacho
+              match: boy
+              item: es:word:muchacho
+            - term: joven
+              match: young
+              item: es:word:joven
+            - term: viejo
+              match: old
+              item: es:word:viejo
+            - term: adulto
+              match: adult
+              item: es:word:adulto
+            - term: gente
+              match: people
+              item: es:word:gente
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: quién
+              match: who
+              item: es:word:quién
+            - term: alto
+              match: tall
+              item: es:word:alto
+            - term: bajo
+              match: short
+              item: es:word:bajo
+            - term: guapo
+              match: handsome
+              item: es:word:guapo
+            - term: inteligente
+              match: intelligent
+              item: es:word:inteligente
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: simpático
+              match: nice
+              item: es:word:simpático
+            - term: tímido
+              match: shy
+              item: es:word:tímido
+            - term: rubio
+              match: blond
+              item: es:word:rubio
+            - term: dónde
+              match: where
+              item: es:word:dónde
+            - term: país
+              match: country
+              item: es:word:país

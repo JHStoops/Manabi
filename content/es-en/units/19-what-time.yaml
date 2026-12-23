@@ -1,0 +1,1520 @@
+# A1 unit 19. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:what-time
+section: es-en:a1-2
+title: What time is it?
+status: published
+lessons:
+  - key: es-en:a1:what-time:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:hora
+      - es:word:minuto
+      - es:word:medio
+      - es:word:momento
+      - es:word:tarde
+      - es:word:noche
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estar
+              match: to be
+              item: es:word:estar
+            - term: aquí
+              match: here
+              item: es:word:aquí
+            - term: ahí
+              match: there
+              item: es:word:ahí
+            - term: cerca
+              match: near
+              item: es:word:cerca
+            - term: lejos
+              match: far
+              item: es:word:lejos
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: plaza
+              match: square
+              item: es:word:plaza
+            - term: parque
+              match: park
+              item: es:word:parque
+            - term: banco
+              match: bank
+              item: es:word:banco
+            - term: esquina
+              match: corner
+              item: es:word:esquina
+            - term: tienda
+              match: store
+              item: es:word:tienda
+  - key: es-en:a1:what-time:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:mañana
+      - es:word:temprano
+      - es:word:antes
+      - es:word:después
+      - es:word:pronto
+      - es:word:todavía
+      - es:word:ya
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: allí
+              match: there
+              item: es:word:allí
+            - term: a
+              match: to
+              item: es:word:a
+            - term: sobre
+              match: on
+              item: es:word:sobre
+            - term: entre
+              match: between
+              item: es:word:entre
+            - term: cerca de
+              match: near
+              item: es:word:cerca_de
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hospital
+              match: hospital
+              item: es:word:hospital
+            - term: estar
+              match: to be
+              item: es:word:estar
+            - term: aquí
+              match: here
+              item: es:word:aquí
+            - term: ahí
+              match: there
+              item: es:word:ahí
+            - term: cerca
+              match: near
+              item: es:word:cerca
+  - key: es-en:a1:what-time:time-of-day
+    type: grammar
+    title: What time is it?
+    status: published
+    items:
+      - es:grammar:time-of-day
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What time is it?”?
+          options:
+            - text: ¿Cuánto hora es?
+            - text: ¿Cómo es la hora?
+            - text: ¿Qué hora es?
+            - text: ¿Qué hora está?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is one o'clock.”?
+          options:
+            - text: Son las una.
+            - text: Es el uno.
+            - text: Es la una.
+            - text: Está la una.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: How do you say “It is half past four”?
+          options:
+            - text: Es las cuatro y media.
+            - text: Son las cuatro y medio.
+            - text: Son los cuatro y media.
+            - text: Son las cuatro y media.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is five in the afternoon.”?
+          options:
+            - text: Es las cinco de la tarde.
+            - text: Son las cinco del tarde.
+            - text: Son las cinco de la tarde.
+            - text: Son las cinco de la noche.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Son las diez y cuarto.” mean?
+          options:
+            - text: It is ten to four.
+            - text: It is a quarter to ten.
+            - text: It is a quarter past ten.
+            - text: It is ten past four.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Son las seis menos cinco.” mean?
+          options:
+            - text: It is five past six.
+            - text: It is five to six.
+            - text: It is six to five.
+            - text: It is six thirty-five.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Todavía son las dos.” mean?
+          options:
+            - text: It is still two o'clock.
+            - text: It is already two o'clock.
+            - text: It is almost two o'clock.
+            - text: It is two thirty.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say 1:20?
+          options:
+            - text: Son las una y veinte.
+            - text: Es la una y veinte.
+            - text: Es la una menos veinte.
+            - text: Es la veinte y una.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How do you say 7:30?
+          options:
+            - text: Son las siete y media.
+            - text: Son las siete y cuarto.
+            - text: Son las media y siete.
+            - text: Son las ocho y media.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say 11 p.m.?
+          options:
+            - text: las once de la noche
+            - text: las once de la mañana
+            - text: las once de la tarde
+            - text: la once de la noche
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is nine o'clock.
+          before: ''
+          after: ' las nueve.'
+          accept:
+            - text: Son
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is one o'clock in the afternoon.
+          before: ''
+          after: ' la una de la tarde.'
+          accept:
+            - text: Es
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is already half past one.
+          before: 'Ya es la una y '
+          after: .
+          accept:
+            - text: media
+            - text: treinta
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is twenty past three.
+          before: 'Son '
+          after: ' tres y veinte.'
+          accept:
+            - text: las
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is six in the morning.
+          before: 'Son las seis de la '
+          after: .
+          accept:
+            - text: mañana
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is a quarter past twelve.
+          before: 'Son las doce y '
+          after: .
+          accept:
+            - text: cuarto
+            - text: quince
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is already ten at night.
+          answer:
+            text: Ya son las diez de la noche.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is almost one o'clock.
+          answer:
+            text: Es casi la una.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: casi
+                base: casi
+                reading: casi
+                item: es:word:casi
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is two in the afternoon in Mexico.
+          answer:
+            text: En México son las dos de la tarde.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: México
+                base: México
+                reading: México
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: por
+              base: por
+              reading: por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: In Spain it is already eight in the morning.
+          answer:
+            text: En España ya son las ocho de la mañana.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: España
+                base: España
+                reading: España
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: What time is it now?
+          answer:
+            text: ¿Qué hora es ahora?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+          distractors:
+            - surface: cuál
+              base: cuál
+              reading: cuál
+              item: es:word:cuál
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is five past seven.
+          answer:
+            text: Son las siete y cinco.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: siete
+                base: siete
+                reading: siete
+                item: es:word:siete
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is a quarter past nine in the morning.
+          answer:
+            text: Son las nueve y cuarto de la mañana.
+            tiles:
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: nueve
+                base: nueve
+                reading: nueve
+                item: es:word:nueve
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cuarto
+                base: cuarto
+                reading: cuarto
+                item: es:word:cuarto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: es-en:a1:what-time:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:empezar
+      - es:word:terminar
+      - es:word:llegar
+      - es:word:abrir
+      - es:word:cerrar
+      - es:word:horario
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: allá
+              match: there
+              item: es:word:allá
+            - term: lado
+              match: side
+              item: es:word:lado
+            - term: frente
+              match: front
+              item: es:word:frente
+            - term: centro
+              match: center
+              item: es:word:centro
+            - term: calle
+              match: street
+              item: es:word:calle
+  - key: es-en:a1:what-time:at-what-time
+    type: grammar
+    title: At eight in the morning
+    status: published
+    items:
+      - es:grammar:at-what-time
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The class ends at two.”?
+          options:
+            - text: La clase termina son las dos.
+            - text: La clase termina en las dos.
+            - text: La clase termina a dos.
+            - text: La clase termina a las dos.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What time do you arrive? (to a friend)”?
+          options:
+            - text: ¿Qué hora llegas?
+            - text: ¿A qué hora llegas?
+            - text: ¿A qué hora llega?
+            - text: ¿A cuánto hora llegas?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat at one.”?
+          options:
+            - text: Como a la una.
+            - text: Como a las una.
+            - text: Como es la una.
+            - text: Como en la una.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The bank opens at nine in the morning.”?
+          options:
+            - text: El banco abre a las nueve de mañana.
+            - text: El banco abre a las nueve de la mañana.
+            - text: El banco abre son las nueve de la mañana.
+            - text: El banco abre a los nueve de la mañana.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Trabajo en la noche.” mean?
+          options:
+            - text: I work tomorrow.
+            - text: I do not work at night.
+            - text: I work in the afternoon.
+            - text: I work at night.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El concierto termina después de las once.” mean?
+          options:
+            - text: The concert ends before eleven.
+            - text: The concert ends at eleven.
+            - text: The concert starts after eleven.
+            - text: The concert ends after eleven.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Siempre llegas antes de las ocho.” mean?
+          options:
+            - text: You always arrive before eight.
+            - text: You always arrive after eight.
+            - text: You never arrive at eight.
+            - text: You arrive at eight o'clock.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿A qué hora comes?” Which answer fits?
+          options:
+            - text: Son las dos.
+            - text: Es la una.
+            - text: Dos horas.
+            - text: A las dos.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Qué hora es?” Which answer fits?
+          options:
+            - text: A las cinco.
+            - text: Cinco horas.
+            - text: Después de las cinco.
+            - text: Son las cinco.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “A las cuatro ___ la tarde.” Which word is missing?
+          options:
+            - text: de
+            - text: por
+            - text: en
+            - text: a
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The museum opens at ten.
+          before: 'El museo abre '
+          after: ' las diez.'
+          accept:
+            - text: a
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We arrive at one o'clock.
+          before: 'Llegamos a '
+          after: ' una.'
+          accept:
+            - text: la
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What time does the movie end?
+          before: '¿A '
+          after: ' hora termina la película?'
+          accept:
+            - text: qué
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I study in the afternoon.
+          before: 'Estudio '
+          after: ' la tarde.'
+          accept:
+            - text: en
+            - text: por
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They arrive at ten at night.
+          before: 'Llegan a las diez '
+          after: ' la noche.'
+          accept:
+            - text: de
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: a la, a las
+          word: una
+          accept:
+            - text: a la una
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: a la, a las
+          word: cinco
+          accept:
+            - text: a las cinco
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The store opens at half past one.
+          answer:
+            text: La tienda abre a la una y media.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+              - surface: abre
+                base: abrir
+                reading: abre
+                item: es:word:abrir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: media
+                base: medio
+                reading: media
+                item: es:word:medio
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: medio
+              base: medio
+              reading: medio
+              item: es:word:medio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 0
+              - 5
+              - 6
+              - 7
+              - 2
+              - 4
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My father gets home at six.
+          answer:
+            text: Mi padre llega a casa a las seis.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: llega
+                base: llegar
+                reading: llega
+                item: es:word:llegar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: llego
+              base: llegar
+              reading: llego
+              item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 6
+              - 7
+              - 2
+              - 5
+              - 4
+              - 0
+              - 1
+            - - 3
+              - 6
+              - 7
+              - 2
+              - 0
+              - 1
+              - 5
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+              - 5
+              - 4
+            - - 3
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 5
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The class ends before one o'clock.
+          answer:
+            text: La clase termina antes de la una.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+              - surface: termina
+                base: terminar
+                reading: termina
+                item: es:word:terminar
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+          distractors:
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 0
+              - 6
+              - 2
+              - 5
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: What time does the bank open?
+          answer:
+            text: ¿A qué hora abre el banco?
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: abre
+                base: abrir
+                reading: abre
+                item: es:word:abrir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: banco
+                base: banco
+                reading: banco
+                item: es:word:banco
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: cuál
+              base: cuál
+              reading: cuál
+              item: es:word:cuál
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tomorrow I work at eight.
+          answer:
+            text: Mañana trabajo a las ocho.
+            tiles:
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: trabajo
+                base: trabajar
+                reading: trabajo
+                item: es:word:trabajar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 1
+              - 0
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What time do you eat at your house? (to a friend)
+          answer:
+            text: ¿A qué hora comes en tu casa?
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: comes
+                base: comer
+                reading: comes
+                item: es:word:comer
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:what-time:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:what-time:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a quarter past five.”?
+          options:
+            - text: Es las cinco y cuarto.
+            - text: Son las cinco y cuarto.
+            - text: Son las cinco y cuatro.
+            - text: A las cinco y cuarto.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The museum opens at eleven.”?
+          options:
+            - text: El museo abre son las once.
+            - text: El museo abre en once.
+            - text: El museo abre a la once.
+            - text: El museo abre a las once.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “La clase termina a las seis de la tarde.” mean?
+          options:
+            - text: The class starts at six in the evening.
+            - text: It is six in the evening.
+            - text: The class ends at six in the morning.
+            - text: The class ends at six in the evening.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: How many minutes are there in an hour?
+          options:
+            - text: sesenta
+            - text: treinta
+            - text: cien
+            - text: veinticuatro
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Pronto” is the opposite of…
+          options:
+            - text: tarde
+            - text: todavía
+            - text: hora
+            - text: noche
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is half past one in the afternoon.
+          before: 'Es la una y '
+          after: ' de la tarde.'
+          accept:
+            - text: media
+            - text: treinta
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What time does your son arrive? (polite)
+          before: '¿A qué '
+          after: ' llega su hijo?'
+          accept:
+            - text: hora
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I also work at night.
+          before: 'Yo '
+          after: ' trabajo en la noche.'
+          accept:
+            - text: también
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is not two o'clock yet.
+          answer:
+            text: Todavía no son las dos.
+            tiles:
+              - surface: todavía
+                base: todavía
+                reading: todavía
+                item: es:word:todavía
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: ya
+              base: ya
+              reading: ya
+              item: es:word:ya
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The movie ends at ten at night.
+          answer:
+            text: La película termina a las diez de la noche.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+              - surface: termina
+                base: terminar
+                reading: termina
+                item: es:word:terminar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 8
+              - 2
+              - 7
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 8
+              - 7
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tampoco
+              match: neither
+              item: es:word:tampoco
+            - term: bastante
+              match: quite
+              item: es:word:bastante
+            - term: demasiado
+              match: too
+              item: es:word:demasiado
+            - term: casi
+              match: almost
+              item: es:word:casi
+            - term: mí
+              match: me
+              item: es:word:mí
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ti
+              match: you
+              item: es:word:ti
+            - term: rock
+              match: rock
+              item: es:word:rock
+            - term: jazz
+              match: jazz
+              item: es:word:jazz
+            - term: piano
+              match: piano
+              item: es:word:piano
+            - term: guitarra
+              match: guitar
+              item: es:word:guitarra
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instrumento
+              match: instrument
+              item: es:word:instrumento
+            - term: músico
+              match: musician
+              item: es:word:músico
+            - term: concierto
+              match: concert
+              item: es:word:concierto
+            - term: ritmo
+              match: rhythm
+              item: es:word:ritmo
+            - term: teatro
+              match: theater
+              item: es:word:teatro
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pintura
+              match: painting
+              item: es:word:pintura
+            - term: museo
+              match: museum
+              item: es:word:museo
+            - term: fotografía
+              match: photograph
+              item: es:word:fotografía
+            - term: interesante
+              match: interesting
+              item: es:word:interesante
+            - term: genial
+              match: great
+              item: es:word:genial
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: malo
+              match: bad
+              item: es:word:malo
+            - term: igual
+              match: same
+              item: es:word:igual
+            - term: gustar
+              match: to be pleasing
+              item: es:word:gustar
+            - term: música
+              match: music
+              item: es:word:música
+            - term: película
+              match: movie
+              item: es:word:película
