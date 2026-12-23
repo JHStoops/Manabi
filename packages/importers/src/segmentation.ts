@@ -8,6 +8,7 @@ import type {
 } from '@manabi/core';
 import type * as Kuromoji from 'kuromoji';
 import type { IpadicFeatures, Tokenizer } from 'kuromoji';
+import { loadLexicon, wiktionaryDir } from './lexicon';
 
 /** A loaded analyzer: text in, tokens out. Adapters hold no language rules (FR-240). */
 export type Analyzer = (text: string) => AnalyzerToken[];
@@ -37,7 +38,10 @@ async function loadKuromojiIpadic(): Promise<Analyzer> {
     }));
 }
 
-/** Analyzer adapters keyed by the id a plugin declares in `analyzer` (FR-238). */
+/** `lexicon-<language>`: the word list in `data/wiktionary-<language>` (#524). */
+const LEXICON = 'lexicon-';
+
+/** The other analyzer adapters, keyed by the id a plugin declares in `analyzer` (FR-238). */
 const adapters: Record<AnalyzerId, () => Promise<Analyzer>> = {
   'kuromoji-ipadic': loadKuromojiIpadic,
 };
@@ -47,7 +51,9 @@ const loaded = new Map<AnalyzerId, Promise<Analyzer>>();
 
 /** The analyzer for an adapter id, loading it on first use. */
 export function loadAnalyzer(id: AnalyzerId): Promise<Analyzer> {
-  const load = adapters[id];
+  const load = id.startsWith(LEXICON)
+    ? async () => loadLexicon(wiktionaryDir(id.slice(LEXICON.length)))
+    : adapters[id];
   if (!load) return Promise.reject(new Error(`No analyzer adapter is registered for "${id}"`));
   let analyzer = loaded.get(id);
   if (!analyzer) {
@@ -84,15 +90,15 @@ export async function segmentText(plugin: LanguagePlugin, text: string): Promise
 
 /**
  * FR-236, FR-238: `segmentText` for a sentence, which also returns the keys of the given grammar
- * points the plugin's `detectGrammar` finds in the analyzer's tokens.
+ * points the plugin's `detectGrammar` finds in the analyzer's tokens, and those tokens.
  */
 export async function segmentSentence(
   plugin: LanguagePlugin,
   text: string,
   points: readonly GrammarPointPatterns[],
-): Promise<{ tiles: SegmentedTile[]; grammar: string[] }> {
+): Promise<{ tokens: AnalyzerToken[]; tiles: SegmentedTile[]; grammar: string[] }> {
   const analyze =
     plugin.analyzer === null ? whitespaceAnalyzer : await loadAnalyzer(plugin.analyzer);
   const tokens = analyze(text);
-  return { tiles: plugin.segment(tokens), grammar: plugin.detectGrammar(tokens, points) };
+  return { tokens, tiles: plugin.segment(tokens), grammar: plugin.detectGrammar(tokens, points) };
 }

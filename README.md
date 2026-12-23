@@ -40,7 +40,7 @@ packages/core/      Shared types, Zod schemas, LanguagePlugin interface
 packages/lang-ja/   Japanese language plugin
 packages/lang-es/   Spanish language plugin
 packages/api-client/ Typed fetch client generated from the OpenAPI document
-packages/importers/ Content importers (KANJIDIC2, JMdict, ...)
+packages/importers/ Content importers (KANJIDIC2, JMdict, Wiktionary, ...)
 content/ja-en/      Japanese-from-English content pack
 deploy/             Dockerfile, Compose, backup script
 docs/               Planning documents index
@@ -93,4 +93,4 @@ Planning documents (PRD, Product Spec, SDD, SRS) are indexed in [docs/README.md]
 
 ## License
 
-Manabi's code is released under the [MIT License](LICENSE). The third-party datasets it imports or bundles (JMdict, KANJIDIC2, KanjiVG, Tatoeba and the level lists) keep their own licenses. One of them forbids commercial use: the Spanish word lists in `packages/importers/data/elelex/` are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). To use Manabi commercially, replace them.
+Manabi's code is released under the [MIT License](LICENSE). The third-party datasets it imports or bundles (JMdict, KANJIDIC2, KanjiVG, Tatoeba, English Wiktionary and the level lists) keep their own licenses. The Spanish dictionary in `packages/importers/data/wiktionary-es/` is adapted from English Wiktionary and is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). One of them forbids commercial use: the Spanish word lists in `packages/importers/data/elelex/` are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). To use Manabi commercially, replace them.

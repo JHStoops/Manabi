@@ -132,6 +132,17 @@ describeWithDb('media audio API', () => {
     ]);
   });
 
+  it('sends the engine Spanish as Latin America says it, and shows the clip as the word (#527)', async () => {
+    const tts = fakeTts();
+    const get = await start(tts.provider);
+    const id = await seedWord('zapato', 'zapato');
+    await query(pool(), `UPDATE courses SET plugin = 'es', target_lang = 'es'`);
+    expect((await get(`/api/v1/media/audio/item/${id}`)).statusCode).toBe(200);
+    expect(tts.calls).toEqual([
+      { text: 'zapato', reading: 'sapato', voice: 'ef_dora', language: 'e' },
+    ]);
+  });
+
   it('generates a kana clip from its character (#315, FR-130)', async () => {
     const tts = fakeTts();
     const get = await start(tts.provider);

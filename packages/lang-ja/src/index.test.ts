@@ -36,6 +36,13 @@ describe('japanese language plugin', () => {
     expect(japanese.analyzer).toBe('kuromoji-ipadic');
   });
 
+  it('takes example sentences of 15 characters with no Latin letters (FR-235)', () => {
+    const rules = japanese.exampleSentences!;
+    expect(rules.lengthOf('はい、 そうです。♪')).toBe(7);
+    expect(rules.suits('シャツを買いました。', [])).toBe(true);
+    expect(rules.suits('Tシャツを買いました。', [])).toBe(false);
+  });
+
   it('checks answers with the answer module (FR-143)', () => {
     expect(japanese.normalizeAnswer).toBe(normalizeAnswer);
     expect(japanese.checkAnswer).toBe(checkAnswer);

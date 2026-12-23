@@ -6,6 +6,7 @@ import { importKanjidic2Job } from './importKanjidic2';
 import { importKanjiVgJob } from './importKanjiVg';
 import { importLevelListsJob } from './importLevelLists';
 import { importTatoebaJob } from './importTatoeba';
+import { importWiktionaryJob } from './importWiktionary';
 import { purgeExpiredJob } from './purgeExpired';
 import { settleStreaksJob } from './settleStreaks';
 
@@ -22,5 +23,6 @@ export const allJobs: readonly AnyJobDefinition[] = [
   importJmdictJob,
   importKanjiVgJob,
   importTatoebaJob,
+  importWiktionaryJob,
   backupJob,
 ];

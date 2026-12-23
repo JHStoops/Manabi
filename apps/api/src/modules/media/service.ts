@@ -44,13 +44,14 @@ const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
  */
 function spoken(owner: AudioOwnerRow) {
   const plugin = languagePlugins.get(owner.plugin);
-  const { voice, providerLanguage, input } = plugin.ttsVoice;
-  const reading =
+  const { voice, providerLanguage, input, respell } = plugin.ttsVoice;
+  const text =
     input === 'written'
       ? owner.text
       : owner.tiles
         ? plugin.readingOf(owner.tiles)
         : ((owner.item && plugin.itemReading(owner.item)) ?? '');
+  const reading = respell ? respell(text) : text;
   return { voice, providerLanguage, reading, textHash: sha256(reading) };
 }
 
@@ -151,8 +152,9 @@ export async function spokenClip(
   plugin: Pick<LanguagePlugin, 'ttsVoice'>,
   audio: Pick<ListeningAudio, 'text' | 'reading'>,
 ): Promise<Buffer> {
-  const { voice, providerLanguage: language, input } = plugin.ttsVoice;
-  const reading = input === 'written' ? audio.text : audio.reading;
+  const { voice, providerLanguage: language, input, respell } = plugin.ttsVoice;
+  const text = input === 'written' ? audio.text : audio.reading;
+  const reading = respell ? respell(text) : text;
   const path = `audio/spoken/${voice}-${sha256(reading)}.opus`;
   try {
     return await readClip(req.mediaDir, path);

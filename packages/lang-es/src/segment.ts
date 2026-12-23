@@ -8,7 +8,9 @@ import type { AnalyzerToken, SegmentedTile } from '@manabi/core';
 type Reading = Pick<AnalyzerToken, 'pos' | 'baseForm'>;
 
 const words = (list: string) => new Set(list.split(' '));
-const SUBJECTS = words('yo tú él ella usted ustedes ellos ellas nosotros nosotras vosotros');
+const SUBJECTS = words(
+  'yo tú él ella usted ustedes ellos ellas nosotros nosotras vosotros nadie alguien',
+);
 /** Pronouns that only a verb follows. La, lo, los and las are also articles. */
 const CLITICS = words('me te se nos os le les');
 const BEFORE_VERB = words('no quien quién ya nunca siempre también tampoco');
@@ -17,6 +19,10 @@ const CLAUSE = words(
   'que si porque cuando donde dónde cuándo cómo aunque mientras pero y e o ni qué',
 );
 const PAST = words('ayer anoche anteayer');
+const TIMES = words('lunes martes miércoles jueves viernes sábados domingos veces días');
+const INTENSIFIERS = words('muy tan demasiado bastante más');
+/** Short commands that are also another word: ven (they see), haz (a beam). */
+const COMMANDS = words('ven di haz ve pon sal ten');
 const ARTICLES = words('la lo los las');
 
 const SMALL = words('preposition determiner conjunction');
@@ -40,6 +46,8 @@ interface Place {
   /** The words beside it; the one before with its reading chosen. */
   before: AnalyzerToken | undefined;
   after: AnalyzerToken | undefined;
+  /** The part of speech of the word before the one before: sano in sano y contento. */
+  paired: string | undefined;
   /** The clause has a verb already. */
   verbBehind: boolean;
   /** The same, or further on a word that can only be a verb. */
@@ -52,7 +60,7 @@ interface Place {
 
 /** How well a reading fits its place; the lexicon's order, most likely first, decides a tie. */
 function fit(reading: Reading, place: Place): number {
-  const { small, surface, before, after, verbBehind, hasVerb, exclaimed, past } = place;
+  const { small, surface, before, after, paired, verbBehind, hasVerb, exclaimed, past } = place;
   const [tag, form, person] = reading.pos;
   const word = lower(before);
   const starts = !isWord(before);
@@ -61,6 +69,27 @@ function fit(reading: Reading, place: Place): number {
   const indicative = !form?.startsWith('subjunctive') && form !== 'imperative';
   // Para, sobre and una are hardly ever a noun or a form of parar, sobrar or unir.
   let score = small && (tag === 'noun' || tag === 'verb') ? -8 : 0;
+  // Estas son mis llaves: the music called son is rare.
+  if (surface === 'son' && tag === 'noun') score -= 12;
+  // Más comida: food, not eaten.
+  if (surface === 'comida' && tag === 'noun') score += 4;
+  if (starts && isWord(after)) {
+    const adjectiveNext = after.pos[0] === 'adjective';
+    // Ven aquí, di la verdad; sé amable, but sé la verdad.
+    if (COMMANDS.has(surface) && form === 'imperative' && person === '2s') score += 9;
+    if (surface === 'sé' && form === 'imperative' && adjectiveNext) score += 9;
+    // Vino sin avisar, but vino tinto.
+    if (surface === 'vino' && finite && !adjectiveNext) score += 5;
+    // Gana mucho dinero, compra el pan: a noun is not followed by an article.
+    if (finite && person === '3s' && after.pos[0] === 'determiner' && !hasVerb) score += 4;
+  }
+  // Las cuatro y media.
+  if (surface === 'media' && word === 'y') score += tag === 'adjective' ? 6 : 0;
+  // ¿Cuánto cuesta la bicicleta?
+  if (surface === 'cuesta' && finite && word === 'cuánto') score += 12;
+  // No para de llover; se sienta en la silla.
+  if (surface === 'para' && word === 'no' && finite) score += 12;
+  if (reading.baseForm === 'sentar' && CLITICS.has(word) && lower(after) === 'en') score += 3;
 
   if (CLITICS.has(word) || SUBJECTS.has(word) || BEFORE_VERB.has(word)) {
     score += finite ? 4 : isNominal(reading) ? -2 : 0;
@@ -72,6 +101,18 @@ function fit(reading: Reading, place: Place): number {
     if (previous === 'preposition') score += finite ? -4 : form === 'infinitive' ? 1 : 0;
     if (previous === 'adjective' && tag === 'noun') score += 1;
     if (previous === 'verb' && form === 'infinitive') score += 3;
+    // Muy cara, not the face; es casada, not a form of casar.
+    if (INTENSIFIERS.has(word)) {
+      if (tag === 'adjective' || tag === 'adverb') score += 6;
+      else if (tag === 'noun' && word !== 'muy' && word !== 'tan') score += 4;
+    }
+    // Películas divertidas.
+    if (previous === 'noun' && tag === 'adjective') score += 1;
+    // Los martes estudio, a veces canto.
+    if (TIMES.has(word) && finite && person === '1s' && indicative && !hasVerb) score += 5;
+    if (['ser', 'estar'].includes(before.baseForm ?? '') && tag === 'adjective') score += 2;
+    // Sano y contento: two of a kind, not contento from contentar.
+    if (/^[yeou]$/.test(word) && paired === tag && tag !== 'verb') score += 5;
     if (before.baseForm === 'haber' && form === 'participle') score += 4;
     if (before.baseForm === 'estar' && form === 'gerund') score += 4;
     // Mi hermano compra, María cocina; but la ropa limpia está…
@@ -95,6 +136,7 @@ function fit(reading: Reading, place: Place): number {
   if (
     starts &&
     form === 'proper' &&
+    surface !== 'como' &&
     (can(after, isFinite) || CLITICS.has(lower(after)) || lower(after) === 'no')
   )
     score += 3;
@@ -104,7 +146,8 @@ function fit(reading: Reading, place: Place): number {
   if (finite) {
     if (hasVerb) score -= 2;
     // Fue a casa, se fue: ir. Fue médico: ser.
-    const goes = /^(?:al?|hacia|hasta)$/.test(lower(after)) || CLITICS.has(word);
+    const goes =
+      /^(?:al?|hacia|hasta)$/.test(lower(after)) || (CLITICS.has(word) && surface !== 've');
     if (reading.baseForm === 'ir' && goes) score += 3;
     if (form === 'preterite' && past) score += 3;
     if (form === 'imperative') score += exclaimed && starts ? 3 : person === '2s' ? -1 : 0;
@@ -112,8 +155,10 @@ function fit(reading: Reading, place: Place): number {
   }
 
   if (ARTICLES.has(surface) && isWord(after)) {
-    const verb = can(after, isFinite);
-    const nominal = can(after, isNominal);
+    // A la una: not a form of unir.
+    const one = lower(after) === 'una';
+    const verb = !one && can(after, isFinite);
+    const nominal = one || can(after, isNominal);
     // No la cocina, él la ayuda, me lo compra.
     const object = CLITICS.has(word) || SUBJECTS.has(word) || word === 'no' || word === 'ya';
     if (tag === 'pronoun' && verb) score += !nominal ? 3 : object ? 6 : 0;
@@ -140,10 +185,11 @@ export function disambiguate(tokens: readonly AnalyzerToken[]): AnalyzerToken[] 
   tokens.forEach((token, i) => {
     if (startsClause(i)) verbBehind = false;
     const place: Place = {
-      small: lower(token) !== 'como' && SMALL.has(token.pos[0] ?? ''),
+      small: lower(token) !== 'como' && (SMALL.has(token.pos[0] ?? '') || lower(token) === 'uno'),
       surface: lower(token),
       before: chosen[i - 1],
       after: tokens[i + 1],
+      paired: chosen[i - 2]?.pos[0],
       verbBehind,
       hasVerb: verbBehind || verbAhead(i + 1),
       exclaimed,
@@ -158,6 +204,22 @@ export function disambiguate(tokens: readonly AnalyzerToken[]): AnalyzerToken[] 
   });
   return chosen;
 }
+
+/** Words the lexicon and a learner sort differently: ella is a word, not a form of él. */
+const LEARNED_AS: Readonly<Record<string, string>> = {
+  'ella pronoun': 'ella',
+  'ellas pronoun': 'ella',
+  'una determiner': 'un',
+  'unas determiner': 'un',
+  'unos determiner': 'un',
+  'hace preposition': 'hacer',
+  'e conjunction': 'y',
+  'u conjunction': 'o',
+  // Eyeglasses, not two of a lens.
+  'lentes noun': 'lentes',
+  'computadoras adjective': 'computadora',
+  'ocupada adjective': 'ocupado',
+};
 
 const startsSentence = (before: AnalyzerToken | undefined) =>
   !before || /^[.!?¿¡…:"«“—-]/.test(before.surface);
@@ -175,7 +237,8 @@ export function segment(tokens: readonly AnalyzerToken[]): SegmentedTile[] {
     const name = capital && (proper || !startsSentence(all[i - 1]));
     const digits = pos[0] === 'number' && /^\d/.test(surface);
     // A name keeps its own spelling: Rosa is not the color.
-    const base = name || baseForm === null ? surface : baseForm;
+    const base =
+      name || baseForm === null ? surface : (LEARNED_AS[`${lower(token)} ${pos[0]}`] ?? baseForm);
     return [{ surface, base, reading: surface, counted: !name && !digits }];
   });
 }

@@ -15,6 +15,10 @@ import {
   parseTatoeba,
   readLevelLists,
   readLevelOrder,
+  readWiktionary,
+  storeWiktionary,
+  wiktionaryDir,
+  wiktionaryWords,
 } from '@manabi/importers';
 import type { DatasetName, ParsedDataset } from '@manabi/importers';
 import type { DatasetList } from '@manabi/core';
@@ -110,10 +114,11 @@ async function recordRun(
 async function importItems(
   pool: Pool,
   courseKey: string,
-  source: DatasetName,
+  dataset: { name: string; licence: string; attribution: string },
   parsed: ParsedDataset,
   after?: (db: Queryable, courseId: number) => Promise<object>,
 ): Promise<ImportSummary> {
+  const { name: source, licence, attribution } = dataset;
   return withTransaction(pool, async (db) => {
     const course = await findCourseByKey(db, courseKey);
     if (!course) throw new Error(`No course ${courseKey}: import its content pack first`);
@@ -144,7 +149,6 @@ async function importItems(
       source,
       keys: items.map((item) => item.key),
     });
-    const { licence, attribution } = datasets[source];
     return {
       datasetVersion: parsed.datasetVersion,
       licence,
@@ -156,6 +160,8 @@ async function importItems(
     };
   });
 }
+
+const named = (name: DatasetName) => ({ name, ...datasets[name] });
 
 /**
  * Where `npm run download --workspace @manabi/importers` puts a dataset, relative to the datasets
@@ -202,7 +208,12 @@ export function importKanjidic2(
   { courseKey, file }: ImportFile,
 ): Promise<ImportSummary> {
   return recordRun(pool, 'kanjidic2', async () =>
-    importItems(pool, courseKey, 'kanjidic2', await parseKanjidic2(createReadStream(file, 'utf8'))),
+    importItems(
+      pool,
+      courseKey,
+      named('kanjidic2'),
+      await parseKanjidic2(createReadStream(file, 'utf8')),
+    ),
   );
 }
 
@@ -257,7 +268,7 @@ export function importJmdict(pool: Pool, { courseKey, file }: ImportFile): Promi
       throw new Error(`No level-list words for ${courseKey}: run the level-list import first`);
     }
     const parsed = await parseJmdict(createReadStream(file, 'utf8'), wanted);
-    return importItems(pool, courseKey, 'jmdict', parsed, async (db, courseId) => {
+    return importItems(pool, courseKey, named('jmdict'), parsed, async (db, courseId) => {
       await setImportedItemLevels(db, { courseId, levels: parsed.levels });
       const linksAdded = await insertContainsLinks(db, {
         courseId,
@@ -275,6 +286,44 @@ export function importJmdict(pool: Pool, { courseKey, file }: ImportFile): Promi
   });
 }
 
+export interface ImportWiktionary {
+  courseKey: string;
+  /** Dictionary folder; defaults to the committed one for the course's language. */
+  dir?: string;
+}
+
+/**
+ * SDD section 10 step 3, #525: `importJmdict` for a language whose dictionary comes from English
+ * Wiktionary: one word item per level-list or supplementary word, with its level, and the full
+ * dictionary. Reads the committed copy (no network request). Run it after the level-list import.
+ */
+export function importWiktionary(
+  pool: Pool,
+  { courseKey, dir }: ImportWiktionary,
+): Promise<ImportSummary> {
+  return recordRun(pool, 'wiktionary', async () => {
+    const course = await findCourseByKey(pool, courseKey);
+    if (!course) throw new Error(`No course ${courseKey}: import its content pack first`);
+    const wanted = await listWantedWords(pool, course.id);
+    if (wanted.length === 0) {
+      throw new Error(`No level-list words for ${courseKey}: run the level-list import first`);
+    }
+    const data = await readWiktionary(dir ?? wiktionaryDir(course.target_lang));
+    const parsed = wiktionaryWords(data, wanted, languagePlugins.get(course.plugin).wordKey);
+    const { licence, attribution } = data;
+    const dataset = { name: 'wiktionary', licence, attribution };
+    return importItems(pool, courseKey, dataset, parsed, async (db, courseId) => {
+      await setImportedItemLevels(db, { courseId, levels: parsed.levels });
+      const dictionary = await storeDictionary(db, {
+        course,
+        read: (store) => storeWiktionary(data, store),
+        items: parsed.entries,
+      });
+      return { unmatched: parsed.unmatched, dictionary };
+    });
+  });
+}
+
 /**
  * SDD section 10 step 4, FR-077: creates the course's kana items (`ja:kana:<char>`) if missing and,
  * in the same transaction, stores KanjiVG strokes converted to Hanzi Writer data for every
@@ -286,7 +335,7 @@ export function importKanjiVg(pool: Pool, { courseKey, file }: ImportFile): Prom
   return recordRun(pool, 'kanjivg', async () => {
     const { datasetVersion, strokes } = await parseKanjiVg(createReadStream(file, 'utf8'));
     const parsed = { datasetVersion, items: kanaItems() };
-    return importItems(pool, courseKey, 'kanjivg', parsed, async (db, courseId) => {
+    return importItems(pool, courseKey, named('kanjivg'), parsed, async (db, courseId) => {
       const rows: { itemId: number; strokes: object }[] = [];
       const missing: string[] = [];
       for (const { id, character } of await findCharacterItems(db, courseId)) {
@@ -306,7 +355,7 @@ export function importKanjiVg(pool: Pool, { courseKey, file }: ImportFile): Prom
 }
 
 /**
- * SDD section 10 step 5, FR-235, FR-238, DR-11: imports the Tatoeba Japanese-English pairs that
+ * SDD section 10 step 5, FR-235, FR-238, DR-11: imports the Tatoeba pairs with English that
  * pass the sentence filters, unreviewed, with their tiles linked to the course's word items and
  * per-side attribution. `file` is the folder of unpacked exports. Run it after JMdict and the
  * pack import (FR-236: the course's grammar points are detected in each sentence). The summary

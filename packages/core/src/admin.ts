@@ -73,8 +73,20 @@ export const createInviteResponseSchema = z.object({
 export type CreateInviteResponse = z.infer<typeof createInviteResponseSchema>;
 
 /** FR-226: the dataset importers an admin can run, named as in `import_runs.importer`. */
-export const importerSchema = z.enum(['kanjidic2', 'jmdict', 'kanjivg', 'tatoeba', 'level-lists']);
+export const importerSchema = z.enum([
+  'kanjidic2',
+  'jmdict',
+  'kanjivg',
+  'tatoeba',
+  'level-lists',
+  'wiktionary',
+]);
 export type Importer = z.infer<typeof importerSchema>;
+
+/** The importers that read files committed to the repository, so they take no `file`. */
+export type CommittedImporter = 'level-lists' | 'wiktionary';
+export const readsCommittedFiles = (importer: Importer): importer is CommittedImporter =>
+  importer === 'level-lists' || importer === 'wiktionary';
 
 /**
  * A dataset file or folder relative to the configured datasets directory. No absolute paths and
@@ -91,7 +103,7 @@ export const datasetFileSchema = z
 
 /**
  * FR-226: `POST /admin/imports`. `file` defaults to where the download script puts the dataset;
- * the level-list import reads committed files and takes none.
+ * the level-list and Wiktionary imports read committed files and take none.
  */
 export const startImportRequestSchema = z.object({
   importer: importerSchema,
@@ -105,7 +117,8 @@ export const importFileJobSchema = z.object({
   courseKey: stableKeySchema,
   file: datasetFileSchema,
 });
-export const importLevelListsJobSchema = z.object({ courseKey: stableKeySchema });
+/** The data of the jobs whose importer reads committed files (validated again by the worker). */
+export const importCommittedJobSchema = z.object({ courseKey: stableKeySchema });
 
 export const startImportResponseSchema = z.object({ jobId: z.string() });
 

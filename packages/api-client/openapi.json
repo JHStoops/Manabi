@@ -23290,7 +23290,14 @@
                 "properties": {
                   "importer": {
                     "type": "string",
-                    "enum": ["kanjidic2", "jmdict", "kanjivg", "tatoeba", "level-lists"]
+                    "enum": [
+                      "kanjidic2",
+                      "jmdict",
+                      "kanjivg",
+                      "tatoeba",
+                      "level-lists",
+                      "wiktionary"
+                    ]
                   },
                   "courseKey": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
                   "file": { "type": "string", "minLength": 1, "maxLength": 512 }

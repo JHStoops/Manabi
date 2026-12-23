@@ -221,7 +221,7 @@ The JLPT publishes no official lists, so these counts follow widely used communi
 | Tatoeba | Example sentences with English translations | CC BY 2.0 FR | Attribution per sentence source |
 | JLPT Resources lists by Jonathan Waller (tanos.co.uk) | Assigning kanji, vocab and grammar to N5 to N1; the site is offline, so a parsed copy is kept in the repository | CC BY | Attribution |
 | ELELex (CEFRLex project, CENTAL, UCLouvain) | Assigning Spanish words to A1 to C1, and choosing the C2 words; a cleaned copy is kept in the repository | CC BY-NC-SA 4.0 | Attribution, share-alike, **no commercial use** |
-| English Wiktionary, extracted by kaikki.org | Spanish-English dictionary: meanings, parts of speech, gender, forms | CC BY-SA and GFDL | Attribution, share-alike |
+| English Wiktionary, extracted by kaikki.org | Spanish-English dictionary: meanings, parts of speech, gender, forms; an adapted copy is kept in the repository | CC BY-SA 4.0 (also GFDL) | Attribution, share-alike |
 | Plan Curricular del Instituto Cervantes | Checking which level a Spanish grammar point belongs to | All rights reserved | Reference only: no text or examples are copied |
 
 The app needs an About page crediting these sources. A private family deployment is low risk, but share-alike matters if the content packs are ever published.

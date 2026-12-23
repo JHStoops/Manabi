@@ -212,6 +212,13 @@ describe('sentences', () => {
     quiero: ['verb present 1s/querer'],
     vino: ['noun m s/vino', 'verb preterite 3s/venir'],
     rosa: ['noun f s/rosa'],
+    estas: ['determiner f p/este', 'pronoun f p/este'],
+    son: ['noun m s/son', 'verb present 3p/ser'],
+    llaves: ['noun f p/llave'],
+    muy: ['adverb/muy'],
+    contento: ['verb present 1s/contentar', 'adjective m s/contento'],
+    cara: ['noun f s/cara', 'adjective f s/caro'],
+    casadas: ['verb participle f p/casar', 'adjective f p/casado'],
   };
   const analyze = (text: string) =>
     (text.match(/\p{L}+|[^\s\p{L}]/gu) ?? []).map((part) => {
@@ -230,7 +237,7 @@ describe('sentences', () => {
     ['No la cocina', 'no lo cocinar'],
     ['La cocina es alto', 'el cocina ser alto'],
     ['Trabajo en casa', 'trabajar en casa'],
-    ['El trabajo es para una casa', 'el trabajo ser para uno casa'],
+    ['El trabajo es para una casa', 'el trabajo ser para un casa'],
     ['Como pan', 'comer pan'],
     ['El médico compra pan', 'el médico comprar pan'],
     ['La casa limpia es alto', 'el casa limpio ser alto'],
@@ -238,6 +245,10 @@ describe('sentences', () => {
     ['Fue médico', 'ser médico'],
     ['Quiero poder', 'querer poder'],
     ['Rosa habla', 'Rosa hablar'],
+    ['Estas son llaves', 'este ser llave'],
+    ['Es muy cara', 'ser muy caro'],
+    ['Son casadas', 'ser casado'],
+    ['Es alto y contento', 'ser alto y contento'],
   ])('%s', (text, expected) => {
     expect(bases(...analyze(text)).join(' ')).toBe(expected);
   });
@@ -533,4 +544,46 @@ describe('conjugation practice (FR-249)', () => {
     expect(seen.get('Gerund (-ando, -iendo)')).toEqual(['levantándose', 'levantando']);
     expect(seen.get('Imperfect subjunctive: nosotros')).toContain('nos levantásemos');
   });
+});
+
+describe('exampleSentences (FR-235, #526)', () => {
+  const rules = spanish.exampleSentences!;
+  const verb = (surface: string, ...pos: string[]) => ({
+    surface,
+    pos: ['verb', ...pos],
+    baseForm: 'tener',
+    conjugationType: null,
+    conjugationForm: null,
+    reading: null,
+  });
+
+  it('counts words, not letters', () => {
+    expect(rules.lengthOf('¿Dónde está la casa de 3 pisos?')).toBe(7);
+  });
+
+  it('leaves out the forms of one region', () => {
+    expect(rules.suits('Tienes razón.', [verb('Tienes', 'present', '2s')])).toBe(true);
+    expect(rules.suits('Tenéis razón.', [verb('Tenéis', 'present', '2p')])).toBe(false);
+    expect(rules.suits('Tenés razón.', [verb('Tenés', 'present', '2s', 'vos')])).toBe(false);
+    expect(rules.suits('Es vuestra casa.', [])).toBe(false);
+    expect(rules.suits('Vosotros no.', [])).toBe(false);
+    expect(rules.suits('Los osos y la voz.', [])).toBe(true);
+  });
+});
+
+it('gives ella and una as the words a learner knows', () => {
+  const token = (surface: string, baseForm: string, tag: string) => ({
+    surface,
+    pos: [tag],
+    baseForm,
+    conjugationType: null,
+    conjugationForm: null,
+    reading: null,
+  });
+  const tiles = spanish.segment([
+    token('Ellas', 'ellos', 'pronoun'),
+    token('una', 'una', 'determiner'),
+    token('una', 'unir', 'verb'),
+  ]);
+  expect(tiles.map((t) => t.base)).toEqual(['ella', 'un', 'unir']);
 });

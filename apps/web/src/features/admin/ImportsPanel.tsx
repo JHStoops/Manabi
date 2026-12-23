@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { importerSchema } from '@manabi/core';
+import { importerSchema, readsCommittedFiles } from '@manabi/core';
 import type { ImportRun, Importer } from '@manabi/core';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
@@ -49,7 +49,7 @@ export function ImportsPanel() {
     setError('');
     try {
       await api.POST('/api/v1/admin/imports', {
-        body: { importer, courseKey, ...(file ? { file } : {}) },
+        body: { importer, courseKey, ...(file && !readsCommittedFiles(importer) ? { file } : {}) },
       });
       setMessage(t('admin.imports.started'));
     } catch (err) {
@@ -75,7 +75,7 @@ export function ImportsPanel() {
           {t('admin.imports.courseKey')}
           <input required value={courseKey} onChange={(e) => setCourseKey(e.target.value)} />
         </label>
-        {importer !== 'level-lists' && (
+        {!readsCommittedFiles(importer) && (
           <label>
             {t('admin.imports.file')}
             <input value={file} onChange={(e) => setFile(e.target.value)} />

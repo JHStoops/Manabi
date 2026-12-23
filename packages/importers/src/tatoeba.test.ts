@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { spanish } from '@manabi/lang-es';
 import { japanese } from '@manabi/lang-ja';
 import { parseTatoeba } from './tatoeba';
 
@@ -22,11 +23,12 @@ describe('parseTatoeba (FR-235, FR-238, DR-11)', () => {
     expect(parsed.datasetVersion).toBe('2026-11-11');
     expect(parsed.dropped).toEqual({
       noTranslation: 1, // 4715: no link
-      latin: 1, // 2975959: Tシャツ
       tooLong: 1, // 4740
-      notNative: 2, // 112085 has no owner; bourdu declares no native Japanese
+      notNative: 2, // 112085 has no owner; the owner of 354378 declares no Japanese
+      unsuited: 1, // 2975959: Latin letters
       blocked: 0,
       unknownWords: 1, // 155469: 先生
+      enough: 0,
     });
     expect(parsed.sentences.map((s) => s.sentence.sourceId)).toEqual([
       '143718',
@@ -210,5 +212,57 @@ describe('parseTatoeba (FR-235, FR-238, DR-11)', () => {
     const words = parsed.sentences.flatMap((s) => s.tiles.map((t) => t.word));
     expect(words).toContain('ja:word:ください:ください');
     expect(words).not.toContain('ja:word:くださる:くださる');
+  });
+});
+
+describe('parseTatoeba for Spanish (#526)', () => {
+  const spanishLevels = ['A1', 'A2'];
+  const words = ['beber', 'agua', 'café', 'yo', 'ella', 'el', 'estar', 'frío', 'no', 'memoria'].map(
+    (written) => ({ level: written === 'frío' ? 'A2' : 'A1', written, reading: written }),
+  );
+
+  it("reads the language's own files and counts length in words", async () => {
+    const parsed = await parseTatoeba(dir, spanish, words, spanishLevels, []);
+    expect(parsed.dropped).toEqual({
+      noTranslation: 0,
+      tooLong: 1, // 1279598
+      notNative: 1, // 436516
+      unsuited: 1, // tenés: a form of Argentina
+      blocked: 0,
+      unknownWords: 0,
+      enough: 0,
+    });
+    const cold = parsed.sentences.find((s) => s.sentence.sourceId === '1987699')!;
+    expect(cold.vocabLevel).toBe('A2');
+    expect(cold.tiles.map((t) => t.word)).toEqual([
+      'es:word:el',
+      'es:word:agua',
+      'es:word:estar',
+      'es:word:frío',
+    ]);
+    expect(parsed.sentences.map((s) => s.sentence.text)).toContain('Bebo café.');
+  });
+
+  it('stops at enough sentences for every word in them', async () => {
+    const plugin = {
+      ...spanish,
+      exampleSentences: { ...spanish.exampleSentences!, enoughPerWord: 1 },
+    };
+    const parsed = await parseTatoeba(dir, plugin, words, spanishLevels, []);
+    // Yo bebo agua and ella bebe agua each bring a new word, bebo café does not.
+    expect(parsed.sentences.map((s) => s.sentence.sourceId)).toEqual([
+      '1134161',
+      '1987699',
+      '2725136',
+      '8786484',
+    ]);
+    expect(parsed.dropped.enough).toBe(1);
+  });
+
+  it('refuses a plugin that says nothing about sentences', async () => {
+    const plugin = { ...spanish, exampleSentences: undefined };
+    await expect(parseTatoeba(dir, plugin, words, spanishLevels, [])).rejects.toThrow(
+      'no exampleSentences',
+    );
   });
 });

@@ -7,7 +7,8 @@ progress tables or author overrides.
 
 ## Datasets
 
-`datasets.ts` lists each dataset's download URLs, licence and attribution.
+`datasets.ts` lists each downloaded dataset's URLs, licence and attribution. The level lists and
+the Wiktionary dictionaries are committed in `data/` instead, each with its own `manifest.json`.
 
 ```sh
 npm run download --workspace @manabi/importers
@@ -32,7 +33,20 @@ npm run manabi -- pack import content/ja-en                    # units, lessons,
 npm run manabi -- import tatoeba ja-en packages/importers/datasets/tatoeba
 ```
 
-After a change to the pack's supplementary words, import the pack, then JMdict, then the pack
+For Spanish, only Tatoeba is downloaded:
+
+```sh
+npm run manabi -- pack import content/es-en --structure-only
+npm run manabi -- import level-lists es-en
+npm run manabi -- import wiktionary es-en
+npm run manabi -- pack import content/es-en
+npm run manabi -- import tatoeba es-en packages/importers/datasets/tatoeba   # needs about 0.5 GB of memory
+```
+
+The supplementary words of the pack have to be there first: _ella_, the numbers and the question
+words are on no level list, and without them thousands of sentences are left out.
+
+After a change to the pack's supplementary words, import the pack, then JMdict (or Wiktionary), then the pack
 again if its lessons link the new words.
 
 - KANJIDIC2: `npm run manabi -- import kanjidic2 ja-en packages/importers/datasets/kanjidic2/kanjidic2.xml`,
@@ -54,6 +68,16 @@ again if its lessons link the new words.
   part-of-speech codes as written (`v5u`, `adj-i`). Senses restricted only by a free-text note
   are kept too (空く/あく gets 開く's "to open"); authors fix those with a `senses` override, which
   replaces the whole list.
+- Wiktionary (CC BY-SA 4.0): `npm run manabi -- import wiktionary es-en`, or the
+  `import-wiktionary` worker job with `{ courseKey }`. It does for Spanish what the JMdict import
+  does for Japanese, from the committed copy in `data/wiktionary-es/` (its README says how the
+  files are made and how far the meanings were checked). Imports one word item per level-list or
+  supplementary word found (`es:word:<written>`) with its list level, and stores all 99,112 words
+  as the course's dictionary, which finds a word by any of its forms (hablo finds hablar). An item
+  gets the senses of all its parts of speech, the main one first, but only one gender of a noun
+  (la capital, not el capital). Crude senses are left out of items, and so are regional and slang
+  ones when the word has a general sense; the dictionary has them all, with their labels. Run it
+  after the level lists; the summary is like JMdict's.
 - KanjiVG (CC BY-SA 3.0, Ulrich Apel and contributors): `npm run manabi -- import kanjivg ja-en packages/importers/datasets/kanjivg/kanjivg-20260714.xml`,
   or the `import-kanjivg` worker job with `{ courseKey, file }`. Creates the course's kana items
   (`ja:kana:<char>`, the 71 hiragana and 71 katakana in `@manabi/lang-ja`) if missing, then stores
@@ -72,8 +96,15 @@ again if its lessons link the new words.
 ## Sentence segmentation
 
 `segmentText(plugin, text)` (FR-238) runs the plugin's declared analyzer adapter, then the
-plugin's `segment`. The only adapter is `kuromoji-ipadic` (kuromoji 0.1.2, dictionary read from
-`node_modules/kuromoji/dict`, so the API bundle keeps kuromoji external). Adapters hold no language
+plugin's `segment`. There are two adapters:
+
+- `kuromoji-ipadic`: kuromoji 0.1.2, dictionary read from `node_modules/kuromoji/dict`, so the API
+  bundle keeps kuromoji external.
+- `lexicon-<language>`: splits text into words and punctuation and looks each word up in
+  `data/wiktionary-<language>/forms.tsv.gz`. A form that can be several words gets the likeliest
+  reading, with the rest in `others`.
+
+Adapters hold no language
 rules: lint rejects Japanese text in this package's source and kuromoji imports anywhere else.
 Store only the Tile part of each result; `counted` is for the coverage check. The gold tests run
 against `fixtures/word-boundaries/` (the spike's 100 gold sentences and 40 held-out ones).

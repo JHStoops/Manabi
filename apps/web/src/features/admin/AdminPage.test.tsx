@@ -223,6 +223,21 @@ describe('ImportsPanel', () => {
     });
   });
 
+  it('asks for no file for an importer that reads committed files (#525)', async () => {
+    const api = fakeApi({ '/api/v1/admin/imports': { runs: [] } });
+    api.POST.mockResolvedValueOnce({ jobId: 'j1' });
+    show(<ImportsPanel />, api);
+    fireEvent.change(await screen.findByLabelText(/^File/), { target: { value: 'jmdict/x' } });
+    fireEvent.change(screen.getByLabelText('Dataset'), { target: { value: 'wiktionary' } });
+    expect(screen.queryByLabelText(/^File/)).toBeNull();
+    fireEvent.change(screen.getByLabelText('Course key'), { target: { value: 'es-en' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Run import' }));
+    expect(await screen.findByText(/Import started/)).toBeTruthy();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/admin/imports', {
+      body: { importer: 'wiktionary', courseKey: 'es-en' },
+    });
+  });
+
   it('says when the job queue is down', async () => {
     const api = fakeApi({ '/api/v1/admin/imports': { runs: [] } });
     api.POST.mockRejectedValueOnce(new ApiRequestError(503, 'service_unavailable', 'down'));

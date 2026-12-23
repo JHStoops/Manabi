@@ -565,6 +565,22 @@ describeWithDb('admin console API', () => {
     });
   });
 
+  it('starts the Wiktionary import without a file (#525)', async () => {
+    const app = await start({ DATABASE_URL: testDatabaseUrl() });
+    const as = await asAdmin(app);
+    const started = await as('POST', '/admin/imports', {
+      importer: 'wiktionary',
+      courseKey: 'es-en',
+    });
+    expect(started.statusCode).toBe(202);
+    const job = await queryOne<{ name: string; data: object }>(
+      pool(),
+      `SELECT name, data FROM ${BOSS_SCHEMA}.job WHERE id = $1`,
+      [started.json().jobId],
+    );
+    expect(job).toEqual({ name: 'import-wiktionary', data: { courseKey: 'es-en' } });
+  });
+
   describe('activity (FR-201)', () => {
     it('counts active learners, lessons and reviews per day, and open answer reports', async () => {
       const app = await start();

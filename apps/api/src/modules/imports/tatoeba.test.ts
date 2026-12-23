@@ -68,11 +68,12 @@ describeWithDb('importTatoeba (FR-226, FR-235, FR-238, DR-11, NFR-62)', () => {
       tilesKept: 0,
       dropped: {
         noTranslation: 1,
-        latin: 1,
         tooLong: 1,
         notNative: 2,
+        unsuited: 1,
         blocked: 0,
         unknownWords: 1,
+        enough: 0,
       },
       droppedAlone: expect.objectContaining({
         unknownWords: { alone: 1, examples: [{ sourceId: '155469', text: '私は先生です。' }] },

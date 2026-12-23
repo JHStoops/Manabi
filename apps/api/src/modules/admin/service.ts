@@ -9,6 +9,7 @@ import type {
   StartImportRequest,
   UpdateUserRequest,
 } from '@manabi/core';
+import { readsCommittedFiles } from '@manabi/core';
 import type { createInviteRequestSchema } from '@manabi/core';
 import type { z } from '@manabi/core';
 import type { SmtpConfig } from '../../config';
@@ -174,10 +175,9 @@ export async function listImportRuns(db: Queryable): Promise<ImportRun[]> {
  */
 export async function startImport(jobs: JobQueue, body: StartImportRequest): Promise<string> {
   const { importer, courseKey } = body;
-  const data =
-    importer === 'level-lists'
-      ? { courseKey }
-      : { courseKey, file: body.file ?? defaultDatasetFile(importer) };
+  const data = readsCommittedFiles(importer)
+    ? { courseKey }
+    : { courseKey, file: body.file ?? defaultDatasetFile(importer) };
   const jobId = await jobs.enqueue(`import-${importer}`, data);
   if (!jobId) {
     throw new AppError('service_unavailable', 'The job queue is unavailable; try again later');

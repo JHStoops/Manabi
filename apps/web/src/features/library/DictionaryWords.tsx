@@ -75,7 +75,8 @@ function Entry({ entry, lang }: { entry: DictionaryEntry; lang?: string }) {
       {others.length > 0 && (
         <p>
           <small>
-            {t('dictionary.also')} <span lang={lang}>{others.join('、')}</span>
+            {t('dictionary.also')}{' '}
+            <span lang={lang}>{new Intl.ListFormat(lang).format(others)}</span>
           </small>
         </p>
       )}
