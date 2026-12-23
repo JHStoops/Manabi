@@ -1,0 +1,785 @@
+# N1 unit 96 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:building-blocks
+section: ja-en:n1-5
+title: Building blocks
+status: published
+lessons:
+  - key: ja-en:n1:building-blocks:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:形成:けいせい
+      - ja:word:形態:けいたい
+      - ja:word:様式:ようしき
+      - ja:word:一部:いちぶ
+      - ja:word:一部分:いちぶぶん
+      - ja:word:ダブる:ダブる
+      - ja:word:雑:ざつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 伝達
+              match: passing on (information)
+              item: ja:word:伝達:でんたつ
+            - term: コミュニケーション
+              match: communication
+              item: ja:word:コミュニケーション:コミュニケーション
+            - term: メッセージ
+              match: message
+              item: ja:word:メッセージ:メッセージ
+            - term: 受け付ける
+              match: to accept (applications)
+              item: ja:word:受け付ける:うけつける
+            - term: 問い合わせる
+              match: to ask, to inquire
+              item: ja:word:問い合わせる:といあわせる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 和文
+              match: Japanese text
+              item: ja:word:和文:わぶん
+            - term: システム
+              match: system
+              item: ja:word:システム:システム
+            - term: 機構
+              match: mechanism, organization
+              item: ja:word:機構:きこう
+            - term: オンライン
+              match: online
+              item: ja:word:オンライン:オンライン
+            - term: オートマチック
+              match: automatic
+              item: ja:word:オートマチック:オートマチック
+  - key: ja-en:n1:building-blocks:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:核:かく
+      - ja:word:主催:しゅさい
+      - ja:word:側面:そくめん
+      - ja:word:真ん丸い:まんまるい
+      - ja:word:丸々:まるまる
+      - ja:word:まるごと:まるごと
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 宛てる
+              match: to address (a letter)
+              item: ja:word:宛てる:あてる
+            - term: 聞き取り
+              match: listening comprehension
+              item: ja:word:聞き取り:ききとり
+            - term: 受身
+              match: passive
+              item: ja:word:受身:うけみ
+            - term: 受け止める
+              match: to catch, to take (seriously)
+              item: ja:word:受け止める:うけとめる
+            - term: 受け入れ
+              match: acceptance
+              item: ja:word:受け入れ:うけいれ
+  - key: ja-en:n1:building-blocks:kanji-1
+    type: kanji
+    title: Kanji 藤 系 躍 剤 輩
+    status: published
+    items:
+      - ja:kanji:藤
+      - ja:kanji:系
+      - ja:kanji:躍
+      - ja:kanji:剤
+      - ja:kanji:輩
+  - key: ja-en:n1:building-blocks:mono-demo-nai
+    type: grammar
+    title: 'Perhaps, after all: ないものでもない'
+    status: published
+    items:
+      - ja:grammar:mono-demo-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If I am asked, I might go.”?
+          options:
+            - text: 頼まれれば、行かなくものでもない。
+            - text: 頼まれれば、行かないものでもない。
+            - text: 頼まれれば、行かずものでもない。
+            - text: 頼まれれば、行かぬことだ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If we hurry, we may be in time after all.”?
+          options:
+            - text: 急げば、間に合うべくもない。
+            - text: 急げば、間に合うに忍びない。
+            - text: 急げば、間に合わないものでもない。
+            - text: 急げば、間に合うまでもない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 条件がよければ、引き受けないものでもない。
+            - text: 昨日は、雨が降らないものでもなかったです。
+            - text: この花は、赤くないものでもない色だ。
+            - text: 今三時で、三時でないものでもない。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一人でできないものでもない。」mean?
+          options:
+            - text: It is not impossible to do it alone.
+            - text: It cannot be done alone.
+            - text: One must not do it alone.
+            - text: Nobody has done it alone.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「君の気持ちが分からないものでもない。」mean?
+          options:
+            - text: I do not understand you at all.
+            - text: You do not understand your own feelings.
+            - text: Nobody understands your feelings.
+            - text: I can understand your feelings to some extent.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「謝るなら、許さないものでもない。」mean?
+          options:
+            - text: Even if you apologize, I will not forgive you.
+            - text: I apologize, so forgive me.
+            - text: I have already forgiven you.
+            - text: If you apologize, I might forgive you.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does the speaker sound?
+          options:
+            - text: very sure
+            - text: angry
+            - text: in a hurry
+            - text: careful and indirect
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often comes first?
+          options:
+            - text: a date
+            - text: a greeting
+            - text: a condition with ば, たら or なら
+            - text: a price
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What form goes before ものでもない?
+          options:
+            - text: the て-form
+            - text: the ない-form
+            - text: the た-form
+            - text: the dictionary form
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is close?
+          options:
+            - text: なければならない
+            - text: ないでください
+            - text: ないでもない
+            - text: なくてもいい
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it is cheap, I might buy it. (use 買う)
+          before: 安ければ、
+          after: ものでもない。
+          accept:
+            - text: 買わない
+            - text: かわない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you explain, I might understand. (use 分かる)
+          before: 説明してくれれば、
+          after: ものでもない。
+          accept:
+            - text: 分からない
+            - text: わからない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: With everyone's help, it is not impossible to finish.
+          before: みんなで手伝えば、終わらない
+          after: 。
+          accept:
+            - text: ものでもない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you beg, I might lend it to you. (use 貸す)
+          before: どうしてもと言うなら、
+          after: ものでもない。
+          accept:
+            - text: 貸さない
+            - text: かさない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Depending on the case, I might agree. (use 賛成する)
+          before: 場合によっては、賛成
+          after: ものでもない。
+          accept:
+            - text: しない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If I practice, I might be able to swim. (use 泳げる)
+          before: 練習すれば、
+          after: ものでもない。
+          accept:
+            - text: 泳げない
+            - text: およげない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: With luck, we might win. (use 勝てる)
+          before: 運がよければ、
+          after: ものでもない。
+          accept:
+            - text: 勝てない
+            - text: かてない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If I had time, I might go to see it.
+          before: 時間があれば、見に行か
+          after: でもない。
+          accept:
+            - text: ないもの
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you ask, I might tell you.
+          answer:
+            text: 聞かれれば話さないものでもない。
+            tiles:
+              - surface: 聞かれれば
+                base: 聞く
+                reading: きかれれば
+                item: ja:word:聞く:きく
+              - surface: 話さない
+                base: 話す
+                reading: はなさない
+                item: ja:word:話す:はなす
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: で
+                base: だ
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If it is warm, I might swim.
+          answer:
+            text: 暖かければ泳がないものでもない。
+            tiles:
+              - surface: 暖かければ
+                base: 暖かい
+                reading: あたたかければ
+                item: ja:word:暖かい:あたたかい
+              - surface: 泳がない
+                base: 泳ぐ
+                reading: およがない
+                item: ja:word:泳ぐ:およぐ
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: で
+                base: だ
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If we walk, we may get there.
+          answer:
+            text: 歩いて行けないものでもない。
+            tiles:
+              - surface: 歩いて
+                base: 歩く
+                reading: あるいて
+                item: ja:word:歩く:あるく
+              - surface: 行けない
+                base: 行ける
+                reading: いけない
+                item: ja:word:行く:いく
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: で
+                base: だ
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I might be able to eat it.
+          answer:
+            text: 食べられないものでもない。
+            tiles:
+              - surface: 食べられない
+                base: 食べる
+                reading: たべられない
+                item: ja:word:食べる:たべる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: で
+                base: だ
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I might be able to read it.
+          answer:
+            text: 読めないものでもない。
+            tiles:
+              - surface: 読めない
+                base: 読める
+                reading: よめない
+                item: ja:word:読む:よむ
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: で
+                base: だ
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:building-blocks:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:重複:じゅうふく
+      - ja:word:粉々:こなごな
+      - ja:word:真っ二つ:まっぷたつ
+      - ja:word:方式:ほうしき
+      - ja:word:合わす:あわす
+      - ja:word:付け加える:つけくわえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 受け入れる
+              match: to accept
+              item: ja:word:受け入れる:うけいれる
+            - term: 対話
+              match: dialogue
+              item: ja:word:対話:たいわ
+            - term: 対面
+              match: meeting face to face
+              item: ja:word:対面:たいめん
+            - term: 面会
+              match: visit, interview
+              item: ja:word:面会:めんかい
+            - term: 同封
+              match: enclosing (in a letter)
+              item: ja:word:同封:どうふう
+  - key: ja-en:n1:building-blocks:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:交える:まじえる
+      - ja:word:交わる:まじわる
+      - ja:word:区切り:くぎり
+      - ja:word:内部:ないぶ
+      - ja:word:外観:がいかん
+      - ja:word:内訳:うちわけ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 封
+              match: seal
+              item: ja:word:封:ふう
+            - term: 差し支える
+              match: to be hindered
+              item: ja:word:差し支える:さしつかえる
+            - term: 大概
+              match: mostly
+              item: ja:word:大概:たいがい
+            - term: 消息
+              match: news (of someone)
+              item: ja:word:消息:しょうそく
+            - term: ミスプリント
+              match: misprint
+              item: ja:word:ミスプリント:ミスプリント
+  - key: ja-en:n1:building-blocks:kanji-2
+    type: kanji
+    title: Kanji 煮 麗 拳 葵 怜
+    status: published
+    items:
+      - ja:kanji:煮
+      - ja:kanji:麗
+      - ja:kanji:拳
+      - ja:kanji:葵
+      - ja:kanji:怜
+  - key: ja-en:n1:building-blocks:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:building-blocks:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 保温
+              match: keeping warm
+              item: ja:word:保温:ほおん
+            - term: 補強
+              match: strengthening
+              item: ja:word:補強:ほきょう
+            - term: 放置
+              match: leaving as is
+              item: ja:word:放置:ほうち
+            - term: 放出
+              match: release
+              item: ja:word:放出:ほうしゅつ
+            - term: 統合
+              match: integration
+              item: ja:word:統合:とうごう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「りんごをまるごと食べる」mean?
+          options:
+            - text: to eat half an apple
+            - text: to cut an apple
+            - text: to eat a round apple
+            - text: to eat an apple whole
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「真っ二つに割れる」mean?
+          options:
+            - text: to break in tiny pieces
+            - text: to break exactly in two
+            - text: to break twice
+            - text: not to break
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 運用
+              match: putting to use, management
+              item: ja:word:運用:うんよう
+            - term: 両極
+              match: both poles
+              item: ja:word:両極:りょうきょく
+            - term: アクセル
+              match: gas pedal
+              item: ja:word:アクセル:アクセル
+            - term: 化する
+              match: to turn into
+              item: ja:word:化する:かする
+            - term: 消去
+              match: erasing
+              item: ja:word:消去:しょうきょ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「費用の内訳」show?
+          options:
+            - text: who paid
+            - text: when it was paid
+            - text: where it was paid
+            - text: what each part cost
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If I am asked, I might go.
+          before: 頼まれれば、行かない
+          after: 。
+          accept:
+            - text: ものでもない
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 浪費
+              match: waste
+              item: ja:word:浪費:ろうひ
+            - term: 無駄遣い
+              match: wasting money
+              item: ja:word:無駄遣い:むだづかい
+            - term: 倹約
+              match: thrift
+              item: ja:word:倹約:けんやく
+            - term: 尽きる
+              match: to run out
+              item: ja:word:尽きる:つきる
+            - term: 尽くす
+              match: to do all one can, to devote
+              item: ja:word:尽くす:つくす
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The glass broke into tiny pieces. (use 粉々)
+          before: コップが
+          after: になった。
+          accept:
+            - text: 粉々
+            - text: こなごな
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Our school organizes the contest. (use 主催)
+          before: 大会は学校が
+          after: する。
+          accept:
+            - text: 主催
+            - text: しゅさい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 使い道
+              match: use, way to use
+              item: ja:word:使い道:つかいみち
+            - term: 物体
+              match: object
+              item: ja:word:物体:ぶったい
+            - term: 広まる
+              match: to spread
+              item: ja:word:広まる:ひろまる
+            - term: 費やす
+              match: to spend
+              item: ja:word:費やす:ついやす
+            - term: 絶つ
+              match: to cut off
+              item: ja:word:絶つ:たつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I added one word at the end.
+          answer:
+            text: 最後に一言付け加えた。
+            tiles:
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: に
+                base: に
+                reading: に
+              - surface: 一言
+                base: 一言
+                reading: ひとこと
+                item: ja:word:一言:ひとこと
+              - surface: 付け加えた
+                base: 付け加える
+                reading: つけくわえた
+                item: ja:word:付け加える:つけくわえる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 存続
+              match: continued existence
+              item: ja:word:存続:そんぞく
+            - term: 保つ
+              match: to keep
+              item: ja:word:保つ:たもつ
+            - term: 養成
+              match: training
+              item: ja:word:養成:ようせい
+            - term: 育成
+              match: nurturing
+              item: ja:word:育成:いくせい
+            - term: 利根
+              match: cleverness (old word)
+              item: ja:word:利根:りこん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The moon is perfectly round tonight.
+          answer:
+            text: 今夜の月は真ん丸い。
+            tiles:
+              - surface: 今夜
+                base: 今夜
+                reading: こんや
+                item: ja:word:今夜:こんや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 月
+                base: 月
+                reading: つき
+                item: ja:word:月:つき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 真ん丸
+                base: 真ん丸
+                reading: まんまる
+              - surface: い
+                base: いる
+                reading: い
+                item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生理
+              match: physiology
+              item: ja:word:生理:せいり
+            - term: 向上
+              match: improvement
+              item: ja:word:向上:こうじょう
+            - term: 増進
+              match: increase (of health, power)
+              item: ja:word:増進:ぞうしん
+            - term: 増強
+              match: reinforcement
+              item: ja:word:増強:ぞうきょう
+            - term: 強める
+              match: to strengthen
+              item: ja:word:強める:つよめる
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “part”, not the whole?
+          answerLanguage: target
+          accept:
+            - text: 一部
+            - text: いちぶ
+            - text: 一部分
+            - text: いちぶぶん
+            - text: 部分
+            - text: ぶぶん

@@ -1,0 +1,789 @@
+# N1 unit 86 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:living-things
+section: ja-en:n1-5
+title: How life works
+status: published
+lessons:
+  - key: ja-en:n1:living-things:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:細胞:さいぼう
+      - ja:word:器官:きかん
+      - ja:word:脳:のう
+      - ja:word:膜:まく
+      - ja:word:脂肪:しぼう
+      - ja:word:たんぱく質:たんぱくしつ
+      - ja:word:本能:ほんのう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 権力
+              match: power, authority
+              item: ja:word:権力:けんりょく
+            - term: 勢力
+              match: influence, force
+              item: ja:word:勢力:せいりょく
+            - term: 優勢
+              match: having the upper hand
+              item: ja:word:優勢:ゆうせい
+            - term: 威力
+              match: power, might
+              item: ja:word:威力:いりょく
+            - term: 圧力
+              match: pressure
+              item: ja:word:圧力:あつりょく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 絡む
+              match: to be entangled with
+              item: ja:word:絡む:からむ
+            - term: 関与
+              match: involvement
+              item: ja:word:関与:かんよ
+            - term: 規定
+              match: regulations, provision
+              item: ja:word:規定:きてい
+            - term: 限定
+              match: limiting
+              item: ja:word:限定:げんてい
+            - term: 許容
+              match: tolerance, allowance
+              item: ja:word:許容:きょよう
+  - key: ja-en:n1:living-things:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:がん:がん
+      - ja:word:熊:くま
+      - ja:word:異性:いせい
+      - ja:word:進化:しんか
+      - ja:word:退化:たいか
+      - ja:word:反射:はんしゃ
+      - ja:word:反応:はんのう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 圧迫
+              match: pressing, oppression
+              item: ja:word:圧迫:あっぱく
+            - term: 均衡
+              match: balance
+              item: ja:word:均衡:きんこう
+            - term: 衝撃
+              match: shock, impact
+              item: ja:word:衝撃:しょうげき
+            - term: 動揺
+              match: being shaken
+              item: ja:word:動揺:どうよう
+            - term: 揺らぐ
+              match: to waver, to shake
+              item: ja:word:揺らぐ:ゆらぐ
+  - key: ja-en:n1:living-things:kanji-1
+    type: kanji
+    title: Kanji 敏 熊 胞 窒 膜 肪
+    status: published
+    items:
+      - ja:kanji:敏
+      - ja:kanji:熊
+      - ja:kanji:胞
+      - ja:kanji:窒
+      - ja:kanji:膜
+      - ja:kanji:肪
+  - key: ja-en:n1:living-things:gotoki
+    type: grammar
+    title: 'As in an old book: ごとき'
+    status: published
+    items:
+      - ja:grammar:gotoki
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a story like a dream.”?
+          options:
+            - text: それは夢をごとき話だ。
+            - text: それは夢がごとき話だ。
+            - text: それは夢のごとき話だ。
+            - text: それは夢にごとき話だ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Time flies like an arrow.”?
+          options:
+            - text: 時は矢のごとき過ぎる。
+            - text: 時は矢のごとく過ぎる。
+            - text: 時は矢のごとし過ぎる。
+            - text: 時は矢のごとくに過ぎた後。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: お前ごときに負けるものか。
+            - text: 先生ごとき、お元気ですか。
+            - text: 社長ごときに、ありがとうございます。
+            - text: 明日ごときに、行きましょう。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私ごときが、こんな賞をいただくとは。」mean?
+          options:
+            - text: Only I deserve such a prize.
+            - text: A prize like this is not for me to give.
+            - text: That someone like me should receive such a prize!
+            - text: I gave them such a prize.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「前に述べたごとく」mean?
+          options:
+            - text: before stating it
+            - text: without stating it
+            - text: instead of stating it
+            - text: as stated before
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼ごときに何が分かる。」say?
+          options:
+            - text: They understand everything.
+            - text: I want to be like them.
+            - text: The likes of them understand nothing.
+            - text: What did they understand?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is ごとく in everyday Japanese?
+          options:
+            - text: のために
+            - text: のように
+            - text: のほかに
+            - text: のうちに
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does ごとき sound after another person's name?
+          options:
+            - text: It looks down on them.
+            - text: It is very polite.
+            - text: It is friendly.
+            - text: It asks a question.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What follows ごとき in 夢のごとき?
+          options:
+            - text: a verb
+            - text: an adjective
+            - text: か
+            - text: a noun
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where is it found?
+          options:
+            - text: in talk with small children
+            - text: on menus
+            - text: in timetables
+            - text: in old writing, speeches and sayings
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They ran like the wind. (use 風)
+          before: 彼は
+          after: のごとく走った。
+          accept:
+            - text: 風
+            - text: かぜ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a face like snow, so white. (use 雪)
+          before: ''
+          after: のごとき白い顔だ。
+          accept:
+            - text: 雪
+            - text: ゆき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They live like a king.
+          before: 彼は王
+          after: 暮らしている。
+          accept:
+            - text: のごとく
+            - text: の如く
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will not cry over the likes of this.
+          before: これ
+          after: では泣かない。
+          accept:
+            - text: ごとき
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It was an event like a dream. (use 夢)
+          before: ''
+          after: のごとき出来事だった。
+          accept:
+            - text: 夢
+            - text: ゆめ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That a person like me should be chosen! (use 私)
+          before: ''
+          after: ごときが選ばれるとは。
+          accept:
+            - text: 私
+            - text: わたし
+            - text: わたくし
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The years flow by like water. (use 水)
+          before: 年月は
+          after: のごとく流れる。
+          accept:
+            - text: 水
+            - text: みず
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They got angry like fire.
+          before: 火の
+          after: 怒った。
+          accept:
+            - text: ごとく
+            - text: 如く
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The army moved like the wind.
+          answer:
+            text: 軍隊は風のごとく動いた。
+            tiles:
+              - surface: 軍隊
+                base: 軍隊
+                reading: ぐんたい
+                item: ja:word:軍隊:ぐんたい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとく
+                base: ごとし
+                reading: ごとく
+              - surface: 動いた
+                base: 動く
+                reading: うごいた
+                item: ja:word:動く:うごく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It was a voice like a bell.
+          answer:
+            text: 鈴のごとき声だった。
+            tiles:
+              - surface: 鈴
+                base: 鈴
+                reading: すず
+                item: ja:word:鈴:すず
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとき
+                base: ごとし
+                reading: ごとき
+              - surface: 声
+                base: 声
+                reading: こえ
+                item: ja:word:声:こえ
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I will not lose to the likes of them.
+          answer:
+            text: 彼ごときには負けない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: ごとき
+                base: ごとし
+                reading: ごとき
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 負けない
+                base: 負ける
+                reading: まけない
+                item: ja:word:負ける:まける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Life is like a dream.
+          answer:
+            text: 人生は夢のごときものだ。
+            tiles:
+              - surface: 人生
+                base: 人生
+                reading: じんせい
+                item: ja:word:人生:じんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとき
+                base: ごとし
+                reading: ごとき
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They left like the wind.
+          answer:
+            text: 彼は風のごとく去った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとく
+                base: ごとし
+                reading: ごとく
+              - surface: 去った
+                base: 去る
+                reading: さった
+                item: ja:word:去る:さる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:living-things:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:視覚:しかく
+      - ja:word:もろい:もろい
+      - ja:word:蜂:はち
+      - ja:word:ライオン:ライオン
+      - ja:word:感触:かんしょく
+      - ja:word:入浴:にゅうよく
+      - ja:word:空腹:くうふく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 及ぶ
+              match: to reach, to extend to
+              item: ja:word:及ぶ:およぶ
+            - term: 及び
+              match: and, as well as
+              item: ja:word:及び:および
+            - term: 情勢
+              match: state of affairs
+              item: ja:word:情勢:じょうせい
+            - term: 形勢
+              match: situation, tide
+              item: ja:word:形勢:けいせい
+            - term: 態勢
+              match: preparedness
+              item: ja:word:態勢:たいせい
+  - key: ja-en:n1:living-things:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:くすぐったい:くすぐったい
+      - ja:word:唾:つば
+      - ja:word:げっそり:げっそり
+      - ja:word:冴える:さえる
+      - ja:word:敏感:びんかん
+      - ja:word:鈍感:どんかん
+      - ja:word:窒息:ちっそく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 有様
+              match: state, condition
+              item: ja:word:有様:ありさま
+            - term: 様相
+              match: aspect, look
+              item: ja:word:様相:ようそう
+            - term: 動機
+              match: motive
+              item: ja:word:動機:どうき
+            - term: 背景
+              match: background
+              item: ja:word:背景:はいけい
+            - term: 背後
+              match: behind, rear
+              item: ja:word:背後:はいご
+  - key: ja-en:n1:living-things:kanji-2
+    type: kanji
+    title: Kanji 冴 射 某 但 柾
+    status: published
+    items:
+      - ja:kanji:冴
+      - ja:kanji:射
+      - ja:kanji:某
+      - ja:kanji:但
+      - ja:kanji:柾
+  - key: ja-en:n1:living-things:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:living-things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 花びら
+              match: petal
+              item: ja:word:花びら:はなびら
+            - term: 蕾
+              match: bud
+              item: ja:word:蕾:つぼみ
+            - term: 落ち葉
+              match: fallen leaves
+              item: ja:word:落ち葉:おちば
+            - term: 茎
+              match: stem
+              item: ja:word:茎:くき
+            - term: 球根
+              match: (plant) bulb
+              item: ja:word:球根:きゅうこん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which part of the body do people think with?
+          options:
+            - text: 唾
+            - text: 膜
+            - text: 脂肪
+            - text: 脳
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「敏感な肌」mean?
+          options:
+            - text: strong skin
+            - text: sensitive skin
+            - text: dark skin
+            - text: old skin
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 芝
+              match: lawn, turf
+              item: ja:word:芝:しば
+            - term: 添う
+              match: to accompany, to meet (wishes)
+              item: ja:word:添う:そう
+            - term: 季刊
+              match: quarterly (magazine)
+              item: ja:word:季刊:きかん
+            - term: 発芽
+              match: sprouting
+              item: ja:word:発芽:はつが
+            - term: ひな
+              match: chick
+              item: ja:word:ひな:ひな
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「もろい」mean?
+          options:
+            - text: very hard
+            - text: very heavy
+            - text: easily broken
+            - text: easily moved
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「窒息する」mean?
+          options:
+            - text: to be unable to breathe
+            - text: to breathe deeply
+            - text: to sing loudly
+            - text: to fall asleep
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冬眠
+              match: hibernation
+              item: ja:word:冬眠:とうみん
+            - term: 蝶
+              match: butterfly
+              item: ja:word:蝶:ちょう
+            - term: 昆虫
+              match: insect
+              item: ja:word:昆虫:こんちゅう
+            - term: さえずる
+              match: to chirp
+              item: ja:word:さえずる:さえずる
+            - term: 群がる
+              match: to swarm
+              item: ja:word:群がる:むらがる
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is a story like a dream.
+          before: それは夢の
+          after: 話だ。
+          accept:
+            - text: ごとき
+            - text: 如き
+            - text: ような
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is a bear in the mountains. (use 熊)
+          before: 山に
+          after: がいる。
+          accept:
+            - text: 熊
+            - text: くま
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 尾
+              match: tail
+              item: ja:word:尾:お
+            - term: 獣
+              match: beast
+              item: ja:word:獣:けもの
+            - term: 群
+              match: group, crowd
+              item: ja:word:群:ぐん
+            - term: 乱れる
+              match: to be in disorder
+              item: ja:word:乱れる:みだれる
+            - term: 匹
+              match: counter for small animals
+              item: ja:word:匹:ひき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My foot tickles. (use くすぐったい)
+          before: 足が
+          after: 。
+          accept:
+            - text: くすぐったい
+            - text: くすぐったいです
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The lion is sleeping under a tree.
+          answer:
+            text: ライオンが木の下で寝ている。
+            tiles:
+              - surface: ライオン
+                base: ライオン
+                reading: らいおん
+                item: ja:word:ライオン:ライオン
+              - surface: が
+                base: が
+                reading: が
+              - surface: 木の下
+                base: 木の下
+                reading: このした
+              - surface: で
+                base: で
+                reading: で
+              - surface: 寝ている
+                base: 寝る
+                reading: ねている
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: めす
+              match: female (animal)
+              item: ja:word:めす:めす
+            - term: おす
+              match: male (animal)
+              item: ja:word:おす:おす
+            - term: 退治
+              match: getting rid of (pests)
+              item: ja:word:退治:たいじ
+            - term: 絶える
+              match: to die out
+              item: ja:word:絶える:たえる
+            - term: 山岳
+              match: mountains
+              item: ja:word:山岳:さんがく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: People evolved over a long time.
+          answer:
+            text: 人は長い時間をかけて進化した。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: を
+                base: を
+                reading: を
+              - surface: かけて
+                base: かける
+                reading: かけて
+                item: ja:word:かける:かける
+              - surface: 進化した
+                base: 進化する
+                reading: しんかした
+                item: ja:word:進化:しんか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “brain”?
+          answerLanguage: target
+          accept:
+            - text: 脳
+            - text: のう

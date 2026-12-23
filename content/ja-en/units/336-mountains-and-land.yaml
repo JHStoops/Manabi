@@ -1,0 +1,766 @@
+# N1 unit 84 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:mountains-and-land
+section: ja-en:n1-5
+title: The lie of the land
+status: published
+lessons:
+  - key: ja-en:n1:mountains-and-land:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:山岳:さんがく
+      - ja:word:山脈:さんみゃく
+      - ja:word:山腹:さんぷく
+      - ja:word:中腹:ちゅうふく
+      - ja:word:峰:みね
+      - ja:word:丘陵:きゅうりょう
+      - ja:word:高原:こうげん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 損失
+              match: loss
+              item: ja:word:損失:そんしつ
+            - term: 損なう
+              match: to harm, to spoil
+              item: ja:word:損なう:そこなう
+            - term: 害する
+              match: to injure, to hurt
+              item: ja:word:害する:がいする
+            - term: 危害
+              match: harm (to a person)
+              item: ja:word:危害:きがい
+            - term: 破壊
+              match: destruction
+              item: ja:word:破壊:はかい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 痛める
+              match: to hurt (a part of the body)
+              item: ja:word:痛める:いためる
+            - term: 傷付く
+              match: to be hurt
+              item: ja:word:傷付く:きずつく
+            - term: 裂ける
+              match: to tear, to split
+              item: ja:word:裂ける:さける
+            - term: 苦しめる
+              match: to torment
+              item: ja:word:苦しめる:くるしめる
+            - term: 欠乏
+              match: shortage
+              item: ja:word:欠乏:けつぼう
+  - key: ja-en:n1:mountains-and-land:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:起伏:きふく
+      - ja:word:傾斜:けいしゃ
+      - ja:word:斜面:しゃめん
+      - ja:word:崖:がけ
+      - ja:word:地形:ちけい
+      - ja:word:地元:じもと
+      - ja:word:内陸:ないりく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 破裂
+              match: bursting
+              item: ja:word:破裂:はれつ
+            - term: 破棄
+              match: scrapping, breaking (a contract)
+              item: ja:word:破棄:はき
+            - term: 悪化
+              match: getting worse
+              item: ja:word:悪化:あっか
+            - term: 改悪
+              match: change for the worse
+              item: ja:word:改悪:かいあく
+            - term: 荒廃
+              match: ruin, devastation
+              item: ja:word:荒廃:こうはい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不良
+              match: bad, delinquent
+              item: ja:word:不良:ふりょう
+            - term: 災害
+              match: disaster
+              item: ja:word:災害:さいがい
+            - term: 天災
+              match: natural disaster
+              item: ja:word:天災:てんさい
+            - term: 津波
+              match: tsunami
+              item: ja:word:津波:つなみ
+            - term: 洪水
+              match: flood
+              item: ja:word:洪水:こうずい
+  - key: ja-en:n1:mountains-and-land:kanji-1
+    type: kanji
+    title: Kanji 距 岳 陵 峰 離 丘
+    status: published
+    items:
+      - ja:kanji:距
+      - ja:kanji:岳
+      - ja:kanji:陵
+      - ja:kanji:峰
+      - ja:kanji:離
+      - ja:kanji:丘
+  - key: ja-en:n1:mountains-and-land:meku
+    type: grammar
+    title: 'A touch of it: めく'
+    status: published
+    items:
+      - ja:grammar:meku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It has begun to feel like spring.”?
+          options:
+            - text: 春みてきた。
+            - text: 春ぶってきた。
+            - text: 春めいてきた。
+            - text: 春だらけてきた。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They are a mysterious person.”?
+          options:
+            - text: 彼は謎めいた人だ。
+            - text: 彼は謎まみれの人だ。
+            - text: 彼は謎ぐるみの人だ。
+            - text: 彼は謎あっての人だ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 机めいたいすを買った。
+            - text: 月曜日めいた朝だ。
+            - text: 三時めいた時間に起きた。
+            - text: 冗談めいた言い方をした。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「秋めいた風」mean?
+          options:
+            - text: a wind that ends autumn
+            - text: a wind with a touch of autumn
+            - text: a very strong wind
+            - text: a wind in spring
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「言い訳めいたことを言う」mean?
+          options:
+            - text: to refuse to explain
+            - text: to say something that sounds like an excuse
+            - text: to give a good reason
+            - text: to forgive an excuse
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「皮肉めいた笑い」mean?
+          options:
+            - text: a laugh with a touch of irony
+            - text: a happy laugh
+            - text: a loud laugh
+            - text: a child's laugh
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the form before a noun?
+          options:
+            - text: めいた
+            - text: めく
+            - text: めいて
+            - text: めき
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it follow?
+          options:
+            - text: a verb
+            - text: an い-adjective
+            - text: a particle
+            - text: a noun
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is close but more casual?
+          options:
+            - text: だらけ
+            - text: っぽい
+            - text: がてら
+            - text: まみれ
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The leaves turn red and the mornings are cool. What do you say?
+          options:
+            - text: すっかり秋まみれですね。
+            - text: すっかり秋に至りましたね。
+            - text: すっかり秋の極みですね。
+            - text: すっかり秋めいてきましたね。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It has begun to feel like spring this week. (use 春)
+          before: 今週は
+          after: めいてきた。
+          accept:
+            - text: 春
+            - text: はる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They told a mysterious story. (use 謎)
+          before: 彼は
+          after: めいた話をした。
+          accept:
+            - text: 謎
+            - text: なぞ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do not say things that sound like a joke.
+          before: 冗談
+          after: ことを言うな。
+          accept:
+            - text: めいた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The mornings have begun to feel like autumn. (use 秋)
+          before: 朝は
+          after: めいてきた。
+          accept:
+            - text: 秋
+            - text: あき
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She gave a mysterious smile.
+          before: 彼女は謎
+          after: 笑いを見せた。
+          accept:
+            - text: めいた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was a letter that sounded like a threat. (use 脅迫)
+          before: ''
+          after: めいた手紙だった。
+          accept:
+            - text: 脅迫
+            - text: きょうはく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They said something like an excuse. (use 言い訳)
+          before: 彼は
+          after: めいたことを言った。
+          accept:
+            - text: 言い訳
+            - text: いいわけ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The wind has a touch of summer.
+          before: 風が夏
+          after: きた。
+          accept:
+            - text: めいて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The mountains look like spring.
+          answer:
+            text: 山も春めいてきた。
+            tiles:
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: も
+                base: も
+                reading: も
+              - surface: 春めいてきた
+                base: 春めく
+                reading: はるめいてきた
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They sent me a mysterious letter.
+          answer:
+            text: 謎めいた手紙を送ってきた。
+            tiles:
+              - surface: 謎
+                base: 謎
+                reading: なぞ
+                item: ja:word:謎:なぞ
+              - surface: めいた
+                base: めく
+                reading: めいた
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 送ってきた
+                base: 送る
+                reading: おくってきた
+                item: ja:word:送る:おくる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They answered half as a joke.
+          answer:
+            text: 冗談めいた答えをした。
+            tiles:
+              - surface: 冗談
+                base: 冗談
+                reading: じょうだん
+                item: ja:word:冗談:じょうだん
+              - surface: めいた
+                base: めく
+                reading: めいた
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The wind too feels quite like autumn.
+          answer:
+            text: 風もすっかり秋めいてきた。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: も
+                base: も
+                reading: も
+              - surface: すっかり
+                base: すっかり
+                reading: すっかり
+                item: ja:word:すっかり:すっかり
+              - surface: 秋めいてきた
+                base: 秋めく
+                reading: あきめいてきた
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That is a mysterious house.
+          answer:
+            text: あれは謎めいた家だ。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 謎
+                base: 謎
+                reading: なぞ
+                item: ja:word:謎:なぞ
+              - surface: めいた
+                base: めく
+                reading: めいた
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:mountains-and-land:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:原っぱ:はらっぱ
+      - ja:word:砂利:じゃり
+      - ja:word:雑木:ざつぼく
+      - ja:word:樹木:じゅもく
+      - ja:word:こずえ:こずえ
+      - ja:word:年輪:ねんりん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 荒らす
+              match: to lay waste, to mess up
+              item: ja:word:荒らす:あらす
+            - term: 腐敗
+              match: decay, corruption
+              item: ja:word:腐敗:ふはい
+            - term: 朽ちる
+              match: to rot
+              item: ja:word:朽ちる:くちる
+            - term: 廃棄
+              match: disposal, scrapping
+              item: ja:word:廃棄:はいき
+            - term: 紛失
+              match: losing (something)
+              item: ja:word:紛失:ふんしつ
+  - key: ja-en:n1:mountains-and-land:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:そびえる:そびえる
+      - ja:word:連なる:つらなる
+      - ja:word:連ねる:つらねる
+      - ja:word:平たい:ひらたい
+      - ja:word:隔たる:へだたる
+      - ja:word:距離:きょり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 没収
+              match: confiscation
+              item: ja:word:没収:ぼっしゅう
+            - term: 略奪
+              match: plunder
+              item: ja:word:略奪:りゃくだつ
+            - term: 迫害
+              match: persecution
+              item: ja:word:迫害:はくがい
+            - term: 打撃
+              match: blow, damage
+              item: ja:word:打撃:だげき
+            - term: 障る
+              match: to be bad for
+              item: ja:word:障る:さわる
+  - key: ja-en:n1:mountains-and-land:kanji-2
+    type: kanji
+    title: Kanji 斜 陪 罷 彪 塑
+    status: published
+    items:
+      - ja:kanji:斜
+      - ja:kanji:陪
+      - ja:kanji:罷
+      - ja:kanji:彪
+      - ja:kanji:塑
+  - key: ja-en:n1:mountains-and-land:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:mountains-and-land:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 沿岸
+              match: coast
+              item: ja:word:沿岸:えんがん
+            - term: 浜
+              match: beach
+              item: ja:word:浜:はま
+            - term: 浜辺
+              match: seashore
+              item: ja:word:浜辺:はまべ
+            - term: 海峡
+              match: strait, channel
+              item: ja:word:海峡:かいきょう
+            - term: 海流
+              match: ocean current
+              item: ja:word:海流:かいりゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where on a mountain is the「中腹」?
+          options:
+            - text: at the top
+            - text: at the foot
+            - text: inside it
+            - text: halfway up
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「高い山がそびえる」mean?
+          options:
+            - text: A high mountain falls.
+            - text: Someone climbs a high mountain.
+            - text: A high mountain towers.
+            - text: A mountain is hidden.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 潮
+              match: tide
+              item: ja:word:潮:しお
+            - term: 渦
+              match: whirlpool
+              item: ja:word:渦:うず
+            - term: 海抜
+              match: height above sea level
+              item: ja:word:海抜:かいばつ
+            - term: 漂う
+              match: to drift
+              item: ja:word:漂う:ただよう
+            - term: 貝殻
+              match: seashell
+              item: ja:word:貝殻:かいがら
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「地元の店」mean?
+          options:
+            - text: a local shop
+            - text: an underground shop
+            - text: a shop abroad
+            - text: a new shop
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It has begun to feel like spring.
+          before: 春
+          after: きた。
+          accept:
+            - text: めいて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 潜る
+              match: to pass under, to go through
+              item: ja:word:潜る:くぐる
+            - term: 沈める
+              match: to sink (something)
+              item: ja:word:沈める:しずめる
+            - term: 浸す
+              match: to soak
+              item: ja:word:浸す:ひたす
+            - term: 沼
+              match: swamp
+              item: ja:word:沼:ぬま
+            - term: 源
+              match: source
+              item: ja:word:源:みなもと
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: How far is it to the station? (use 距離)
+          before: 駅までの
+          after: はどのくらいですか。
+          accept:
+            - text: 距離
+            - text: きょり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The road is covered with gravel. (use 砂利)
+          before: 道には
+          after: が敷いてある。
+          accept:
+            - text: 砂利
+            - text: じゃり
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 河川
+              match: rivers
+              item: ja:word:河川:かせん
+            - term: にじむ
+              match: to blur, to spread (ink)
+              item: ja:word:にじむ:にじむ
+            - term: 上陸
+              match: landing, going ashore
+              item: ja:word:上陸:じょうりく
+            - term: 着陸
+              match: landing (of a plane)
+              item: ja:word:着陸:ちゃくりく
+            - term: 桐
+              match: paulownia tree
+              item: ja:word:桐:きり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The cliff is dangerous. (use 崖)
+          before: その
+          after: は危険だ。
+          accept:
+            - text: 崖
+            - text: がけ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The mountains stretch in a row to the north.
+          answer:
+            text: 山が北へ連なっている。
+            tiles:
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: が
+                base: が
+                reading: が
+              - surface: 北
+                base: 北
+                reading: きた
+                item: ja:word:北:きた
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 連なっている
+                base: 連なる
+                reading: つらなっている
+                item: ja:word:連なる:つらなる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立体
+              match: solid body
+              item: ja:word:立体:りったい
+            - term: 沿い
+              match: along
+              item: ja:word:沿い:ぞい
+            - term: 沿う
+              match: to run along
+              item: ja:word:沿う:そう
+            - term: 気象
+              match: weather, meteorology
+              item: ja:word:気象:きしょう
+            - term: 晴天
+              match: fine weather
+              item: ja:word:晴天:せいてん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Children play in the open field.
+          answer:
+            text: 子供たちは原っぱで遊ぶ。
+            tiles:
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: 原っぱ
+                base: 原っぱ
+                reading: はらっぱ
+                item: ja:word:原っぱ:はらっぱ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 遊ぶ
+                base: 遊ぶ
+                reading: あそぶ
+                item: ja:word:遊ぶ:あそぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “mountain range”?
+          answerLanguage: target
+          accept:
+            - text: 山脈
+            - text: さんみゃく

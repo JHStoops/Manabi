@@ -1,0 +1,796 @@
+# N1 unit 93 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:discovery
+section: ja-en:n1-5
+title: Trial and error
+status: published
+lessons:
+  - key: ja-en:n1:discovery:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:試み:こころみ
+      - ja:word:試みる:こころみる
+      - ja:word:模索:もさく
+      - ja:word:実践:じっせん
+      - ja:word:実態:じったい
+      - ja:word:実情:じつじょう
+      - ja:word:体験:たいけん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立方
+              match: way of standing
+              item: ja:word:立方:たちかた
+            - term: 平方
+              match: square (of a number)
+              item: ja:word:平方:へいほう
+            - term: 平行
+              match: parallel
+              item: ja:word:平行:へいこう
+            - term: 奇数
+              match: odd number
+              item: ja:word:奇数:きすう
+            - term: 断面
+              match: cross section
+              item: ja:word:断面:だんめん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 対比
+              match: contrast
+              item: ja:word:対比:たいひ
+            - term: 化合
+              match: chemical combination
+              item: ja:word:化合:かごう
+            - term: 分離
+              match: separation
+              item: ja:word:分離:ぶんり
+            - term: 蒸留
+              match: distillation
+              item: ja:word:蒸留:じょうりゅう
+            - term: 沈殿
+              match: settling (to the bottom)
+              item: ja:word:沈殿:ちんでん
+  - key: ja-en:n1:discovery:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:点検:てんけん
+      - ja:word:先だって:せんだって
+      - ja:word:発生:はっせい
+      - ja:word:発足:ほっそく
+      - ja:word:起点:きてん
+      - ja:word:原点:げんてん
+      - ja:word:原典:げんてん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軸
+              match: axis
+              item: ja:word:軸:じく
+            - term: 自転
+              match: rotation (of the earth)
+              item: ja:word:自転:じてん
+            - term: 周期
+              match: cycle, period
+              item: ja:word:周期:しゅうき
+            - term: 振動
+              match: vibration
+              item: ja:word:振動:しんどう
+            - term: 回路
+              match: circuit
+              item: ja:word:回路:かいろ
+  - key: ja-en:n1:discovery:kanji-1
+    type: kanji
+    title: Kanji 把 践 拡 択 握
+    status: published
+    items:
+      - ja:kanji:把
+      - ja:kanji:践
+      - ja:kanji:拡
+      - ja:kanji:択
+      - ja:kanji:握
+  - key: ja-en:n1:discovery:ni-kataku-nai
+    type: grammar
+    title: 'Easy to picture: に難くない'
+    status: published
+    items:
+      - ja:grammar:ni-kataku-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is not hard to imagine the parents' sorrow.”?
+          options:
+            - text: 親の悲しみは想像に難くない。
+            - text: 親の悲しみは想像が難くない。
+            - text: 親の悲しみは想像を難くない。
+            - text: 親の悲しみは想像で難くない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is not hard to understand her feelings.”?
+          options:
+            - text: 彼女の気持ちは理解に堪えない。
+            - text: 彼女の気持ちは理解に難くない。
+            - text: 彼女の気持ちは理解に忍びない。
+            - text: 彼女の気持ちは理解に足りない。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 彼のりんごは想像に難くない。
+            - text: この坂は走るに難くない。
+            - text: 彼の苦労は想像に難くない。
+            - text: この水は飲むに難くない。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「結果は想像に難くない。」mean?
+          options:
+            - text: The result is easy to guess.
+            - text: The result is hard to guess.
+            - text: There is no result.
+            - text: The result was a surprise.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「母がどんなに喜んだか、想像に難くない。」mean?
+          options:
+            - text: One cannot imagine my mother being glad.
+            - text: My mother imagined that she was glad.
+            - text: One can easily imagine how glad my mother was.
+            - text: My mother was not very glad.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼が怒ったのは理解に難くない。」mean?
+          options:
+            - text: It is hard to understand why they got angry.
+            - text: They did not understand and got angry.
+            - text: It is easy to understand why they got angry.
+            - text: They were not angry.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the form say?
+          options:
+            - text: that it is difficult
+            - text: that it is forbidden
+            - text: that it is easy
+            - text: that it is over
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which nouns go with it?
+          options:
+            - text: 机 and いす
+            - text: 朝 and 夜
+            - text: 想像 and 理解
+            - text: 右 and 左
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: stiff and written
+            - text: childish
+            - text: rude
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the everyday way to say it?
+          options:
+            - text: 簡単に想像できる
+            - text: 想像してはいけない
+            - text: 想像したことがない
+            - text: 想像しておく
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is not hard to imagine their surprise. (use 驚き)
+          before: 彼の
+          after: は想像に難くない。
+          accept:
+            - text: 驚き
+            - text: おどろき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is not hard to imagine that life was hard.
+          before: 生活が苦しかったことは想像に
+          after: 。
+          accept:
+            - text: 難くない
+            - text: かたくない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is easy to understand why they left. (use 理解)
+          before: 彼が去った理由は
+          after: に難くない。
+          accept:
+            - text: 理解
+            - text: りかい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is not hard to imagine the pain of parting. (use 別れ)
+          before: ''
+          after: のつらさは想像に難くない。
+          accept:
+            - text: 別れ
+            - text: わかれ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is not hard to imagine how lonely they were. (use 想像)
+          before: どんなに寂しかったか、
+          after: に難くない。
+          accept:
+            - text: 想像
+            - text: そうぞう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is not hard to imagine the result of the war. (use 戦争)
+          before: ''
+          after: の結果は想像に難くない。
+          accept:
+            - text: 戦争
+            - text: せんそう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is not hard to imagine that prices will rise.
+          before: 物価が上がることは想像
+          after: 。
+          accept:
+            - text: に難くない
+            - text: にかたくない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The child's joy is not hard to imagine. (use 喜び)
+          before: 子供の
+          after: は想像に難くない。
+          accept:
+            - text: 喜び
+            - text: よろこび
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Their effort is not hard to imagine.
+          answer:
+            text: 彼の努力は想像に難くない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 努力
+                base: 努力
+                reading: どりょく
+                item: ja:word:努力:どりょく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 想像
+                base: 想像
+                reading: そうぞう
+                item: ja:word:想像:そうぞう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 難くない
+                base: 難い
+                reading: かたくない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The reason is not hard to understand.
+          answer:
+            text: 理由は理解に難くない。
+            tiles:
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 理解
+                base: 理解
+                reading: りかい
+                item: ja:word:理解:りかい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 難くない
+                base: 難い
+                reading: かたくない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is not hard to imagine that they cried.
+          answer:
+            text: 彼が泣いたことは想像に難くない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 泣いた
+                base: 泣く
+                reading: ないた
+                item: ja:word:泣く:なく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 想像
+                base: 想像
+                reading: そうぞう
+                item: ja:word:想像:そうぞう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 難くない
+                base: 難い
+                reading: かたくない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Their anger is not hard to imagine.
+          answer:
+            text: 彼の怒りは想像に難くない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 怒り
+                base: 怒り
+                reading: いかり
+                item: ja:word:怒り:いかり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 想像
+                base: 想像
+                reading: そうぞう
+                item: ja:word:想像:そうぞう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 難くない
+                base: 難い
+                reading: かたくない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The danger is not hard to imagine.
+          answer:
+            text: 危険は想像に難くない。
+            tiles:
+              - surface: 危険
+                base: 危険
+                reading: きけん
+                item: ja:word:危険:きけん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 想像
+                base: 想像
+                reading: そうぞう
+                item: ja:word:想像:そうぞう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 難くない
+                base: 難い
+                reading: かたくない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:discovery:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:原書:げんしょ
+      - ja:word:現行:げんこう
+      - ja:word:現地:げんち
+      - ja:word:採択:さいたく
+      - ja:word:採算:さいさん
+      - ja:word:採集:さいしゅう
+      - ja:word:収集:しゅうしゅう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 動力
+              match: motive power
+              item: ja:word:動力:どうりょく
+            - term: 熱量
+              match: amount of heat
+              item: ja:word:熱量:ねつりょう
+            - term: ワット
+              match: watt
+              item: ja:word:ワット:ワット
+            - term: 放射
+              match: radiation
+              item: ja:word:放射:ほうしゃ
+            - term: 放射能
+              match: radioactivity
+              item: ja:word:放射能:ほうしゃのう
+  - key: ja-en:n1:discovery:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:分散:ぶんさん
+      - ja:word:拡散:かくさん
+      - ja:word:追跡:ついせき
+      - ja:word:判定:はんてい
+      - ja:word:把握:はあく
+      - ja:word:認識:にんしき
+      - ja:word:究極:きゅうきょく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 静止
+              match: standing still
+              item: ja:word:静止:せいし
+            - term: 静的
+              match: static
+              item: ja:word:静的:せいてき
+            - term: 動的
+              match: dynamic
+              item: ja:word:動的:どうてき
+            - term: 単一
+              match: single
+              item: ja:word:単一:たんいつ
+            - term: 比例
+              match: proportion
+              item: ja:word:比例:ひれい
+  - key: ja-en:n1:discovery:kanji-2
+    type: kanji
+    title: Kanji 典 妃 笛 赳 婆
+    status: published
+    items:
+      - ja:kanji:典
+      - ja:kanji:妃
+      - ja:kanji:笛
+      - ja:kanji:赳
+      - ja:kanji:婆
+  - key: ja-en:n1:discovery:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:discovery:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 理論
+              match: theory
+              item: ja:word:理論:りろん
+            - term: 論理
+              match: logic
+              item: ja:word:論理:ろんり
+            - term: 真理
+              match: truth
+              item: ja:word:真理:しんり
+            - term: 理屈
+              match: reasoning, argument
+              item: ja:word:理屈:りくつ
+            - term: 見地
+              match: point of view
+              item: ja:word:見地:けんち
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「機械を点検する」mean?
+          options:
+            - text: to break a machine
+            - text: to check a machine
+            - text: to buy a machine
+            - text: to sell a machine
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「原書で読む」mean?
+          options:
+            - text: to read it in the original language
+            - text: to read it in translation
+            - text: to read it for the first time
+            - text: to read it aloud
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主観
+              match: subjectivity
+              item: ja:word:主観:しゅかん
+            - term: 客観
+              match: objectivity
+              item: ja:word:客観:きゃっかん
+            - term: 普遍
+              match: universality
+              item: ja:word:普遍:ふへん
+            - term: 本質
+              match: essence
+              item: ja:word:本質:ほんしつ
+            - term: 実質
+              match: substance
+              item: ja:word:実質:じっしつ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「虫を採集する」mean?
+          options:
+            - text: to collect insects
+            - text: to fear insects
+            - text: to kill insects
+            - text: to draw insects
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「警察が犯人を追跡する」mean?
+          options:
+            - text: The police free the criminal.
+            - text: The police chase the criminal.
+            - text: The police meet the criminal.
+            - text: The police forget the criminal.
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 根底
+              match: foundation, root
+              item: ja:word:根底:こんてい
+            - term: 根本
+              match: basis
+              item: ja:word:根本:こんぽん
+            - term: 言論
+              match: speech, expression of opinion
+              item: ja:word:言論:げんろん
+            - term: 説く
+              match: to explain, to preach
+              item: ja:word:説く:とく
+            - term: 定まる
+              match: to be settled
+              item: ja:word:定まる:さだまる
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is not hard to imagine the parents' sorrow.
+          before: 親の悲しみは想像に
+          after: 。
+          accept:
+            - text: 難くない
+            - text: かたくない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It was a good experience for me. (use 体験)
+          before: それは私にとっていい
+          after: だった。
+          accept:
+            - text: 体験
+            - text: たいけん
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 定める
+              match: to decide, to lay down
+              item: ja:word:定める:さだめる
+            - term: 暗示
+              match: hint, suggestion
+              item: ja:word:暗示:あんじ
+            - term: 意図
+              match: intention
+              item: ja:word:意図:いと
+            - term: 他意
+              match: ulterior motive
+              item: ja:word:他意:たい
+            - term: 厳密
+              match: strict, exact
+              item: ja:word:厳密:げんみつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: An accident occurred this morning. (use 発生)
+          before: 今朝、事故が
+          after: した。
+          accept:
+            - text: 発生
+            - text: はっせい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They went to the actual place and helped.
+          answer:
+            text: 彼は現地へ行って手伝った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 現地
+                base: 現地
+                reading: げんち
+                item: ja:word:現地:げんち
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行って
+                base: 行く
+                reading: いって
+                item: ja:word:行く:いく
+              - surface: 手伝った
+                base: 手伝う
+                reading: てつだった
+                item: ja:word:手伝う:てつだう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 即する
+              match: to be in line with
+              item: ja:word:即する:そくする
+            - term: 踏まえる
+              match: to be based on
+              item: ja:word:踏まえる:ふまえる
+            - term: 伝達
+              match: passing on (information)
+              item: ja:word:伝達:でんたつ
+            - term: コミュニケーション
+              match: communication
+              item: ja:word:コミュニケーション:コミュニケーション
+            - term: メッセージ
+              match: message
+              item: ja:word:メッセージ:メッセージ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It was a new attempt.
+          answer:
+            text: それは新しい試みだった。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 試み
+                base: 試み
+                reading: こころみ
+                item: ja:word:試み:こころみ
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “ultimate”?
+          answerLanguage: target
+          accept:
+            - text: 究極
+            - text: きゅうきょく

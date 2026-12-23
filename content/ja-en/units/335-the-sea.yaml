@@ -1,0 +1,765 @@
+# N1 unit 83 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:the-sea
+section: ja-en:n1-5
+title: The open sea
+status: published
+lessons:
+  - key: ja-en:n1:the-sea:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:沿岸:えんがん
+      - ja:word:浜:はま
+      - ja:word:浜辺:はまべ
+      - ja:word:海峡:かいきょう
+      - ja:word:海流:かいりゅう
+      - ja:word:潮:しお
+      - ja:word:渦:うず
+      - ja:word:海抜:かいばつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 災害
+              match: disaster
+              item: ja:word:災害:さいがい
+            - term: 天災
+              match: natural disaster
+              item: ja:word:天災:てんさい
+            - term: 津波
+              match: tsunami
+              item: ja:word:津波:つなみ
+            - term: 洪水
+              match: flood
+              item: ja:word:洪水:こうずい
+            - term: 氾濫
+              match: overflowing
+              item: ja:word:氾濫:はんらん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 悲惨
+              match: miserable, tragic
+              item: ja:word:悲惨:ひさん
+            - term: 犠牲
+              match: sacrifice, victim
+              item: ja:word:犠牲:ぎせい
+            - term: 出血
+              match: bleeding
+              item: ja:word:出血:しゅっけつ
+            - term: 沈没
+              match: sinking
+              item: ja:word:沈没:ちんぼつ
+            - term: 墜落
+              match: crash (of a plane)
+              item: ja:word:墜落:ついらく
+  - key: ja-en:n1:the-sea:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:漂う:ただよう
+      - ja:word:貝殻:かいがら
+      - ja:word:潜る:くぐる
+      - ja:word:沈める:しずめる
+      - ja:word:浸す:ひたす
+      - ja:word:沼:ぬま
+      - ja:word:源:みなもと
+      - ja:word:河川:かせん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 雪崩
+              match: avalanche
+              item: ja:word:雪崩:なだれ
+            - term: 暴風
+              match: violent wind
+              item: ja:word:暴風:ぼうふう
+            - term: 噴出
+              match: gushing out
+              item: ja:word:噴出:ふんしゅつ
+            - term: 遭難
+              match: meeting with disaster
+              item: ja:word:遭難:そうなん
+            - term: 避難
+              match: taking shelter
+              item: ja:word:避難:ひなん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 転落
+              match: falling (off)
+              item: ja:word:転落:てんらく
+            - term: 脱出
+              match: escape, getting out
+              item: ja:word:脱出:だっしゅつ
+            - term: 大水
+              match: high water
+              item: ja:word:大水:おおみず
+            - term: 叫び
+              match: shout, cry
+              item: ja:word:叫び:さけび
+            - term: 進出
+              match: moving into (a market)
+              item: ja:word:進出:しんしゅつ
+  - key: ja-en:n1:the-sea:kanji-1
+    type: kanji
+    title: Kanji 浜 潮 浸 沼 漂 桐
+    status: published
+    items:
+      - ja:kanji:浜
+      - ja:kanji:潮
+      - ja:kanji:浸
+      - ja:kanji:沼
+      - ja:kanji:漂
+      - ja:kanji:桐
+  - key: ja-en:n1:the-sea:n-bakari
+    type: grammar
+    title: 'Just about to: んばかりに'
+    status: published
+    items:
+      - ja:grammar:n-bakari
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She begged, almost crying.”?
+          options:
+            - text: 彼女は泣くんばかりに頼んだ。
+            - text: 彼女は泣いんばかりに頼んだ。
+            - text: 彼女は泣かんばかりに頼んだ。
+            - text: 彼女は泣きんばかりに頼んだ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They opened the door as if to say go home.”?
+          options:
+            - text: 帰れと言うまでもなく、彼はドアを開けた。
+            - text: 帰れと言うべくもなく、彼はドアを開けた。
+            - text: 帰れと言ったそばから、彼はドアを開けた。
+            - text: 帰れと言わんばかりに、彼はドアを開けた。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 私は毎日寝んばかりに寝る。
+            - text: 彼は飛び上がらんばかりに喜んだ。
+            - text: 彼は電車に乗らんばかりに行ってください。
+            - text: 私は朝ご飯を食べんばかりに食べた。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「かごが割れんばかりにいっぱいだ。」mean?
+          options:
+            - text: The basket is so full that it almost breaks.
+            - text: The basket broke because it was full.
+            - text: The basket is broken and empty.
+            - text: The basket is never full.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「倒れんばかりに疲れていた」mean?
+          options:
+            - text: tired after falling down
+            - text: too tired to stand up again
+            - text: not tired at all
+            - text: so tired that one almost fell down
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お前が悪いと言わんばかりの顔」mean?
+          options:
+            - text: a face that says sorry
+            - text: a face that seems to say “it is your fault”
+            - text: the face of a bad person
+            - text: a face that says nothing
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Did it really happen?
+          options:
+            - text: Yes, it happened.
+            - text: It will happen tomorrow.
+            - text: No, it only looked close to happening.
+            - text: It happens every day.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the form of する?
+          options:
+            - text: せんばかり
+            - text: しんばかり
+            - text: さんばかり
+            - text: すんばかり
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the form before a noun?
+          options:
+            - text: んばかりな
+            - text: んばかりだ
+            - text: んばかりに
+            - text: んばかりの
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Whom is it mostly used about?
+          options:
+            - text: oneself
+            - text: nobody
+            - text: someone other than oneself
+            - text: only animals
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They ran up to me, almost shouting. (use 叫ぶ)
+          before: 彼は
+          after: んばかりに走ってきた。
+          accept:
+            - text: 叫ば
+            - text: さけば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The dog came, almost flying. (use 飛ぶ)
+          before: 犬は
+          after: んばかりにやって来た。
+          accept:
+            - text: 飛ば
+            - text: とば
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She nodded, almost crying. (use 泣く)
+          before: 彼女は
+          after: んばかりにうなずいた。
+          accept:
+            - text: 泣か
+            - text: なか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They looked at me as if to say “you are lying”. (use 言う)
+          before: 嘘だと
+          after: んばかりに私を見た。
+          accept:
+            - text: 言わ
+            - text: いわ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The wind was so strong that the tree almost fell. (use 倒れる)
+          before: 木が
+          after: んばかりの風だった。
+          accept:
+            - text: 倒れ
+            - text: たおれ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They were almost jumping with joy.
+          before: 飛び上がら
+          after: 喜んだ。
+          accept:
+            - text: んばかりに
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The applause almost shook the hall. (use 揺れる)
+          before: ホールが
+          after: んばかりの拍手だった。
+          accept:
+            - text: 揺れ
+            - text: ゆれ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They bowed so low that their head almost touched the floor.
+          before: 頭が床に付か
+          after: お辞儀をした。
+          accept:
+            - text: んばかりに
+            - text: んばかりの
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They begged, almost crying.
+          answer:
+            text: 彼は泣かんばかりに頼んだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 泣かん
+                base: 泣く
+                reading: なかん
+                item: ja:word:泣く:なく
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 頼んだ
+                base: 頼む
+                reading: たのんだ
+                item: ja:word:頼む:たのむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They looked at me as if to say “stop”.
+          answer:
+            text: やめろと言わんばかりに私を見た。
+            tiles:
+              - surface: やめろ
+                base: やめる
+                reading: やめろ
+                item: ja:word:止める:やめる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言わん
+                base: 言う
+                reading: いわん
+                item: ja:word:言う:いう
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They were so happy that they almost danced.
+          answer:
+            text: 踊らんばかりに喜んだ。
+            tiles:
+              - surface: 踊らん
+                base: 踊る
+                reading: おどらん
+                item: ja:word:踊る:おどる
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 喜んだ
+                base: 喜ぶ
+                reading: よろこんだ
+                item: ja:word:喜ぶ:よろこぶ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They are so angry that they almost hit me.
+          answer:
+            text: 殴らんばかりに怒っている。
+            tiles:
+              - surface: 殴らん
+                base: 殴る
+                reading: なぐらん
+                item: ja:word:殴る:なぐる
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 怒っている
+                base: 怒る
+                reading: おこっている
+                item: ja:word:怒る:おこる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The bag almost breaks, it is so full.
+          answer:
+            text: 袋が破れんばかりだ。
+            tiles:
+              - surface: 袋
+                base: 袋
+                reading: ふくろ
+                item: ja:word:袋:ふくろ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 破れん
+                base: 破れる
+                reading: やぶれん
+                item: ja:word:破れる:やぶれる
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:the-sea:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:にじむ:にじむ
+      - ja:word:上陸:じょうりく
+      - ja:word:着陸:ちゃくりく
+      - ja:word:桐:きり
+      - ja:word:立体:りったい
+      - ja:word:沿い:ぞい
+      - ja:word:沿う:そう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 埋まる
+              match: to be buried
+              item: ja:word:埋まる:うずまる
+            - term: 崩壊
+              match: collapse
+              item: ja:word:崩壊:ほうかい
+            - term: 危機
+              match: crisis
+              item: ja:word:危機:きき
+            - term: 緊急
+              match: urgent
+              item: ja:word:緊急:きんきゅう
+            - term: 悲鳴
+              match: scream
+              item: ja:word:悲鳴:ひめい
+  - key: ja-en:n1:the-sea:kanji-2
+    type: kanji
+    title: Kanji 渦 峡 殻 附 奎
+    status: published
+    items:
+      - ja:kanji:渦
+      - ja:kanji:峡
+      - ja:kanji:殻
+      - ja:kanji:附
+      - ja:kanji:奎
+  - key: ja-en:n1:the-sea:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:the-sea:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気象
+              match: weather, meteorology
+              item: ja:word:気象:きしょう
+            - term: 晴天
+              match: fine weather
+              item: ja:word:晴天:せいてん
+            - term: 雨天
+              match: rainy weather
+              item: ja:word:雨天:うてん
+            - term: 降水
+              match: rainfall
+              item: ja:word:降水:こうすい
+            - term: 稲光
+              match: flash of lightning
+              item: ja:word:稲光:いなびかり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「海抜五百メートル」tell you?
+          options:
+            - text: how deep the sea is
+            - text: how far the sea is
+            - text: how long a road is
+            - text: how high a place is
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「水に浸す」mean?
+          options:
+            - text: to soak in water
+            - text: to pour water
+            - text: to drink water
+            - text: to boil water
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 日焼け
+              match: sunburn, tan
+              item: ja:word:日焼け:ひやけ
+            - term: うっとうしい
+              match: gloomy, annoying
+              item: ja:word:うっとうしい:うっとうしい
+            - term: 兆し
+              match: sign, omen
+              item: ja:word:兆し:きざし
+            - term: 気流
+              match: air current
+              item: ja:word:気流:きりゅう
+            - term: 上空
+              match: sky (above a place)
+              item: ja:word:上空:じょうくう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「川に沿って歩く」mean?
+          options:
+            - text: to cross the river
+            - text: to walk in the river
+            - text: to walk away from the river
+            - text: to walk along the river
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She begged, almost crying.
+          before: 彼女は泣か
+          after: 頼んだ。
+          accept:
+            - text: んばかりに
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大空
+              match: the open sky
+              item: ja:word:大空:おおぞら
+            - term: かすむ
+              match: to be hazy
+              item: ja:word:かすむ:かすむ
+            - term: 露
+              match: dew
+              item: ja:word:露:つゆ
+            - term: 雨具
+              match: rain gear
+              item: ja:word:雨具:あまぐ
+            - term: ずぶ濡れ
+              match: soaked to the skin
+              item: ja:word:ずぶ濡れ:ずぶぬれ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I picked up a shell on the beach. (use 貝殻)
+          before: 浜辺で
+          after: を拾った。
+          accept:
+            - text: 貝殻
+            - text: かいがら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A small boat is drifting on the sea. (use 漂う)
+          before: 小さな船が海に
+          after: いる。
+          accept:
+            - text: 漂って
+            - text: ただよって
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: びっしょり
+              match: wet through
+              item: ja:word:びっしょり:びっしょり
+            - term: 水気
+              match: moisture
+              item: ja:word:水気:みずけ
+            - term: 潤う
+              match: to be moistened, to profit
+              item: ja:word:潤う:うるおう
+            - term: 飽和
+              match: saturation
+              item: ja:word:飽和:ほうわ
+            - term: 満月
+              match: full moon
+              item: ja:word:満月:まんげつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The plane landed safely. (use 着陸)
+          before: 飛行機は無事に
+          after: した。
+          accept:
+            - text: 着陸
+            - text: ちゃくりく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a swamp in the woods.
+          answer:
+            text: 森の中に沼がある。
+            tiles:
+              - surface: 森
+                base: 森
+                reading: もり
+              - surface: の
+                base: の
+                reading: の
+              - surface: 中
+                base: 中
+                reading: なか
+                item: ja:word:中:なか
+              - surface: に
+                base: に
+                reading: に
+              - surface: 沼
+                base: 沼
+                reading: ぬま
+                item: ja:word:沼:ぬま
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 照り返す
+              match: to reflect (light)
+              item: ja:word:照り返す:てりかえす
+            - term: 弱まる
+              match: to weaken
+              item: ja:word:弱まる:よわまる
+            - term: 強まる
+              match: to get strong
+              item: ja:word:強まる:つよまる
+            - term: 仰ぐ
+              match: to look up at
+              item: ja:word:仰ぐ:あおぐ
+            - term: 落下
+              match: falling, dropping
+              item: ja:word:落下:らっか
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The tide is high in the morning.
+          answer:
+            text: 朝は潮が高い。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 潮
+                base: 潮
+                reading: しお
+                item: ja:word:潮:しお
+              - surface: が
+                base: が
+                reading: が
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “coast”?
+          answerLanguage: target
+          accept:
+            - text: 沿岸
+            - text: えんがん

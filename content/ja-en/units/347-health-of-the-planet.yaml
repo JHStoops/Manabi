@@ -1,0 +1,806 @@
+# N1 unit 95 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:health-of-the-planet
+section: ja-en:n1-5
+title: Earth in the balance
+status: published
+lessons:
+  - key: ja-en:n1:health-of-the-planet:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:保温:ほおん
+      - ja:word:補強:ほきょう
+      - ja:word:放置:ほうち
+      - ja:word:放出:ほうしゅつ
+      - ja:word:統合:とうごう
+      - ja:word:運用:うんよう
+      - ja:word:両極:りょうきょく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: システム
+              match: system
+              item: ja:word:システム:システム
+            - term: 機構
+              match: mechanism, organization
+              item: ja:word:機構:きこう
+            - term: オンライン
+              match: online
+              item: ja:word:オンライン:オンライン
+            - term: オートマチック
+              match: automatic
+              item: ja:word:オートマチック:オートマチック
+            - term: コントロール
+              match: control
+              item: ja:word:コントロール:コントロール
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 革命
+              match: revolution
+              item: ja:word:革命:かくめい
+            - term: 万能
+              match: good for everything
+              item: ja:word:万能:ばんのう
+            - term: 惑星
+              match: planet
+              item: ja:word:惑星:わくせい
+            - term: 天体
+              match: heavenly body
+              item: ja:word:天体:てんたい
+            - term: 星座
+              match: constellation
+              item: ja:word:星座:せいざ
+  - key: ja-en:n1:health-of-the-planet:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:アクセル:アクセル
+      - ja:word:化する:かする
+      - ja:word:消去:しょうきょ
+      - ja:word:浪費:ろうひ
+      - ja:word:無駄遣い:むだづかい
+      - ja:word:倹約:けんやく
+      - ja:word:尽きる:つきる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: フォーム
+              match: form
+              item: ja:word:フォーム:フォーム
+            - term: 操る
+              match: to handle, to manipulate
+              item: ja:word:操る:あやつる
+            - term: 操縦
+              match: steering, piloting
+              item: ja:word:操縦:そうじゅう
+            - term: 模倣
+              match: imitation
+              item: ja:word:模倣:もほう
+            - term: ネット
+              match: net
+              item: ja:word:ネット:ネット
+  - key: ja-en:n1:health-of-the-planet:kanji-1
+    type: kanji
+    title: Kanji 尽 浪 倹 駄 炉
+    status: published
+    items:
+      - ja:kanji:尽
+      - ja:kanji:浪
+      - ja:kanji:倹
+      - ja:kanji:駄
+      - ja:kanji:炉
+  - key: ja-en:n1:health-of-the-planet:hitori-nomi-narazu
+    type: grammar
+    title: 'Not this one alone: ひとり〜のみならず'
+    status: published
+    items:
+      - ja:grammar:hitori-nomi-narazu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a problem not only of Japan but of the world.”?
+          options:
+            - text: これはひとり日本のみなれば、世界の問題だ。
+            - text: これはひとり日本のみなくて、世界の問題だ。
+            - text: これはひとり日本のみならず、世界の問題だ。
+            - text: これはひとり日本のみならば、世界の問題だ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Not only students but teachers too learn.”?
+          options:
+            - text: ひとり学生のみならず、先生も学ぶ。
+            - text: ひとり学生をよそに、先生も学ぶ。
+            - text: ひとり学生ぐるみで、先生も学ぶ。
+            - text: ひとり学生なくして、先生も学ぶ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: ひとり東京のみならず、全国で雨が降った。
+            - text: ひとり東京のみならず、東京で雨が降った。
+            - text: ひとり三時のみならず、起きた。
+            - text: ひとり静かのみならず、部屋だ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ひとり彼のみならず、みんなが反対した。」mean?
+          options:
+            - text: Only one person was against it.
+            - text: Not only they but everyone was against it.
+            - text: Everyone but them was against it.
+            - text: They alone said yes.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ひとり子供のみならず、大人も楽しめる。」mean?
+          options:
+            - text: Only children can enjoy it.
+            - text: Adults can enjoy it as well as children.
+            - text: A child enjoys it alone.
+            - text: Adults enjoy it without children.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ひとり政府のみならず、国民の責任でもある。」say?
+          options:
+            - text: It is only the government's responsibility.
+            - text: It is one person's responsibility.
+            - text: It is the people's responsibility too.
+            - text: Nobody is responsible.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ひとり mean here?
+          options:
+            - text: one person
+            - text: alone at home
+            - text: the first
+            - text: only
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often follows のみならず?
+          options:
+            - text: か
+            - text: ください
+            - text: も with a second noun
+            - text: ましょう
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: だけなら
+            - text: だけあって
+            - text: だけでも
+            - text: だけでなく
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where is it used?
+          options:
+            - text: in talk with babies
+            - text: on menus
+            - text: in short notes
+            - text: in essays and speeches
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Not only the young but the old too use it. (use 若い人)
+          before: ひとり
+          after: のみならず、老人も使う。
+          accept:
+            - text: 若い人
+            - text: わかいひと
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Not only the company but the whole town suffers.
+          before: ひとり会社の
+          after: 、町全体が苦しむ。
+          accept:
+            - text: みならず
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Not only the army but the people too fought. (use 軍隊)
+          before: ひとり
+          after: のみならず、国民も戦った。
+          accept:
+            - text: 軍隊
+            - text: ぐんたい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It harms not only the smoker but those around them. (use 本人)
+          before: ひとり
+          after: のみならず、周りの人にも害がある。
+          accept:
+            - text: 本人
+            - text: ほんにん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Not only this school but every school has the problem.
+          before: ''
+          after: この学校のみならず、どの学校にも問題がある。
+          accept:
+            - text: ひとり
+            - text: 一人
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Not only the mother but the father too was glad. (use 母)
+          before: ひとり
+          after: のみならず、父も喜んだ。
+          accept:
+            - text: 母
+            - text: はは
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is a concern not only for doctors but for everyone.
+          before: ひとり医者
+          after: 、みんなの問題だ。
+          accept:
+            - text: のみならず
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Not only people but animals too need water. (use 人間)
+          before: ひとり
+          after: のみならず、動物にも水が必要だ。
+          accept:
+            - text: 人間
+            - text: にんげん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Not only Japan but Europe too is hot.
+          answer:
+            text: ひとり日本のみならずヨーロッパも暑い。
+            tiles:
+              - surface: ひとり
+                base: ひとり
+                reading: ひとり
+                item: ja:word:一人:ひとり
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: ならず
+                base: なる
+                reading: ならず
+                item: ja:word:なる:なる
+              - surface: ヨーロッパ
+                base: ヨーロッパ
+                reading: よーろっぱ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Not only I but everyone thinks so.
+          answer:
+            text: ひとり私のみならずみんなそう思う。
+            tiles:
+              - surface: ひとり
+                base: ひとり
+                reading: ひとり
+                item: ja:word:一人:ひとり
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: ならず
+                base: なる
+                reading: ならず
+                item: ja:word:なる:なる
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Not only men but women too worked.
+          answer:
+            text: ひとり男性のみならず女性も働いた。
+            tiles:
+              - surface: ひとり
+                base: ひとり
+                reading: ひとり
+                item: ja:word:一人:ひとり
+              - surface: 男性
+                base: 男性
+                reading: だんせい
+                item: ja:word:男性:だんせい
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: ならず
+                base: なる
+                reading: ならず
+                item: ja:word:なる:なる
+              - surface: 女性
+                base: 女性
+                reading: じょせい
+                item: ja:word:女性:じょせい
+              - surface: も
+                base: も
+                reading: も
+              - surface: 働いた
+                base: 働く
+                reading: はたらいた
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Not only children but parents too learn.
+          answer:
+            text: ひとり子供のみならず親も学ぶ。
+            tiles:
+              - surface: ひとり
+                base: ひとり
+                reading: ひとり
+                item: ja:word:一人:ひとり
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: ならず
+                base: なる
+                reading: ならず
+                item: ja:word:なる:なる
+              - surface: 親
+                base: 親
+                reading: おや
+                item: ja:word:親:おや
+              - surface: も
+                base: も
+                reading: も
+              - surface: 学ぶ
+                base: 学ぶ
+                reading: まなぶ
+                item: ja:word:学ぶ:まなぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Not only the town but the country changed.
+          answer:
+            text: ひとり町のみならず国も変わった。
+            tiles:
+              - surface: ひとり町
+                base: ひとり町
+                reading: ひとりまち
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: ならず
+                base: なる
+                reading: ならず
+                item: ja:word:なる:なる
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: も
+                base: も
+                reading: も
+              - surface: 変わった
+                base: 変わる
+                reading: かわった
+                item: ja:word:変わる:かわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:health-of-the-planet:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:尽くす:つくす
+      - ja:word:使い道:つかいみち
+      - ja:word:物体:ぶったい
+      - ja:word:広まる:ひろまる
+      - ja:word:費やす:ついやす
+      - ja:word:絶つ:たつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: コンタクト
+              match: contact lens, contact
+              item: ja:word:コンタクト:コンタクト
+            - term: カット
+              match: cut
+              item: ja:word:カット:カット
+            - term: ドライ
+              match: dry, unsentimental
+              item: ja:word:ドライ:ドライ
+            - term: サイクル
+              match: cycle
+              item: ja:word:サイクル:サイクル
+            - term: バー
+              match: bar
+              item: ja:word:バー:バー
+  - key: ja-en:n1:health-of-the-planet:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:存続:そんぞく
+      - ja:word:保つ:たもつ
+      - ja:word:養成:ようせい
+      - ja:word:育成:いくせい
+      - ja:word:利根:りこん
+      - ja:word:生理:せいり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: トラブル
+              match: trouble
+              item: ja:word:トラブル:トラブル
+            - term: 特有
+              match: peculiar to
+              item: ja:word:特有:とくゆう
+            - term: 導入
+              match: introduction (of a system)
+              item: ja:word:導入:どうにゅう
+            - term: 画期的
+              match: epoch-making
+              item: ja:word:画期的:かっきてき
+            - term: 革新
+              match: innovation
+              item: ja:word:革新:かくしん
+  - key: ja-en:n1:health-of-the-planet:kanji-2
+    type: kanji
+    title: Kanji 幻 掌 奴 蚊 鯛
+    status: published
+    items:
+      - ja:kanji:幻
+      - ja:kanji:掌
+      - ja:kanji:奴
+      - ja:kanji:蚊
+      - ja:kanji:鯛
+  - key: ja-en:n1:health-of-the-planet:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:health-of-the-planet:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 向上
+              match: improvement
+              item: ja:word:向上:こうじょう
+            - term: 増進
+              match: increase (of health, power)
+              item: ja:word:増進:ぞうしん
+            - term: 増強
+              match: reinforcement
+              item: ja:word:増強:ぞうきょう
+            - term: 強める
+              match: to strengthen
+              item: ja:word:強める:つよめる
+            - term: 高まる
+              match: to rise
+              item: ja:word:高まる:たかまる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「力が尽きる」mean?
+          options:
+            - text: to gain strength
+            - text: to show strength
+            - text: to run out of strength
+            - text: to save strength
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「人のために尽くす」mean?
+          options:
+            - text: to ask others for help
+            - text: to do all one can for others
+            - text: to use other people
+            - text: to be tired of people
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 深める
+              match: to deepen
+              item: ja:word:深める:ふかめる
+            - term: 早める
+              match: to hasten
+              item: ja:word:早める:はやめる
+            - term: 決行
+              match: carrying out (a plan)
+              item: ja:word:決行:けっこう
+            - term: アプローチ
+              match: approach
+              item: ja:word:アプローチ:アプローチ
+            - term: 改まる
+              match: to be renewed, to become formal
+              item: ja:word:改まる:あらたまる
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does stepping on the「アクセル」do?
+          options:
+            - text: The car stops.
+            - text: The car goes faster.
+            - text: The car turns.
+            - text: The door opens.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is a problem not only of Japan but of the world.
+          before: ひとり日本
+          after: 、世界の問題だ。
+          accept:
+            - text: のみならず
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 覆す
+              match: to overturn
+              item: ja:word:覆す:くつがえす
+            - term: 変革
+              match: reform, change
+              item: ja:word:変革:へんかく
+            - term: 変動
+              match: fluctuation
+              item: ja:word:変動:へんどう
+            - term: 一変
+              match: complete change
+              item: ja:word:一変:いっぺん
+            - term: 転じる
+              match: to turn, to shift
+              item: ja:word:転じる:てんじる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not waste money. (use 無駄遣い)
+          before: お金の
+          after: をするな。
+          accept:
+            - text: 無駄遣い
+            - text: むだづかい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They keep a distance from others. (use 保つ)
+          before: 彼は人と距離を
+          after: いる。
+          accept:
+            - text: 保って
+            - text: たもって
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 規模
+              match: scale
+              item: ja:word:規模:きぼ
+            - term: ダウン
+              match: down
+              item: ja:word:ダウン:ダウン
+            - term: 減少
+              match: decrease
+              item: ja:word:減少:げんしょう
+            - term: 削減
+              match: cutback
+              item: ja:word:削減:さくげん
+            - term: 軽減
+              match: easing, reduction
+              item: ja:word:軽減:けいげん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They spent ten years on the study.
+          answer:
+            text: 研究に十年を費やした。
+            tiles:
+              - surface: 研究
+                base: 研究
+                reading: けんきゅう
+                item: ja:word:研究:けんきゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 十年
+                base: 十年
+                reading: じゅうねん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 費やした
+                base: 費やす
+                reading: ついやした
+                item: ja:word:費やす:ついやす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き上げる
+              match: to raise
+              item: ja:word:引き上げる:ひきあげる
+            - term: 上回る
+              match: to exceed
+              item: ja:word:上回る:うわまわる
+            - term: 大幅
+              match: big, drastic
+              item: ja:word:大幅:おおはば
+            - term: 著しい
+              match: remarkable
+              item: ja:word:著しい:いちじるしい
+            - term: 満たす
+              match: to satisfy, to fill
+              item: ja:word:満たす:みたす
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: An old bicycle was left there.
+          answer:
+            text: 古い自転車が放置されていた。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 自転車
+                base: 自転車
+                reading: じてんしゃ
+                item: ja:word:自転車:じてんしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 放置されていた
+                base: 放置する
+                reading: ほうちされていた
+                item: ja:word:放置:ほうち
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 持続
+              match: continuation
+              item: ja:word:持続:じぞく
+            - term: 清算
+              match: settling (accounts)
+              item: ja:word:清算:せいさん
+            - term: 試み
+              match: attempt
+              item: ja:word:試み:こころみ
+            - term: 試みる
+              match: to attempt
+              item: ja:word:試みる:こころみる
+            - term: 模索
+              match: groping (for)
+              item: ja:word:模索:もさく
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “thrift”?
+          answerLanguage: target
+          accept:
+            - text: 倹約
+            - text: けんやく
