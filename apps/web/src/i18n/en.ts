@@ -1037,6 +1037,8 @@ export const en = {
   // FR-042: exercise renderers.
   exercise: {
     fillBlank: { blank: 'Missing word' },
+    /** The buttons for letters a keyboard may lack (á, ñ). */
+    letters: 'Letters',
     matchPairs: 'Tap the matching pairs',
     notAPair: 'Not a pair. Try again.',
     paired: '{{term}} and {{match}} match. {{done}} of {{total}} pairs found.',

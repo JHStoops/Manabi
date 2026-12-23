@@ -59,5 +59,6 @@ export * from './unitChallenge';
 export * from './sentence';
 export * from './sentenceEditor';
 export * from './social';
+export * from './spacedLanguage';
 export * from './settings';
 export * from './xp';

@@ -164,13 +164,17 @@ describe('VocabularyPage', () => {
       type: 'word',
       levelCode: 'A1',
       stage: null,
-      data: { word: 'agua', meaning: 'water' },
+      data: {
+        written: 'agua',
+        gender: 'f',
+        senses: [{ partsOfSpeech: ['noun'], meanings: ['water'] }],
+      },
     };
     mount(settings(3), { plugin: spanish, items: [agua] });
-    await loaded('agua');
-    const row = screen.getByRole('link', { name: /^agua .*water/ });
+    await loaded('el agua');
+    const row = screen.getByRole('link', { name: /^el agua .*water/ });
     within(row).getByText('water');
-    expect(within(row).getByText('agua').closest('[lang]')?.getAttribute('lang')).toBe('es');
+    expect(within(row).getByText('el agua').closest('[lang]')?.getAttribute('lang')).toBe('es');
   });
 
   it('offers Add to list on each row, named for its word (FR-250)', async () => {

@@ -138,6 +138,12 @@ export interface AnalyzerToken {
   baseForm: string | null;
   /** Reading in the analyzer's script (katakana for kuromoji); null when unknown. */
   reading: string | null;
+  /**
+   * #524: what else the surface may be, most likely first, from an analyzer that looks words up
+   * and does not read the sentence (a lexicon: Spanish vino is "wine" or "came"). The plugin
+   * chooses between them. Absent: the analyzer chose, or there is nothing else.
+   */
+  others?: readonly Pick<AnalyzerToken, 'pos' | 'baseForm'>[];
 }
 
 /**
@@ -281,6 +287,16 @@ export interface LanguagePlugin {
   scripts: readonly ScriptInfo[];
   /** Optional features this language supports (FR-241). */
   features: LanguageFeatures;
+  /**
+   * What a teaching card calls its `reading` line (plugin text in the base language, like `name`):
+   * Spanish shows a word's other forms there. Absent: "Reading".
+   */
+  readingLabel?: string;
+  /**
+   * Product Spec section 12: letters a learner's keyboard may lack (á, ñ), offered as buttons under
+   * a field for a typed answer in the language. Absent: none.
+   */
+  inputKeys?: readonly string[];
   /** Zod schemas for language-specific item `data`, keyed by item type (DR-06). */
   itemSchemas: Record<string, ZodTypeAny>;
   /**
