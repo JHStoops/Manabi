@@ -1,0 +1,1088 @@
+# A2 unit 65. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:carrying
+section: ru-en:a2-2
+title: Take it with you
+status: published
+lessons:
+  - key: ru-en:a2:carrying:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:принести
+      - ru:word:привезти
+      - ru:word:привозить
+      - ru:word:нести
+      - ru:word:везти
+      - ru:word:возить
+      - ru:word:уносить
+      - ru:word:унести
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: доро́га
+              match: road
+              item: ru:word:дорога
+            - term: путь
+              match: way
+              item: ru:word:путь
+            - term: автомоби́льный
+              match: car
+              item: ru:word:автомобильный
+            - term: легково́й автомоби́ль
+              match: passenger car
+              item: ru:word:легковой_автомобиль
+            - term: води́ть автомоби́ль
+              match: to drive a car
+              item: ru:word:водить_автомобиль
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: повора́чивать
+              match: to turn
+              item: ru:word:поворачивать
+            - term: ско́рость
+              match: speed
+              item: ru:word:скорость
+            - term: гара́ж
+              match: garage
+              item: ru:word:гараж
+            - term: па́ркинг
+              match: parking
+              item: ru:word:паркинг
+            - term: паркова́ть
+              match: to park
+              item: ru:word:парковать
+  - key: ru-en:a2:carrying:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:относить
+      - ru:word:отнести
+      - ru:word:отвезти
+      - ru:word:отвозить
+      - ru:word:отвести
+      - ru:word:отводить
+      - ru:word:забрать
+      - ru:word:забирать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: води́ть
+              match: to drive
+              item: ru:word:водить
+            - term: вести́
+              match: to lead
+              item: ru:word:вести
+            - term: е́здить
+              match: to go
+              item: ru:word:ездить
+            - term: шофёр
+              match: driver
+              item: ru:word:шофёр
+            - term: поворо́т
+              match: turn
+              item: ru:word:поворот
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: бензи́н
+              match: gasoline
+              item: ru:word:бензин
+            - term: колесо́
+              match: wheel
+              item: ru:word:колесо
+            - term: ава́рия
+              match: accident
+              item: ru:word:авария
+            - term: автомаши́на
+              match: car
+              item: ru:word:автомашина
+            - term: ме́дленно
+              match: slowly
+              item: ru:word:медленно
+  - key: ru-en:a2:carrying:nesti-vezti
+    type: grammar
+    title: 'To carry: on foot, by vehicle'
+    status: published
+    items:
+      - ru:grammar:nesti-vezti
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The waiter is bringing us the soup.”?
+          options:
+            - text: Официа́нт везёт нам суп.
+            - text: Официа́нт носи́ть нам суп.
+            - text: Официа́нт несёт нам суп.
+            - text: Официа́нт несу́т нам суп.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Dad is taking us to the station by car. (now)”?
+          options:
+            - text: Па́па несёт нас на вокза́л на маши́не.
+            - text: Па́па во́зит нас на вокза́л на маши́не сейча́с.
+            - text: Па́па везёт нас на вокза́л на маши́не.
+            - text: Па́па везёт нам на вокза́л на маши́не.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Every day he drives the children to school.”?
+          options:
+            - text: Ка́ждый день он везёт дете́й в шко́лу.
+            - text: Ка́ждый день он но́сит дете́й в шко́лу.
+            - text: Ка́ждый день он во́зит дете́й в шко́лу.
+            - text: Ка́ждый день он во́зит де́тям в шко́лу.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She was carrying a big bag. (one way)”?
+          options:
+            - text: Она́ несла́ большу́ю су́мку.
+            - text: Она́ нёс большу́ю су́мку.
+            - text: Она́ везла́ больша́я су́мка.
+            - text: Она́ нести́ большу́ю су́мку.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Куда́ вы везёте э́ти фру́кты?” mean?
+          options:
+            - text: Where are you taking these fruits?
+            - text: Where did you buy these fruits?
+            - text: Where do you put these fruits?
+            - text: Who is bringing you these fruits?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Мне сего́дня везёт!” mean?
+          options:
+            - text: I'm lucky today!
+            - text: They are driving me today!
+            - text: I'm driving today!
+            - text: Somebody carries me today!
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Такси́ ___ тури́стов в оте́ль.” (now) Which form fits?
+          options:
+            - text: несёт
+            - text: везёт
+            - text: но́сит
+            - text: вози́ть
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ма́ма ___ ребёнка на рука́х.” (now, on foot) Which form fits?
+          options:
+            - text: несёт
+            - text: везёт
+            - text: во́зит
+            - text: несу́т
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“вози́ть”: which form goes with “я”?'
+          options:
+            - text: возю́
+            - text: вожу́
+            - text: везу́
+            - text: во́зу
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Он всегда́ ___ с собо́й па́спорт.” (in his bag, everywhere he walks)
+            Which form fits?
+          options:
+            - text: вози́ть
+            - text: везёт
+            - text: но́сит
+            - text: несёт
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What are you carrying? (to a friend, on foot)
+          before: 'Что ты '
+          after: '?'
+          accept:
+            - text: несёшь
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The bus is taking the tourists to the museum.
+          before: 'Авто́бус '
+          after: ' тури́стов в музе́й.'
+          accept:
+            - text: везёт
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He carried the child home. (on foot)
+          before: 'Он '
+          after: ' ребёнка домо́й.'
+          accept:
+            - text: нёс
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I drive my daughter to the doctor every month. (вози́ть)
+          before: 'Ка́ждый ме́сяц я '
+          after: ' дочь к врачу́.'
+          accept:
+            - text: вожу́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are carrying the table to the kitchen. (on foot)
+          before: 'Они́ '
+          after: ' стол на ку́хню.'
+          accept:
+            - text: несу́т
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The taxi was taking us home.
+          before: 'Такси́ '
+          after: ' нас домо́й.'
+          accept:
+            - text: везло́
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (я, сейча́с, пешко́м)
+          word: носи́ть
+          accept:
+            - text: несу́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (они́, сейча́с, на маши́не)
+          word: вози́ть
+          accept:
+            - text: везу́т
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (он, ка́ждый день, на маши́не)
+          word: везти́
+          accept:
+            - text: во́зит
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am taking a present to my grandma. (by transport, now)
+          answer:
+            text: Я везу подарок бабушке.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: везу
+                base: везти
+                reading: везу́
+                item: ru:word:везти
+              - surface: подарок
+                base: подарок
+                reading: пода́рок
+                item: ru:word:подарок
+              - surface: бабушке
+                base: бабушка
+                reading: ба́бушке
+                item: ru:word:бабушка
+          distractors:
+            - surface: несёт
+              base: нести
+              reading: несёт
+              item: ru:word:нести
+            - surface: бабушку
+              base: бабушка
+              reading: ба́бушку
+              item: ru:word:бабушка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The children are carrying flowers to Mom. (on foot, now)
+          answer:
+            text: Дети несут маме цветы.
+            tiles:
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: несут
+                base: нести
+                reading: несу́т
+                item: ru:word:нести
+              - surface: маме
+                base: мама
+                reading: ма́ме
+                item: ru:word:мама
+              - surface: цветы
+                base: цвет
+                reading: цветы́
+                item: ru:word:цвет
+          distractors:
+            - surface: везёт
+              base: везти
+              reading: везёт
+              item: ru:word:везти
+            - surface: мама
+              base: мама
+              reading: ма́ма
+              item: ru:word:мама
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This bus takes children to school. (every day)
+          answer:
+            text: Этот автобус возит детей в школу.
+            tiles:
+              - surface: этот
+                base: этот
+                reading: э́тот
+                item: ru:word:этот
+              - surface: автобус
+                base: автобус
+                reading: авто́бус
+                item: ru:word:автобус
+              - surface: возит
+                base: возить
+                reading: во́зит
+                item: ru:word:возить
+              - surface: детей
+                base: дети
+                reading: дете́й
+                item: ru:word:дети
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: школу
+                base: школа
+                reading: шко́лу
+                item: ru:word:школа
+          distractors:
+            - surface: везти
+              base: везти
+              reading: везти́
+              item: ru:word:везти
+            - surface: дети
+              base: дети
+              reading: де́ти
+              item: ru:word:дети
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The dog is carrying your hat. (polite)
+          answer:
+            text: Собака несёт вашу шапку.
+            tiles:
+              - surface: собака
+                base: собака
+                reading: соба́ка
+                item: ru:word:собака
+              - surface: несёт
+                base: нести
+                reading: несёт
+                item: ru:word:нести
+              - surface: вашу
+                base: ваш
+                reading: ва́шу
+                item: ru:word:ваш
+              - surface: шапку
+                base: шапка
+                reading: ша́пку
+                item: ru:word:шапка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+  - key: ru-en:a2:carrying:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:посылка
+      - ru:word:посылать
+      - ru:word:послать
+      - ru:word:прислать
+      - ru:word:присылать
+      - ru:word:приезжать
+      - ru:word:переезжать
+      - ru:word:переехать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: поверну́ть
+              match: to turn
+              item: ru:word:повернуть
+            - term: перекрёсток
+              match: crossroads
+              item: ru:word:перекрёсток
+            - term: доро́жный знак
+              match: traffic sign
+              item: ru:word:дорожный_знак
+            - term: бульва́р
+              match: boulevard
+              item: ru:word:бульвар
+            - term: мо́стик
+              match: bridge
+              item: ru:word:мостик
+  - key: ru-en:a2:carrying:prefixes-at-pri-u
+    type: grammar
+    title: Bring it, take it away, take it back
+    status: published
+    items:
+      - ru:grammar:prefixes-at-pri-u
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Bring me some water, please. (to a friend, on
+            foot)”?
+          options:
+            - text: Привези́ мне вода́, пожа́луйста.
+            - text: Принеси́ мне во́ды, пожа́луйста.
+            - text: Унеси́ мне во́ды, пожа́луйста.
+            - text: Приношу́ мне во́ды, пожа́луйста.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He brought presents from China.”?
+          options:
+            - text: Он привёз пода́рки из Кита́я.
+            - text: Он привезёт пода́рки из Кита́я вчера́.
+            - text: Он отвёз пода́рки из Кита́я.
+            - text: Он привёз пода́рков из Кита́й.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Take the book to the library! (to a friend, on
+            foot)”?
+          options:
+            - text: Принеси́ кни́гу в библиоте́ке!
+            - text: Отнёс кни́гу в библиоте́ку!
+            - text: Отнеси́ кни́гу в библиоте́ку!
+            - text: Отнеси́ кни́га в библиоте́ку!
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The waiter took away the plates.”?
+          options:
+            - text: Официа́нт принёс бы таре́лки.
+            - text: Официа́нт унёс таре́лки.
+            - text: Официа́нт унёс таре́лок.
+            - text: Официа́нт уноси́ть таре́лки.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Такси́ отвезло́ нас на вокза́л.” mean?
+          options:
+            - text: The taxi met us at the station.
+            - text: The taxi brought us from the station.
+            - text: We looked for a taxi at the station.
+            - text: The taxi took us to the station.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Забери́ меня́ с рабо́ты в шесть.” mean?
+          options:
+            - text: Take me to work at six.
+            - text: I come from work at six.
+            - text: Pick me up from work at six.
+            - text: Come to work at six.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Она́ ___ сы́на в шко́лу и пошла́ на рабо́ту.” (led him there) Which
+            form fits?
+          options:
+            - text: привезла́ бы
+            - text: унесла́
+            - text: отвела́
+            - text: приво́дит
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ка́ждый день он ___ мне цветы́.” (brings) Which form fits?
+          options:
+            - text: принесёт
+            - text: прино́сит
+            - text: принёс
+            - text: унёс
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the partner of “отвезти́”?
+          options:
+            - text: относи́ть
+            - text: отвози́ть
+            - text: отводи́ть
+            - text: привози́ть
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which prefix means “take away”?
+          options:
+            - text: у-
+            - text: при-
+            - text: под-
+            - text: до-
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Did you bring the photographs? (to a friend, a man, on foot)
+          before: 'Ты '
+          after: ' фотогра́фии?'
+          accept:
+            - text: принёс
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Dad will take us to school. (by car)
+          before: 'Па́па '
+          after: ' нас в шко́лу.'
+          accept:
+            - text: отвезёт
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Take the cups to the kitchen! (to a friend, on foot)
+          before: ''
+          after: ' ча́шки на ку́хню!'
+          accept:
+            - text: Отнеси́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She brought us tea from India. (by transport)
+          before: 'Она́ '
+          after: ' нам чай из И́ндии.'
+          accept:
+            - text: привезла́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I'll pick up the children from school.
+          before: 'Я '
+          after: ' дете́й из шко́лы.'
+          accept:
+            - text: заберу́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please take away this dog! (polite, on foot)
+          before: ''
+          after: ' э́ту соба́ку, пожа́луйста!'
+          accept:
+            - text: Унеси́те
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: '(он, вчера́, пешко́м: сюда́)'
+          word: нести́
+          accept:
+            - text: принёс
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(она́, вчера́, на маши́не: туда́)'
+          word: везти́
+          accept:
+            - text: отвезла́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: '(я, за́втра, пешко́м: сюда́)'
+          word: приноси́ть
+          accept:
+            - text: принесу́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Grandpa took the parcel to the post office. (on foot)
+          answer:
+            text: Дедушка отнёс посылку на почту.
+            tiles:
+              - surface: дедушка
+                base: дедушка
+                reading: де́душка
+                item: ru:word:дедушка
+              - surface: отнёс
+                base: отнести
+                reading: отнёс
+                item: ru:word:отнести
+              - surface: посылку
+                base: посылка
+                reading: посы́лку
+                item: ru:word:посылка
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: почту
+                base: почта
+                reading: по́чту
+                item: ru:word:почта
+          distractors:
+            - surface: принести
+              base: принести
+              reading: принести́
+              item: ru:word:принести
+            - surface: почте
+              base: почта
+              reading: по́чте
+              item: ru:word:почта
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They always bring us souvenirs. (by transport)
+          answer:
+            text: Они всегда привозят нам сувениры.
+            tiles:
+              - surface: они
+                base: они
+                reading: они́
+                item: ru:word:они
+              - surface: всегда
+                base: всегда
+                reading: всегда́
+                item: ru:word:всегда
+              - surface: привозят
+                base: привозить
+                reading: приво́зят
+                item: ru:word:привозить
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: сувениры
+                base: сувенир
+                reading: сувени́ры
+                item: ru:word:сувенир
+          distractors:
+            - surface: привезли
+              base: привезти
+              reading: привезли́
+              item: ru:word:привезти
+            - surface: нас
+              base: мы
+              reading: нас
+              item: ru:word:мы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 1
+              - 2
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Who took my bag? (забра́ть)
+          answer:
+            text: Кто забрал мою сумку?
+            tiles:
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: забрал
+                base: забрать
+                reading: забра́л
+                item: ru:word:забрать
+              - surface: мою
+                base: мой
+                reading: мою́
+                item: ru:word:мой
+              - surface: сумку
+                base: сумка
+                reading: су́мку
+                item: ru:word:сумка
+          distractors:
+            - surface: забирать
+              base: забирать
+              reading: забира́ть
+              item: ru:word:забирать
+            - surface: моя
+              base: мой
+              reading: моя́
+              item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Mom brought us breakfast. (on foot)
+          answer:
+            text: Мама принесла нам завтрак.
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: принесла
+                base: принести
+                reading: принесла́
+                item: ru:word:принести
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: завтрак
+                base: завтрак
+                reading: за́втрак
+                item: ru:word:завтрак
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+  - key: ru-en:a2:carrying:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:carrying:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We moved to a new apartment.”?
+          options:
+            - text: Мы перее́хали в но́вую кварти́ру.
+            - text: Мы перее́хали в но́вой кварти́ре.
+            - text: Мы переезжа́ть в но́вую кварти́ру.
+            - text: Мы прие́хали но́вую кварти́ру.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does the mailman bring?
+          options:
+            - text: поворо́т
+            - text: посы́лка
+            - text: по́вар
+            - text: пого́да
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is the partner of “присыла́ть”?
+          options:
+            - text: посла́ть
+            - text: присла́ть
+            - text: забра́ть
+            - text: принести́
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Он присла́л мне письмо́ из А́фрики.” mean?
+          options:
+            - text: He sent me a letter from Africa.
+            - text: I sent him a letter to Africa.
+            - text: He brought me a letter from Africa.
+            - text: He is sending me to Africa.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They are moving in June.
+          before: 'Они́ '
+          after: ' в ию́не.'
+          accept:
+            - text: переезжа́ют
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I sent the parcel yesterday. (a man, посла́ть)
+          before: 'Вчера́ я '
+          after: ' посы́лку.'
+          accept:
+            - text: посла́л
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Our friends are coming to us tomorrow. (by transport)
+          before: 'За́втра к нам '
+          after: ' друзья́.'
+          accept:
+            - text: приезжа́ют
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I'll take you home. (by car, to a friend)
+          answer:
+            text: Я отвезу тебя домой.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: отвезу
+                base: отвезти
+                reading: отвезу́
+                item: ru:word:отвезти
+              - surface: тебя
+                base: ты
+                reading: тебя́
+                item: ru:word:ты
+              - surface: домой
+                base: домой
+                reading: домо́й
+                item: ru:word:домой
+          distractors:
+            - surface: привозить
+              base: привозить
+              reading: привози́ть
+              item: ru:word:привозить
+            - surface: дома
+              base: дома
+              reading: до́ма
+              item: ru:word:дома
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Bring me my glasses, please. (to a friend, on foot)
+          answer:
+            text: Принеси мне, пожалуйста, мои очки.
+            tiles:
+              - surface: принеси
+                base: принести
+                reading: принеси́
+                item: ru:word:принести
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: пожалуйста
+                base: пожалуйста
+                reading: пожа́луйста
+                item: ru:word:пожалуйста
+              - surface: мои
+                base: мой
+                reading: мои́
+                item: ru:word:мой
+              - surface: очки
+                base: очки
+                reading: очки́
+                item: ru:word:очки
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: путеше́ствие
+              match: journey
+              item: ru:word:путешествие
+            - term: путеше́ствовать
+              match: to travel
+              item: ru:word:путешествовать
+            - term: путеше́ственник
+              match: traveler
+              item: ru:word:путешественник
+            - term: пое́здка
+              match: trip
+              item: ru:word:поездка
+            - term: о́тпуск
+              match: holiday
+              item: ru:word:отпуск
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: о́тдых
+              match: rest
+              item: ru:word:отдых
+            - term: оте́ль
+              match: hotel
+              item: ru:word:отель
+            - term: экску́рсия
+              match: excursion
+              item: ru:word:экскурсия
+            - term: тури́зм
+              match: tourism
+              item: ru:word:туризм
+            - term: океа́н
+              match: ocean
+              item: ru:word:океан
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: о́стров
+              match: island
+              item: ru:word:остров
+            - term: полуо́стров
+              match: peninsula
+              item: ru:word:полуостров
+            - term: о́зеро
+              match: lake
+              item: ru:word:озеро
+            - term: приро́да
+              match: nature
+              item: ru:word:природа
+            - term: купа́ться
+              match: to swim
+              item: ru:word:купаться
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: достопримеча́тельность
+              match: sight
+              item: ru:word:достопримечательность
+            - term: па́мятник
+              match: monument
+              item: ru:word:памятник
+            - term: сувени́р
+              match: souvenir
+              item: ru:word:сувенир
+            - term: холл
+              match: lobby
+              item: ru:word:холл
+            - term: фотоаппара́т
+              match: camera
+              item: ru:word:фотоаппарат
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: фотографи́ровать
+              match: to photograph
+              item: ru:word:фотографировать
+            - term: спорти́вная площа́дка
+              match: sports ground
+              item: ru:word:спортивная_площадка
+            - term: прекра́сный
+              match: beautiful
+              item: ru:word:прекрасный
+            - term: рейс
+              match: flight
+              item: ru:word:рейс
+            - term: вы́лет
+              match: departure
+              item: ru:word:вылет

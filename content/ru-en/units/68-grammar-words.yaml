@@ -1,0 +1,1098 @@
+# A2 unit 68. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:grammar-words
+section: ru-en:a2-2
+title: Talking about language
+status: published
+lessons:
+  - key: ru-en:a2:grammar-words:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:грамматика
+      - ru:word:грамматический
+      - ru:word:языковой
+      - ru:word:лексика
+      - ru:word:словосочетание
+      - ru:word:фраза
+      - ru:word:выражение
+      - ru:word:абзац
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: рейс
+              match: flight
+              item: ru:word:рейс
+            - term: вы́лет
+              match: departure
+              item: ru:word:вылет
+            - term: вы́лететь
+              match: to fly out
+              item: ru:word:вылететь
+            - term: прилете́ть
+              match: to arrive
+              item: ru:word:прилететь
+            - term: улете́ть
+              match: to fly away
+              item: ru:word:улететь
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: предъявля́ть
+              match: to show
+              item: ru:word:предъявлять
+            - term: прибы́тие
+              match: arrival
+              item: ru:word:прибытие
+            - term: прибы́ть
+              match: to arrive
+              item: ru:word:прибыть
+            - term: сро́чный
+              match: urgent
+              item: ru:word:срочный
+            - term: грани́ца
+              match: border
+              item: ru:word:граница
+  - key: ru-en:a2:grammar-words:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:родительный
+      - ru:word:дательный
+      - ru:word:винительный
+      - ru:word:творительный
+      - ru:word:предложный
+      - ru:word:прилагательное
+      - ru:word:числительное
+      - ru:word:причастие
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: полёт
+              match: flight
+              item: ru:word:полёт
+            - term: вылета́ть
+              match: to fly out
+              item: ru:word:вылетать
+            - term: прилета́ть
+              match: to arrive
+              item: ru:word:прилетать
+            - term: улета́ть
+              match: to fly away
+              item: ru:word:улетать
+            - term: приземли́ться
+              match: to land
+              item: ru:word:приземлиться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: прибыва́ть
+              match: to arrive
+              item: ru:word:прибывать
+            - term: за грани́цей
+              match: abroad
+              item: ru:word:за_границей
+            - term: вы́ехать
+              match: to leave
+              item: ru:word:выехать
+            - term: въе́хать
+              match: to drive in
+              item: ru:word:въехать
+            - term: рейс
+              match: flight
+              item: ru:word:рейс
+  - key: ru-en:a2:grammar-words:case-names
+    type: grammar
+    title: The names of the cases
+    status: published
+    items:
+      - ru:grammar:case-names
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Which question asks for the dative?”?
+          options:
+            - text: кого́?
+            - text: кому́?
+            - text: кем?
+            - text: о ком?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “in the genitive case”?
+          options:
+            - text: в роди́тельный паде́ж
+            - text: в роди́тельном падеже́
+            - text: в роди́тельным падеже́
+            - text: в роди́тельного падежа́
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “After “с” stands the instrumental.”?
+          options:
+            - text: По́сле “с” сто́ит твори́тельного падежа́.
+            - text: По́сле “с” сто́ит твори́тельный паде́ж.
+            - text: По́сле “с” сто́ит роди́тельный падежо́м.
+            - text: По́сле “с” сто́ят твори́тельный паде́ж.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The word “бра́ту” is in the dative.”?
+          options:
+            - text: Сло́во “бра́ту” в вини́тельном падеже́.
+            - text: Сло́во “бра́ту” в да́тельный паде́ж.
+            - text: Сло́во “бра́ту” в предло́жном падеже́.
+            - text: Сло́во “бра́ту” в да́тельном падеже́.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Како́й э́то паде́ж?” mean?
+          options:
+            - text: Which word is this?
+            - text: How many cases are there?
+            - text: Where is the case?
+            - text: Which case is this?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “По́сле “нет” — роди́тельный паде́ж.” mean?
+          options:
+            - text: After “нет” comes the dative.
+            - text: “Нет” is a genitive word.
+            - text: After “нет” comes the genitive.
+            - text: Before “нет” comes the genitive.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“о дру́ге”: which case is it?'
+          options:
+            - text: предло́жный
+            - text: да́тельный
+            - text: твори́тельный
+            - text: роди́тельный
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“ру́чкой”: which case is it?'
+          options:
+            - text: вини́тельный
+            - text: предло́жный
+            - text: твори́тельный
+            - text: да́тельный
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Я ви́жу ма́му.” Which case is “ма́му”?
+          options:
+            - text: роди́тельный
+            - text: имени́тельный
+            - text: вини́тельный
+            - text: да́тельный
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“из го́рода”: which case is it?'
+          options:
+            - text: предло́жный
+            - text: вини́тельный
+            - text: роди́тельный
+            - text: твори́тельный
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The question “who? what?” is the nominative.
+          before: 'Кто? что? — э́то '
+          after: ' паде́ж.'
+          accept:
+            - text: имени́тельный
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: After “к” stands the dative.
+          before: 'По́сле “к” сто́ит '
+          after: ' паде́ж.'
+          accept:
+            - text: да́тельный
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This word is in the instrumental.
+          before: 'Э́то сло́во в '
+          after: ' падеже́.'
+          accept:
+            - text: твори́тельном
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I don't understand the genitive.
+          before: 'Я не понима́ю '
+          after: ' паде́ж.'
+          accept:
+            - text: роди́тельный
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How many cases are there in Russian?
+          before: 'Ско́лько '
+          after: ' в ру́сском языке́?'
+          accept:
+            - text: падеже́й
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: “Сестру́” is the accusative.
+          before: '“Сестру́” — э́то '
+          after: ' паде́ж.'
+          accept:
+            - text: вини́тельный
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: '(сестра́: кому́?)'
+          word: сестра́
+          accept:
+            - text: сестре́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(брат: кем?)'
+          word: брат
+          accept:
+            - text: бра́том
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: '(кни́га: о чём?)'
+          word: кни́га
+          accept:
+            - text: о кни́ге
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There are six cases in Russian.
+          answer:
+            text: В русском языке шесть падежей.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: русском языке
+                base: русский язык
+                reading: ру́сском языке́
+                item: ru:word:русский_язык
+              - surface: шесть
+                base: шесть
+                reading: шесть
+                item: ru:word:шесть
+              - surface: падежей
+                base: падеж
+                reading: падеже́й
+                item: ru:word:падеж
+          distractors:
+            - surface: падежа
+              base: падеж
+              reading: падежа́
+              item: ru:word:падеж
+            - surface: русской
+              base: русский
+              reading: ру́сской
+              item: ru:word:русский
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I often make mistakes in the genitive.
+          answer:
+            text: Я часто ошибаюсь в родительном падеже.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: ошибаюсь
+                base: ошибаться
+                reading: ошиба́юсь
+                item: ru:word:ошибаться
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: родительном
+                base: родительный
+                reading: роди́тельном
+                item: ru:word:родительный
+              - surface: падеже
+                base: падеж
+                reading: падеже́
+                item: ru:word:падеж
+          distractors:
+            - surface: ошибка
+              base: ошибка
+              reading: оши́бка
+              item: ru:word:ошибка
+            - surface: падеж
+              base: падеж
+              reading: паде́ж
+              item: ru:word:падеж
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Which question has the dative?
+          answer:
+            text: Какой вопрос у дательного падежа?
+            tiles:
+              - surface: какой
+                base: какой
+                reading: како́й
+                item: ru:word:какой
+              - surface: вопрос
+                base: вопрос
+                reading: вопро́с
+                item: ru:word:вопрос
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: дательного
+                base: дательный
+                reading: да́тельного
+                item: ru:word:дательный
+              - surface: падежа
+                base: падеж
+                reading: падежа́
+                item: ru:word:падеж
+          distractors:
+            - surface: какая
+              base: какой
+              reading: кака́я
+              item: ru:word:какой
+            - surface: дательный
+              base: дательный
+              reading: да́тельный
+              item: ru:word:дательный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The prepositional always has a preposition.
+          answer:
+            text: У предложного падежа всегда есть предлог.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: предложного
+                base: предложный
+                reading: предло́жного
+                item: ru:word:предложный
+              - surface: падежа
+                base: падеж
+                reading: падежа́
+                item: ru:word:падеж
+              - surface: всегда
+                base: всегда
+                reading: всегда́
+                item: ru:word:всегда
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: предлог
+                base: предлог
+                reading: предло́г
+                item: ru:word:предлог
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+              - 5
+  - key: ru-en:a2:grammar-words:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:множественное_число
+      - ru:word:настоящее_время
+      - ru:word:совершенный
+      - ru:word:несовершенный
+      - ru:word:кавычка
+      - ru:word:антоним
+      - ru:word:интонация
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: приземля́ться
+              match: to land
+              item: ru:word:приземляться
+            - term: бага́ж
+              match: luggage
+              item: ru:word:багаж
+            - term: рюкза́к
+              match: backpack
+              item: ru:word:рюкзак
+            - term: деклара́ция
+              match: declaration
+              item: ru:word:декларация
+            - term: предъяви́ть
+              match: to show
+              item: ru:word:предъявить
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: выезжа́ть
+              match: to leave
+              item: ru:word:выезжать
+            - term: въезжа́ть
+              match: to drive in
+              item: ru:word:въезжать
+            - term: рейс
+              match: flight
+              item: ru:word:рейс
+            - term: вы́лет
+              match: departure
+              item: ru:word:вылет
+            - term: вы́лететь
+              match: to fly out
+              item: ru:word:вылететь
+  - key: ru-en:a2:grammar-words:formation-verb-aspect
+    type: grammar
+    title: Prefixes that finish the job
+    status: published
+    items:
+      - ru:grammar:formation-verb-aspect
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I wrote this phrase. (a man, it is done)”?
+          options:
+            - text: Я написа́л э́ту фра́зу.
+            - text: Я пописа́л э́ту фра́зу.
+            - text: Я спил э́ту фра́зу.
+            - text: Я написа́ть э́ту фра́зу.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He has read the whole text.”?
+          options:
+            - text: Он почита́л весь текст.
+            - text: Он прочита́ть весь текст.
+            - text: Он прочита́л всего́ текст.
+            - text: Он прочита́л весь текст.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What did you get done? (polite)”?
+          options:
+            - text: Что вы наде́лать?
+            - text: Что вы де́лаете был?
+            - text: Что вы сде́лать?
+            - text: Что вы сде́лали?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm writing down new words.”?
+          options:
+            - text: Я запи́сываю но́вые слова́.
+            - text: Я записа́ю но́вые слова́.
+            - text: Я записа́л но́вые слова́ сейча́с.
+            - text: Я запи́сывать но́вые слова́.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ вы́учила де́сять но́вых слов.” mean?
+          options:
+            - text: She is learning ten new words.
+            - text: She wrote ten new words.
+            - text: She has forgotten ten new words.
+            - text: She has learned ten new words.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Посмотри́ на э́ту фра́зу!” mean?
+          options:
+            - text: Read this phrase aloud!
+            - text: Look at this phrase!
+            - text: He looked at this phrase.
+            - text: Write down this phrase!
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the partner of “де́лать”?
+          options:
+            - text: наде́лать
+            - text: поде́лать
+            - text: сде́лать
+            - text: заде́лать
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the partner of “записа́ть”?
+          options:
+            - text: запи́сывать
+            - text: писа́ть
+            - text: написа́ть
+            - text: записа́ю
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is imperfective?
+          options:
+            - text: проверя́ть
+            - text: прове́рить
+            - text: прочита́ть
+            - text: вы́учить
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___” means “to cook, with a result”.
+          options:
+            - text: гото́вить
+            - text: загото́вить
+            - text: пригото́вить
+            - text: погото́вить
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I'll read this text tomorrow.
+          before: 'Я '
+          after: ' э́тот текст за́втра.'
+          accept:
+            - text: прочита́ю
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Did you do the exercise? (to a friend, a man)
+          before: 'Ты '
+          after: ' упражне́ние?'
+          accept:
+            - text: сде́лал
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Learn this rule! (to a friend)
+          before: ''
+          after: ' э́то пра́вило!'
+          accept:
+            - text: Вы́учи
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She wrote the whole text.
+          before: 'Она́ '
+          after: ' весь текст.'
+          accept:
+            - text: написа́ла
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you want to watch a movie? (to a friend)
+          before: 'Хо́чешь '
+          after: ' фильм?'
+          accept:
+            - text: посмотре́ть
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I always write down your words. (polite)
+          before: 'Я всегда́ '
+          after: ' ва́ши слова́.'
+          accept:
+            - text: запи́сываю
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (result)
+          word: чита́ть
+          accept:
+            - text: прочита́ть
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (habit)
+          word: встре́тить
+          accept:
+            - text: встреча́ть
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (result)
+          word: про́бовать
+          accept:
+            - text: попро́бовать
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He wrote only one paragraph.
+          answer:
+            text: Он написал только один абзац.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: написал
+                base: написать
+                reading: написа́л
+                item: ru:word:написать
+              - surface: только
+                base: только
+                reading: то́лько
+                item: ru:word:только
+              - surface: один
+                base: один
+                reading: оди́н
+                item: ru:word:один
+              - surface: абзац
+                base: абзац
+                reading: абза́ц
+                item: ru:word:абзац
+          distractors:
+            - surface: писать
+              base: писать
+              reading: писа́ть
+              item: ru:word:писать
+            - surface: одна
+              base: один
+              reading: одна́
+              item: ru:word:один
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have already done all the exercises. (a woman)
+          answer:
+            text: Я уже сделала все упражнения.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: сделала
+                base: сделать
+                reading: сде́лала
+                item: ru:word:сделать
+              - surface: все
+                base: весь
+                reading: все
+                item: ru:word:весь
+              - surface: упражнения
+                base: упражнение
+                reading: упражне́ния
+                item: ru:word:упражнение
+          distractors:
+            - surface: делала
+              base: делать
+              reading: де́лала
+              item: ru:word:делать
+            - surface: всех
+              base: все
+              reading: всех
+              item: ru:word:все
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We looked at all the photographs.
+          answer:
+            text: Мы посмотрели все фотографии.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: посмотрели
+                base: посмотреть
+                reading: посмотре́ли
+                item: ru:word:посмотреть
+              - surface: все
+                base: весь
+                reading: все
+                item: ru:word:весь
+              - surface: фотографии
+                base: фотография
+                reading: фотогра́фии
+                item: ru:word:фотография
+          distractors:
+            - surface: смотрим
+              base: смотреть
+              reading: смо́трим
+              item: ru:word:смотреть
+            - surface: фотографий
+              base: фотография
+              reading: фотогра́фий
+              item: ru:word:фотография
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Read this phrase, please. (polite, one time)
+          answer:
+            text: Прочитайте, пожалуйста, эту фразу.
+            tiles:
+              - surface: прочитайте
+                base: прочитать
+                reading: прочита́йте
+                item: ru:word:прочитать
+              - surface: пожалуйста
+                base: пожалуйста
+                reading: пожа́луйста
+                item: ru:word:пожалуйста
+              - surface: эту
+                base: этот
+                reading: э́ту
+                item: ru:word:этот
+              - surface: фразу
+                base: фраза
+                reading: фра́зу
+                item: ru:word:фраза
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+            - - 1
+              - 0
+              - 2
+              - 3
+  - key: ru-en:a2:grammar-words:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:grammar-words:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This noun is in the plural.”?
+          options:
+            - text: Э́то сло́во — мно́жественное число́.
+            - text: Э́то сло́во — мно́жественный число́.
+            - text: Э́то сло́во — мно́жественная число́.
+            - text: Э́то сло́во — мно́жественное чи́сла.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: “Чита́ю” is in the…
+          options:
+            - text: настоя́щее вре́мя
+            - text: мно́жественное число́
+            - text: да́тельный
+            - text: кавы́чка
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: “большо́й” and “ма́ленький” are…
+          options:
+            - text: анто́нимы
+            - text: прича́стия
+            - text: глаго́лы
+            - text: абза́цы
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“но́вый, ста́рый”: what are they?'
+          options:
+            - text: числи́тельные
+            - text: прилага́тельные
+            - text: глаго́лы
+            - text: предло́ги
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Прочита́й э́тот абза́ц ещё раз.” mean?
+          options:
+            - text: Write this paragraph once more.
+            - text: Read this paragraph once more.
+            - text: I have read this paragraph once.
+            - text: This paragraph is on the next page.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I don't understand this phrase.
+          before: 'Я не понима́ю э́ту '
+          after: .
+          accept:
+            - text: фра́зу
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: “Пять” is a numeral.
+          before: '“Пять” — э́то '
+          after: .
+          accept:
+            - text: числи́тельное
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Russian grammar is interesting.
+          answer:
+            text: Русская грамматика интересная.
+            tiles:
+              - surface: русская
+                base: русский
+                reading: ру́сская
+                item: ru:word:русский
+              - surface: грамматика
+                base: грамматика
+                reading: грамма́тика
+                item: ru:word:грамматика
+              - surface: интересная
+                base: интересный
+                reading: интере́сная
+                item: ru:word:интересный
+          distractors:
+            - surface: русский
+              base: русский
+              reading: ру́сский
+              item: ru:word:русский
+            - surface: интересно
+              base: интересно
+              reading: интере́сно
+              item: ru:word:интересно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In a question the intonation is different.
+          answer:
+            text: В вопросе интонация другая.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: вопросе
+                base: вопрос
+                reading: вопро́се
+                item: ru:word:вопрос
+              - surface: интонация
+                base: интонация
+                reading: интона́ция
+                item: ru:word:интонация
+              - surface: другая
+                base: другой
+                reading: друга́я
+                item: ru:word:другой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: шко́льный
+              match: school
+              item: ru:word:школьный
+            - term: шко́льник
+              match: schoolboy
+              item: ru:word:школьник
+            - term: изуча́ть
+              match: to study
+              item: ru:word:изучать
+            - term: изучи́ть
+              match: to learn
+              item: ru:word:изучить
+            - term: научи́ть
+              match: to teach
+              item: ru:word:научить
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уче́бный
+              match: school
+              item: ru:word:учебный
+            - term: научи́ться
+              match: to learn
+              item: ru:word:научиться
+            - term: обуче́ние
+              match: teaching
+              item: ru:word:обучение
+            - term: упражне́ние
+              match: exercise
+              item: ru:word:упражнение
+            - term: пра́вило
+              match: rule
+              item: ru:word:правило
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: приме́р
+              match: example
+              item: ru:word:пример
+            - term: испра́вить
+              match: to correct
+              item: ru:word:исправить
+            - term: прове́рить
+              match: to check
+              item: ru:word:проверить
+            - term: прове́рка
+              match: check
+              item: ru:word:проверка
+            - term: балл
+              match: point
+              item: ru:word:балл
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: исправля́ть
+              match: to correct
+              item: ru:word:исправлять
+            - term: проверя́ть
+              match: to check
+              item: ru:word:проверять
+            - term: сдава́ть экза́мен
+              match: to take an exam
+              item: ru:word:сдавать_экзамен
+            - term: лине́йка
+              match: ruler
+              item: ru:word:линейка
+            - term: запи́сывать
+              match: to write down
+              item: ru:word:записывать
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: записа́ть
+              match: to write down
+              item: ru:word:записать
+            - term: за́пись
+              match: recording
+              item: ru:word:запись
+            - term: кани́кулы
+              match: vacation
+              item: ru:word:каникулы
+            - term: повтори́ть
+              match: to repeat
+              item: ru:word:повторить
+            - term: отпра́вить
+              match: to send
+              item: ru:word:отправить
