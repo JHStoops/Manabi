@@ -42,6 +42,14 @@ test.each([
   ['Hay más comida.', 'haber más comida'],
   ['La comida está en la mesa.', 'el comida estar en el mesa'],
   ['El estudio está cerca.', 'el estudio estar cerca'],
+  ['Lucía se lava las manos.', 'Lucía se lavar el mano'],
+  ['Marta siempre lleva ropa.', 'Marta siempre llevar ropa'],
+  ['Es mi quinta victoria.', 'ser mi quinto victoria'],
+  ['¡Qué frío hace!', 'qué frío hacer'],
+  ['Nunca la uso.', 'nunca lo usar'],
+  ['Siempre la casa está limpia.', 'siempre el casa estar limpio'],
+  ['Llegamos cansadísimos.', 'llegar cansado'],
+  ['Fue un día larguísimo.', 'ser un día largo'],
 ])('%s', (text, bases) => {
   expect(
     spanish
