@@ -48,7 +48,7 @@ const spanishCourse: Course = {
 };
 const packPath = (name: string) => join(__dirname, '../../../../..', name);
 // These read the whole pack, which grows with each level.
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 
 const SKIPPED = ['助詞', '助動詞', '記号'];
 

@@ -12,7 +12,7 @@ const ADVANCED = ['B2', 'C1', 'C2'];
 const MAX_SHARE = 0.02;
 
 // The pack is large: reading it takes some seconds.
-jest.setTimeout(60_000);
+jest.setTimeout(120_000);
 
 let pack: Awaited<ReturnType<typeof readPack>>;
 beforeAll(async () => {
