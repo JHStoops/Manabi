@@ -1,0 +1,1064 @@
+# A2 unit 48. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:good-evening
+section: ru-en:a2-1
+title: Good evening
+status: published
+lessons:
+  - key: ru-en:a2:good-evening:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:добрый_день
+      - ru:word:друг_друга
+      - ru:word:добрый_вечер
+      - ru:word:спокойной_ночи
+      - ru:word:знакомый
+      - ru:word:незнакомый
+      - ru:word:знакомиться
+      - ru:word:познакомиться
+      - ru:word:передавать_привет
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тако́й
+              match: such
+              item: ru:word:такой
+            - term: бы́стрый
+              match: fast
+              item: ru:word:быстрый
+            - term: пра́вый
+              match: right
+              item: ru:word:правый
+            - term: ле́вый
+              match: left
+              item: ru:word:левый
+            - term: бли́зкий
+              match: close
+              item: ru:word:близкий
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: невысо́кий
+              match: short
+              item: ru:word:невысокий
+            - term: непросто́й
+              match: not easy
+              item: ru:word:непростой
+            - term: поня́тный
+              match: clear
+              item: ru:word:понятный
+            - term: непоня́тный
+              match: unclear
+              item: ru:word:непонятный
+            - term: поня́тно
+              match: I see
+              item: ru:word:понятно
+  - key: ru-en:a2:good-evening:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:встреча
+      - ru:word:встретить
+      - ru:word:встречать
+      - ru:word:встретиться
+      - ru:word:встречаться
+      - ru:word:представляться
+      - ru:word:представиться
+      - ru:word:недавно
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: друго́й
+              match: other
+              item: ru:word:другой
+            - term: коне́чно
+              match: of course
+              item: ru:word:конечно
+            - term: про́сто
+              match: simply
+              item: ru:word:просто
+            - term: мя́гкий
+              match: soft
+              item: ru:word:мягкий
+            - term: твёрдый
+              match: hard
+              item: ru:word:твёрдый
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сло́жно
+              match: it is difficult
+              item: ru:word:сложно
+            - term: тяжело́
+              match: it is hard
+              item: ru:word:тяжело
+            - term: голо́дный
+              match: hungry
+              item: ru:word:голодный
+            - term: тако́й
+              match: such
+              item: ru:word:такой
+            - term: бы́стрый
+              match: fast
+              item: ru:word:быстрый
+  - key: ru-en:a2:good-evening:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:давно
+      - ru:word:парень
+      - ru:word:подружка
+      - ru:word:земляк
+      - ru:word:улыбаться
+      - ru:word:улыбнуться
+      - ru:word:улыбка
+      - ru:word:добрый
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ве́жливый
+              match: polite
+              item: ru:word:вежливый
+            - term: ве́жливо
+              match: politely
+              item: ru:word:вежливо
+            - term: пе́рвый
+              match: first
+              item: ru:word:первый
+            - term: второ́й
+              match: second
+              item: ru:word:второй
+            - term: тре́тий
+              match: third
+              item: ru:word:третий
+  - key: ru-en:a2:good-evening:aspect-review
+    type: grammar
+    title: To meet, to be meeting
+    status: published
+    items:
+      - ru:grammar:aspect-review
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday I met a neighbor. (a man)”?
+          options:
+            - text: Вчера́ я встре́чу сосе́да.
+            - text: Вчера́ я встре́тил сосе́да.
+            - text: Вчера́ я встре́тил сосе́д.
+            - text: Вчера́ я встре́тить сосе́да.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I often meet Anna in the park.”?
+          options:
+            - text: Я ча́сто встреча́ю А́нну в па́рке.
+            - text: Я ча́сто встре́чу А́нну в па́рке.
+            - text: Я ча́сто встреча́ю А́нна в па́рке.
+            - text: Я ча́сто встре́тил А́нну в па́рке.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We met in the theater. (for the first time)”?
+          options:
+            - text: Мы познако́мились в теа́тре.
+            - text: Мы знако́мимся в теа́тре.
+            - text: Мы познако́мились в теа́тр.
+            - text: Мы познако́миться в теа́тре.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Tomorrow I will meet with friends.”?
+          options:
+            - text: За́втра я встре́чусь с друзья́ми.
+            - text: За́втра я встре́тился с друзья́ми.
+            - text: За́втра я встре́чусь с друзе́й.
+            - text: За́втра я встреча́ться с друзья́ми.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'What does “Она́ улыбну́лась и сказа́ла: “До́брый день!”” mean?'
+          options:
+            - text: She is smiling and saying, “Good afternoon!”
+            - text: She smiled and said, “Good night!”
+            - text: She smiled and said, “Good afternoon!”
+            - text: He smiled when she said, “Good evening!”
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Мы встреча́емся ка́ждую суббо́ту.” mean?
+          options:
+            - text: We met last Saturday.
+            - text: We meet every Saturday.
+            - text: We will meet on Saturday.
+            - text: We meet on Sundays.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which verb has no present tense?
+          options:
+            - text: встреча́ть
+            - text: встре́тить
+            - text: улыба́ться
+            - text: знако́миться
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Я ___ с ним за́втра.” Which form fits?
+          options:
+            - text: познако́млюсь
+            - text: познако́мился
+            - text: знако́мился
+            - text: познако́миться
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Он всегда́ ___.” (smiles) Which form fits?
+          options:
+            - text: улыбнётся
+            - text: улыба́ется
+            - text: улыбну́лся
+            - text: улыбну́ться
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the partner of “встреча́ться”?
+          options:
+            - text: встреча́ть
+            - text: познако́миться
+            - text: встре́титься
+            - text: предста́виться
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I met my wife in Moscow. (for the first time, a man)
+          before: 'Я '
+          after: ' с жено́й в Москве́.'
+          accept:
+            - text: познако́мился
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Yesterday at the station I met a friend. (a woman)
+          before: 'Вчера́ на вокза́ле я '
+          after: ' дру́га.'
+          accept:
+            - text: встре́тила
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We'll meet at six o'clock.
+          before: 'Мы '
+          after: ' в шесть часо́в.'
+          accept:
+            - text: встре́тимся
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The girl smiled.
+          before: 'Де́вочка '
+          after: .
+          accept:
+            - text: улыбну́лась
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want to get to know you. (polite)
+          before: 'Я хочу́ познако́миться '
+          after: ' ва́ми.'
+          accept:
+            - text: с
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is smiling.
+          before: 'Он '
+          after: .
+          accept:
+            - text: улыба́ется
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (он, вчера́)
+          word: встре́тить
+          accept:
+            - text: встре́тил
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (я, за́втра)
+          word: встре́тить
+          accept:
+            - text: встре́чу
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (мы, вчера́)
+          word: познако́миться
+          accept:
+            - text: познако́мились
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Mom is meeting Grandma at the station.
+          answer:
+            text: Мама встречает бабушку на вокзале.
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: встречает
+                base: встречать
+                reading: встреча́ет
+                item: ru:word:встречать
+              - surface: бабушку
+                base: бабушка
+                reading: ба́бушку
+                item: ru:word:бабушка
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: вокзале
+                base: вокзал
+                reading: вокза́ле
+                item: ru:word:вокзал
+          distractors:
+            - surface: встретила
+              base: встретить
+              reading: встре́тила
+              item: ru:word:встретить
+            - surface: бабушке
+              base: бабушка
+              reading: ба́бушке
+              item: ru:word:бабушка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Did you two get to know each other long ago? (polite)
+          answer:
+            text: Вы давно познакомились?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: давно
+                base: давно
+                reading: давно́
+                item: ru:word:давно
+              - surface: познакомились
+                base: познакомиться
+                reading: познако́мились
+                item: ru:word:познакомиться
+          distractors:
+            - surface: встречаете
+              base: встречать
+              reading: встреча́ете
+              item: ru:word:встречать
+            - surface: давний
+              base: давний
+              reading: да́вний
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She often smiles.
+          answer:
+            text: Она часто улыбается.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: улыбается
+                base: улыбаться
+                reading: улыба́ется
+                item: ru:word:улыбаться
+          distractors:
+            - surface: улыбнулась
+              base: улыбнуться
+              reading: улыбну́лась
+              item: ru:word:улыбнуться
+            - surface: частый
+              base: частый
+              reading: ча́стый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I recently met with Ivan. (a man)
+          answer:
+            text: Я недавно встретился с Иваном.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: недавно
+                base: недавно
+                reading: неда́вно
+                item: ru:word:недавно
+              - surface: встретился
+                base: встретиться
+                reading: встре́тился
+                item: ru:word:встретиться
+              - surface: с
+                base: с
+                reading: с
+                item: ru:word:с
+              - surface: Иваном
+                base: Иван
+                reading: Ива́ном
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 1
+  - key: ru-en:a2:good-evening:each-other
+    type: grammar
+    title: Each other
+    status: published
+    items:
+      - ru:grammar:each-other
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They love each other.”?
+          options:
+            - text: Они́ лю́бят друг друг.
+            - text: Они́ лю́бят друг дру́гу.
+            - text: Они́ лю́бят друг дру́га.
+            - text: Они́ лю́бят дру́га друг.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We help each other.”?
+          options:
+            - text: Мы помога́ем друг дру́га.
+            - text: Мы помога́ем дру́гу друг.
+            - text: Мы помога́ем друг дру́гу.
+            - text: Мы помога́ем друг с дру́гом.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They are talking to each other. (“with”)”?
+          options:
+            - text: Они́ говоря́т друг с дру́гом.
+            - text: Они́ говоря́т с друг дру́гом.
+            - text: Они́ говоря́т друг дру́гом с.
+            - text: Они́ говоря́т друг с дру́га.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The sisters think about each other.”?
+          options:
+            - text: Сёстры ду́мают о друг дру́ге.
+            - text: Сёстры ду́мают друг о дру́ге.
+            - text: Сёстры ду́мают друг дру́га.
+            - text: Сёстры ду́мают подру́га о подру́ге друг.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мы давно́ зна́ем друг дру́га.” mean?
+          options:
+            - text: We have known this friend for a long time.
+            - text: We got to know each other recently.
+            - text: We have known each other's friends for a long time.
+            - text: We have known each other for a long time.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Они́ ча́сто пи́шут друг дру́гу.” mean?
+          options:
+            - text: They often write to a friend.
+            - text: They often write to each other.
+            - text: They often write about each other.
+            - text: A friend often writes to them.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Мы звони́м ___.” Which one fits?
+          options:
+            - text: друг дру́га
+            - text: друг с дру́гом
+            - text: друг дру́гу
+            - text: друг о дру́ге
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Они́ не ви́дят ___.” Which one fits?
+          options:
+            - text: друг дру́гу
+            - text: друг с дру́гом
+            - text: друг дру́га
+            - text: друг о дру́ге
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does the preposition stand?
+          options:
+            - text: in front
+            - text: at the end
+            - text: nowhere
+            - text: in the middle
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence does not need “друг дру́га”?
+          options:
+            - text: Мы лю́бим.
+            - text: Мы зна́ем давно́.
+            - text: Мы встре́тились вчера́.
+            - text: Мы понима́ем.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do you know each other? (polite)
+          before: 'Вы зна́ете '
+          after: ' дру́га?'
+          accept:
+            - text: друг
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They smiled at each other. (улыба́ться + dative)
+          before: 'Они́ улыбну́лись друг '
+          after: .
+          accept:
+            - text: дру́гу
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We often talk about each other.
+          before: 'Мы ча́сто говори́м друг '
+          after: ' дру́ге.'
+          accept:
+            - text: о
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The children play with each other.
+          before: 'Де́ти игра́ют друг '
+          after: ' дру́гом.'
+          accept:
+            - text: с
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We understand each other.
+          before: 'Мы понима́ем друг '
+          after: .
+          accept:
+            - text: дру́га
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They haven't seen each other for a long time.
+          before: 'Они́ давно́ не ви́дели '
+          after: ' дру́га.'
+          accept:
+            - text: друг
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (помога́ть)
+          word: друг дру́га
+          accept:
+            - text: друг дру́гу
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (говори́ть с)
+          word: друг дру́га
+          accept:
+            - text: друг с дру́гом
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (ду́мать о)
+          word: друг дру́га
+          accept:
+            - text: друг о дру́ге
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We gave each other presents.
+          answer:
+            text: Мы подарили друг другу подарки.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: подарили
+                base: подарить
+                reading: подари́ли
+                item: ru:word:подарить
+              - surface: друг другу
+                base: друг друга
+                reading: друг дру́гу
+                item: ru:word:друг_друга
+              - surface: подарки
+                base: подарок
+                reading: пода́рки
+                item: ru:word:подарок
+          distractors:
+            - surface: друга
+              base: друг
+              reading: дру́га
+              item: ru:word:друг
+            - surface: с
+              base: с
+              reading: с
+              item: ru:word:с
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They live far from each other.
+          answer:
+            text: Они живут далеко друг от друга.
+            tiles:
+              - surface: они
+                base: они
+                reading: они́
+                item: ru:word:они
+              - surface: живут
+                base: жить
+                reading: живу́т
+                item: ru:word:жить
+              - surface: далеко
+                base: далеко
+                reading: далеко́
+                item: ru:word:далеко
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+              - surface: от
+                base: от
+                reading: от
+                item: ru:word:от
+              - surface: друга
+                base: друг
+                reading: дру́га
+                item: ru:word:друг
+          distractors:
+            - surface: другу
+              base: друг
+              reading: дру́гу
+              item: ru:word:друг
+            - surface: к
+              base: к
+              reading: к
+              item: ru:word:к
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Anna and Oleg are not talking to each other. (“with”)
+          answer:
+            text: Анна и Олег не говорят друг с другом.
+            tiles:
+              - surface: Анна
+                base: Анна
+                reading: А́нна
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: Олег
+                base: Олег
+                reading: Оле́г
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: говорят
+                base: говорить
+                reading: говоря́т
+                item: ru:word:говорить
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+              - surface: с
+                base: с
+                reading: с
+                item: ru:word:с
+              - surface: другом
+                base: друг
+                reading: дру́гом
+                item: ru:word:друг
+          distractors:
+            - surface: друга
+              base: друг
+              reading: дру́га
+              item: ru:word:друг
+            - surface: о
+              base: о
+              reading: о
+              item: ru:word:о
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They have loved each other for a long time.
+          answer:
+            text: Они давно любят друг друга.
+            tiles:
+              - surface: они
+                base: они
+                reading: они́
+                item: ru:word:они
+              - surface: давно
+                base: давно
+                reading: давно́
+                item: ru:word:давно
+              - surface: любят
+                base: любить
+                reading: лю́бят
+                item: ru:word:любить
+              - surface: друг друга
+                base: друг друга
+                reading: друг дру́га
+                item: ru:word:друг_друга
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+  - key: ru-en:a2:good-evening:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:good-evening:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Good evening! Nice to meet you.”?
+          options:
+            - text: До́брый ве́чер! О́чень прия́тный.
+            - text: До́брый ве́чер! О́чень прия́тно.
+            - text: До́брое ве́чер! О́чень прия́тно.
+            - text: Споко́йной но́чи! О́чень прия́тно.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You are going to bed. What do you say?
+          options:
+            - text: До́брый день!
+            - text: О́чень прия́тно!
+            - text: Споко́йной но́чи!
+            - text: До́брый ве́чер!
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A “земля́к” is a person from…
+          options:
+            - text: the same region
+            - text: the same school
+            - text: another country
+            - text: the same family
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “А́нна ча́сто передаёт приве́т.” mean?
+          options:
+            - text: Say hi to Anna.
+            - text: Anna often gives presents.
+            - text: Anna often says hi.
+            - text: Anna often calls me.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is an old acquaintance of mine. (знако́мый)
+          before: 'Э́то мой ста́рый '
+          after: .
+          accept:
+            - text: знако́мый
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The meeting is at ten.
+          before: ''
+          after: ' в де́сять часо́в.'
+          accept:
+            - text: Встре́ча
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I got to know this guy recently. (a woman)
+          before: 'Я неда́вно познако́милась с э́тим '
+          after: .
+          accept:
+            - text: па́рнем
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They help each other.
+          before: 'Они́ помога́ют '
+          after: ' дру́гу.'
+          accept:
+            - text: друг
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She has a beautiful smile.
+          answer:
+            text: У неё красивая улыбка.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: неё
+                base: она
+                reading: неё
+                item: ru:word:она
+              - surface: красивая
+                base: красивый
+                reading: краси́вая
+                item: ru:word:красивый
+              - surface: улыбка
+                base: улыбка
+                reading: улы́бка
+                item: ru:word:улыбка
+          distractors:
+            - surface: улыбается
+              base: улыбаться
+              reading: улыба́ется
+              item: ru:word:улыбаться
+            - surface: она
+              base: она
+              reading: она́
+              item: ru:word:она
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We met with friends in the park.
+          answer:
+            text: Мы встретились с друзьями в парке.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: встретились
+                base: встретиться
+                reading: встре́тились
+                item: ru:word:встретиться
+              - surface: с
+                base: с
+                reading: с
+                item: ru:word:с
+              - surface: друзьями
+                base: друг
+                reading: друзья́ми
+                item: ru:word:друг
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: парке
+                base: парк
+                reading: па́рке
+                item: ru:word:парк
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: свой
+              match: one's own
+              item: ru:word:свой
+            - term: вы́брать
+              match: to choose
+              item: ru:word:выбрать
+            - term: класть
+              match: to put
+              item: ru:word:класть
+            - term: электри́ческий
+              match: electric
+              item: ru:word:электрический
+            - term: головно́й
+              match: head
+              item: ru:word:головной
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ста́вить
+              match: to put
+              item: ru:word:ставить
+            - term: зубно́й
+              match: dental
+              item: ru:word:зубной
+            - term: трусы́
+              match: underpants
+              item: ru:word:трусы
+            - term: ли́фчик
+              match: bra
+              item: ru:word:лифчик
+            - term: пижа́ма
+              match: pajamas
+              item: ru:word:пижама
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: прокла́дка
+              match: sanitary pad
+              item: ru:word:прокладка
+            - term: субъе́кт
+              match: subject
+              item: ru:word:субъект
+            - term: для
+              match: for
+              item: ru:word:для
+            - term: рад
+              match: glad
+              item: ru:word:рад
+            - term: роди́тель
+              match: parent
+              item: ru:word:родитель

@@ -1,0 +1,1098 @@
+# A2 unit 50. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:at-home-2
+section: ru-en:a2-1
+title: In the flat
+status: published
+lessons:
+  - key: ru-en:a2:at-home-2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:стена
+      - ru:word:угол
+      - ru:word:потолок
+      - ru:word:крыша
+      - ru:word:балкон
+      - ru:word:коридор
+      - ru:word:лифт
+      - ru:word:лестница
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: класс
+              match: class
+              item: ru:word:класс
+            - term: глаго́л
+              match: verb
+              item: ru:word:глагол
+            - term: местоиме́ние
+              match: pronoun
+              item: ru:word:местоимение
+            - term: паде́ж
+              match: case
+              item: ru:word:падеж
+            - term: предло́г
+              match: preposition
+              item: ru:word:предлог
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: проше́дший
+              match: past
+              item: ru:word:прошедший
+            - term: наизу́сть
+              match: by heart
+              item: ru:word:наизусть
+            - term: кра́ткий
+              match: short
+              item: ru:word:краткий
+            - term: зада́ть
+              match: to ask
+              item: ru:word:задать
+            - term: выу́чивать
+              match: to learn
+              item: ru:word:выучивать
+  - key: ru-en:a2:at-home-2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:спальня
+      - ru:word:гостиная
+      - ru:word:прихожая
+      - ru:word:ванная_комната
+      - ru:word:зеркало
+      - ru:word:ковёр
+      - ru:word:занавеска
+      - ru:word:жалюзи
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: имени́тельный
+              match: nominative
+              item: ru:word:именительный
+            - term: гла́сный
+              match: vowel
+              item: ru:word:гласный
+            - term: алфави́т
+              match: alphabet
+              item: ru:word:алфавит
+            - term: запята́я
+              match: comma
+              item: ru:word:запятая
+            - term: знак
+              match: sign
+              item: ru:word:знак
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: задава́ть
+              match: to ask
+              item: ru:word:задавать
+            - term: предложе́ние
+              match: sentence
+              item: ru:word:предложение
+            - term: назва́ние
+              match: name
+              item: ru:word:название
+            - term: страни́ца
+              match: page
+              item: ru:word:страница
+            - term: кото́рый
+              match: which
+              item: ru:word:который
+  - key: ru-en:a2:at-home-2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:висеть
+      - ru:word:видно
+      - ru:word:вид
+      - ru:word:верхний
+      - ru:word:нижний
+      - ru:word:подоконник
+      - ru:word:розетка
+      - ru:word:удобный
+      - ru:word:неудобный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: а́збука
+              match: alphabet
+              item: ru:word:азбука
+            - term: вопроси́тельный
+              match: question
+              item: ru:word:вопросительный
+            - term: восклица́тельный
+              match: exclamation
+              item: ru:word:восклицательный
+            - term: заня́тие
+              match: class
+              item: ru:word:занятие
+            - term: проше́дшее вре́мя
+              match: past tense
+              item: ru:word:прошедшее_время
+  - key: ru-en:a2:at-home-2:stoyat-lezhat-viset
+    type: grammar
+    title: Standing, lying, hanging
+    status: published
+    items:
+      - ru:grammar:stoyat-lezhat-viset
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The mirror hangs on the wall.”?
+          options:
+            - text: Зе́ркало вися́т на стене́.
+            - text: Зе́ркало виси́т на стене́.
+            - text: Зе́ркало виси́т на сте́ну.
+            - text: Зе́ркало лежи́т в стене́.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The lamp is in the corner.”?
+          options:
+            - text: Ла́мпа стои́т в угле́.
+            - text: Ла́мпа виси́т в у́гол.
+            - text: Ла́мпа стоя́т в углу́.
+            - text: Ла́мпа стои́т в углу́.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The curtains are hanging at the window.”?
+          options:
+            - text: Занаве́ски виси́т на окне́.
+            - text: Занаве́ски стоя́т на окне́.
+            - text: Занаве́ски вися́т на окно́.
+            - text: Занаве́ски вися́т на окне́.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The keys are on the table.”?
+          options:
+            - text: Ключи́ лежа́т на столе́.
+            - text: Ключи́ стоя́т на столе́.
+            - text: Ключи́ лежи́т на столе́.
+            - text: Ключи́ вися́т на стол.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “В гости́ной лежи́т краси́вый ковёр.” mean?
+          options:
+            - text: A beautiful rug hangs in the living room.
+            - text: There is a beautiful mirror in the living room.
+            - text: There is a beautiful rug in the living room.
+            - text: The living room is beautiful without a rug.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Моё пальто́ виси́т в прихо́жей.” mean?
+          options:
+            - text: My coat is lying in the hallway.
+            - text: My coat is hanging in the bedroom.
+            - text: I hang my coat in the closet.
+            - text: My coat is hanging in the hallway.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Ча́шка ___ на столе́.” Which verb fits best?
+          options:
+            - text: сто́ит
+            - text: лежи́т
+            - text: виси́т
+            - text: сиди́т
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Письмо́ ___ на столе́.” Which verb fits best?
+          options:
+            - text: лежи́т
+            - text: сто́ит
+            - text: виси́т
+            - text: сиди́т
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ку́ртки ___ в шкафу́.” Which form fits?
+          options:
+            - text: виси́т
+            - text: вися́т
+            - text: висе́ть
+            - text: вишу́
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“у́гол”: how do you say “in the corner”?'
+          options:
+            - text: в угле́
+            - text: в у́голе
+            - text: в угла́
+            - text: в углу́
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The TV is in the bedroom.
+          before: 'Телеви́зор '
+          after: ' в спа́льне.'
+          accept:
+            - text: стои́т
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Photographs are hanging on the wall.
+          before: 'На стене́ '
+          after: ' фотогра́фии.'
+          accept:
+            - text: вися́т
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The cat is lying on the windowsill.
+          before: 'Ко́шка '
+          after: ' на подоко́ннике.'
+          accept:
+            - text: лежи́т
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My shirt is in the closet. (“hangs”)
+          before: 'Моя́ руба́шка виси́т в '
+          after: .
+          accept:
+            - text: шкафу́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The chairs are in the living room.
+          before: 'Сту́лья '
+          after: ' в гости́ной.'
+          accept:
+            - text: стоя́т
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The clock hangs on the wall.
+          before: 'Часы́ '
+          after: ' на стене́.'
+          accept:
+            - text: вися́т
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (зе́ркало, на стене́)
+          word: быть
+          accept:
+            - text: виси́т
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (кни́ги, на столе́)
+          word: быть
+          accept:
+            - text: лежа́т
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (дива́н, в ко́мнате)
+          word: быть
+          accept:
+            - text: сто́ит
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a bicycle on the balcony.
+          answer:
+            text: На балконе стоит велосипед.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: балконе
+                base: балкон
+                reading: балко́не
+                item: ru:word:балкон
+              - surface: стоит
+                base: стоить
+                reading: сто́ит
+                item: ru:word:стоить
+              - surface: велосипед
+                base: велосипед
+                reading: велосипе́д
+                item: ru:word:велосипед
+          distractors:
+            - surface: балкон
+              base: балкон
+              reading: балко́н
+              item: ru:word:балкон
+            - surface: висит
+              base: висеть
+              reading: виси́т
+              item: ru:word:висеть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: A rug is lying in the bedroom.
+          answer:
+            text: В спальне лежит ковёр.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: спальне
+                base: спальня
+                reading: спа́льне
+                item: ru:word:спальня
+              - surface: лежит
+                base: лежать
+                reading: лежи́т
+                item: ru:word:лежать
+              - surface: ковёр
+                base: ковёр
+                reading: ковёр
+                item: ru:word:ковёр
+          distractors:
+            - surface: спальню
+              base: спальня
+              reading: спа́льню
+              item: ru:word:спальня
+            - surface: висит
+              base: висеть
+              reading: виси́т
+              item: ru:word:висеть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In the bathroom there hangs a mirror.
+          answer:
+            text: В ванной комнате висит зеркало.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: ванной комнате
+                base: ванная комната
+                reading: ва́нной ко́мнате
+                item: ru:word:ванная_комната
+              - surface: висит
+                base: висеть
+                reading: виси́т
+                item: ru:word:висеть
+              - surface: зеркало
+                base: зеркало
+                reading: зе́ркало
+                item: ru:word:зеркало
+          distractors:
+            - surface: лежит
+              base: лежать
+              reading: лежи́т
+              item: ru:word:лежать
+            - surface: ванную
+              base: ванная
+              reading: ва́нную
+              item: ru:word:ванная
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: An old lamp stands in the corner.
+          answer:
+            text: В углу стоит старая лампа.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: углу
+                base: угол
+                reading: углу́
+                item: ru:word:угол
+              - surface: стоит
+                base: стоить
+                reading: сто́ит
+                item: ru:word:стоить
+              - surface: старая
+                base: старый
+                reading: ста́рая
+                item: ru:word:старый
+              - surface: лампа
+                base: лампа
+                reading: ла́мпа
+                item: ru:word:лампа
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a2:at-home-2:short-soft-nn
+    type: grammar
+    title: Upper, lower, morning
+    status: published
+    items:
+      - ru:grammar:short-soft-nn
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the upper floor”?
+          options:
+            - text: ве́рхный эта́ж
+            - text: ве́рхняя эта́ж
+            - text: ве́рхнее эта́ж
+            - text: ве́рхний эта́ж
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the lower door”?
+          options:
+            - text: ни́жная дверь
+            - text: ни́жняя дверь
+            - text: ни́жний дверь
+            - text: ни́жнее дверь
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We live on the top floor. (ве́рхний)”?
+          options:
+            - text: Мы живём на ве́рхном этаже́.
+            - text: Мы живём на ве́рхней этаже́.
+            - text: Мы живём на ве́рхний эта́ж.
+            - text: Мы живём на ве́рхнем этаже́.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the morning sun”?
+          options:
+            - text: у́тренное со́лнце
+            - text: у́тренняя со́лнце
+            - text: у́треннее со́лнце
+            - text: у́тренний со́лнце
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Кто живёт на ни́жнем этаже́?” mean?
+          options:
+            - text: Who lives on the upper floor?
+            - text: Which floor do you live on?
+            - text: Who lives in the lower house?
+            - text: Who lives on the lower floor?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Я чита́ю у́треннюю газе́ту.” mean?
+          options:
+            - text: I read the paper every morning.
+            - text: I'm reading the morning paper.
+            - text: I'm reading yesterday's paper.
+            - text: In the morning I buy a paper.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“___ о́кна”: which form fits?'
+          options:
+            - text: ве́рхний
+            - text: ве́рхные
+            - text: ве́рхнее
+            - text: ве́рхние
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“в ___ ко́мнате”: which form fits?'
+          options:
+            - text: ни́жний
+            - text: ни́жной
+            - text: ни́жнем
+            - text: ни́жней
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is a soft adjective?
+          options:
+            - text: удо́бный
+            - text: но́вый
+            - text: ста́рый
+            - text: у́тренний
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the opposite of “ве́рхний”?
+          options:
+            - text: у́тренний
+            - text: ни́жний
+            - text: си́ний
+            - text: удо́бный
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is the upper room.
+          before: 'Э́то '
+          after: ' ко́мната.'
+          accept:
+            - text: ве́рхняя
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The lower windows are dark.
+          before: ''
+          after: ' о́кна тёмные.'
+          accept:
+            - text: Ни́жние
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I love morning coffee.
+          before: 'Я люблю́ '
+          after: ' ко́фе.'
+          accept:
+            - text: у́тренний
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My keys are in the lower cupboard.
+          before: 'Мои́ ключи́ в '
+          after: ' шкафу́.'
+          accept:
+            - text: ни́жнем
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The bag is on the upper bed.
+          before: 'Су́мка на '
+          after: ' крова́ти.'
+          accept:
+            - text: ве́рхней
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have a blue rug.
+          before: 'У меня́ '
+          after: ' ковёр.'
+          accept:
+            - text: си́ний
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (ко́мната)
+          word: ни́жний
+          accept:
+            - text: ни́жняя
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (окно́)
+          word: ве́рхний
+          accept:
+            - text: ве́рхнее
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (в … шка́фу)
+          word: ве́рхний
+          accept:
+            - text: ве́рхнем
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The upper balcony is not very comfortable.
+          answer:
+            text: Верхний балкон не очень удобный.
+            tiles:
+              - surface: верхний
+                base: верхний
+                reading: ве́рхний
+                item: ru:word:верхний
+              - surface: балкон
+                base: балкон
+                reading: балко́н
+                item: ru:word:балкон
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: удобный
+                base: удобный
+                reading: удо́бный
+                item: ru:word:удобный
+          distractors:
+            - surface: верхняя
+              base: верхний
+              reading: ве́рхняя
+              item: ru:word:верхний
+            - surface: удобная
+              base: удобный
+              reading: удо́бная
+              item: ru:word:удобный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The bathroom is on the lower floor.
+          answer:
+            text: Ванная на нижнем этаже.
+            tiles:
+              - surface: ванная
+                base: ванная
+                reading: ва́нная
+                item: ru:word:ванная
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: нижнем
+                base: нижний
+                reading: ни́жнем
+                item: ru:word:нижний
+              - surface: этаже
+                base: этаж
+                reading: этаже́
+                item: ru:word:этаж
+          distractors:
+            - surface: нижний
+              base: нижний
+              reading: ни́жний
+              item: ru:word:нижний
+            - surface: нижней
+              base: нижний
+              reading: ни́жней
+              item: ru:word:нижний
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The lower rooms are big and warm.
+          answer:
+            text: Нижние комнаты большие и тёплые.
+            tiles:
+              - surface: нижние
+                base: нижний
+                reading: ни́жние
+                item: ru:word:нижний
+              - surface: комнаты
+                base: комната
+                reading: ко́мнаты
+                item: ru:word:комната
+              - surface: большие
+                base: большой
+                reading: больши́е
+                item: ru:word:большой
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: тёплые
+                base: тёплый
+                reading: тёплые
+                item: ru:word:тёплый
+          distractors:
+            - surface: нижняя
+              base: нижний
+              reading: ни́жняя
+              item: ru:word:нижний
+            - surface: тёплая
+              base: тёплый
+              reading: тёплая
+              item: ru:word:тёплый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The morning bus leaves at six.
+          answer:
+            text: Утренний автобус уходит в шесть.
+            tiles:
+              - surface: утренний
+                base: утренний
+                reading: у́тренний
+                item: ru:word:утренний
+              - surface: автобус
+                base: автобус
+                reading: авто́бус
+                item: ru:word:автобус
+              - surface: уходит
+                base: уходить
+                reading: ухо́дит
+                item: ru:word:уходить
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: шесть
+                base: шесть
+                reading: шесть
+                item: ru:word:шесть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a2:at-home-2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:at-home-2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What is hanging on the wall?”?
+          options:
+            - text: Что виси́т на стене́?
+            - text: Что вися́т на стене́?
+            - text: Что виси́т на сте́ну?
+            - text: Что лежи́т на стене́?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do you sleep?
+          options:
+            - text: в спа́льне
+            - text: в прихо́жей
+            - text: на ле́стнице
+            - text: в ли́фте
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do you plug in a lamp?
+          options:
+            - text: в розе́тку
+            - text: в зе́ркало
+            - text: в подоко́нник
+            - text: в потоло́к
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What carries you up to the fifth floor?
+          options:
+            - text: коридо́р
+            - text: потоло́к
+            - text: лифт
+            - text: кры́ша
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Из окна́ ви́дно мо́ре.” mean?
+          options:
+            - text: The window is by the sea.
+            - text: He looked at the sea from the window.
+            - text: You can see the sea from the window.
+            - text: The sea is very far from here.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This sofa is very comfortable.
+          before: 'Э́тот дива́н о́чень '
+          after: .
+          accept:
+            - text: удо́бный
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The view from the balcony is beautiful.
+          before: ''
+          after: ' с балко́на краси́вый.'
+          accept:
+            - text: Вид
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hallway in our apartment is dark. (прихо́жая)
+          answer:
+            text: Прихожая в нашей квартире тёмная.
+            tiles:
+              - surface: прихожая
+                base: прихожая
+                reading: прихо́жая
+                item: ru:word:прихожая
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: нашей
+                base: наш
+                reading: на́шей
+                item: ru:word:наш
+              - surface: квартире
+                base: квартира
+                reading: кварти́ре
+                item: ru:word:квартира
+              - surface: тёмная
+                base: тёмный
+                reading: тёмная
+                item: ru:word:тёмный
+          distractors:
+            - surface: наша
+              base: наш
+              reading: на́ша
+              item: ru:word:наш
+            - surface: тёмный
+              base: тёмный
+              reading: тёмный
+              item: ru:word:тёмный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: On the stairs stands a flower.
+          answer:
+            text: На лестнице стоит цветок.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: лестнице
+                base: лестница
+                reading: ле́стнице
+                item: ru:word:лестница
+              - surface: стоит
+                base: стоить
+                reading: сто́ит
+                item: ru:word:стоить
+              - surface: цветок
+                base: цветок
+                reading: цвето́к
+                item: ru:word:цветок
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ра́но
+              match: early
+              item: ru:word:рано
+            - term: по́здно
+              match: late
+              item: ru:word:поздно
+            - term: обы́чно
+              match: usually
+              item: ru:word:обычно
+            - term: у́тренний
+              match: morning-, of the morning
+              item: ru:word:утренний
+            - term: просыпа́ться
+              match: to wake up
+              item: ru:word:просыпаться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: просну́ться
+              match: to awake
+              item: ru:word:проснуться
+            - term: буди́ть
+              match: to wake up
+              item: ru:word:будить
+            - term: ложи́ться
+              match: to lie down
+              item: ru:word:ложиться
+            - term: уста́ть
+              match: to get tired
+              item: ru:word:устать
+            - term: со́нный
+              match: sleepy
+              item: ru:word:сонный
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: разбуди́ть
+              match: to wake up
+              item: ru:word:разбудить
+            - term: лечь
+              match: to lie down
+              item: ru:word:лечь
+            - term: устава́ть
+              match: to get tired
+              item: ru:word:уставать
+            - term: привы́чка
+              match: habit
+              item: ru:word:привычка
+            - term: во́время
+              match: on time
+              item: ru:word:вовремя
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пора́
+              match: it is time
+              item: ru:word:пора
+            - term: проспа́ть
+              match: to oversleep
+              item: ru:word:проспать
+            - term: опа́здывать
+              match: to be late
+              item: ru:word:опаздывать
+            - term: опозда́ние
+              match: delay
+              item: ru:word:опоздание
+            - term: торопи́ться
+              match: to hurry
+              item: ru:word:торопиться
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: опозда́ть
+              match: to be late
+              item: ru:word:опоздать
+            - term: по́зже
+              match: later
+              item: ru:word:позже
+            - term: ра́ньше
+              match: earlier
+              item: ru:word:раньше
+            - term: привы́кнуть
+              match: to get used to
+              item: ru:word:привыкнуть
+            - term: до́брый день
+              match: good day
+              item: ru:word:добрый_день
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: привыка́ть
+              match: to get used to
+              item: ru:word:привыкать
+            - term: до́брый день
+              match: good day
+              item: ru:word:добрый_день
+            - term: друг дру́га
+              match: each other
+              item: ru:word:друг_друга
+            - term: до́брый ве́чер
+              match: good evening
+              item: ru:word:добрый_вечер
+            - term: споко́йной но́чи
+              match: good night
+              item: ru:word:спокойной_ночи
