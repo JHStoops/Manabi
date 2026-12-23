@@ -1,0 +1,1508 @@
+# A1 unit 56. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:science
+section: es-en:a1-5
+title: Finding out
+status: published
+lessons:
+  - key: es-en:a1:science:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:característica
+      - es:word:método
+      - es:word:reconocer
+      - es:word:forma
+      - es:word:formar
+      - es:word:aspecto
+      - es:word:sistema
+      - es:word:componer
+      - es:word:dividir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: histórico
+              match: historical
+              item: es:word:histórico
+            - term: madera
+              match: wood
+              item: es:word:madera
+            - term: ruina
+              match: ruin
+              item: es:word:ruina
+            - term: inca
+              match: Inca
+              item: es:word:inca
+            - term: maya
+              match: Mayan
+              item: es:word:maya
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arqueológico
+              match: archeological
+              item: es:word:arqueológico
+            - term: romano
+              match: Roman
+              item: es:word:romano
+            - term: gótico
+              match: Gothic
+              item: es:word:gótico
+            - term: escultura
+              match: sculpture
+              item: es:word:escultura
+            - term: religioso
+              match: religious
+              item: es:word:religioso
+  - key: es-en:a1:science:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:señalar
+      - es:word:observar
+      - es:word:documento
+      - es:word:informar
+      - es:word:informativo
+      - es:word:importancia
+      - es:word:declarar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: indígena
+              match: indigenous
+              item: es:word:indígena
+            - term: colonial
+              match: colonial
+              item: es:word:colonial
+            - term: tesoro
+              match: treasure
+              item: es:word:tesoro
+            - term: rey
+              match: king
+              item: es:word:rey
+            - term: guerra
+              match: war
+              item: es:word:guerra
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: catedral
+              match: cathedral
+              item: es:word:catedral
+            - term: santo
+              match: saint
+              item: es:word:santo
+            - term: histórico
+              match: historical
+              item: es:word:histórico
+            - term: madera
+              match: wood
+              item: es:word:madera
+            - term: ruina
+              match: ruin
+              item: es:word:ruina
+  - key: es-en:a1:science:que-clauses
+    type: grammar
+    title: 'Dice que, sé que: saying and knowing that'
+    status: published
+    items:
+      - es:grammar:que-clauses
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana says that she is tired.”?
+          options:
+            - text: Ana dice está cansada.
+            - text: Ana dice qué está cansada.
+            - text: Ana dice de está cansada.
+            - text: Ana dice que está cansada.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I know you work a lot. (to a friend)”?
+          options:
+            - text: Sé trabajas mucho.
+            - text: Sé que trabajas mucho.
+            - text: Sé que trabajar mucho.
+            - text: Conozco que trabajas mucho.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The document says that the method is new.”?
+          options:
+            - text: El documento dice que el método es nuevo.
+            - text: El documento dice el método es nuevo.
+            - text: El documento que dice el método es nuevo.
+            - text: El documento dice que el método ser nuevo.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We see that there is a problem.”?
+          options:
+            - text: Vemos hay un problema.
+            - text: Vemos que hay un problema.
+            - text: Vemos lo hay un problema.
+            - text: Vemos que haber un problema.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Dicen que el examen es difícil.” mean?
+          options:
+            - text: They have a difficult exam.
+            - text: They know why the exam is difficult.
+            - text: I say the exam is difficult.
+            - text: They say the exam is difficult.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Carlos no sabe que hoy es mi cumpleaños.” mean?
+          options:
+            - text: Carlos knows that today is not my birthday.
+            - text: Carlos does not know that today is my birthday.
+            - text: Carlos knows when my birthday is.
+            - text: Carlos says that today is his birthday.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mi hija dice que no.” mean?
+          options:
+            - text: My daughter says no.
+            - text: My daughter says nothing.
+            - text: My daughter does not know.
+            - text: My daughter says yes.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say “I know she is here”?
+          options:
+            - text: Sé está aquí.
+            - text: Sé que está aquí.
+            - text: Sé ella está aquí.
+            - text: Sé ella que está aquí.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El periódico informa ___ hay mucho tráfico.” Which word is missing?
+          options:
+            - text: qué
+            - text: que
+            - text: lo
+            - text: de
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 'Luis: “Tengo hambre.” What does Luis say?'
+          options:
+            - text: Luis dice que tiene hambre.
+            - text: Luis dice que tengo hambre.
+            - text: Luis dice tiene hambre.
+            - text: Luis dice que tener hambre.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The teacher says that we have to practice. (a woman)
+          before: 'La profesora dice '
+          after: ' tenemos que practicar.'
+          accept:
+            - text: que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I know that it is important.
+          before: ''
+          after: ' que es importante.'
+          accept:
+            - text: Sé
+            - text: Yo sé
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My parents say that I read too much.
+          before: 'Mis padres '
+          after: ' que leo demasiado.'
+          accept:
+            - text: dicen
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We know that the answer is correct.
+          before: ''
+          after: ' que la respuesta es correcta.'
+          accept:
+            - text: Sabemos
+            - text: Nosotros sabemos
+            - text: Nosotras sabemos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Sofía says that she does not want to go.
+          before: 'Sofía dice que no '
+          after: ' ir.'
+          accept:
+            - text: quiere
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I see that the store is closed.
+          before: 'Veo '
+          after: ' la tienda está cerrada.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They say that the museum is very interesting.
+          answer:
+            text: Dicen que el museo es muy interesante.
+            tiles:
+              - surface: dicen
+                base: decir
+                reading: dicen
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: interesante
+                base: interesante
+                reading: interesante
+                item: es:word:interesante
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I know that you are right. (to a friend)
+          answer:
+            text: Sé que tienes razón.
+            tiles:
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: razón
+                base: razón
+                reading: razón
+                item: es:word:razón
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: conozco
+              base: conocer
+              reading: conozco
+              item: es:word:conocer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Diego always forgets that we have class on Fridays.
+          answer:
+            text: Diego siempre olvida que tenemos clase los viernes.
+            tiles:
+              - surface: Diego
+                base: Diego
+                reading: Diego
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: olvida
+                base: olvidar
+                reading: olvida
+                item: es:word:olvidar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: viernes
+                base: viernes
+                reading: viernes
+                item: es:word:viernes
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: tener
+              base: tener
+              reading: tener
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+              - 4
+              - 5
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 6
+              - 7
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The doctor says that I cannot eat salt. (a man)
+          answer:
+            text: El médico dice que no puedo comer sal.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+              - surface: sal
+                base: sal
+                reading: sal
+                item: es:word:sal
+          distractors:
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everybody knows that Lucía dances very well.
+          answer:
+            text: Todos saben que Lucía baila muy bien.
+            tiles:
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: saben
+                base: saber
+                reading: saben
+                item: es:word:saber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: Lucía
+                base: Lucía
+                reading: Lucía
+              - surface: baila
+                base: bailar
+                reading: baila
+                item: es:word:bailar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She says that this city is very quiet.
+          answer:
+            text: Dice que esta ciudad es muy tranquila.
+            tiles:
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: tranquila
+                base: tranquilo
+                reading: tranquila
+                item: es:word:tranquilo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I remember that your birthday is in May. (to a friend)
+          answer:
+            text: Recuerdo que tu cumpleaños es en mayo.
+            tiles:
+              - surface: recuerdo
+                base: recordar
+                reading: recuerdo
+                item: es:word:recordar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: cumpleaños
+                base: cumpleaños
+                reading: cumpleaños
+                item: es:word:cumpleaños
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mayo
+                base: mayo
+                reading: mayo
+                item: es:word:mayo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 4
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+  - key: es-en:a1:science:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:único
+      - es:word:general
+      - es:word:principal
+      - es:word:total
+      - es:word:entero
+      - es:word:directo
+      - es:word:concentrar
+      - es:word:comunicación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: palacio
+              match: palace
+              item: es:word:palacio
+            - term: templo
+              match: temple
+              item: es:word:templo
+            - term: muralla
+              match: city wall
+              item: es:word:muralla
+            - term: revolución
+              match: revolution
+              item: es:word:revolución
+            - term: dictadura
+              match: dictatorship
+              item: es:word:dictadura
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: san
+              match: Saint
+              item: es:word:san
+            - term: histórico
+              match: historical
+              item: es:word:histórico
+            - term: madera
+              match: wood
+              item: es:word:madera
+            - term: ruina
+              match: ruin
+              item: es:word:ruina
+            - term: inca
+              match: Inca
+              item: es:word:inca
+  - key: es-en:a1:science:lo-que
+    type: grammar
+    title: 'Lo que quiero: what, the thing that'
+    status: published
+    items:
+      - es:grammar:lo-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not understand what you say. (to a friend)”?
+          options:
+            - text: No entiendo lo dices.
+            - text: No entiendo el que dices.
+            - text: No entiendo lo que dices.
+            - text: No entiendo lo cuál dices.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This house is what I need.”?
+          options:
+            - text: Esta casa es que necesito.
+            - text: Esta casa es lo que necesito.
+            - text: Esta casa es lo necesito.
+            - text: Esta casa es cuál necesito.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What I want is a coffee.”?
+          options:
+            - text: Lo que quiero es un café.
+            - text: Qué quiero es un café.
+            - text: Lo quiero es un café.
+            - text: Que quiero es un café.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What you do is very important. (polite)”?
+          options:
+            - text: Qué hace es muy importante.
+            - text: Lo hace es muy importante.
+            - text: Lo que hace es muy importante.
+            - text: Cuál hace es muy importante.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Lo que más me gusta es viajar.” mean?
+          options:
+            - text: I want to travel more.
+            - text: I do not like to travel.
+            - text: I like people who travel a lot.
+            - text: What I like most is traveling.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Siempre hace lo que quiere.” mean?
+          options:
+            - text: He always knows what he wants.
+            - text: He never does what he wants.
+            - text: He always does what he wants.
+            - text: He always does what I want.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Lo que dice el periódico no es verdad.” mean?
+          options:
+            - text: The newspaper says that it is not true.
+            - text: What the newspaper says is not true.
+            - text: The newspaper always tells the truth.
+            - text: I do not read what the newspaper says.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Entiendo todo ___ explica la profesora.” Which one is missing?
+          options:
+            - text: que
+            - text: qué
+            - text: lo que
+            - text: lo
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ necesitamos es más tiempo.” Which one is missing?
+          options:
+            - text: Lo que
+            - text: Que
+            - text: Qué
+            - text: Lo
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In which sentence is “what” translated as “lo que”?
+          options:
+            - text: What time is it?
+            - text: What a beautiful house!
+            - text: What is your name?
+            - text: I do what I can.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do what I can.
+          before: 'Hago '
+          after: ' puedo.'
+          accept:
+            - text: lo que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What I like about this city is the food.
+          before: 'Lo que me '
+          after: ' de esta ciudad es la comida.'
+          accept:
+            - text: gusta
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I believe everything Ana says.
+          before: 'Creo todo '
+          after: ' dice Ana.'
+          accept:
+            - text: lo que
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What you say is very interesting. (to a friend)
+          before: ''
+          after: ' dices es muy interesante.'
+          accept:
+            - text: Lo que
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They buy what they need.
+          before: 'Compran '
+          after: ' necesitan.'
+          accept:
+            - text: lo que
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What Marta wants is to learn Italian.
+          before: ''
+          after: ' quiere Marta es aprender italiano.'
+          accept:
+            - text: Lo que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What I need is to sleep.
+          answer:
+            text: Lo que necesito es dormir.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: dormir
+                base: dormir
+                reading: dormir
+                item: es:word:dormir
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: duermo
+              base: dormir
+              reading: duermo
+              item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not remember what I have to buy.
+          answer:
+            text: No recuerdo lo que tengo que comprar.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: recuerdo
+                base: recordar
+                reading: recuerdo
+                item: es:word:recordar
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: compro
+              base: comprar
+              reading: compro
+              item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Pablo eats everything he finds in the kitchen.
+          answer:
+            text: Pablo come todo lo que encuentra en la cocina.
+            tiles:
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: encuentra
+                base: encontrar
+                reading: encuentra
+                item: es:word:encontrar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: encontrar
+              base: encontrar
+              reading: encontrar
+              item: es:word:encontrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: What the doctor says is important. (a man)
+          answer:
+            text: Lo que dice el médico es importante.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: importante
+                base: importante
+                reading: importante
+                item: es:word:importante
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: dicen
+              base: decir
+              reading: dicen
+              item: es:word:decir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I like what you write. (to a friend)
+          answer:
+            text: Me gusta lo que escribes.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: escribes
+                base: escribir
+                reading: escribes
+                item: es:word:escribir
+          distractors:
+            - surface: gustas
+              base: gustar
+              reading: gustas
+              item: es:word:gustar
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What I do not understand is the method.
+          answer:
+            text: Lo que no entiendo es el método.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: entiendo
+                base: entender
+                reading: entiendo
+                item: es:word:entender
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: método
+                base: método
+                reading: método
+                item: es:word:método
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We want to know what you think. (to a friend)
+          answer:
+            text: Queremos saber lo que piensas.
+            tiles:
+              - surface: queremos
+                base: querer
+                reading: queremos
+                item: es:word:querer
+              - surface: saber
+                base: saber
+                reading: saber
+                item: es:word:saber
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: piensas
+                base: pensar
+                reading: piensas
+                item: es:word:pensar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:science:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:science:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The journalist says that the document is
+            important.”?
+          options:
+            - text: El periodista dice el documento es importante.
+            - text: El periodista dice qué el documento es importante.
+            - text: El periodista dice que el documento es importante.
+            - text: El periodista dice que el documento está importante.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Lo que dices tiene mucha importancia.” mean?
+          options:
+            - text: What you say is very important.
+            - text: You say that it is very important.
+            - text: You never say what is important.
+            - text: What I say is very important.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: “Total” means almost the same as…
+          options:
+            - text: único
+            - text: directo
+            - text: completo
+            - text: principal
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one can you sign or read?
+          options:
+            - text: el documento
+            - text: el aspecto
+            - text: la importancia
+            - text: la forma
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What do you call a son with no brothers or sisters?
+          options:
+            - text: hijo total
+            - text: hijo general
+            - text: hijo entero
+            - text: hijo único
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The main problem is the price.
+          before: 'El problema '
+          after: ' es el precio.'
+          accept:
+            - text: principal
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I cannot concentrate with this music.
+          before: 'No puedo '
+          after: ' con esta música.'
+          accept:
+            - text: concentrarme
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I know that Ana is at home.
+          before: 'Sé '
+          after: ' Ana está en casa.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We observe the stars at night.
+          answer:
+            text: Observamos las estrellas en la noche.
+            tiles:
+              - surface: observamos
+                base: observar
+                reading: observamos
+                item: es:word:observar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: estrellas
+                base: estrella
+                reading: estrellas
+                item: es:word:estrella
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: observa
+              base: observar
+              reading: observa
+              item: es:word:observar
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What I want is a direct flight.
+          answer:
+            text: Lo que quiero es un vuelo directo.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: vuelo
+                base: vuelo
+                reading: vuelo
+                item: es:word:vuelo
+              - surface: directo
+                base: directo
+                reading: directo
+                item: es:word:directo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: si
+              match: if
+              item: es:word:si
+            - term: universidad
+              match: university
+              item: es:word:universidad
+            - term: carrera
+              match: degree course
+              item: es:word:carrera
+            - term: curso
+              match: course
+              item: es:word:curso
+            - term: estudio
+              match: study
+              item: es:word:estudio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: universitario
+              match: university
+              item: es:word:universitario
+            - term: educación
+              match: education
+              item: es:word:educación
+            - term: escolar
+              match: school
+              item: es:word:escolar
+            - term: examen
+              match: exam
+              item: es:word:examen
+            - term: nivel
+              match: level
+              item: es:word:nivel
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enseñar
+              match: to teach
+              item: es:word:enseñar
+            - term: corregir
+              match: to correct
+              item: es:word:corregir
+            - term: practicar
+              match: to practice
+              item: es:word:practicar
+            - term: matemática
+              match: mathematics
+              item: es:word:matemática
+            - term: resultado
+              match: result
+              item: es:word:resultado
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: éxito
+              match: success
+              item: es:word:éxito
+            - term: presentación
+              match: presentation
+              item: es:word:presentación
+            - term: presentar
+              match: to present
+              item: es:word:presentar
+            - term: asunto
+              match: matter
+              item: es:word:asunto
+            - term: secundario
+              match: secondary
+              item: es:word:secundario
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: intensivo
+              match: intensive
+              item: es:word:intensivo
+            - term: mejorar
+              match: to improve
+              item: es:word:mejorar
+            - term: escritor
+              match: writer
+              item: es:word:escritor
+            - term: literatura
+              match: literature
+              item: es:word:literatura
+            - term: lectura
+              match: reading
+              item: es:word:lectura

@@ -1,0 +1,1518 @@
+# A1 unit 32. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:cooking
+section: es-en:a1-3
+title: In the kitchen
+status: published
+lessons:
+  - key: es-en:a1:cooking:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:aceite
+      - es:word:harina
+      - es:word:papa
+      - es:word:ajo
+      - es:word:chile
+      - es:word:marisco
+      - es:word:jamón
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: poder
+              match: to be able to
+              item: es:word:poder
+            - term: encontrar
+              match: to find
+              item: es:word:encontrar
+            - term: recordar
+              match: to remember
+              item: es:word:recordar
+            - term: costar
+              match: to cost
+              item: es:word:costar
+            - term: morir
+              match: to die
+              item: es:word:morir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: correr
+              match: to run
+              item: es:word:correr
+            - term: saltar
+              match: to jump
+              item: es:word:saltar
+            - term: rápido
+              match: fast
+              item: es:word:rápido
+            - term: deportista
+              match: sportsperson
+              item: es:word:deportista
+            - term: gimnasio
+              match: gym
+              item: es:word:gimnasio
+  - key: es-en:a1:cooking:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:añadir
+      - es:word:mezclar
+      - es:word:freír
+      - es:word:ingrediente
+      - es:word:receta
+      - es:word:kilo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: soler
+              match: to usually do
+              item: es:word:soler
+            - term: contar
+              match: to count
+              item: es:word:contar
+            - term: jugar
+              match: to play
+              item: es:word:jugar
+            - term: juego
+              match: game
+              item: es:word:juego
+            - term: equipo
+              match: team
+              item: es:word:equipo
+  - key: es-en:a1:cooking:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:gramo
+      - es:word:cacao
+      - es:word:fresa
+      - es:word:oliva
+      - es:word:crema
+      - es:word:vegetal
+      - es:word:refrigerador
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pelota
+              match: ball
+              item: es:word:pelota
+            - term: partido
+              match: game
+              item: es:word:partido
+            - term: ganar
+              match: to win
+              item: es:word:ganar
+            - term: piscina
+              match: swimming pool
+              item: es:word:piscina
+            - term: nadar
+              match: to swim
+              item: es:word:nadar
+  - key: es-en:a1:cooking:hay-que
+    type: grammar
+    title: 'Hay que cocinar: it has to be done'
+    status: published
+    items:
+      - es:grammar:hay-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You have to add salt. (a recipe)”?
+          options:
+            - text: Hay añadir sal.
+            - text: Hay que añade sal.
+            - text: Hay que añadir sal.
+            - text: Hay de añadir sal.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What has to be done?”?
+          options:
+            - text: ¿Qué hay que hacer?
+            - text: ¿Qué hay hacer?
+            - text: ¿Qué hay que hace?
+            - text: ¿Qué hay de hacer?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is necessary to buy more flour.”?
+          options:
+            - text: Hay comprar más harina.
+            - text: Hay compra más harina.
+            - text: Hay que compramos más harina.
+            - text: Hay que comprar más harina.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no need to pay now.”?
+          options:
+            - text: Hay que no paga ahora.
+            - text: No hay que pagar ahora.
+            - text: No hay pagar ahora.
+            - text: No hay que pago ahora.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Hay que mezclar el aceite y el ajo.” mean?
+          options:
+            - text: There is oil and garlic.
+            - text: You have to mix the oil and the garlic.
+            - text: You have to buy oil and garlic.
+            - text: He mixes the oil and the garlic.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Primero hay que leer la receta.” mean?
+          options:
+            - text: First you have to read the recipe.
+            - text: The first recipe is here.
+            - text: First you have to write the recipe.
+            - text: There is a recipe to read first.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “En esta receta no hay que añadir azúcar.” mean?
+          options:
+            - text: In this recipe you have to add sugar.
+            - text: There is a lot of sugar in this recipe.
+            - text: I never add sugar to this recipe.
+            - text: In this recipe you do not have to add sugar.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Hay ___ freír los huevos.” Which word is missing?
+          options:
+            - text: que
+            - text: de
+            - text: a
+            - text: para
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Who has to do it in “Hay que preparar la cena”?
+          options:
+            - text: it does not say
+            - text: only I
+            - text: only you
+            - text: only she
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence says that something is necessary?
+          options:
+            - text: Hay fresas.
+            - text: No hay fresas.
+            - text: Hay que comprar fresas.
+            - text: Hay fresas en el mercado.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You have to fry the potatoes in oil. (a recipe)
+          before: 'Hay que '
+          after: ' las papas en aceite.'
+          accept:
+            - text: freír
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is necessary to read the recipe.
+          before: 'Hay '
+          after: ' leer la receta.'
+          accept:
+            - text: que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You have to wait ten minutes. (people in general)
+          before: ''
+          after: ' que esperar diez minutos.'
+          accept:
+            - text: Hay
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You have to add three eggs. (a recipe)
+          before: 'Hay que '
+          after: ' tres huevos.'
+          accept:
+            - text: añadir
+            - text: agregar
+            - text: echar
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You should not add more salt. (a recipe)
+          before: ''
+          after: ' hay que añadir más sal.'
+          accept:
+            - text: No
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You have to add a kilo of flour. (a recipe)
+          answer:
+            text: Hay que añadir un kilo de harina.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: añadir
+                base: añadir
+                reading: añadir
+                item: es:word:añadir
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: kilo
+                base: kilo
+                reading: kilo
+                item: es:word:kilo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: harina
+                base: harina
+                reading: harina
+                item: es:word:harina
+          distractors:
+            - surface: añade
+              base: añadir
+              reading: añade
+              item: es:word:añadir
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: To make this sauce, you have to mix garlic and chili pepper.
+          answer:
+            text: Para hacer esta salsa hay que mezclar ajo y chile.
+            tiles:
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: salsa
+                base: salsa
+                reading: salsa
+                item: es:word:salsa
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: mezclar
+                base: mezclar
+                reading: mezclar
+                item: es:word:mezclar
+              - surface: ajo
+                base: ajo
+                reading: ajo
+                item: es:word:ajo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: chile
+                base: chile
+                reading: chile
+                item: es:word:chile
+          distractors:
+            - surface: mezcla
+              base: mezcla
+              reading: mezcla
+              item: es:word:mezcla
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You have to buy the seafood at the market. (people in general)
+          answer:
+            text: Hay que comprar el marisco en el mercado.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: marisco
+                base: marisco
+                reading: marisco
+                item: es:word:marisco
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mercado
+                base: mercado
+                reading: mercado
+                item: es:word:mercado
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: compra
+              base: comprar
+              reading: compra
+              item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 3
+              - 7
+              - 0
+              - 1
+              - 2
+              - 6
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 7
+              - 6
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: What needs to be bought for the party?
+          answer:
+            text: ¿Qué hay que comprar para la fiesta?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+          distractors:
+            - surface: compra
+              base: comprar
+              reading: compra
+              item: es:word:comprar
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: You do not have to cook tonight. (people in general)
+          answer:
+            text: No hay que cocinar esta noche.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: cocinar
+                base: cocinar
+                reading: cocinar
+                item: es:word:cocinar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: cocina
+              base: cocina
+              reading: cocina
+              item: es:word:cocina
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You have to prepare the ingredients first. (people in general)
+          answer:
+            text: Primero hay que preparar los ingredientes.
+            tiles:
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: preparar
+                base: preparar
+                reading: preparar
+                item: es:word:preparar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: ingredientes
+                base: ingrediente
+                reading: ingredientes
+                item: es:word:ingrediente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 0
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You have to leave the cream in the refrigerator.
+          answer:
+            text: Hay que dejar la crema en el refrigerador.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: dejar
+                base: dejar
+                reading: dejar
+                item: es:word:dejar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: crema
+                base: crema
+                reading: crema
+                item: es:word:crema
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: refrigerador
+                base: refrigerador
+                reading: refrigerador
+                item: es:word:refrigerador
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: What do you have to do to win? (people in general)
+          answer:
+            text: ¿Qué hay que hacer para ganar?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: ganar
+                base: ganar
+                reading: ganar
+                item: es:word:ganar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:cooking:tener-que
+    type: grammar
+    title: 'Tengo que cocinar: I have to'
+    status: published
+    items:
+      - es:grammar:tener-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have to cook today.”?
+          options:
+            - text: Hoy tengo cocinar.
+            - text: Hoy tengo que cocino.
+            - text: Hoy tengo de cocinar.
+            - text: Hoy tengo que cocinar.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We have to buy oil.”?
+          options:
+            - text: Tenemos comprar aceite.
+            - text: Tenemos que compramos aceite.
+            - text: Tenemos que comprar aceite.
+            - text: Tenemos a comprar aceite.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You do not have to pay. (to a friend)”?
+          options:
+            - text: No tienes que pagar.
+            - text: Tienes no que pagar.
+            - text: No tienes pagar.
+            - text: No hay que pagas.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My sister has to work.”?
+          options:
+            - text: Mi hermana tiene que trabajar.
+            - text: Mi hermana hay que trabajar.
+            - text: Mi hermana tiene que trabaja.
+            - text: Mi hermana tener que trabajar.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Qué tienen que hacer ustedes mañana?” mean?
+          options:
+            - text: What do you have to do tomorrow?
+            - text: What do you want to do tomorrow?
+            - text: What do they have today?
+            - text: What do we have to do tomorrow?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Tengo que levantarme a las seis.” mean?
+          options:
+            - text: I like to get up at six.
+            - text: I have to get up at six.
+            - text: I never get up at six.
+            - text: He has to get up at six.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Elena no tiene que ir a la oficina hoy.” mean?
+          options:
+            - text: Elena cannot go to the office today.
+            - text: Elena does not want to go to the office today.
+            - text: Elena does not have to go to the office today.
+            - text: Elena does not have an office today.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ellos ___ que esperar.” Which word is missing?
+          options:
+            - text: tiene
+            - text: tienen
+            - text: hay
+            - text: tener
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same as “Me tengo que acostar”?
+          options:
+            - text: Tengo que acostar.
+            - text: Tengo que acostarme.
+            - text: Tengo me que acostar.
+            - text: Tengo que acostarse.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one says that Diego has to do it?
+          options:
+            - text: Diego puede freír el pollo.
+            - text: A Diego le gusta freír el pollo.
+            - text: Diego tiene que freír el pollo.
+            - text: Hay que freír el pollo.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have to go to the market.
+          before: 'Tengo '
+          after: ' ir al mercado.'
+          accept:
+            - text: que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You have to try this ham. (to a friend)
+          before: ''
+          after: ' que probar este jamón.'
+          accept:
+            - text: Tienes
+            - text: Tú tienes
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We have to add more chili pepper.
+          before: ''
+          after: ' que añadir más chile.'
+          accept:
+            - text: Tenemos
+            - text: Hay
+            - text: Nosotros tenemos
+            - text: Nosotras tenemos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My parents have to travel on Monday.
+          before: 'Mis padres '
+          after: ' que viajar el lunes.'
+          accept:
+            - text: tienen
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Lucía has to study tonight.
+          before: 'Lucía tiene que '
+          after: ' esta noche.'
+          accept:
+            - text: estudiar
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: tener que comer
+          accept:
+            - text: tenemos que comer
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: usted
+          word: tener que salir
+          accept:
+            - text: tiene que salir
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have to buy strawberries for the party.
+          answer:
+            text: Tengo que comprar fresas para la fiesta.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: fresas
+                base: fresa
+                reading: fresas
+                item: es:word:fresa
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+          distractors:
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+            - surface: compro
+              base: comprar
+              reading: compro
+              item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Pablo has to fry the fish.
+          answer:
+            text: Pablo tiene que freír el pescado.
+            tiles:
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: freír
+                base: freír
+                reading: freír
+                item: es:word:freír
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pescado
+                base: pescado
+                reading: pescado
+                item: es:word:pescado
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: tengo
+              base: tener
+              reading: tengo
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you have to work on Sunday? (to a friend)
+          answer:
+            text: ¿Tienes que trabajar el domingo?
+            tiles:
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: domingo
+                base: domingo
+                reading: domingo
+                item: es:word:domingo
+          distractors:
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+            - surface: trabajas
+              base: trabajar
+              reading: trabajas
+              item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: We do not have to cook tonight.
+          answer:
+            text: No tenemos que cocinar esta noche.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: cocinar
+                base: cocinar
+                reading: cocinar
+                item: es:word:cocinar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: tienen
+              base: tener
+              reading: tienen
+              item: es:word:tener
+            - surface: cocinamos
+              base: cocinar
+              reading: cocinamos
+              item: es:word:cocinar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have to read the recipe again.
+          answer:
+            text: Tengo que leer la receta otra vez.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: leer
+                base: leer
+                reading: leer
+                item: es:word:leer
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: receta
+                base: receta
+                reading: receta
+                item: es:word:receta
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 3
+              - 4
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The cook has to buy two kilos of seafood. (a man)
+          answer:
+            text: El cocinero tiene que comprar dos kilos de marisco.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cocinero
+                base: cocinero
+                reading: cocinero
+                item: es:word:cocinero
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: kilos
+                base: kilo
+                reading: kilos
+                item: es:word:kilo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: marisco
+                base: marisco
+                reading: marisco
+                item: es:word:marisco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My children have to go to bed at nine.
+          answer:
+            text: Mis hijos tienen que acostarse a las nueve.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: acostarse
+                base: acostar
+                reading: acostarse
+                item: es:word:acostar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: nueve
+                base: nueve
+                reading: nueve
+                item: es:word:nueve
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:cooking:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:cooking:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You have to mix the ingredients. (a recipe)”?
+          options:
+            - text: Hay mezclar los ingredientes.
+            - text: Hay que mezcla los ingredientes.
+            - text: Hay a mezclar los ingredientes.
+            - text: Hay que mezclar los ingredientes.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have to buy garlic.”?
+          options:
+            - text: Tengo comprar ajo.
+            - text: Tengo que comprar ajo.
+            - text: Hay que compro ajo.
+            - text: Tengo que compro ajo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Necesitamos cien gramos de harina.” mean?
+          options:
+            - text: We need 1,000 grams of flour.
+            - text: We need 10 grams of flour.
+            - text: We need five grams of flour.
+            - text: We need 100 grams of flour.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one do you use to fry an egg?
+          options:
+            - text: cacao
+            - text: harina
+            - text: aceite
+            - text: fresas
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What is very cold in the kitchen?
+          options:
+            - text: el refrigerador
+            - text: la receta
+            - text: el chile
+            - text: el ajo
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The recipe has only four ingredients.
+          before: 'La '
+          after: ' tiene solo cuatro ingredientes.'
+          accept:
+            - text: receta
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We have to wait.
+          before: ''
+          after: ' que esperar.'
+          accept:
+            - text: Tenemos
+            - text: Hay
+            - text: Nosotros tenemos
+            - text: Nosotras tenemos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The cheese is in the refrigerator.
+          before: 'El queso está en el '
+          after: .
+          accept:
+            - text: refrigerador
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandmother uses olive oil.
+          answer:
+            text: Mi abuela usa aceite de oliva.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: usa
+                base: usar
+                reading: usa
+                item: es:word:usar
+              - surface: aceite
+                base: aceite
+                reading: aceite
+                item: es:word:aceite
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: oliva
+                base: oliva
+                reading: oliva
+                item: es:word:oliva
+          distractors:
+            - surface: uso
+              base: uso
+              reading: uso
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I order the seafood soup.
+          answer:
+            text: Pido la sopa de marisco.
+            tiles:
+              - surface: pido
+                base: pedir
+                reading: pido
+                item: es:word:pedir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sopa
+                base: sopa
+                reading: sopa
+                item: es:word:sopa
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: marisco
+                base: marisco
+                reading: marisco
+                item: es:word:marisco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: menú
+              match: menu
+              item: es:word:menú
+            - term: plato
+              match: plate
+              item: es:word:plato
+            - term: vaso
+              match: glass
+              item: es:word:vaso
+            - term: copa
+              match: wine glass
+              item: es:word:copa
+            - term: botella
+              match: bottle
+              item: es:word:botella
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sopa
+              match: soup
+              item: es:word:sopa
+            - term: ensalada
+              match: salad
+              item: es:word:ensalada
+            - term: tomate
+              match: tomato
+              item: es:word:tomate
+            - term: verdura
+              match: vegetable
+              item: es:word:verdura
+            - term: mango
+              match: mango
+              item: es:word:mango
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pizza
+              match: pizza
+              item: es:word:pizza
+            - term: taco
+              match: taco
+              item: es:word:taco
+            - term: pedir
+              match: to ask for
+              item: es:word:pedir
+            - term: delicioso
+              match: delicious
+              item: es:word:delicioso
+            - term: servir
+              match: to serve
+              item: es:word:servir
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: típico
+              match: typical
+              item: es:word:típico
+            - term: mezcla
+              match: mixture
+              item: es:word:mezcla
+            - term: salsa
+              match: sauce
+              item: es:word:salsa
+            - term: dinero
+              match: money
+              item: es:word:dinero
+            - term: precio
+              match: price
+              item: es:word:precio

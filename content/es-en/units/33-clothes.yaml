@@ -1,0 +1,1338 @@
+# A1 unit 33. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:clothes
+section: es-en:a1-3
+title: What to wear
+status: published
+lessons:
+  - key: es-en:a1:clothes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:uniforme
+      - es:word:zapatilla
+      - es:word:bolsillo
+      - es:word:oro
+      - es:word:cristal
+      - es:word:cadena
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: poner
+              match: to put
+              item: es:word:poner
+            - term: traer
+              match: to bring
+              item: es:word:traer
+            - term: venir
+              match: to come
+              item: es:word:venir
+            - term: oír
+              match: to hear
+              item: es:word:oír
+            - term: decir
+              match: to say
+              item: es:word:decir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alguien
+              match: someone
+              item: es:word:alguien
+            - term: nadie
+              match: nobody
+              item: es:word:nadie
+            - term: ninguno
+              match: not any
+              item: es:word:ninguno
+            - term: alguno
+              match: some
+              item: es:word:alguno
+            - term: tal
+              match: such
+              item: es:word:tal
+  - key: es-en:a1:clothes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:quitar
+      - es:word:cambiar
+      - es:word:cambio
+      - es:word:material
+      - es:word:estilo
+      - es:word:clásico
+      - es:word:manera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dar
+              match: to give
+              item: es:word:dar
+            - term: ver
+              match: to see
+              item: es:word:ver
+            - term: saber
+              match: to know
+              item: es:word:saber
+            - term: verdad
+              match: truth
+              item: es:word:verdad
+            - term: mentira
+              match: lie
+              item: es:word:mentira
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mismo
+              match: same
+              item: es:word:mismo
+            - term: otro
+              match: other
+              item: es:word:otro
+            - term: poner
+              match: to put
+              item: es:word:poner
+            - term: traer
+              match: to bring
+              item: es:word:traer
+            - term: venir
+              match: to come
+              item: es:word:venir
+  - key: es-en:a1:clothes:direct-object-lo
+    type: grammar
+    title: 'Lo, la, los, las: it and them'
+    status: published
+    items:
+      - es:grammar:direct-object-lo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have it. (the book)”?
+          options:
+            - text: Lo tengo.
+            - text: Tengo lo.
+            - text: La tengo.
+            - text: Tengo él.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am buying it. (the T-shirt)”?
+          options:
+            - text: La compro.
+            - text: Lo compro.
+            - text: Compro la.
+            - text: Compro ella.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We do not want them. (the shoes)”?
+          options:
+            - text: Los no queremos.
+            - text: No los queremos.
+            - text: No las queremos.
+            - text: No queremos los.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know her? (to a friend)”?
+          options:
+            - text: ¿Lo conoces?
+            - text: ¿La conoces?
+            - text: ¿Conoces la?
+            - text: ¿Ella conoces?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Las zapatillas? Las llevo todos los días.” mean?
+          options:
+            - text: The sneakers? I buy them every year.
+            - text: The sneakers? She wears them every day.
+            - text: The sneakers? I never wear them.
+            - text: The sneakers? I wear them every day.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No lo veo.” mean?
+          options:
+            - text: He does not see me.
+            - text: I do not see them.
+            - text: I do not see it.
+            - text: I am not going to see her.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿El uniforme? Lo tengo en la mochila.” mean?
+          options:
+            - text: The uniform? I have it in my backpack.
+            - text: The uniform? I have them in my backpack.
+            - text: The uniform? It has a backpack.
+            - text: The uniform? I do not have a backpack.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Tienes las llaves?” Which answer is right?
+          options:
+            - text: Sí, las tengo.
+            - text: Sí, los tengo.
+            - text: Sí, la tengo.
+            - text: Sí, tengo las.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Lees el periódico?” “Sí, ___ leo todas las mañanas.” Which word is
+            missing?
+          options:
+            - text: la
+            - text: los
+            - text: lo
+            - text: le
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where does “lo” go in “Yo no compro”?
+          options:
+            - text: before “no”
+            - text: before “compro”
+            - text: after “compro”
+            - text: before “yo”
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This jacket is elegant. I want it.
+          before: 'Esta chaqueta es elegante. '
+          after: ' quiero.'
+          accept:
+            - text: La
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Where are my glasses? I do not see them.
+          before: '¿Dónde están mis lentes? No '
+          after: ' veo.'
+          accept:
+            - text: los
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like this style, but Ana does not understand it.
+          before: 'Me gusta este estilo, pero Ana no '
+          after: ' entiende.'
+          accept:
+            - text: lo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The flowers are for my mother. I buy them at the market.
+          before: 'Las flores son para mi madre. '
+          after: ' compro en el mercado.'
+          accept:
+            - text: Las
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you know Carlos? Yes, I know him. (to a friend)
+          before: '¿Conoces a Carlos? Sí, '
+          after: ' conozco.'
+          accept:
+            - text: lo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The chain is gold. I always wear it.
+          before: 'La cadena es de oro. Siempre la '
+          after: .
+          accept:
+            - text: llevo
+            - text: uso
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I need the uniform, but I cannot find it.
+          answer:
+            text: Necesito el uniforme, pero no lo encuentro.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: uniforme
+                base: uniforme
+                reading: uniforme
+                item: es:word:uniforme
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+              - surface: encuentro
+                base: encontrar
+                reading: encuentro
+                item: es:word:encontrar
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: él
+              base: él
+              reading: él
+              item: es:word:él
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The backpack is new, but I never carry it.
+          answer:
+            text: La mochila es nueva, pero nunca la llevo.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mochila
+                base: mochila
+                reading: mochila
+                item: es:word:mochila
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: la
+                base: lo
+                reading: la
+              - surface: llevo
+                base: llevar
+                reading: llevo
+                item: es:word:llevar
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: ella
+              base: ella
+              reading: ella
+              item: es:word:ella
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you want them? (the sneakers, to a friend)
+          answer:
+            text: ¿Las quieres?
+            tiles:
+              - surface: las
+                base: lo
+                reading: las
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: ellas
+              base: ella
+              reading: ellas
+              item: es:word:ella
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I am not wearing it today. (the sweater)
+          answer:
+            text: Hoy no lo llevo.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+              - surface: llevo
+                base: llevar
+                reading: llevo
+                item: es:word:llevar
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: él
+              base: él
+              reading: él
+              item: es:word:él
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I know them very well. (Ana and Luis)
+          answer:
+            text: Los conozco muy bien.
+            tiles:
+              - surface: los
+                base: lo
+                reading: los
+              - surface: conozco
+                base: conocer
+                reading: conozco
+                item: es:word:conocer
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          distractors:
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+            - surface: ellos
+              base: ellos
+              reading: ellos
+              item: es:word:ellos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This song is very pretty. We always sing it.
+          answer:
+            text: Esta canción es muy bonita. Siempre la cantamos.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: canción
+                base: canción
+                reading: canción
+                item: es:word:canción
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bonita
+                base: bonito
+                reading: bonita
+                item: es:word:bonito
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: la
+                base: lo
+                reading: la
+              - surface: cantamos
+                base: cantar
+                reading: cantamos
+                item: es:word:cantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 7
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I do not have it here. (the uniform)
+          answer:
+            text: No lo tengo aquí.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I understand it now. (the problem)
+          answer:
+            text: Ahora lo entiendo.
+            tiles:
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+              - surface: lo
+                base: lo
+                reading: lo
+              - surface: entiendo
+                base: entender
+                reading: entiendo
+                item: es:word:entender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+  - key: es-en:a1:clothes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:corto
+      - es:word:largo
+      - es:word:ancho
+      - es:word:estrecho
+      - es:word:lindo
+      - es:word:original
+      - es:word:diseño
+      - es:word:gran
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: conocer
+              match: to know
+              item: es:word:conocer
+            - term: secreto
+              match: secret
+              item: es:word:secreto
+            - term: mensaje
+              match: message
+              item: es:word:mensaje
+            - term: noticia
+              match: piece of news
+              item: es:word:noticia
+            - term: algo
+              match: something
+              item: es:word:algo
+  - key: es-en:a1:clothes:adjective-position
+    type: grammar
+    title: 'Un gran libro, un libro grande: where adjectives go'
+    status: published
+    items:
+      - es:grammar:adjective-position
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “short pants”?
+          options:
+            - text: un pantalón corto
+            - text: un corto pantalón
+            - text: un pantalón corta
+            - text: un pantalones corto
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a great book. (very good)”?
+          options:
+            - text: Es un libro grande.
+            - text: Es un grande libro.
+            - text: Es una gran libro.
+            - text: Es un gran libro.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “a good price”?
+          options:
+            - text: un buen precio
+            - text: un bueno precio
+            - text: un bien precio
+            - text: una buena precio
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “my first day at school”?
+          options:
+            - text: mi primero día en la escuela
+            - text: mi primera día en la escuela
+            - text: mi día primer en la escuela
+            - text: mi primer día en la escuela
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Marta es una gran cantante.” mean?
+          options:
+            - text: Marta is a tall singer.
+            - text: Marta is an old singer.
+            - text: Marta is a great singer.
+            - text: Marta is a big fan of the singer.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi viejo amigo Luis vive en Lima.” mean?
+          options:
+            - text: Luis is ninety years old and lives in Lima.
+            - text: Luis lives with an old man in Lima.
+            - text: My friend Luis has an old house in Lima.
+            - text: I have known Luis for years, and he lives in Lima.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Tengo que comprar otro uniforme.” mean?
+          options:
+            - text: I have to buy an old uniform.
+            - text: I have to buy the same uniform.
+            - text: I have to buy another uniform.
+            - text: I have to buy a good uniform.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “a big car”?
+          options:
+            - text: un gran carro
+            - text: un carro grande
+            - text: un grande carro
+            - text: un carro gran
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Es un ___ momento para cambiar.” (bad) Which word is missing?
+          options:
+            - text: malo
+            - text: mal
+            - text: mala
+            - text: males
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Es una ___ idea.” (great) Which word is missing?
+          options:
+            - text: grande
+            - text: gran
+            - text: grandes
+            - text: buen
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is a very good style.
+          before: 'Es un estilo muy '
+          after: .
+          accept:
+            - text: bueno
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Diego is a good friend.
+          before: 'Diego es un '
+          after: ' amigo.'
+          accept:
+            - text: buen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Today is the first day of vacation.
+          before: 'Hoy es el '
+          after: ' día de vacaciones.'
+          accept:
+            - text: primer
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is a great woman.
+          before: 'Es una '
+          after: ' mujer.'
+          accept:
+            - text: gran
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I need a backpack with a big pocket.
+          before: 'Necesito una mochila con un bolsillo '
+          after: .
+          accept:
+            - text: grande
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have a lot of long T-shirts.
+          before: 'Tengo '
+          after: ' camisetas largas.'
+          accept:
+            - text: muchas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to buy white sneakers.
+          answer:
+            text: Quiero comprar zapatillas blancas.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: zapatillas
+                base: zapatilla
+                reading: zapatillas
+                item: es:word:zapatilla
+              - surface: blancas
+                base: blanco
+                reading: blancas
+                item: es:word:blanco
+          distractors:
+            - surface: blanco
+              base: blanco
+              reading: blanco
+              item: es:word:blanco
+            - surface: unos
+              base: un
+              reading: unos
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He is a great singer, but he is not a big man.
+          answer:
+            text: Es un gran cantante, pero no es un hombre grande.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: gran
+                base: gran
+                reading: gran
+                item: es:word:gran
+              - surface: cantante
+                base: cantante
+                reading: cantante
+                item: es:word:cantante
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: grandes
+              base: grande
+              reading: grandes
+              item: es:word:grande
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He always wears the same black jacket.
+          answer:
+            text: Siempre lleva la misma chaqueta negra.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: misma
+                base: mismo
+                reading: misma
+                item: es:word:mismo
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+              - surface: negra
+                base: negro
+                reading: negra
+                item: es:word:negro
+          distractors:
+            - surface: mismo
+              base: mismo
+              reading: mismo
+              item: es:word:mismo
+            - surface: negro
+              base: negro
+              reading: negro
+              item: es:word:negro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 0
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: There is a good restaurant on this street.
+          answer:
+            text: Hay un buen restaurante en esta calle.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: buen
+                base: bueno
+                reading: buen
+                item: es:word:bueno
+              - surface: restaurante
+                base: restaurante
+                reading: restaurante
+                item: es:word:restaurante
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+          distractors:
+            - surface: bueno
+              base: bueno
+              reading: bueno
+              item: es:word:bueno
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a great idea.
+          answer:
+            text: Es una gran idea.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: gran
+                base: gran
+                reading: gran
+                item: es:word:gran
+              - surface: idea
+                base: idea
+                reading: idea
+                item: es:word:idea
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I prefer the wide pants.
+          answer:
+            text: Prefiero el pantalón ancho.
+            tiles:
+              - surface: prefiero
+                base: preferir
+                reading: prefiero
+                item: es:word:preferir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pantalón
+                base: pantalón
+                reading: pantalón
+                item: es:word:pantalón
+              - surface: ancho
+                base: ancho
+                reading: ancho
+                item: es:word:ancho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We need another way to work.
+          answer:
+            text: Necesitamos otra manera de trabajar.
+            tiles:
+              - surface: necesitamos
+                base: necesitar
+                reading: necesitamos
+                item: es:word:necesitar
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: manera
+                base: manera
+                reading: manera
+                item: es:word:manera
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:clothes:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:clothes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to take off my jacket.”?
+          options:
+            - text: Voy a quitar me la chaqueta.
+            - text: Voy a quitarme la chaqueta.
+            - text: Voy a quitarse la chaqueta.
+            - text: Voy a me quito la chaqueta.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “These pants are too long.”?
+          options:
+            - text: Este pantalón es demasiado larga.
+            - text: Este pantalón es demasiado largo.
+            - text: Este pantalón es muy corto.
+            - text: Este pantalón es largo demasiado.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Las zapatillas son lindas, pero no las necesito.” mean?
+          options:
+            - text: The sneakers are cute, but they are not mine.
+            - text: The sneakers are cheap, but I do not like them.
+            - text: The sneakers are cute, but I do not need them.
+            - text: I need cute sneakers.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Ancho” is the opposite of…
+          options:
+            - text: estrecho
+            - text: largo
+            - text: corto
+            - text: lindo
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Where do you put your keys?
+          options:
+            - text: en el bolsillo
+            - text: en el estilo
+            - text: en el oro
+            - text: en el cambio
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The uniform? I do not have it here.
+          before: '¿El uniforme? No '
+          after: ' tengo aquí.'
+          accept:
+            - text: lo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have to change my clothes.
+          before: 'Tengo que '
+          after: ' de ropa.'
+          accept:
+            - text: cambiarme
+            - text: cambiar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a good design.
+          before: 'Es un '
+          after: ' diseño.'
+          accept:
+            - text: buen
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My mother has a gold chain.
+          answer:
+            text: Mi madre tiene una cadena de oro.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cadena
+                base: cadena
+                reading: cadena
+                item: es:word:cadena
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: oro
+                base: oro
+                reading: oro
+                item: es:word:oro
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The jacket has a very original style.
+          answer:
+            text: La chaqueta tiene un estilo muy original.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: estilo
+                base: estilo
+                reading: estilo
+                item: es:word:estilo
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: original
+                base: original
+                reading: original
+                item: es:word:original
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aceite
+              match: oil
+              item: es:word:aceite
+            - term: harina
+              match: flour
+              item: es:word:harina
+            - term: papa
+              match: potato
+              item: es:word:papa
+            - term: ajo
+              match: garlic
+              item: es:word:ajo
+            - term: chile
+              match: chili pepper
+              item: es:word:chile
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: marisco
+              match: seafood
+              item: es:word:marisco
+            - term: jamón
+              match: ham
+              item: es:word:jamón
+            - term: añadir
+              match: to add
+              item: es:word:añadir
+            - term: mezclar
+              match: to mix
+              item: es:word:mezclar
+            - term: freír
+              match: to fry
+              item: es:word:freír
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ingrediente
+              match: ingredient
+              item: es:word:ingrediente
+            - term: receta
+              match: recipe
+              item: es:word:receta
+            - term: kilo
+              match: kilo
+              item: es:word:kilo
+            - term: gramo
+              match: gram
+              item: es:word:gramo
+            - term: cacao
+              match: cocoa
+              item: es:word:cacao
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fresa
+              match: strawberry
+              item: es:word:fresa
+            - term: oliva
+              match: olive
+              item: es:word:oliva
+            - term: crema
+              match: cream
+              item: es:word:crema
+            - term: vegetal
+              match: vegetable
+              item: es:word:vegetal
+            - term: refrigerador
+              match: refrigerator
+              item: es:word:refrigerador

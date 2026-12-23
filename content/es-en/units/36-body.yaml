@@ -1,0 +1,1462 @@
+# A1 unit 36. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:body
+section: es-en:a1-3
+title: The body
+status: published
+lessons:
+  - key: es-en:a1:body:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:cuerpo
+      - es:word:cabeza
+      - es:word:cara
+      - es:word:ojo
+      - es:word:boca
+      - es:word:labio
+      - es:word:pelo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: menú
+              match: menu
+              item: es:word:menú
+            - term: plato
+              match: plate
+              item: es:word:plato
+            - term: vaso
+              match: glass
+              item: es:word:vaso
+            - term: copa
+              match: wine glass
+              item: es:word:copa
+            - term: botella
+              match: bottle
+              item: es:word:botella
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: típico
+              match: typical
+              item: es:word:típico
+            - term: mezcla
+              match: mixture
+              item: es:word:mezcla
+            - term: salsa
+              match: sauce
+              item: es:word:salsa
+            - term: menú
+              match: menu
+              item: es:word:menú
+            - term: plato
+              match: plate
+              item: es:word:plato
+  - key: es-en:a1:body:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:brazo
+      - es:word:mano
+      - es:word:dedo
+      - es:word:pie
+      - es:word:espalda
+      - es:word:piel
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sopa
+              match: soup
+              item: es:word:sopa
+            - term: ensalada
+              match: salad
+              item: es:word:ensalada
+            - term: tomate
+              match: tomato
+              item: es:word:tomate
+            - term: verdura
+              match: vegetable
+              item: es:word:verdura
+            - term: mango
+              match: mango
+              item: es:word:mango
+  - key: es-en:a1:body:body-article
+    type: grammar
+    title: 'Tiene los ojos azules: the body with el and la'
+    status: published
+    items:
+      - es:grammar:body-article
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana has green eyes.”?
+          options:
+            - text: Ana tiene los ojos verdes.
+            - text: Ana es los ojos verdes.
+            - text: Ana tiene los ojos verde.
+            - text: Ana está los ojos verdes.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I open my mouth.”?
+          options:
+            - text: Abro la boca.
+            - text: Abro el boca.
+            - text: Abre la boca.
+            - text: Abro la cara.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “His hands are cold.”?
+          options:
+            - text: Tiene los manos fríos.
+            - text: Tiene las manos fríos.
+            - text: Es las manos frías.
+            - text: Tiene las manos frías.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My daughter has long hair.”?
+          options:
+            - text: Mi hija tiene la pelo larga.
+            - text: Mi hija es el pelo largo.
+            - text: Mi hija tiene el pelo larga.
+            - text: Mi hija tiene el pelo largo.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Cierro los ojos para dormir.” mean?
+          options:
+            - text: I close the door to sleep.
+            - text: He closes his eyes to sleep.
+            - text: I close my eyes to sleep.
+            - text: I open my eyes after sleeping.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Tienes la cara roja.” mean?
+          options:
+            - text: You have a red car.
+            - text: Your hair is red.
+            - text: Your face is red.
+            - text: Her face is red.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El niño se toca la cabeza.” mean?
+          options:
+            - text: The boy touches his face.
+            - text: The boy has a big head.
+            - text: The boy touches his head.
+            - text: The boy raises his hand.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Levanto ___ mano para preguntar.” Which word is missing?
+          options:
+            - text: la
+            - text: el
+            - text: las
+            - text: los
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which part of the body has five fingers?
+          options:
+            - text: la boca
+            - text: la mano
+            - text: la espalda
+            - text: la cara
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Luis tiene los labios ___.” Which form is right?
+          options:
+            - text: seco
+            - text: secos
+            - text: secas
+            - text: seca
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My son has blue eyes.
+          before: 'Mi hijo tiene '
+          after: ' ojos azules.'
+          accept:
+            - text: los
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I close my mouth.
+          before: 'Cierro '
+          after: ' boca.'
+          accept:
+            - text: la
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The baby has a red face.
+          before: 'El bebé tiene la '
+          after: ' roja.'
+          accept:
+            - text: cara
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Marta has short hair.
+          before: 'Marta tiene el '
+          after: ' corto.'
+          accept:
+            - text: pelo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My feet are cold.
+          before: 'Tengo los pies '
+          after: .
+          accept:
+            - text: fríos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Her hands are small.
+          before: 'Tiene '
+          after: ' manos pequeñas.'
+          accept:
+            - text: las
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandmother has white hair.
+          answer:
+            text: Mi abuela tiene el pelo blanco.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pelo
+                base: pelo
+                reading: pelo
+                item: es:word:pelo
+              - surface: blanco
+                base: blanco
+                reading: blanco
+                item: es:word:blanco
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: blanca
+              base: blanco
+              reading: blanca
+              item: es:word:blanco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The students raise their hands.
+          answer:
+            text: Los estudiantes levantan la mano.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: estudiantes
+                base: estudiante
+                reading: estudiantes
+                item: es:word:estudiante
+              - surface: levantan
+                base: levantar
+                reading: levantan
+                item: es:word:levantar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mano
+                base: mano
+                reading: mano
+                item: es:word:mano
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: sus
+              base: su
+              reading: sus
+              item: es:word:su
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He has very strong arms.
+          answer:
+            text: Tiene los brazos muy fuertes.
+            tiles:
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: brazos
+                base: brazo
+                reading: brazos
+                item: es:word:brazo
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: fuertes
+                base: fuerte
+                reading: fuertes
+                item: es:word:fuerte
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: fuerte
+              base: fuerte
+              reading: fuerte
+              item: es:word:fuerte
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The baby opens and closes his hands.
+          answer:
+            text: El bebé abre y cierra las manos.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: abre
+                base: abrir
+                reading: abre
+                item: es:word:abrir
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cierra
+                base: cerrar
+                reading: cierra
+                item: es:word:cerrar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: manos
+                base: mano
+                reading: manos
+                item: es:word:mano
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: mis
+              base: mi
+              reading: mis
+              item: es:word:mi
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have very dry skin in winter.
+          answer:
+            text: Tengo la piel muy seca en invierno.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: piel
+                base: piel
+                reading: piel
+                item: es:word:piel
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: seca
+                base: seco
+                reading: seca
+                item: es:word:seco
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: invierno
+                base: invierno
+                reading: invierno
+                item: es:word:invierno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My cousin has dark eyes. (a man)
+          answer:
+            text: Mi primo tiene los ojos oscuros.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: primo
+                base: primo
+                reading: primo
+                item: es:word:primo
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: ojos
+                base: ojo
+                reading: ojos
+                item: es:word:ojo
+              - surface: oscuros
+                base: oscuro
+                reading: oscuros
+                item: es:word:oscuro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I put my hand on the table.
+          answer:
+            text: Pongo la mano sobre la mesa.
+            tiles:
+              - surface: pongo
+                base: poner
+                reading: pongo
+                item: es:word:poner
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mano
+                base: mano
+                reading: mano
+                item: es:word:mano
+              - surface: sobre
+                base: sobre
+                reading: sobre
+                item: es:word:sobre
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:body:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:barba
+      - es:word:sangre
+      - es:word:salud
+      - es:word:golpe
+      - es:word:físico
+      - es:word:delgado
+      - es:word:gordo
+      - es:word:calvo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pizza
+              match: pizza
+              item: es:word:pizza
+            - term: taco
+              match: taco
+              item: es:word:taco
+            - term: pedir
+              match: to ask for
+              item: es:word:pedir
+            - term: delicioso
+              match: delicious
+              item: es:word:delicioso
+            - term: servir
+              match: to serve
+              item: es:word:servir
+  - key: es-en:a1:body:describing-people
+    type: grammar
+    title: 'Es alto y tiene el pelo largo: describing someone'
+    status: published
+    items:
+      - es:grammar:describing-people
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What does your brother look like? (to a friend)”?
+          options:
+            - text: ¿Cómo está tu hermano?
+            - text: ¿Qué es tu hermano?
+            - text: ¿Quién es tu hermano?
+            - text: ¿Cómo es tu hermano?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My father has a beard.”?
+          options:
+            - text: Mi padre tiene barba.
+            - text: Mi padre es barba.
+            - text: Mi padre está barba.
+            - text: Mi padre hay barba.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is tall and thin.”?
+          options:
+            - text: Está alta y delgado.
+            - text: Es alta y delgada.
+            - text: Es alto y delgada.
+            - text: Tiene alta y delgada.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My uncle is bald.”?
+          options:
+            - text: Mi tío es calvo.
+            - text: Mi tío tiene calvo.
+            - text: Mi tío es calva.
+            - text: Mi tío no es calvo.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Diego es bajo y lleva lentes.” mean?
+          options:
+            - text: Diego is short and needs glasses.
+            - text: Diego is tall and wears glasses.
+            - text: Diego is young and sells glasses.
+            - text: Diego is short and wears glasses.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi jefa tiene el pelo rubio y corto.” mean?
+          options:
+            - text: My boss has long blond hair.
+            - text: My boss has short dark hair.
+            - text: My boss is short and nice.
+            - text: My boss has short blond hair.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Cómo es la mujer de la foto?” mean?
+          options:
+            - text: What does the woman in the photo look like?
+            - text: How is the woman in the photo feeling?
+            - text: Who is the woman in the photo?
+            - text: Where is the woman in the photo?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Cómo es Sofía?” Which answer fits?
+          options:
+            - text: Está muy bien, gracias.
+            - text: Es de Cuba.
+            - text: Es rubia y muy alta.
+            - text: Está en la oficina.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Pablo ___ los ojos azules.” Which word is missing?
+          options:
+            - text: tiene
+            - text: es
+            - text: está
+            - text: lleva
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A man with no hair is…
+          options:
+            - text: calvo
+            - text: rubio
+            - text: gordo
+            - text: bajo
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My sister is tall.
+          before: 'Mi hermana '
+          after: ' alta.'
+          accept:
+            - text: es
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He has black hair.
+          before: ''
+          after: ' el pelo negro.'
+          accept:
+            - text: Tiene
+            - text: Él tiene
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Is your brother thin? (to a friend)
+          before: '¿Tu hermano es '
+          after: '?'
+          accept:
+            - text: delgado
+            - text: flaco
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My teacher has a white beard. (a man)
+          before: 'Mi profesor tiene la '
+          after: ' blanca.'
+          accept:
+            - text: barba
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Elena wears glasses at work.
+          before: 'Elena '
+          after: ' lentes en el trabajo.'
+          accept:
+            - text: lleva
+            - text: usa
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is your girlfriend like? (to a friend)
+          before: '¿Cómo '
+          after: ' tu novia?'
+          accept:
+            - text: es
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My cousin is young and has long hair. (a woman)
+          answer:
+            text: Mi prima es joven y tiene el pelo largo.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: prima
+                base: prima
+                reading: prima
+                item: es:word:prima
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: joven
+                base: joven
+                reading: joven
+                item: es:word:joven
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pelo
+                base: pelo
+                reading: pelo
+                item: es:word:pelo
+              - surface: largo
+                base: largo
+                reading: largo
+                item: es:word:largo
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: larga
+              base: largo
+              reading: larga
+              item: es:word:largo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 7
+              - 8
+              - 4
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: That man is bald and has a beard.
+          answer:
+            text: Ese hombre es calvo y tiene barba.
+            tiles:
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: calvo
+                base: calvo
+                reading: calvo
+                item: es:word:calvo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: barba
+                base: barba
+                reading: barba
+                item: es:word:barba
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 4
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My dog is black and has a big head.
+          answer:
+            text: Mi perro es negro y tiene la cabeza grande.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: negro
+                base: negro
+                reading: negro
+                item: es:word:negro
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cabeza
+                base: cabeza
+                reading: cabeza
+                item: es:word:cabeza
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: su
+              base: su
+              reading: su
+              item: es:word:su
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 7
+              - 8
+              - 4
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandfather is not fat, but he is very strong.
+          answer:
+            text: Mi abuelo no es gordo, pero es muy fuerte.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: gordo
+                base: gordo
+                reading: gordo
+                item: es:word:gordo
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: fuerte
+                base: fuerte
+                reading: fuerte
+                item: es:word:fuerte
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 3
+              - 7
+              - 8
+              - 5
+              - 2
+              - 6
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The actor has green eyes and very white skin.
+          answer:
+            text: El actor tiene los ojos verdes y la piel muy blanca.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: actor
+                base: actor
+                reading: actor
+                item: es:word:actor
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: ojos
+                base: ojo
+                reading: ojos
+                item: es:word:ojo
+              - surface: verdes
+                base: verde
+                reading: verdes
+                item: es:word:verde
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: piel
+                base: piel
+                reading: piel
+                item: es:word:piel
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: blanca
+                base: blanco
+                reading: blanca
+                item: es:word:blanco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+            - - 0
+              - 1
+              - 2
+              - 7
+              - 8
+              - 9
+              - 10
+              - 6
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Who is the woman with long hair?
+          answer:
+            text: ¿Quién es la mujer del pelo largo?
+            tiles:
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mujer
+                base: mujer
+                reading: mujer
+                item: es:word:mujer
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: pelo
+                base: pelo
+                reading: pelo
+                item: es:word:pelo
+              - surface: largo
+                base: largo
+                reading: largo
+                item: es:word:largo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The boy with the blue jacket is my nephew.
+          answer:
+            text: El chico de la chaqueta azul es mi sobrino.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: chico
+                base: chico
+                reading: chico
+                item: es:word:chico
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+              - surface: azul
+                base: azul
+                reading: azul
+                item: es:word:azul
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: sobrino
+                base: sobrino
+                reading: sobrino
+                item: es:word:sobrino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 7
+              - 8
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:body:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:body:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My daughter has black eyes.”?
+          options:
+            - text: Mi hija tiene los ojos negros.
+            - text: Mi hija es los ojos negros.
+            - text: Mi hija tiene los ojos negras.
+            - text: Mi hija tiene ojos los negros.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Physical exercise is good for your health.”?
+          options:
+            - text: El ejercicio físico es bueno para la salud.
+            - text: El ejercicio físico es bueno para la sangre.
+            - text: El físico ejercicio es buena para la salud.
+            - text: El ejercicio físico es malo para la salud.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Carlos lleva la mochila en la espalda.” mean?
+          options:
+            - text: Carlos carries his backpack on his back.
+            - text: Carlos carries his backpack in his hand.
+            - text: Carlos leaves his backpack in the back.
+            - text: Carlos has a big back.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you put shoes on?
+          options:
+            - text: las manos
+            - text: los ojos
+            - text: los pies
+            - text: los labios
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Delgado” is the opposite of…
+          options:
+            - text: gordo
+            - text: calvo
+            - text: alto
+            - text: físico
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I write with my right hand.
+          before: 'Escribo con la '
+          after: ' derecha.'
+          accept:
+            - text: mano
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What is your boss like? (a man, to a friend)
+          before: ¿
+          after: ' es tu jefe?'
+          accept:
+            - text: Cómo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My brother does not have a beard.
+          before: 'Mi hermano no tiene '
+          after: .
+          accept:
+            - text: barba
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have to raise my arms.
+          answer:
+            text: Tengo que levantar los brazos.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: levantar
+                base: levantar
+                reading: levantar
+                item: es:word:levantar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: brazos
+                base: brazo
+                reading: brazos
+                item: es:word:brazo
+          distractors:
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+            - surface: levanto
+              base: levantar
+              reading: levanto
+              item: es:word:levantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The boy has blood on his finger.
+          answer:
+            text: El niño tiene sangre en el dedo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: sangre
+                base: sangre
+                reading: sangre
+                item: es:word:sangre
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dedo
+                base: dedo
+                reading: dedo
+                item: es:word:dedo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aeropuerto
+              match: airport
+              item: es:word:aeropuerto
+            - term: vuelo
+              match: flight
+              item: es:word:vuelo
+            - term: volar
+              match: to fly
+              item: es:word:volar
+            - term: pasajero
+              match: passenger
+              item: es:word:pasajero
+            - term: pasaporte
+              match: passport
+              item: es:word:pasaporte
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: maleta
+              match: suitcase
+              item: es:word:maleta
+            - term: boleto
+              match: ticket
+              item: es:word:boleto
+            - term: hotel
+              match: hotel
+              item: es:word:hotel
+            - term: reserva
+              match: reservation
+              item: es:word:reserva
+            - term: reservar
+              match: to reserve
+              item: es:word:reservar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: salida
+              match: departure
+              item: es:word:salida
+            - term: entrada
+              match: entrance
+              item: es:word:entrada
+            - term: entrar
+              match: to enter
+              item: es:word:entrar
+            - term: subir
+              match: to go up
+              item: es:word:subir
+            - term: bajar
+              match: to go down
+              item: es:word:bajar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: puerto
+              match: port
+              item: es:word:puerto
+            - term: barco
+              match: boat
+              item: es:word:barco
+            - term: isla
+              match: island
+              item: es:word:isla
+            - term: mar
+              match: sea
+              item: es:word:mar
+            - term: costa
+              match: coast
+              item: es:word:costa
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: turismo
+              match: tourism
+              item: es:word:turismo
+            - term: turístico
+              match: tourist
+              item: es:word:turístico
+            - term: dirección
+              match: address
+              item: es:word:dirección
+            - term: camino
+              match: path
+              item: es:word:camino
+            - term: lugar
+              match: place
+              item: es:word:lugar

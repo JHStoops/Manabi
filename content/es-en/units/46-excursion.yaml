@@ -1,0 +1,1273 @@
+# A1 unit 46. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:excursion
+section: es-en:a1-4
+title: A day out
+status: published
+lessons:
+  - key: es-en:a1:excursion:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:excursión
+      - es:word:paseo
+      - es:word:pasear
+      - es:word:ruta
+      - es:word:paso
+      - es:word:patio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: celular
+              match: cell phone
+              item: es:word:celular
+            - term: correo
+              match: mail
+              item: es:word:correo
+            - term: correo electrónico
+              match: e-mail
+              item: es:word:correo_electrónico
+            - term: internet
+              match: internet
+              item: es:word:internet
+            - term: video
+              match: video
+              item: es:word:video
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anuncio
+              match: ad
+              item: es:word:anuncio
+            - term: lo
+              match: it
+              item: es:word:lo
+            - term: olvidar
+              match: to forget
+              item: es:word:olvidar
+            - term: descubrir
+              match: to discover
+              item: es:word:descubrir
+            - term: funcionar
+              match: to work
+              item: es:word:funcionar
+  - key: es-en:a1:excursion:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:acompañar
+      - es:word:disfrutar
+      - es:word:pescar
+      - es:word:rodear
+      - es:word:animar
+      - es:word:atracción
+      - es:word:aventura
+      - es:word:atractivo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: televisión
+              match: television
+              item: es:word:televisión
+            - term: canal
+              match: channel
+              item: es:word:canal
+            - term: programa
+              match: program
+              item: es:word:programa
+            - term: enviar
+              match: to send
+              item: es:word:enviar
+            - term: mirar
+              match: to look at
+              item: es:word:mirar
+  - key: es-en:a1:excursion:periphrasis-empezar-a
+    type: grammar
+    title: Starting, stopping and doing it again
+    status: published
+    items:
+      - es:grammar:periphrasis-empezar-a
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am starting to understand.”?
+          options:
+            - text: Empiezo entender.
+            - text: Empiezo de entender.
+            - text: Empezo a entender.
+            - text: Empiezo a entender.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My father wants to stop smoking.”?
+          options:
+            - text: Mi padre quiere dejar fumar.
+            - text: Mi padre quiere dejar de fumar.
+            - text: Mi padre quiere dejar a fumar.
+            - text: Mi padre quiere de dejar fumar.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is watching the movie again.”?
+          options:
+            - text: Vuelve ver la película.
+            - text: Vuelve de ver la película.
+            - text: Vuelve a ver la película.
+            - text: Vuelve a ve la película.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is starting to rain.”?
+          options:
+            - text: Empieza a llover.
+            - text: Empieza llover.
+            - text: Empieza a llueve.
+            - text: Empieza de llover.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Vuelvo a leer el texto.” mean?
+          options:
+            - text: I am starting to read the text.
+            - text: I am reading the text again.
+            - text: I am going to stop reading the text.
+            - text: I am going home to write the text.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi hermano no deja de hablar.” mean?
+          options:
+            - text: My brother does not let me talk.
+            - text: My brother does not talk.
+            - text: My brother is starting to talk.
+            - text: My brother does not stop talking.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Comenzamos a trabajar a las ocho.” mean?
+          options:
+            - text: We stop working at eight.
+            - text: We work for eight hours.
+            - text: We start working at eight.
+            - text: We are working again at eight.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verb takes “de” before another verb?
+          options:
+            - text: empezar
+            - text: volver
+            - text: comenzar
+            - text: dejar
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: It rains, it stops, and now there is rain once more. What do you say?
+          options:
+            - text: Vuelve a llover.
+            - text: Deja de llover.
+            - text: Nunca llueve.
+            - text: Vuelve de llover.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “No puedo dejar ___ pensar en el viaje.” Which word is missing?
+          options:
+            - text: a
+            - text: que
+            - text: de
+            - text: con
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am starting to cook.
+          before: 'Empiezo '
+          after: ' cocinar.'
+          accept:
+            - text: a
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He wants to stop drinking coffee.
+          before: 'Quiere dejar '
+          after: ' tomar café.'
+          accept:
+            - text: de
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The children are singing again. (use volver)
+          before: 'Los niños '
+          after: ' a cantar.'
+          accept:
+            - text: vuelven
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The baby is starting to walk.
+          before: 'El bebé '
+          after: ' a caminar.'
+          accept:
+            - text: empieza
+            - text: comienza
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When it stops raining, we go out.
+          before: 'Cuando '
+          after: ' de llover, salimos.'
+          accept:
+            - text: deja
+            - text: para
+            - text: termina
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When do you start working? (to a friend)
+          before: '¿Cuándo empiezas a '
+          after: '?'
+          accept:
+            - text: trabajar
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: empezar
+          accept:
+            - text: empiezo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ella
+          word: volver
+          accept:
+            - text: vuelve
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandmother is starting to use the computer.
+          answer:
+            text: Mi abuela empieza a usar la computadora.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: empieza
+                base: empezar
+                reading: empieza
+                item: es:word:empezar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: usar
+                base: usar
+                reading: usar
+                item: es:word:usar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: computadora
+                base: computadora
+                reading: computadora
+                item: es:word:computadora
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: usa
+              base: usar
+              reading: usa
+              item: es:word:usar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I want to visit this island again.
+          answer:
+            text: Quiero volver a visitar esta isla.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: volver
+                base: volver
+                reading: volver
+                item: es:word:volver
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: visitar
+                base: visitar
+                reading: visitar
+                item: es:word:visitar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: isla
+                base: isla
+                reading: isla
+                item: es:word:isla
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: visito
+              base: visitar
+              reading: visito
+              item: es:word:visitar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They do not stop working.
+          answer:
+            text: No dejan de trabajar.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dejan
+                base: dejar
+                reading: dejan
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: trabajan
+              base: trabajar
+              reading: trabajan
+              item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Can you stop singing, please? (to a friend)
+          answer:
+            text: ¿Puedes dejar de cantar, por favor?
+            tiles:
+              - surface: puedes
+                base: poder
+                reading: puedes
+                item: es:word:poder
+              - surface: dejar
+                base: dejar
+                reading: dejar
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cantar
+                base: cantar
+                reading: cantar
+                item: es:word:cantar
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: cantas
+              base: cantar
+              reading: cantas
+              item: es:word:cantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 4
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I start studying at five.
+          answer:
+            text: Empiezo a estudiar a las cinco.
+            tiles:
+              - surface: empiezo
+                base: empezar
+                reading: empiezo
+                item: es:word:empezar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: estudiar
+                base: estudiar
+                reading: estudiar
+                item: es:word:estudiar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 4
+              - 5
+              - 0
+              - 3
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: When I finish working, I go out for a walk.
+          answer:
+            text: Cuando termino de trabajar, salgo a caminar.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: termino
+                base: terminar
+                reading: termino
+                item: es:word:terminar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+              - surface: salgo
+                base: salir
+                reading: salgo
+                item: es:word:salir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: caminar
+                base: caminar
+                reading: caminar
+                item: es:word:caminar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:excursion:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:rato
+      - es:word:final
+      - es:word:vuelta
+      - es:word:visitante
+      - es:word:viajero
+      - es:word:destino
+      - es:word:acercar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buscar
+              match: to look for
+              item: es:word:buscar
+            - term: conectar
+              match: to connect
+              item: es:word:conectar
+            - term: electrónico
+              match: electronic
+              item: es:word:electrónico
+            - term: dato
+              match: piece of information
+              item: es:word:dato
+            - term: información
+              match: information
+              item: es:word:información
+  - key: es-en:a1:excursion:indefinite-algo-nada
+    type: grammar
+    title: Something, nothing, someone, no one
+    status: published
+    items:
+      - es:grammar:indefinite-algo-nada
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is nobody at home.”?
+          options:
+            - text: Hay nadie en casa.
+            - text: No hay alguien en casa.
+            - text: No hay nadie en casa.
+            - text: Hay no nadie en casa.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not see anything.”?
+          options:
+            - text: Veo nada.
+            - text: No veo algo.
+            - text: No veo nada.
+            - text: No nada veo.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Someone lives here.”?
+          options:
+            - text: Alguien vive aquí.
+            - text: Algo vive aquí.
+            - text: Nadie vive aquí.
+            - text: Alguien viven aquí.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you want something to drink? (to a friend)”?
+          options:
+            - text: ¿Quieres algo de beber?
+            - text: ¿Quieres alguien de beber?
+            - text: ¿Quieres algo beber?
+            - text: ¿Quieres algo de bebes?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Nadie sabe la respuesta.” mean?
+          options:
+            - text: Somebody knows the answer.
+            - text: Nobody knows the answer.
+            - text: I know nothing about the answer.
+            - text: Everyone knows the answer.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Conoces a alguien en esta ciudad?” mean?
+          options:
+            - text: Do you know anything about this city?
+            - text: Does anyone know this city?
+            - text: Do you know where this city is?
+            - text: Do you know anyone in this city?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No necesito nada más.” mean?
+          options:
+            - text: I need something else.
+            - text: Nobody needs more.
+            - text: I need much more.
+            - text: I do not need anything else.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No conozco a ___ aquí.” Which word is missing?
+          options:
+            - text: nada
+            - text: alguien
+            - text: algo
+            - text: nadie
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is “Nobody is coming”?
+          options:
+            - text: No nadie viene.
+            - text: Nadie no viene.
+            - text: Viene nadie.
+            - text: Nadie viene.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Algo” is the opposite of…
+          options:
+            - text: nada
+            - text: nadie
+            - text: alguien
+            - text: todo
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Is there anyone in the bathroom?
+          before: '¿Hay '
+          after: ' en el baño?'
+          accept:
+            - text: alguien
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He never says anything.
+          before: 'Nunca dice '
+          after: .
+          accept:
+            - text: nada
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have something for you. (to a friend)
+          before: 'Tengo '
+          after: ' para ti.'
+          accept:
+            - text: algo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Nobody wants to go out today.
+          before: ''
+          after: ' quiere salir hoy.'
+          accept:
+            - text: Nadie
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am not doing anything tomorrow.
+          before: ''
+          after: ' hago nada mañana.'
+          accept:
+            - text: No
+            - text: Yo no
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We do not know anyone in Quito.
+          before: 'No conocemos '
+          after: ' nadie en Quito.'
+          accept:
+            - text: a
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is nothing in the bag.
+          before: 'No hay '
+          after: ' en la bolsa.'
+          accept:
+            - text: nada
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to eat something sweet.
+          answer:
+            text: Quiero comer algo dulce.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+              - surface: algo
+                base: algo
+                reading: algo
+                item: es:word:algo
+              - surface: dulce
+                base: dulce
+                reading: dulce
+                item: es:word:dulce
+          distractors:
+            - surface: alguien
+              base: alguien
+              reading: alguien
+              item: es:word:alguien
+            - surface: nada
+              base: nada
+              reading: nada
+              item: es:word:nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is nobody at the beach today.
+          answer:
+            text: No hay nadie en la playa hoy.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: alguien
+              base: alguien
+              reading: alguien
+              item: es:word:alguien
+            - surface: nada
+              base: nada
+              reading: nada
+              item: es:word:nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 3
+              - 4
+              - 5
+            - - 6
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Can someone help me?
+          answer:
+            text: ¿Alguien puede ayudarme?
+            tiles:
+              - surface: alguien
+                base: alguien
+                reading: alguien
+                item: es:word:alguien
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: ayudarme
+                base: ayudar
+                reading: ayudarme
+                item: es:word:ayudar
+          distractors:
+            - surface: algo
+              base: algo
+              reading: algo
+              item: es:word:algo
+            - surface: ninguno
+              base: ninguno
+              reading: ninguno
+              item: es:word:ninguno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I do not understand anything.
+          answer:
+            text: No entiendo nada.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: entiendo
+                base: entender
+                reading: entiendo
+                item: es:word:entender
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          distractors:
+            - surface: algo
+              base: algo
+              reading: algo
+              item: es:word:algo
+            - surface: nadie
+              base: nadie
+              reading: nadie
+              item: es:word:nadie
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Someone is playing the guitar.
+          answer:
+            text: Alguien toca la guitarra.
+            tiles:
+              - surface: alguien
+                base: alguien
+                reading: alguien
+                item: es:word:alguien
+              - surface: toca
+                base: tocar
+                reading: toca
+                item: es:word:tocar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: guitarra
+                base: guitarra
+                reading: guitarra
+                item: es:word:guitarra
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I do not want to buy anything here.
+          answer:
+            text: No quiero comprar nada aquí.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+  - key: es-en:a1:excursion:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:excursion:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My brother stops working at six.”?
+          options:
+            - text: Mi hermano deja trabajar a las seis.
+            - text: Mi hermano deja de trabajar a las seis.
+            - text: Mi hermano deja a trabajar a las seis.
+            - text: Mi hermano deja de trabaja a las seis.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Nobody is walking in the park.”?
+          options:
+            - text: Nadie pasea por el parque.
+            - text: Nadie no pasea por el parque.
+            - text: Nada pasea por el parque.
+            - text: Pasea nadie por el parque.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “El domingo vamos de excursión.” mean?
+          options:
+            - text: On Sunday we are coming back from a trip.
+            - text: There is an outing every Sunday.
+            - text: On Sunday we are going on an outing.
+            - text: On Sunday we are staying home.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A person on a trip is a…
+          options:
+            - text: destino
+            - text: viajero
+            - text: paseo
+            - text: paso
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Where do people go to fish?
+          options:
+            - text: al patio
+            - text: a la oficina
+            - text: al lago
+            - text: a la biblioteca
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I love adventures.
+          before: 'Me encantan las '
+          after: .
+          accept:
+            - text: aventuras
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you want to go for a walk? (to a friend)
+          before: '¿Quieres dar un '
+          after: '?'
+          accept:
+            - text: paseo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Mountains surround the city. (use rodear)
+          before: 'Las montañas '
+          after: ' la ciudad.'
+          accept:
+            - text: rodean
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We are enjoying the trip a lot.
+          answer:
+            text: Disfrutamos mucho el viaje.
+            tiles:
+              - surface: disfrutamos
+                base: disfrutar
+                reading: disfrutamos
+                item: es:word:disfrutar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+          distractors:
+            - surface: disfruta
+              base: disfrutar
+              reading: disfruta
+              item: es:word:disfrutar
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: At the end of the day we return home.
+          answer:
+            text: Al final del día volvemos a casa.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+              - surface: volvemos
+                base: volver
+                reading: volvemos
+                item: es:word:volver
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gallo
+              match: rooster
+              item: es:word:gallo
+            - term: tortuga
+              match: turtle
+              item: es:word:tortuga
+            - term: mono
+              match: monkey
+              item: es:word:mono
+            - term: gusano
+              match: worm
+              item: es:word:gusano
+            - term: llama
+              match: llama
+              item: es:word:llama
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: especie
+              match: species
+              item: es:word:especie
+            - term: matar
+              match: to kill
+              item: es:word:matar
+            - term: planeta
+              match: planet
+              item: es:word:planeta
+            - term: mundo
+              match: world
+              item: es:word:mundo
+            - term: ecológico
+              match: ecological
+              item: es:word:ecológico
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: proteger
+              match: to protect
+              item: es:word:proteger
+            - term: conservar
+              match: to preserve
+              item: es:word:conservar
+            - term: desierto
+              match: desert
+              item: es:word:desierto
+            - term: valle
+              match: valley
+              item: es:word:valle
+            - term: cordillera
+              match: mountain range
+              item: es:word:cordillera
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estrella
+              match: star
+              item: es:word:estrella
+            - term: dios
+              match: god
+              item: es:word:dios
+            - term: mundial
+              match: world
+              item: es:word:mundial
+            - term: continente
+              match: continent
+              item: es:word:continente
+            - term: altura
+              match: height
+              item: es:word:altura
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: extremo
+              match: extreme
+              item: es:word:extremo
+            - term: frecuente
+              match: frequent
+              item: es:word:frecuente
+            - term: naturaleza
+              match: nature
+              item: es:word:naturaleza
+            - term: árbol
+              match: tree
+              item: es:word:árbol
+            - term: río
+              match: river
+              item: es:word:río

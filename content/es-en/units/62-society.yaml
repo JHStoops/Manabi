@@ -1,0 +1,1390 @@
+# A1 unit 62. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:society
+section: es-en:a1-5
+title: Society
+status: published
+lessons:
+  - key: es-en:a1:society:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:político
+      - es:word:social
+      - es:word:identidad
+      - es:word:paz
+      - es:word:opinar
+      - es:word:grupo
+      - es:word:parte
+      - es:word:mitad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fábrica
+              match: factory
+              item: es:word:fábrica
+            - term: exportar
+              match: to export
+              item: es:word:exportar
+            - term: importar
+              match: to import
+              item: es:word:importar
+            - term: económico
+              match: economic
+              item: es:word:económico
+            - term: fiscal
+              match: fiscal
+              item: es:word:fiscal
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: intercambio
+              match: exchange
+              item: es:word:intercambio
+            - term: contacto
+              match: contact
+              item: es:word:contacto
+            - term: arquitecto
+              match: architect
+              item: es:word:arquitecto
+            - term: arquitectura
+              match: architecture
+              item: es:word:arquitectura
+            - term: notario
+              match: notary
+              item: es:word:notario
+  - key: es-en:a1:society:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:luchar
+      - es:word:ni
+      - es:word:publicar
+      - es:word:existir
+      - es:word:nacer
+      - es:word:ocupar
+      - es:word:consumir
+      - es:word:cumplir
+      - es:word:guiar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: impuesto
+              match: tax
+              item: es:word:impuesto
+            - term: asociación
+              match: association
+              item: es:word:asociación
+            - term: fundación
+              match: foundation
+              item: es:word:fundación
+            - term: socio
+              match: partner
+              item: es:word:socio
+            - term: comunicar
+              match: to communicate
+              item: es:word:comunicar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: detective
+              match: detective
+              item: es:word:detective
+            - term: talento
+              match: talent
+              item: es:word:talento
+            - term: acuerdo
+              match: agreement
+              item: es:word:acuerdo
+            - term: de acuerdo
+              match: in agreement
+              item: es:word:de_acuerdo
+            - term: activo
+              match: active
+              item: es:word:activo
+  - key: es-en:a1:society:ni-ni
+    type: grammar
+    title: 'Ni carne ni pescado: neither… nor'
+    status: published
+    items:
+      - es:grammar:ni-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I drink neither coffee nor tea.”?
+          options:
+            - text: Bebo ni café ni té.
+            - text: No bebo ni café ni té.
+            - text: No bebo ni café y té.
+            - text: No bebo ni café pero té.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Neither Ana nor Luis lives here.”?
+          options:
+            - text: Ni Ana ni Luis no viven aquí.
+            - text: Ni Ana o Luis viven aquí.
+            - text: Ni Ana ni Luis viven aquí.
+            - text: No Ana ni Luis viven aquí.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He neither calls nor writes.”?
+          options:
+            - text: Llama ni escribe.
+            - text: No llama ni no escribe.
+            - text: No llama ni escribe.
+            - text: No llama, pero escribe.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I have neither time nor money.”?
+          options:
+            - text: No tengo ni tiempo ni dinero.
+            - text: Tengo ni tiempo ni dinero.
+            - text: No tengo ni tiempo o dinero.
+            - text: No tengo tiempo, sino dinero.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No es ni rico ni pobre.” mean?
+          options:
+            - text: He is neither rich nor poor.
+            - text: He is rich, not poor.
+            - text: He is poor, not rich.
+            - text: He is no longer rich.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ni mi madre ni mi padre fuman.” mean?
+          options:
+            - text: My mother smokes, but my father does not.
+            - text: My father smokes, but my mother does not.
+            - text: My mother and my father smoke.
+            - text: Neither my mother nor my father smokes.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hoy no tenemos ni clase ni trabajo.” mean?
+          options:
+            - text: We have class today, but no work.
+            - text: We have neither class nor work today.
+            - text: We have class and work today.
+            - text: We do not have much work in class today.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No me gusta ni el té ___ el café.” Which word is missing?
+          options:
+            - text: o
+            - text: ni
+            - text: pero
+            - text: sino
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ni Diego ni Sofía ___ hoy.” (trabajar) Which form is right?
+          options:
+            - text: trabajan
+            - text: trabajar
+            - text: trabajo
+            - text: trabajamos
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence is right?
+          options:
+            - text: Ni Elena ni Carlos no vienen.
+            - text: No Elena ni Carlos vienen.
+            - text: Elena ni Carlos vienen.
+            - text: Ni Elena ni Carlos vienen.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have neither a dog nor a horse.
+          before: 'No tengo ni perro '
+          after: ' caballo.'
+          accept:
+            - text: ni
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Neither Pablo nor Marta speaks French.
+          before: ''
+          after: ' Pablo ni Marta hablan francés.'
+          accept:
+            - text: Ni
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I eat neither meat nor fish.
+          before: ''
+          after: ' como ni carne ni pescado.'
+          accept:
+            - text: No
+            - text: Yo no
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The movie is neither good nor bad.
+          before: 'La película no es ni buena '
+          after: ' mala.'
+          accept:
+            - text: ni
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Neither my sister nor my cousin wants to participate.
+          before: 'Ni mi hermana ni mi prima '
+          after: ' participar.'
+          accept:
+            - text: quieren
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Today I do not want to read or write.
+          before: 'Hoy no quiero leer '
+          after: ' escribir.'
+          accept:
+            - text: ni
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I speak neither German nor Chinese.
+          answer:
+            text: No hablo ni alemán ni chino.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hablo
+                base: hablar
+                reading: hablo
+                item: es:word:hablar
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: alemán
+                base: alemán
+                reading: alemán
+                item: es:word:alemán
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: chino
+                base: chino
+                reading: chino
+                item: es:word:chino
+          distractors:
+            - surface: o
+              base: o
+              reading: o
+              item: es:word:o
+            - surface: pero
+              base: pero
+              reading: pero
+              item: es:word:pero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Neither my boss nor my colleagues know the truth.
+          answer:
+            text: Ni mi jefe ni mis colegas saben la verdad.
+            tiles:
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: colegas
+                base: colega
+                reading: colegas
+                item: es:word:colega
+              - surface: saben
+                base: saber
+                reading: saben
+                item: es:word:saber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          distractors:
+            - surface: no
+              base: no
+              reading: no
+              item: es:word:no
+            - surface: sabe
+              base: saber
+              reading: sabe
+              item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The house is neither big nor small.
+          answer:
+            text: La casa no es ni grande ni pequeña.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: pequeña
+                base: pequeño
+                reading: pequeña
+                item: es:word:pequeño
+          distractors:
+            - surface: o
+              base: o
+              reading: o
+              item: es:word:o
+            - surface: pero
+              base: pero
+              reading: pero
+              item: es:word:pero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 7
+              - 6
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My grandparents have neither a car nor a bike.
+          answer:
+            text: Mis abuelos no tienen ni carro ni bicicleta.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: abuelos
+                base: abuelo
+                reading: abuelos
+                item: es:word:abuelo
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: carro
+                base: carro
+                reading: carro
+                item: es:word:carro
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: bicicleta
+                base: bicicleta
+                reading: bicicleta
+                item: es:word:bicicleta
+          distractors:
+            - surface: o
+              base: o
+              reading: o
+              item: es:word:o
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 7
+              - 6
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Neither you nor I know the answer. (to a friend)
+          answer:
+            text: Ni tú ni yo sabemos la respuesta.
+            tiles:
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: sabemos
+                base: saber
+                reading: sabemos
+                item: es:word:saber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: respuesta
+                base: respuesta
+                reading: respuesta
+                item: es:word:respuesta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This exercise is neither easy nor useful.
+          answer:
+            text: Este ejercicio no es ni fácil ni útil.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: ejercicio
+                base: ejercicio
+                reading: ejercicio
+                item: es:word:ejercicio
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: útil
+                base: útil
+                reading: útil
+                item: es:word:útil
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 7
+              - 6
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I like neither soccer nor tennis.
+          answer:
+            text: No me gusta ni el fútbol ni el tenis.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: fútbol
+                base: fútbol
+                reading: fútbol
+                item: es:word:fútbol
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tenis
+                base: tenis
+                reading: tenis
+                item: es:word:tenis
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 8
+              - 6
+              - 7
+              - 5
+  - key: es-en:a1:society:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:oficial
+      - es:word:personal
+      - es:word:saludo
+      - es:word:saludar
+      - es:word:infantil
+      - es:word:justo
+      - es:word:privar
+      - es:word:libre
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: invertir
+              match: to invest
+              item: es:word:invertir
+            - term: firmar
+              match: to sign
+              item: es:word:firmar
+            - term: realizar
+              match: to carry out
+              item: es:word:realizar
+            - term: utilizar
+              match: to use
+              item: es:word:utilizar
+            - term: intercambiar
+              match: to exchange
+              item: es:word:intercambiar
+  - key: es-en:a1:society:gerund-while
+    type: grammar
+    title: 'Estudio escuchando música: two things at once'
+    status: published
+    items:
+      - es:grammar:gerund-while
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I study while listening to music.”?
+          options:
+            - text: Estudio escuchar música.
+            - text: Estudio escucho música.
+            - text: Estudio escuchando música.
+            - text: Estudio a escuchando música.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The children come in singing.”?
+          options:
+            - text: Los niños entran cantando.
+            - text: Los niños entran cantar.
+            - text: Los niños entran cantan.
+            - text: Los niños entran por cantando.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She learns Spanish by watching movies.”?
+          options:
+            - text: Aprende español por viendo películas.
+            - text: Aprende español ver películas.
+            - text: Aprende español viendo películas.
+            - text: Aprende español veyendo películas.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We celebrate by dancing.”?
+          options:
+            - text: Celebramos bailar.
+            - text: Celebramos por bailando.
+            - text: Celebramos bailando.
+            - text: Celebramos bailamos.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Luis cocina hablando por teléfono.” mean?
+          options:
+            - text: Luis cooks, and then he talks on the phone.
+            - text: Luis does not cook because he is on the phone.
+            - text: Luis cooks while talking on the phone.
+            - text: Luis talks on the phone about cooking.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se aprende mucho viajando.” mean?
+          options:
+            - text: You have to learn a lot before traveling.
+            - text: You learn a lot by traveling.
+            - text: People travel a lot.
+            - text: You travel a lot to learn.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mi abuela desayuna leyendo el periódico.” mean?
+          options:
+            - text: My grandmother reads the newspaper while eating breakfast.
+            - text: My grandmother reads the newspaper after breakfast.
+            - text: My grandmother buys the newspaper before breakfast.
+            - text: My grandmother never reads the newspaper at breakfast.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ana trabaja ___ música.” (escuchar) Which form is right?
+          options:
+            - text: escuchando
+            - text: escuchar
+            - text: escucha
+            - text: escuchiendo
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form of “leer” is right?
+          options:
+            - text: leendo
+            - text: leiendo
+            - text: leando
+            - text: leyendo
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Paso la tarde ___.” (dormir) Which form is right?
+          options:
+            - text: dormiendo
+            - text: dormir
+            - text: durmiendo
+            - text: duermo
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I walk thinking about my problems.
+          before: 'Camino '
+          after: ' en mis problemas.'
+          accept:
+            - text: pensando
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My brother eats while watching television.
+          before: 'Mi hermano come '
+          after: ' televisión.'
+          accept:
+            - text: viendo
+            - text: mirando
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Children learn by playing.
+          before: 'Los niños aprenden '
+          after: .
+          accept:
+            - text: jugando
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She greets us smiling. (use sonreír)
+          before: 'Nos saluda '
+          after: .
+          accept:
+            - text: sonriendo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I spend the morning writing letters.
+          before: 'Paso la mañana '
+          after: ' cartas.'
+          accept:
+            - text: escribiendo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They come back running.
+          before: 'Vuelven '
+          after: .
+          accept:
+            - text: corriendo
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: the -ndo form
+          word: leer
+          accept:
+            - text: leyendo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: the -ndo form
+          word: pedir
+          accept:
+            - text: pidiendo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I improve my Spanish by talking with my neighbors.
+          answer:
+            text: Mejoro mi español hablando con mis vecinos.
+            tiles:
+              - surface: mejoro
+                base: mejorar
+                reading: mejoro
+                item: es:word:mejorar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: español
+                base: español
+                reading: español
+                item: es:word:español
+              - surface: hablando
+                base: hablar
+                reading: hablando
+                item: es:word:hablar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: vecinos
+                base: vecino
+                reading: vecinos
+                item: es:word:vecino
+          distractors:
+            - surface: hablar
+              base: hablar
+              reading: hablar
+              item: es:word:hablar
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Elena makes dinner while singing.
+          answer:
+            text: Elena prepara la cena cantando.
+            tiles:
+              - surface: Elena
+                base: Elena
+                reading: Elena
+              - surface: prepara
+                base: preparar
+                reading: prepara
+                item: es:word:preparar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cena
+                base: cena
+                reading: cena
+                item: es:word:cena
+              - surface: cantando
+                base: cantar
+                reading: cantando
+                item: es:word:cantar
+          distractors:
+            - surface: cantar
+              base: cantar
+              reading: cantar
+              item: es:word:cantar
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I spend Sundays reading.
+          answer:
+            text: Paso los domingos leyendo.
+            tiles:
+              - surface: paso
+                base: pasar
+                reading: paso
+                item: es:word:pasar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: domingos
+                base: domingo
+                reading: domingos
+                item: es:word:domingo
+              - surface: leyendo
+                base: leer
+                reading: leyendo
+                item: es:word:leer
+          distractors:
+            - surface: leo
+              base: leer
+              reading: leo
+              item: es:word:leer
+            - surface: leer
+              base: leer
+              reading: leer
+              item: es:word:leer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My father relaxes by painting.
+          answer:
+            text: Mi padre se relaja pintando.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: relaja
+                base: relajar
+                reading: relaja
+                item: es:word:relajar
+              - surface: pintando
+                base: pintar
+                reading: pintando
+                item: es:word:pintar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We chat while having a coffee.
+          answer:
+            text: Charlamos tomando un café.
+            tiles:
+              - surface: charlamos
+                base: charlar
+                reading: charlamos
+                item: es:word:charlar
+              - surface: tomando
+                base: tomar
+                reading: tomando
+                item: es:word:tomar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: es-en:a1:society:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:society:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat neither meat nor cheese.”?
+          options:
+            - text: Como ni carne ni queso.
+            - text: No como ni carne y queso.
+            - text: No como carne, sino queso.
+            - text: No como ni carne ni queso.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “La mitad del grupo está de acuerdo.” mean?
+          options:
+            - text: Half of the group agrees.
+            - text: The whole group agrees.
+            - text: Nobody in the group agrees.
+            - text: The group is in the middle of the room.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: “Paz” is the opposite of…
+          options:
+            - text: parte
+            - text: guerra
+            - text: grupo
+            - text: saludo
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you do when you meet a friend in the street?
+          options:
+            - text: publicar
+            - text: saludar
+            - text: consumir
+            - text: nacer
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: A book for children is a book…
+          options:
+            - text: oficial
+            - text: político
+            - text: justo
+            - text: infantil
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We fight for peace.
+          before: 'Luchamos por la '
+          after: .
+          accept:
+            - text: paz
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He eats while watching television.
+          before: 'Come '
+          after: ' televisión.'
+          accept:
+            - text: viendo
+            - text: mirando
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Are you free tonight? (to a friend)
+          before: '¿Estás '
+          after: ' esta noche?'
+          accept:
+            - text: libre
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Many children are born in this hospital.
+          answer:
+            text: Muchos niños nacen en este hospital.
+            tiles:
+              - surface: muchos
+                base: mucho
+                reading: muchos
+                item: es:word:mucho
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: nacen
+                base: nacer
+                reading: nacen
+                item: es:word:nacer
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+          distractors:
+            - surface: nace
+              base: nacer
+              reading: nace
+              item: es:word:nacer
+            - surface: muchas
+              base: mucho
+              reading: muchas
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The magazine publishes stories by young writers.
+          answer:
+            text: La revista publica cuentos de escritores jóvenes.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: revista
+                base: revista
+                reading: revista
+                item: es:word:revista
+              - surface: publica
+                base: publicar
+                reading: publica
+                item: es:word:publicar
+              - surface: cuentos
+                base: cuento
+                reading: cuentos
+                item: es:word:cuento
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: escritores
+                base: escritor
+                reading: escritores
+                item: es:word:escritor
+              - surface: jóvenes
+                base: joven
+                reading: jóvenes
+                item: es:word:joven
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: liga
+              match: league
+              item: es:word:liga
+            - term: deportivo
+              match: sports
+              item: es:word:deportivo
+            - term: yoga
+              match: yoga
+              item: es:word:yoga
+            - term: equilibrio
+              match: balance
+              item: es:word:equilibrio
+            - term: equilibrar
+              match: to balance
+              item: es:word:equilibrar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: postura
+              match: position
+              item: es:word:postura
+            - term: participar
+              match: to participate
+              item: es:word:participar
+            - term: compartir
+              match: to share
+              item: es:word:compartir
+            - term: fin
+              match: end
+              item: es:word:fin
+            - term: marchar
+              match: to march
+              item: es:word:marchar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: andar
+              match: to walk
+              item: es:word:andar
+            - term: aconsejar
+              match: to advise
+              item: es:word:aconsejar
+            - term: intentar
+              match: to try
+              item: es:word:intentar
+            - term: elegir
+              match: to choose
+              item: es:word:elegir
+            - term: gana
+              match: desire
+              item: es:word:gana
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: punto
+              match: point
+              item: es:word:punto
+            - term: saco
+              match: sack
+              item: es:word:saco
+            - term: contra
+              match: against
+              item: es:word:contra
+            - term: durante
+              match: during
+              item: es:word:durante
+            - term: extender
+              match: to extend
+              item: es:word:extender
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atravesar
+              match: to cross
+              item: es:word:atravesar
+            - term: alejar
+              match: to move away
+              item: es:word:alejar
+            - term: don
+              match: Mr.
+              item: es:word:don
+            - term: construir
+              match: to build
+              item: es:word:construir
+            - term: destruir
+              match: to destroy
+              item: es:word:destruir

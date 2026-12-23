@@ -1,0 +1,1464 @@
+# A1 unit 39. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:friends
+section: es-en:a1-3
+title: Friends and love
+status: published
+lessons:
+  - key: es-en:a1:friends:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:amistad
+      - es:word:amor
+      - es:word:amar
+      - es:word:enamorar
+      - es:word:beso
+      - es:word:abrazo
+      - es:word:casar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dirección
+              match: address
+              item: es:word:dirección
+            - term: camino
+              match: path
+              item: es:word:camino
+            - term: lugar
+              match: place
+              item: es:word:lugar
+            - term: sitio
+              match: spot
+              item: es:word:sitio
+            - term: seguir
+              match: to follow
+              item: es:word:seguir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: junto
+              match: together
+              item: es:word:junto
+            - term: kilómetro
+              match: kilometer
+              item: es:word:kilómetro
+            - term: norte
+              match: north
+              item: es:word:norte
+            - term: sur
+              match: south
+              item: es:word:sur
+            - term: oeste
+              match: west
+              item: es:word:oeste
+  - key: es-en:a1:friends:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:conmigo
+      - es:word:contigo
+      - es:word:sin
+      - es:word:charlar
+      - es:word:conversación
+      - es:word:llamada
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cruzar
+              match: to cross
+              item: es:word:cruzar
+            - term: parar
+              match: to stop
+              item: es:word:parar
+            - term: hacia
+              match: toward
+              item: es:word:hacia
+            - term: hasta
+              match: until
+              item: es:word:hasta
+            - term: desde
+              match: from
+              item: es:word:desde
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estación
+              match: station
+              item: es:word:estación
+            - term: parada
+              match: stop
+              item: es:word:parada
+            - term: carretera
+              match: road
+              item: es:word:carretera
+            - term: avenida
+              match: avenue
+              item: es:word:avenida
+            - term: dirección
+              match: address
+              item: es:word:dirección
+  - key: es-en:a1:friends:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:relación
+      - es:word:cita
+      - es:word:mío
+      - es:word:vecino
+      - es:word:colega
+      - es:word:miembro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: izquierda
+              match: left
+              item: es:word:izquierda
+            - term: derecha
+              match: right
+              item: es:word:derecha
+            - term: derecho
+              match: straight ahead
+              item: es:word:derecho
+            - term: abajo
+              match: down
+              item: es:word:abajo
+            - term: alrededor
+              match: around
+              item: es:word:alrededor
+  - key: es-en:a1:friends:with-me
+    type: grammar
+    title: Conmigo, para ti, sin él
+    status: published
+    items:
+      - es:grammar:with-me
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you want to dance with me? (to a friend)”?
+          options:
+            - text: ¿Quieres bailar con mí?
+            - text: ¿Quieres bailar conmigo?
+            - text: ¿Quieres bailar con yo?
+            - text: ¿Quieres bailar contigo?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This gift is for you. (to a friend)”?
+          options:
+            - text: Este regalo es para tú.
+            - text: Este regalo es para te.
+            - text: Este regalo es para ti.
+            - text: Este regalo es para tu.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am not going to the party without him.”?
+          options:
+            - text: No voy a la fiesta sin lo.
+            - text: No voy a la fiesta sin el.
+            - text: No voy a la fiesta sin él.
+            - text: No voy a la fiesta con él.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I need to talk with you. (to a friend)”?
+          options:
+            - text: Necesito hablar contigo.
+            - text: Necesito hablar con ti.
+            - text: Necesito hablar con tú.
+            - text: Necesito hablar conmigo.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi madre siempre habla de ti.” mean?
+          options:
+            - text: My mother always talks to you.
+            - text: My mother always talks like you.
+            - text: My mother always talks about you.
+            - text: You always talk about my mother.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi hermana vive con nosotros.” mean?
+          options:
+            - text: My sister lives near us.
+            - text: My sister lives with us.
+            - text: My sister lives without us.
+            - text: Our sister lives with them.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Es un secreto entre tú y yo.” mean?
+          options:
+            - text: You and I have no secrets.
+            - text: It is a secret from you.
+            - text: It is a secret between you and me.
+            - text: I know your secret.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Es para mí?” Which answer fits?
+          options:
+            - text: Sí, es para mi.
+            - text: Sí, es para ti.
+            - text: Sí, es contigo.
+            - text: Sí, es de mí.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No puedo ganar sin ___.” (you, to a friend) Which word is missing?
+          options:
+            - text: ti
+            - text: tú
+            - text: te
+            - text: contigo
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Vamos al cine con ___.” Which word fits?
+          options:
+            - text: mí
+            - text: ellos
+            - text: ti
+            - text: yo
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Are you coming with me? (to a friend)
+          before: '¿Vienes '
+          after: '?'
+          accept:
+            - text: conmigo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I want to be with you. (to a friend)
+          before: 'Quiero estar '
+          after: .
+          accept:
+            - text: contigo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The call is for you. (polite)
+          before: 'La llamada es para '
+          after: ', señor.'
+          accept:
+            - text: usted
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are talking about me.
+          before: 'Hablan de '
+          after: .
+          accept:
+            - text: mí
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We cannot start without her.
+          before: 'No podemos empezar sin '
+          after: .
+          accept:
+            - text: ella
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have a hug for you. (to a friend)
+          before: 'Tengo un abrazo para '
+          after: .
+          accept:
+            - text: ti
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My neighbor always chats with me. (a man)
+          answer:
+            text: Mi vecino siempre charla conmigo.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: vecino
+                base: vecino
+                reading: vecino
+                item: es:word:vecino
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: charla
+                base: charlar
+                reading: charla
+                item: es:word:charlar
+              - surface: conmigo
+                base: conmigo
+                reading: conmigo
+                item: es:word:conmigo
+          distractors:
+            - surface: con
+              base: con
+              reading: con
+              item: es:word:con
+            - surface: mí
+              base: mí
+              reading: mí
+              item: es:word:mí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not want to travel without you. (to a friend)
+          answer:
+            text: No quiero viajar sin ti.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: viajar
+                base: viajar
+                reading: viajar
+                item: es:word:viajar
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: ti
+                base: ti
+                reading: ti
+                item: es:word:ti
+          distractors:
+            - surface: tú
+              base: tú
+              reading: tú
+              item: es:word:tú
+            - surface: contigo
+              base: contigo
+              reading: contigo
+              item: es:word:contigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This table is for us.
+          answer:
+            text: Esta mesa es para nosotros.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+          distractors:
+            - surface: nos
+              base: nos
+              reading: nos
+              item: es:word:nos
+            - surface: con
+              base: con
+              reading: con
+              item: es:word:con
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My colleague works with them. (a woman)
+          answer:
+            text: Mi colega trabaja con ellos.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: colega
+                base: colega
+                reading: colega
+                item: es:word:colega
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: les
+              base: le
+              reading: les
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you want to have a coffee with us? (to a friend)
+          answer:
+            text: ¿Quieres tomar un café con nosotros?
+            tiles:
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+              - surface: tomar
+                base: tomar
+                reading: tomar
+                item: es:word:tomar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My friendship with her is very important to me.
+          answer:
+            text: Mi amistad con ella es muy importante para mí.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: amistad
+                base: amistad
+                reading: amistad
+                item: es:word:amistad
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: importante
+                base: importante
+                reading: importante
+                item: es:word:importante
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: mí
+                base: mí
+                reading: mí
+                item: es:word:mí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I am going to dance with you tonight. (to a friend)
+          answer:
+            text: Esta noche voy a bailar contigo.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: bailar
+                base: bailar
+                reading: bailar
+                item: es:word:bailar
+              - surface: contigo
+                base: contigo
+                reading: contigo
+                item: es:word:contigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+  - key: es-en:a1:friends:personal-a
+    type: grammar
+    title: 'Veo a María: a before a person'
+    status: published
+    items:
+      - es:grammar:personal-a
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I see María every day.”?
+          options:
+            - text: Veo María todos los días.
+            - text: Veo a María todos los días.
+            - text: Veo la María todos los días.
+            - text: Veo de María todos los días.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We visit our grandparents on Sundays.”?
+          options:
+            - text: Visitamos nuestros abuelos los domingos.
+            - text: Visitamos en nuestros abuelos los domingos.
+            - text: Visitamos a nuestros abuelos los domingos.
+            - text: Visitamos con nuestros abuelos los domingos.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I have two brothers.”?
+          options:
+            - text: Tengo dos hermanos.
+            - text: Tengo a dos hermanos.
+            - text: Tengo de dos hermanos.
+            - text: Soy a dos hermanos.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know Ana's boyfriend? (to a friend)”?
+          options:
+            - text: ¿Conoces el novio de Ana?
+            - text: ¿Conoces a el novio de Ana?
+            - text: ¿Conoces del novio de Ana?
+            - text: ¿Conoces al novio de Ana?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Pablo quiere mucho a su hija.” mean?
+          options:
+            - text: Pablo wants to have a daughter.
+            - text: Pablo loves his daughter very much.
+            - text: Pablo's daughter loves him very much.
+            - text: Pablo looks a lot like his daughter.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿A quién esperas?” mean?
+          options:
+            - text: Who is waiting for you?
+            - text: Who are you waiting for?
+            - text: What are you waiting for?
+            - text: How long are you waiting?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Invito a Elena a cenar.” mean?
+          options:
+            - text: Elena invites me to dinner.
+            - text: I have dinner at Elena's house.
+            - text: I invite Elena to dinner.
+            - text: Elena and I cook dinner.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Veo ___ la vecina.” Which word is missing?
+          options:
+            - text: no word at all
+            - text: al
+            - text: de
+            - text: a
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence needs no “a”?
+          options:
+            - text: Visito ___ el museo.
+            - text: Visito ___ mi tía.
+            - text: Visito ___ Carlos.
+            - text: Visito ___ mis primos.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Llamo ___ jefe.” Which word is missing?
+          options:
+            - text: el
+            - text: a
+            - text: al
+            - text: del
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am going to call Marta.
+          before: 'Voy a llamar '
+          after: ' Marta.'
+          accept:
+            - text: a
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We are waiting for the doctor. (a man)
+          before: 'Esperamos '
+          after: ' médico.'
+          accept:
+            - text: al
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I love my grandmother very much.
+          before: ''
+          after: ' mucho a mi abuela.'
+          accept:
+            - text: Quiero
+            - text: Amo
+            - text: Yo quiero
+            - text: Yo amo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Who do you want to invite? (to a friend)
+          before: '¿A '
+          after: ' quieres invitar?'
+          accept:
+            - text: quién
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I know Luis and his sister.
+          before: 'Conozco '
+          after: ' Luis y a su hermana.'
+          accept:
+            - text: a
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Every morning I see my neighbor on the bus. (a man)
+          answer:
+            text: Cada mañana veo a mi vecino en el autobús.
+            tiles:
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: veo
+                base: ver
+                reading: veo
+                item: es:word:ver
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: vecino
+                base: vecino
+                reading: vecino
+                item: es:word:vecino
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+          distractors:
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+            - surface: vemos
+              base: ver
+              reading: vemos
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 8
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I want to visit the museum with my colleagues.
+          answer:
+            text: Quiero visitar el museo con mis colegas.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: visitar
+                base: visitar
+                reading: visitar
+                item: es:word:visitar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: colegas
+                base: colega
+                reading: colegas
+                item: es:word:colega
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Ana is going to help her father.
+          answer:
+            text: Ana va a ayudar a su padre.
+            tiles:
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: ayudar
+                base: ayudar
+                reading: ayudar
+                item: es:word:ayudar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+          distractors:
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+            - surface: ayuda
+              base: ayuda
+              reading: ayuda
+              item: es:word:ayuda
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Do you know my friend Diego? (to a friend)
+          answer:
+            text: ¿Conoces a mi amigo Diego?
+            tiles:
+              - surface: conoces
+                base: conocer
+                reading: conoces
+                item: es:word:conocer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+              - surface: Diego
+                base: Diego
+                reading: Diego
+          distractors:
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+            - surface: sabes
+              base: saber
+              reading: sabes
+              item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Carlos loves his girlfriend a lot.
+          answer:
+            text: Carlos ama mucho a su novia.
+            tiles:
+              - surface: Carlos
+                base: Carlos
+                reading: Carlos
+              - surface: ama
+                base: amar
+                reading: ama
+                item: es:word:amar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: novia
+                base: novio
+                reading: novia
+                item: es:word:novio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I take my son to school at eight.
+          answer:
+            text: Llevo a mi hijo a la escuela a las ocho.
+            tiles:
+              - surface: llevo
+                base: llevar
+                reading: llevo
+                item: es:word:llevar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 1
+              - 8
+              - 9
+              - 0
+              - 4
+              - 2
+              - 3
+              - 7
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 8
+              - 9
+              - 7
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We are going to invite the neighbors.
+          answer:
+            text: Vamos a invitar a los vecinos.
+            tiles:
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: invitar
+                base: invitar
+                reading: invitar
+                item: es:word:invitar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: vecinos
+                base: vecino
+                reading: vecinos
+                item: es:word:vecino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: My mother takes care of my children on Mondays.
+          answer:
+            text: Mi madre cuida a mis hijos los lunes.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: cuida
+                base: cuidar
+                reading: cuida
+                item: es:word:cuidar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: lunes
+                base: lunes
+                reading: lunes
+                item: es:word:lunes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 6
+              - 7
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:friends:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:friends:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Luis is going to marry Ana in May.”?
+          options:
+            - text: Luis va a casarse con Ana en mayo.
+            - text: Luis va a casar con Ana en mayo.
+            - text: Luis va a casarse a Ana en mayo.
+            - text: Luis va a se casar con Ana en mayo.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot live without you. (to a friend)”?
+          options:
+            - text: No puedo vivir sin tú.
+            - text: No puedo vivir contigo.
+            - text: No puedo vivir sin ti.
+            - text: No puedo vivir sin te.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Nuestra amistad es muy importante.” mean?
+          options:
+            - text: Our family is very important.
+            - text: Our friends are very important people.
+            - text: Our friendship is very important.
+            - text: It is very important to have friends.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Who lives next to you?
+          options:
+            - text: un vecino
+            - text: una cita
+            - text: un beso
+            - text: una llamada
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Conozco ___ la jefa de Luis.” Which word is missing?
+          options:
+            - text: a
+            - text: al
+            - text: de
+            - text: en
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do you want to come with me? (to a friend)
+          before: '¿Quieres venir '
+          after: '?'
+          accept:
+            - text: conmigo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have a date with Pablo on Friday.
+          before: 'Tengo una '
+          after: ' con Pablo el viernes.'
+          accept:
+            - text: cita
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am waiting for my brother.
+          before: 'Espero '
+          after: ' mi hermano.'
+          accept:
+            - text: a
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My mother gives good hugs.
+          answer:
+            text: Mi madre da buenos abrazos.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: da
+                base: dar
+                reading: da
+                item: es:word:dar
+              - surface: buenos
+                base: bueno
+                reading: buenos
+                item: es:word:bueno
+              - surface: abrazos
+                base: abrazo
+                reading: abrazos
+                item: es:word:abrazo
+          distractors:
+            - surface: dan
+              base: dar
+              reading: dan
+              item: es:word:dar
+            - surface: besos
+              base: beso
+              reading: besos
+              item: es:word:beso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We like to chat after dinner.
+          answer:
+            text: Nos gusta charlar después de cenar.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: charlar
+                base: charlar
+                reading: charlar
+                item: es:word:charlar
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cenar
+                base: cenar
+                reading: cenar
+                item: es:word:cenar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: personalidad
+              match: personality
+              item: es:word:personalidad
+            - term: carácter
+              match: character
+              item: es:word:carácter
+            - term: serio
+              match: serious
+              item: es:word:serio
+            - term: alegre
+              match: happy
+              item: es:word:alegre
+            - term: amable
+              match: kind
+              item: es:word:amable
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: responsable
+              match: responsible
+              item: es:word:responsable
+            - term: orgulloso
+              match: proud
+              item: es:word:orgulloso
+            - term: curioso
+              match: curious
+              item: es:word:curioso
+            - term: menor
+              match: younger
+              item: es:word:menor
+            - term: romántico
+              match: romantic
+              item: es:word:romántico
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tremendo
+              match: tremendous
+              item: es:word:tremendo
+            - term: conservador
+              match: conservative
+              item: es:word:conservador
+            - term: especial
+              match: special
+              item: es:word:especial
+            - term: extraño
+              match: strange
+              item: es:word:extraño
+            - term: parecer
+              match: to seem
+              item: es:word:parecer
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tratar
+              match: to treat
+              item: es:word:tratar
+            - term: reír
+              match: to laugh
+              item: es:word:reír
+            - term: sonreír
+              match: to smile
+              item: es:word:sonreír
+            - term: sonrisa
+              match: smile
+              item: es:word:sonrisa
+            - term: humor
+              match: humor
+              item: es:word:humor

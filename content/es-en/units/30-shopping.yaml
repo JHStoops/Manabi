@@ -1,0 +1,1368 @@
+# A1 unit 30. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:shopping
+section: es-en:a1-3
+title: Shopping
+status: published
+lessons:
+  - key: es-en:a1:shopping:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:dinero
+      - es:word:precio
+      - es:word:tarjeta
+      - es:word:dólar
+      - es:word:peso
+      - es:word:moneda
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: despertar
+              match: to wake (someone) up
+              item: es:word:despertar
+            - term: levantar
+              match: to lift
+              item: es:word:levantar
+            - term: acostar
+              match: to put to bed
+              item: es:word:acostar
+            - term: dormir
+              match: to sleep
+              item: es:word:dormir
+            - term: vestir
+              match: to dress
+              item: es:word:vestir
+  - key: es-en:a1:shopping:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:cliente
+      - es:word:oferta
+      - es:word:marca
+      - es:word:tipo
+      - es:word:gratuito
+      - es:word:venta
+      - es:word:cuenta
+      - es:word:pagar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sentar
+              match: to seat
+              item: es:word:sentar
+            - term: relajar
+              match: to relax
+              item: es:word:relajar
+            - term: caminar
+              match: to walk
+              item: es:word:caminar
+            - term: volver
+              match: to return
+              item: es:word:volver
+            - term: pasar
+              match: to pass
+              item: es:word:pasar
+  - key: es-en:a1:shopping:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:mil
+      - es:word:calidad
+      - es:word:moda
+      - es:word:espacio
+      - es:word:elegante
+      - es:word:cualquiera
+      - es:word:probar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tomar
+              match: to take
+              item: es:word:tomar
+            - term: usar
+              match: to use
+              item: es:word:usar
+            - term: llevar
+              match: to carry
+              item: es:word:llevar
+            - term: dejar
+              match: to leave
+              item: es:word:dejar
+            - term: hábito
+              match: habit
+              item: es:word:hábito
+  - key: es-en:a1:shopping:cuanto-cuesta
+    type: grammar
+    title: ¿Cuánto cuesta? Asking the price
+    status: published
+    items:
+      - es:grammar:cuanto-cuesta
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How much does this T-shirt cost?”?
+          options:
+            - text: ¿Cuánto cuesta esta camiseta?
+            - text: ¿Cuánto cuestan esta camiseta?
+            - text: ¿Cuánta cuesta esta camiseta?
+            - text: ¿Cuánto costa esta camiseta?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “How much do the glasses cost?”?
+          options:
+            - text: ¿Cuántos cuestan los lentes?
+            - text: ¿Cuánto cuesta los lentes?
+            - text: ¿Cuántos lentes hay?
+            - text: ¿Cuánto cuestan los lentes?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The flowers cost five dollars.”?
+          options:
+            - text: Las flores cuestan cinco dólares.
+            - text: Las flores cuesta cinco dólares.
+            - text: Las flores costan cinco dólares.
+            - text: Las flores cuestan cinco dólar.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What is the price of this bag?”?
+          options:
+            - text: ¿Cuánto es precio de esta bolsa?
+            - text: ¿Qué precio esta bolsa?
+            - text: ¿Quién es el precio de esta bolsa?
+            - text: ¿Cuál es el precio de esta bolsa?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Cuánto es todo?” mean?
+          options:
+            - text: How many are there?
+            - text: How much is everything?
+            - text: Is that everything?
+            - text: How much is this one?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El concierto es gratuito.” mean?
+          options:
+            - text: The concert is very expensive.
+            - text: The concert is very good.
+            - text: You do not pay to go to the concert.
+            - text: You can pay for the concert by card.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Puedo pagar con tarjeta?” mean?
+          options:
+            - text: Can I pay in dollars?
+            - text: Can I buy a card?
+            - text: Can you pay for the card?
+            - text: Can I pay by card?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Cuánto cuestan las flores?” Which answer fits?
+          options:
+            - text: Diez pesos.
+            - text: Son rojas.
+            - text: Hay diez.
+            - text: Son de mi madre.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Cuánto ___ estas sillas?” Which word is missing?
+          options:
+            - text: cuesta
+            - text: cuestas
+            - text: cuestan
+            - text: costan
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You are in a store and want to pay for everything. What do you ask?
+          options:
+            - text: ¿Qué hora es?
+            - text: ¿Cuántos son ustedes?
+            - text: ¿Cuánto es?
+            - text: ¿Cuántos años tiene?
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: How much does the computer cost?
+          before: '¿Cuánto '
+          after: ' la computadora?'
+          accept:
+            - text: cuesta
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: How much do those shoes cost?
+          before: '¿Cuánto '
+          after: ' esos zapatos?'
+          accept:
+            - text: cuestan
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How much does the bike cost?
+          before: ¿
+          after: ' cuesta la bicicleta?'
+          accept:
+            - text: Cuánto
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The jacket costs eighty dollars.
+          before: 'La chaqueta '
+          after: ' ochenta dólares.'
+          accept:
+            - text: cuesta
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I always pay by card.
+          before: 'Siempre pago '
+          after: ' tarjeta.'
+          accept:
+            - text: con
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is the price of the guitar?
+          before: '¿Cuál es el '
+          after: ' de la guitarra?'
+          accept:
+            - text: precio
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: How much does the red backpack cost?
+          answer:
+            text: ¿Cuánto cuesta la mochila roja?
+            tiles:
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: cuesta
+                base: costar
+                reading: cuesta
+                item: es:word:costar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mochila
+                base: mochila
+                reading: mochila
+                item: es:word:mochila
+              - surface: roja
+                base: rojo
+                reading: roja
+                item: es:word:rojo
+          distractors:
+            - surface: cuestan
+              base: costar
+              reading: cuestan
+              item: es:word:costar
+            - surface: rojo
+              base: rojo
+              reading: rojo
+              item: es:word:rojo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: How much do the shoes of this brand cost?
+          answer:
+            text: ¿Cuánto cuestan los zapatos de esta marca?
+            tiles:
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: cuestan
+                base: costar
+                reading: cuestan
+                item: es:word:costar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: zapatos
+                base: zapato
+                reading: zapatos
+                item: es:word:zapato
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: marca
+                base: marca
+                reading: marca
+                item: es:word:marca
+          distractors:
+            - surface: cuesta
+              base: costar
+              reading: cuesta
+              item: es:word:costar
+            - surface: cuántos
+              base: cuánto
+              reading: cuántos
+              item: es:word:cuánto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The glasses are on sale today.
+          answer:
+            text: Los lentes están en oferta hoy.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: lentes
+                base: lentes
+                reading: lentes
+                item: es:word:lentes
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: oferta
+                base: oferta
+                reading: oferta
+                item: es:word:oferta
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 5
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: This jacket costs a lot of money.
+          answer:
+            text: Esta chaqueta cuesta mucho dinero.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+              - surface: cuesta
+                base: costar
+                reading: cuesta
+                item: es:word:costar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+          distractors:
+            - surface: cuestan
+              base: costar
+              reading: cuestan
+              item: es:word:costar
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I do not have coins to pay for the coffee.
+          answer:
+            text: No tengo monedas para pagar el café.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: monedas
+                base: moneda
+                reading: monedas
+                item: es:word:moneda
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: pagar
+                base: pagar
+                reading: pagar
+                item: es:word:pagar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          distractors:
+            - surface: pago
+              base: pagar
+              reading: pago
+              item: es:word:pagar
+            - surface: tiene
+              base: tener
+              reading: tiene
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How much does that table cost?
+          answer:
+            text: ¿Cuánto cuesta esa mesa?
+            tiles:
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: cuesta
+                base: costar
+                reading: cuesta
+                item: es:word:costar
+              - surface: esa
+                base: ese
+                reading: esa
+                item: es:word:ese
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The client wants to pay in dollars.
+          answer:
+            text: El cliente quiere pagar en dólares.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cliente
+                base: cliente
+                reading: cliente
+                item: es:word:cliente
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+              - surface: pagar
+                base: pagar
+                reading: pagar
+                item: es:word:pagar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: dólares
+                base: dólar
+                reading: dólares
+                item: es:word:dólar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: How much does this type of phone cost?
+          answer:
+            text: ¿Cuánto cuesta este tipo de teléfono?
+            tiles:
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: cuesta
+                base: costar
+                reading: cuesta
+                item: es:word:costar
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: tipo
+                base: tipo
+                reading: tipo
+                item: es:word:tipo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+  - key: es-en:a1:shopping:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:ciento
+      - es:word:doscientos
+      - es:word:trescientos
+      - es:word:cuatrocientos
+      - es:word:quinientos
+      - es:word:seiscientos
+      - es:word:setecientos
+      - es:word:ochocientos
+      - es:word:novecientos
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enseguida
+              match: right away
+              item: es:word:enseguida
+            - term: silencio
+              match: silence
+              item: es:word:silencio
+            - term: diario
+              match: daily
+              item: es:word:diario
+            - term: despertar
+              match: to wake (someone) up
+              item: es:word:despertar
+            - term: levantar
+              match: to lift
+              item: es:word:levantar
+  - key: es-en:a1:shopping:numbers-hundreds
+    type: grammar
+    title: 'Numbers from 100: cien, doscientos, mil'
+    status: published
+    items:
+      - es:grammar:numbers-hundreds
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “a hundred dollars”?
+          options:
+            - text: cien dólares
+            - text: ciento dólares
+            - text: un cien dólares
+            - text: cientos dólares
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “a thousand pesos”?
+          options:
+            - text: un mil pesos
+            - text: mil pesos
+            - text: miles pesos
+            - text: uno mil pesos
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “two hundred people”?
+          options:
+            - text: doscientos personas
+            - text: doscientas personas
+            - text: dos cien personas
+            - text: doscienta personas
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The table costs five hundred dollars.”?
+          options:
+            - text: La mesa cuesta cincocientos dólares.
+            - text: La mesa cuesta cincuenta dólares.
+            - text: La mesa cuesta quinientos dólares.
+            - text: La mesa cuesta quince dólares.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Cuesta ciento veinte pesos.” mean?
+          options:
+            - text: It costs 102 pesos.
+            - text: It costs 1,020 pesos.
+            - text: It costs 220 pesos.
+            - text: It costs 120 pesos.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Hay setecientos alumnos en mi escuela.” mean?
+          options:
+            - text: There are 600 students in my school.
+            - text: There are 70 students in my school.
+            - text: There are 900 students in my school.
+            - text: There are 700 students in my school.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Este carro cuesta nueve mil dólares.” mean?
+          options:
+            - text: This car costs 900 dollars.
+            - text: This car costs 19,000 dollars.
+            - text: This car costs 1,900 dollars.
+            - text: This car costs 9,000 dollars.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say 315?
+          options:
+            - text: trescientos y quince
+            - text: tres cien quince
+            - text: trescientos quince
+            - text: trescientos cincuenta
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How do you say the year 1995?
+          options:
+            - text: mil novecientos noventa y cinco
+            - text: diecinueve noventa y cinco
+            - text: mil nueve cien noventa y cinco
+            - text: un mil novecientos noventa cinco
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is 900?
+          options:
+            - text: nuevecientos
+            - text: noventa
+            - text: setecientos
+            - text: novecientos
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My grandmother is one hundred years old.
+          before: 'Mi abuela tiene '
+          after: ' años.'
+          accept:
+            - text: cien
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The table costs one hundred fifty dollars.
+          before: 'La mesa cuesta '
+          after: ' cincuenta dólares.'
+          accept:
+            - text: ciento
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The trip costs a thousand dollars.
+          before: 'El viaje cuesta '
+          after: ' dólares.'
+          accept:
+            - text: mil
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There are two hundred books here.
+          before: 'Aquí hay '
+          after: ' libros.'
+          accept:
+            - text: doscientos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There are three hundred chairs in the theater.
+          before: 'En el teatro hay '
+          after: ' sillas.'
+          accept:
+            - text: trescientas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The guitar costs four hundred pesos.
+          before: 'La guitarra cuesta '
+          after: ' pesos.'
+          accept:
+            - text: cuatrocientos
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 500, before “pesos”
+          word: quinientos
+          accept:
+            - text: quinientos
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 800, before “personas”
+          word: ochocientos
+          accept:
+            - text: ochocientas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The computer costs six hundred dollars.
+          answer:
+            text: La computadora cuesta seiscientos dólares.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: computadora
+                base: computadora
+                reading: computadora
+                item: es:word:computadora
+              - surface: cuesta
+                base: costar
+                reading: cuesta
+                item: es:word:costar
+              - surface: seiscientos
+                base: seiscientos
+                reading: seiscientos
+                item: es:word:seiscientos
+              - surface: dólares
+                base: dólar
+                reading: dólares
+                item: es:word:dólar
+          distractors:
+            - surface: seiscientas
+              base: seiscientos
+              reading: seiscientas
+              item: es:word:seiscientos
+            - surface: cuestan
+              base: costar
+              reading: cuestan
+              item: es:word:costar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I need two thousand pesos to pay the bill.
+          answer:
+            text: Necesito dos mil pesos para pagar la cuenta.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: mil
+                base: mil
+                reading: mil
+                item: es:word:mil
+              - surface: pesos
+                base: peso
+                reading: pesos
+                item: es:word:peso
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: pagar
+                base: pagar
+                reading: pagar
+                item: es:word:pagar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cuenta
+                base: cuenta
+                reading: cuenta
+                item: es:word:cuenta
+          distractors:
+            - surface: miles
+              base: mil
+              reading: miles
+              item: es:word:mil
+            - surface: pago
+              base: pagar
+              reading: pago
+              item: es:word:pagar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There are one hundred ten pages in the book.
+          answer:
+            text: Hay ciento diez páginas en el libro.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: ciento
+                base: ciento
+                reading: ciento
+                item: es:word:ciento
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: páginas
+                base: página
+                reading: páginas
+                item: es:word:página
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+          distractors:
+            - surface: cien
+              base: cien
+              reading: cien
+              item: es:word:cien
+            - surface: y
+              base: y
+              reading: y
+              item: es:word:y
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There are a thousand people at the concert.
+          answer:
+            text: Hay mil personas en el concierto.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: mil
+                base: mil
+                reading: mil
+                item: es:word:mil
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: concierto
+                base: concierto
+                reading: concierto
+                item: es:word:concierto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The bike costs two hundred fifty dollars.
+          answer:
+            text: La bicicleta cuesta doscientos cincuenta dólares.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: bicicleta
+                base: bicicleta
+                reading: bicicleta
+                item: es:word:bicicleta
+              - surface: cuesta
+                base: costar
+                reading: cuesta
+                item: es:word:costar
+              - surface: doscientos
+                base: doscientos
+                reading: doscientos
+                item: es:word:doscientos
+              - surface: cincuenta
+                base: cincuenta
+                reading: cincuenta
+                item: es:word:cincuenta
+              - surface: dólares
+                base: dólar
+                reading: dólares
+                item: es:word:dólar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:shopping:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:shopping:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How much do these T-shirts cost?”?
+          options:
+            - text: ¿Cuánto cuestan estas camisetas?
+            - text: ¿Cuánto cuesta estas camisetas?
+            - text: ¿Cuántas cuestan estas camisetas?
+            - text: ¿Cuánto costan estas camisetas?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to try the cheese.”?
+          options:
+            - text: Quiero pruebo el queso.
+            - text: Quiero probar el queso.
+            - text: Quiero preguntar el queso.
+            - text: Quiero pagar el queso.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Es una marca de muy buena calidad.” mean?
+          options:
+            - text: It is a very expensive brand.
+            - text: It is a very good brand.
+            - text: It is a very old brand.
+            - text: It is a very elegant store.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one can you use to pay?
+          options:
+            - text: una tarjeta
+            - text: una marca
+            - text: una oferta
+            - text: un cliente
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Gratuito” means that you pay…
+          options:
+            - text: a little
+            - text: a lot
+            - text: by card
+            - text: nothing
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want to pay the bill, please.
+          before: 'Quiero pagar la '
+          after: ', por favor.'
+          accept:
+            - text: cuenta
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: How much is it? (the total)
+          before: '¿Cuánto '
+          after: '?'
+          accept:
+            - text: es
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The piano costs a thousand dollars.
+          before: 'El piano cuesta '
+          after: ' dólares.'
+          accept:
+            - text: mil
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My mother always wears elegant clothes.
+          answer:
+            text: Mi madre siempre lleva ropa elegante.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: ropa
+                base: ropa
+                reading: ropa
+                item: es:word:ropa
+              - surface: elegante
+                base: elegante
+                reading: elegante
+                item: es:word:elegante
+          distractors:
+            - surface: llevan
+              base: llevar
+              reading: llevan
+              item: es:word:llevar
+            - surface: elegantes
+              base: elegante
+              reading: elegantes
+              item: es:word:elegante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is not much space in this store.
+          answer:
+            text: No hay mucho espacio en esta tienda.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: espacio
+                base: espacio
+                reading: espacio
+                item: es:word:espacio
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: por qué
+              match: why
+              item: es:word:por_qué
+            - term: porque
+              match: because
+              item: es:word:porque
+            - term: por
+              match: by
+              item: es:word:por
+            - term: para
+              match: for
+              item: es:word:para
+            - term: pues
+              match: well
+              item: es:word:pues
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: que
+              match: that
+              item: es:word:que
+            - term: encantar
+              match: to delight
+              item: es:word:encantar
+            - term: motivo
+              match: reason
+              item: es:word:motivo
+            - term: interés
+              match: interest
+              item: es:word:interés
+            - term: ayuda
+              match: help
+              item: es:word:ayuda
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ayudar
+              match: to help
+              item: es:word:ayudar
+            - term: gracia
+              match: charm
+              item: es:word:gracia
+            - term: objeto
+              match: object
+              item: es:word:objeto
+            - term: correcto
+              match: correct
+              item: es:word:correcto
+            - term: falso
+              match: 'false'
+              item: es:word:falso
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: excelente
+              match: excellent
+              item: es:word:excelente
+            - term: perfecto
+              match: perfect
+              item: es:word:perfecto
+            - term: increíble
+              match: incredible
+              item: es:word:increíble
+            - term: exacto
+              match: exact
+              item: es:word:exacto
+            - term: error
+              match: mistake
+              item: es:word:error

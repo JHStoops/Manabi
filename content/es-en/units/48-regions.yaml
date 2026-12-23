@@ -1,0 +1,1452 @@
+# A1 unit 48. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:regions
+section: es-en:a1-4
+title: Regions and borders
+status: published
+lessons:
+  - key: es-en:a1:regions:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:región
+      - es:word:provincia
+      - es:word:territorio
+      - es:word:capital
+      - es:word:pueblo
+      - es:word:habitante
+      - es:word:campo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: edificio
+              match: building
+              item: es:word:edificio
+            - term: biblioteca
+              match: library
+              item: es:word:biblioteca
+            - term: iglesia
+              match: church
+              item: es:word:iglesia
+            - term: librería
+              match: bookstore
+              item: es:word:librería
+            - term: cafetería
+              match: café
+              item: es:word:cafetería
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: metropolitano
+              match: metropolitan
+              item: es:word:metropolitano
+            - term: peatonal
+              match: pedestrian
+              item: es:word:peatonal
+            - term: público
+              match: public
+              item: es:word:público
+            - term: tercero
+              match: third
+              item: es:word:tercero
+            - term: transporte
+              match: transport
+              item: es:word:transporte
+  - key: es-en:a1:regions:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:nacional
+      - es:word:internacional
+      - es:word:nacionalidad
+      - es:word:extranjero
+      - es:word:inmigrante
+      - es:word:árabe
+      - es:word:marroquí
+      - es:word:límite
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bar
+              match: bar
+              item: es:word:bar
+            - term: tráfico
+              match: traffic
+              item: es:word:tráfico
+            - term: zona
+              match: area
+              item: es:word:zona
+            - term: barrio
+              match: neighborhood
+              item: es:word:barrio
+            - term: población
+              match: population
+              item: es:word:población
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: balcón
+              match: balcony
+              item: es:word:balcón
+            - term: terraza
+              match: terrace
+              item: es:word:terraza
+            - term: edificio
+              match: building
+              item: es:word:edificio
+            - term: biblioteca
+              match: library
+              item: es:word:biblioteca
+            - term: iglesia
+              match: church
+              item: es:word:iglesia
+  - key: es-en:a1:regions:article-with-countries
+    type: grammar
+    title: 'México, el Perú: countries with and without el'
+    status: published
+    items:
+      - es:grammar:article-with-countries
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I live in Mexico.”?
+          options:
+            - text: Vivo en México.
+            - text: Vivo en el México.
+            - text: Vivo en la México.
+            - text: Vivo a México.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She is from El Salvador.”?
+          options:
+            - text: Es de El Salvador.
+            - text: Es del Salvador.
+            - text: Es de Salvador.
+            - text: Es de la El Salvador.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Colombia is a beautiful country.”?
+          options:
+            - text: La Colombia es un país hermoso.
+            - text: El Colombia es un país hermoso.
+            - text: Colombia es una país hermosa.
+            - text: Colombia es un país hermoso.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He is from the United States.”?
+          options:
+            - text: Es de los Estados Unidos.
+            - text: Es del Estados Unidos.
+            - text: Es de las Estados Unidos.
+            - text: Es de la Estados Unidos.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi familia es del Perú.” mean?
+          options:
+            - text: My family is going to Peru.
+            - text: My family is in Peru.
+            - text: My family likes Peru.
+            - text: My family is from Peru.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Es un libro sobre el México antiguo.” mean?
+          options:
+            - text: It is an old book about Mexico.
+            - text: It is a book about ancient Mexico.
+            - text: It is an old book from Mexico.
+            - text: It is a book by an old Mexican man.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which country name can also have an article?
+          options:
+            - text: Chile
+            - text: Cuba
+            - text: Venezuela
+            - text: Argentina
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is special about the name “El Salvador”?
+          options:
+            - text: “El” joins with “de”.
+            - text: It has no article.
+            - text: “El” is part of the name.
+            - text: It can also be “La Salvador”.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“Vivo en Perú” and “Vivo en el Perú”: what is the difference?'
+          options:
+            - text: There is none.
+            - text: Only the first is right.
+            - text: Only the second is right.
+            - text: The second is about a city.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Viven en ___ Estados Unidos.” Which word is missing?
+          options:
+            - text: los
+            - text: el
+            - text: la
+            - text: las
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My cousins live in Chile.
+          before: 'Mis primos viven '
+          after: ' Chile.'
+          accept:
+            - text: en
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He travels to the United States every year.
+          before: 'Viaja a '
+          after: ' Estados Unidos todos los años.'
+          accept:
+            - text: los
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We are going to El Salvador.
+          before: 'Vamos a '
+          after: ' Salvador.'
+          accept:
+            - text: El
+            - text: el
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Spain has many regions.
+          before: ''
+          after: ' tiene muchas regiones.'
+          accept:
+            - text: España
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Lima is the capital of Peru. (with the article)
+          before: 'Lima es la capital '
+          after: ' Perú.'
+          accept:
+            - text: del
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I like modern Mexico.
+          before: 'Me gusta '
+          after: ' México moderno.'
+          accept:
+            - text: el
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Brazil is a huge country.
+          answer:
+            text: Brasil es un país enorme.
+            tiles:
+              - surface: Brasil
+                base: Brasil
+                reading: Brasil
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: enorme
+                base: enorme
+                reading: enorme
+                item: es:word:enorme
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Argentina has very pretty regions. (with the article)
+          answer:
+            text: La Argentina tiene regiones muy bonitas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: Argentina
+                base: Argentina
+                reading: Argentina
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: regiones
+                base: región
+                reading: regiones
+                item: es:word:región
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bonitas
+                base: bonito
+                reading: bonitas
+                item: es:word:bonito
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: bonitos
+              base: bonito
+              reading: bonitos
+              item: es:word:bonito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Many people travel from Cuba to Mexico.
+          answer:
+            text: Mucha gente viaja de Cuba a México.
+            tiles:
+              - surface: mucha
+                base: mucho
+                reading: mucha
+                item: es:word:mucho
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: viaja
+                base: viajar
+                reading: viaja
+                item: es:word:viajar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Cuba
+                base: Cuba
+                reading: Cuba
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: México
+                base: México
+                reading: México
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My grandparents are from Guatemala.
+          answer:
+            text: Mis abuelos son de Guatemala.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: abuelos
+                base: abuelo
+                reading: abuelos
+                item: es:word:abuelo
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Guatemala
+                base: Guatemala
+                reading: Guatemala
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I want to visit Bolivia this summer.
+          answer:
+            text: Quiero visitar Bolivia este verano.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: visitar
+                base: visitar
+                reading: visitar
+                item: es:word:visitar
+              - surface: Bolivia
+                base: Bolivia
+                reading: Bolivia
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: verano
+                base: verano
+                reading: verano
+                item: es:word:verano
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: visito
+              base: visitar
+              reading: visito
+              item: es:word:visitar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Quito is the capital of Ecuador.
+          answer:
+            text: Quito es la capital del Ecuador.
+            tiles:
+              - surface: Quito
+                base: Quito
+                reading: Quito
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: capital
+                base: capital
+                reading: capital
+                item: es:word:capital
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: Ecuador
+                base: Ecuador
+                reading: Ecuador
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 1
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Is Santiago the capital of Chile?
+          answer:
+            text: ¿Santiago es la capital de Chile?
+            tiles:
+              - surface: Santiago
+                base: Santiago
+                reading: Santiago
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: capital
+                base: capital
+                reading: capital
+                item: es:word:capital
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Chile
+                base: Chile
+                reading: Chile
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 1
+              - 0
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 0
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Her family lives in the United States.
+          answer:
+            text: Su familia vive en los Estados Unidos.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: familia
+                base: familia
+                reading: familia
+                item: es:word:familia
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: Estados
+                base: Estados
+                reading: Estados
+              - surface: Unidos
+                base: Unidos
+                reading: Unidos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+  - key: es-en:a1:regions:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:europeo
+      - es:word:holandés
+      - es:word:sueco
+      - es:word:belga
+      - es:word:griego
+      - es:word:ecuatoriano
+      - es:word:americano
+      - es:word:latinoamericano
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: torre
+              match: tower
+              item: es:word:torre
+            - term: estatua
+              match: statue
+              item: es:word:estatua
+            - term: monumento
+              match: monument
+              item: es:word:monumento
+            - term: cola
+              match: line
+              item: es:word:cola
+            - term: urbano
+              match: urban
+              item: es:word:urbano
+  - key: es-en:a1:regions:para-por-basic
+    type: grammar
+    title: 'Para and por: first uses'
+    status: published
+    items:
+      - es:grammar:para-por-basic
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This gift is for you. (to a friend)”?
+          options:
+            - text: Este regalo es por ti.
+            - text: Este regalo es para tú.
+            - text: Este regalo es para te.
+            - text: Este regalo es para ti.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I work in the morning.”?
+          options:
+            - text: Trabajo para la mañana.
+            - text: Trabajo por la mañana.
+            - text: Trabajo por el mañana.
+            - text: Trabajo de la mañana.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We are walking through the countryside.”?
+          options:
+            - text: Caminamos por el campo.
+            - text: Caminamos para el campo.
+            - text: Caminamos del campo.
+            - text: Caminamos sin el campo.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Thank you for your help. (polite)”?
+          options:
+            - text: Gracias para su ayuda.
+            - text: Gracias a su ayuda.
+            - text: Gracias por usted ayuda.
+            - text: Gracias por su ayuda.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El tren para la capital sale a las diez.” mean?
+          options:
+            - text: The train to the capital arrives at ten.
+            - text: The train from the capital leaves at ten.
+            - text: Ten trains leave for the capital.
+            - text: The train to the capital leaves at ten.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Viajo por trabajo.” mean?
+          options:
+            - text: I travel to look for work.
+            - text: I travel because of work.
+            - text: I do not travel because I work.
+            - text: I like my work because I travel.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Es una carta ___ mi madre.” She is going to read it. Which word is
+            missing?
+          options:
+            - text: por
+            - text: para
+            - text: en
+            - text: con
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Pago diez dólares ___ la camiseta.” Which word is missing?
+          options:
+            - text: para
+            - text: en
+            - text: con
+            - text: por
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word shows the person who gets something?
+          options:
+            - text: por
+            - text: de
+            - text: para
+            - text: en
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Cuál es el precio ___ persona?” Which word is missing?
+          options:
+            - text: para
+            - text: por
+            - text: en
+            - text: a
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We never go out at night.
+          before: 'Nunca salimos '
+          after: ' la noche.'
+          accept:
+            - text: por
+            - text: en
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The coffee is for my husband.
+          before: 'El café es '
+          after: ' mi marido.'
+          accept:
+            - text: para
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I study in order to learn.
+          before: 'Estudio '
+          after: ' aprender.'
+          accept:
+            - text: para
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The bus passes through the town.
+          before: 'El autobús pasa '
+          after: ' el pueblo.'
+          accept:
+            - text: por
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have a question for the teacher.
+          before: 'Tengo una pregunta '
+          after: ' el profesor.'
+          accept:
+            - text: para
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Thank you for the flowers.
+          before: 'Gracias '
+          after: ' las flores.'
+          accept:
+            - text: por
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I need the book by Monday.
+          before: 'Necesito el libro '
+          after: ' el lunes.'
+          accept:
+            - text: para
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a letter for you. (polite)
+          answer:
+            text: Hay una carta para usted.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: carta
+                base: carta
+                reading: carta
+                item: es:word:carta
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Thank you for the invitation.
+          answer:
+            text: Gracias por la invitación.
+            tiles:
+              - surface: gracias
+                base: gracias
+                reading: gracias
+                item: es:word:gracias
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: invitación
+                base: invitación
+                reading: invitación
+                item: es:word:invitación
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I like to walk along the beach.
+          answer:
+            text: Me gusta caminar por la playa.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: caminar
+                base: caminar
+                reading: caminar
+                item: es:word:caminar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: camino
+              base: camino
+              reading: camino
+              item: es:word:camino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: These flowers are for my grandmother.
+          answer:
+            text: Estas flores son para mi abuela.
+            tiles:
+              - surface: estas
+                base: este
+                reading: estas
+                item: es:word:este
+              - surface: flores
+                base: flor
+                reading: flores
+                item: es:word:flor
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I do not drink coffee in the afternoon.
+          answer:
+            text: No tomo café por la tarde.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tomo
+                base: tomar
+                reading: tomo
+                item: es:word:tomar
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They are traveling through Europe by train.
+          answer:
+            text: Viajan por Europa en tren.
+            tiles:
+              - surface: viajan
+                base: viajar
+                reading: viajan
+                item: es:word:viajar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: Europa
+                base: Europa
+                reading: Europa
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What time does the bus to Cusco leave?
+          answer:
+            text: ¿A qué hora sale el autobús para Cusco?
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: sale
+                base: salir
+                reading: sale
+                item: es:word:salir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: Cusco
+                base: Cusco
+                reading: Cusco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:regions:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:regions:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The capital of the province is small.”?
+          options:
+            - text: El capital de la provincia es pequeño.
+            - text: La capital de la provincia es pequeña.
+            - text: La capital del provincia es pequeña.
+            - text: La capital de la provincia es pequeño.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I always walk through the town.”?
+          options:
+            - text: Siempre camino para el pueblo.
+            - text: Siempre camino por la pueblo.
+            - text: Siempre camino por el pueblo.
+            - text: Siempre camina por el pueblo.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “El pueblo tiene pocos habitantes.” mean?
+          options:
+            - text: The town has many inhabitants.
+            - text: The town has few inhabitants.
+            - text: The region has few towns.
+            - text: The inhabitants like the town.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is a nationality?
+          options:
+            - text: sueco
+            - text: campo
+            - text: límite
+            - text: pueblo
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: A man from the Netherlands is…
+          options:
+            - text: belga
+            - text: holandés
+            - text: griego
+            - text: sueco
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is an international airport.
+          before: 'Es un aeropuerto '
+          after: .
+          accept:
+            - text: internacional
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She is Greek.
+          before: 'Ella es '
+          after: .
+          accept:
+            - text: griega
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This ticket is for Elena.
+          before: 'Este boleto es '
+          after: ' Elena.'
+          accept:
+            - text: para
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like life in the countryside.
+          answer:
+            text: Me gusta la vida en el campo.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: vida
+                base: vida
+                reading: vida
+                item: es:word:vida
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: campo
+                base: campo
+                reading: campo
+                item: es:word:campo
+          distractors:
+            - surface: gusto
+              base: gusto
+              reading: gusto
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There are many foreign students in the capital.
+          answer:
+            text: Hay muchos estudiantes extranjeros en la capital.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: muchos
+                base: mucho
+                reading: muchos
+                item: es:word:mucho
+              - surface: estudiantes
+                base: estudiante
+                reading: estudiantes
+                item: es:word:estudiante
+              - surface: extranjeros
+                base: extranjero
+                reading: extranjeros
+                item: es:word:extranjero
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: capital
+                base: capital
+                reading: capital
+                item: es:word:capital
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alojamiento
+              match: accommodation
+              item: es:word:alojamiento
+            - term: albergue
+              match: hostel
+              item: es:word:albergue
+            - term: casa rural
+              match: holiday cottage
+              item: es:word:casa_rural
+            - term: pensión
+              match: guesthouse
+              item: es:word:pensión
+            - term: alquilar
+              match: to rent
+              item: es:word:alquilar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alquiler
+              match: rent
+              item: es:word:alquiler
+            - term: salón
+              match: lounge
+              item: es:word:salón
+            - term: residencia
+              match: residence
+              item: es:word:residencia
+            - term: acá
+              match: here
+              item: es:word:acá
+            - term: bello
+              match: beautiful
+              item: es:word:bello
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recomendable
+              match: worth recommending
+              item: es:word:recomendable
+            - term: recomendar
+              match: to recommend
+              item: es:word:recomendar
+            - term: situar
+              match: to place
+              item: es:word:situar
+            - term: situación
+              match: situation
+              item: es:word:situación
+            - term: agencia
+              match: agency
+              item: es:word:agencia
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: calefacción
+              match: heating
+              item: es:word:calefacción
+            - term: agradable
+              match: pleasant
+              item: es:word:agradable
+            - term: completo
+              match: full
+              item: es:word:completo
+            - term: incluso
+              match: even
+              item: es:word:incluso
+            - term: además
+              match: besides
+              item: es:word:además
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vista
+              match: view
+              item: es:word:vista
+            - term: galería
+              match: gallery
+              item: es:word:galería
+            - term: bodega
+              match: winery
+              item: es:word:bodega
+            - term: excursión
+              match: excursion
+              item: es:word:excursión
+            - term: paseo
+              match: walk
+              item: es:word:paseo

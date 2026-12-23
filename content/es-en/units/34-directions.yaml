@@ -1,0 +1,1548 @@
+# A1 unit 34. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:directions
+section: es-en:a1-3
+title: How do I get there?
+status: published
+lessons:
+  - key: es-en:a1:directions:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:dirección
+      - es:word:camino
+      - es:word:lugar
+      - es:word:sitio
+      - es:word:seguir
+      - es:word:cruzar
+      - es:word:parar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: por qué
+              match: why
+              item: es:word:por_qué
+            - term: porque
+              match: because
+              item: es:word:porque
+            - term: por
+              match: by
+              item: es:word:por
+            - term: para
+              match: for
+              item: es:word:para
+            - term: pues
+              match: well
+              item: es:word:pues
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: excelente
+              match: excellent
+              item: es:word:excelente
+            - term: perfecto
+              match: perfect
+              item: es:word:perfecto
+            - term: increíble
+              match: incredible
+              item: es:word:increíble
+            - term: exacto
+              match: exact
+              item: es:word:exacto
+            - term: error
+              match: mistake
+              item: es:word:error
+  - key: es-en:a1:directions:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:hacia
+      - es:word:hasta
+      - es:word:desde
+      - es:word:izquierda
+      - es:word:derecha
+      - es:word:derecho
+      - es:word:abajo
+      - es:word:alrededor
+      - es:word:junto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: que
+              match: that
+              item: es:word:que
+            - term: encantar
+              match: to delight
+              item: es:word:encantar
+            - term: motivo
+              match: reason
+              item: es:word:motivo
+            - term: interés
+              match: interest
+              item: es:word:interés
+            - term: ayuda
+              match: help
+              item: es:word:ayuda
+  - key: es-en:a1:directions:desde-hasta
+    type: grammar
+    title: 'Desde aquí hasta allí: from and to'
+    status: published
+    items:
+      - es:grammar:desde-hasta
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I walk from my house to the park.”?
+          options:
+            - text: Camino hasta mi casa desde el parque.
+            - text: Camino desde mi casa hasta el parque.
+            - text: Camino de mi casa en el parque.
+            - text: Camino desde mi casa y el parque.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We work until six.”?
+          options:
+            - text: Trabajamos desde las seis.
+            - text: Trabajamos a las seis.
+            - text: Trabajamos hasta las seis.
+            - text: Trabajamos hacia seis.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The museum is open from Tuesday to Sunday.”?
+          options:
+            - text: El museo está abierto de martes a domingo.
+            - text: El museo está abierto en martes a domingo.
+            - text: El museo está abierto de martes en domingo.
+            - text: El museo está abierto hasta martes desde domingo.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You have to go on as far as the corner. (to a
+            friend)”?
+          options:
+            - text: Tienes que seguir hasta la esquina.
+            - text: Tienes que seguir desde la esquina.
+            - text: Tienes que seguir en la esquina.
+            - text: Tienes que sigues hasta la esquina.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Desde aquí vemos las montañas.” mean?
+          options:
+            - text: We are going to the mountains from here.
+            - text: From here we can see the mountains.
+            - text: The mountains are far from here.
+            - text: There are no mountains here.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Hasta mañana, señor.” mean?
+          options:
+            - text: See you tomorrow, sir.
+            - text: Until later, sir.
+            - text: Good morning, sir.
+            - text: It is tomorrow, sir.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mi hermana duerme hasta las diez los domingos.” mean?
+          options:
+            - text: My sister goes to bed at ten on Sundays.
+            - text: My sister sleeps ten hours on Sundays.
+            - text: My sister sleeps until ten on Sundays.
+            - text: My sister sleeps from ten on Sundays.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Estudio desde las tres ___ las cinco.” Which word is missing?
+          options:
+            - text: en
+            - text: y
+            - text: hasta
+            - text: desde
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Trabajo ___ lunes a viernes.” Which word is missing?
+          options:
+            - text: de
+            - text: desde
+            - text: en
+            - text: hasta
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one says when something ends?
+          options:
+            - text: desde las nueve
+            - text: a las nueve menos diez
+            - text: hasta las nueve
+            - text: antes de las nueve
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am going to wait until Friday.
+          before: 'Voy a esperar '
+          after: ' el viernes.'
+          accept:
+            - text: hasta
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The class is from eight to ten.
+          before: 'La clase es '
+          after: ' ocho a diez.'
+          accept:
+            - text: de
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: From this street you can see the hospital. (to a friend)
+          before: ''
+          after: ' esta calle puedes ver el hospital.'
+          accept:
+            - text: Desde
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They run from the bank to the plaza.
+          before: 'Corren desde el banco '
+          after: ' la plaza.'
+          accept:
+            - text: hasta
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The restaurant is open from Monday to Saturday.
+          before: 'El restaurante está abierto de lunes '
+          after: ' sábado.'
+          accept:
+            - text: a
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am going to be at home until four.
+          before: 'Voy a estar en casa '
+          after: ' las cuatro.'
+          accept:
+            - text: hasta
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We are going to walk from here to the beach.
+          answer:
+            text: Vamos a caminar desde aquí hasta la playa.
+            tiles:
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: caminar
+                base: caminar
+                reading: caminar
+                item: es:word:caminar
+              - surface: desde
+                base: desde
+                reading: desde
+                item: es:word:desde
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: entre
+              base: entre
+              reading: entre
+              item: es:word:entre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My son plays from four to six.
+          answer:
+            text: Mi hijo juega desde las cuatro hasta las seis.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: juega
+                base: jugar
+                reading: juega
+                item: es:word:jugar
+              - surface: desde
+                base: desde
+                reading: desde
+                item: es:word:desde
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: juego
+              base: juego
+              reading: juego
+              item: es:word:juego
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I have to work until eight today.
+          answer:
+            text: Hoy tengo que trabajar hasta las ocho.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+          distractors:
+            - surface: desde
+              base: desde
+              reading: desde
+              item: es:word:desde
+            - surface: trabajo
+              base: trabajo
+              reading: trabajo
+              item: es:word:trabajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The bus goes as far as the center of the city.
+          answer:
+            text: El autobús llega hasta el centro de la ciudad.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+              - surface: llega
+                base: llegar
+                reading: llega
+                item: es:word:llegar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: centro
+                base: centro
+                reading: centro
+                item: es:word:centro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+          distractors:
+            - surface: desde
+              base: desde
+              reading: desde
+              item: es:word:desde
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You have to cross the street and go on as far as the park. (to a friend)
+          answer:
+            text: Tienes que cruzar la calle y seguir hasta el parque.
+            tiles:
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: cruzar
+                base: cruzar
+                reading: cruzar
+                item: es:word:cruzar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: seguir
+                base: seguir
+                reading: seguir
+                item: es:word:seguir
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I read from ten to eleven.
+          answer:
+            text: Leo desde las diez hasta las once.
+            tiles:
+              - surface: leo
+                base: leer
+                reading: leo
+                item: es:word:leer
+              - surface: desde
+                base: desde
+                reading: desde
+                item: es:word:desde
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: once
+                base: once
+                reading: once
+                item: es:word:once
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We are on vacation until September.
+          answer:
+            text: Estamos de vacaciones hasta septiembre.
+            tiles:
+              - surface: estamos
+                base: estar
+                reading: estamos
+                item: es:word:estar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: vacaciones
+                base: vacaciones
+                reading: vacaciones
+                item: es:word:vacaciones
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: septiembre
+                base: septiembre
+                reading: septiembre
+                item: es:word:septiembre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:a1:directions:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:kilómetro
+      - es:word:norte
+      - es:word:sur
+      - es:word:oeste
+      - es:word:estación
+      - es:word:parada
+      - es:word:carretera
+      - es:word:avenida
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ayudar
+              match: to help
+              item: es:word:ayudar
+            - term: gracia
+              match: charm
+              item: es:word:gracia
+            - term: objeto
+              match: object
+              item: es:word:objeto
+            - term: correcto
+              match: correct
+              item: es:word:correcto
+            - term: falso
+              match: 'false'
+              item: es:word:falso
+  - key: es-en:a1:directions:location-phrases
+    type: grammar
+    title: 'Near, far, next to: cerca de, junto a'
+    status: published
+    items:
+      - es:grammar:location-phrases
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The station is near the park.”?
+          options:
+            - text: La estación está cerca el parque.
+            - text: La estación es cerca al parque.
+            - text: La estación está cerca del parque.
+            - text: La estación está lejos del parque.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The bank is across from the museum.”?
+          options:
+            - text: El banco está frente el museo.
+            - text: El banco está junto al museo.
+            - text: El banco es frente del museo.
+            - text: El banco está frente al museo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My house is next to the school.”?
+          options:
+            - text: Mi casa está junta de la escuela.
+            - text: Mi casa está junto la escuela.
+            - text: Mi casa está entre la escuela.
+            - text: Mi casa está junto a la escuela.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The bus stop is far from here.”?
+          options:
+            - text: La parada está lejos aquí.
+            - text: La parada está lejos de aquí.
+            - text: La parada está lejos a aquí.
+            - text: La parada está cerca de aquí.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El gimnasio está frente a mi casa.” mean?
+          options:
+            - text: The gym is across from my house.
+            - text: The gym is far from my house.
+            - text: There is a gym in my house.
+            - text: My house is around the gym.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El hospital está entre el banco y la estación.” mean?
+          options:
+            - text: The hospital is between the bank and the station.
+            - text: The hospital and the bank are at the station.
+            - text: The hospital is near the bank, but far from the station.
+            - text: The bank is between the hospital and the station.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Caminamos alrededor del parque.” mean?
+          options:
+            - text: We walk toward the park.
+            - text: We walk far from the park.
+            - text: We walk around the park.
+            - text: We walk next to the park.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El restaurante está al lado ___ cine.” Which word is missing?
+          options:
+            - text: al
+            - text: del
+            - text: de
+            - text: el
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El museo está ___ la izquierda.” Which word is missing?
+          options:
+            - text: de
+            - text: con
+            - text: hasta
+            - text: a
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one has no “de” and no “a” after it?
+          options:
+            - text: cerca
+            - text: lejos
+            - text: alrededor
+            - text: entre
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The hospital is near the avenue.
+          before: 'El hospital está '
+          after: ' de la avenida.'
+          accept:
+            - text: cerca
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The market is far from the center.
+          before: 'El mercado está '
+          after: ' del centro.'
+          accept:
+            - text: lejos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My office is across from the station.
+          before: 'Mi oficina está '
+          after: ' a la estación.'
+          accept:
+            - text: frente
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Ana's store is next to the hospital.
+          before: 'La tienda de Ana está junto '
+          after: ' hospital.'
+          accept:
+            - text: al
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The street is between the park and the museum.
+          before: 'La calle está '
+          after: ' el parque y el museo.'
+          accept:
+            - text: entre
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The museum is on the left.
+          before: 'El museo está a la '
+          after: .
+          accept:
+            - text: izquierda
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There are chairs around the table.
+          before: 'Hay sillas '
+          after: ' de la mesa.'
+          accept:
+            - text: alrededor
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a stop near my house.
+          answer:
+            text: Hay una parada cerca de mi casa.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: parada
+                base: parada
+                reading: parada
+                item: es:word:parada
+              - surface: cerca de
+                base: cerca de
+                reading: cerca de
+                item: es:word:cerca_de
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The supermarket is on the right, next to the station.
+          answer:
+            text: El supermercado está a la derecha, al lado de la estación.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: supermercado
+                base: supermercado
+                reading: supermercado
+                item: es:word:supermercado
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: derecha
+                base: derecha
+                reading: derecha
+                item: es:word:derecha
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: lado
+                base: lado
+                reading: lado
+                item: es:word:lado
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: estación
+                base: estación
+                reading: estación
+                item: es:word:estación
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 8
+              - 4
+              - 10
+              - 3
+              - 9
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you live far from here? (to a friend)
+          answer:
+            text: ¿Vives lejos de aquí?
+            tiles:
+              - surface: vives
+                base: vivir
+                reading: vives
+                item: es:word:vivir
+              - surface: lejos
+                base: lejos
+                reading: lejos
+                item: es:word:lejos
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The restaurant is across from the plaza.
+          answer:
+            text: El restaurante está frente a la plaza.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: restaurante
+                base: restaurante
+                reading: restaurante
+                item: es:word:restaurante
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: frente
+                base: frente
+                reading: frente
+                item: es:word:frente
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: plaza
+                base: plaza
+                reading: plaza
+                item: es:word:plaza
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: The museum is ten kilometers from the city.
+          answer:
+            text: El museo está a diez kilómetros de la ciudad.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: kilómetros
+                base: kilómetro
+                reading: kilómetros
+                item: es:word:kilómetro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a gym next to the school.
+          answer:
+            text: Hay un gimnasio junto a la escuela.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: gimnasio
+                base: gimnasio
+                reading: gimnasio
+                item: es:word:gimnasio
+              - surface: junto
+                base: junto
+                reading: junto
+                item: es:word:junto
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My favorite place is near the beach.
+          answer:
+            text: Mi lugar favorito está cerca de la playa.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: lugar
+                base: lugar
+                reading: lugar
+                item: es:word:lugar
+              - surface: favorito
+                base: favorito
+                reading: favorito
+                item: es:word:favorito
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: cerca de
+                base: cerca de
+                reading: cerca de
+                item: es:word:cerca_de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I am at the corner, near the bank.
+          answer:
+            text: Estoy en la esquina, cerca del banco.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: esquina
+                base: esquina
+                reading: esquina
+                item: es:word:esquina
+              - surface: cerca
+                base: cerca
+                reading: cerca
+                item: es:word:cerca
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: banco
+                base: banco
+                reading: banco
+                item: es:word:banco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:directions:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:directions:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We have to go on to the station.”?
+          options:
+            - text: Tenemos que seguir hasta la estación.
+            - text: Tenemos que seguir desde la estación.
+            - text: Tenemos que seguimos hasta la estación.
+            - text: Tenemos seguir hasta la estación.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My brother lives in the north of the country.”?
+          options:
+            - text: Mi hermano vive en el sur del país.
+            - text: Mi hermano vive en el norte del país.
+            - text: Mi hermano vive en la norte del país.
+            - text: Mi hermano vive a norte del país.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “El autobús para en esta avenida.” mean?
+          options:
+            - text: The bus is for this avenue.
+            - text: The bus crosses this avenue.
+            - text: There are no buses on this avenue.
+            - text: The bus stops on this avenue.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “El norte” is the opposite of…
+          options:
+            - text: el oeste
+            - text: el camino
+            - text: el sur
+            - text: el lugar
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Where do you take a train?
+          options:
+            - text: en la carretera
+            - text: en la avenida
+            - text: en el camino
+            - text: en la estación
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What is your address? (to a friend)
+          before: '¿Cuál es tu '
+          after: '?'
+          accept:
+            - text: dirección
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Is your house near here? (to a friend)
+          before: '¿Tu casa está '
+          after: ' de aquí?'
+          accept:
+            - text: cerca
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I run from the park to my house.
+          before: 'Corro desde el parque '
+          after: ' mi casa.'
+          accept:
+            - text: hasta
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You have to cross this avenue. (people in general)
+          answer:
+            text: Hay que cruzar esta avenida.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: cruzar
+                base: cruzar
+                reading: cruzar
+                item: es:word:cruzar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: avenida
+                base: avenida
+                reading: avenida
+                item: es:word:avenida
+          distractors:
+            - surface: cruza
+              base: cruzar
+              reading: cruza
+              item: es:word:cruzar
+            - surface: este
+              base: este
+              reading: este
+              item: es:word:este
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a perfect place to rest.
+          answer:
+            text: Es un lugar perfecto para descansar.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: lugar
+                base: lugar
+                reading: lugar
+                item: es:word:lugar
+              - surface: perfecto
+                base: perfecto
+                reading: perfecto
+                item: es:word:perfecto
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: descansar
+                base: descansar
+                reading: descansar
+                item: es:word:descansar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: uniforme
+              match: uniform
+              item: es:word:uniforme
+            - term: zapatilla
+              match: sneaker
+              item: es:word:zapatilla
+            - term: bolsillo
+              match: pocket
+              item: es:word:bolsillo
+            - term: oro
+              match: gold
+              item: es:word:oro
+            - term: cristal
+              match: glass
+              item: es:word:cristal
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cadena
+              match: chain
+              item: es:word:cadena
+            - term: quitar
+              match: to take off
+              item: es:word:quitar
+            - term: cambiar
+              match: to change
+              item: es:word:cambiar
+            - term: cambio
+              match: change
+              item: es:word:cambio
+            - term: material
+              match: material
+              item: es:word:material
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estilo
+              match: style
+              item: es:word:estilo
+            - term: clásico
+              match: classic
+              item: es:word:clásico
+            - term: manera
+              match: way
+              item: es:word:manera
+            - term: corto
+              match: short
+              item: es:word:corto
+            - term: largo
+              match: long
+              item: es:word:largo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ancho
+              match: wide
+              item: es:word:ancho
+            - term: estrecho
+              match: narrow
+              item: es:word:estrecho
+            - term: lindo
+              match: cute
+              item: es:word:lindo
+            - term: original
+              match: original
+              item: es:word:original
+            - term: diseño
+              match: design
+              item: es:word:diseño
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gran
+              match: great
+              item: es:word:gran
+            - term: aceite
+              match: oil
+              item: es:word:aceite
+            - term: harina
+              match: flour
+              item: es:word:harina
+            - term: papa
+              match: potato
+              item: es:word:papa
+            - term: ajo
+              match: garlic
+              item: es:word:ajo

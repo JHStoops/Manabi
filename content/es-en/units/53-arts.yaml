@@ -1,0 +1,1310 @@
+# A1 unit 53. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:arts
+section: es-en:a1-4
+title: Art and shows
+status: published
+lessons:
+  - key: es-en:a1:arts:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:artista
+      - es:word:espectáculo
+      - es:word:exposición
+      - es:word:pintar
+      - es:word:pintor
+      - es:word:pianista
+      - es:word:musical
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: región
+              match: region
+              item: es:word:región
+            - term: provincia
+              match: province
+              item: es:word:provincia
+            - term: territorio
+              match: territory
+              item: es:word:territorio
+            - term: capital
+              match: capital city
+              item: es:word:capital
+            - term: pueblo
+              match: town
+              item: es:word:pueblo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: europeo
+              match: European
+              item: es:word:europeo
+            - term: holandés
+              match: Dutch
+              item: es:word:holandés
+            - term: sueco
+              match: Swedish
+              item: es:word:sueco
+            - term: belga
+              match: Belgian
+              item: es:word:belga
+            - term: griego
+              match: Greek
+              item: es:word:griego
+  - key: es-en:a1:arts:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:batería
+      - es:word:disco
+      - es:word:colección
+      - es:word:obra
+      - es:word:premio
+      - es:word:título
+      - es:word:personaje
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: habitante
+              match: inhabitant
+              item: es:word:habitante
+            - term: campo
+              match: countryside
+              item: es:word:campo
+            - term: nacional
+              match: national
+              item: es:word:nacional
+            - term: internacional
+              match: international
+              item: es:word:internacional
+            - term: nacionalidad
+              match: nationality
+              item: es:word:nacionalidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ecuatoriano
+              match: Ecuadorian
+              item: es:word:ecuatoriano
+            - term: americano
+              match: American
+              item: es:word:americano
+            - term: latinoamericano
+              match: Latin American
+              item: es:word:latinoamericano
+            - term: región
+              match: region
+              item: es:word:región
+            - term: provincia
+              match: province
+              item: es:word:provincia
+  - key: es-en:a1:arts:mente-adverbs
+    type: grammar
+    title: 'Rápidamente: adverbs in -mente'
+    status: published
+    items:
+      - es:grammar:mente-adverbs
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I usually paint in the morning.”?
+          options:
+            - text: Normalamente pinto por la mañana.
+            - text: Normalmente pinto por la mañana.
+            - text: Normal pinto por la mañana.
+            - text: Normalmente pinta por la mañana.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He answers quickly.”?
+          options:
+            - text: Contesta rápidomente.
+            - text: Contesta rápidasmente.
+            - text: Contesta rápidamento.
+            - text: Contesta rápidamente.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is an especially difficult play.”?
+          options:
+            - text: Es una obra especial difícil.
+            - text: Es una obra especialamente difícil.
+            - text: Es una obra especialmente difícil.
+            - text: Es una obra especialmente difíciles.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Trabajamos tranquilamente en casa.” mean?
+          options:
+            - text: We work to have a quiet house.
+            - text: We never work at home.
+            - text: We work calmly at home.
+            - text: We work in a very big house.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Finalmente llega el artista.” mean?
+          options:
+            - text: The artist arrives first.
+            - text: The artist finally arrives.
+            - text: The last artist is leaving.
+            - text: The artist always arrives late.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Voy frecuentemente al teatro.” mean?
+          options:
+            - text: I almost never go to the theater.
+            - text: I go to the theater often.
+            - text: I am going to the theater now.
+            - text: I go to the theater with friends.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one comes from “tranquilo”?
+          options:
+            - text: tranquilomente
+            - text: tranquilmente
+            - text: tranquilosmente
+            - text: tranquilamente
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one comes from “fácil”?
+          options:
+            - text: fácilamente
+            - text: fácilomente
+            - text: fácilesmente
+            - text: fácilmente
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form of the adjective do you start from?
+          options:
+            - text: the masculine
+            - text: the feminine
+            - text: the plural
+            - text: the shortest
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “La cantante canta ___.” (perfecto) Which word fits?
+          options:
+            - text: perfectomente
+            - text: perfectos
+            - text: perfectamente
+            - text: perfectemente
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I normally have breakfast at home.
+          before: ''
+          after: ' desayuno en casa.'
+          accept:
+            - text: Normalmente
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The pianist plays perfectly.
+          before: 'El pianista toca '
+          after: .
+          accept:
+            - text: perfectamente
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They run quickly toward the door. (use a word in -mente)
+          before: 'Corren '
+          after: ' hacia la puerta.'
+          accept:
+            - text: rápidamente
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Finally we have tickets. (from final)
+          before: ''
+          after: ' tenemos boletos.'
+          accept:
+            - text: Finalmente
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The theater is completely full. (from completo)
+          before: 'El teatro está '
+          after: ' lleno.'
+          accept:
+            - text: completamente
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is an especially old record. (from especial)
+          before: 'Es un disco '
+          after: ' antiguo.'
+          accept:
+            - text: especialmente
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: -mente
+          word: claro
+          accept:
+            - text: claramente
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: -mente
+          word: natural
+          accept:
+            - text: naturalmente
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: -mente
+          word: serio
+          accept:
+            - text: seriamente
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: -mente
+          word: perfecto
+          accept:
+            - text: perfectamente
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The museum is especially interesting for children.
+          answer:
+            text: El museo es especialmente interesante para los niños.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: especialmente
+                base: especialmente
+                reading: especialmente
+              - surface: interesante
+                base: interesante
+                reading: interesante
+                item: es:word:interesante
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+          distractors:
+            - surface: especial
+              base: especial
+              reading: especial
+              item: es:word:especial
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I frequently go to the movies.
+          answer:
+            text: Voy frecuentemente al cine.
+            tiles:
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: frecuentemente
+                base: frecuentemente
+                reading: frecuentemente
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: cine
+                base: cine
+                reading: cine
+                item: es:word:cine
+          distractors:
+            - surface: frecuente
+              base: frecuente
+              reading: frecuente
+              item: es:word:frecuente
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The artist paints quickly.
+          answer:
+            text: El artista pinta rápidamente.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: artista
+                base: artista
+                reading: artista
+                item: es:word:artista
+              - surface: pinta
+                base: pintar
+                reading: pinta
+                item: es:word:pintar
+              - surface: rápidamente
+                base: rápidamente
+                reading: rápidamente
+          distractors:
+            - surface: rápida
+              base: rápido
+              reading: rápida
+              item: es:word:rápido
+            - surface: pintas
+              base: pintar
+              reading: pintas
+              item: es:word:pintar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I normally work with my brother.
+          answer:
+            text: Normalmente trabajo con mi hermano.
+            tiles:
+              - surface: normalmente
+                base: normalmente
+                reading: normalmente
+              - surface: trabajo
+                base: trabajar
+                reading: trabajo
+                item: es:word:trabajar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+          distractors:
+            - surface: normal
+              base: normal
+              reading: normal
+              item: es:word:normal
+            - surface: trabaja
+              base: trabajar
+              reading: trabaja
+              item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The director speaks clearly. (a woman)
+          answer:
+            text: La directora habla claramente.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: directora
+                base: director
+                reading: directora
+                item: es:word:director
+              - surface: habla
+                base: hablar
+                reading: habla
+                item: es:word:hablar
+              - surface: claramente
+                base: claramente
+                reading: claramente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They live peacefully in the countryside.
+          answer:
+            text: Viven tranquilamente en el campo.
+            tiles:
+              - surface: viven
+                base: vivir
+                reading: viven
+                item: es:word:vivir
+              - surface: tranquilamente
+                base: tranquilamente
+                reading: tranquilamente
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: campo
+                base: campo
+                reading: campo
+                item: es:word:campo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 1
+  - key: es-en:a1:arts:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:telenovela
+      - es:word:documental
+      - es:word:filmar
+      - es:word:actuar
+      - es:word:actuación
+      - es:word:papi
+      - es:word:fama
+      - es:word:actual
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: extranjero
+              match: foreign
+              item: es:word:extranjero
+            - term: inmigrante
+              match: immigrant
+              item: es:word:inmigrante
+            - term: árabe
+              match: Arab
+              item: es:word:árabe
+            - term: marroquí
+              match: Moroccan
+              item: es:word:marroquí
+            - term: límite
+              match: limit
+              item: es:word:límite
+  - key: es-en:a1:arts:saber-infinitive
+    type: grammar
+    title: 'Sé nadar: knowing how to'
+    status: published
+    items:
+      - es:grammar:saber-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I know how to swim.”?
+          options:
+            - text: Conozco nadar.
+            - text: Sé nadar.
+            - text: Sé nado.
+            - text: Sé a nadar.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know how to play the piano? (to a friend)”?
+          options:
+            - text: ¿Conoces tocar el piano?
+            - text: ¿Sabes a tocar el piano?
+            - text: ¿Sabes tocar el piano?
+            - text: ¿Sabes tocas el piano?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My son still does not know how to read.”?
+          options:
+            - text: Mi hijo todavía no conoce leer.
+            - text: Mi hijo todavía no sabe leer.
+            - text: Mi hijo todavía no sabe lee.
+            - text: Mi hijo todavía no sabe de leer.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We know how to dance flamenco.”?
+          options:
+            - text: Sabemos bailamos flamenco.
+            - text: Conocemos bailar flamenco.
+            - text: Saben bailar flamenco.
+            - text: Sabemos bailar flamenco.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No sé pintar.” mean?
+          options:
+            - text: I do not want to paint.
+            - text: I am not going to paint.
+            - text: I do not know how to paint.
+            - text: He does not know how to paint.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Luis sabe nadar, pero hoy no puede.” mean?
+          options:
+            - text: Luis does not know how to swim, but he is learning.
+            - text: Luis knows how to swim, but he cannot today.
+            - text: Luis can swim today, but he does not want to.
+            - text: Luis knows how to swim, but not very well.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Quién sabe cocinar?” mean?
+          options:
+            - text: Who wants to cook?
+            - text: Who knows how to cook?
+            - text: Who is cooking?
+            - text: Who knows the cook?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You play the guitar, but today your hand hurts. What do you say?
+          options:
+            - text: Hoy no sé tocar la guitarra.
+            - text: Hoy no puedo tocar la guitarra.
+            - text: Hoy no conozco la guitarra.
+            - text: Hoy no puedo toco la guitarra.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Mi abuela ___ usar la computadora.” (it is a skill she has) Which word
+            is missing?
+          options:
+            - text: conoce
+            - text: está
+            - text: sabe
+            - text: tiene
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which verb is for a skill you have learned?
+          options:
+            - text: conocer
+            - text: poder
+            - text: deber
+            - text: saber
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I know how to cook.
+          before: ''
+          after: ' cocinar.'
+          accept:
+            - text: Sé
+            - text: Yo sé
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My sister knows how to sing.
+          before: 'Mi hermana '
+          after: ' cantar.'
+          accept:
+            - text: sabe
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They do not know how to write in Japanese.
+          before: 'No '
+          after: ' escribir en japonés.'
+          accept:
+            - text: saben
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do you know how to dance? (to a friend)
+          before: '¿Sabes '
+          after: '?'
+          accept:
+            - text: bailar
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We know how to play the drums.
+          before: ''
+          after: ' tocar la batería.'
+          accept:
+            - text: Sabemos
+            - text: Nosotros sabemos
+            - text: Nosotras sabemos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I know how to act, but I cannot act today.
+          before: 'Sé actuar, pero hoy no '
+          after: ' actuar.'
+          accept:
+            - text: puedo
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: saber
+          accept:
+            - text: sé
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: saber
+          accept:
+            - text: sabemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This actor also knows how to sing.
+          answer:
+            text: Este actor también sabe cantar.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: actor
+                base: actor
+                reading: actor
+                item: es:word:actor
+              - surface: también
+                base: también
+                reading: también
+                item: es:word:también
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: cantar
+                base: cantar
+                reading: cantar
+                item: es:word:cantar
+          distractors:
+            - surface: conoce
+              base: conocer
+              reading: conoce
+              item: es:word:conocer
+            - surface: canta
+              base: cantar
+              reading: canta
+              item: es:word:cantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not know how to play tennis.
+          answer:
+            text: No sé jugar tenis.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: jugar
+                base: jugar
+                reading: jugar
+                item: es:word:jugar
+              - surface: tenis
+                base: tenis
+                reading: tenis
+                item: es:word:tenis
+          distractors:
+            - surface: conozco
+              base: conocer
+              reading: conozco
+              item: es:word:conocer
+            - surface: juego
+              base: juego
+              reading: juego
+              item: es:word:juego
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The children already know how to count to ten.
+          answer:
+            text: Los niños ya saben contar hasta diez.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: saben
+                base: saber
+                reading: saben
+                item: es:word:saber
+              - surface: contar
+                base: contar
+                reading: contar
+                item: es:word:contar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+          distractors:
+            - surface: conocen
+              base: conocer
+              reading: conocen
+              item: es:word:conocer
+            - surface: cuentan
+              base: contar
+              reading: cuentan
+              item: es:word:contar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Does your grandfather know how to use a cell phone? (to a friend)
+          answer:
+            text: ¿Tu abuelo sabe usar el celular?
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: usar
+                base: usar
+                reading: usar
+                item: es:word:usar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: celular
+                base: celular
+                reading: celular
+                item: es:word:celular
+          distractors:
+            - surface: conoce
+              base: conocer
+              reading: conoce
+              item: es:word:conocer
+            - surface: usa
+              base: usar
+              reading: usa
+              item: es:word:usar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My daughter knows how to read and write.
+          answer:
+            text: Mi hija sabe leer y escribir.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hija
+                base: hijo
+                reading: hija
+                item: es:word:hijo
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: leer
+                base: leer
+                reading: leer
+                item: es:word:leer
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: escribir
+                base: escribir
+                reading: escribir
+                item: es:word:escribir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The painter knows how to dance very well.
+          answer:
+            text: El pintor sabe bailar muy bien.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pintor
+                base: pintor
+                reading: pintor
+                item: es:word:pintor
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: bailar
+                base: bailar
+                reading: bailar
+                item: es:word:bailar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:arts:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:arts:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The painter's exhibition is excellent.”?
+          options:
+            - text: La exposición del pintor es excelente.
+            - text: La exposición de el pintor es excelente.
+            - text: El exposición del pintor es excelente.
+            - text: La exposición del pintor es excelenta.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My father knows how to film very well.”?
+          options:
+            - text: Mi padre sabe filmar muy bien.
+            - text: Mi padre conoce filmar muy bien.
+            - text: Mi padre sabe filma muy bien.
+            - text: Mi padre sabe a filmar muy bien.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Es el personaje más famoso de la telenovela.” mean?
+          options:
+            - text: He is the most famous character in the soap opera.
+            - text: The soap opera is more famous than the character.
+            - text: He is the worst character in the soap opera.
+            - text: The soap opera has many famous characters.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A person who plays the piano is a…
+          options:
+            - text: pianista
+            - text: pintor
+            - text: premio
+            - text: título
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does the winner get?
+          options:
+            - text: un personaje
+            - text: una obra
+            - text: un premio
+            - text: una actuación
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The show normally starts at nine.
+          before: ''
+          after: ' el espectáculo empieza a las nueve.'
+          accept:
+            - text: Normalmente
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have a collection of old records.
+          before: 'Tengo una '
+          after: ' de discos antiguos.'
+          accept:
+            - text: colección
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What is the title of the work?
+          before: '¿Cuál es el '
+          after: ' de la obra?'
+          accept:
+            - text: título
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This artist paints with coffee.
+          answer:
+            text: Este artista pinta con café.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: artista
+                base: artista
+                reading: artista
+                item: es:word:artista
+              - surface: pinta
+                base: pintar
+                reading: pinta
+                item: es:word:pintar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          distractors:
+            - surface: pinto
+              base: pintar
+              reading: pinto
+              item: es:word:pintar
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The documentary is about music.
+          answer:
+            text: El documental es sobre música.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: documental
+                base: documental
+                reading: documental
+                item: es:word:documental
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: sobre
+                base: sobre
+                reading: sobre
+                item: es:word:sobre
+              - surface: música
+                base: música
+                reading: música
+                item: es:word:música
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cristiano
+              match: Christian
+              item: es:word:cristiano
+            - term: judío
+              match: Jewish
+              item: es:word:judío
+            - term: mezquita
+              match: mosque
+              item: es:word:mezquita
+            - term: virgen
+              match: virgin
+              item: es:word:virgen
+            - term: peregrino
+              match: pilgrim
+              item: es:word:peregrino
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: monasterio
+              match: monastery
+              item: es:word:monasterio
+            - term: ritual
+              match: ritual
+              item: es:word:ritual
+            - term: respeto
+              match: respect
+              item: es:word:respeto
+            - term: origen
+              match: origin
+              item: es:word:origen
+            - term: corrido
+              match: Mexican ballad
+              item: es:word:corrido
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: misión
+              match: mission
+              item: es:word:misión
+            - term: familiar
+              match: family
+              item: es:word:familiar
+            - term: encuentro
+              match: meeting
+              item: es:word:encuentro
+            - term: comunidad
+              match: community
+              item: es:word:comunidad
+            - term: muro
+              match: wall
+              item: es:word:muro
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cobre
+              match: copper
+              item: es:word:cobre
+            - term: base
+              match: base
+              item: es:word:base
+            - term: palma
+              match: palm
+              item: es:word:palma
+            - term: huerto
+              match: vegetable garden
+              item: es:word:huerto
+            - term: hacienda
+              match: ranch
+              item: es:word:hacienda
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rural
+              match: rural
+              item: es:word:rural
+            - term: histórico
+              match: historical
+              item: es:word:histórico
+            - term: madera
+              match: wood
+              item: es:word:madera
+            - term: ruina
+              match: ruin
+              item: es:word:ruina
+            - term: inca
+              match: Inca
+              item: es:word:inca

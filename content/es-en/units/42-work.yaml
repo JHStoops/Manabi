@@ -1,0 +1,1456 @@
+# A1 unit 42. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:work
+section: es-en:a1-3
+title: At work
+status: published
+lessons:
+  - key: es-en:a1:work:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:actividad
+      - es:word:proyecto
+      - es:word:servicio
+      - es:word:negocio
+      - es:word:comercio
+      - es:word:comercial
+      - es:word:constructor
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dolor
+              match: pain
+              item: es:word:dolor
+            - term: doler
+              match: to hurt
+              item: es:word:doler
+            - term: farmacia
+              match: pharmacy
+              item: es:word:farmacia
+            - term: medicina
+              match: medicine
+              item: es:word:medicina
+            - term: dieta
+              match: diet
+              item: es:word:dieta
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sueño
+              match: sleepiness
+              item: es:word:sueño
+            - term: prisa
+              match: hurry
+              item: es:word:prisa
+            - term: estrés
+              match: stress
+              item: es:word:estrés
+            - term: peligroso
+              match: dangerous
+              item: es:word:peligroso
+            - term: fuerza
+              match: strength
+              item: es:word:fuerza
+  - key: es-en:a1:work:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:profesional
+      - es:word:empresarial
+      - es:word:producto
+      - es:word:producir
+      - es:word:fabricar
+      - es:word:fabricación
+      - es:word:compañía
+      - es:word:funcionario
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sufrir
+              match: to suffer
+              item: es:word:sufrir
+            - term: cuidar
+              match: to take care of
+              item: es:word:cuidar
+            - term: picar
+              match: to sting
+              item: es:word:picar
+            - term: caer
+              match: to fall
+              item: es:word:caer
+            - term: fumar
+              match: to smoke
+              item: es:word:fumar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muerte
+              match: death
+              item: es:word:muerte
+            - term: dolor
+              match: pain
+              item: es:word:dolor
+            - term: doler
+              match: to hurt
+              item: es:word:doler
+            - term: farmacia
+              match: pharmacy
+              item: es:word:farmacia
+            - term: medicina
+              match: medicine
+              item: es:word:medicina
+  - key: es-en:a1:work:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:ofrecer
+      - es:word:conseguir
+      - es:word:experiencia
+      - es:word:organizar
+      - es:word:puesto
+      - es:word:oportunidad
+      - es:word:dirigir
+      - es:word:director
+      - es:word:creer
+      - es:word:quien
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: evitar
+              match: to avoid
+              item: es:word:evitar
+            - term: tabaco
+              match: tobacco
+              item: es:word:tabaco
+            - term: alcohol
+              match: alcohol
+              item: es:word:alcohol
+            - term: hambre
+              match: hunger
+              item: es:word:hambre
+            - term: sed
+              match: thirst
+              item: es:word:sed
+  - key: es-en:a1:work:creer-que
+    type: grammar
+    title: 'Creo que…: saying what you think'
+    status: published
+    items:
+      - es:grammar:creer-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I think it is a good idea.”?
+          options:
+            - text: Creo es una buena idea.
+            - text: Creo de es una buena idea.
+            - text: Creo que es una buena idea.
+            - text: Creo que ser una buena idea.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I think so.”?
+          options:
+            - text: Creo sí.
+            - text: Creo que sí.
+            - text: Creo lo sí.
+            - text: Creo que no.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you think it is going to rain? (to a friend)”?
+          options:
+            - text: ¿Crees va a llover?
+            - text: ¿Cree que va a llover?
+            - text: ¿Crees a llover?
+            - text: ¿Crees que va a llover?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We think the project is interesting.”?
+          options:
+            - text: Creemos que el proyecto es interesante.
+            - text: Creemos el proyecto es interesante.
+            - text: Creamos que el proyecto es interesante.
+            - text: Creen que el proyecto es interesante.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Creo que no hay clase mañana.” mean?
+          options:
+            - text: I do not know if there is class tomorrow.
+            - text: I think there is class tomorrow.
+            - text: I think there is no class tomorrow.
+            - text: I do not want to go to class tomorrow.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi jefe piensa que el producto es demasiado caro.” mean?
+          options:
+            - text: My boss wants an expensive product.
+            - text: My boss thinks the product is too expensive.
+            - text: My boss thinks the product is very good.
+            - text: The product is expensive for my boss.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Me parece que la oficina está cerrada.” mean?
+          options:
+            - text: I like the office when it is closed.
+            - text: The office is always closed.
+            - text: I have to close the office.
+            - text: I think the office is closed.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Está Ana en la oficina?” You are not sure, but probably yes. What do
+            you say?
+          options:
+            - text: Creo que no.
+            - text: No quiero.
+            - text: Creo que sí.
+            - text: Creo sí.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Pienso ___ el servicio es muy bueno.” Which word is missing?
+          options:
+            - text: de
+            - text: que
+            - text: a
+            - text: en
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Elena ___ que el negocio va bien.” Which form is right?
+          options:
+            - text: crea
+            - text: creo
+            - text: cree
+            - text: creer
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I think this company is very serious.
+          before: ''
+          after: ' que esta compañía es muy seria.'
+          accept:
+            - text: Creo
+            - text: Yo creo
+            - text: Pienso
+            - text: Yo pienso
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Does he have experience? I think so.
+          before: '¿Tiene experiencia? Creo que '
+          after: .
+          accept:
+            - text: sí
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Is the bank open? I do not think so.
+          before: '¿Está abierto el banco? Creo que '
+          after: .
+          accept:
+            - text: no
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I think that you are right. (to a friend)
+          before: 'Creo '
+          after: ' tienes razón.'
+          accept:
+            - text: que
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Ana thinks the job is difficult.
+          before: 'Ana '
+          after: ' que el trabajo es difícil.'
+          accept:
+            - text: cree
+            - text: piensa
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: creer
+          accept:
+            - text: creen
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: creer
+          accept:
+            - text: creemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I think Marta is very professional.
+          answer:
+            text: Creo que Marta es muy profesional.
+            tiles:
+              - surface: creo
+                base: creer
+                reading: creo
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: Marta
+                base: Marta
+                reading: Marta
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: profesional
+                base: profesional
+                reading: profesional
+                item: es:word:profesional
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They think that the job is easy.
+          answer:
+            text: Creen que el trabajo es fácil.
+            tiles:
+              - surface: creen
+                base: creer
+                reading: creen
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+          distractors:
+            - surface: creo
+              base: creer
+              reading: creo
+              item: es:word:creer
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you think the director is in his office? (polite)
+          answer:
+            text: ¿Cree que el director está en su oficina?
+            tiles:
+              - surface: cree
+                base: creer
+                reading: cree
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: director
+                base: director
+                reading: director
+                item: es:word:director
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: oficina
+                base: oficina
+                reading: oficina
+                item: es:word:oficina
+          distractors:
+            - surface: crees
+              base: creer
+              reading: crees
+              item: es:word:creer
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I think I need more experience.
+          answer:
+            text: Creo que necesito más experiencia.
+            tiles:
+              - surface: creo
+                base: creer
+                reading: creo
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: experiencia
+                base: experiencia
+                reading: experiencia
+                item: es:word:experiencia
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: necesitar
+              base: necesitar
+              reading: necesitar
+              item: es:word:necesitar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It seems to me that this product is better.
+          answer:
+            text: Me parece que este producto es mejor.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: parece
+                base: parecer
+                reading: parece
+                item: es:word:parecer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: producto
+                base: producto
+                reading: producto
+                item: es:word:producto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I think we should organize a meeting.
+          answer:
+            text: Creo que debemos organizar una reunión.
+            tiles:
+              - surface: creo
+                base: creer
+                reading: creo
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: debemos
+                base: deber
+                reading: debemos
+                item: es:word:deber
+              - surface: organizar
+                base: organizar
+                reading: organizar
+                item: es:word:organizar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: reunión
+                base: reunión
+                reading: reunión
+                item: es:word:reunión
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I think he does not work here.
+          answer:
+            text: Creo que no trabaja aquí.
+            tiles:
+              - surface: creo
+                base: creer
+                reading: creo
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:work:quien-que-relative
+    type: grammar
+    title: 'La mujer que trabaja aquí: who, which, that'
+    status: published
+    items:
+      - es:grammar:quien-que-relative
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The woman who works here is my neighbor.”?
+          options:
+            - text: La mujer quién trabaja aquí es mi vecina.
+            - text: La mujer trabaja aquí es mi vecina.
+            - text: La mujer que trabaja aquí es mi vecina.
+            - text: La mujer cual trabaja aquí es mi vecina.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the book I am reading”?
+          options:
+            - text: el libro estoy leyendo
+            - text: el libro qué estoy leyendo
+            - text: el libro quien estoy leyendo
+            - text: el libro que estoy leyendo
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There are actors who earn a lot of money.”?
+          options:
+            - text: Hay actores quién ganan mucho dinero.
+            - text: Hay actores ganan mucho dinero.
+            - text: Hay actores que ganan mucho dinero.
+            - text: Hay actores que gana mucho dinero.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a friend who lives in Lima. (a woman)”?
+          options:
+            - text: Tengo una amiga quién vive en Lima.
+            - text: Tengo una amiga vive en Lima.
+            - text: Tengo una amiga que vivo en Lima.
+            - text: Tengo una amiga que vive en Lima.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El hombre que está hablando es el director.” mean?
+          options:
+            - text: The man is talking to the director.
+            - text: The director is talking about a man.
+            - text: The man who is listening is the director.
+            - text: The man who is talking is the director.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Esta es la compañía que fabrica los productos.” mean?
+          options:
+            - text: This company sells the products.
+            - text: These are the products of the company.
+            - text: This is the company that buys the products.
+            - text: This is the company that makes the products.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los servicios que ofrecemos son gratuitos.” mean?
+          options:
+            - text: We offer many services.
+            - text: We do not pay for the services we use.
+            - text: The services they offer us are expensive.
+            - text: The services we offer are free.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El puesto ___ quiero está en Quito.” Which word is missing?
+          options:
+            - text: quién
+            - text: que
+            - text: cuál
+            - text: de
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Conozco a un constructor ___ trabaja muy bien.” Which word is missing?
+          options:
+            - text: quién
+            - text: qué
+            - text: cual
+            - text: que
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In “la ropa que vendemos”, what does “que” mean?
+          options:
+            - text: who
+            - text: what
+            - text: that
+            - text: than
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The woman who runs the company is very young.
+          before: 'La mujer '
+          after: ' dirige la compañía es muy joven.'
+          accept:
+            - text: que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I like the project that you are preparing. (to a friend)
+          before: 'Me gusta el proyecto '
+          after: ' estás preparando.'
+          accept:
+            - text: que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The man who works with Ana is from Chile.
+          before: 'El hombre que '
+          after: ' con Ana es de Chile.'
+          accept:
+            - text: trabaja
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The products that we make are cheap.
+          before: 'Los productos que '
+          after: ' son baratos.'
+          accept:
+            - text: fabricamos
+            - text: hacemos
+            - text: producimos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There are two people who want the job.
+          before: 'Hay dos personas '
+          after: ' quieren el puesto.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bus that goes to the airport is that one.
+          answer:
+            text: El autobús que va al aeropuerto es ese.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: aeropuerto
+                base: aeropuerto
+                reading: aeropuerto
+                item: es:word:aeropuerto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+          distractors:
+            - surface: quién
+              base: quién
+              reading: quién
+              item: es:word:quién
+            - surface: voy
+              base: ir
+              reading: voy
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 7
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have a colleague who speaks four languages. (a man)
+          answer:
+            text: Tengo un colega que habla cuatro idiomas.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: colega
+                base: colega
+                reading: colega
+                item: es:word:colega
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: habla
+                base: hablar
+                reading: habla
+                item: es:word:hablar
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: idiomas
+                base: idioma
+                reading: idiomas
+                item: es:word:idioma
+          distractors:
+            - surface: quién
+              base: quién
+              reading: quién
+              item: es:word:quién
+            - surface: hablan
+              base: hablar
+              reading: hablan
+              item: es:word:hablar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The jacket I want is very expensive.
+          answer:
+            text: La chaqueta que quiero es muy cara.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: cara
+                base: caro
+                reading: cara
+                item: es:word:caro
+          distractors:
+            - surface: quién
+              base: quién
+              reading: quién
+              item: es:word:quién
+            - surface: caro
+              base: caro
+              reading: caro
+              item: es:word:caro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: It is a job that has a lot of stress.
+          answer:
+            text: Es un trabajo que tiene mucho estrés.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: estrés
+                base: estrés
+                reading: estrés
+                item: es:word:estrés
+          distractors:
+            - surface: quién
+              base: quién
+              reading: quién
+              item: es:word:quién
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The boy who is smiling is my son.
+          answer:
+            text: El niño que está sonriendo es mi hijo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: sonriendo
+                base: sonreír
+                reading: sonriendo
+                item: es:word:sonreír
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am looking for the photos that are on the table.
+          answer:
+            text: Estoy buscando las fotos que están en la mesa.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: buscando
+                base: buscar
+                reading: buscando
+                item: es:word:buscar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: fotos
+                base: foto
+                reading: fotos
+                item: es:word:foto
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The movie we are going to see is Argentinian.
+          answer:
+            text: La película que vamos a ver es argentina.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: ver
+                base: ver
+                reading: ver
+                item: es:word:ver
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: argentina
+                base: argentino
+                reading: argentina
+                item: es:word:argentino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The program that I like is on this channel.
+          answer:
+            text: El programa que me gusta está en este canal.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: programa
+                base: programa
+                reading: programa
+                item: es:word:programa
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: canal
+                base: canal
+                reading: canal
+                item: es:word:canal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 6
+              - 7
+              - 8
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:work:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:work:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I think the director is right. (a woman)”?
+          options:
+            - text: Creo la directora tiene razón.
+            - text: Creo que la directora es razón.
+            - text: Creo que la directora tiene razón.
+            - text: Creo que la directora tiene derecho.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The man who organizes the meetings is Colombian.”?
+          options:
+            - text: El hombre quién organiza las reuniones es colombiano.
+            - text: El hombre organiza las reuniones es colombiano.
+            - text: El hombre que organiza las reuniones es colombiana.
+            - text: El hombre que organiza las reuniones es colombiano.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Mi primo tiene un pequeño negocio.” mean?
+          options:
+            - text: My cousin has a small house.
+            - text: My cousin has a small business.
+            - text: My cousin works for a small company.
+            - text: My cousin is a small man.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Who runs a company?
+          options:
+            - text: el cliente
+            - text: el director
+            - text: el pasajero
+            - text: el vecino
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Fabricar” means the same as…
+          options:
+            - text: producir
+            - text: conseguir
+            - text: ofrecer
+            - text: olvidar
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want to get a better job.
+          before: 'Quiero '
+          after: ' un trabajo mejor.'
+          accept:
+            - text: conseguir
+            - text: encontrar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have a lot of experience.
+          before: 'Tengo mucha '
+          after: .
+          accept:
+            - text: experiencia
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not think so.
+          before: 'Creo que '
+          after: .
+          accept:
+            - text: no
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The company offers new services.
+          answer:
+            text: La compañía ofrece servicios nuevos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: compañía
+                base: compañía
+                reading: compañía
+                item: es:word:compañía
+              - surface: ofrece
+                base: ofrecer
+                reading: ofrece
+                item: es:word:ofrecer
+              - surface: servicios
+                base: servicio
+                reading: servicios
+                item: es:word:servicio
+              - surface: nuevos
+                base: nuevo
+                reading: nuevos
+                item: es:word:nuevo
+          distractors:
+            - surface: ofrecen
+              base: ofrecer
+              reading: ofrecen
+              item: es:word:ofrecer
+            - surface: nuevas
+              base: nuevo
+              reading: nuevas
+              item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a good opportunity for me.
+          answer:
+            text: Es una buena oportunidad para mí.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: buena
+                base: bueno
+                reading: buena
+                item: es:word:bueno
+              - surface: oportunidad
+                base: oportunidad
+                reading: oportunidad
+                item: es:word:oportunidad
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: mí
+                base: mí
+                reading: mí
+                item: es:word:mí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: celular
+              match: cell phone
+              item: es:word:celular
+            - term: correo
+              match: mail
+              item: es:word:correo
+            - term: correo electrónico
+              match: e-mail
+              item: es:word:correo_electrónico
+            - term: internet
+              match: internet
+              item: es:word:internet
+            - term: video
+              match: video
+              item: es:word:video
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: televisión
+              match: television
+              item: es:word:televisión
+            - term: canal
+              match: channel
+              item: es:word:canal
+            - term: programa
+              match: program
+              item: es:word:programa
+            - term: enviar
+              match: to send
+              item: es:word:enviar
+            - term: mirar
+              match: to look at
+              item: es:word:mirar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buscar
+              match: to look for
+              item: es:word:buscar
+            - term: conectar
+              match: to connect
+              item: es:word:conectar
+            - term: electrónico
+              match: electronic
+              item: es:word:electrónico
+            - term: dato
+              match: piece of information
+              item: es:word:dato
+            - term: información
+              match: information
+              item: es:word:información
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anuncio
+              match: ad
+              item: es:word:anuncio
+            - term: lo
+              match: it
+              item: es:word:lo
+            - term: olvidar
+              match: to forget
+              item: es:word:olvidar
+            - term: descubrir
+              match: to discover
+              item: es:word:descubrir
+            - term: funcionar
+              match: to work
+              item: es:word:funcionar
