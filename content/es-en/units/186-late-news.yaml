@@ -1,0 +1,1455 @@
+# B2 unit 186. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:late-news
+section: es-en:b2-1
+title: Late again
+status: published
+lessons:
+  - key: es-en:b2:late-news:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:retraso
+      - es:word:retrasar
+      - es:word:peaje
+      - es:word:neumático
+      - es:word:tarifa
+      - es:word:transferencia
+      - es:word:demanda
+      - es:word:barrera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: caramba
+              match: gosh
+              item: es:word:caramba
+            - term: uy
+              match: oops
+              item: es:word:uy
+            - term: bah
+              match: bah
+              item: es:word:bah
+            - term: che
+              match: hey
+              item: es:word:che
+            - term: vaya
+              match: wow
+              item: es:word:vaya
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: borracho
+              match: drunk
+              item: es:word:borracho
+            - term: cigarro
+              match: cigar
+              item: es:word:cigarro
+            - term: fumador
+              match: smoker
+              item: es:word:fumador
+            - term: trasero
+              match: back
+              item: es:word:trasero
+            - term: locura
+              match: madness
+              item: es:word:locura
+  - key: es-en:b2:late-news:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:frecuentar
+      - es:word:cercanía
+      - es:word:desplazamiento
+      - es:word:desviar
+      - es:word:cancha
+      - es:word:vistazo
+      - es:word:inquieto
+      - es:word:detectar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: guiso
+              match: stew
+              item: es:word:guiso
+            - term: pavada
+              match: silly thing
+              item: es:word:pavada
+            - term: harto
+              match: fed up
+              item: es:word:harto
+            - term: mozo
+              match: young man
+              item: es:word:mozo
+            - term: guarda
+              match: guard
+              item: es:word:guarda
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ridículo
+              match: ridiculous
+              item: es:word:ridículo
+            - term: desagradable
+              match: unpleasant
+              item: es:word:desagradable
+            - term: extra
+              match: extra
+              item: es:word:extra
+            - term: caramba
+              match: gosh
+              item: es:word:caramba
+            - term: uy
+              match: oops
+              item: es:word:uy
+  - key: es-en:b2:late-news:perfect-subjunctive
+    type: grammar
+    title: 'Espero que haya llegado: hoping about the past'
+    status: published
+    items:
+      - es:grammar:perfect-subjunctive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope he has arrived.”?
+          options:
+            - text: Espero que ha llegado.
+            - text: Espero que haya llegar.
+            - text: Espero haber que llegado.
+            - text: Espero que haya llegado.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't think they paid the toll.”?
+          options:
+            - text: No creo que hayan pagado el peaje.
+            - text: No creo que han pagado el peaje.
+            - text: No creo que hayan pagar el peaje.
+            - text: No creo que habrán pagado el peaje.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm looking for someone who has lived in Peru.”?
+          options:
+            - text: Busco a alguien que ha vivir en Perú.
+            - text: Busco a alguien que haya vivir en Perú.
+            - text: Busco a alguien que haya vivido en Perú.
+            - text: Busco a alguien que viva haber en Perú.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope she arrives on time. (she is on her way)”?
+          options:
+            - text: Espero que llegue a tiempo.
+            - text: Espero que llegó a tiempo.
+            - text: Espero que haya llegar a tiempo.
+            - text: Espero que llega a tiempo.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Es raro que no hayan llamado.” mean?
+          options:
+            - text: It is strange that they have not called.
+            - text: It is strange to call them.
+            - text: They have called about something strange.
+            - text: They rarely call.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Me molesta que hayas desviado el tema.” mean?
+          options:
+            - text: You are annoyed because I changed the subject.
+            - text: It annoys me that you changed the subject.
+            - text: I will be annoyed if you change the subject.
+            - text: The subject annoys me, so I changed it.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ojalá no hayamos perdido el tren.” mean?
+          options:
+            - text: We have not missed the train.
+            - text: I hope we have not missed the train.
+            - text: I wish we could miss the train.
+            - text: We hope not to lose our luggage.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El vuelo llegó hace una hora. Espero que ya ___.” (they, leave the
+            airport) Which one fits?
+          options:
+            - text: salgan
+            - text: hayan salido
+            - text: saldrán
+            - text: salieran a
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No hay nadie que ___ ese libro.” (has read) Which one fits?
+          options:
+            - text: ha leído
+            - text: lea leído
+            - text: haya leído
+            - text: había leído
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is about something not finished yet?
+          options:
+            - text: Espero que hayan comido bien.
+            - text: Me alegra que comieran bien.
+            - text: Espero que coman bien.
+            - text: Me alegra que hayan comido bien.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I hope that you have slept well. (to a friend)
+          before: 'Espero que '
+          after: ' dormido bien.'
+          accept:
+            - text: hayas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I doubt that the train has left. (use salir)
+          before: 'Dudo que el tren haya '
+          after: .
+          accept:
+            - text: salido
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a pity that we have not seen each other.
+          before: 'Es una pena que no nos '
+          after: ' visto.'
+          accept:
+            - text: hayamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They may have got lost. (use perderse)
+          before: 'Es posible que se '
+          after: ' perdido.'
+          accept:
+            - text: hayan
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am sorry that they have raised the fare. (use subir)
+          before: 'Siento que hayan '
+          after: ' la tarifa.'
+          accept:
+            - text: subido
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I do not know anybody who has been there. (use estar)
+          before: 'No conozco a nadie que haya '
+          after: ' allí.'
+          accept:
+            - text: estado
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is possible that the flight was delayed. (use retrasarse, el vuelo)
+          answer:
+            text: Es posible que se haya retrasado el vuelo.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: posible
+                base: posible
+                reading: posible
+                item: es:word:posible
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: retrasado
+                base: retrasar
+                reading: retrasado
+                item: es:word:retrasar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vuelo
+                base: vuelo
+                reading: vuelo
+                item: es:word:vuelo
+          distractors:
+            - surface: ha
+              base: haber
+              reading: ha
+              item: es:word:haber
+            - surface: retrasar
+              base: retrasar
+              reading: retrasar
+              item: es:word:retrasar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not think that she has seen the notice. (use el anuncio)
+          answer:
+            text: No creo que haya visto el anuncio.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: creo
+                base: creer
+                reading: creo
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: visto
+                base: ver
+                reading: visto
+                item: es:word:ver
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: anuncio
+                base: anuncio
+                reading: anuncio
+                item: es:word:anuncio
+          distractors:
+            - surface: ha
+              base: haber
+              reading: ha
+              item: es:word:haber
+            - surface: vea
+              base: ver
+              reading: vea
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I hope that nothing has happened to them. (use pasar)
+          answer:
+            text: Espero que no les haya pasado nada.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: les
+                base: le
+                reading: les
+                item: es:word:le
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: pasado
+                base: pasar
+                reading: pasado
+                item: es:word:pasar
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: ha
+              base: haber
+              reading: ha
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am glad that the traffic has improved. (use el tráfico, mejorar)
+          answer:
+            text: Me alegro de que haya mejorado el tráfico.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: alegro
+                base: alegrar
+                reading: alegro
+                item: es:word:alegrar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: mejorado
+                base: mejorar
+                reading: mejorado
+                item: es:word:mejorar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tráfico
+                base: tráfico
+                reading: tráfico
+                item: es:word:tráfico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They are looking for somebody who has worked abroad. (use en el
+            extranjero)
+          answer:
+            text: Buscan a alguien que haya trabajado en el extranjero.
+            tiles:
+              - surface: buscan
+                base: buscar
+                reading: buscan
+                item: es:word:buscar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: alguien
+                base: alguien
+                reading: alguien
+                item: es:word:alguien
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: trabajado
+                base: trabajar
+                reading: trabajado
+                item: es:word:trabajar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: extranjero
+                base: extranjero
+                reading: extranjero
+                item: es:word:extranjero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It is strange that he has not written to us. (use raro)
+          answer:
+            text: Es raro que no nos haya escrito.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: raro
+                base: raro
+                reading: raro
+                item: es:word:raro
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: escrito
+                base: escribir
+                reading: escrito
+                item: es:word:escribir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I hope that you have understood me. (to a friend; use entender)
+          answer:
+            text: Espero que me hayas entendido.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: hayas
+                base: haber
+                reading: hayas
+                item: es:word:haber
+              - surface: entendido
+                base: entender
+                reading: entendido
+                item: es:word:entender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b2:late-news:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:impensable
+      - es:word:interminable
+      - es:word:apartado
+      - es:word:quebrada
+      - es:word:trámite
+      - es:word:liar
+      - es:word:acelerar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retiro
+              match: withdrawal
+              item: es:word:retiro
+            - term: siquiera
+              match: even
+              item: es:word:siquiera
+            - term: ranchero
+              match: rancher
+              item: es:word:ranchero
+            - term: rana
+              match: frog
+              item: es:word:rana
+            - term: burlar
+              match: to evade
+              item: es:word:burlar
+  - key: es-en:b2:late-news:cuando-haya
+    type: grammar
+    title: 'Cuando hayas terminado: when you have finished'
+    status: published
+    items:
+      - es:grammar:cuando-haya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When you've finished, let me know. (to a friend;
+            use avisar)”?
+          options:
+            - text: Cuando habrás terminado, avísame.
+            - text: Cuando has terminado, avísame.
+            - text: Cuando hayas terminado, avísame.
+            - text: Cuando hayas terminar, avísame.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Don't go out until it has stopped raining. (to a
+            friend)”?
+          options:
+            - text: No salgas hasta que ha parado de llover.
+            - text: No salgas hasta que habrá parado de llover.
+            - text: No salgas hasta que haya parado de llover.
+            - text: No salgas hasta haya parado que llover.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Once I have read the letter, I will burn it.”?
+          options:
+            - text: Una vez que haya leído la carta, la quemaré.
+            - text: Una vez que he leído la carta, la quemara.
+            - text: Una vez haya que leído la carta, la quemaré.
+            - text: Una vez que habré leído la carta, la quemaré.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “As soon as they have left, call me. (to a
+            friend)”?
+          options:
+            - text: En cuanto se han ido, llámame.
+            - text: En cuanto se habrán ido, llámame.
+            - text: En cuanto se hayan ido, llámame.
+            - text: En cuanto se hayan irse, llámame.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No se lo diré hasta que lo haya comprobado.” mean?
+          options:
+            - text: I did not tell him because I had not checked it.
+            - text: I will not tell him until I have checked it.
+            - text: He will not tell me until he checks it.
+            - text: I will check it after I have told him.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Cuando haya pasado la tormenta, volveremos.” mean?
+          options:
+            - text: When the storm passed, we went back.
+            - text: We will be back before the storm.
+            - text: When the storm has passed, we will go back.
+            - text: The storm will pass when we go back.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Avíseme una vez que haya firmado.” mean?
+          options:
+            - text: Let me know once you have signed.
+            - text: Tell me again to sign.
+            - text: You told me that you had signed once.
+            - text: Sign it once and tell me.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Te devolveré el libro cuando lo ___ leído.” Which form fits?
+          options:
+            - text: haya
+            - text: he
+            - text: habré
+            - text: hube
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Después de que ___ el atasco, llegamos en diez minutos.” (it cleared; a
+            fact) Which one fits?
+          options:
+            - text: haya desaparecido
+            - text: desapareció
+            - text: desaparezca
+            - text: desaparecerá
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one cannot be right?
+          options:
+            - text: Cuando hayas comido, sal.
+            - text: Cuando habrás comido, sal.
+            - text: Cuando comas, sal.
+            - text: Cuando termines de comer, sal.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When they have fixed the road, we will use it. (use arreglar)
+          before: 'Cuando '
+          after: ' arreglado la carretera, la usaremos.'
+          accept:
+            - text: hayan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Wait until I have parked. (to a friend)
+          before: 'Espera hasta que '
+          after: ' aparcado.'
+          accept:
+            - text: haya
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As soon as you have arrived, write to me. (to a friend; use llegar)
+          before: 'En cuanto hayas '
+          after: ', escríbeme.'
+          accept:
+            - text: llegado
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Once we have paid, we will be able to leave.
+          before: 'Una vez '
+          after: ' hayamos pagado, podremos irnos.'
+          accept:
+            - text: que
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When you have tried it, you will understand me. (to a friend; use
+            probar)
+          before: 'Cuando lo hayas '
+          after: ', me entenderás.'
+          accept:
+            - text: probado
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They will not rest until they have found her. (use descansar)
+          before: 'No descansarán hasta que la '
+          after: ' encontrado.'
+          accept:
+            - text: hayan
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When you have finished the paperwork, come back. (polite; use el
+            trámite, volver)
+          answer:
+            text: Cuando haya terminado el trámite, vuelva.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: terminado
+                base: terminar
+                reading: terminado
+                item: es:word:terminar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: trámite
+                base: trámite
+                reading: trámite
+                item: es:word:trámite
+              - surface: vuelva
+                base: volver
+                reading: vuelva
+                item: es:word:volver
+          distractors:
+            - surface: habrá
+              base: haber
+              reading: habrá
+              item: es:word:haber
+            - surface: vuelve
+              base: volver
+              reading: vuelve
+              item: es:word:volver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will not leave until I have seen her. (use irse)
+          answer:
+            text: No me iré hasta que la haya visto.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: iré
+                base: ir
+                reading: iré
+                item: es:word:ir
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: visto
+                base: ver
+                reading: visto
+                item: es:word:ver
+          distractors:
+            - surface: he
+              base: haber
+              reading: he
+              item: es:word:haber
+            - surface: habré
+              base: haber
+              reading: habré
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Once the water has cooled, drink it. (to a friend; use enfriarse)
+          answer:
+            text: Una vez que se haya enfriado el agua, bébela.
+            tiles:
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: enfriado
+                base: enfriar
+                reading: enfriado
+                item: es:word:enfriar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: bébela
+                base: beber
+                reading: bébela
+                item: es:word:beber
+          distractors:
+            - surface: ha
+              base: haber
+              reading: ha
+              item: es:word:haber
+            - surface: enfriar
+              base: enfriar
+              reading: enfriar
+              item: es:word:enfriar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 3
+              - 4
+              - 5
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When we have eaten, we will wash the dishes. (use los platos)
+          answer:
+            text: Cuando hayamos comido, lavaremos los platos.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: hayamos
+                base: haber
+                reading: hayamos
+                item: es:word:haber
+              - surface: comido
+                base: comer
+                reading: comido
+                item: es:word:comer
+              - surface: lavaremos
+                base: lavar
+                reading: lavaremos
+                item: es:word:lavar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: platos
+                base: plato
+                reading: platos
+                item: es:word:plato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As soon as the train has stopped, get off. (to a friend; use parar,
+            bajar)
+          answer:
+            text: En cuanto el tren haya parado, baja.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cuanto
+                base: cuanto
+                reading: cuanto
+                item: es:word:cuanto
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: parado
+                base: parar
+                reading: parado
+                item: es:word:parar
+              - surface: baja
+                base: bajo
+                reading: baja
+                item: es:word:bajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Do not decide until you have slept. (to a friend)
+          answer:
+            text: No decidas hasta que hayas dormido.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: decidas
+                base: decidir
+                reading: decidas
+                item: es:word:decidir
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hayas
+                base: haber
+                reading: hayas
+                item: es:word:haber
+              - surface: dormido
+                base: dormir
+                reading: dormido
+                item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'When you have read it, give it back to me. (to a friend: a novel; use
+            devolver)'
+          answer:
+            text: Cuando la hayas leído, devuélvemela.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: hayas
+                base: haber
+                reading: hayas
+                item: es:word:haber
+              - surface: leído
+                base: leer
+                reading: leído
+                item: es:word:leer
+              - surface: devuélvemela
+                base: devolver
+                reading: devuélvemela
+                item: es:word:devolver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b2:late-news:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:late-news:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The money that you pay to use a road is the…”?
+          options:
+            - text: peaje
+            - text: vistazo
+            - text: apartado
+            - text: neumático
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Espero que hayan detectado el problema.” mean?
+          options:
+            - text: They hope to detect the problem.
+            - text: I hope they do not have a problem.
+            - text: I hope they have detected the problem.
+            - text: They had detected the problem.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Something that seems never to end is…
+          options:
+            - text: impensable
+            - text: interminable
+            - text: inquieto
+            - text: apartado
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To go to a place often is to… it.
+          options:
+            - text: desviar
+            - text: liar
+            - text: acelerar
+            - text: frecuentar
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The delay was two hours. (use retraso)
+          before: 'El '
+          after: ' fue de dos horas.'
+          accept:
+            - text: retraso
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When you have finished the transfer, let me know. (to a friend; use
+            transferencia)
+          before: 'Cuando '
+          after: ' terminado la transferencia, avísame.'
+          accept:
+            - text: hayas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Take a look at this. (to a friend; use echar)
+          before: 'Échale un '
+          after: ' a esto.'
+          accept:
+            - text: vistazo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They have diverted the traffic because of an accident. (use desviar,
+            por)
+          answer:
+            text: Han desviado el tráfico por un accidente.
+            tiles:
+              - surface: han
+                base: haber
+                reading: han
+                item: es:word:haber
+              - surface: desviado
+                base: desviar
+                reading: desviado
+                item: es:word:desviar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tráfico
+                base: tráfico
+                reading: tráfico
+                item: es:word:tráfico
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: accidente
+                base: accidente
+                reading: accidente
+                item: es:word:accidente
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: desviar
+              base: desviar
+              reading: desviar
+              item: es:word:desviar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I hope that the paperwork was quick. (use el trámite, ser, haber)
+          answer:
+            text: Espero que el trámite haya sido rápido.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: trámite
+                base: trámite
+                reading: trámite
+                item: es:word:trámite
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: sido
+                base: ser
+                reading: sido
+                item: es:word:ser
+              - surface: rápido
+                base: rápido
+                reading: rápido
+                item: es:word:rápido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: década
+              match: decade
+              item: es:word:década
+            - term: decena
+              match: ten
+              item: es:word:decena
+            - term: madurar
+              match: to mature
+              item: es:word:madurar
+            - term: maduro
+              match: ripe
+              item: es:word:maduro
+            - term: reciente
+              match: recent
+              item: es:word:reciente
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: primario
+              match: primary
+              item: es:word:primario
+            - term: registro
+              match: record
+              item: es:word:registro
+            - term: circunstancia
+              match: circumstance
+              item: es:word:circunstancia
+            - term: actitud
+              match: attitude
+              item: es:word:actitud
+            - term: longitud
+              match: length
+              item: es:word:longitud
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alcanzar
+              match: to reach
+              item: es:word:alcanzar
+            - term: alcance
+              match: reach
+              item: es:word:alcance
+            - term: emprender
+              match: to undertake
+              item: es:word:emprender
+            - term: centrar
+              match: to focus
+              item: es:word:centrar
+            - term: fortalecer
+              match: to strengthen
+              item: es:word:fortalecer
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estimular
+              match: to stimulate
+              item: es:word:estimular
+            - term: estimulante
+              match: stimulating
+              item: es:word:estimulante
+            - term: estresante
+              match: stressful
+              item: es:word:estresante
+            - term: estricto
+              match: strict
+              item: es:word:estricto
+            - term: obsesión
+              match: obsession
+              item: es:word:obsesión
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: decisivo
+              match: decisive
+              item: es:word:decisivo
+            - term: reposar
+              match: to rest
+              item: es:word:reposar
+            - term: estímulo
+              match: stimulus
+              item: es:word:estímulo
+            - term: curiosidad
+              match: curiosity
+              item: es:word:curiosidad
+            - term: apasionante
+              match: exciting
+              item: es:word:apasionante
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acumular
+              match: to accumulate
+              item: es:word:acumular
+            - term: proceso
+              match: process
+              item: es:word:proceso
+            - term: concebir
+              match: to conceive
+              item: es:word:concebir
+            - term: enganchar
+              match: to hook
+              item: es:word:enganchar
+            - term: clavar
+              match: to nail
+              item: es:word:clavar

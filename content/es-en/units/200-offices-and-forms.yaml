@@ -1,0 +1,1346 @@
+# B2 unit 200. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:offices-and-forms
+section: es-en:b2-2
+title: Red tape
+status: published
+lessons:
+  - key: es-en:b2:offices-and-forms:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:burocrático
+      - es:word:documentación
+      - es:word:matricular
+      - es:word:autorización
+      - es:word:regulación
+      - es:word:normativa
+      - es:word:procedimiento
+      - es:word:aprobación
+      - es:word:complementario
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: emprendedor
+              match: enterprising
+              item: es:word:emprendedor
+            - term: gestor
+              match: manager
+              item: es:word:gestor
+            - term: administrador
+              match: administrator
+              item: es:word:administrador
+            - term: rendimiento
+              match: performance
+              item: es:word:rendimiento
+            - term: incorporación
+              match: incorporation
+              item: es:word:incorporación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: competición
+              match: competition
+              item: es:word:competición
+            - term: logro
+              match: achievement
+              item: es:word:logro
+            - term: emprendedor
+              match: enterprising
+              item: es:word:emprendedor
+            - term: gestor
+              match: manager
+              item: es:word:gestor
+            - term: administrador
+              match: administrator
+              item: es:word:administrador
+  - key: es-en:b2:offices-and-forms:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:convocatoria
+      - es:word:asignar
+      - es:word:distribución
+      - es:word:modalidad
+      - es:word:optativo
+      - es:word:indefinido
+      - es:word:especificar
+      - es:word:específico
+      - es:word:respecto
+      - es:word:remitir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: localidad
+              match: town
+              item: es:word:localidad
+            - term: equipamiento
+              match: equipment
+              item: es:word:equipamiento
+            - term: maquinaria
+              match: machinery
+              item: es:word:maquinaria
+            - term: productividad
+              match: productivity
+              item: es:word:productividad
+            - term: productivo
+              match: productive
+              item: es:word:productivo
+  - key: es-en:b2:offices-and-forms:register-formal
+    type: grammar
+    title: 'Se ruega silencio: the language of notices and official letters'
+    status: published
+    items:
+      - es:grammar:register-formal
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please do not smoke. (a notice; use rogar)”?
+          options:
+            - text: Se ruega no fume que.
+            - text: Se ruega de no fumar.
+            - text: Se ruega no fumar.
+            - text: Se ruegan no fumando.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We ask passengers to remain seated. (official)”?
+          options:
+            - text: Rogamos a los pasajeros que permanecen sentados.
+            - text: Rogamos los pasajeros permanecer que sentados.
+            - text: Rogamos a los pasajeros permanezcan que sentados.
+            - text: Rogamos a los pasajeros que permanezcan sentados.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “regarding your letter (formal, polite)”?
+          options:
+            - text: con respecto de su carta a
+            - text: en respecto su carta
+            - text: con el respeto a su carta
+            - text: con respecto a su carta
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The student must hand in the document.
+            (official)”?
+          options:
+            - text: El alumno deberá entregue el documento.
+            - text: El alumno deberá entregar el documento.
+            - text: El alumno debiera entregará el documento.
+            - text: El alumno tiene entregar el documento.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Le comunicamos que su solicitud ha sido aprobada.” mean?
+          options:
+            - text: We are approving your application now.
+            - text: We have asked you to send an application.
+            - text: Tell us if your application was approved.
+            - text: We inform you that your application has been approved.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Deberá presentar dicho certificado en cinco días.” mean?
+          options:
+            - text: You must submit that certificate within five days.
+            - text: You owe us five certificates.
+            - text: They told you to submit it five days ago.
+            - text: The certificate says that you have five days.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se solicita personal para el verano.” mean?
+          options:
+            - text: Staff wanted for the summer.
+            - text: The staff has asked for a summer break.
+            - text: We need personal things for the summer.
+            - text: Summer staff may not apply.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one would you see on the wall of a hospital?
+          options:
+            - text: Cállate.
+            - text: ¿Te callas?
+            - text: Silencio, tío.
+            - text: Se ruega silencio.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El contrato ha ___ ser firmado por ambos.” Which word fits?
+          options:
+            - text: que
+            - text: a
+            - text: de
+            - text: por
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “En un plazo ___ diez días” is…
+          options:
+            - text: within ten days
+            - text: ten days ago
+            - text: every ten days
+            - text: for ten years
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We inform you that the office will be closed. (use comunicar)
+          before: 'Les '
+          after: ' que la oficina estará cerrada.'
+          accept:
+            - text: comunicamos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please close the door. (a notice; use rogar)
+          before: 'Se '
+          after: ' cerrar la puerta.'
+          accept:
+            - text: ruega
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We ask you to wait in the hall. (polite; use esperar)
+          before: 'Le rogamos que '
+          after: ' en la sala.'
+          accept:
+            - text: espere
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In relation to your question, we have no news.
+          before: 'En relación '
+          after: ' su pregunta, no tenemos novedades.'
+          accept:
+            - text: con
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The said form is on our website. (use dicho)
+          before: ''
+          after: ' formulario está en nuestra página.'
+          accept:
+            - text: Dicho
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You will have to show your passport. (official; use deber, future)
+          before: ''
+          after: ' mostrar su pasaporte.'
+          accept:
+            - text: Deberá
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please turn off your phones. (a notice; use rogar, apagar)
+          answer:
+            text: Se ruega apagar los teléfonos.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: ruega
+                base: rogar
+                reading: ruega
+                item: es:word:rogar
+              - surface: apagar
+                base: apagar
+                reading: apagar
+                item: es:word:apagar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: teléfonos
+                base: teléfono
+                reading: teléfonos
+                item: es:word:teléfono
+          distractors:
+            - surface: ruegan
+              base: rogar
+              reading: ruegan
+              item: es:word:rogar
+            - surface: apaguen
+              base: apagar
+              reading: apaguen
+              item: es:word:apagar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We inform you that the period has ended. (polite; use comunicar, plazo,
+            terminar)
+          answer:
+            text: Le comunicamos que el plazo ha terminado.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: comunicamos
+                base: comunicar
+                reading: comunicamos
+                item: es:word:comunicar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: plazo
+                base: plazo
+                reading: plazo
+                item: es:word:plazo
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: terminado
+                base: terminar
+                reading: terminado
+                item: es:word:terminar
+          distractors:
+            - surface: haya
+              base: haber
+              reading: haya
+              item: es:word:haber
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Regarding your call, we have solved the problem. (polite; use respecto,
+            llamada)
+          answer:
+            text: Con respecto a su llamada, hemos resuelto el problema.
+            tiles:
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: respecto
+                base: respecto
+                reading: respecto
+                item: es:word:respecto
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: llamada
+                base: llamada
+                reading: llamada
+                item: es:word:llamada
+              - surface: hemos
+                base: haber
+                reading: hemos
+                item: es:word:haber
+              - surface: resuelto
+                base: resolver
+                reading: resuelto
+                item: es:word:resolver
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: problema
+                base: problema
+                reading: problema
+                item: es:word:problema
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We request that you confirm the date. (polite; use solicitar, confirmar)
+          answer:
+            text: Le solicitamos que confirme la fecha.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: solicitamos
+                base: solicitar
+                reading: solicitamos
+                item: es:word:solicitar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: confirme
+                base: confirmar
+                reading: confirme
+                item: es:word:confirmar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fecha
+                base: fecha
+                reading: fecha
+                item: es:word:fecha
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The students will hand in the work on Monday. (official; use entregar,
+            el trabajo)
+          answer:
+            text: Los alumnos entregarán el trabajo el lunes.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: alumnos
+                base: alumno
+                reading: alumnos
+                item: es:word:alumno
+              - surface: entregarán
+                base: entregar
+                reading: entregarán
+                item: es:word:entregar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: lunes
+                base: lunes
+                reading: lunes
+                item: es:word:lunes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 6
+              - 0
+              - 1
+              - 2
+              - 5
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Please do not touch. (a notice; use rogar)
+          answer:
+            text: Se ruega no tocar.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: ruega
+                base: rogar
+                reading: ruega
+                item: es:word:rogar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tocar
+                base: tocar
+                reading: tocar
+                item: es:word:tocar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The date must appear on the form. (use haber de, constar)
+          answer:
+            text: La fecha ha de constar en el formulario.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fecha
+                base: fecha
+                reading: fecha
+                item: es:word:fecha
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: constar
+                base: constar
+                reading: constar
+                item: es:word:constar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: formulario
+                base: formulario
+                reading: formulario
+                item: es:word:formulario
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:b2:offices-and-forms:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:deletrear
+      - es:word:consonante
+      - es:word:indicación
+      - es:word:incompleto
+      - es:word:incorrecto
+      - es:word:depósito
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: competencia
+              match: competition
+              item: es:word:competencia
+            - term: competidor
+              match: competitor
+              item: es:word:competidor
+            - term: planificación
+              match: planning
+              item: es:word:planificación
+            - term: expectativa
+              match: expectation
+              item: es:word:expectativa
+            - term: exitoso
+              match: successful
+              item: es:word:exitoso
+  - key: es-en:b2:offices-and-forms:infinitive-noun
+    type: grammar
+    title: 'Viajar es vivir, el ir y venir: the infinitive as a noun'
+    status: published
+    items:
+      - es:grammar:infinitive-noun
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Filling in forms bores me.”?
+          options:
+            - text: Rellenando formularios me aburre.
+            - text: Relleno de formularios me aburre.
+            - text: El rellenando formularios me aburre.
+            - text: Rellenar formularios me aburre.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Eating and sleeping is important.”?
+          options:
+            - text: Comiendo y durmiendo es importante.
+            - text: Comer y dormir son importantes de.
+            - text: Comer y dormir es importante.
+            - text: Comido y dormido es importante.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “at dawn”?
+          options:
+            - text: al amaneciendo
+            - text: en el amanecido
+            - text: a amanecer
+            - text: al amanecer
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “human beings”?
+          options:
+            - text: los sidos humanos
+            - text: los ser humanos
+            - text: los siendo humanos
+            - text: los seres humanos
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Querer es poder.” mean?
+          options:
+            - text: He wants to be able to.
+            - text: Love is power.
+            - text: You can want everything.
+            - text: Where there is a will, there is a way.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El ir y venir de los coches no me deja dormir.” mean?
+          options:
+            - text: The cars will come and go while I sleep.
+            - text: I sleep in the car when I travel.
+            - text: They will not let me go to sleep in the car.
+            - text: The coming and going of the cars does not let me sleep.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “En mi parecer, el trámite es inútil.” mean?
+          options:
+            - text: The procedure seems to be over.
+            - text: It appears that the procedure is useful.
+            - text: I look as if I were useless.
+            - text: In my opinion, the procedure is useless.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ los nombres es obligatorio.” (spelling) Which form fits?
+          options:
+            - text: Deletreando
+            - text: Deletreado
+            - text: El deletreando
+            - text: Deletrear
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Los ___ de un ciudadano” (duties) Which form fits?
+          options:
+            - text: deberes
+            - text: deber
+            - text: debiendo
+            - text: debidos
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Vivir aquí es muy ___.” Which form fits?
+          options:
+            - text: cara
+            - text: caros
+            - text: caras
+            - text: caro
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Waiting is boring. (use esperar)
+          before: ''
+          after: ' es aburrido.'
+          accept:
+            - text: Esperar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Driving at night tires me. (use conducir)
+          before: ''
+          after: ' de noche me cansa.'
+          accept:
+            - text: Conducir
+            - text: Manejar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The children have not done their homework. (use deber)
+          before: 'Los niños no han hecho los '
+          after: .
+          accept:
+            - text: deberes
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I like getting up late. (use levantarse)
+          before: 'Me gusta '
+          after: ' tarde.'
+          accept:
+            - text: levantarme
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Her way of speaking is very formal. (use modo, hablar)
+          before: 'Su modo de '
+          after: ' es muy formal.'
+          accept:
+            - text: hablar
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was a pleasure to meet you. (polite; use conocer)
+          before: 'Fue un placer '
+          after: .
+          accept:
+            - text: conocerlo
+            - text: conocerla
+            - text: conocerle
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Learning a language takes years. (use aprender, llevar)
+          answer:
+            text: Aprender una lengua lleva años.
+            tiles:
+              - surface: aprender
+                base: aprender
+                reading: aprender
+                item: es:word:aprender
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: lengua
+                base: lengua
+                reading: lengua
+                item: es:word:lengua
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+          distractors:
+            - surface: aprendiendo
+              base: aprender
+              reading: aprendiendo
+              item: es:word:aprender
+            - surface: llevan
+              base: llevar
+              reading: llevan
+              item: es:word:llevar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Not knowing the truth is worse. (use saber, peor)
+          answer:
+            text: No saber la verdad es peor.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: saber
+                base: saber
+                reading: saber
+                item: es:word:saber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: peor
+                base: peor
+                reading: peor
+                item: es:word:peor
+          distractors:
+            - surface: sabiendo
+              base: saber
+              reading: sabiendo
+              item: es:word:saber
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Laughing is healthy. (use reír, sano)
+          answer:
+            text: Reír es muy sano.
+            tiles:
+              - surface: reír
+                base: reír
+                reading: reír
+                item: es:word:reír
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: sano
+                base: sano
+                reading: sano
+                item: es:word:sano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Going there without an appointment is a waste of time. (use ir allí,
+            cita, una pérdida)
+          answer:
+            text: Ir allí sin cita es una pérdida de tiempo.
+            tiles:
+              - surface: ir
+                base: ir
+                reading: ir
+                item: es:word:ir
+              - surface: allí
+                base: allí
+                reading: allí
+                item: es:word:allí
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: cita
+                base: cita
+                reading: cita
+                item: es:word:cita
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: pérdida
+                base: pérdida
+                reading: pérdida
+                item: es:word:pérdida
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: tiempo
+                base: tiempo
+                reading: tiempo
+                item: es:word:tiempo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Leaving without paying is a crime. (use irse, un delito)
+          answer:
+            text: Irse sin pagar es un delito.
+            tiles:
+              - surface: irse
+                base: ir
+                reading: irse
+                item: es:word:ir
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: pagar
+                base: pagar
+                reading: pagar
+                item: es:word:pagar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: delito
+                base: delito
+                reading: delito
+                item: es:word:delito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: We arrived at dusk. (use al, anochecer)
+          answer:
+            text: Llegamos al anochecer.
+            tiles:
+              - surface: llegamos
+                base: llegar
+                reading: llegamos
+                item: es:word:llegar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: anochecer
+                base: anochecer
+                reading: anochecer
+                item: es:word:anochecer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Working and studying is hard. (use duro)
+          answer:
+            text: Trabajar y estudiar es duro.
+            tiles:
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: estudiar
+                base: estudiar
+                reading: estudiar
+                item: es:word:estudiar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: duro
+                base: duro
+                reading: duro
+                item: es:word:duro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+  - key: es-en:b2:offices-and-forms:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:offices-and-forms:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You give your documents again and again. It is
+            very…”?
+          options:
+            - text: burocrático
+            - text: optativo
+            - text: complementario
+            - text: específico
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Deberá remitir la documentación en un plazo de diez días.”
+            mean?
+          options:
+            - text: They sent you the documents ten days ago.
+            - text: The documents are ten days old.
+            - text: You must send in the documents within ten days.
+            - text: You owe them ten documents.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: B, c, d and f are…
+          options:
+            - text: indicaciones
+            - text: modalidades
+            - text: consonantes
+            - text: normas
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A course that you may choose or not is…
+          options:
+            - text: incompleto
+            - text: incorrecto
+            - text: complicado
+            - text: optativo
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please spell your last name. (polite; use deletrear)
+          before: ''
+          after: ' su apellido, por favor.'
+          accept:
+            - text: Deletree
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: To enroll, fill in this form. (a notice; use matricularse)
+          before: 'Para '
+          after: ', rellenar este formulario.'
+          accept:
+            - text: matricularse
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We need your authorization. (polite; use autorización)
+          before: 'Necesitamos su '
+          after: .
+          accept:
+            - text: autorización
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Your application is incomplete. (polite; use solicitud)
+          answer:
+            text: Su solicitud está incompleta.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: solicitud
+                base: solicitud
+                reading: solicitud
+                item: es:word:solicitud
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: incompleta
+                base: incompleto
+                reading: incompleta
+                item: es:word:incompleto
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: incompleto
+              base: incompleto
+              reading: incompleto
+              item: es:word:incompleto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Regarding the deposit, please specify the date. (a notice; use respecto,
+            depósito, se ruega, especificar)
+          answer:
+            text: Con respecto al depósito, se ruega especificar la fecha.
+            tiles:
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: respecto
+                base: respecto
+                reading: respecto
+                item: es:word:respecto
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: depósito
+                base: depósito
+                reading: depósito
+                item: es:word:depósito
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: ruega
+                base: rogar
+                reading: ruega
+                item: es:word:rogar
+              - surface: especificar
+                base: especificar
+                reading: especificar
+                item: es:word:especificar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fecha
+                base: fecha
+                reading: fecha
+                item: es:word:fecha
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: blog
+              match: blog
+              item: es:word:blog
+            - term: servidor
+              match: server
+              item: es:word:servidor
+            - term: configurar
+              match: to form
+              item: es:word:configurar
+            - term: adjuntar
+              match: to attach
+              item: es:word:adjuntar
+            - term: adjunto
+              match: attached
+              item: es:word:adjunto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: descargar
+              match: to download
+              item: es:word:descargar
+            - term: saturar
+              match: to saturate
+              item: es:word:saturar
+            - term: recargar
+              match: to recharge
+              item: es:word:recargar
+            - term: editar
+              match: to edit
+              item: es:word:editar
+            - term: audio
+              match: audio
+              item: es:word:audio
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: interactivo
+              match: interactive
+              item: es:word:interactivo
+            - term: interactuar
+              match: to interact
+              item: es:word:interactuar
+            - term: electromagnético
+              match: electromagnetic
+              item: es:word:electromagnético
+            - term: potencial
+              match: potential
+              item: es:word:potencial
+            - term: localización
+              match: location
+              item: es:word:localización
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: radiación
+              match: radiation
+              item: es:word:radiación
+            - term: plantilla
+              match: template
+              item: es:word:plantilla
+            - term: modificar
+              match: to modify
+              item: es:word:modificar
+            - term: modificación
+              match: modification
+              item: es:word:modificación
+            - term: difusión
+              match: spreading
+              item: es:word:difusión
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pin
+              match: pin
+              item: es:word:pin
+            - term: viñeta
+              match: cartoon
+              item: es:word:viñeta
+            - term: tebeo
+              match: comic
+              item: es:word:tebeo
+            - term: modernizar
+              match: to modernize
+              item: es:word:modernizar
+            - term: telefonear
+              match: to telephone
+              item: es:word:telefonear

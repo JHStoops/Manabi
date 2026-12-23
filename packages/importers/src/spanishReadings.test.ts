@@ -77,6 +77,7 @@ test.each([
   ['Cuando la hayas leído, dímelo.', 'cuando lo haber leer decir'],
   ['Date prisa.', 'dar prisa'],
   ['Todos mienten.', 'todo mentir'],
+  ['Primero haz un esquema.', 'primero hacer un esquema'],
   ['Cualquiera puede hacerlo.', 'cualquiera poder hacer'],
   ['Fue un día larguísimo.', 'ser un día largo'],
 ])('%s', (text, bases) => {

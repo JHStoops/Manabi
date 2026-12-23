@@ -1,0 +1,1512 @@
+# B2 unit 191. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:doctors-and-patients
+section: es-en:b2-1
+title: At the clinic
+status: published
+lessons:
+  - key: es-en:b2:doctors-and-patients:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:diagnosticar
+      - es:word:epidemia
+      - es:word:contagioso
+      - es:word:dispensario
+      - es:word:recetar
+      - es:word:penicilina
+      - es:word:patología
+      - es:word:psiquiatra
+      - es:word:hormona
+      - es:word:cerebral
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retraso
+              match: delay
+              item: es:word:retraso
+            - term: retrasar
+              match: to delay
+              item: es:word:retrasar
+            - term: peaje
+              match: toll
+              item: es:word:peaje
+            - term: neumático
+              match: tire
+              item: es:word:neumático
+            - term: tarifa
+              match: rate
+              item: es:word:tarifa
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: detectar
+              match: to detect
+              item: es:word:detectar
+            - term: impensable
+              match: unthinkable
+              item: es:word:impensable
+            - term: interminable
+              match: interminable
+              item: es:word:interminable
+            - term: apartado
+              match: section
+              item: es:word:apartado
+            - term: quebrada
+              match: ravine
+              item: es:word:quebrada
+  - key: es-en:b2:doctors-and-patients:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:arteria
+      - es:word:cicatriz
+      - es:word:crónico
+      - es:word:doloroso
+      - es:word:parir
+      - es:word:pardo
+      - es:word:facial
+      - es:word:vertebral
+      - es:word:delicado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: transferencia
+              match: transfer
+              item: es:word:transferencia
+            - term: demanda
+              match: demand
+              item: es:word:demanda
+            - term: barrera
+              match: barrier
+              item: es:word:barrera
+            - term: frecuentar
+              match: to frequent
+              item: es:word:frecuentar
+            - term: cercanía
+              match: proximity
+              item: es:word:cercanía
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trámite
+              match: procedure
+              item: es:word:trámite
+            - term: liar
+              match: to tie up
+              item: es:word:liar
+            - term: acelerar
+              match: to accelerate
+              item: es:word:acelerar
+            - term: retraso
+              match: delay
+              item: es:word:retraso
+            - term: retrasar
+              match: to delay
+              item: es:word:retrasar
+  - key: es-en:b2:doctors-and-patients:con-tal-de-que
+    type: grammar
+    title: 'Con tal de que, siempre que: on condition that'
+    status: published
+    items:
+      - es:grammar:con-tal-de-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I'll lend it to you as long as you give it back.
+            (to a friend)”?
+          options:
+            - text: Te lo presto con tal de que me lo devuelvas.
+            - text: Te lo presto con tal de que me lo devuelves.
+            - text: Te lo presto con tal que de me lo devuelvas.
+            - text: Te lo presto con tal de me lo devolver.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He would do anything just to win.”?
+          options:
+            - text: Haría cualquier cosa con tal de que ganar.
+            - text: Haría cualquier cosa con tal ganando.
+            - text: Haría cualquier cosa con tal de ganar.
+            - text: Haría cualquier cosa por tal que ganar.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Whenever they invite me, I go.”?
+          options:
+            - text: Siempre que me invitan, voy.
+            - text: Siempre que me inviten, voy.
+            - text: Siempre me que invitan, voy.
+            - text: Siempre cuando que me invitar, voy.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Take your coat in case it is cold. (to a friend)”?
+          options:
+            - text: Llévate el abrigo por si que haga frío.
+            - text: Llévate el abrigo en caso hace frío.
+            - text: Llévate el abrigo por si hace frío.
+            - text: Llévate el abrigo con tal de frío.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Puedes quedarte siempre y cuando no hagas ruido.” mean?
+          options:
+            - text: You can stay whenever there is no noise.
+            - text: You always make noise when you stay.
+            - text: You can stay as long as you do not make noise.
+            - text: You cannot stay because you make noise.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “En caso de que le duela, llámeme.” mean?
+          options:
+            - text: Call me if you are a doctor.
+            - text: It hurt, so I called.
+            - text: It hurts when they call me.
+            - text: In case it hurts, call me.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Me dejó salir con tal de que volviera pronto.” mean?
+          options:
+            - text: She let me go out provided that I came back soon.
+            - text: She left me and came back soon.
+            - text: She let me go out because I had come back soon.
+            - text: She will let me go out if I come back.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Iremos siempre que ___ buen tiempo.” (on that condition) Which form
+            fits?
+          options:
+            - text: hace
+            - text: hará
+            - text: haga
+            - text: hacía
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Siempre que ___ a Lima, visito a mi tía.” (it is my custom) Which form
+            fits?
+          options:
+            - text: vaya
+            - text: voy
+            - text: iré
+            - text: fuera
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Aceptaría el trabajo con tal de que me ___ bien.” Which form fits?
+          options:
+            - text: pagan
+            - text: pagaran
+            - text: paguen ayer
+            - text: pagarían
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You can eat everything, provided that you do not add salt. (to a friend;
+            use añadir)
+          before: 'Puedes comer de todo con tal de que no '
+          after: ' sal.'
+          accept:
+            - text: añadas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She would do anything just to see him.
+          before: 'Haría cualquier cosa con '
+          after: ' de verlo.'
+          accept:
+            - text: tal
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We will go out as long as it does not rain. (use llover)
+          before: 'Saldremos siempre que no '
+          after: .
+          accept:
+            - text: llueva
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Whenever I eat fish, I feel ill. (use comer)
+          before: 'Siempre que '
+          after: ' pescado, me siento mal.'
+          accept:
+            - text: como
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In case there is no doctor, go to the hospital. (to a friend; use haber)
+          before: 'En caso de que no '
+          after: ' médico, ve al hospital.'
+          accept:
+            - text: haya
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will tell you, provided that you keep the secret. (to a friend; use
+            guardar)
+          before: 'Te lo diré siempre y '
+          after: ' guardes el secreto.'
+          accept:
+            - text: cuando
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You can go home, provided that you rest. (polite; use con tal de que,
+            descansar)
+          answer:
+            text: Puede irse a casa con tal de que descanse.
+            tiles:
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: irse
+                base: ir
+                reading: irse
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: descanse
+                base: descansar
+                reading: descanse
+                item: es:word:descansar
+          distractors:
+            - surface: descansa
+              base: descansar
+              reading: descansa
+              item: es:word:descansar
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I would sell everything just to pay for the operation. (use con tal de,
+            la operación)
+          answer:
+            text: Vendería todo con tal de pagar la operación.
+            tiles:
+              - surface: vendería
+                base: vender
+                reading: vendería
+                item: es:word:vender
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: pagar
+                base: pagar
+                reading: pagar
+                item: es:word:pagar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: operación
+                base: operación
+                reading: operación
+                item: es:word:operación
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: pague
+              base: pagar
+              reading: pague
+              item: es:word:pagar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Take the pills in case it hurts. (to a friend; use llevarse, las
+            pastillas, por si)
+          answer:
+            text: Llévate las pastillas por si te duele.
+            tiles:
+              - surface: llévate
+                base: llevar
+                reading: llévate
+                item: es:word:llevar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: pastillas
+                base: pastilla
+                reading: pastillas
+                item: es:word:pastilla
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: duele
+                base: doler
+                reading: duele
+                item: es:word:doler
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I will help you as long as you help me. (to a friend; use siempre que)
+          answer:
+            text: Te ayudaré siempre que me ayudes.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: ayudaré
+                base: ayudar
+                reading: ayudaré
+                item: es:word:ayudar
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: ayudes
+                base: ayudar
+                reading: ayudes
+                item: es:word:ayudar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They let us in on condition that we did not touch anything. (use dejar
+            entrar, con tal de que)
+          answer:
+            text: Nos dejaron entrar con tal de que no tocáramos nada.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: dejaron
+                base: dejar
+                reading: dejaron
+                item: es:word:dejar
+              - surface: entrar
+                base: entrar
+                reading: entrar
+                item: es:word:entrar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tocáramos
+                base: tocar
+                reading: tocáramos
+                item: es:word:tocar
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Whenever it rains, my knee hurts.
+          answer:
+            text: Siempre que llueve, me duele la rodilla.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: duele
+                base: doler
+                reading: duele
+                item: es:word:doler
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: rodilla
+                base: rodilla
+                reading: rodilla
+                item: es:word:rodilla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: She lied just to keep the job. (use con tal de, conservar)
+          answer:
+            text: Mintió con tal de conservar el trabajo.
+            tiles:
+              - surface: mintió
+                base: mentir
+                reading: mintió
+                item: es:word:mentir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: conservar
+                base: conservar
+                reading: conservar
+                item: es:word:conservar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:b2:doctors-and-patients:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:alertar
+      - es:word:rehabilitar
+      - es:word:saliva
+      - es:word:tasa
+      - es:word:inferior
+      - es:word:imperfecto
+      - es:word:salvo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desplazamiento
+              match: movement
+              item: es:word:desplazamiento
+            - term: desviar
+              match: to divert
+              item: es:word:desviar
+            - term: cancha
+              match: court
+              item: es:word:cancha
+            - term: vistazo
+              match: glance
+              item: es:word:vistazo
+            - term: inquieto
+              match: restless
+              item: es:word:inquieto
+  - key: es-en:b2:doctors-and-patients:a-menos-que
+    type: grammar
+    title: 'A menos que, a no ser que: unless'
+    status: published
+    items:
+      - es:grammar:a-menos-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I won't go unless you come with me. (to a friend;
+            use acompañar)”?
+          options:
+            - text: No iré a menos que me acompañas.
+            - text: No iré a menos que me acompañes.
+            - text: No iré a menos que no me acompañarás.
+            - text: No iré a menos me acompañes.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We'll meet on Monday unless something changes.”?
+          options:
+            - text: Nos vemos el lunes, a no ser que cambie algo.
+            - text: Nos vemos el lunes, a no ser que cambia algo.
+            - text: Nos vemos el lunes, a no que ser cambie algo.
+            - text: Nos vemos el lunes, a ser no cambie algo.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Everybody came except him.”?
+          options:
+            - text: Vinieron todos salvo él.
+            - text: Vinieron todos a menos él.
+            - text: Vinieron todos salvo que él.
+            - text: Vinieron todos a no ser que él.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which sentence means “Do not take it unless it hurts. (to a friend: a
+            pill)”?'
+          options:
+            - text: No la tomes a menos que te duele.
+            - text: No la tomes a menos que no te dolerá.
+            - text: No la tomes a menos te duela que.
+            - text: No la tomes a menos que te duela.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No hablará a menos que le preguntes.” mean?
+          options:
+            - text: He will speak less if you ask him.
+            - text: He will not speak unless you ask him.
+            - text: He will not speak, so do not ask him.
+            - text: He speaks more when you ask him.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “A no ser que me equivoque, usted es el dentista.” mean?
+          options:
+            - text: Unless I am mistaken, you are the dentist.
+            - text: 'I am wrong: you are not the dentist.'
+            - text: The dentist is never wrong.
+            - text: I will not be wrong if I am a dentist.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No saldría de casa a menos que fuera urgente.” mean?
+          options:
+            - text: I left the house because it was urgent.
+            - text: I will not leave the house, although it is urgent.
+            - text: It is less urgent to leave the house.
+            - text: I would not leave the house unless it were urgent.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Llegaremos a las seis, a menos que ___ tráfico.” Which form fits?
+          options:
+            - text: haya
+            - text: hay
+            - text: habrá
+            - text: no hay
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No voy a menos que vengas” is the same as…
+          options:
+            - text: No voy si vienes.
+            - text: No voy si no vienes.
+            - text: Voy si no vienes.
+            - text: Voy aunque no vengas.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “No lo ___ hecho a menos que se lo hubieran pedido.” Which form fits?
+          options:
+            - text: habría
+            - text: habrá
+            - text: ha
+            - text: haya
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We will go to the beach unless it rains. (use llover)
+          before: 'Iremos a la playa a menos que '
+          after: .
+          accept:
+            - text: llueva
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You will not get better unless you rest. (to a friend; use descansar)
+          before: 'No mejorarás a menos que '
+          after: .
+          accept:
+            - text: descanses
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Unless I tell you otherwise, come at five. (to a friend)
+          before: 'A no '
+          after: ' que te diga otra cosa, ven a las cinco.'
+          accept:
+            - text: ser
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I eat everything except meat. (use salvo or another word)
+          before: 'Como de todo, '
+          after: ' carne.'
+          accept:
+            - text: salvo
+            - text: excepto
+            - text: menos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They will not come unless we invite them. (use invitar)
+          before: 'No vendrán a '
+          after: ' que los invitemos.'
+          accept:
+            - text: menos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She would not lie unless she were afraid. (use tener)
+          before: 'No mentiría a menos que '
+          after: ' miedo.'
+          accept:
+            - text: tuviera
+            - text: tuviese
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not call unless it is urgent. (to a friend; use a menos que, ser)
+          answer:
+            text: No llames a menos que sea urgente.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: llames
+                base: llamar
+                reading: llames
+                item: es:word:llamar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: urgente
+                base: urgente
+                reading: urgente
+                item: es:word:urgente
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: si
+              base: si
+              reading: si
+              item: es:word:si
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Unless it hurts a lot, do not go to the hospital. (to a friend; use a no
+            ser que, doler)
+          answer:
+            text: A no ser que te duela mucho, no vayas al hospital.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: duela
+                base: doler
+                reading: duela
+                item: es:word:doler
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: vayas
+                base: ir
+                reading: vayas
+                item: es:word:ir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+          distractors:
+            - surface: duele
+              base: doler
+              reading: duele
+              item: es:word:doler
+            - surface: vas
+              base: ir
+              reading: vas
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+            - - 1
+              - 8
+              - 9
+              - 10
+              - 0
+              - 7
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will not sign unless they pay me. (use a menos que, firmar)
+          answer:
+            text: No firmaré a menos que me paguen.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: firmaré
+                base: firmar
+                reading: firmaré
+                item: es:word:firmar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: paguen
+                base: pagar
+                reading: paguen
+                item: es:word:pagar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Unless you have an appointment, you cannot come in. (polite; use a no
+            ser que, cita, pasar)
+          answer:
+            text: A no ser que tenga cita, no puede pasar.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tenga
+                base: tener
+                reading: tenga
+                item: es:word:tener
+              - surface: cita
+                base: cita
+                reading: cita
+                item: es:word:cita
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: pasar
+                base: pasar
+                reading: pasar
+                item: es:word:pasar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 1
+              - 7
+              - 8
+              - 0
+              - 6
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Nobody knows except my sister. (use saber, lo, salvo)
+          answer:
+            text: Nadie lo sabe salvo mi hermana.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: salvo
+                base: salvo
+                reading: salvo
+                item: es:word:salvo
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: It does not hurt unless I touch it. (use a menos que, tocar)
+          answer:
+            text: No duele a menos que lo toque.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: duele
+                base: doler
+                reading: duele
+                item: es:word:doler
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: toque
+                base: tocar
+                reading: toque
+                item: es:word:tocar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: We will win unless he plays badly. (use a menos que)
+          answer:
+            text: Ganaremos a menos que juegue mal.
+            tiles:
+              - surface: ganaremos
+                base: ganar
+                reading: ganaremos
+                item: es:word:ganar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: juegue
+                base: jugar
+                reading: juegue
+                item: es:word:jugar
+              - surface: mal
+                base: mal
+                reading: mal
+                item: es:word:mal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 0
+  - key: es-en:b2:doctors-and-patients:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:doctors-and-patients:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The doctor told me which medicine to take. She…
+            it.”?
+          options:
+            - text: recetó
+            - text: parió
+            - text: alertó
+            - text: rehabilitó
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “No es contagioso, a no ser que tenga fiebre.” mean?
+          options:
+            - text: It is not contagious unless he has a fever.
+            - text: It is contagious, but he has no fever.
+            - text: He has a fever because it is contagious.
+            - text: It is contagious, although he has no fever.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: An illness that lasts for years is…
+          options:
+            - text: facial
+            - text: crónica
+            - text: contagiosa
+            - text: inferior
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The mark that stays on the skin after a cut is a…
+          options:
+            - text: cicatriz
+            - text: arteria
+            - text: saliva
+            - text: hormona
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She has a delicate stomach. (use delicado)
+          before: 'Tiene el estómago '
+          after: .
+          accept:
+            - text: delicado
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will take it as long as it is not painful. (use doloroso)
+          before: 'Lo haré con tal de que no sea '
+          after: .
+          accept:
+            - text: doloroso
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They diagnosed him with a rare illness. (use diagnosticar)
+          before: 'Le '
+          after: ' una enfermedad rara.'
+          accept:
+            - text: diagnosticaron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Unless they prescribe it for you, do not take it. (to a friend; use a
+            menos que, recetar)
+          answer:
+            text: A menos que te lo receten, no lo tomes.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: receten
+                base: recetar
+                reading: receten
+                item: es:word:recetar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: tomes
+                base: tomar
+                reading: tomes
+                item: es:word:tomar
+          distractors:
+            - surface: recetan
+              base: recetar
+              reading: recetan
+              item: es:word:recetar
+            - surface: tomas
+              base: tomar
+              reading: tomas
+              item: es:word:tomar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 6
+              - 4
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 7
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The psychiatrist listened to me for an hour. (a woman; use la
+            psiquiatra)
+          answer:
+            text: La psiquiatra me escuchó durante una hora.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: psiquiatra
+                base: psiquiatra
+                reading: psiquiatra
+                item: es:word:psiquiatra
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: escuchó
+                base: escuchar
+                reading: escuchó
+                item: es:word:escuchar
+              - surface: durante
+                base: durante
+                reading: durante
+                item: es:word:durante
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nutrición
+              match: nutrition
+              item: es:word:nutrición
+            - term: nutricional
+              match: nutritional
+              item: es:word:nutricional
+            - term: nutritivo
+              match: nutritious
+              item: es:word:nutritivo
+            - term: dietético
+              match: dietary
+              item: es:word:dietético
+            - term: hidratar
+              match: to moisturize
+              item: es:word:hidratar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hidrato
+              match: carbohydrate
+              item: es:word:hidrato
+            - term: codo
+              match: elbow
+              item: es:word:codo
+            - term: calcio
+              match: calcium
+              item: es:word:calcio
+            - term: obesidad
+              match: obesity
+              item: es:word:obesidad
+            - term: higiene
+              match: hygiene
+              item: es:word:higiene
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alérgico
+              match: allergic
+              item: es:word:alérgico
+            - term: alergia
+              match: allergy
+              item: es:word:alergia
+            - term: ágil
+              match: agile
+              item: es:word:ágil
+            - term: potenciar
+              match: to boost
+              item: es:word:potenciar
+            - term: flexionar
+              match: to bend
+              item: es:word:flexionar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: flexibilidad
+              match: flexibility
+              item: es:word:flexibilidad
+            - term: ejercitar
+              match: to exercise
+              item: es:word:ejercitar
+            - term: vigor
+              match: vigor
+              item: es:word:vigor
+            - term: vital
+              match: vital
+              item: es:word:vital
+            - term: adrenalina
+              match: adrenaline
+              item: es:word:adrenalina
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: windsurf
+              match: windsurfing
+              item: es:word:windsurf
+            - term: ciclista
+              match: cyclist
+              item: es:word:ciclista
+            - term: agudo
+              match: sharp
+              item: es:word:agudo
+            - term: aspirar
+              match: to vacuum
+              item: es:word:aspirar
+            - term: inclinar
+              match: to tilt
+              item: es:word:inclinar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: erguir
+              match: to raise
+              item: es:word:erguir
+            - term: cepillar
+              match: to brush
+              item: es:word:cepillar
+            - term: masticar
+              match: to chew
+              item: es:word:masticar
+            - term: tragar
+              match: to swallow
+              item: es:word:tragar
+            - term: atmósfera
+              match: atmosphere
+              item: es:word:atmósfera

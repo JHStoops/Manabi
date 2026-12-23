@@ -1,0 +1,1370 @@
+# B2 unit 192. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:recipes-pro
+section: es-en:b2-1
+title: From the oven
+status: published
+lessons:
+  - key: es-en:b2:recipes-pro:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:amasar
+      - es:word:cazuela
+      - es:word:alcachofa
+      - es:word:alubia
+      - es:word:espárrago
+      - es:word:garbanzo
+      - es:word:espeso
+      - es:word:rodaja
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bol
+              match: bowl
+              item: es:word:bol
+            - term: bistec
+              match: steak
+              item: es:word:bistec
+            - term: enchilar
+              match: to season with chili
+              item: es:word:enchilar
+            - term: nacho
+              match: nacho
+              item: es:word:nacho
+            - term: flan
+              match: flan
+              item: es:word:flan
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: confitería
+              match: candy store
+              item: es:word:confitería
+            - term: exprimir
+              match: to squeeze
+              item: es:word:exprimir
+            - term: rebanada
+              match: slice
+              item: es:word:rebanada
+            - term: bol
+              match: bowl
+              item: es:word:bol
+            - term: bistec
+              match: steak
+              item: es:word:bistec
+  - key: es-en:b2:recipes-pro:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:set
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sorbete
+              match: sorbet
+              item: es:word:sorbete
+            - term: sushi
+              match: sushi
+              item: es:word:sushi
+            - term: langostino
+              match: prawn
+              item: es:word:langostino
+            - term: añada
+              match: vintage
+              item: es:word:añada
+            - term: orujo
+              match: orujo
+              item: es:word:orujo
+  - key: es-en:b2:recipes-pro:de-modo-que
+    type: grammar
+    title: 'De modo que, de manera que: aim or result'
+    status: published
+    items:
+      - es:grammar:de-modo-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He kneaded it badly, so the bread came out hard.”?
+          options:
+            - text: Amasó mal, de modo que el pan quede duro.
+            - text: Amasó mal, de modo que el pan quedó duro.
+            - text: Amasó mal, del modo el pan quedó duro.
+            - text: Amasó mal, de modo que el pan quedara duro.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Place it so that it can be seen. (to a friend)”?
+          options:
+            - text: Colócalo de modo que se ve ayer.
+            - text: Colócalo de modo se vea.
+            - text: Colócalo de modo que se vea.
+            - text: Colócalo de modo que se verá visto.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “So you're not coming? (to a friend)”?
+          options:
+            - text: ¿De modo que no vengas?
+            - text: ¿Del modo no vienes?
+            - text: ¿De modo que no vienes?
+            - text: ¿De modo no que vienes?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She spoke slowly so that everybody could
+            understand. (her aim)”?
+          options:
+            - text: Habló despacio, de manera que todos entienden a.
+            - text: Habló despacio, de manera todos entendieran.
+            - text: Habló despacio, de manera que todos entendieran.
+            - text: Habló despacio, de manera que todos entenderían a.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Cortó la cebolla de tal manera que nadie la notó.” mean?
+          options:
+            - text: She cut the onion so that somebody would notice it.
+            - text: Nobody noticed how she cut her hand.
+            - text: She cut the onion in such a way that nobody noticed it.
+            - text: She did not cut the onion, but nobody noticed.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Coloca las sillas de forma que podamos vernos.” mean?
+          options:
+            - text: The chairs are placed, so we can see each other.
+            - text: You can see the shape of the chairs.
+            - text: We saw how you placed the chairs.
+            - text: Place the chairs so that we can see each other.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No había huevos, de modo que hicimos arroz.” mean?
+          options:
+            - text: There were no eggs, so we made rice.
+            - text: We made rice so that there would be no eggs.
+            - text: There was no way to make rice.
+            - text: We made eggs and rice in our own way.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Hierva el agua, de manera que ___ limpia.” (the aim) Which form fits?
+          options:
+            - text: queda
+            - text: quedará
+            - text: quede
+            - text: quedaba
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Hirvió el agua, de manera que ___ limpia.” (the result) Which form
+            fits?
+          options:
+            - text: quede
+            - text: quedara
+            - text: quedar
+            - text: quedó
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Tápalo de modo que no entre aire.” Why is it “entre”?
+          options:
+            - text: It is an aim.
+            - text: It is a result.
+            - text: It is a question.
+            - text: It is in the past.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It was raining, so we ate inside. (use modo)
+          before: 'Llovía, de '
+          after: ' que comimos dentro.'
+          accept:
+            - text: modo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Cut it so that there is some for everybody. (to a friend; use haber)
+          before: 'Córtalo de manera que '
+          after: ' para todos.'
+          accept:
+            - text: haya
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The oven broke, so we did not have dinner. (use cenar)
+          before: 'El horno se rompió, de modo que no '
+          after: .
+          accept:
+            - text: cenamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They hid it in such a way that nobody could find it. (their aim; use
+            poder)
+          before: 'Lo escondieron de forma que nadie '
+          after: ' encontrarlo.'
+          accept:
+            - text: pudiera
+            - text: pudiese
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: So you are the new cook? (to a friend; use manera)
+          before: '¿De '
+          after: ' que tú eres el nuevo cocinero?'
+          accept:
+            - text: manera
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Explain it so that a child understands it. (to a friend; use entender)
+          before: 'Explícalo de modo que lo '
+          after: ' un niño.'
+          accept:
+            - text: entienda
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Close the bag so that no air comes in. (to a friend; use modo, entrar)
+          answer:
+            text: Cierra la bolsa de modo que no entre aire.
+            tiles:
+              - surface: cierra
+                base: cerrar
+                reading: cierra
+                item: es:word:cerrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: bolsa
+                base: bolsa
+                reading: bolsa
+                item: es:word:bolsa
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: modo
+                base: modo
+                reading: modo
+                item: es:word:modo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: entre
+                base: entrar
+                reading: entre
+                item: es:word:entrar
+              - surface: aire
+                base: aire
+                reading: aire
+                item: es:word:aire
+          distractors:
+            - surface: entra
+              base: entrar
+              reading: entra
+              item: es:word:entrar
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Nobody was hungry, so we put the soup away. (use manera, guardar)
+          answer:
+            text: Nadie tenía hambre, de manera que guardamos la sopa.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: tenía
+                base: tener
+                reading: tenía
+                item: es:word:tener
+              - surface: hambre
+                base: hambre
+                reading: hambre
+                item: es:word:hambre
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: manera
+                base: manera
+                reading: manera
+                item: es:word:manera
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: guardamos
+                base: guardar
+                reading: guardamos
+                item: es:word:guardar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sopa
+                base: sopa
+                reading: sopa
+                item: es:word:sopa
+          distractors:
+            - surface: guardemos
+              base: guardar
+              reading: guardemos
+              item: es:word:guardar
+            - surface: así
+              base: así
+              reading: así
+              item: es:word:así
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Put the table so that we all fit. (to a friend; use poner, de modo que,
+            caber)
+          answer:
+            text: Pon la mesa de modo que quepamos todos.
+            tiles:
+              - surface: pon
+                base: poner
+                reading: pon
+                item: es:word:poner
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: modo
+                base: modo
+                reading: modo
+                item: es:word:modo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: quepamos
+                base: caber
+                reading: quepamos
+                item: es:word:caber
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 7
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I had no money, so I walked. (use de modo que, caminar)
+          answer:
+            text: No tenía dinero, de modo que caminé.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tenía
+                base: tener
+                reading: tenía
+                item: es:word:tener
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: modo
+                base: modo
+                reading: modo
+                item: es:word:modo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: caminé
+                base: caminar
+                reading: caminé
+                item: es:word:caminar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: So you already knew it? (to a friend; use de modo que, saber)
+          answer:
+            text: ¿De modo que ya lo sabías?
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: modo
+                base: modo
+                reading: modo
+                item: es:word:modo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: sabías
+                base: saber
+                reading: sabías
+                item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: He wrote it so that nobody would understand it. (use de manera que)
+          answer:
+            text: Lo escribió de manera que nadie lo entendiera.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: escribió
+                base: escribir
+                reading: escribió
+                item: es:word:escribir
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: manera
+                base: manera
+                reading: manera
+                item: es:word:manera
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: entendiera
+                base: entender
+                reading: entendiera
+                item: es:word:entender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The bread was hard, so we threw it away. (use estar, de modo que, tirar)
+          answer:
+            text: El pan estaba duro, de modo que lo tiramos.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: duro
+                base: duro
+                reading: duro
+                item: es:word:duro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: modo
+                base: modo
+                reading: modo
+                item: es:word:modo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: tiramos
+                base: tirar
+                reading: tiramos
+                item: es:word:tirar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: es-en:b2:recipes-pro:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:envasar
+      - es:word:ahumar
+      - es:word:ración
+      - es:word:chupar
+      - es:word:asco
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tequila
+              match: tequila
+              item: es:word:tequila
+            - term: palillo
+              match: toothpick
+              item: es:word:palillo
+            - term: palta
+              match: avocado
+              item: es:word:palta
+            - term: seta
+              match: mushroom
+              item: es:word:seta
+            - term: consumición
+              match: drink
+              item: es:word:consumición
+  - key: es-en:b2:recipes-pro:le-for-things
+    type: grammar
+    title: 'Échale sal, se le añade agua: le for things'
+    status: published
+    items:
+      - es:grammar:le-for-things
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The soup has no taste; add salt to it. (to a
+            friend)”?
+          options:
+            - text: La sopa no sabe a nada; échala sal.
+            - text: La sopa no sabe a nada; échale sal.
+            - text: La sopa no sabe a nada; echa lo sal.
+            - text: La sopa no sabe a nada; échase sal.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Take the skin off the chicken. (to a friend)”?
+          options:
+            - text: Quítalo la piel al pollo.
+            - text: Quítale la piel al pollo.
+            - text: Quita su piel el pollo.
+            - text: Quítale la piel el pollo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Two eggs are added to it. (in a recipe)”?
+          options:
+            - text: Se le añade a dos huevos.
+            - text: Le se añaden dos huevos.
+            - text: Se lo añaden dos huevos.
+            - text: Se le añaden dos huevos.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I changed the bike's wheel.”?
+          options:
+            - text: Le cambié la rueda a la bici.
+            - text: La cambié la rueda a la bici.
+            - text: Le cambié su rueda la bici.
+            - text: Cambié la rueda en la bici a.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se le echa un poco de limón.” mean?
+          options:
+            - text: You add a little lemon to it.
+            - text: Somebody throws a lemon at him.
+            - text: It tastes a little of lemon.
+            - text: He is a little like a lemon.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Le faltan dos botones a la camisa.” mean?
+          options:
+            - text: He has two shirts without buttons.
+            - text: He lost his shirt and two buttons.
+            - text: The shirt is missing two buttons.
+            - text: Two buttons of the shirt are different.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ponles azúcar a las fresas.” mean?
+          options:
+            - text: Give them sugar and strawberries.
+            - text: The strawberries have no sugar.
+            - text: Put the strawberries in the sugar.
+            - text: Put sugar on the strawberries.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Este café está muy amargo. ___ azúcar.” (to a friend) Which one fits?
+          options:
+            - text: Ponlo
+            - text: Ponle
+            - text: Ponla
+            - text: Ponme lo
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿El vinagre? ___ en la ensalada.” (pour it, to a friend) Which one
+            fits?
+          options:
+            - text: Échale
+            - text: Échalo
+            - text: Échales
+            - text: Échate
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A Mexican opens the door and says “¡Pásale!”. What do they mean?
+          options:
+            - text: Give it to him!
+            - text: Go away!
+            - text: Pass the salt!
+            - text: Come in!
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Add more water to the rice. (to a friend; use echar)
+          before: ''
+          after: ' más agua al arroz.'
+          accept:
+            - text: Échale
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Milk is added to it. (use añadir)
+          before: 'Se le '
+          after: ' leche.'
+          accept:
+            - text: añade
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The table is missing a leg.
+          before: 'A la mesa '
+          after: ' falta una pata.'
+          accept:
+            - text: le
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Onions are added to them. (to the beans; use poner)
+          before: 'Se '
+          after: ' pone cebolla.'
+          accept:
+            - text: les
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They changed the color of the walls. (use les)
+          before: ''
+          after: ' cambiaron el color a las paredes.'
+          accept:
+            - text: Les
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Take the seeds out of the pepper. (to a friend; use quitar)
+          before: ''
+          after: ' las semillas al pimiento.'
+          accept:
+            - text: Quítale
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Garlic is added to the sauce. (use añadir, el ajo)
+          answer:
+            text: A la salsa se le añade ajo.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: salsa
+                base: salsa
+                reading: salsa
+                item: es:word:salsa
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: añade
+                base: añadir
+                reading: añade
+                item: es:word:añadir
+              - surface: ajo
+                base: ajo
+                reading: ajo
+                item: es:word:ajo
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Add a spoonful of oil to it. (to a friend; use echar, una cucharada)
+          answer:
+            text: Échale una cucharada de aceite.
+            tiles:
+              - surface: échale
+                base: echar
+                reading: échale
+                item: es:word:echar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cucharada
+                base: cucharada
+                reading: cucharada
+                item: es:word:cucharada
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: aceite
+                base: aceite
+                reading: aceite
+                item: es:word:aceite
+          distractors:
+            - surface: Échala
+              base: echar
+              reading: Échala
+              item: es:word:echar
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The car has a noise. (use al carro, le suena algo: something sounds)'
+          answer:
+            text: Al carro le suena algo.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: carro
+                base: carro
+                reading: carro
+                item: es:word:carro
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: suena
+                base: sonar
+                reading: suena
+                item: es:word:sonar
+              - surface: algo
+                base: algo
+                reading: algo
+                item: es:word:algo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Put a little salt on it. (to a friend; use poner, un poco)
+          answer:
+            text: Ponle un poco de sal.
+            tiles:
+              - surface: ponle
+                base: poner
+                reading: ponle
+                item: es:word:poner
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: sal
+                base: sal
+                reading: sal
+                item: es:word:sal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Two pages are missing from the book. (use faltar, al libro)
+          answer:
+            text: Al libro le faltan dos páginas.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: faltan
+                base: faltar
+                reading: faltan
+                item: es:word:faltar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: páginas
+                base: página
+                reading: páginas
+                item: es:word:página
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Take the lid off the pot. (to a friend; use quitar, la olla)
+          answer:
+            text: Quítale la tapa a la olla.
+            tiles:
+              - surface: quítale
+                base: quitar
+                reading: quítale
+                item: es:word:quitar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tapa
+                base: tapa
+                reading: tapa
+                item: es:word:tapa
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: olla
+                base: olla
+                reading: olla
+                item: es:word:olla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: No sugar is added to it. (use poner)
+          answer:
+            text: No se le pone azúcar.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: pone
+                base: poner
+                reading: pone
+                item: es:word:poner
+              - surface: azúcar
+                base: azúcar
+                reading: azúcar
+                item: es:word:azúcar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b2:recipes-pro:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:recipes-pro:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You work the flour and the water with your hands.
+            You…”?
+          options:
+            - text: ahúmas
+            - text: envasas
+            - text: amasas
+            - text: chupas
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Échales aceite a los espárragos.” mean?
+          options:
+            - text: Put oil on the asparagus.
+            - text: Throw the asparagus into the oil.
+            - text: The asparagus has too much oil.
+            - text: They sell oil and asparagus.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A thin, round piece of tomato is a…
+          options:
+            - text: ración
+            - text: rodaja
+            - text: cazuela
+            - text: set
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A sauce that is not like water at all is…
+          options:
+            - text: ahumada
+            - text: espesa
+            - text: sosa
+            - text: doble
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I ordered a portion of prawns. (use ración)
+          before: 'Pedí una '
+          after: ' de gambas.'
+          accept:
+            - text: ración
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Slice it so that each slice is thin. (to a friend; use ser)
+          before: 'Córtalo de modo que cada rodaja '
+          after: ' fina.'
+          accept:
+            - text: sea
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Chickpeas are added to the soup. (use añadir)
+          before: 'A la sopa se le '
+          after: ' garbanzos.'
+          accept:
+            - text: añaden
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Smoked fish disgusts me. (use dar asco, ahumado)
+          answer:
+            text: El pescado ahumado me da asco.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pescado
+                base: pescado
+                reading: pescado
+                item: es:word:pescado
+              - surface: ahumado
+                base: ahumado
+                reading: ahumado
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: da
+                base: dar
+                reading: da
+                item: es:word:dar
+              - surface: asco
+                base: asco
+                reading: asco
+                item: es:word:asco
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: ahumar
+              base: ahumar
+              reading: ahumar
+              item: es:word:ahumar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Cook the artichokes in a casserole. (to a friend; use cocinar, cazuela)
+          answer:
+            text: Cocina las alcachofas en una cazuela.
+            tiles:
+              - surface: cocina
+                base: cocinar
+                reading: cocina
+                item: es:word:cocinar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: alcachofas
+                base: alcachofa
+                reading: alcachofas
+                item: es:word:alcachofa
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cazuela
+                base: cazuela
+                reading: cazuela
+                item: es:word:cazuela
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diagnosticar
+              match: to diagnose
+              item: es:word:diagnosticar
+            - term: epidemia
+              match: epidemic
+              item: es:word:epidemia
+            - term: contagioso
+              match: contagious
+              item: es:word:contagioso
+            - term: dispensario
+              match: dispensary
+              item: es:word:dispensario
+            - term: recetar
+              match: to prescribe
+              item: es:word:recetar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: penicilina
+              match: penicillin
+              item: es:word:penicilina
+            - term: patología
+              match: pathology
+              item: es:word:patología
+            - term: psiquiatra
+              match: psychiatrist
+              item: es:word:psiquiatra
+            - term: hormona
+              match: hormone
+              item: es:word:hormona
+            - term: cerebral
+              match: cerebral
+              item: es:word:cerebral
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arteria
+              match: artery
+              item: es:word:arteria
+            - term: cicatriz
+              match: scar
+              item: es:word:cicatriz
+            - term: crónico
+              match: chronic
+              item: es:word:crónico
+            - term: doloroso
+              match: painful
+              item: es:word:doloroso
+            - term: parir
+              match: to give birth
+              item: es:word:parir
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pardo
+              match: brown
+              item: es:word:pardo
+            - term: facial
+              match: facial
+              item: es:word:facial
+            - term: vertebral
+              match: vertebral
+              item: es:word:vertebral
+            - term: delicado
+              match: delicate
+              item: es:word:delicado
+            - term: alertar
+              match: to alert
+              item: es:word:alertar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rehabilitar
+              match: to rehabilitate
+              item: es:word:rehabilitar
+            - term: saliva
+              match: saliva
+              item: es:word:saliva
+            - term: tasa
+              match: rate
+              item: es:word:tasa
+            - term: inferior
+              match: inferior
+              item: es:word:inferior
+            - term: imperfecto
+              match: imperfect
+              item: es:word:imperfecto
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: salvo
+              match: except
+              item: es:word:salvo
+            - term: nutrición
+              match: nutrition
+              item: es:word:nutrición
+            - term: nutricional
+              match: nutritional
+              item: es:word:nutricional
+            - term: nutritivo
+              match: nutritious
+              item: es:word:nutritivo
+            - term: dietético
+              match: dietary
+              item: es:word:dietético

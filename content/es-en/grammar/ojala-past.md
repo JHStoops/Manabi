@@ -30,6 +30,7 @@ detection:
 related:
   - es:grammar:esperar-que
   - es:grammar:imperfect-subjunctive
+  - es:grammar:ojala-hubiera
 ---
 
 One change of tense, and hope turns into a dream.
