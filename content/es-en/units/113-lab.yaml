@@ -1,0 +1,1479 @@
+# A2 unit 113. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:lab
+section: es-en:a2-5
+title: Science
+status: published
+lessons:
+  - key: es-en:a2:lab:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:ciencia
+      - es:word:científico
+      - es:word:laboratorio
+      - es:word:experimentar
+      - es:word:experto
+      - es:word:investigar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barriada
+              match: poor neighborhood
+              item: es:word:barriada
+            - term: comunitario
+              match: community
+              item: es:word:comunitario
+            - term: molesto
+              match: annoying
+              item: es:word:molesto
+            - term: cuidador
+              match: caretaker
+              item: es:word:cuidador
+            - term: tranquilidad
+              match: tranquility
+              item: es:word:tranquilidad
+  - key: es-en:a2:lab:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:investigación
+      - es:word:descubrimiento
+      - es:word:invención
+      - es:word:biólogo
+      - es:word:biológico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: solidaridad
+              match: solidarity
+              item: es:word:solidaridad
+            - term: voluntario
+              match: volunteer
+              item: es:word:voluntario
+            - term: agradecer
+              match: to thank
+              item: es:word:agradecer
+            - term: anfitrión
+              match: host
+              item: es:word:anfitrión
+            - term: acogida
+              match: welcome
+              item: es:word:acogida
+  - key: es-en:a2:lab:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:demostrar
+      - es:word:observación
+      - es:word:hecho
+      - es:word:fórmula
+      - es:word:elemento
+      - es:word:líquido
+      - es:word:compuesto
+      - es:word:mineral
+      - es:word:fenómeno
+      - es:word:absoluto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vigilar
+              match: to watch over
+              item: es:word:vigilar
+            - term: vigilante
+              match: guard
+              item: es:word:vigilante
+            - term: caridad
+              match: charity
+              item: es:word:caridad
+            - term: comodidad
+              match: comfort
+              item: es:word:comodidad
+            - term: ambos
+              match: both
+              item: es:word:ambos
+  - key: es-en:a2:lab:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:matemático
+      - es:word:técnica
+      - es:word:técnico
+      - es:word:averiguar
+      - es:word:precisar
+      - es:word:definir
+      - es:word:identificar
+      - es:word:detalle
+      - es:word:concreto
+      - es:word:concepto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cualquier
+              match: any
+              item: es:word:cualquier
+            - term: propiedad
+              match: property
+              item: es:word:propiedad
+            - term: gas
+              match: gas
+              item: es:word:gas
+            - term: guardería
+              match: daycare
+              item: es:word:guardería
+            - term: barriada
+              match: poor neighborhood
+              item: es:word:barriada
+  - key: es-en:a2:lab:passive-se
+    type: grammar
+    title: 'Se investiga, se venden: what is done'
+    status: published
+    items:
+      - es:grammar:passive-se
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Natural products are sold here.”?
+          options:
+            - text: Aquí se vende productos naturales.
+            - text: Aquí son venden productos naturales.
+            - text: Aquí se venden productos naturales.
+            - text: Aquí están vendiendo productos naturales por.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It was discovered in 1928.”?
+          options:
+            - text: Se descubrió en 1928.
+            - text: Se descubría en 1928.
+            - text: Descubrió en 1928.
+            - text: Se descubrieron en 1928.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The liquid is added, and it is mixed well.”?
+          options:
+            - text: Se añade el líquido y se mezcla bien.
+            - text: Se añaden el líquido y se mezclan bien.
+            - text: Añade el líquido y es mezcla bien.
+            - text: Se añadiendo el líquido y se mezclando bien.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “People work at night in this lab.”?
+          options:
+            - text: En este laboratorio se trabaja de noche.
+            - text: En este laboratorio se trabajan de noche.
+            - text: En este laboratorio trabajamos de noche.
+            - text: En este laboratorio trabaja de noche se.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Los resultados se anunciaron ayer.” mean?
+          options:
+            - text: They announced the results themselves.
+            - text: The results will be announced tomorrow.
+            - text: Somebody read the results yesterday.
+            - text: The results were announced yesterday.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se necesitan expertos en minerales.” mean?
+          options:
+            - text: The experts need minerals.
+            - text: Experts in minerals are needed.
+            - text: The experts do not need minerals.
+            - text: We are experts in minerals.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Cómo se define este concepto?” mean?
+          options:
+            - text: How is this concept defined?
+            - text: Who defined this concept?
+            - text: Why is this concept difficult?
+            - text: What is the name of this concept?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “En España ___ muchas lenguas.” Which one fits?
+          options:
+            - text: se habla
+            - text: hablan se
+            - text: se hablan
+            - text: es hablado
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Este museo ___ en 1950.” Which one fits?
+          options:
+            - text: se construyó
+            - text: se construyeron
+            - text: construyó
+            - text: se construye
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In which sentence do you know who did it?
+          options:
+            - text: Se descubrió la especie.
+            - text: Un biólogo descubrió la especie.
+            - text: La especie se descubrió ayer.
+            - text: Se descubrieron dos especies.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Spanish is spoken here.
+          before: 'Aquí se '
+          after: ' español.'
+          accept:
+            - text: habla
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A lot of research is done in this lab. (use hacer)
+          before: 'En este laboratorio se '
+          after: ' muchas investigaciones.'
+          accept:
+            - text: hacen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The first computer was invented in the last century.
+          before: 'La primera computadora '
+          after: ' inventó en el siglo pasado.'
+          accept:
+            - text: se
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: These minerals are found in the Andes. (use encontrar)
+          before: 'Estos minerales se '
+          after: ' en los Andes.'
+          accept:
+            - text: encuentran
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Two rooms are rented. (use alquilar)
+          before: 'Se '
+          after: ' dos habitaciones.'
+          accept:
+            - text: alquilan
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How is this word written?
+          before: '¿Cómo se '
+          after: ' esta palabra?'
+          accept:
+            - text: escribe
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cheese is made with goat's milk.
+          answer:
+            text: El queso se hace con leche de cabra.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: queso
+                base: queso
+                reading: queso
+                item: es:word:queso
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: leche
+                base: leche
+                reading: leche
+                item: es:word:leche
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cabra
+                base: cabra
+                reading: cabra
+                item: es:word:cabra
+          distractors:
+            - surface: hacen
+              base: hacer
+              reading: hacen
+              item: es:word:hacer
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Several species were discovered last year.
+          answer:
+            text: Se descubrieron varias especies el año pasado.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: descubrieron
+                base: descubrir
+                reading: descubrieron
+                item: es:word:descubrir
+              - surface: varias
+                base: varios
+                reading: varias
+                item: es:word:varios
+              - surface: especies
+                base: especie
+                reading: especies
+                item: es:word:especie
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+              - surface: pasado
+                base: pasado
+                reading: pasado
+                item: es:word:pasado
+          distractors:
+            - surface: descubrió
+              base: descubrir
+              reading: descubrió
+              item: es:word:descubrir
+            - surface: fue
+              base: ser
+              reading: fue
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: One eats very well in this city.
+          answer:
+            text: En esta ciudad se come muy bien.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          distractors:
+            - surface: comen
+              base: comer
+              reading: comen
+              item: es:word:comer
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tickets are sold at the entrance.
+          answer:
+            text: Los boletos se venden en la entrada.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: boletos
+                base: boleto
+                reading: boletos
+                item: es:word:boleto
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: venden
+                base: vender
+                reading: venden
+                item: es:word:vender
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: entrada
+                base: entrada
+                reading: entrada
+                item: es:word:entrada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: How is this said in Spanish?
+          answer:
+            text: ¿Cómo se dice esto en español?
+            tiles:
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: esto
+                base: esto
+                reading: esto
+                item: es:word:esto
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: español
+                base: español
+                reading: español
+                item: es:word:español
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The project was finished in May.
+          answer:
+            text: El proyecto se terminó en mayo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: proyecto
+                base: proyecto
+                reading: proyecto
+                item: es:word:proyecto
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: terminó
+                base: terminar
+                reading: terminó
+                item: es:word:terminar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mayo
+                base: mayo
+                reading: mayo
+                item: es:word:mayo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: In this country a lot of coffee is drunk. (use tomar)
+          answer:
+            text: En este país se toma mucho café.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: toma
+                base: tomar
+                reading: toma
+                item: es:word:tomar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:lab:impersonal-3p
+    type: grammar
+    title: 'Dicen que…, llaman a la puerta: they, but who?'
+    status: published
+    items:
+      - es:grammar:impersonal-3p
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They say that it will snow.”?
+          options:
+            - text: Se dicen que va a nevar.
+            - text: Dicen va a nevar.
+            - text: Dicen que va a nevar.
+            - text: Dice que va a nevar.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My cell phone was stolen.”?
+          options:
+            - text: Fui robado el celular.
+            - text: Me robé el celular.
+            - text: Me robaron el celular.
+            - text: Se robaron mi el celular.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is someone at the door. (they are
+            knocking)”?
+          options:
+            - text: Se llaman la puerta.
+            - text: Alguien llaman a la puerta.
+            - text: La puerta llaman.
+            - text: Llaman a la puerta.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I was told that you were sick. (to a friend)”?
+          options:
+            - text: Fui dicho que estabas enfermo.
+            - text: Me dije que estabas enfermo.
+            - text: Se me dijeron que estabas enfermo.
+            - text: Me dijeron que estabas enfermo.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Están construyendo un nuevo laboratorio.” mean?
+          options:
+            - text: The new laboratory is finished.
+            - text: A new laboratory is being built.
+            - text: They work in a new laboratory.
+            - text: They have built a new laboratory themselves.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “En México cenan más tarde que aquí.” mean?
+          options:
+            - text: In Mexico we had dinner late.
+            - text: They came from Mexico and had dinner here.
+            - text: In Mexico people have dinner later than here.
+            - text: Dinner is later here than in Mexico.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Lo despidieron en mayo.” mean?
+          options:
+            - text: He said goodbye in May.
+            - text: He was fired in May.
+            - text: He left them in May.
+            - text: They were fired in May.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ que el café es malo para dormir.” (people in general) Which one
+            fits?
+          options:
+            - text: Ellos dicen
+            - text: Dice
+            - text: Dicen
+            - text: Se dicen
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: The phone is for Ana. What do you say to her?
+          options:
+            - text: Te llaman por teléfono.
+            - text: Te llamas por teléfono.
+            - text: Se llama teléfono.
+            - text: Llamas al teléfono.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In “Me robaron la bici”, who did it?
+          options:
+            - text: the speaker
+            - text: We do not know.
+            - text: a friend of the speaker
+            - text: two brothers
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They say that he is a great expert.
+          before: ''
+          after: ' que es un gran experto.'
+          accept:
+            - text: Dicen
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was given a prize at school. (use dar)
+          before: 'En la escuela me '
+          after: ' un premio.'
+          accept:
+            - text: dieron
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: At this store they close at eight.
+          before: 'En esta tienda '
+          after: ' a las ocho.'
+          accept:
+            - text: cierran
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are calling you. (to a friend)
+          before: 'Te están '
+          after: .
+          accept:
+            - text: llamando
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My car was fixed yesterday. (use arreglar)
+          before: 'Ayer me '
+          after: ' el carro.'
+          accept:
+            - text: arreglaron
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They do not accept cards here. (use aceptar)
+          before: 'Aquí no '
+          after: ' tarjetas.'
+          accept:
+            - text: aceptan
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was told that it was free.
+          answer:
+            text: Me dijeron que era gratis.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: dijeron
+                base: decir
+                reading: dijeron
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: gratis
+                base: gratis
+                reading: gratis
+                item: es:word:gratis
+          distractors:
+            - surface: dije
+              base: decir
+              reading: dije
+              item: es:word:decir
+            - surface: fue
+              base: ser
+              reading: fue
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They say that this water is good for your health.
+          answer:
+            text: Dicen que esta agua es buena para la salud.
+            tiles:
+              - surface: dicen
+                base: decir
+                reading: dicen
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: buena
+                base: bueno
+                reading: buena
+                item: es:word:bueno
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: salud
+                base: salud
+                reading: salud
+                item: es:word:salud
+          distractors:
+            - surface: ellos
+              base: ellos
+              reading: ellos
+              item: es:word:ellos
+            - surface: bueno
+              base: bueno
+              reading: bueno
+              item: es:word:bueno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: At that restaurant they serve very good fish.
+          answer:
+            text: En ese restaurante sirven muy buen pescado.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: restaurante
+                base: restaurante
+                reading: restaurante
+                item: es:word:restaurante
+              - surface: sirven
+                base: servir
+                reading: sirven
+                item: es:word:servir
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: buen
+                base: bueno
+                reading: buen
+                item: es:word:bueno
+              - surface: pescado
+                base: pescado
+                reading: pescado
+                item: es:word:pescado
+          distractors:
+            - surface: servido
+              base: servir
+              reading: servido
+              item: es:word:servir
+            - surface: bien
+              base: bien
+              reading: bien
+              item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They stole my backpack on the bus.
+          answer:
+            text: Me robaron la mochila en el autobús.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: robaron
+                base: robar
+                reading: robaron
+                item: es:word:robar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mochila
+                base: mochila
+                reading: mochila
+                item: es:word:mochila
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They say that money is not everything.
+          answer:
+            text: Dicen que el dinero no es todo.
+            tiles:
+              - surface: dicen
+                base: decir
+                reading: dicen
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They have cut the electricity again. (use otra vez)
+          answer:
+            text: Otra vez han cortado la electricidad.
+            tiles:
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: han
+                base: haber
+                reading: han
+                item: es:word:haber
+              - surface: cortado
+                base: cortar
+                reading: cortado
+                item: es:word:cortar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: electricidad
+                base: electricidad
+                reading: electricidad
+                item: es:word:electricidad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: When are they going to open the new road?
+          answer:
+            text: ¿Cuándo van a abrir la nueva carretera?
+            tiles:
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: van
+                base: ir
+                reading: van
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: abrir
+                base: abrir
+                reading: abrir
+                item: es:word:abrir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+              - surface: carretera
+                base: carretera
+                reading: carretera
+                item: es:word:carretera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 5
+  - key: es-en:a2:lab:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:lab:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The biologist studies the elements of the sea.”?
+          options:
+            - text: El biólogo define los elementos del mar.
+            - text: El experto estudia los minerales del mar.
+            - text: El biólogo estudia los elementos del mar.
+            - text: El biólogo estudia los detalles del mar.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Es un hecho, no una idea.” mean?
+          options:
+            - text: It is a very good idea.
+            - text: It is a fact, not an idea.
+            - text: It is made without an idea.
+            - text: It was only an idea.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do scientists do their work?
+          options:
+            - text: en el detalle
+            - text: en la fórmula
+            - text: en el laboratorio
+            - text: en la técnica
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Water is a…
+          options:
+            - text: líquido
+            - text: mineral
+            - text: concepto
+            - text: descubrimiento
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Someone who knows a lot about something is an…
+          options:
+            - text: elemento
+            - text: experto
+            - text: invención
+            - text: expediente
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They demonstrated that it was true. (use demostrar)
+          before: ''
+          after: ' que era verdad.'
+          accept:
+            - text: Demostraron
+            - text: Ellos demostraron
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Computers are repaired here.
+          before: 'Aquí se '
+          after: ' computadoras.'
+          accept:
+            - text: reparan
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They say that it is an important discovery.
+          before: ''
+          after: ' que es un descubrimiento importante.'
+          accept:
+            - text: Dicen
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to find out the truth.
+          answer:
+            text: Quiero averiguar la verdad.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: averiguar
+                base: averiguar
+                reading: averiguar
+                item: es:word:averiguar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          distractors:
+            - surface: averiguo
+              base: averiguar
+              reading: averiguo
+              item: es:word:averiguar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The technician explained every detail to us. (a man)
+          answer:
+            text: El técnico nos explicó cada detalle.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: técnico
+                base: técnico
+                reading: técnico
+                item: es:word:técnico
+              - surface: nos
+                base: no
+                reading: nos
+                item: es:word:no
+              - surface: explicó
+                base: explicar
+                reading: explicó
+                item: es:word:explicar
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: detalle
+                base: detalle
+                reading: detalle
+                item: es:word:detalle
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ecología
+              match: ecology
+              item: es:word:ecología
+            - term: contaminación
+              match: pollution
+              item: es:word:contaminación
+            - term: sostenible
+              match: sustainable
+              item: es:word:sostenible
+            - term: energía
+              match: energy
+              item: es:word:energía
+            - term: solar
+              match: solar
+              item: es:word:solar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: eléctrico
+              match: electric
+              item: es:word:eléctrico
+            - term: electricidad
+              match: electricity
+              item: es:word:electricidad
+            - term: recurso
+              match: resource
+              item: es:word:recurso
+            - term: humano
+              match: human
+              item: es:word:humano
+            - term: humanidad
+              match: humanity
+              item: es:word:humanidad
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tendencia
+              match: tendency
+              item: es:word:tendencia
+            - term: efecto
+              match: effect
+              item: es:word:efecto
+            - term: causa
+              match: cause
+              item: es:word:causa
+            - term: causar
+              match: to cause
+              item: es:word:causar
+            - term: consecuencia
+              match: consequence
+              item: es:word:consecuencia
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: protección
+              match: protection
+              item: es:word:protección
+            - term: protector
+              match: protector
+              item: es:word:protector
+            - term: salvar
+              match: to save
+              item: es:word:salvar
+            - term: plástico
+              match: plastic
+              item: es:word:plástico
+            - term: recipiente
+              match: container
+              item: es:word:recipiente
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cubo
+              match: bucket
+              item: es:word:cubo
+            - term: combatir
+              match: to fight
+              item: es:word:combatir
+            - term: metal
+              match: metal
+              item: es:word:metal
+            - term: indispensable
+              match: indispensable
+              item: es:word:indispensable
+            - term: por supuesto
+              match: of course
+              item: es:word:por_supuesto

@@ -54,6 +54,9 @@ test.each([
   ['Fue construido por los romanos.', 'ser construir por el romano'],
   ['La casa en la que vivía era vieja.', 'el casa en el que vivir ser viejo'],
   ['Estimada señora López.', 'estimado señor López'],
+  ['Estaba cansada, así que dormí.', 'estar cansado así que dormir'],
+  ['Pasé el día nadando.', 'pasar el día nadar'],
+  ['Viven juntos.', 'vivir junto'],
   ['Cualquiera puede hacerlo.', 'cualquiera poder hacer'],
   ['Fue un día larguísimo.', 'ser un día largo'],
 ])('%s', (text, bases) => {

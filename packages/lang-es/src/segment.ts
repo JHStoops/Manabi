@@ -94,6 +94,10 @@ function fit(reading: Reading, place: Place): number {
   // Mi segunda casa: not the second of a minute, nor a quarter.
   if (ORDINALS.has(surface) && can(after, ({ pos }) => pos[0] === 'noun'))
     score += tag === 'adjective' ? 8 : 0;
+  // Así que me acosté: so, not “seize”.
+  if (surface === 'así' && finite) score -= 12;
+  // Pasé el día nadando: hardly ever anything but the verb.
+  if (form === 'gerund') score += 3;
   // Estimada señora: dear, not a form of estimar.
   if (/^estimad[oa]s?$/.test(surface) && tag === 'adjective' && isWord(after)) score += 6;
   // ¡Qué frío hace!: hardly ever “I fry”.
@@ -276,6 +280,9 @@ const LEARNED_AS: Readonly<Record<string, string>> = {
   'computadoras adjective': 'computadora',
   'ocupada adjective': 'ocupado',
   'matemáticas noun': 'matemática',
+  'juntos adverb': 'junto',
+  'juntos adjective': 'junto',
+  'juntas adjective': 'junto',
 };
 
 /** Larguísimo is largo, cansadísimas is cansado: the lexicon lacks most of these forms. */

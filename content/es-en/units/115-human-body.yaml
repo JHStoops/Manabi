@@ -1,0 +1,1278 @@
+# A2 unit 115. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:human-body
+section: es-en:a2-5
+title: The human body
+status: published
+lessons:
+  - key: es-en:a2:human-body:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:cerebro
+      - es:word:mente
+      - es:word:medicinal
+      - es:word:infectar
+      - es:word:fatiga
+      - es:word:liberar
+      - es:word:materno
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: geografía
+              match: geography
+              item: es:word:geografía
+            - term: geográfico
+              match: geographic
+              item: es:word:geográfico
+            - term: altiplano
+              match: high plateau
+              item: es:word:altiplano
+            - term: altitud
+              match: altitude
+              item: es:word:altitud
+            - term: cuenca
+              match: basin
+              item: es:word:cuenca
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bajada
+              match: descent
+              item: es:word:bajada
+            - term: subida
+              match: rise
+              item: es:word:subida
+            - term: extensión
+              match: extension
+              item: es:word:extensión
+            - term: profundo
+              match: deep
+              item: es:word:profundo
+            - term: cabra
+              match: goat
+              item: es:word:cabra
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: plantar
+              match: to plant
+              item: es:word:plantar
+            - term: palmera
+              match: palm tree
+              item: es:word:palmera
+            - term: rocío
+              match: dew
+              item: es:word:rocío
+            - term: geografía
+              match: geography
+              item: es:word:geografía
+            - term: geográfico
+              match: geographic
+              item: es:word:geográfico
+  - key: es-en:a2:human-body:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:droga
+      - es:word:alcohólico
+      - es:word:medida
+      - es:word:fortaleza
+      - es:word:resistente
+      - es:word:frágil
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: península
+              match: peninsula
+              item: es:word:península
+            - term: pampa
+              match: pampas
+              item: es:word:pampa
+            - term: glaciar
+              match: glacier
+              item: es:word:glaciar
+            - term: precipicio
+              match: cliff
+              item: es:word:precipicio
+            - term: roca
+              match: rock
+              item: es:word:roca
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fluido
+              match: fluid
+              item: es:word:fluido
+            - term: amazónico
+              match: Amazonian
+              item: es:word:amazónico
+            - term: andino
+              match: Andean
+              item: es:word:andino
+            - term: occidental
+              match: western
+              item: es:word:occidental
+            - term: oriental
+              match: eastern
+              item: es:word:oriental
+  - key: es-en:a2:human-body:estar-participle-health
+    type: grammar
+    title: 'Está roto, está dormido: how the body is'
+    status: published
+    items:
+      - es:grammar:estar-participle-health
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The patient is asleep. (a man)”?
+          options:
+            - text: El paciente es dormido.
+            - text: El paciente está dormido.
+            - text: El paciente está durmiente.
+            - text: El paciente ha dormido.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a broken leg.”?
+          options:
+            - text: Tengo mi pierna romper.
+            - text: Estoy la pierna rota.
+            - text: Tengo la pierna roto.
+            - text: Tengo la pierna rota.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The plants are dead.”?
+          options:
+            - text: Las plantas son muertas.
+            - text: Las plantas están muriendo.
+            - text: Las plantas han muertas.
+            - text: Las plantas están muertas.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Are you OK? (to a friend)”?
+          options:
+            - text: ¿Eres bien?
+            - text: ¿Estás bueno?
+            - text: ¿Tienes bien?
+            - text: ¿Estás bien?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Luis tiene la mano infectada.” mean?
+          options:
+            - text: Luis has an infected hand.
+            - text: Luis washed his hand.
+            - text: Luis infected somebody's hand.
+            - text: Luis has lost his hand.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El abuelo está sentado y tiene los ojos cerrados.” mean?
+          options:
+            - text: Grandpa is sitting down because his eyes hurt.
+            - text: Grandpa is sitting with his eyes closed.
+            - text: Grandpa closed his eyes and stood up.
+            - text: Grandpa cannot see the chair.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El perro está vivo, pero muy cansado.” mean?
+          options:
+            - text: The dog is lively, but not very strong.
+            - text: The dog is alive, but very tired.
+            - text: The dog lives, but it is very old.
+            - text: The dog is not alive anymore.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mi vecina ___ enferma desde el lunes.” Which form fits?
+          options:
+            - text: es
+            - text: está
+            - text: tiene
+            - text: hay
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ana tiene los brazos ___.” (cansar) Which form is right?
+          options:
+            - text: cansada
+            - text: cansados
+            - text: cansado
+            - text: cansando
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “muerto”?
+          options:
+            - text: sano
+            - text: vivo
+            - text: dormido
+            - text: resistente
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The baby is asleep.
+          before: 'El bebé está '
+          after: .
+          accept:
+            - text: dormido
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My sister has a broken arm.
+          before: 'Mi hermana tiene el brazo '
+          after: .
+          accept:
+            - text: roto
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My grandmother is lying down. (use acostar)
+          before: 'Mi abuela está '
+          after: .
+          accept:
+            - text: acostada
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My eyes are tired.
+          before: 'Tengo los ojos '
+          after: .
+          accept:
+            - text: cansados
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The fish are alive.
+          before: 'Los peces están '
+          after: .
+          accept:
+            - text: vivos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He has been sick for two days.
+          before: 'Hace dos días que '
+          after: ' enfermo.'
+          accept:
+            - text: está
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She was sitting on the bed.
+          answer:
+            text: Estaba sentada en la cama.
+            tiles:
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: sentada
+                base: sentado
+                reading: sentada
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cama
+                base: cama
+                reading: cama
+                item: es:word:cama
+          distractors:
+            - surface: sentando
+              base: sentar
+              reading: sentando
+              item: es:word:sentar
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have an infected finger.
+          answer:
+            text: Tengo un dedo infectado.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: dedo
+                base: dedo
+                reading: dedo
+                item: es:word:dedo
+              - surface: infectado
+                base: infectado
+                reading: infectado
+          distractors:
+            - surface: estoy
+              base: estar
+              reading: estoy
+              item: es:word:estar
+            - surface: infectada
+              base: infectado
+              reading: infectada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My brother is healthy again. (use otra vez)
+          answer:
+            text: Mi hermano está sano otra vez.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: sano
+                base: sano
+                reading: sano
+                item: es:word:sano
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: sana
+              base: sano
+              reading: sana
+              item: es:word:sano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Are you awake or asleep? (to a woman, a friend)
+          answer:
+            text: ¿Estás despierta o dormida?
+            tiles:
+              - surface: estás
+                base: estar
+                reading: estás
+                item: es:word:estar
+              - surface: despierta
+                base: despierto
+                reading: despierta
+                item: es:word:despierto
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: dormida
+                base: dormido
+                reading: dormida
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The doctor says that you are very well. (to a friend; the doctor is a
+            man)
+          answer:
+            text: El médico dice que estás muy bien.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: estás
+                base: estar
+                reading: estás
+                item: es:word:estar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: His mouth was open.
+          answer:
+            text: Tenía la boca abierta.
+            tiles:
+              - surface: tenía
+                base: tener
+                reading: tenía
+                item: es:word:tener
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: boca
+                base: boca
+                reading: boca
+                item: es:word:boca
+              - surface: abierta
+                base: abierto
+                reading: abierta
+                item: es:word:abierto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Everybody was standing. (use parado)
+          answer:
+            text: Todos estaban parados.
+            tiles:
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: estaban
+                base: estar
+                reading: estaban
+                item: es:word:estar
+              - surface: parados
+                base: parado
+                reading: parados
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:a2:human-body:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:natación
+      - es:word:olimpiada
+      - es:word:sauna
+      - es:word:habitual
+      - es:word:movimiento
+      - es:word:arco
+      - es:word:cruz
+      - es:word:barra
+      - es:word:pila
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: charco
+              match: puddle
+              item: es:word:charco
+            - term: terreno
+              match: land
+              item: es:word:terreno
+            - term: hundir
+              match: to sink
+              item: es:word:hundir
+            - term: elevar
+              match: to raise
+              item: es:word:elevar
+            - term: descender
+              match: to descend
+              item: es:word:descender
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: caribeño
+              match: Caribbean
+              item: es:word:caribeño
+            - term: hierba
+              match: grass
+              item: es:word:hierba
+            - term: tronco
+              match: trunk
+              item: es:word:tronco
+            - term: raíz
+              match: root
+              item: es:word:raíz
+            - term: semilla
+              match: seed
+              item: es:word:semilla
+  - key: es-en:a2:human-body:seguir-gerund-past
+    type: grammar
+    title: 'Siguió corriendo: went on doing'
+    status: published
+    items:
+      - es:grammar:seguir-gerund-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Her leg hurt, but she kept on running.”?
+          options:
+            - text: Le dolía la pierna, pero siguió corriendo.
+            - text: Le dolía la pierna, pero siguió correr.
+            - text: Le dolía la pierna, pero siguió a correr.
+            - text: Le dolía la pierna, pero siguiendo corrió.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It was still raining when we went out.”?
+          options:
+            - text: Seguía lloviendo cuando salimos.
+            - text: Siguió llovía cuando salimos.
+            - text: Seguía llover cuando salimos.
+            - text: Sigue lloviendo cuando salimos.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I spent the day swimming.”?
+          options:
+            - text: Pasé el día nadar.
+            - text: Pasé el día nadando.
+            - text: Pasé el día a nadar.
+            - text: Pasaba nadando el día por.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He still is not talking.”?
+          options:
+            - text: Sigue no hablando.
+            - text: Sigue sin hablando.
+            - text: Sigue sin hablar.
+            - text: No sigue sin hablar.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Terminamos bailando en la calle.” mean?
+          options:
+            - text: We ended up dancing in the street.
+            - text: We stopped dancing in the street.
+            - text: We wanted to dance in the street.
+            - text: The dance in the street ended.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los deportistas siguieron nadando.” mean?
+          options:
+            - text: The athletes went on swimming.
+            - text: The athletes stopped swimming.
+            - text: The athletes began to swim.
+            - text: The athletes followed the swimmers.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “A los ochenta años seguía haciendo ejercicio.” mean?
+          options:
+            - text: She exercised for eighty years.
+            - text: She began to exercise at eighty.
+            - text: She will exercise until she is eighty.
+            - text: At eighty, she was still exercising.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Los niños ___ jugando después de la cena.” (they went on) Which form is
+            right?
+          options:
+            - text: seguieron
+            - text: siguió
+            - text: siguieron
+            - text: seguimos
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Se fue la luz, pero yo ___ leyendo con una vela.” Which form is right?
+          options:
+            - text: siguí
+            - text: siguió
+            - text: seguí
+            - text: sigo
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mi madre continuó ___.” (cantar) Which form fits?
+          options:
+            - text: cantar
+            - text: cantando
+            - text: cantó
+            - text: a cantar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He fell, but he kept on running.
+          before: 'Se cayó, pero '
+          after: ' corriendo.'
+          accept:
+            - text: siguió
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We went on talking until two.
+          before: ''
+          after: ' hablando hasta las dos.'
+          accept:
+            - text: Seguimos
+            - text: Nosotros seguimos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The baby was still sleeping.
+          before: 'El bebé '
+          after: ' durmiendo.'
+          accept:
+            - text: seguía
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I spent the afternoon cooking.
+          before: 'Pasé la tarde '
+          after: .
+          accept:
+            - text: cocinando
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My arm still has not healed; I still cannot swim. (use seguir)
+          before: 'Sigo '
+          after: ' poder nadar.'
+          accept:
+            - text: sin
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They went on working without a break.
+          before: ''
+          after: ' trabajando sin descanso.'
+          accept:
+            - text: Siguieron
+            - text: Ellos siguieron
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: él, simple past
+          word: seguir
+          accept:
+            - text: siguió
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: yo, simple past
+          word: seguir
+          accept:
+            - text: seguí
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The doctor went on asking questions. (a man)
+          answer:
+            text: El médico siguió haciendo preguntas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+              - surface: siguió
+                base: seguir
+                reading: siguió
+                item: es:word:seguir
+              - surface: haciendo
+                base: hacer
+                reading: haciendo
+                item: es:word:hacer
+              - surface: preguntas
+                base: pregunta
+                reading: preguntas
+                item: es:word:pregunta
+          distractors:
+            - surface: hacer
+              base: hacer
+              reading: hacer
+              item: es:word:hacer
+            - surface: seguió
+              base: seguió
+              reading: seguió
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We spent the whole night dancing.
+          answer:
+            text: Pasamos toda la noche bailando.
+            tiles:
+              - surface: pasamos
+                base: pasar
+                reading: pasamos
+                item: es:word:pasar
+              - surface: toda
+                base: todo
+                reading: toda
+                item: es:word:todo
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+              - surface: bailando
+                base: bailar
+                reading: bailando
+                item: es:word:bailar
+          distractors:
+            - surface: bailar
+              base: bailar
+              reading: bailar
+              item: es:word:bailar
+            - surface: todo
+              base: todo
+              reading: todo
+              item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My leg was still hurting.
+          answer:
+            text: Me seguía doliendo la pierna.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: seguía
+                base: seguir
+                reading: seguía
+                item: es:word:seguir
+              - surface: doliendo
+                base: doler
+                reading: doliendo
+                item: es:word:doler
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: pierna
+                base: pierna
+                reading: pierna
+                item: es:word:pierna
+          distractors:
+            - surface: dolía
+              base: doler
+              reading: dolía
+              item: es:word:doler
+            - surface: siguiendo
+              base: seguir
+              reading: siguiendo
+              item: es:word:seguir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I went on reading until the end.
+          answer:
+            text: Seguí leyendo hasta el final.
+            tiles:
+              - surface: seguí
+                base: seguir
+                reading: seguí
+                item: es:word:seguir
+              - surface: leyendo
+                base: leer
+                reading: leyendo
+                item: es:word:leer
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She still has not answered. (use seguir sin)
+          answer:
+            text: Sigue sin contestar.
+            tiles:
+              - surface: sigue
+                base: seguir
+                reading: sigue
+                item: es:word:seguir
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: contestar
+                base: contestar
+                reading: contestar
+                item: es:word:contestar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We ended up eating at home.
+          answer:
+            text: Terminamos comiendo en casa.
+            tiles:
+              - surface: terminamos
+                base: terminar
+                reading: terminamos
+                item: es:word:terminar
+              - surface: comiendo
+                base: comer
+                reading: comiendo
+                item: es:word:comer
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:human-body:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:human-body:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Swimming is good for the heart.”?
+          options:
+            - text: La fatiga es buena para el corazón.
+            - text: La natación es buena para el corazón.
+            - text: La sauna es buena para el cerebro.
+            - text: La medida es buena para el corazón.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Es una planta medicinal.” mean?
+          options:
+            - text: It is a very fragile plant.
+            - text: It is a plant that can kill you.
+            - text: The plant is in the doctor's office.
+            - text: It is a plant used as medicine.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: We think with the…
+          options:
+            - text: arco
+            - text: corazón
+            - text: cerebro
+            - text: estómago
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something that breaks easily is…
+          options:
+            - text: resistente
+            - text: frágil
+            - text: habitual
+            - text: materno
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The patient has his eyes open. (a man)
+          before: 'El paciente tiene los ojos '
+          after: .
+          accept:
+            - text: abiertos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He was tired, but he kept on walking.
+          before: 'Estaba cansado, pero '
+          after: ' caminando.'
+          accept:
+            - text: siguió
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She is sick and lying down.
+          before: 'Está enferma y '
+          after: .
+          accept:
+            - text: acostada
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The human body is an exceptional machine.
+          answer:
+            text: El cuerpo humano es una máquina excepcional.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cuerpo
+                base: cuerpo
+                reading: cuerpo
+                item: es:word:cuerpo
+              - surface: humano
+                base: humano
+                reading: humano
+                item: es:word:humano
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: máquina
+                base: máquina
+                reading: máquina
+                item: es:word:máquina
+              - surface: excepcional
+                base: excepcional
+                reading: excepcional
+                item: es:word:excepcional
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: humana
+              base: humano
+              reading: humana
+              item: es:word:humano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Fatigue is a common symptom. (use fatiga)
+          answer:
+            text: La fatiga es un síntoma común.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fatiga
+                base: fatiga
+                reading: fatiga
+                item: es:word:fatiga
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: síntoma
+                base: síntoma
+                reading: síntoma
+                item: es:word:síntoma
+              - surface: común
+                base: común
+                reading: común
+                item: es:word:común
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: informática
+              match: computer science
+              item: es:word:informática
+            - term: informático
+              match: computer
+              item: es:word:informático
+            - term: tecnología
+              match: technology
+              item: es:word:tecnología
+            - term: tecnológico
+              match: technological
+              item: es:word:tecnológico
+            - term: portátil
+              match: portable
+              item: es:word:portátil
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: web
+              match: website
+              item: es:word:web
+            - term: imposible
+              match: impossible
+              item: es:word:imposible
+            - term: vía
+              match: track
+              item: es:word:vía
+            - term: usuario
+              match: user
+              item: es:word:usuario
+            - term: usual
+              match: usual
+              item: es:word:usual
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aplicación
+              match: application
+              item: es:word:aplicación
+            - term: aplicar
+              match: to apply
+              item: es:word:aplicar
+            - term: programar
+              match: to program
+              item: es:word:programar
+            - term: grabar
+              match: to record
+              item: es:word:grabar
+            - term: guardar
+              match: to keep
+              item: es:word:guardar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desconectar
+              match: to disconnect
+              item: es:word:desconectar
+            - term: red
+              match: network
+              item: es:word:red
+            - term: chip
+              match: chip
+              item: es:word:chip
+            - term: cable
+              match: cable
+              item: es:word:cable
+            - term: máquina
+              match: machine
+              item: es:word:máquina
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: falla
+              match: fault
+              item: es:word:falla
+            - term: instalar
+              match: to install
+              item: es:word:instalar
+            - term: instalación
+              match: installation
+              item: es:word:instalación
+            - term: automático
+              match: automatic
+              item: es:word:automático
+            - term: función
+              match: function
+              item: es:word:función
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: uso
+              match: use
+              item: es:word:uso
+            - term: activar
+              match: to activate
+              item: es:word:activar
+            - term: ciencia
+              match: science
+              item: es:word:ciencia
+            - term: científico
+              match: scientific
+              item: es:word:científico
+            - term: laboratorio
+              match: laboratory
+              item: es:word:laboratorio

@@ -1,0 +1,1347 @@
+# A2 unit 117. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:space
+section: es-en:a2-5
+title: Space and discovery
+status: published
+lessons:
+  - key: es-en:a2:space:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:lanzar
+      - es:word:marino
+      - es:word:muelle
+      - es:word:universal
+      - es:word:unidad
+      - es:word:flota
+      - es:word:marinero
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ecología
+              match: ecology
+              item: es:word:ecología
+            - term: contaminación
+              match: pollution
+              item: es:word:contaminación
+            - term: sostenible
+              match: sustainable
+              item: es:word:sostenible
+            - term: energía
+              match: energy
+              item: es:word:energía
+            - term: solar
+              match: solar
+              item: es:word:solar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: protección
+              match: protection
+              item: es:word:protección
+            - term: protector
+              match: protector
+              item: es:word:protector
+            - term: salvar
+              match: to save
+              item: es:word:salvar
+            - term: plástico
+              match: plastic
+              item: es:word:plástico
+            - term: recipiente
+              match: container
+              item: es:word:recipiente
+  - key: es-en:a2:space:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:canoa
+      - es:word:inicio
+      - es:word:iniciar
+      - es:word:inicial
+      - es:word:iniciativa
+      - es:word:progreso
+      - es:word:posibilidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: eléctrico
+              match: electric
+              item: es:word:eléctrico
+            - term: electricidad
+              match: electricity
+              item: es:word:electricidad
+            - term: recurso
+              match: resource
+              item: es:word:recurso
+            - term: humano
+              match: human
+              item: es:word:humano
+            - term: humanidad
+              match: humanity
+              item: es:word:humanidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cubo
+              match: bucket
+              item: es:word:cubo
+            - term: combatir
+              match: to fight
+              item: es:word:combatir
+            - term: metal
+              match: metal
+              item: es:word:metal
+            - term: indispensable
+              match: indispensable
+              item: es:word:indispensable
+            - term: por supuesto
+              match: of course
+              item: es:word:por_supuesto
+  - key: es-en:a2:space:saber-que-past
+    type: grammar
+    title: 'Sabía que, creía que: what I knew and thought'
+    status: published
+    items:
+      - es:grammar:saber-que-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I knew that you were at home. (to a friend)”?
+          options:
+            - text: Sabía estabas en casa.
+            - text: Sé que estabas en casa ayer.
+            - text: Sabía que estás en casa estabas.
+            - text: Sabía que estabas en casa.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I thought that today was Tuesday.”?
+          options:
+            - text: Creo que hoy era martes.
+            - text: Creía hoy era martes.
+            - text: Creía que hoy es ser martes.
+            - text: Creía que hoy era martes.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I knew that you would come. (to a friend)”?
+          options:
+            - text: Sabía que vendrás.
+            - text: Sabía que venirías.
+            - text: Sabría que venías ayer.
+            - text: Sabía que vendrías.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Did you know that the sun is a star? (to a
+            friend)”?
+          options:
+            - text: ¿Sabías que el sol es una estrella?
+            - text: ¿Sabes que el sol fue una estrella?
+            - text: ¿Sabías el sol es una estrella?
+            - text: ¿Conocías que el sol es una estrella?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Pensábamos que era imposible.” mean?
+          options:
+            - text: We think that it is impossible.
+            - text: They thought that we were impossible.
+            - text: We thought that it was impossible.
+            - text: It was impossible to think.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ayer supe que se casaban.” mean?
+          options:
+            - text: Yesterday I found out that they were getting married.
+            - text: Yesterday I knew the people who got married.
+            - text: They found out that I was getting married.
+            - text: I will know tomorrow if they are getting married.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No sabía que tenías hermanos.” mean?
+          options:
+            - text: I do not know your brothers and sisters.
+            - text: You did not know that I had brothers and sisters.
+            - text: I did not know that you had brothers and sisters.
+            - text: I knew that you had no brothers or sisters.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Creía que la tienda ___ a las ocho, pero cierra a las siete.” Which
+            form fits?
+          options:
+            - text: cerraba
+            - text: cierra
+            - text: cerró ayer
+            - text: cerrará
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Creía que eras colombiana.” What does the speaker know now?
+          options:
+            - text: that she is not Colombian
+            - text: that she is Colombian
+            - text: that she was in Colombia
+            - text: nothing new
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Sabía que me ___.” (you would help me) Which form fits?
+          options:
+            - text: ayudarás
+            - text: ayudas
+            - text: ayudaste nunca
+            - text: ayudarías
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I knew that it was true.
+          before: ''
+          after: ' que era verdad.'
+          accept:
+            - text: Sabía
+            - text: Yo sabía
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I thought that you were a doctor. (to a woman, a friend)
+          before: 'Creía que '
+          after: ' médica.'
+          accept:
+            - text: eras
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We did not know that there was an exam.
+          before: 'No sabíamos que '
+          after: ' un examen.'
+          accept:
+            - text: había
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She thought that he was lying.
+          before: 'Pensaba que él '
+          after: .
+          accept:
+            - text: mentía
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I found out that they lived together. (at that moment, use saber)
+          before: ''
+          after: ' que vivían juntos.'
+          accept:
+            - text: Supe
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Did you know that Marta speaks Chinese? (to a friend)
+          before: ¿
+          after: ' que Marta habla chino?'
+          accept:
+            - text: Sabías
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I did not know that you were sick. (to a man, a friend)
+          answer:
+            text: No sabía que estabas enfermo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sabía
+                base: saber
+                reading: sabía
+                item: es:word:saber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: estabas
+                base: estar
+                reading: estabas
+                item: es:word:estar
+              - surface: enfermo
+                base: enfermo
+                reading: enfermo
+                item: es:word:enfermo
+          distractors:
+            - surface: sé
+              base: saber
+              reading: sé
+              item: es:word:saber
+            - surface: eras
+              base: ser
+              reading: eras
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They thought that the earth was the center.
+          answer:
+            text: Creían que la tierra era el centro.
+            tiles:
+              - surface: creían
+                base: creer
+                reading: creían
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tierra
+                base: tierra
+                reading: tierra
+                item: es:word:tierra
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: centro
+                base: centro
+                reading: centro
+                item: es:word:centro
+          distractors:
+            - surface: creen
+              base: creer
+              reading: creen
+              item: es:word:creer
+            - surface: fue
+              base: ser
+              reading: fue
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 4
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I knew that it would rain.
+          answer:
+            text: Sabía que llovería.
+            tiles:
+              - surface: sabía
+                base: saber
+                reading: sabía
+                item: es:word:saber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: llovería
+                base: llover
+                reading: llovería
+                item: es:word:llover
+          distractors:
+            - surface: lloverá
+              base: llover
+              reading: lloverá
+              item: es:word:llover
+            - surface: supe
+              base: saber
+              reading: supe
+              item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I thought that the exam was tomorrow.
+          answer:
+            text: Pensaba que el examen era mañana.
+            tiles:
+              - surface: pensaba
+                base: pensar
+                reading: pensaba
+                item: es:word:pensar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: examen
+                base: examen
+                reading: examen
+                item: es:word:examen
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          distractors:
+            - surface: pienso
+              base: pensar
+              reading: pienso
+              item: es:word:pensar
+            - surface: estaba
+              base: estar
+              reading: estaba
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 5
+              - 4
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Did you know that they are twins? (two boys, to a friend)
+          answer:
+            text: ¿Sabías que son gemelos?
+            tiles:
+              - surface: sabías
+                base: saber
+                reading: sabías
+                item: es:word:saber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: gemelos
+                base: gemelo
+                reading: gemelos
+                item: es:word:gemelo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I thought that you did not like coffee. (to a friend, use creer)
+          answer:
+            text: Creía que no te gustaba el café.
+            tiles:
+              - surface: creía
+                base: creer
+                reading: creía
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: gustaba
+                base: gustar
+                reading: gustaba
+                item: es:word:gustar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Nobody knew that he was a king.
+          answer:
+            text: Nadie sabía que era rey.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: sabía
+                base: saber
+                reading: sabía
+                item: es:word:saber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: rey
+                base: rey
+                reading: rey
+                item: es:word:rey
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:space:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:real
+      - es:word:realidad
+      - es:word:verdadero
+      - es:word:suponer
+      - es:word:intuición
+      - es:word:revolucionario
+      - es:word:conocimiento
+      - es:word:desconocer
+      - es:word:desconocido
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tendencia
+              match: tendency
+              item: es:word:tendencia
+            - term: efecto
+              match: effect
+              item: es:word:efecto
+            - term: causa
+              match: cause
+              item: es:word:causa
+            - term: causar
+              match: to cause
+              item: es:word:causar
+            - term: consecuencia
+              match: consequence
+              item: es:word:consecuencia
+  - key: es-en:a2:space:cierto-que
+    type: grammar
+    title: 'Es cierto que, está claro que: it is true, it is clear'
+    status: published
+    items:
+      - es:grammar:cierto-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is true that the project is expensive.”?
+          options:
+            - text: Está cierto que el proyecto es caro.
+            - text: Es cierto el proyecto es caro.
+            - text: Es cierto de que el proyecto está caro.
+            - text: Es cierto que el proyecto es caro.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is clear that there is water.”?
+          options:
+            - text: Es claro hay agua.
+            - text: Está claro hay agua.
+            - text: Está clara que hay agua.
+            - text: Está claro que hay agua.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am sure that he will come. (a woman)”?
+          options:
+            - text: Estoy segura de que vendrá.
+            - text: Soy segura que vendrá.
+            - text: Estoy seguro de que vendrá.
+            - text: Estoy segura de vendrá.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Maybe there is life on other planets.”?
+          options:
+            - text: A lo mejor que hay vida en otros planetas.
+            - text: A lo mejor hay vida en otros planetas.
+            - text: El mejor hay vida en otros planetas.
+            - text: Es mejor hay vida en otros planetas.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Resulta que la foto no era real.” mean?
+          options:
+            - text: The photo did not turn out well.
+            - text: It turns out that the photo was not real.
+            - text: It is clear that the photo is real.
+            - text: Somebody took a real photo.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Es verdad que me equivoqué.” mean?
+          options:
+            - text: It is true that I made a mistake.
+            - text: It is not true that I made a mistake.
+            - text: The truth is a mistake.
+            - text: I was sure that it was true.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Estamos seguros de que hay vida en el mar.” mean?
+          options:
+            - text: We are sure that there is life in the sea.
+            - text: We are safe because we live by the sea.
+            - text: We are not sure if there is life in the sea.
+            - text: Life in the sea is safe.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ claro que no quiere venir.” Which word fits?
+          options:
+            - text: Es de
+            - text: Hay
+            - text: Tiene
+            - text: Está
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Mis padres están ___ de que ganaremos.” Which form is right?
+          options:
+            - text: seguro
+            - text: segura
+            - text: seguros
+            - text: seguras
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which speaker is the least sure?
+          options:
+            - text: Está claro que lloverá.
+            - text: Estoy seguro de que lloverá.
+            - text: Es cierto que llueve.
+            - text: A lo mejor llueve.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is true that he is very young. (use cierto)
+          before: 'Es '
+          after: ' que es muy joven.'
+          accept:
+            - text: cierto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am sure that you will do it well. (a man, to a friend)
+          before: 'Estoy seguro '
+          after: ' que lo harás bien.'
+          accept:
+            - text: de
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is clear that they do not trust him.
+          before: ''
+          after: ' claro que no confían en él.'
+          accept:
+            - text: Está
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It turns out that we are cousins.
+          before: ''
+          after: ' que somos primos.'
+          accept:
+            - text: Resulta
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is true that I do not have much time. (use verdad)
+          before: 'Es '
+          after: ' que no tengo mucho tiempo.'
+          accept:
+            - text: verdad
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Maybe they have already left. (use irse)
+          before: 'A lo '
+          after: ' ya se han ido.'
+          accept:
+            - text: mejor
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is clear that we need more time.
+          answer:
+            text: Está claro que necesitamos más tiempo.
+            tiles:
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: claro
+                base: claro
+                reading: claro
+                item: es:word:claro
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: necesitamos
+                base: necesitar
+                reading: necesitamos
+                item: es:word:necesitar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: tiempo
+                base: tiempo
+                reading: tiempo
+                item: es:word:tiempo
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am sure that I closed the door. (a man)
+          answer:
+            text: Estoy seguro de que cerré la puerta.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: seguro
+                base: seguro
+                reading: seguro
+                item: es:word:seguro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: cerré
+                base: cerrar
+                reading: cerré
+                item: es:word:cerrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+          distractors:
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+            - surface: cierto
+              base: cierto
+              reading: cierto
+              item: es:word:cierto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is true that the trip was very long. (use cierto)
+          answer:
+            text: Es cierto que el viaje fue muy largo.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cierto
+                base: cierto
+                reading: cierto
+                item: es:word:cierto
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: largo
+                base: largo
+                reading: largo
+                item: es:word:largo
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is true that money is important. (use verdad)
+          answer:
+            text: Es verdad que el dinero es importante.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: importante
+                base: importante
+                reading: importante
+                item: es:word:importante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Maybe he does not know the truth.
+          answer:
+            text: A lo mejor no sabe la verdad.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It turns out that the store was closed.
+          answer:
+            text: Resulta que la tienda estaba cerrada.
+            tiles:
+              - surface: resulta
+                base: resultar
+                reading: resulta
+                item: es:word:resultar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: cerrada
+                base: cerrado
+                reading: cerrada
+                item: es:word:cerrado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Are you sure that this is the way? (to a man, a friend)
+          answer:
+            text: ¿Estás seguro de que este es el camino?
+            tiles:
+              - surface: estás
+                base: estar
+                reading: estás
+                item: es:word:estar
+              - surface: seguro
+                base: seguro
+                reading: seguro
+                item: es:word:seguro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: camino
+                base: camino
+                reading: camino
+                item: es:word:camino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+              - 6
+              - 7
+  - key: es-en:a2:space:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:space:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They launched a ship into space.”?
+          options:
+            - text: Lanzaron una canoa al espacio.
+            - text: Lanzaron una nave al espacio.
+            - text: Lanzaron un muelle al espacio.
+            - text: Supusieron una nave al espacio.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Es un gran progreso para la ciencia.” mean?
+          options:
+            - text: It is great progress for science.
+            - text: It is a big problem for science.
+            - text: Science makes big promises.
+            - text: It is the beginning of science.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “inicio”?
+          options:
+            - text: progreso
+            - text: realidad
+            - text: unidad
+            - text: final
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where do small boats wait?
+          options:
+            - text: en la flota
+            - text: en el muelle
+            - text: en la intuición
+            - text: en la unidad
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: A story that really happened is…
+          options:
+            - text: imposible
+            - text: inicial
+            - text: real
+            - text: marina
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is true that nobody lives there. (use cierto)
+          before: 'Es '
+          after: ' que nadie vive allí.'
+          accept:
+            - text: cierto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I thought that it was impossible. (use creer)
+          before: ''
+          after: ' que era imposible.'
+          accept:
+            - text: Creía
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The sailor crossed the ocean.
+          before: 'El '
+          after: ' cruzó el océano.'
+          accept:
+            - text: marinero
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a possibility of life on that planet.
+          answer:
+            text: Hay una posibilidad de vida en ese planeta.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: posibilidad
+                base: posibilidad
+                reading: posibilidad
+                item: es:word:posibilidad
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: vida
+                base: vida
+                reading: vida
+                item: es:word:vida
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: planeta
+                base: planeta
+                reading: planeta
+                item: es:word:planeta
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: posible
+              base: posible
+              reading: posible
+              item: es:word:posible
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I suppose that you are tired. (to a man, a friend)
+          answer:
+            text: Supongo que estás cansado.
+            tiles:
+              - surface: supongo
+                base: suponer
+                reading: supongo
+                item: es:word:suponer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: estás
+                base: estar
+                reading: estás
+                item: es:word:estar
+              - surface: cansado
+                base: cansado
+                reading: cansado
+                item: es:word:cansado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: temporal
+              match: storm
+              item: es:word:temporal
+            - term: grado
+              match: degree
+              item: es:word:grado
+            - term: constante
+              match: constant
+              item: es:word:constante
+            - term: regular
+              match: regular
+              item: es:word:regular
+            - term: circular
+              match: to move
+              item: es:word:circular
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: imprescindible
+              match: indispensable
+              item: es:word:imprescindible
+            - term: tierra
+              match: land
+              item: es:word:tierra
+            - term: bombero
+              match: firefighter
+              item: es:word:bombero
+            - term: refugiado
+              match: refugee
+              item: es:word:refugiado
+            - term: alarma
+              match: alarm
+              item: es:word:alarma
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: refresco
+              match: soft drink
+              item: es:word:refresco
+            - term: superficie
+              match: surface
+              item: es:word:superficie
+            - term: recuperación
+              match: recovery
+              item: es:word:recuperación
+            - term: horizonte
+              match: horizon
+              item: es:word:horizonte
+            - term: corriente
+              match: ordinary
+              item: es:word:corriente
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: interrumpir
+              match: to interrupt
+              item: es:word:interrumpir
+            - term: interrupción
+              match: interruption
+              item: es:word:interrupción
+            - term: cierre
+              match: closing
+              item: es:word:cierre
+            - term: superar
+              match: to overcome
+              item: es:word:superar
+            - term: provenir
+              match: to come from
+              item: es:word:provenir
