@@ -4,43 +4,24 @@ import { levelListsDir, readLevelLists, readLevelOrder } from './levelLists';
 const FIXTURE = join(__dirname, '../fixtures/tanos');
 
 describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
-  it('parses the N5 and N4 fixture lists, keeping the easier level of a repeated entry', async () => {
-    expect(await readLevelLists('N4', FIXTURE)).toEqual({
+  it('parses the fixture lists, keeping the easier level of a repeated entry and skipping levels with no files', async () => {
+    expect(await readLevelLists(FIXTURE)).toEqual({
       datasetVersion: '2010-11-21',
       licence: 'CC BY',
       attribution: 'JLPT Resources by Jonathan Waller (tanos.co.uk)',
-      levels: ['N5', 'N4'],
+      levels: ['N5', 'N4', 'N2'],
       kanji: [
         { key: 'ja:kanji:水', level: 'N5' },
         { key: 'ja:kanji:日', level: 'N5' },
+        { key: 'ja:kanji:逢', level: 'N2' },
       ],
       words: [
         { level: 'N5', written: '水', reading: 'みず' },
         { level: 'N5', written: 'あさって', reading: 'あさって' },
         { level: 'N4', written: '会う', reading: 'あう' },
+        { level: 'N2', written: '逢う', reading: 'あう' },
       ],
     });
-  });
-
-  it('skips levels above the ceiling and levels with no files', async () => {
-    expect((await readLevelLists('N3', FIXTURE)).levels).toEqual(['N5', 'N4']);
-    const n2 = await readLevelLists('N2', FIXTURE);
-    expect(n2.levels).toEqual(['N5', 'N4', 'N2']);
-    expect(n2.kanji).toContainEqual({ key: 'ja:kanji:逢', level: 'N2' });
-  });
-
-  it('rejects a ceiling that is not a level', async () => {
-    await expect(readLevelLists('N6', FIXTURE)).rejects.toThrow(/N6 is not one of N5, N4/);
-  });
-
-  it('reads the ceiling of its own language, and every level when only others are named (#523)', async () => {
-    expect((await readLevelLists('C2,N4', FIXTURE)).levels).toEqual(['N5', 'N4']);
-    expect((await readLevelLists('C2', FIXTURE)).levels).toEqual(['N5', 'N4', 'N2']);
-    await expect(readLevelLists('C2,N6', FIXTURE)).rejects.toThrow(/N6/);
-    // A server configured before Spanish came.
-    const es = await readLevelLists('N1', levelListsDir('es'));
-    expect(es.levels).toEqual(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
-    expect((await readLevelLists('N1, A2', levelListsDir('es'))).levels).toEqual(['A1', 'A2']);
   });
 
   it('refuses a language with no lists', () => {
@@ -48,7 +29,7 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
   });
 
   it('reads the committed Spanish copy, with no separate readings (#523)', async () => {
-    const lists = await readLevelLists('C2', levelListsDir('es'));
+    const lists = await readLevelLists(levelListsDir('es'));
     expect(await readLevelOrder('es')).toEqual(lists.levels);
     expect(lists.licence).toBe('CC BY-NC-SA 4.0');
     expect(lists.kanji).toEqual([]);
@@ -69,7 +50,7 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
   });
 
   it('reads the committed Japanese copy', async () => {
-    const lists = await readLevelLists('N1', levelListsDir('ja'));
+    const lists = await readLevelLists(levelListsDir('ja'));
     expect(lists.levels).toEqual(['N5', 'N4', 'N3', 'N2', 'N1']);
     expect(lists.kanji).toHaveLength(79 + 166 + 367 + 367 + 1232);
     expect(lists.words).toHaveLength(687 + 581 + 1556 + 1681 + 2728);

@@ -3,7 +3,6 @@ import type { CardDensity } from '@manabi/core';
 import {
   DEFAULT_CHALLENGE_MIN_SENTENCES,
   DEFAULT_SRS_INTERVAL_HOURS,
-  levelCodeSchema,
 } from '@manabi/core';
 
 export type NodeEnv = 'development' | 'test' | 'production';
@@ -33,7 +32,6 @@ export interface Config {
   logLevel: 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent';
   trustProxy: TrustProxy;
   /** Highest level the level-list import reads (SDD section 10 step 2); raise it to add a level. */
-  levelCeiling: string;
   /** FR-111: hours until the next review at SRS stages 1 to 7. */
   srsIntervalHours: number[];
   /** FR-041 (#256): the most teaching cards per exercises in a lesson session (3 per 5). */
@@ -118,13 +116,6 @@ const envSchema = z
     // and clients cannot spoof it with their own X-Forwarded-For. Setting NPM's address instead
     // also stops other LAN peers from faking X-Forwarded-Proto.
     TRUST_PROXY: trustProxySchema.prefault('1'),
-    // One level per language, comma separated; a language not named has no ceiling (#523).
-    LEVEL_CEILING: z
-      .string()
-      .default('N1,C2')
-      .refine((v) => v.split(',').every((code) => levelCodeSchema.safeParse(code.trim()).success), {
-        message: 'Expected level codes separated by commas, for example N1,C2',
-      }),
     DATASETS_DIR: z.string().min(1).default('./datasets'),
     DUMPS_DIR: z.string().min(1).default('./dumps'),
     APP_VERSION: z.string().min(1).default('dev'),
@@ -206,7 +197,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     webDistDir: e.WEB_DIST_DIR,
     logLevel: e.LOG_LEVEL ?? (e.NODE_ENV === 'test' ? 'silent' : 'info'),
     trustProxy: e.TRUST_PROXY,
-    levelCeiling: e.LEVEL_CEILING,
     datasetsDir: e.DATASETS_DIR,
     dumpsDir: e.DUMPS_DIR,
     appVersion: e.APP_VERSION,

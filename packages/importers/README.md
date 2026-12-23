@@ -40,11 +40,10 @@ again if its lessons link the new words.
   (`npm run manabi -- pack import content/ja-en --structure-only`).
 - JLPT level lists: `npm run manabi -- import level-lists ja-en`, or the `import-level-lists`
   worker job with `{ courseKey }`. Reads the committed copy in `data/tanos/` (never downloaded,
-  FR-233) up to the Japanese level in `LEVEL_CEILING` (default `N1,C2`), sets `level_code` on imported kanji items and stores
-  the words in `level_list_words`. Run it after KANJIDIC2; raise the ceiling and run it again to
-  add a level.
+  FR-233), sets `level_code` on imported kanji items and stores
+  the words in `level_list_words`. Run it after KANJIDIC2.
 - Spanish level lists: `npm run manabi -- import level-lists es-en`. Reads `data/elelex/` (CEFR A1 to
-  C2, **CC BY-NC-SA 4.0: no commercial use**) up to the Spanish level in `LEVEL_CEILING`. The course's
+  C2, **CC BY-NC-SA 4.0: no commercial use**). The course's
   language picks the lists (`LEVEL_LISTS` in `src/levelLists.ts`).
 - JMdict: `npm run manabi -- import jmdict ja-en packages/importers/datasets/jmdict/JMdict_e`, or
   the `import-jmdict` worker job with `{ courseKey, file }`. Imports one word item per level-list

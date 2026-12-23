@@ -11,7 +11,7 @@ edit here.
 ## Quick path for a new level
 
 1. Add its section to `course.yaml` (see "Procedure for adding a level").
-2. Run the dataset imports (the Japanese level in `LEVEL_CEILING` must be the level or higher; the default is `N1,C2`).
+2. Run the dataset imports.
 3. Draft units under `units/`, grammar points under `grammar/`, sentences in `sentences.yaml`.
 4. `npm run manabi -- pack lint content/ja-en` until it reports `0 problem(s)`.
 5. Import into a dev database, preview each lesson as an admin, then publish.
@@ -367,15 +367,13 @@ Words and sentences:
 
 Example: N4. Do it on a branch `issue-<n>-<slug>`.
 
-1. **Set the level ceiling.** Add the section to `course.yaml`:
+1. **Add the section** to `course.yaml`:
    ```yaml
    - key: ja-en:n4
      title: N4
      level: N4
    ```
-   The lists of all five levels are in `packages/importers/data/tanos/`, and `LEVEL_CEILING` in the
-   API environment is `N1` by default, so every level is imported. A lower ceiling leaves out the
-   levels above it.
+   The lists of all five levels are in `packages/importers/data/tanos/`.
 2. **Add supplementary words.** Add common words the level lists lack to
    `lists/supplementary-words.yaml` (`level`, `written`, `reading`), then continue below.
 3. **Run the imports,** in this order, on a dev database, with `DATABASE_URL` set and datasets

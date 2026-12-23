@@ -208,25 +208,23 @@ export function importKanjidic2(
 
 export interface ImportLevelLists {
   courseKey: string;
-  /** The configured level ceilings (`LEVEL_CEILING`), one per language; later levels are skipped. */
-  ceiling: string;
   /** Lists folder; defaults to the committed copy for the course's language. */
   dir?: string;
 }
 
 /**
  * SDD section 10 step 2, FR-233: sets `level_code` on the course's imported kanji and stores the
- * level-list words, read from the committed copy (no network request) up to the level ceiling.
+ * level-list words, read from the committed copy (no network request).
  * Kanji not imported yet are skipped, so run KANJIDIC2 first.
  */
 export function importLevelLists(
   pool: Pool,
-  { courseKey, ceiling, dir }: ImportLevelLists,
+  { courseKey, dir }: ImportLevelLists,
 ): Promise<ImportSummary> {
   return recordRun(pool, 'level-lists', async () => {
     const course = await findCourseByKey(pool, courseKey);
     if (!course) throw new Error(`No course ${courseKey}: import its content pack first`);
-    const lists = await readLevelLists(ceiling, dir ?? levelListsDir(course.target_lang));
+    const lists = await readLevelLists(dir ?? levelListsDir(course.target_lang));
     return withTransaction(pool, async (db) => {
       const kanji = await setImportedItemLevels(db, { courseId: course.id, levels: lists.kanji });
       const words = await upsertLevelListWords(db, { courseId: course.id, words: lists.words });
@@ -235,7 +233,6 @@ export function importLevelLists(
         datasetVersion,
         licence,
         attribution,
-        ceiling,
         levels,
         added: words.added,
         updated: kanji + words.updated,

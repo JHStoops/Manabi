@@ -29,8 +29,7 @@ some rows are left out (below).
 ## Format
 
 - `manifest.json`: version, licence and attribution (stored on every import run, NFR-62), and
-  `levels` from easiest to hardest. The configured level ceiling must be one of them; levels
-  after it are skipped. A level without files here is not committed yet.
+  `levels` from easiest to hardest. A level without files here is not committed yet.
 - `<level>-kanji.txt`: one kanji per line, the Kanji column of the kanji page.
 - `<level>-words.tsv`: `written<TAB>reading` per line, from the Kanji and Hiragana columns of
   the vocabulary page. A word with no kanji has its reading as its written form. A row listing
@@ -130,8 +129,6 @@ reading together, or marks the pair as not common, unless it is listed as kept u
 ## Adding a level
 
 Save the level's kanji and vocabulary pages from the Wayback Machine, write the two files in the
-format above, list the snapshots and any fixes here, then raise the Japanese level in `LEVEL_CEILING` and run the
-import again.
+format above, list the snapshots and any fixes here, then run the import again.
 
-Only raising the ceiling is supported (SDD section 10): lowering `LEVEL_CEILING` does not remove
-levels or words already imported.
+Importing again does not remove levels or words already imported (SDD section 10).

@@ -28,7 +28,7 @@ export interface LevelLists {
   datasetVersion: string;
   licence: string;
   attribution: string;
-  /** The levels read, easiest first: those up to the ceiling that have files. */
+  /** The levels read, easiest first: those that have files. */
   levels: string[];
   /** Kanji item keys with the easiest level that lists them. */
   kanji: { key: string; level: string }[];
@@ -48,21 +48,6 @@ interface Manifest {
 const readManifest = async (dir: string): Promise<Manifest> =>
   JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8')) as Manifest;
 
-/**
- * The levels of `manifest` that `ceiling` lets in. `ceiling` names one level per language, comma
- * separated ("N1,C2"); a language it does not name has no ceiling, so a server configured before
- * that language came (`LEVEL_CEILING=N1`) still reads its lists. A code no language has is a typo.
- */
-async function levelsUpTo(ceiling: string, { levels }: Manifest): Promise<string[]> {
-  const codes = ceiling.split(',').map((code) => code.trim());
-  const own = codes.find((code) => levels.includes(code));
-  if (own) return levels.slice(0, levels.indexOf(own) + 1);
-  const known = new Set((await Promise.all(Object.keys(LEVEL_LISTS).map(readLevelOrder))).flat());
-  const unknown = codes.find((code) => !known.has(code));
-  if (unknown === undefined) return levels;
-  throw new Error(`Level ceiling ${unknown} is not one of ${levels.join(', ')}`);
-}
-
 /** A file's non-empty lines, or none when the level is not committed yet. */
 async function lines(file: string): Promise<string[] | null> {
   try {
@@ -74,10 +59,10 @@ async function lines(file: string): Promise<string[] | null> {
 }
 
 /**
- * SDD section 10 step 2: reads the level lists in `dir` (see `levelListsDir`) for every level up to
- * and including the language's level in `ceiling`; later levels are skipped. An entry listed at two levels keeps the easier one.
+ * SDD section 10 step 2: reads the level lists in `dir` (see `levelListsDir`). A level without files
+ * is skipped, and an entry listed at two levels keeps the easier one.
  */
-export async function readLevelLists(ceiling: string, dir: string): Promise<LevelLists> {
+export async function readLevelLists(dir: string): Promise<LevelLists> {
   const manifest = await readManifest(dir);
   const result: LevelLists = {
     datasetVersion: manifest.version,
@@ -88,7 +73,7 @@ export async function readLevelLists(ceiling: string, dir: string): Promise<Leve
     words: [],
   };
   const seen = new Set<string>();
-  for (const level of await levelsUpTo(ceiling, manifest)) {
+  for (const level of manifest.levels) {
     const kanji = await lines(join(dir, `${level}-kanji.txt`));
     const words = await lines(join(dir, `${level}-words.tsv`));
     if (!kanji && !words) continue;
