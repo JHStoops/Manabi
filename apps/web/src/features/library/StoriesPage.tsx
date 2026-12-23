@@ -9,6 +9,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-253: the active course's stories by level, in path order, each with its progress. Nothing is
 // locked: a story beyond the learner's path is readable and marked (as the grammar reference).
@@ -70,6 +71,7 @@ export default function StoriesPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t('stories.title')} />
       <h1>{t('stories.title')}</h1>
       {groups.size === 0 && <p>{t('stories.none')}</p>}
       {[...groups].map(([level, list]) => (

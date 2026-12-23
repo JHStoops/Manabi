@@ -19,6 +19,8 @@ import { SentenceCredit } from './SentenceCredit';
 import { grammarOf } from './grammar';
 import { bandOf } from './ItemTile';
 import { Markdown } from './Markdown';
+import { PageTitle } from '../../state/pageTitle';
+import { MixedText } from '../../ui';
 
 // FR-090: pattern header, formation table, explanation, examples with audio and furigana, and
 // related points (Product Spec section 6).
@@ -97,8 +99,15 @@ function GrammarPoint() {
       <BackLink to="/library/grammar">{t('grammar.title')}</BackLink>
       <Header>
         <div>
-          <h1 lang={plugin?.code}>{pattern}</h1>
-          {meaning && <Meaning>{meaning}</Meaning>}
+          <PageTitle title={pattern} />
+          <h1>
+            <MixedText text={pattern} />
+          </h1>
+          {meaning && (
+            <Meaning>
+              <MixedText text={meaning} />
+            </Meaning>
+          )}
           <p>
             {[
               item.levelCode && t('grammar.level', { level: item.levelCode }),
@@ -128,7 +137,9 @@ function GrammarPoint() {
             <tbody>
               {formation.map((row) => (
                 <tr key={row.wordType}>
-                  <td>{row.wordType}</td>
+                  <td>
+                    <MixedText text={row.wordType} />
+                  </td>
                   <td lang={plugin?.code}>{row.form}</td>
                   <td lang={plugin?.code}>{row.example}</td>
                 </tr>
@@ -180,7 +191,7 @@ function GrammarPoint() {
             {related.map((point) => (
               <li key={point.key}>
                 <Link to={`/library/grammar/${encodeURIComponent(point.key)}`}>
-                  {grammarOf(point).pattern}
+                  <MixedText text={grammarOf(point).pattern} />
                 </Link>
               </li>
             ))}

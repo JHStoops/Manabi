@@ -6,6 +6,7 @@ import { MIN_PASSWORD_LENGTH, opaqueTokenSchema, usernameSchema } from '@manabi/
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { Card, Form } from './ui';
 import { Field } from '../../ui';
+import { PageTitle } from '../../state/pageTitle';
 
 const GOALS = [10, 20, 30, 50] as const;
 
@@ -29,6 +30,7 @@ export default function AcceptInvitePage() {
   if (!opaqueTokenSchema.safeParse(token).success) {
     return (
       <Card>
+        <PageTitle title={t('invite.title')} />
         <h1>{t('invite.title')}</h1>
         <p role="alert">{t('invite.invalid')}</p>
       </Card>
@@ -36,16 +38,21 @@ export default function AcceptInvitePage() {
   }
 
   function validate() {
-    if (!usernameSchema.safeParse(username).success) return t('invite.badUsername');
-    if (!displayName.trim()) return t('invite.noDisplayName');
+    if (!usernameSchema.safeParse(username).success)
+      return { field: 'username', message: t('invite.badUsername') };
+    if (!displayName.trim()) return { field: 'displayName', message: t('invite.noDisplayName') };
     if (password.length < MIN_PASSWORD_LENGTH) {
-      return t('field.passwordTooShort', { min: MIN_PASSWORD_LENGTH });
+      return {
+        field: 'password',
+        message: t('field.passwordTooShort', { min: MIN_PASSWORD_LENGTH }),
+      };
     }
-    return password === confirm ? null : t('field.passwordMismatch');
+    return password === confirm ? null : { field: 'confirm', message: t('field.passwordMismatch') };
   }
 
   return (
     <Card>
+      <PageTitle title={t('invite.title')} />
       <h1>{t('invite.title')}</h1>
       <Form
         submitLabel={t('invite.submit')}
@@ -74,6 +81,8 @@ export default function AcceptInvitePage() {
       >
         <Field
           label={t('invite.username')}
+          name="username"
+          required
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           autoComplete="username"
@@ -81,12 +90,17 @@ export default function AcceptInvitePage() {
         />
         <Field
           label={t('invite.displayName')}
+          name="displayName"
+          required
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           autoComplete="name"
         />
         <Field
           label={t('field.password')}
+          name="password"
+          required
+          hint={t('field.passwordHint', { min: MIN_PASSWORD_LENGTH })}
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -94,6 +108,8 @@ export default function AcceptInvitePage() {
         />
         <Field
           label={t('field.confirmPassword')}
+          name="confirm"
+          required
           type="password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}

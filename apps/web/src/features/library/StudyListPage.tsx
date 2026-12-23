@@ -1,6 +1,6 @@
 import { Actions } from './layout';
 import { panel } from '../../theme';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, useRef } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -8,10 +8,11 @@ import type { StudyListDetail } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useApi } from '../../state/session';
-import { Button } from '../../ui';
+import { Button, MixedText, VisuallyHidden } from '../../ui';
 import { BackLink } from './BackLink';
 import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-250: a study list's items with the learner's stages, and "Practise" to start a list session.
 // Owner decision on #293 (2026-12-07): practice uses learned items only, so an item not learned
@@ -62,6 +63,7 @@ export default function StudyListPage() {
   const { id = '' } = useParams();
   const { pathname } = useLocation();
   const [list, setList] = useState<StudyListDetail | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
   useEffect(() => {
@@ -87,7 +89,14 @@ export default function StudyListPage() {
       .DELETE('/api/v1/study-lists/{id}/items/{itemKey}', { params: { path: { id, itemKey } } })
       // Refetched, so the counts follow what practice can use.
       .then(() => api.GET('/api/v1/study-lists/{id}', { params: { path: { id } } }))
-      .then(setList, (err) => setProblem(apiErrorMessage(t, err)));
+      .then(
+        (left) => {
+          setList(left);
+          // The item's button is gone; go on from the top of the list.
+          heading.current?.focus();
+        },
+        (err) => setProblem(apiErrorMessage(t, err)),
+      );
   };
   // Practice needs a lesson that teaches the item, so the server's count is the one to trust.
   const learned = list.learnedCount;
@@ -95,7 +104,10 @@ export default function StudyListPage() {
   return (
     <>
       <BackLink to="/library/lists">{t('studyLists.title')}</BackLink>
-      <h1>{list.name}</h1>
+      <PageTitle title={list.name} />
+      <h1 ref={heading} tabIndex={-1}>
+        {list.name}
+      </h1>
       <p>{t('studyLists.counts', { count: list.items.length, learned })}</p>
       {learned > 0 ? (
         <Actions>
@@ -124,22 +136,27 @@ export default function StudyListPage() {
               {!isLearned && (
                 <small>
                   <strong>{t('studyLists.notLearned')}</strong>{' '}
-                  {taughtIn
-                    ? t('studyLists.taughtIn', {
-                        level: taughtIn.levelCode,
-                        unit: taughtIn.unitTitle,
-                        lesson: taughtIn.lessonTitle,
-                      })
-                    : t('studyLists.notTaught')}
+                  <MixedText
+                    text={
+                      taughtIn
+                        ? t('studyLists.taughtIn', {
+                            level: taughtIn.levelCode,
+                            unit: taughtIn.unitTitle,
+                            lesson: taughtIn.lessonTitle,
+                          })
+                        : t('studyLists.notTaught')
+                    }
+                  />
                 </small>
               )}
-              <Button
-                type="button"
-                variant="quiet"
-                aria-label={t('studyLists.removeItem', { item: card.term })}
-                onClick={() => remove(item.key)}
-              >
-                {t('studyLists.remove')}
+              <Button type="button" variant="quiet" onClick={() => remove(item.key)}>
+                <span aria-hidden="true">{t('studyLists.remove')}</span>
+                <VisuallyHidden>
+                  <MixedText
+                    text={t('studyLists.removeItem', { item: card.term })}
+                    lang={plugin.code}
+                  />
+                </VisuallyHidden>
               </Button>
             </li>
           );

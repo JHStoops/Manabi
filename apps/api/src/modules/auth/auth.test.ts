@@ -1118,6 +1118,7 @@ describeWithDb('auth API', () => {
       reviewCap: 1000,
       drawingExercises: false,
       preferWordBank: true,
+      answerShortcuts: false,
       theme: 'sumi',
       colorMode: 'dark',
       readingAnnotations: 'never',

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
@@ -8,8 +8,9 @@ import type { StudyListSummary } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
 import { panel, tapTarget } from '../../theme';
-import { Button, Field } from '../../ui';
+import { Button, Field, focusOnMount } from '../../ui';
 import { BackLink } from './BackLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-250: the learner's study lists in the active course, with item and learned counts; create,
 // rename and delete them here.
@@ -78,11 +79,14 @@ function ListRow({
   const { t } = useTranslation();
   const api = useApi();
   const [renaming, setRenaming] = useState(false);
+  // WCAG 2.4.3: when the form closes, the focus goes back to the button that opened it.
+  const wasRenaming = useRef(false);
   const [name, setName] = useState(list.name);
   const path = { params: { path: { id: String(list.id) } } };
 
   const rename = (event: FormEvent) => {
     event.preventDefault();
+    if (!name.trim()) return;
     api.PATCH('/api/v1/study-lists/{id}', { ...path, body: { name: name.trim() } }).then(
       (renamed) => {
         setRenaming(false);
@@ -111,7 +115,7 @@ function ListRow({
           autoFocus
           onChange={(event) => setName(event.target.value)}
         />
-        <Button type="submit" disabled={!name.trim()}>
+        <Button type="submit" aria-disabled={!name.trim()}>
           {t('studyLists.save')}
         </Button>
         <Button type="button" variant="secondary" onClick={() => setRenaming(false)}>
@@ -131,9 +135,11 @@ function ListRow({
       <Button
         type="button"
         variant="quiet"
+        ref={wasRenaming.current ? focusOnMount : undefined}
         aria-label={t('studyLists.renameList', { name: list.name })}
         onClick={() => {
           setName(list.name);
+          wasRenaming.current = true;
           setRenaming(true);
         }}
       >
@@ -155,6 +161,7 @@ export default function StudyListsPage() {
   const { t } = useTranslation();
   const api = useApi();
   const { activeCourseId } = useSettings();
+  const heading = useRef<HTMLHeadingElement>(null);
   const [lists, setLists] = useState<StudyListSummary[] | null>(null);
   const [name, setName] = useState('');
   const [problem, setProblem] = useState<string | null>(null);
@@ -177,6 +184,7 @@ export default function StudyListsPage() {
   const byName = (all: StudyListSummary[]) => all.sort((a, b) => a.name.localeCompare(b.name));
   const create = (event: FormEvent) => {
     event.preventDefault();
+    if (!name.trim()) return;
     setProblem(null);
     api.POST('/api/v1/study-lists', { body: { courseId: activeCourseId, name: name.trim() } }).then(
       (list) => {
@@ -190,7 +198,10 @@ export default function StudyListsPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
-      <h1>{t('studyLists.title')}</h1>
+      <PageTitle title={t('studyLists.title')} />
+      <h1 ref={heading} tabIndex={-1}>
+        {t('studyLists.title')}
+      </h1>
       <Create onSubmit={create}>
         <Field
           label={t('studyLists.name')}
@@ -199,7 +210,7 @@ export default function StudyListsPage() {
           maxLength={STUDY_LIST_NAME_MAX}
           onChange={(event) => setName(event.target.value)}
         />
-        <Button type="submit" disabled={!name.trim()}>
+        <Button type="submit" aria-disabled={!name.trim()}>
           {t('studyLists.create')}
         </Button>
       </Create>
@@ -215,6 +226,8 @@ export default function StudyListsPage() {
                 setProblem(null);
                 const rest = lists.filter((l) => l.id !== list.id);
                 setLists(changed ? byName([...rest, changed]) : rest);
+                // A deleted list's buttons are gone; go on from the top.
+                if (!changed) heading.current?.focus();
               }}
             />
           </li>

@@ -17,6 +17,7 @@ import { listedWord } from './cardItem';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji library: "The same stroke animation, trace
 // and draw features apply to kana"): one kana from GET /items/:key, with the kanji page's canvas.
@@ -77,6 +78,7 @@ export default function KanaDetailPage() {
       <Header>
         <Glyph lang={plugin.code}>{kana.character}</Glyph>
         <div>
+          <PageTitle title={`${kana.character} ${kana.romaji}`} />
           <h1>{kana.romaji}</h1>
           <p>{[t(`library.script.${kana.script}`), stage].join(' · ')}</p>
         </div>

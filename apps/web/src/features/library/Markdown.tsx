@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MixedText } from '../../ui';
 
 // FR-090: author Markdown rendered as React elements, never as HTML, so nothing an author writes
 // can inject markup. HTML tags are dropped (a script's body with it).
@@ -8,17 +9,19 @@ const stripTags = (md: string) =>
   md.replace(/<script\b[\s\S]*?(<\/script\s*>|$)/gi, '').replace(/<\/?[a-z][^>]*>/gi, '');
 
 function inline(text: string): ReactNode[] {
-  return text
-    .split(/(\*\*[^*\s][^*]*\*\*|\*[^*\s][^*]*\*)/)
-    .map((part, i) =>
-      part.startsWith('**') && part.length > 4 ? (
-        <strong key={i}>{part.slice(2, -2)}</strong>
-      ) : part.startsWith('*') && part.length > 2 ? (
-        <em key={i}>{part.slice(1, -1)}</em>
-      ) : (
-        part
-      ),
-    );
+  return text.split(/(\*\*[^*\s][^*]*\*\*|\*[^*\s][^*]*\*)/).map((part, i) =>
+    part.startsWith('**') && part.length > 4 ? (
+      <strong key={i}>
+        <MixedText text={part.slice(2, -2)} />
+      </strong>
+    ) : part.startsWith('*') && part.length > 2 ? (
+      <em key={i}>
+        <MixedText text={part.slice(1, -1)} />
+      </em>
+    ) : (
+      <MixedText key={i} text={part} />
+    ),
+  );
 }
 
 export function Markdown({ source }: { source: string }) {

@@ -11,7 +11,7 @@ import { panel, tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { LIBRARY_SECTION, cardItem } from './cardItem';
-import { ItemTile, bandOf } from './ItemTile';
+import { ItemTile } from './ItemTile';
 import {
   Controls,
   PAGE_SIZE,
@@ -21,6 +21,7 @@ import {
   useItemList,
 } from './itemList';
 import { VirtualGrid } from './VirtualGrid';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-101, FR-102: every word in the course as a row with its reading, first meaning and the
 // learner's stage, searched by the word, its reading or an English meaning and filtered by level
@@ -60,9 +61,12 @@ const Row = styled(Link)`
   }
   small {
     color: ${({ theme }) => theme.colors.textMuted};
+    /* Two lines, so wider letter spacing hides nothing one line held (WCAG 1.4.12). */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.3;
   }
 `;
 
@@ -127,6 +131,7 @@ export default function VocabularyPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t('words.title')} />
       <h1>{t('words.title')}</h1>
       <Controls role="search" onSubmit={(e) => e.preventDefault()}>
         <label>
@@ -189,12 +194,7 @@ export default function VocabularyPage() {
           const { term, reading, meaning } = rowOf(plugin, item);
           return (
             <Cell>
-              <Row
-                to={`/library/words/${encodeURIComponent(item.key)}`}
-                aria-label={[term, t(`stage.${bandOf(item.stage)}`), reading, meaning]
-                  .filter(Boolean)
-                  .join(', ')}
-              >
+              <Row to={`/library/words/${encodeURIComponent(item.key)}`}>
                 <ItemTile label={term} stage={item.stage} lang={lang} />{' '}
                 <span>
                   {reading && <span lang={lang}>{reading}</span>}{' '}

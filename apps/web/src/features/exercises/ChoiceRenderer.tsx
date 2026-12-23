@@ -1,9 +1,11 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import type { ChoicePayload } from '@manabi/core';
 import type { ExerciseRendererProps } from './registry';
 import { PromptText } from './PromptText';
-import { ChoiceButton } from './ui';
+import { useSettings } from '../../state/session';
+import { MixedText } from '../../ui';
+import { ChoiceButton, PROMPT_ID } from './ui';
 
 // EX-01 multiple choice (FR-042). SDD section 9: keys 1 to 4 choose an option.
 
@@ -39,10 +41,12 @@ export default function ChoiceRenderer({
   plugin,
   onAnswer,
 }: ExerciseRendererProps<ChoicePayload, number>) {
-  const promptId = useId();
+  const { answerShortcuts } = useSettings();
   const [selected, setSelected] = useState<number | null>(null);
 
+  // WCAG 2.1.4: single keys that act are the learner's to turn off.
   useEffect(() => {
+    if (!answerShortcuts) return;
     const choose = (event: KeyboardEvent) => {
       const { target } = event;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -56,30 +60,27 @@ export default function ChoiceRenderer({
     };
     window.addEventListener('keydown', choose);
     return () => window.removeEventListener('keydown', choose);
-  }, [payload, onAnswer]);
+  }, [payload, onAnswer, answerShortcuts]);
 
   return (
     <div>
-      <PromptText
-        id={promptId}
-        text={payload.prompt}
-        word={payload.promptWord}
-        lang={plugin.code}
-      />
-      <Options role="group" aria-labelledby={promptId}>
+      <PromptText text={payload.prompt} word={payload.promptWord} lang={plugin.code} />
+      <Options role="group" aria-labelledby={PROMPT_ID}>
         {payload.options.map((option, index) => (
           <ChoiceButton
             key={index}
             type="button"
             aria-pressed={selected === index}
-            aria-keyshortcuts={String(index + 1)}
+            aria-keyshortcuts={answerShortcuts ? String(index + 1) : undefined}
             onClick={() => {
               setSelected(index);
               onAnswer(index);
             }}
           >
-            <Shortcut aria-hidden="true">{index + 1}</Shortcut>
-            {option.text}
+            {answerShortcuts && <Shortcut aria-hidden="true">{index + 1}</Shortcut>}
+            <span>
+              <MixedText text={option.text} lang={plugin.code} />
+            </span>
           </ChoiceButton>
         ))}
       </Options>

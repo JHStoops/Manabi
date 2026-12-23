@@ -4,6 +4,7 @@ export const en = {
     name: 'Manabi',
     loading: 'Loading…',
     confirmAction: '{{action}}: {{name}}?',
+    actionFor: '{{action}}: {{name}}',
     courseLoadFailed: 'Your course could not be loaded. Check your connection and reload the page.',
   },
   nav: {
@@ -60,6 +61,7 @@ export const en = {
     reviewCap: 'Reviews per day',
     drawingExercises: 'Drawing exercises',
     preferWordBank: 'Prefer the word bank on phones',
+    answerShortcuts: 'Number keys pick an answer',
     theme: 'Theme',
     themes: { sakura: 'Sakura', matcha: 'Matcha', umi: 'Umi', yuyake: 'Yūyake', sumi: 'Sumi' },
     colorMode: 'Light or dark',
@@ -446,6 +448,7 @@ export const en = {
   field: {
     password: 'Password',
     confirmPassword: 'Confirm password',
+    passwordHint: 'At least {{min}} characters.',
     passwordTooShort: 'Use a password of at least {{min}} characters.',
     passwordMismatch: 'The two passwords do not match.',
   },
@@ -652,8 +655,10 @@ export const en = {
       base: 'Base form of tile {{n}} ({{surface}})',
       reading: 'Reading of tile {{n}} ({{surface}})',
       pattern: 'Tile {{n}} ({{surface}}) is part of the pattern',
-      splitAt: 'Split tile {{n}} ({{surface}})',
-      splitChoose: 'Split…',
+      splitAt: 'Where to split tile {{n}} ({{surface}})',
+      splitTile: 'Split tile {{n}} ({{surface}})',
+      splitChoose: 'Where…',
+      split: 'Split',
       merge: 'Merge tile {{n}} ({{surface}}) with the next',
       mergeShort: 'Merge →',
       resegment: 'Re-segment',
@@ -953,6 +958,8 @@ export const en = {
     confirmReset: 'Send this item back to stage 1? It will be reviewed again from the start.',
     confirmRetire: 'Retire this item? It will no longer be reviewed until you reset it.',
     failed: 'The change could not be saved.',
+    resetDone: 'Back to stage 1.',
+    retireDone: 'Retired.',
   },
   // FR-024, FR-259: the unit and section test-outs, played by the lesson player.
   testOut: {
@@ -976,6 +983,9 @@ export const en = {
     close: 'Leave lesson',
     // FR-134
     cantListen: "Can't listen now",
+    // FR-074
+    cantDraw: "Can't draw now",
+    controls: 'Answer and next step',
     progress: 'Lesson progress',
     intro: 'This lesson teaches {{count}} new items.',
     introRefreshers_one: 'It also brings back {{count}} item from an earlier lesson.',
@@ -1029,6 +1039,8 @@ export const en = {
     fillBlank: { blank: 'Missing word' },
     matchPairs: 'Tap the matching pairs',
     notAPair: 'Not a pair. Try again.',
+    paired: '{{term}} and {{match}} match. {{done}} of {{total}} pairs found.',
+    matched: ', matched',
     wordBank: {
       answer: 'Your answer',
       bank: 'Word bank',
@@ -1038,8 +1050,8 @@ export const en = {
     },
     reorder: {
       chunks: 'Sentence pieces',
-      chunk: '{{text}}, {{position}} of {{count}}',
-      hint: 'Drag the pieces into order, or move a piece with the arrow keys.',
+      position: ', {{position}} of {{count}}',
+      hint: 'Drag the pieces into order. Or choose a piece, then the place it goes to. The arrow keys move a piece too.',
     },
     // FR-044: EX-11.
     strokeTrace: 'Trace {{character}}, one stroke at a time',

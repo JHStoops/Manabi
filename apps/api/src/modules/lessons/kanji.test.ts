@@ -363,6 +363,33 @@ describeWithDb('kanji lessons API', () => {
     expect(off.exercises.map((e) => e.type)).not.toContain('draw_memory');
   });
 
+  it('accepts skipped drawings, which count neither way and are not drawn characters (FR-074, FR-165)', async () => {
+    const { courseId, lesson } = await seed();
+    const { userId, session } = await learner(courseId);
+    await completeEarlier(userId, lesson);
+    const body = (await start(lesson.k!, session)).json<LessonSession>();
+    const drawing = body.exercises.filter((e) => ['stroke_trace', 'draw_memory'].includes(e.type));
+    expect(drawing.length).toBeGreaterThan(1);
+    const drawn = drawing.find((e) => e.type === 'draw_memory')!;
+    const completed = await app.inject({
+      method: 'POST',
+      url: `/api/v1/lesson-sessions/${body.id}/complete`,
+      payload: {
+        responses: body.exercises.map((e) =>
+          drawing.includes(e) && e !== drawn ? { skipped: true } : { attempts: [rightAnswer(e)] },
+        ),
+      },
+      ...session,
+    });
+    expect(completed.statusCode).toBe(200);
+    expect(completed.json<{ accuracy: number }>().accuracy).toBe(100);
+    const rows = await sql<{ key: string }>(
+      `SELECT i.key FROM drawn_characters d JOIN items i ON i.id = d.item_id WHERE d.user_id = $1`,
+      [userId],
+    );
+    expect(rows.map((r) => r.key)).toEqual([drawn.payload.itemKey]);
+  });
+
   it('gives completed kanji a meaning and a reading review entry (FR-110)', async () => {
     const { courseId, lesson, items } = await seed();
     const { userId, session } = await learner(courseId);

@@ -151,8 +151,16 @@ describe('SentenceEditor', () => {
       'value',
       'これは',
     );
-    fireEvent.change(screen.getByLabelText('Split tile 1 (これは)'), { target: { value: '2' } });
+    // The pressed button is gone; the merged tile's first field has the focus (WCAG 2.4.3).
+    expect(document.activeElement).toBe(screen.getByLabelText('Base form of tile 1 (これは)'));
+    // Choosing the place splits nothing by itself (WCAG 3.2.2).
+    fireEvent.change(screen.getByLabelText('Where to split tile 1 (これは)'), {
+      target: { value: '2' },
+    });
+    expect(screen.queryByRole('listitem', { name: 'Tile 2: は' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Split tile 1 (これは)' }));
     expect(screen.getByRole('listitem', { name: 'Tile 2: は' })).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByLabelText('Base form of tile 1 (これ)'));
     fireEvent.change(screen.getByLabelText('Reading of tile 3 (猫)'), {
       target: { value: 'ネコ' },
     });

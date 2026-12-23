@@ -14,7 +14,9 @@ import styled from '@emotion/styled';
 import { Check, X } from 'lucide-react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import {
+  DRAWING_EXERCISE_TYPES,
   LISTENING_EXERCISE_TYPES,
   TEST_OUT_PASS_ACCURACY,
   UnknownLanguagePluginError,
@@ -44,10 +46,12 @@ import { usePreloadedClips } from '../audio/preload';
 import { SpeechProvider, clipUrl, useSpeech } from '../audio/speech';
 import { audioOwner } from '../exercises/Heard';
 import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
-import { plugins } from '../../state/plugins';
+import { ActivePluginContext, plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
 import { Confetti, contrastRatio, panel, tapTarget, useSound, wash } from '../../theme';
-import { Button, isImeKeyEvent } from '../../ui';
+import { Button, MixedText, isImeKeyEvent } from '../../ui';
+import { PageTitle } from '../../state/pageTitle';
+import { PROMPT_ID } from '../exercises/ui';
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
@@ -156,6 +160,10 @@ const Dock = styled.div<{ tone: Tone | null }>`
   padding-bottom: max(${({ theme }) => theme.spacing(4)}, env(safe-area-inset-bottom));
   background: ${({ tone, theme }) =>
     tone ? wash(theme, theme.colors[tone], 14) : theme.colors.background};
+  /* On a short or zoomed screen it would hide the exercise (WCAG 1.4.10, 2.4.11). */
+  @media (max-height: 480px) {
+    position: static;
+  }
   ${WIDE} {
     position: static;
     margin: 0;
@@ -373,7 +381,9 @@ function Formation({ rows, lang }: { rows: TeachingCardFields['formation']; lang
       <tbody>
         {rows.map((row, i) => (
           <tr key={i}>
-            <th scope="row">{row.wordType}</th>
+            <th scope="row">
+              <MixedText text={row.wordType} lang={lang} />
+            </th>
             <td lang={lang}>{row.form}</td>
             <td lang={lang}>{row.example}</td>
           </tr>
@@ -489,7 +499,9 @@ function TeachingCard(props: {
         {meaning && (
           <div>
             <dt>{t('player.meaning')}</dt>
-            <dd>{meaning}</dd>
+            <dd>
+              <MixedText text={meaning} lang={lang} />
+            </dd>
           </div>
         )}
       </dl>
@@ -497,7 +509,7 @@ function TeachingCard(props: {
       {props.card.words.length > 0 && (
         <section aria-labelledby={`words-${props.card.item.id}-${props.card.facet}`}>
           <h3 id={`words-${props.card.item.id}-${props.card.facet}`}>
-            {t('player.wordsUsing', { term })}
+            <MixedText text={t('player.wordsUsing', { term })} lang={lang} />
           </h3>
           <WordList>
             {props.card.words.map((word) => {
@@ -643,7 +655,7 @@ function previewAccuracy(
   responses: CompletionResponse[],
   plugin: LanguagePlugin,
 ) {
-  // FR-134: skipped listening exercises count neither way, as on the server.
+  // FR-134, FR-074: skipped exercises count neither way, as on the server.
   const answered = session.exercises.flatMap((exercise, i) => {
     const response = responses[i]!;
     return 'skipped' in response ? [] : [{ exercise, response }];
@@ -656,6 +668,26 @@ function previewAccuracy(
     }
   }).length;
   return answered.length ? Math.round((100 * right) / answered.length) : 0;
+}
+
+/** What the session is: its intro's heading and the page's title. */
+function sessionTitle(t: TFunction, session: PlayerSession, plugin?: LanguagePlugin): string {
+  if ('drill' in session) {
+    const term = plugin?.teachingCard(session.item, session.sectionLevel).term ?? '';
+    return `${t('drill.title')} ${term}`;
+  }
+  if ('topic' in session) return t('topics.sessionTitle', { topic: session.topicTitle });
+  if ('storyTitle' in session) return t('stories.sessionTitle', { story: session.storyTitle });
+  if ('studyList' in session) return t('studyLists.sessionTitle', { name: session.studyListName });
+  if ('component' in session) return t('components.sessionTitle', { component: session.component });
+  if ('listening' in session) return t('listening.sessionTitle');
+  if ('script' in session) return t('characterPractice.sessionTitle', { title: session.title });
+  if ('practiceMode' in session) return session.modeTitle;
+  if ('challenge' in session) return t('challenge.title', { unit: session.unitTitle });
+  if ('unitId' in session) return t('testOut.title', { unit: session.unitTitle });
+  if ('sectionId' in session) return t('testOut.title', { unit: session.sectionTitle });
+  if ('lessonTitle' in session) return session.lessonTitle;
+  return t('area.review');
 }
 
 /** FR-052, #369: one key per review exercise, so a retried save is applied once. */
@@ -1109,6 +1141,8 @@ export default function LessonPlayerPage({
       ? (done.rounds ?? 0) - (done.roundsDone ?? 0)
       : 0;
 
+  const title = session && sessionTitle(t, session, plugin);
+  const heading = title && <MixedText text={title} lang={plugin?.code} />;
   let content;
   let actionLabel = t('player.next');
   if (error && phase !== 'completing' && phase !== 'answering') {
@@ -1120,11 +1154,11 @@ export default function LessonPlayerPage({
       </p>
     );
   } else if (phase === 'loading') {
-    content = <p>{t('app.loading')}</p>;
+    content = <p role="status">{t('app.loading')}</p>;
   } else if (phase === 'intro' && review && session) {
     content = (
       <>
-        <h1>{t('area.review')}</h1>
+        <h1>{heading}</h1>
         <p>{t('review.intro', { count: state.queue.length })}</p>
       </>
     );
@@ -1162,7 +1196,7 @@ export default function LessonPlayerPage({
     // when the session has words beyond the learner's path. Their teaching cards come first.
     content = (
       <>
-        <h1>{t('topics.sessionTitle', { topic: session.topicTitle })}</h1>
+        <h1>{heading}</h1>
         <p>{t('topics.intro', { count: session.exercises.length })}</p>
         {session.beyond && !beyondDismissed && (
           <p role="note">
@@ -1182,7 +1216,7 @@ export default function LessonPlayerPage({
     // FR-253: nothing to teach first; the beyond note was shown on the story itself.
     content = (
       <>
-        <h1>{t('stories.sessionTitle', { story: session.storyTitle })}</h1>
+        <h1>{heading}</h1>
         <p>{t('stories.intro', { count: session.exercises.length })}</p>
       </>
     );
@@ -1191,7 +1225,7 @@ export default function LessonPlayerPage({
     // FR-250, owner decision on #293: only learned items, so no teaching cards and no note.
     content = (
       <>
-        <h1>{t('studyLists.sessionTitle', { name: session.studyListName })}</h1>
+        <h1>{heading}</h1>
         <p>{t('studyLists.intro', { count: session.exercises.length })}</p>
       </>
     );
@@ -1200,7 +1234,7 @@ export default function LessonPlayerPage({
     // FR-248, owner decision on #294: as a topic session's intro, for a component's family.
     content = (
       <>
-        <h1>{t('components.sessionTitle', { component: session.component })}</h1>
+        <h1>{heading}</h1>
         <p>{t('components.intro', { count: session.exercises.length })}</p>
         {session.beyond && !beyondDismissed && (
           <p role="note">
@@ -1221,7 +1255,7 @@ export default function LessonPlayerPage({
     // until each answer, and words not learned yet get their teaching card first.
     content = (
       <>
-        <h1>{t('listening.sessionTitle')}</h1>
+        <h1>{heading}</h1>
         <p>{t('listening.intro', { count: session.exercises.length })}</p>
         {session.beyond && !beyondDismissed && (
           <p role="note">
@@ -1242,7 +1276,7 @@ export default function LessonPlayerPage({
     // plugin's, as given.
     content = (
       <>
-        <h1>{t('characterPractice.sessionTitle', { title: session.title })}</h1>
+        <h1>{heading}</h1>
         <p>{t('characterPractice.intro', { count: session.exercises.length })}</p>
       </>
     );
@@ -1252,7 +1286,7 @@ export default function LessonPlayerPage({
     // says when the path recommends the mode further on. The title is the plugin's, as given.
     content = (
       <>
-        <h1>{session.modeTitle}</h1>
+        <h1>{heading}</h1>
         <p>{t('practiceModes.intro', { count: session.exercises.length })}</p>
         {session.beyond && !beyondDismissed && (
           <p role="note">
@@ -1271,7 +1305,7 @@ export default function LessonPlayerPage({
   } else if (phase === 'intro' && session && 'challenge' in session) {
     content = (
       <>
-        <h1>{t('challenge.title', { unit: session.unitTitle })}</h1>
+        <h1>{heading}</h1>
         <p>{t('challenge.intro', { count: session.exercises.length })}</p>
       </>
     );
@@ -1280,7 +1314,7 @@ export default function LessonPlayerPage({
     // FR-024: a test-out names its unit, length and pass mark.
     content = (
       <>
-        <h1>{t('testOut.title', { unit: session.unitTitle })}</h1>
+        <h1>{heading}</h1>
         <p>
           {t('testOut.intro', { count: session.exercises.length, pass: TEST_OUT_PASS_ACCURACY })}
         </p>
@@ -1291,7 +1325,7 @@ export default function LessonPlayerPage({
     // FR-259: a section test-out also says how many units it covers.
     content = (
       <>
-        <h1>{t('testOut.title', { unit: session.sectionTitle })}</h1>
+        <h1>{heading}</h1>
         <p>
           {t('testOut.sectionIntro', {
             count: session.unitIds.length,
@@ -1316,7 +1350,7 @@ export default function LessonPlayerPage({
         <span aria-hidden="true">
           <LessonIcon size={44} />
         </span>
-        <h1>{session.lessonTitle}</h1>
+        <h1>{heading}</h1>
         <p>{t(`learn.lessonType.${session.lessonType}`)}</p>
         {/* FR-257: which of the lesson's rounds this is; the later ones only practise. */}
         {'rounds' in session && (session.rounds ?? 1) > 1 && (
@@ -1366,7 +1400,9 @@ export default function LessonPlayerPage({
             {card.meaning && (
               <div>
                 <dt>{t('player.meaning')}</dt>
-                <dd>{card.meaning}</dd>
+                <dd>
+                  <MixedText text={card.meaning} lang={plugin.code} />
+                </dd>
               </div>
             )}
           </dl>
@@ -1485,7 +1521,11 @@ export default function LessonPlayerPage({
       </Saved>
     );
   } else if (phase === 'completing') {
-    content = error ? <p role="alert">{apiErrorMessage(t, error)}</p> : <p>{t('player.saving')}</p>;
+    content = error ? (
+      <p role="alert">{apiErrorMessage(t, error)}</p>
+    ) : (
+      <p role="status">{t('player.saving')}</p>
+    );
     actionLabel = t('player.retry');
   } else if (phase === 'results' && state.completion) {
     const { completion } = state;
@@ -1616,120 +1656,143 @@ export default function LessonPlayerPage({
 
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
-      {/* FR-093: a word card's library link would abandon the session. */}
-      <LibraryLinksContext.Provider value={false}>
-        <Screen onKeyDown={onKeyDown}>
-          <Top>
-            <Close to={exit} replace={story} aria-label={t('player.close')}>
-              <X size={26} aria-hidden="true" />
-            </Close>
-            {session && (
-              <progress
-                aria-label={t('player.progress')}
-                value={total - state.queue.length}
-                max={total}
-              />
-            )}
-            <BoosterChip booster={booster} />
-          </Top>
-          <Body
-            ref={bodyRef}
-            tabIndex={-1}
-            aria-label={
-              phase === 'answering' || phase === 'feedback' ? t('player.exercise') : undefined
-            }
-          >
-            {content}
-          </Body>
-          {/* IF-03 / SDD section 9: one live region for feedback; NFR-31: icon and text with color. */}
-          <Dock tone={tone}>
-            <Bar tone={tone} role="status" aria-live="polite">
-              {tone && <span aria-hidden="true">{icons[tone]}</span>}
-              {message}
-            </Bar>
-            <Said>
-              {answer?.tiles?.length && plugin ? (
-                <p>
-                  {t('player.answerWords')}{' '}
-                  <AnnotatedText plugin={plugin} tiles={answer.tiles} text={answer.text} />
-                </p>
-              ) : optionTiles.length > 0 && plugin ? (
-                <p>
-                  {t('player.optionWords')}{' '}
-                  {optionTiles.map((tile) => (
-                    <Fragment key={tile.itemId}>
-                      <AnnotatedText plugin={plugin} tiles={[tile]} />{' '}
-                    </Fragment>
-                  ))}
-                </p>
-              ) : null}
-              {answerReading && (
-                <Speakers>
-                  {/* FR-130 (#276): the answer's server clip, when one says it. */}
-                  <SpeakerButton
-                    what="answer"
-                    reading={answerReading}
-                    owner={exercise?.answerClip}
-                  />
-                  <SpeakerButton
-                    what="answer"
-                    reading={answerReading}
-                    owner={exercise?.answerClip}
-                    slow
-                  />
-                </Speakers>
+      {/* WCAG 3.1.2: the player is outside the app's layout, so it says whose words these are. */}
+      <ActivePluginContext.Provider value={plugin ?? null}>
+        {/* FR-093: a word card's library link would abandon the session. */}
+        <LibraryLinksContext.Provider value={false}>
+          <Screen onKeyDown={onKeyDown}>
+            {title && <PageTitle title={title} lang={plugin?.code} />}
+            <Top>
+              <Close to={exit} replace={story} aria-label={t('player.close')}>
+                <X size={26} aria-hidden="true" />
+              </Close>
+              {session && (
+                <progress
+                  aria-label={t('player.progress')}
+                  value={total - state.queue.length}
+                  max={total}
+                />
               )}
-            </Said>
-            {reportable && (
-              <ReportAnswerButton
-                key={state.step}
-                session={{ kind: review ? 'review' : 'lesson', id: session.id }}
-                exercise={exercise}
-                answer={lastAnswer}
-                onSent={() => actionRef.current?.focus()}
-              />
-            )}
-            {session && (
-              <ListeningGate
-                key={user?.id}
-                dispatch={dispatch}
-                userId={user?.id}
-                offer={
-                  phase === 'answering' &&
-                  state.attempts.length === 0 &&
-                  LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')
-                }
-              />
-            )}
-            {showAction && (
-              <Action
-                ref={actionRef}
-                type="button"
-                aria-disabled={actionDisabled}
-                onClick={() => !actionDisabled && act()}
-              >
-                {actionLabel}
-              </Action>
-            )}
-            {phase === 'results' && roundsLeft > 0 && (
-              <Action
-                type="button"
-                onClick={() => {
-                  dispatch({ type: 'restarted' });
-                  setPlaying((n) => n + 1);
-                }}
-              >
-                {t('player.nextRound')}
-              </Action>
-            )}
-            {(phase === 'results' || (review && phase === 'completing' && !error)) && (
-              <DoneLink to={exit} replace={story}>
-                {t('player.done')}
-              </DoneLink>
-            )}
-          </Dock>
-        </Screen>
-      </LibraryLinksContext.Provider>
+              <BoosterChip booster={booster} />
+            </Top>
+            <Body
+              ref={bodyRef}
+              tabIndex={-1}
+              aria-label={
+                phase === 'answering' || phase === 'feedback' ? t('player.exercise') : undefined
+              }
+              // The question is read when the focus comes here (WCAG 1.3.1, 2.4.3).
+              aria-describedby={phase === 'answering' ? PROMPT_ID : undefined}
+            >
+              {content}
+            </Body>
+            {/* IF-03 / SDD section 9: one live region for feedback; NFR-31: icon and text with color. */}
+            <Dock tone={tone} role="region" aria-label={t('player.controls')}>
+              <Bar tone={tone} role="status" aria-live="polite">
+                {tone && <span aria-hidden="true">{icons[tone]}</span>}
+                {message && (
+                  <span>
+                    <MixedText text={message} lang={plugin?.code} />
+                  </span>
+                )}
+              </Bar>
+              <Said>
+                {answer?.tiles?.length && plugin ? (
+                  <p>
+                    {t('player.answerWords')}{' '}
+                    <AnnotatedText plugin={plugin} tiles={answer.tiles} text={answer.text} />
+                  </p>
+                ) : optionTiles.length > 0 && plugin ? (
+                  <p>
+                    {t('player.optionWords')}{' '}
+                    {optionTiles.map((tile) => (
+                      <Fragment key={tile.itemId}>
+                        <AnnotatedText plugin={plugin} tiles={[tile]} />{' '}
+                      </Fragment>
+                    ))}
+                  </p>
+                ) : null}
+                {answerReading && (
+                  <Speakers>
+                    {/* FR-130 (#276): the answer's server clip, when one says it. */}
+                    <SpeakerButton
+                      what="answer"
+                      reading={answerReading}
+                      owner={exercise?.answerClip}
+                    />
+                    <SpeakerButton
+                      what="answer"
+                      reading={answerReading}
+                      owner={exercise?.answerClip}
+                      slow
+                    />
+                  </Speakers>
+                )}
+              </Said>
+              {reportable && (
+                <ReportAnswerButton
+                  key={state.step}
+                  session={{ kind: review ? 'review' : 'lesson', id: session.id }}
+                  exercise={exercise}
+                  answer={lastAnswer}
+                  onSent={() => actionRef.current?.focus()}
+                />
+              )}
+              {session && (
+                <ListeningGate
+                  key={user?.id}
+                  dispatch={dispatch}
+                  userId={user?.id}
+                  offer={
+                    phase === 'answering' &&
+                    state.attempts.length === 0 &&
+                    LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')
+                  }
+                />
+              )}
+              {/* FR-074, WCAG 2.1.1: drawing needs a pointer, so there is a way past it, as FR-134. */}
+              {!review &&
+                phase === 'answering' &&
+                state.attempts.length === 0 &&
+                DRAWING_EXERCISE_TYPES.includes(exercise?.type ?? '') && (
+                  <SkipButton
+                    variant="quiet"
+                    type="button"
+                    onClick={() => dispatch({ type: 'drawingOff' })}
+                  >
+                    {t('player.cantDraw')}
+                  </SkipButton>
+                )}
+              {showAction && (
+                <Action
+                  ref={actionRef}
+                  type="button"
+                  aria-disabled={actionDisabled}
+                  onClick={() => !actionDisabled && act()}
+                >
+                  {actionLabel}
+                </Action>
+              )}
+              {phase === 'results' && roundsLeft > 0 && (
+                <Action
+                  type="button"
+                  onClick={() => {
+                    dispatch({ type: 'restarted' });
+                    setPlaying((n) => n + 1);
+                  }}
+                >
+                  {t('player.nextRound')}
+                </Action>
+              )}
+              {(phase === 'results' || (review && phase === 'completing' && !error)) && (
+                <DoneLink to={exit} replace={story}>
+                  {t('player.done')}
+                </DoneLink>
+              )}
+            </Dock>
+          </Screen>
+        </LibraryLinksContext.Provider>
+      </ActivePluginContext.Provider>
     </SpeechProvider>
   );
 }

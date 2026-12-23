@@ -6,7 +6,11 @@ import { KanaInput } from './KanaInput';
 // Shared pieces of the exercise renderers. IF-03: every control is a native button (keyboard
 // operable) with a tap target of at least 44 px.
 
-export const Prompt = styled.p`
+/** The prompt's id: it names the answer's controls and describes the exercise (WCAG 1.3.1). */
+export const PROMPT_ID = 'exercise-prompt';
+
+/** The question: the screen's heading while an exercise is up. */
+export const Prompt = styled.h1`
   margin: 0 0 ${({ theme }) => theme.spacing(5)};
   font-size: 1.5rem;
   font-weight: 600;

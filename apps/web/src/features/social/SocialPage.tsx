@@ -4,6 +4,7 @@ import { FriendsPanel } from './FriendsPanel';
 import { FriendsProvider } from './friends';
 import Leaderboard from './Leaderboard';
 import { NudgesPanel } from './NudgesPanel';
+import { PageTitle } from '../../state/pageTitle';
 
 const Columns = styled.div`
   display: grid;
@@ -25,6 +26,7 @@ export default function SocialPage() {
   const { t } = useTranslation();
   return (
     <>
+      <PageTitle title={t('area.social')} />
       <h1>{t('area.social')}</h1>
       {/* FR-182 (#367): the board's Follow buttons and the friends list share one list. */}
       <FriendsProvider>

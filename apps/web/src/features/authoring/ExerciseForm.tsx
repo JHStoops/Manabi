@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiRequestError } from '@manabi/api-client';
@@ -7,7 +7,7 @@ import { getExerciseType, z } from '@manabi/core';
 import type { ExerciseWrite } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button } from '../../ui';
+import { Button, focusOnMount } from '../../ui';
 
 // FR-223, FR-238, FR-237: the exercise form. Its fields come from the exercise type's payload
 // schema in the registry (as JSON Schema), so every type gets its form, tiles included, and the
@@ -96,6 +96,7 @@ function Field(props: {
   onChange: (value: Json) => void;
 }) {
   const { t } = useTranslation();
+  const addButton = useRef<HTMLButtonElement>(null);
   const s = unwrap(props.schema);
   const { label, value, onChange } = props;
 
@@ -143,7 +144,11 @@ function Field(props: {
               variant="secondary"
               type="button"
               aria-label={t('lessonEditor.removeEntry', { label: `${label} ${i + 1}` })}
-              onClick={() => set(list.filter((_, j) => j !== i))}
+              onClick={() => {
+                set(list.filter((_, j) => j !== i));
+                // The last entry's button is gone after this; Add is always there.
+                addButton.current?.focus();
+              }}
             >
               {t('lessonEditor.remove')}
             </Button>
@@ -152,6 +157,7 @@ function Field(props: {
         <Button
           variant="secondary"
           type="button"
+          ref={addButton}
           aria-label={t('lessonEditor.addEntry', { label })}
           onClick={() => set([...list, emptyValue(s.items!)])}
         >
@@ -254,6 +260,7 @@ export function ExerciseForm(props: {
   const [busy, setBusy] = useState(false);
 
   async function save(resegment: boolean) {
+    if (busy) return;
     setBusy(true);
     setProblems([]);
     try {
@@ -294,7 +301,13 @@ export function ExerciseForm(props: {
   }
 
   return (
-    <form aria-label={t('lessonEditor.exerciseForm', { type: props.type })} onSubmit={submit}>
+    <form
+      // WCAG 2.4.3: it opens below the button that asked for it, so it takes the focus.
+      ref={focusOnMount}
+      tabIndex={-1}
+      aria-label={t('lessonEditor.exerciseForm', { type: props.type })}
+      onSubmit={submit}
+    >
       <Field
         schema={schema}
         label={props.type}
@@ -312,10 +325,15 @@ export function ExerciseForm(props: {
       {blocked.length > 0 && (
         <p role="status">{t('lessonEditor.blockedWords', { words: blocked.join(', ') })}</p>
       )}
-      <Button variant="secondary" type="submit" disabled={busy}>
+      <Button variant="secondary" type="submit" aria-disabled={busy}>
         {t('authoring.save')}
       </Button>
-      <Button variant="secondary" type="button" disabled={busy} onClick={() => void save(true)}>
+      <Button
+        variant="secondary"
+        type="button"
+        aria-disabled={busy}
+        onClick={() => void save(true)}
+      >
         {t('lessonEditor.resegment')}
       </Button>
       <Button variant="secondary" type="button" onClick={props.onCancel}>

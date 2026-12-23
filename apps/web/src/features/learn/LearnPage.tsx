@@ -8,12 +8,13 @@ import type { CoursePath, ReviewSummary } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { useSwitchCourse } from '../../state/switchCourse';
 import { ledgeOf, panel, pressable, readableOn, tapTarget, useMediaQuery, well } from '../../theme';
-import { Button, Select } from '../../ui';
+import { Button, MixedText, Select } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { BoosterChip } from './BoosterChip';
 import { CoursePathProvider, useCoursePath, useCoursePathDispatch } from './coursePath';
 import { RoundPips, UnitTrack, lessonIcons } from './PathTrack';
 import type { PathLesson, PathSection, PathUnit } from './PathTrack';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-265: Today, the Learn tab's page: the next lesson, the reviews due, the daily goal and
 // streak, and the path from where the learner is through what comes next.
@@ -451,7 +452,9 @@ function NextLesson({ stop, capReached }: { stop: Stop | undefined; capReached: 
     <Next color={color} aria-labelledby="next-lesson">
       <Icon size={150} strokeWidth={1.75} aria-hidden="true" />
       <h2 id="next-lesson">{t('learn.nextLesson')}</h2>
-      <strong>{lesson.title}</strong>
+      <strong>
+        <MixedText text={lesson.title} />
+      </strong>
       <p>
         {t('learn.lessonIn', { type: t(`learn.lessonType.${lesson.type}`), unit: unit.title })}
         {lesson.rounds > 1 && <RoundPips done={lesson.roundsDone} total={lesson.rounds} />}
@@ -476,7 +479,9 @@ function PathAhead({ stops, at }: { stops: Stop[]; at: number }) {
   const units = [...new Set(shown.map((stop) => stop.unit))];
   return (
     <ComingUp aria-labelledby="coming-up">
-      <h2 id="coming-up">{here.section.title}</h2>
+      <h2 id="coming-up">
+        <MixedText text={here.section.title} />
+      </h2>
       <p id="coming-up-done">{t('learn.lessonsDone', { done, total: inSection.length })}</p>
       <progress aria-labelledby="coming-up" value={done} max={inSection.length} />
       <Units>
@@ -484,7 +489,9 @@ function PathAhead({ stops, at }: { stops: Stop[]; at: number }) {
           const ofUnit = shown.filter((stop) => stop.unit === unit);
           return (
             <section key={unit.id} aria-labelledby={`unit-${unit.id}`}>
-              <h3 id={`unit-${unit.id}`}>{unit.title}</h3>
+              <h3 id={`unit-${unit.id}`}>
+                <MixedText text={unit.title} />
+              </h3>
               <UnitTrack
                 unit={unit}
                 lessons={ofUnit.map((stop) => stop.lesson)}
@@ -548,6 +555,7 @@ function Today() {
   return (
     <>
       <Header>
+        <PageTitle title={t('learn.today')} />
         <h1>{t('learn.today')}</h1>
         {!wide && enrolled.length > 1 && (
           <Select

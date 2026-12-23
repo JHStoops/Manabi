@@ -20,6 +20,11 @@ const Panel = styled.div`
   margin: 0 auto max(${({ theme }) => theme.spacing(4)}, env(safe-area-inset-bottom));
   padding: ${({ theme }) => theme.spacing(5)};
   border-radius: ${({ theme }) => theme.radii.large};
+  /* WCAG 1.4.10: on a short or zoomed screen the card scrolls, its menu opening inside it. */
+  @media (max-height: 480px) {
+    max-height: calc(100dvh - ${({ theme }) => theme.spacing(8)});
+    overflow-y: auto;
+  }
   h2 {
     margin: 0;
     font-size: ${({ theme }) => theme.fontSizes.title};

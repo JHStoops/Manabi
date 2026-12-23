@@ -20,6 +20,7 @@ import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 import { SentenceCredit } from './SentenceCredit';
 import { AnnotatedText } from '../text/AnnotatedText';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji detail page): one kanji from GET /items/:key.
 // The My note block is not part of FR-070 and comes with its own issue.
@@ -66,7 +67,13 @@ type Kanji = {
 };
 
 // The imported data is authoritative; the page only reads the fields it shows.
-const kanjiOf = (item: LibraryItem) => item.data as unknown as Kanji;
+/** The item's data as stored: a pack may leave out a list that is empty. */
+const kanjiOf = (item: LibraryItem): Kanji => ({
+  onReadings: [],
+  kunReadings: [],
+  components: [],
+  ...(item.data as unknown as Omit<Kanji, 'onReadings' | 'kunReadings' | 'components'>),
+});
 
 /** KANJIDIC2 marks okurigana with '.': た.べる is た then べる. */
 function ReadingText({ value }: { value: string }) {
@@ -81,7 +88,7 @@ function ReadingText({ value }: { value: string }) {
 
 export default function KanjiDetailPage() {
   const { key = '' } = useParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const api = useApi();
   const { activeCourseId } = useSettings();
   const plugin = useContext(ActivePluginContext);
@@ -135,7 +142,9 @@ export default function KanjiDetailPage() {
           {list.map((r) => (
             <Reading key={r} lang={plugin.code} data-first={r === firstReading}>
               <ReadingText value={r} />
-              {r === firstReading && ` (${t('library.firstTaught')})`}
+              {r === firstReading && (
+                <span lang={i18n.language}>{` (${t('library.firstTaught')})`}</span>
+              )}
             </Reading>
           ))}
         </Readings>
@@ -148,6 +157,7 @@ export default function KanjiDetailPage() {
       <Header>
         <Glyph lang={plugin.code}>{kanji.character}</Glyph>
         <div>
+          <PageTitle title={`${kanji.character} ${kanji.meanings[0]}`} />
           <h1>{kanji.meanings[0]}</h1>
           <p>
             {[item.levelCode, t('library.strokeCount', { count: kanji.strokeCount }), stage(item)]

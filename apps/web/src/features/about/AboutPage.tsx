@@ -6,6 +6,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { safeHref, WebLink } from '../../ui';
 import { well } from '../../theme';
 import { useApi } from '../../state/session';
+import { PageTitle } from '../../state/pageTitle';
 
 // The MIT licence requires this notice to ship with Hanzi Writer, which is in the bundle.
 const HANZI_WRITER_LICENCE = `The MIT License (MIT)
@@ -85,6 +86,7 @@ export default function AboutPage() {
 
   return (
     <Page>
+      <PageTitle title={t('about.title')} />
       <h1>{t('about.title')}</h1>
       <section aria-labelledby="about-datasets">
         <h2 id="about-datasets">{t('about.datasets')}</h2>

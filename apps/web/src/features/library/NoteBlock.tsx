@@ -24,6 +24,7 @@ export function NoteBlock({ itemKey, note }: { itemKey: string; note: string | n
 
   async function save(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true);
     setStatus('');
     try {
@@ -54,7 +55,7 @@ export function NoteBlock({ itemKey, note }: { itemKey: string; note: string | n
             setStatus('');
           }}
         />
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" aria-disabled={busy}>
           {t('library.saveNote')}
         </Button>
         <p role="status">{status}</p>

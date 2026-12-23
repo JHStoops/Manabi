@@ -11,6 +11,7 @@ import { useApi } from '../../state/session';
 import { BackLink } from './BackLink';
 import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-245: a topic's words with the learner's stages, and "Practise" to start a topic session.
 // Words not learned yet can be practised too (owner decision on #288): the session teaches them.
@@ -77,6 +78,7 @@ export default function TopicPage() {
   return (
     <>
       <BackLink to="/library/topics">{t('topics.title')}</BackLink>
+      <PageTitle title={topic.title} />
       <h1>
         <span aria-hidden="true">{topic.icon}</span> {topic.title}
       </h1>

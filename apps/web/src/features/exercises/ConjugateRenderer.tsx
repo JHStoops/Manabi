@@ -2,7 +2,8 @@ import { useId } from 'react';
 import styled from '@emotion/styled';
 import type { ConjugatePayload } from '@manabi/core';
 import type { ExerciseRendererProps } from './registry';
-import { KanaField, Prompt } from './ui';
+import { MixedText } from '../../ui';
+import { KanaField, PROMPT_ID, Prompt } from './ui';
 
 // EX-10 conjugate (FR-043): the word and the form asked for; typed with romaji-to-kana input
 // (FR-142). The player grades it through the plugin (FR-143).
@@ -24,18 +25,21 @@ export default function ConjugateRenderer({
   plugin,
   onAnswer,
 }: ExerciseRendererProps<ConjugatePayload, string>) {
-  const promptId = useId();
   const wordId = useId();
   const meaningId = useId();
   return (
     <div>
-      <Prompt id={promptId}>{payload.prompt}</Prompt>
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={payload.prompt} lang={plugin.code} />
+      </Prompt>
       <Word id={wordId} lang={plugin.code}>
         {payload.word}
       </Word>
       {payload.meaning && <Meaning id={meaningId}>{payload.meaning}</Meaning>}
       <KanaField
-        aria-labelledby={[promptId, wordId, payload.meaning && meaningId].filter(Boolean).join(' ')}
+        aria-labelledby={[PROMPT_ID, wordId, payload.meaning && meaningId]
+          .filter(Boolean)
+          .join(' ')}
         plugin={plugin}
         onChange={onAnswer}
       />

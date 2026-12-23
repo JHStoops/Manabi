@@ -141,7 +141,7 @@ Kanji get their own lessons, their own reference pages and two review facets eac
 - Trace mode shows the next stroke as a guide; a stroke that starts at the wrong end or in the wrong order shakes and is discarded.
 - Memory mode shows no guide; after 2 failed attempts at a stroke the guide flashes once.
 - Tolerance is forgiving: stroke order, direction and approximate position count, neatness does not.
-- Learners who cannot or prefer not to draw can turn drawing exercises off in settings; they are replaced by recognition exercises.
+- Learners who cannot or prefer not to draw can turn drawing exercises off in settings; they are replaced by recognition exercises. "Can't draw now" on a drawing exercise skips the drawing in that lesson only; a skipped drawing counts neither for nor against the learner.
 
 **Kanji library**
 
@@ -369,7 +369,7 @@ The app is bright, rounded and playful, and gets its personality from color, sha
 | Yuyake | Energetic | Sunset orange |
 | Sumi | High contrast, minimal | Ink black and white |
 
-- **Accessibility.** Text contrast meets WCAG AA in every theme; nothing depends on color alone; every action is reachable by keyboard; tap targets are at least 44 px.
+- **Accessibility.** Every screen meets WCAG 2.2 AA in every theme; nothing depends on color alone; every action is reachable by keyboard and never needs a drag; tap targets are at least 44 px; each screen names itself in the tab and to screen readers; words in the course language are marked with it, so they are read in it; the number keys that pick an answer can be turned off.
 
 ## 11. Accounts, settings and administration
 
@@ -388,7 +388,7 @@ Sign-in is by username or email and password, and a device stays signed in for 3
 | Group | Settings |
 | --- | --- |
 | Profile | Display name, avatar color and initial, password |
-| Study | Daily goal, new-item cap, review cap, drawing exercises on or off, prefer word bank on phones |
+| Study | Daily goal, new-item cap, review cap, drawing exercises on or off, prefer word bank on phones, number keys pick an answer on or off |
 | Display | Theme, light, dark or follow the device (default), furigana mode, Japanese text size |
 | Sound and motion | Sound effects, audio auto-play, reduced motion |
 | Social | Appear on leaderboard, allow nudges |

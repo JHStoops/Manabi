@@ -6,7 +6,7 @@ import type { ImportRun, Importer } from '@manabi/core';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
 import { Form, Section, scrollable } from './ui';
-import { Button, Table } from '../../ui';
+import { Button, Table, StatusLine } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** The counts or the error of a finished run, in one short line. */
@@ -23,13 +23,14 @@ export function ImportsPanel() {
   const api = useApi();
   const [runs, setRuns] = useState<ImportRun[]>([]);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
   const [importer, setImporter] = useState<Importer>('kanjidic2');
   const [courseKey, setCourseKey] = useState('');
   const [file, setFile] = useState('');
 
   const fail = useCallback(
     (err: unknown) =>
-      setMessage(
+      setError(
         err instanceof ApiRequestError && err.code === 'service_unavailable'
           ? t('admin.imports.queueDown')
           : apiErrorMessage(t, err),
@@ -45,6 +46,7 @@ export function ImportsPanel() {
   async function start(event: FormEvent) {
     event.preventDefault();
     setMessage('');
+    setError('');
     try {
       await api.POST('/api/v1/admin/imports', {
         body: { importer, courseKey, ...(file ? { file } : {}) },
@@ -86,7 +88,8 @@ export function ImportsPanel() {
           {t('admin.imports.refresh')}
         </Button>
       </Form>
-      {message && <p role="status">{message}</p>}
+      <StatusLine>{message}</StatusLine>
+      {error && <p role="alert">{error}</p>}
       {runs.length === 0 ? (
         <p>{t('admin.imports.none')}</p>
       ) : (

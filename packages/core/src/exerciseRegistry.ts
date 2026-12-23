@@ -29,7 +29,8 @@ export type ExerciseResponse = z.infer<typeof exerciseResponseSchema>;
 
 /**
  * FR-134, FR-135: in place of a response, a listening exercise the learner skipped (can't listen
- * now, or no way to play it). It is no answer: it counts neither right nor wrong.
+ * now, or no way to play it). FR-074: or a drawing exercise the learner can't draw (no pointer, or
+ * a hand that can't trace). It is no answer: it counts neither right nor wrong.
  */
 export const skippedResponseSchema = z.object({ skipped: z.literal(true) }).strict();
 export type SkippedResponse = z.infer<typeof skippedResponseSchema>;

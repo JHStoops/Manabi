@@ -5,6 +5,7 @@ import {
   DICTATION_TYPE,
   FILL_BLANK_TYPE,
   gradeResponse,
+  learnerSettingsSchema,
   LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
@@ -15,6 +16,7 @@ import {
 import type { Exercise } from '@manabi/core';
 import { japanese as plugin } from '@manabi/lang-ja';
 import '../../i18n';
+import * as session from '../../state/session';
 import { ExerciseRendererHarness } from './ExerciseRendererHarness';
 import './renderers';
 
@@ -53,6 +55,19 @@ const choice: Exercise = {
 };
 
 describe('EX-01 choice renderer', () => {
+  // WCAG 2.1.4: a single-key shortcut can be turned off.
+  it('ignores the number keys when the learner has turned them off', async () => {
+    const settings = jest
+      .spyOn(session, 'useSettings')
+      .mockReturnValue(learnerSettingsSchema.parse({ answerShortcuts: false }));
+    const { onAnswer } = renderExercise(choice);
+    const gold = await screen.findByRole('button', { name: 'gold' });
+    expect(gold.hasAttribute('aria-keyshortcuts')).toBe(false);
+    fireEvent.keyDown(window, { key: '4' });
+    expect(onAnswer).not.toHaveBeenCalled();
+    settings.mockRestore();
+  });
+
   it('selects an option by click', async () => {
     const { onAnswer, grade } = renderExercise(choice);
     const water = await screen.findByRole('button', { name: 'water' });
@@ -168,7 +183,7 @@ describe('EX-02 match pairs renderer', () => {
     // Either side can be tapped first; a matched pair can no longer be tapped.
     tap('i');
     tap('い');
-    expect(screen.getByRole('status').textContent).toBe('');
+    expect(screen.getByRole('status').textContent).toBe('い and i match. 1 of 5 pairs found.');
     expect(screen.getByRole('button', { name: /い/ }).getAttribute('aria-disabled')).toBe('true');
     kana.forEach((term, i) => {
       if (i === 1) return;
@@ -422,9 +437,9 @@ describe('EX-06 reorder renderer', () => {
   const chunks = () =>
     within(screen.getByRole('group', { name: 'Sentence pieces' }))
       .getAllByRole('button')
-      .map((b) => b.textContent);
-  // Each chunk is named with its position, e.g. "私は, 4 of 4".
-  const chunk = (text: string) => screen.getByRole('button', { name: new RegExp(`^${text},`) });
+      .map((b) => b.firstElementChild!.textContent);
+  // Each chunk is named with its position, e.g. "私は 4 of 4".
+  const chunk = (text: string) => screen.getByRole('button', { name: new RegExp(`^${text}`) });
 
   it('starts shuffled and reports the order, which is the answer', async () => {
     const { onAnswer, grade } = renderExercise(reorder);
@@ -448,13 +463,30 @@ describe('EX-06 reorder renderer', () => {
     press('私は', 'ArrowLeft');
     press('私は', 'ArrowLeft');
     expect(document.activeElement).toBe(chunk('私は'));
-    expect(chunk('私は').getAttribute('aria-label')).toBe('私は, 2 of 4');
+    expect(chunk('私は').textContent).toContain('2 of 4');
     expect(chunks()).toEqual(['毎朝', '私は', 'コーヒーを', '飲みます']);
     expect(onAnswer).toHaveBeenLastCalledWith([1, 0, 2, 3]);
     expect(grade()).toBe('correct');
     press('私は', 'ArrowLeft');
     expect(chunks()).toEqual(['私は', '毎朝', 'コーヒーを', '飲みます']);
     expect(grade()).toBe('correct');
+  });
+
+  // WCAG 2.5.7: a way that needs neither a drag nor the arrow keys.
+  it('moves a chunk by choosing it, then its new place', async () => {
+    const { onAnswer } = renderExercise(reorder);
+    await screen.findByRole('group', { name: 'Sentence pieces' });
+    fireEvent.click(chunk('私は'));
+    expect(chunk('私は').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(chunk('毎朝'));
+    expect(chunks()).toEqual(['私は', '毎朝', 'コーヒーを', '飲みます']);
+    expect(onAnswer).toHaveBeenLastCalledWith([0, 1, 2, 3]);
+    expect(chunk('私は').getAttribute('aria-pressed')).toBe('false');
+    expect(document.activeElement).toBe(chunk('私は'));
+    // A second click on the same chunk puts it back down.
+    fireEvent.click(chunk('私は'));
+    fireEvent.click(chunk('私は'));
+    expect(chunk('私は').getAttribute('aria-pressed')).toBe('false');
   });
 
   it('drags a chunk past each target middle, never swapping back under a wide target', async () => {
@@ -470,7 +502,7 @@ describe('EX-06 reorder renderer', () => {
     } as unknown as typeof PointerEvent;
     Element.prototype.setPointerCapture = jest.fn();
     const widths: Record<string, number> = { 毎朝: 100, コーヒーを: 200, 飲みます: 200, 私は: 60 };
-    const width = (el: Element) => widths[el.textContent ?? ''] ?? 0;
+    const width = (el: Element) => widths[el.firstElementChild?.textContent ?? ''] ?? 0;
     jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: Element,
     ) {
@@ -546,7 +578,7 @@ describe('EX-06 reorder renderer', () => {
     jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: Element,
     ) {
-      const [left, top] = at[this.textContent ?? ''] ?? [0, 0];
+      const [left, top] = at[this.firstElementChild?.textContent ?? ''] ?? [0, 0];
       return { left, top, width: 100, height: 40 } as DOMRect;
     });
     let under = '毎朝';
@@ -633,10 +665,9 @@ describe('EX-09 reading in context renderer', () => {
   it('marks the kanji in the word and picks a reading by click or key', async () => {
     const { onAnswer, grade } = renderExercise(readingInContext);
     const gakk = await screen.findByRole('button', { name: 'がっ' });
-    const word = screen.getByText('学').closest('p')!;
+    const word = screen.getByText('学', { selector: 'mark' }).closest('p')!;
     expect(word.textContent).toBe('学校');
     expect(word.getAttribute('lang')).toBe('ja');
-    expect(screen.getByText('学').tagName).toBe('MARK');
     fireEvent.click(screen.getByRole('button', { name: 'がく' }));
     expect(onAnswer).toHaveBeenLastCalledWith(0);
     expect(grade()).toBe('wrong');

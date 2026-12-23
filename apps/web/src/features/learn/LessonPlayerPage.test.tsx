@@ -371,7 +371,9 @@ describe('LessonPlayerPage', () => {
     // The reading card, after the meaning exercises and before the rest.
     const heading = screen.getByRole('heading', { name: 'How to read 休' });
     expect(heading.querySelector('[lang="ja"]')?.textContent).toBe('休');
-    expect(document.activeElement).toBe(screen.getByText('Words with 休').closest('[tabindex]'));
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { name: 'Words with 休' }).closest('[tabindex]'),
+    );
     expect(screen.getByText('Reading').nextSibling?.textContent).toBe('やす.む');
     expect(screen.queryByText('Meaning')).toBeNull();
     expect(screen.queryByTestId('strokes')).toBeNull();

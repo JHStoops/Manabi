@@ -5,7 +5,7 @@ import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Section } from './ui';
-import { Button } from '../../ui';
+import { Button, StatusLine } from '../../ui';
 
 const MB = 1024 * 1024;
 
@@ -15,12 +15,13 @@ export function SystemPanel() {
   const api = useApi();
   const [system, setSystem] = useState<AdminSystem | null>(null);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
   // One backup per visit: repeated clicks would only queue more full dumps.
   const [started, setStarted] = useState(false);
 
   const fail = useCallback(
     (err: unknown) =>
-      setMessage(
+      setError(
         err instanceof ApiRequestError && err.code === 'service_unavailable'
           ? t('admin.imports.queueDown')
           : apiErrorMessage(t, err),
@@ -34,7 +35,9 @@ export function SystemPanel() {
   useEffect(() => void load(), [load]);
 
   async function backUp() {
+    if (started) return;
     setMessage('');
+    setError('');
     try {
       await api.POST('/api/v1/admin/backups', { body: {} });
       setStarted(true);
@@ -70,13 +73,19 @@ export function SystemPanel() {
           </dd>
         </dl>
       )}
-      <Button variant="secondary" type="button" disabled={started} onClick={() => void backUp()}>
+      <Button
+        variant="secondary"
+        type="button"
+        aria-disabled={started}
+        onClick={() => void backUp()}
+      >
         {t('admin.system.backUpNow')}
       </Button>{' '}
       <Button variant="secondary" type="button" onClick={() => void load()}>
         {t('admin.imports.refresh')}
       </Button>
-      {message && <p role="status">{message}</p>}
+      <StatusLine>{message}</StatusLine>
+      {error && <p role="alert">{error}</p>}
     </Section>
   );
 }

@@ -7,6 +7,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
 import { fieldEdge, panel, tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-245: study by topic. The active course's topics as a grid, each with its icon and how many
 // of its words the learner has learned; two columns on phones, more as the screen widens.
@@ -74,6 +75,7 @@ export default function TopicsPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t('topics.title')} />
       <h1>{t('topics.title')}</h1>
       {shown.length === 0 && <p>{t('topics.none')}</p>}
       <Grid>

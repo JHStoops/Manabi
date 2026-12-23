@@ -137,6 +137,8 @@ export interface paths {
                   drawingExercises: boolean;
                   /** @default false */
                   preferWordBank: boolean;
+                  /** @default true */
+                  answerShortcuts: boolean;
                   /**
                    * @default sakura
                    * @enum {string}
@@ -419,6 +421,8 @@ export interface paths {
                   drawingExercises: boolean;
                   /** @default false */
                   preferWordBank: boolean;
+                  /** @default true */
+                  answerShortcuts: boolean;
                   /**
                    * @default sakura
                    * @enum {string}
@@ -786,6 +790,8 @@ export interface paths {
                   drawingExercises: boolean;
                   /** @default false */
                   preferWordBank: boolean;
+                  /** @default true */
+                  answerShortcuts: boolean;
                   /**
                    * @default sakura
                    * @enum {string}
@@ -1384,6 +1390,8 @@ export interface paths {
                 drawingExercises: boolean;
                 /** @default false */
                 preferWordBank: boolean;
+                /** @default true */
+                answerShortcuts: boolean;
                 /**
                  * @default sakura
                  * @enum {string}
@@ -1672,6 +1680,7 @@ export interface paths {
               reviewCap?: number;
               drawingExercises?: boolean;
               preferWordBank?: boolean;
+              answerShortcuts?: boolean;
               /** @enum {string} */
               theme?: 'sakura' | 'matcha' | 'umi' | 'yuyake' | 'sumi';
               /** @enum {string} */
@@ -1720,6 +1729,8 @@ export interface paths {
                 drawingExercises: boolean;
                 /** @default false */
                 preferWordBank: boolean;
+                /** @default true */
+                answerShortcuts: boolean;
                 /**
                  * @default sakura
                  * @enum {string}
@@ -1901,6 +1912,8 @@ export interface paths {
                 drawingExercises: boolean;
                 /** @default false */
                 preferWordBank: boolean;
+                /** @default true */
+                answerShortcuts: boolean;
                 /**
                  * @default sakura
                  * @enum {string}
@@ -13358,6 +13371,8 @@ export interface paths {
                   drawingExercises: boolean;
                   /** @default false */
                   preferWordBank: boolean;
+                  /** @default true */
+                  answerShortcuts: boolean;
                   /**
                    * @default sakura
                    * @enum {string}
@@ -13615,6 +13630,8 @@ export interface paths {
                 drawingExercises: boolean;
                 /** @default false */
                 preferWordBank: boolean;
+                /** @default true */
+                answerShortcuts: boolean;
                 /**
                  * @default sakura
                  * @enum {string}

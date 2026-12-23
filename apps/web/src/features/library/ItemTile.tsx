@@ -121,7 +121,7 @@ export function ItemTile({
         <Ringed>
           <Ring stage={stage} band={band} size={56} />
           <span lang={lang}>{label}</span>
-        </Ringed>
+        </Ringed>{' '}
         <small>{name}</small>
       </GridTile>
     );
@@ -130,8 +130,7 @@ export function ItemTile({
     <Tile data-stage-band={band}>
       <Ring stage={stage} band={band} size={28} />
       <Text>
-        <span lang={lang}>{label}</span>
-        <small>{name}</small>
+        <span lang={lang}>{label}</span> <small>{name}</small>
       </Text>
     </Tile>
   );

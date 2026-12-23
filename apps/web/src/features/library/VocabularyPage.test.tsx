@@ -123,7 +123,7 @@ function mount(
 const shown = () =>
   within(screen.getByRole('list', { name: 'Words' }))
     .queryAllByRole('link')
-    .map((a) => a.getAttribute('aria-label')!.split(',')[0]);
+    .map((a) => a.querySelector('[lang]')!.textContent);
 
 async function loaded(...words: string[]) {
   await waitFor(() => expect(shown()).toEqual(words));
@@ -139,21 +139,21 @@ describe('VocabularyPage', () => {
     const queries = mount();
     await loaded('水', '食べる', 'ありがとう', '海外');
     expect(queries[0]).toMatchObject({ courseId: 3, type: 'word' });
-    const water = screen.getByRole('link', { name: '水, Learning, みず, water' });
+    const water = screen.getByRole('link', {
+      name: /^水 .*みず.*water.*Learning|^水 .*Learning.*water/,
+    });
     expect(water.getAttribute('href')).toBe('/library/words/ja%3Aword%3A%E6%B0%B4');
     within(water).getByText('みず');
     within(water).getByText('water');
     within(water).getByText('Learning');
     // A word written only in kana is not repeated as its reading.
-    within(screen.getByRole('link', { name: 'ありがとう, Strong, thank you' })).getByText(
-      'thank you',
-    );
+    within(screen.getByRole('link', { name: /^ありがとう .*thank you/ })).getByText('thank you');
   });
 
   it('shows a kana-section word with its kana reading only, no romaji (FR-141)', async () => {
     mount(settings(3), { items: [word('雨', 'あめ', 'rain', 'kana', null)] });
     await loaded('雨');
-    screen.getByRole('link', { name: '雨, Not started, あめ, rain' });
+    screen.getByRole('link', { name: /^雨 .*あめ/ });
   });
 
   // #368: a row reads its word through the course plugin, not lang-ja's data shape.
@@ -168,7 +168,7 @@ describe('VocabularyPage', () => {
     };
     mount(settings(3), { plugin: spanish, items: [agua] });
     await loaded('agua');
-    const row = screen.getByRole('link', { name: 'agua, Not started, water' });
+    const row = screen.getByRole('link', { name: /^agua .*water/ });
     within(row).getByText('water');
     expect(within(row).getByText('agua').closest('[lang]')?.getAttribute('lang')).toBe('es');
   });

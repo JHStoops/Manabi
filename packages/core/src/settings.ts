@@ -57,6 +57,7 @@ export const defaultLearnerSettings = {
   reviewCap: 100,
   drawingExercises: true,
   preferWordBank: false,
+  answerShortcuts: true,
   // Display.
   theme: 'sakura',
   colorMode: 'system',
@@ -89,6 +90,9 @@ export const learnerSettingsSchema = z.object({
   // FR-074: drawing exercises can be turned off.
   drawingExercises: z.boolean().default(d.drawingExercises),
   preferWordBank: z.boolean().default(d.preferWordBank),
+  // IF-03, WCAG 2.1.4: the number keys that choose an answer can be turned off, for speech input
+  // and for learners who hit keys by accident.
+  answerShortcuts: z.boolean().default(d.answerShortcuts),
   theme: themeSchema.default(d.theme),
   colorMode: colorModeSchema.default(d.colorMode),
   readingAnnotations: readingAnnotationModeSchema.default(d.readingAnnotations),

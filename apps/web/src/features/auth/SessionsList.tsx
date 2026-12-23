@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Session } from '@manabi/core';
 import { useApi, useSessionDispatch } from '../../state/session';
@@ -12,6 +12,7 @@ export default function SessionsList() {
   const api = useApi();
   const dispatch = useSessionDispatch();
   const [sessions, setSessions] = useState<Session[] | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -33,7 +34,10 @@ export default function SessionsList() {
         params: { path: { id: String(session.id) } },
       });
       if (session.current) dispatch({ type: 'signedOut' });
-      else await load();
+      else {
+        await load();
+        heading.current?.focus();
+      }
     } catch (err) {
       setProblem(apiErrorMessage(t, err));
     }
@@ -41,7 +45,9 @@ export default function SessionsList() {
 
   return (
     <section aria-labelledby="sessions-heading">
-      <h2 id="sessions-heading">{t('sessions.title')}</h2>
+      <h2 id="sessions-heading" ref={heading} tabIndex={-1}>
+        {t('sessions.title')}
+      </h2>
       {problem && <p role="alert">{problem}</p>}
       <Rows>
         {sessions?.map((session) => {

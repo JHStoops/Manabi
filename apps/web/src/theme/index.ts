@@ -14,6 +14,6 @@ export {
   wash,
   well,
 } from './styles';
-export { contrastRatio, readableOn } from './contrast';
+export { contrastRatio, readableOn, strengthened } from './contrast';
 export { themes, themeFor } from './themes';
 export { Confetti, useMotion, useSound } from './effects';

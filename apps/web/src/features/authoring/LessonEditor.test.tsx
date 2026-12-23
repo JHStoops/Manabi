@@ -67,7 +67,9 @@ describe('ItemPicker', () => {
     });
     // An item already in the lesson cannot be added twice.
     const addWater = within(results).getByRole('button', { name: `Add ${water.key}` });
-    expect(addWater).toHaveProperty('disabled', true);
+    expect(addWater.getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(addWater);
+    expect(onChange).not.toHaveBeenCalled();
     fireEvent.click(within(results).getByRole('button', { name: `Add ${fire.key}` }));
     expect(onChange).toHaveBeenCalledWith([1, 2]);
   });
@@ -367,10 +369,13 @@ describe('LessonEditorPage', () => {
     const section = (await screen.findByRole('heading', { name: 'New items' })).parentElement!;
     const down = within(section).getByRole('button', { name: `Move ${water.key} down` });
     fireEvent.click(down);
-    await waitFor(() => expect(down).toHaveProperty('disabled', true));
+    await waitFor(() => expect(down.getAttribute('aria-disabled')).toBe('true'));
+    // aria-disabled, so the pressed button keeps the focus; a second tap does nothing.
+    fireEvent.click(down);
+    expect(api.PUT).toHaveBeenCalledTimes(1);
     finish({ ...editor, items: [fire, water] });
     const up = await within(section).findByRole('button', { name: `Move ${water.key} up` });
-    expect(up).toHaveProperty('disabled', false);
+    expect(up.getAttribute('aria-disabled')).not.toBe('true');
   });
 
   it('keeps the blocked-word warning shown after the first save of a new exercise', async () => {

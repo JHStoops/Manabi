@@ -3,9 +3,9 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { PromptWord } from '@manabi/core';
 import { floating } from '../../theme';
-import { Button } from '../../ui';
+import { Button, MixedText } from '../../ui';
 import { SpeakerButtons } from '../audio/SpeakerButton';
-import { Prompt } from './ui';
+import { PROMPT_ID, Prompt } from './ui';
 
 // FR-138 (#453): a prompt whose word opens a small popover with its reading, its sound and, on
 // request, its meaning, instead of printing the reading in the prompt.
@@ -47,22 +47,24 @@ const Popover = styled.div`
 `;
 
 export function PromptText({
-  id,
   text,
   word,
   lang,
 }: {
-  id: string;
   text: string;
   word?: PromptWord;
   /** The course language's code. */
   lang: string;
 }) {
   const at = word ? text.indexOf(word.text) : -1;
-  if (!word || at < 0) return <Prompt id={id}>{text}</Prompt>;
+  if (!word || at < 0)
+    return (
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={text} lang={lang} />
+      </Prompt>
+    );
   return (
     <WordPrompt
-      id={id}
       before={text.slice(0, at)}
       after={text.slice(at + word.text.length)}
       word={word}
@@ -72,13 +74,11 @@ export function PromptText({
 }
 
 function WordPrompt({
-  id,
   before,
   after,
   word,
   lang,
 }: {
-  id: string;
   before: string;
   after: string;
   word: PromptWord;
@@ -122,8 +122,8 @@ function WordPrompt({
 
   return (
     <Block ref={block}>
-      <Prompt id={id}>
-        {before}
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={before} lang={lang} />
         <Word
           ref={button}
           type="button"
@@ -138,7 +138,7 @@ function WordPrompt({
         >
           {word.text}
         </Word>
-        {after}
+        <MixedText text={after} lang={lang} />
       </Prompt>
       {open && (
         <Popover

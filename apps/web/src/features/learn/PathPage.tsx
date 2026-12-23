@@ -11,12 +11,13 @@ import {
   usePathSectionDispatch,
 } from '../../state/pathSection';
 import { ledgeOf, panel, readableOn, tapTarget } from '../../theme';
-import { Button } from '../../ui';
+import { Button, MixedText } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { BackLink } from '../library/BackLink';
 import { CoursePathProvider, useCoursePath } from './coursePath';
 import { UnitTrack } from './PathTrack';
 import type { PathSection } from './PathTrack';
+import { PageTitle } from '../../state/pageTitle';
 
 const Column = styled.div`
   max-width: 600px;
@@ -71,6 +72,16 @@ const Band = styled.section<{ bandColor: string }>`
   }
   > div {
     padding: ${({ theme }) => theme.spacing(5)} ${({ theme }) => theme.spacing(4)};
+    /* What the focus scrolls to stops clear of the band (WCAG 2.4.11). */
+    a,
+    button {
+      scroll-margin-top: 84px;
+    }
+  }
+  @media (max-height: 360px) {
+    > h2 {
+      position: static;
+    }
   }
 `;
 
@@ -173,7 +184,9 @@ function SectionBand(props: {
             {finished && <Check size={20} strokeWidth={3} />}
           </Badge>
           <Name>
-            <span id={`${id}-title`}>{section.title}</span>{' '}
+            <span id={`${id}-title`}>
+              <MixedText text={section.title} />
+            </span>{' '}
             <small id={`${id}-done`}>
               {t('learn.lessonsDone', { done, total: lessons.length })}
             </small>
@@ -191,7 +204,9 @@ function SectionBand(props: {
           section.units.map((unit) => (
             <Unit key={unit.id} aria-labelledby={`unit-${unit.id}`}>
               <header>
-                <h3 id={`unit-${unit.id}`}>{unit.title}</h3>
+                <h3 id={`unit-${unit.id}`}>
+                  <MixedText text={unit.title} />
+                </h3>
                 {unit.testOutAvailable && (
                   <TestOut
                     variant="quiet"
@@ -255,6 +270,7 @@ function WholePath() {
   return (
     <Column ref={column}>
       <BackLink to="/learn">{t('learn.today')}</BackLink>
+      <PageTitle title={path?.course.title ?? t('learn.path')} />
       <h1>{path?.course.title ?? t('learn.path')}</h1>
       {body}
     </Column>

@@ -28,8 +28,9 @@ const Backdrop = styled.div<{ full: boolean }>`
   inset: 0;
   z-index: 10;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
+  overflow-y: auto;
   padding: ${({ theme }) => theme.spacing(4)};
   background: ${({ full, theme }) =>
     full ? theme.colors.background : `color-mix(in srgb, ${theme.colors.text} 45%, transparent)`};

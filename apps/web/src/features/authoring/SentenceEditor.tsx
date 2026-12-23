@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type {
@@ -12,7 +12,7 @@ import type {
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
-import { Button, WebLink } from '../../ui';
+import { Button, WebLink, focusOnMount, MixedText, StatusLine } from '../../ui';
 import { RecordingUpload } from './RecordingUpload';
 
 // FR-059, FR-236, FR-237, FR-238, DR-11, Product Spec section 11 (Content editor): find a
@@ -164,13 +164,13 @@ export function SentenceEditor({ courseId }: { courseId: number }) {
         </Button>
       </Form>
       {message && <p role="alert">{message}</p>}
-      {found && found.length === 0 && <p>{t('authoring.sentences.none')}</p>}
+      <StatusLine>{found?.length === 0 && t('authoring.sentences.none')}</StatusLine>
       {found && found.length > 0 && (
         <ul aria-label={t('authoring.sentences.results')}>
           {found.map((s) => (
             <li key={s.id}>
               <Button variant="secondary" type="button" onClick={() => show(s.id)}>
-                {s.text}
+                <MixedText text={s.text} />
               </Button>{' '}
               {t('authoring.sentences.summary', {
                 translation: s.translation,
@@ -197,6 +197,44 @@ export function SentenceEditor({ courseId }: { courseId: number }) {
         />
       )}
     </Section>
+  );
+}
+
+/**
+ * Where to split a tile, and the button that does it. WCAG 3.2.2: choosing alone changes nothing,
+ * so the arrow keys can go through the places.
+ */
+function SplitTile(props: { n: number; surface: string; onSplit: (at: number) => void }) {
+  const { t } = useTranslation();
+  const { n, surface } = props;
+  const [at, setAt] = useState('');
+  return (
+    <>
+      <select
+        aria-label={t('authoring.sentences.splitAt', { n, surface })}
+        value={at}
+        onChange={(e) => setAt(e.target.value)}
+      >
+        <option value="">{t('authoring.sentences.splitChoose')}</option>
+        {[...surface].slice(1).map((_, k) => {
+          const place = [...surface].slice(0, k + 1).join('').length;
+          return (
+            <option key={place} value={place}>
+              {`${surface.slice(0, place)}|${surface.slice(place)}`}
+            </option>
+          );
+        })}
+      </select>{' '}
+      <Button
+        variant="secondary"
+        type="button"
+        aria-label={t('authoring.sentences.splitTile', { n, surface })}
+        aria-disabled={at === ''}
+        onClick={() => at !== '' && props.onSplit(Number(at))}
+      >
+        {t('authoring.sentences.split')}
+      </Button>
+    </>
   );
 }
 
@@ -250,6 +288,20 @@ function SentenceForm({
   const setTile = (i: number, patch: Partial<Tile>) =>
     setTiles((ts) => ts.map((tile, k) => (k === i ? { ...tile, ...patch } : tile)));
 
+  // WCAG 2.4.3: a split or merge replaces the tiles and the pressed button; the focus goes on to
+  // the first field of the tile that took their place.
+  const list = useRef<HTMLOListElement>(null);
+  const retiled = useRef<number | null>(null);
+  const retile = (i: number, change: (tiles: Tile[]) => Tile[]) => {
+    retiled.current = i;
+    setTiles(change);
+  };
+  useEffect(() => {
+    if (retiled.current === null) return;
+    list.current?.children[retiled.current]?.querySelector('input')?.focus();
+    retiled.current = null;
+  }, [tiles]);
+
   const part = (side: 'sentence' | 'translation', p: AttributionPart, edited: boolean) =>
     t('authoring.sentences.attribution', {
       side: t(
@@ -267,7 +319,10 @@ function SentenceForm({
 
   return (
     <form onSubmit={submit} aria-labelledby="authoring-sentence">
-      <h3 id="authoring-sentence">{sentence.text}</h3>
+      {/* WCAG 2.4.3: opening a sentence, and each save, shows a new form; it starts here. */}
+      <h3 id="authoring-sentence" ref={focusOnMount} tabIndex={-1}>
+        <MixedText text={sentence.text} />
+      </h3>
       {sentence.attribution ? (
         <ul>
           <li>
@@ -335,13 +390,15 @@ function SentenceForm({
         </label>
       </Form>
       <h4>{t('authoring.sentences.tiles')}</h4>
-      <TileList>
+      <TileList ref={list}>
         {tiles.map((tile, i) => (
           <li
             key={`${i}:${tile.surface}`}
             aria-label={t('authoring.sentences.tile', { n: i + 1, surface: tile.surface })}
           >
-            <strong>{tile.surface}</strong>{' '}
+            <strong>
+              <MixedText text={tile.surface} />
+            </strong>{' '}
             <input
               aria-label={t('authoring.sentences.base', { n: i + 1, surface: tile.surface })}
               value={tile.base}
@@ -361,28 +418,18 @@ function SentenceForm({
               {t('authoring.sentences.pattern', { n: i + 1, surface: tile.surface })}
             </label>{' '}
             {[...tile.surface].length > 1 && (
-              <select
-                aria-label={t('authoring.sentences.splitAt', { n: i + 1, surface: tile.surface })}
-                value=""
-                onChange={(e) => setTiles((ts) => splitTile(ts, i, Number(e.target.value)))}
-              >
-                <option value="">{t('authoring.sentences.splitChoose')}</option>
-                {[...tile.surface].slice(1).map((_, k) => {
-                  const at = [...tile.surface].slice(0, k + 1).join('').length;
-                  return (
-                    <option key={at} value={at}>
-                      {`${tile.surface.slice(0, at)}|${tile.surface.slice(at)}`}
-                    </option>
-                  );
-                })}
-              </select>
+              <SplitTile
+                n={i + 1}
+                surface={tile.surface}
+                onSplit={(at) => retile(i, (ts) => splitTile(ts, i, at))}
+              />
             )}{' '}
             {i < tiles.length - 1 && (
               <Button
                 variant="secondary"
                 type="button"
                 aria-label={t('authoring.sentences.merge', { n: i + 1, surface: tile.surface })}
-                onClick={() => setTiles((ts) => mergeTiles(ts, i))}
+                onClick={() => retile(i, (ts) => mergeTiles(ts, i))}
               >
                 {t('authoring.sentences.mergeShort')}
               </Button>

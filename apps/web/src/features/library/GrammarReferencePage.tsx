@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react';
-import { Segmented } from '../../ui';
+import { MixedText, Segmented } from '../../ui';
 import { BackLink } from './BackLink';
 import { Controls } from './itemList';
 import { LinkRows } from './layout';
@@ -12,6 +12,7 @@ import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { apiErrorMessage } from '../auth/ui';
 import { grammarOf } from './grammar';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-092: every grammar point by level or theme, searchable by pattern and English meaning;
 // points the learner has not reached are readable and marked.
@@ -114,6 +115,7 @@ export default function GrammarReferencePage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t('grammar.title')} />
       <h1>{t('grammar.title')}</h1>
       <Controls role="search" onSubmit={(e) => e.preventDefault()}>
         <label>
@@ -152,9 +154,11 @@ export default function GrammarReferencePage() {
                 <li key={item.key}>
                   <Point to={`/library/grammar/${encodeURIComponent(item.key)}`}>
                     <div>
-                      <strong>{pattern}</strong>
+                      <strong>
+                        <MixedText text={pattern} />
+                      </strong>
                       <span>
-                        {meaning}
+                        <MixedText text={meaning ?? ''} />
                         {item.stage === null && <em> {t('grammar.notYetLearnedTag')}</em>}
                       </span>
                     </div>

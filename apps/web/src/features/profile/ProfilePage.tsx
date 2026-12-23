@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import styled from '@emotion/styled';
 import { useTheme } from '@emotion/react';
@@ -26,6 +26,7 @@ import SessionsList from '../auth/SessionsList';
 import DataSettings from './DataSettings';
 import Badges from '../social/Badges';
 import SignOutButton from '../auth/SignOutButton';
+import { PageTitle } from '../../state/pageTitle';
 
 // The active course changes only by enrolling, so PATCH /me refuses it.
 const editable = learnerSettingsSchema.omit({ activeCourseId: true });
@@ -38,13 +39,19 @@ type Changes = Partial<Omit<Settings, 'newItemCap' | 'reviewCap'>> & {
 
 const GOALS = dailyGoalSchema.options.map((goal) => goal.value);
 
+// Side by side while both fit. The widths are in rem, so with larger text the second column goes
+// below the first instead of off the screen (WCAG 1.4.4).
 const Columns = styled.div`
-  display: grid;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: ${({ theme }) => theme.spacing(5)};
-  grid-template-columns: minmax(0, 1fr);
-  @media (min-width: 1000px) {
-    grid-template-columns: minmax(0, 1fr) 340px;
+  > * {
+    flex: 1 1 min(21.25rem, 100%);
+    min-width: 0;
+  }
+  > :first-of-type {
+    flex: 999 1 min(26rem, 100%);
   }
 `;
 
@@ -150,6 +157,11 @@ const Switch = styled.input`
     background: ${({ theme }) => fieldEdge(theme)};
     cursor: pointer;
     transition: background 120ms;
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      border: 1px solid ButtonBorder;
+      background: Canvas;
+    }
   }
   &::after {
     content: '';
@@ -161,9 +173,15 @@ const Switch = styled.input`
     border-radius: 50%;
     background: ${({ theme }) => theme.colors.surface};
     transition: transform 120ms;
+    @media (forced-colors: active) {
+      background: ButtonText;
+    }
   }
   &&:checked {
     background: ${({ theme }) => theme.colors.primary};
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
   }
   &:checked::after {
     transform: translateX(20px);
@@ -194,6 +212,9 @@ const Themes = styled.div`
       border-color: ${({ theme }) => theme.colors.primary};
       box-shadow: inset 0 0 0 1px ${({ theme }) => theme.colors.primary};
       font-weight: 700;
+      @media (forced-colors: active) {
+        outline: 3px solid Highlight;
+      }
     }
     &:has(input:focus-visible) {
       outline: 3px solid ${({ theme }) => theme.colors.primary};
@@ -214,6 +235,8 @@ const Swatch = styled.span<{ of: ManabiTheme }>`
   padding: 8px;
   border-radius: ${({ theme }) => theme.radii.small};
   background: ${({ of }) => of.colors.background};
+  /* The colors are what it shows. */
+  forced-color-adjust: none;
   box-shadow: inset 0 0 0 1px ${({ of }) => of.colors.border};
   i {
     height: 16px;
@@ -285,6 +308,10 @@ const Save = styled.div`
     @media (min-width: 768px) {
       bottom: ${({ theme }) => theme.spacing(4)};
     }
+    /* On a short or zoomed screen it would cover the settings (WCAG 2.4.11). */
+    @media (max-height: 480px) {
+      position: static;
+    }
   }
 `;
 
@@ -341,6 +368,12 @@ function SettingsForm({ user }: { user: User }) {
   const [problem, setProblem] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
+  // WCAG 3.3.1: a refused save goes to the first field to put right, which its message describes.
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (invalid.length > 0)
+      form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [invalid]);
 
   const set = (patch: Changes) => {
     setSaved(false);
@@ -364,6 +397,7 @@ function SettingsForm({ user }: { user: User }) {
 
   async function save(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setSaved(false);
     setProblem(null);
     const parsed = updateMeRequestSchema.safeParse({
@@ -397,7 +431,7 @@ function SettingsForm({ user }: { user: User }) {
   );
 
   return (
-    <form onSubmit={save} noValidate>
+    <form ref={form} onSubmit={save} noValidate>
       {group(
         t('profile.groups.profile'),
         <>
@@ -475,6 +509,12 @@ function SettingsForm({ user }: { user: User }) {
             checked={s.preferWordBank}
             onChange={(preferWordBank) => set({ preferWordBank })}
           />
+          {/* WCAG 2.1.4 */}
+          <Toggle
+            label={t('profile.answerShortcuts')}
+            checked={s.answerShortcuts}
+            onChange={(answerShortcuts) => set({ answerShortcuts })}
+          />
         </>,
       )}
       {group(
@@ -547,7 +587,7 @@ function SettingsForm({ user }: { user: User }) {
       )}
       {problem && <p role="alert">{problem}</p>}
       <Save data-unsaved={displayName !== null || Object.keys(changes).length > 0}>
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" aria-disabled={busy}>
           {t('profile.save')}
         </Button>
         <p role="status">{saved ? t('profile.saved') : ''}</p>
@@ -571,6 +611,7 @@ export default function ProfilePage() {
           />
         )}
         <div>
+          <PageTitle title={t('area.profile')} />
           <h1>{t('area.profile')}</h1>
           {user && <p>{user.displayName}</p>}
         </div>

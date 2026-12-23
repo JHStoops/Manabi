@@ -17,6 +17,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import type { CoursePath, LessonState, LessonType } from '@manabi/core';
 import { contrastRatio, ledgeOf, tapTarget, wash } from '../../theme';
+import { MixedText, VisuallyHidden } from '../../ui';
 
 // FR-020, Product Spec sections 3 and 10: the winding path, drawn like a line map: lessons are
 // named stations on a track in the section's color, filled in as far as the learner has come.
@@ -167,6 +168,12 @@ const Rounds = styled.span`
       opacity: 1;
     }
   }
+  /* The count says the same in less room. */
+  @media (max-width: 359px) {
+    > i {
+      display: none;
+    }
+  }
   > b {
     margin-left: 3px;
     font-weight: 500;
@@ -256,15 +263,20 @@ function Line({
               disabled={s.state === 'locked'}
               data-state={s.state}
               data-current={s.id === current || undefined}
-              aria-label={s.label}
               // Product Spec section 3: an open lesson starts at its intro in the lesson player.
               onClick={() => navigate(s.to)}
             >
+              {/* The whole name, with its words in their own language (WCAG 3.1.2). */}
+              <VisuallyHidden as="b">
+                <MixedText text={s.label} />
+              </VisuallyHidden>
               <span aria-hidden="true">
                 <StateIcon size={26} strokeWidth={s.state === 'completed' ? 3.5 : 2.25} />
               </span>
               <span aria-hidden="true">
-                <strong>{s.title}</strong>{' '}
+                <strong>
+                  <MixedText text={s.title} />
+                </strong>{' '}
                 <small>
                   {s.state === 'locked' && <Lock size={13} />}
                   {s.detail === s.title ? <span>{t(`learn.state.${s.state}`)}</span> : s.detail}

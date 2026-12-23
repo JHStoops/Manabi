@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AuthoringItemSummary, Item, LanguagePlugin } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, MixedText, StatusLine } from '../../ui';
 
 // Product Spec section 11: choose the lesson's new items, or its refresher items (#270). Search
 // the course's items by key, add them, and order or remove the chosen ones; `onChange` gets the
@@ -26,6 +26,7 @@ export function ItemPicker(props: {
   const api = useApi();
   const [q, setQ] = useState('');
   const [found, setFound] = useState<AuthoringItemSummary[] | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   const ids = props.items.map((i) => i.id);
   // The plugin's term for an item, with its key; just the key for a plugin the app lacks.
@@ -47,7 +48,9 @@ export function ItemPicker(props: {
     }
   }
 
+  // The buttons are aria-disabled rather than disabled, so the pressed one keeps the focus.
   const move = (from: number, to: number) => {
+    if (props.busy) return;
     const next = [...ids];
     next.splice(to, 0, ...next.splice(from, 1));
     props.onChange(next);
@@ -56,7 +59,7 @@ export function ItemPicker(props: {
   const headingId = props.refreshers ? 'lesson-refreshers' : 'lesson-items';
   return (
     <section aria-labelledby={headingId}>
-      <h2 id={headingId}>
+      <h2 id={headingId} ref={heading} tabIndex={-1}>
         {t(props.refreshers ? 'lessonEditor.refreshers' : 'lessonEditor.items')}
       </h2>
       {props.refreshers && <p>{t('lessonEditor.refreshersHint')}</p>}
@@ -66,28 +69,33 @@ export function ItemPicker(props: {
         <ol>
           {props.items.map((item, i) => (
             <li key={item.id}>
-              {name(item)}{' '}
+              <MixedText text={name(item)} />{' '}
               <Button
                 variant="secondary"
                 aria-label={t('authoring.moveUp', { title: item.key })}
-                disabled={i === 0 || props.busy}
-                onClick={() => move(i, i - 1)}
+                aria-disabled={i === 0 || props.busy}
+                onClick={() => i > 0 && move(i, i - 1)}
               >
                 {t('authoring.up')}
               </Button>
               <Button
                 variant="secondary"
                 aria-label={t('authoring.moveDown', { title: item.key })}
-                disabled={i === ids.length - 1 || props.busy}
-                onClick={() => move(i, i + 1)}
+                aria-disabled={i === ids.length - 1 || props.busy}
+                onClick={() => i < ids.length - 1 && move(i, i + 1)}
               >
                 {t('authoring.down')}
               </Button>
               <Button
                 variant="secondary"
                 aria-label={t('lessonEditor.removeEntry', { label: item.key })}
-                disabled={props.busy}
-                onClick={() => props.onChange(ids.filter((id) => id !== item.id))}
+                aria-disabled={props.busy}
+                onClick={() => {
+                  if (props.busy) return;
+                  props.onChange(ids.filter((id) => id !== item.id));
+                  // The button goes with its item.
+                  heading.current?.focus();
+                }}
               >
                 {t('lessonEditor.remove')}
               </Button>
@@ -105,17 +113,17 @@ export function ItemPicker(props: {
         </Button>
       </Form>
       {message && <p role="alert">{message}</p>}
-      {found && (
+      <StatusLine>{found?.length === 0 && t('lessonEditor.noResults')}</StatusLine>
+      {found && found.length > 0 && (
         <ul aria-label={t('lessonEditor.searchResults')}>
-          {found.length === 0 && <li>{t('lessonEditor.noResults')}</li>}
           {found.map((item) => (
             <li key={item.id}>
-              {item.key}{' '}
+              <MixedText text={item.key} />{' '}
               <Button
                 variant="secondary"
                 aria-label={t('lessonEditor.addItem', { key: item.key })}
-                disabled={ids.includes(item.id)}
-                onClick={() => props.onChange([...ids, item.id])}
+                aria-disabled={ids.includes(item.id)}
+                onClick={() => !ids.includes(item.id) && props.onChange([...ids, item.id])}
               >
                 {t('lessonEditor.add')}
               </Button>

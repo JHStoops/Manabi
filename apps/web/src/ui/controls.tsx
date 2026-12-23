@@ -1,6 +1,7 @@
 import { css } from '@emotion/react';
 import type { Theme } from '@emotion/react';
 import styled from '@emotion/styled';
+import { createContext, useContext, useId } from 'react';
 import type { ComponentProps } from 'react';
 import { fieldEdge, pressable, primaryLedge, tapTarget, wash, well } from '../theme';
 
@@ -122,13 +123,37 @@ const FieldLabel = styled.label`
   }
 `;
 
-/** A labeled text input. */
-export function Field({ label, ...input }: ComponentProps<typeof Input> & { label: string }) {
+const Hint = styled.p`
+  margin: -${({ theme }) => theme.spacing(3)} 0 ${({ theme }) => theme.spacing(4)};
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.fontSizes.small};
+`;
+
+/** WCAG 3.3.1: the field a form's message is about, by its `name`, and the message's id. */
+export const FieldProblemContext = createContext<{ field: string; messageId: string } | null>(null);
+
+/** A labeled text input; `hint` says what it takes before anything goes wrong (WCAG 3.3.2). */
+export function Field({
+  label,
+  hint,
+  ...input
+}: ComponentProps<typeof Input> & { label: string; hint?: string }) {
+  const hintId = useId();
+  const problem = useContext(FieldProblemContext);
+  const wrong = problem !== null && problem.field === input.name;
+  const described = [wrong && problem.messageId, hint && hintId].filter(Boolean).join(' ');
   return (
-    <FieldLabel>
-      {label}
-      <Input {...input} />
-    </FieldLabel>
+    <>
+      <FieldLabel>
+        {label}
+        <Input
+          aria-invalid={wrong || undefined}
+          aria-describedby={described || undefined}
+          {...input}
+        />
+      </FieldLabel>
+      {hint && <Hint id={hintId}>{hint}</Hint>}
+    </>
   );
 }
 

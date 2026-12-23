@@ -305,6 +305,17 @@ describe('lessonPlayerReducer', () => {
       ]);
     });
 
+    it("skips the current and later drawing exercises while the learner can't draw (FR-074)", () => {
+      const s = session(0, 3);
+      s.exercises[0] = { type: 'stroke_trace', payload: {} };
+      s.exercises[2] = { type: 'draw_memory', payload: {} };
+      let state = reduce(reduce(loaded(s), next), { type: 'drawingOff' });
+      expect(state).toMatchObject({ phase: 'answering', queue: [1, 2], answer: undefined });
+      state = right(state);
+      expect(state.phase).toBe('completing');
+      expect(state.responses).toEqual([{ skipped: true }, { attempts: ['a'] }, { skipped: true }]);
+    });
+
     it('keeps the skip setting when a session loads after it', () => {
       const off = reduce(initialPlayerState, { type: 'listeningOff', off: true });
       expect(reduce(off, { type: 'loaded', session: session(0, 1) }).listeningOff).toBe(true);

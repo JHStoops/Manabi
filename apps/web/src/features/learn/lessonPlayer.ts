@@ -1,4 +1,4 @@
-import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
+import { DRAWING_EXERCISE_TYPES, LISTENING_EXERCISE_TYPES } from '@manabi/core';
 import type {
   CharacterPracticeCompletion,
   CharacterPracticeSession,
@@ -99,12 +99,18 @@ export const LISTENING_SKIP_MS = 15 * 60_000;
 /**
  * FR-134, FR-135: whether the exercise at `index` needs audio the learner can't hear now: they
  * can't listen, or the device has no voice and the exercise's server clip did not load (owner
- * decision on #68). While its clip is still being tried, the exercise plays.
+ * decision on #68). While its clip is still being tried, the exercise plays. FR-074: or needs a
+ * drawing from a learner who can't draw now.
  */
-const blocked = (state: PlayerState, index: number | undefined) =>
-  index !== undefined &&
-  LISTENING_EXERCISE_TYPES.includes(state.session?.exercises[index]?.type ?? '') &&
-  (state.listeningOff || (!state.canSpeak && state.clips[index] === false));
+const blocked = (state: PlayerState, index: number | undefined) => {
+  if (index === undefined) return false;
+  const type = state.session?.exercises[index]?.type ?? '';
+  if (DRAWING_EXERCISE_TYPES.includes(type)) return state.drawingOff;
+  return (
+    LISTENING_EXERCISE_TYPES.includes(type) &&
+    (state.listeningOff || (!state.canSpeak && state.clips[index] === false))
+  );
+};
 
 /**
  * After a card, or after the intro or feedback: the next due card, else the next exercise. A
@@ -124,7 +130,7 @@ function advance(state: PlayerState, card: number, queue: number[]): PlayerState
 }
 
 /**
- * Skips the current exercise if it is a listening one the learner can't hear now, and no answer
+ * Skips the current exercise if the learner can't hear or draw it now, and no answer
  * was checked yet: a wrong first try is never turned into a skip.
  */
 const skipCurrent = (state: PlayerState) =>
@@ -160,13 +166,15 @@ export interface PlayerState {
   grade: GradeResult | null;
   /**
    * FR-053: each exercise's first-pass response in session order, or a skip marker for a skipped
-   * listening exercise (FR-134); the retry round adds none.
+   * listening (FR-134) or drawing (FR-074) exercise; the retry round adds none.
    */
   responses: (CompletionResponse | undefined)[];
   /** FR-135: whether the device has a voice; listening exercises are skipped without one. */
   canSpeak: boolean;
   /** FR-134: the learner can't listen now, so listening exercises are skipped. */
   listeningOff: boolean;
+  /** FR-074: the learner can't draw now, so this lesson's drawing exercises are skipped. */
+  drawingOff: boolean;
   /** FR-135: by exercise index, whether a listening exercise's server clip loaded. */
   clips: Record<number, boolean>;
   completion: PlayerCompletion | null;
@@ -184,6 +192,8 @@ export type PlayerAction =
   | { type: 'canSpeak'; canSpeak: boolean }
   /** FR-134: "can't listen now", or its 15 minutes are over (`off: false`). */
   | { type: 'listeningOff'; off: boolean }
+  /** FR-074: "can't draw now". */
+  | { type: 'drawingOff' }
   /** FR-135: whether the server clip of the listening exercise at `index` loaded. */
   | { type: 'clipChecked'; index: number; playable: boolean }
   | { type: 'answered'; answer: unknown }
@@ -206,6 +216,7 @@ export const initialPlayerState: PlayerState = {
   responses: [],
   canSpeak: true,
   listeningOff: false,
+  drawingOff: false,
   clips: {},
   completion: null,
   error: null,
@@ -220,6 +231,7 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
         ...initialPlayerState,
         canSpeak: state.canSpeak,
         listeningOff: state.listeningOff,
+        drawingOff: state.drawingOff,
       };
 
     case 'loaded': {
@@ -239,6 +251,7 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
         ...initialPlayerState,
         canSpeak: state.canSpeak,
         listeningOff: state.listeningOff,
+        drawingOff: state.drawingOff,
         phase: 'intro',
         session,
         step,
@@ -260,6 +273,9 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
 
     case 'listeningOff':
       return skipCurrent({ ...state, listeningOff: action.off });
+
+    case 'drawingOff':
+      return skipCurrent({ ...state, drawingOff: true });
 
     case 'clipChecked':
       return skipCurrent({ ...state, clips: { ...state.clips, [action.index]: action.playable } });

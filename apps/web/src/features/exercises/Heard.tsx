@@ -46,7 +46,11 @@ export function Heard({
         reading={audio.reading}
         owner={owner}
       />
-      {checked && <Prompt lang={plugin.code}>{audio.text}</Prompt>}
+      {checked && (
+        <Prompt as="p" lang={plugin.code}>
+          {audio.text}
+        </Prompt>
+      )}
     </Player>
   );
 }

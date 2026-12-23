@@ -10,8 +10,9 @@ import type { CoursePath, PracticeModeEntry } from '@manabi/core';
 import { ActivePluginContext, useFeatures } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
 import { fieldEdge, panel, tapTarget, wash } from '../../theme';
-import { Button, Input } from '../../ui';
+import { Button, Input, MixedText } from '../../ui';
 import { lessonIcons } from '../learn/PathTrack';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-241, IF-03: the Library landing page. One large tappable entry per area, stacked on phones
 // and in columns from 768 px.
@@ -93,8 +94,12 @@ function Entry(props: {
         <Icon size={24} />
       </Mark>
       <div>
-        <strong>{props.title}</strong>
-        <span>{props.text}</span>
+        <strong>
+          <MixedText text={props.title} />
+        </strong>
+        <span>
+          <MixedText text={props.text} />
+        </span>
       </div>
       <ChevronRight size={20} aria-hidden="true" />
     </EntryLink>
@@ -199,8 +204,12 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
   };
   return (
     <Panel>
-      <strong>{mode.title}</strong>
-      <span>{mode.description}</span>
+      <strong>
+        <MixedText text={mode.title} />
+      </strong>
+      <span>
+        <MixedText text={mode.description} />
+      </span>
       <Picks>
         <legend>{t('practiceModes.pick')}</legend>
         {mode.options.map((option) => (
@@ -211,7 +220,7 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
               onChange={(e) => toggle(option.id, e.target.checked)}
             />
             <div>
-              {option.label}
+              <MixedText text={option.label} />
               {!option.learned && <small>{t('practiceModes.notLearned')}</small>}
             </div>
           </Pick>
@@ -400,6 +409,7 @@ export default function LibraryPage() {
   };
   return (
     <>
+      <PageTitle title={t('area.library')} />
       <h1>{t('area.library')}</h1>
       {/* FR-263: the most common errand, a word met somewhere, starts right here. */}
       <LookUp

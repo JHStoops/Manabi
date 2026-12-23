@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiRequestError } from '@manabi/api-client';
@@ -7,7 +7,7 @@ import type { AuthoringItem, AuthoringItemSummary, ItemField, JsonObject } from 
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
-import { Button, isImeKeyEvent } from '../../ui';
+import { Button, isImeKeyEvent, focusOnMount, MixedText, StatusLine } from '../../ui';
 import { ItemExercises } from './ItemExercises';
 import { RecordingUpload } from './RecordingUpload';
 
@@ -129,13 +129,13 @@ export function ItemEditor({ courseId }: { courseId: number }) {
         </Button>
       </Form>
       {message && <p role="alert">{message}</p>}
-      {found && found.length === 0 && <p>{t('authoring.items.none')}</p>}
+      <StatusLine>{found?.length === 0 && t('authoring.items.none')}</StatusLine>
       {found && found.length > 0 && (
         <ul aria-label={t('authoring.items.results')}>
           {found.map((i) => (
             <li key={i.id}>
               <Button variant="secondary" type="button" onClick={() => open(i.id)}>
-                {i.key}
+                <MixedText text={i.key} />
                 {i.overridden && ` (${t('authoring.items.edited')})`}
               </Button>
             </li>
@@ -198,16 +198,18 @@ function AlsoAccepted({
             <ul aria-label={t('authoring.items.alsoAcceptedFor', { facet: key })}>
               {list.map((answer) => (
                 <li key={answer}>
-                  {answer}{' '}
+                  <MixedText text={answer} />{' '}
                   <Button
                     variant="secondary"
                     type="button"
-                    onClick={() =>
+                    onClick={(e) => {
                       set(
                         key,
                         list.filter((a) => a !== answer),
-                      )
-                    }
+                      );
+                      // The button goes with its answer; the field to add one is next.
+                      e.currentTarget.closest('div')?.querySelector('input')?.focus();
+                    }}
                   >
                     {t('authoring.items.removeAnswer', { answer })}
                   </Button>
@@ -234,8 +236,9 @@ function AlsoAccepted({
             <Button
               variant="secondary"
               type="button"
-              disabled={!draft || list.includes(draft)}
+              aria-disabled={!draft || list.includes(draft)}
               onClick={() => {
+                if (!draft || list.includes(draft)) return;
                 set(key, [...list, draft]);
                 setDrafts((d) => ({ ...d, [key]: '' }));
               }}
@@ -263,6 +266,12 @@ function ItemForm({
   );
   const [message, setMessage] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  // WCAG 3.3.1: a refused save goes to the first field to put right, which its note describes.
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (Object.keys(fieldErrors).length > 0)
+      form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [fieldErrors]);
   // FR-222: an authored item's level and related items; an imported item's come from its import.
   const authored = item.source === null;
   const [level, setLevel] = useState(item.levelCode ?? '');
@@ -325,8 +334,11 @@ function ItemForm({
   }
 
   return (
-    <Fields onSubmit={submit} aria-labelledby="authoring-item">
-      <h3 id="authoring-item">{item.key}</h3>
+    <Fields ref={form} onSubmit={submit} aria-labelledby="authoring-item">
+      {/* WCAG 2.4.3: opening an item, and each save, shows a new form; it starts here. */}
+      <h3 id="authoring-item" ref={focusOnMount} tabIndex={-1}>
+        <MixedText text={item.key} />
+      </h3>
       <p>
         {item.source
           ? t('authoring.items.imported', {

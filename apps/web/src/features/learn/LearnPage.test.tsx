@@ -368,6 +368,7 @@ describe('LearnPage', () => {
 
     Object.assign(unit, { challengeAvailable: true, challengeCompleted: true });
     try {
+      cleanup();
       show(api, '/learn/path');
       expect(
         await screen.findByRole('button', {
@@ -375,11 +376,12 @@ describe('LearnPage', () => {
         }),
       ).toBeTruthy();
       unit.challengeCompleted = false;
+      cleanup();
       show(api, '/learn/path');
-      const nodes = await screen.findAllByRole('button', {
+      const node = await screen.findByRole('button', {
         name: 'Challenge, optional, for Unit 1, available',
       });
-      fireEvent.click(nodes.at(-1)!);
+      fireEvent.click(node);
       expect(await screen.findByText('challenge')).toBeTruthy();
     } finally {
       Object.assign(unit, { challengeAvailable: false, challengeCompleted: false });
@@ -474,7 +476,7 @@ describe('LearnPage', () => {
       show(fakeApi([japanese]));
       await screen.findByRole('button', { name: /^L6,/ });
       const nodes = screen.getAllByRole('button', { name: /^L\d+,/ });
-      expect(nodes.map((el) => el.getAttribute('aria-label')!.split(',')[0])).toEqual([
+      expect(nodes.map((el) => el.textContent!.split(',')[0])).toEqual([
         'L5',
         'L6',
         'L7',

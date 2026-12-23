@@ -14,7 +14,7 @@ const Export = styled(Button.withComponent('a'))`
 /** Deleting is outlined in the warning color, and never the filled button of the panel. */
 const Danger = styled(Button)`
   width: 100%;
-  &:not(:disabled) {
+  &:not([aria-disabled='true']) {
     border-color: ${({ theme }) => theme.colors.wrong};
     color: ${({ theme }) => theme.colors.wrong};
   }
@@ -32,6 +32,7 @@ export default function DataSettings() {
 
   async function deleteAccount(event: FormEvent) {
     event.preventDefault();
+    if (busy || password === '') return;
     setBusy(true);
     setProblem(null);
     try {
@@ -64,7 +65,7 @@ export default function DataSettings() {
           onChange={(e) => setPassword(e.target.value)}
         />
         {problem && <p role="alert">{problem}</p>}
-        <Danger type="submit" variant="secondary" disabled={busy || password === ''}>
+        <Danger type="submit" variant="secondary" aria-disabled={busy || password === ''}>
           {t('profile.deleteAccount')}
         </Danger>
       </form>

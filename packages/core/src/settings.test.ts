@@ -26,6 +26,7 @@ describe('learner setting defaults (Product Spec sections 7, 8, 10, 11)', () => 
     ['theme', 'sakura'],
     ['dailyGoal', 20],
     ['drawingExercises', true],
+    ['answerShortcuts', true],
     ['preferWordBank', false],
     ['colorMode', 'system'],
     ['targetTextSize', 'normal'],
@@ -42,7 +43,7 @@ describe('learner setting defaults (Product Spec sections 7, 8, 10, 11)', () => 
   });
 
   it('has a test for every default', () => {
-    expect(Object.keys(defaultLearnerSettings)).toHaveLength(17);
+    expect(Object.keys(defaultLearnerSettings)).toHaveLength(18);
   });
 
   it('keeps stored values, fills missing ones and drops unknown keys', () => {

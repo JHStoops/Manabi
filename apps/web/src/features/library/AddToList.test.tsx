@@ -92,7 +92,7 @@ describe('AddToList', () => {
     fireEvent.click(await trigger());
     fireEvent.click(await screen.findByRole('menuitem', { name: 'New list…' }));
     const submit = screen.getByRole('button', { name: 'Create and add' });
-    expect(submit.hasAttribute('disabled')).toBe(true);
+    expect(submit.getAttribute('aria-disabled')).toBe('true');
     fireEvent.change(screen.getByLabelText('List name'), { target: { value: '  Fresh ' } });
     fireEvent.click(submit);
     expect((await screen.findByRole('status')).textContent).toBe('Added to Fresh.');

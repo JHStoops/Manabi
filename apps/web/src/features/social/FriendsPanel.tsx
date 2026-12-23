@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { NudgeKind, PublicProfile } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { panel } from '../../theme';
-import { Avatar, Button } from '../../ui';
+import { Avatar, Button, focusOnMount } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { useFriends } from './friends';
 
@@ -70,6 +70,7 @@ export function FriendsPanel() {
   const api = useApi();
   const shared = useFriends();
   const friends = shared.friends ?? [];
+  const heading = useRef<HTMLHeadingElement>(null);
   const [nudged, setNudged] = useState<number[]>([]);
   const [actionProblem, setMessage] = useState('');
   // An unfollow or nudge error, else the list's load error.
@@ -81,6 +82,8 @@ export function FriendsPanel() {
     setMessage('');
     try {
       await shared.unfollow(friend);
+      // The friend's buttons are gone; the heading keeps the focus in the list.
+      heading.current?.focus();
     } catch (err) {
       setMessage(apiErrorMessage(t, err));
     }
@@ -94,13 +97,16 @@ export function FriendsPanel() {
       await api.POST('/api/v1/nudges', { body: { toUserId: friend.id, kind } });
     } catch (err) {
       setNudged((ids) => ids.filter((id) => id !== friend.id));
+      heading.current?.focus();
       setMessage(apiErrorMessage(t, err));
     }
   }
 
   return (
     <section aria-labelledby="social-friends">
-      <h2 id="social-friends">{t('social.friends.title')}</h2>
+      <h2 id="social-friends" ref={heading} tabIndex={-1}>
+        {t('social.friends.title')}
+      </h2>
       {message && (
         <p role="alert">
           {message} {/* The list's own load or refresh failed: it can be loaded again. */}
@@ -140,7 +146,10 @@ export function FriendsPanel() {
               </dl>
               <Actions>
                 {nudged.includes(f.id) ? (
-                  <span>{t('social.friends.nudgeSent')}</span>
+                  // Takes the place, and the focus, of the button that was pressed.
+                  <span ref={focusOnMount} tabIndex={-1}>
+                    {t('social.friends.nudgeSent')}
+                  </span>
                 ) : (
                   (['nice_work', 'keep_going'] as const).map((kind) => (
                     <Button

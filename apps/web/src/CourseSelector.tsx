@@ -77,6 +77,9 @@ const List = styled.ul`
   margin: ${({ theme }) => theme.spacing(1)} 0 0;
   padding: ${({ theme }) => theme.spacing(1)};
   list-style: none;
+  @media (max-height: 480px) {
+    position: static;
+  }
 `;
 
 const flagUrl = (plugin: LanguagePlugin) => `data:image/svg+xml,${encodeURIComponent(plugin.flag)}`;

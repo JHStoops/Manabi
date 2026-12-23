@@ -17,6 +17,7 @@ import { NoteBlock } from './NoteBlock';
 import { SentenceCredit } from './SentenceCredit';
 import { PracticeLink } from './PracticeLink';
 import { useApi } from '../../state/session';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-100: reading, meanings, part of speech, audio, an example sentence and links to the
 // word's kanji, plus the learner's stage (FR-102). Rules: Product Spec section 8.
@@ -83,6 +84,7 @@ export default function WordPage() {
         <BackLink to="/library/words">{t('words.title')}</BackLink>
         <Header>
           <div>
+            <PageTitle title={card.term} />
             <h1>
               {/* FR-093 (owner decision on #76): a headword is tappable as its item. */}
               <AnnotatedText

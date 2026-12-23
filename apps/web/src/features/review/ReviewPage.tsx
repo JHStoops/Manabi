@@ -7,6 +7,7 @@ import type { ReviewSummary } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { panel, wash, well } from '../../theme';
 import { Button } from '../../ui';
+import { PageTitle } from '../../state/pageTitle';
 
 const Columns = styled.div`
   display: grid;
@@ -126,6 +127,7 @@ export default function ReviewPage() {
   const max = Math.max(1, ...summary.forecast.map((day) => day.count));
   return (
     <>
+      <PageTitle title={t('area.review')} />
       <h1>{t('area.review')}</h1>
       <Columns>
         <Due aria-labelledby="due-now">

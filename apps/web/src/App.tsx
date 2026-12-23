@@ -1,7 +1,15 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useLayoutEffect, useRef } from 'react';
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
-import { NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import {
+  NavLink,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   CircleUserRound,
@@ -18,8 +26,10 @@ import { CelebrationProvider, CelebrationScope } from './state/celebrations';
 import { PathSectionProvider } from './state/pathSection';
 import { CourseSelector } from './CourseSelector';
 import { ActivePluginProvider } from './state/plugins';
+import { PageTitleProvider, useArrived } from './state/pageTitle';
 import { useSession, useSessionDispatch } from './state/session';
 import { tapTarget, useMediaQuery, wash } from './theme';
+import { Button } from './ui';
 
 // SDD section 9: one lazy chunk per area. Admin and authoring chunks load only behind RequireAdmin.
 const LearnPage = lazy(() => import('./features/learn/LearnPage'));
@@ -99,6 +109,10 @@ const Nav = styled.nav<{ wide: boolean }>`
           flex: 0 0 auto;
           width: 96px;
           height: 100dvh;
+          /* A short or zoomed screen scrolls the rail (WCAG 1.4.10). */
+          @media (max-height: 480px) {
+            overflow-y: auto;
+          }
           padding: ${theme.spacing(4)} ${theme.spacing(2)};
           border-right: 1px solid ${theme.colors.border};
           ${ROOMY} {
@@ -111,6 +125,10 @@ const Nav = styled.nav<{ wide: boolean }>`
           padding: ${theme.spacing(1)} ${theme.spacing(1)}
             max(${theme.spacing(1)}, env(safe-area-inset-bottom));
           border-top: 1px solid ${theme.colors.border};
+          /* Zoomed in, it would cover much of the page (WCAG 1.4.10, 2.4.11). */
+          @media (max-height: 360px) {
+            position: static;
+          }
           /* Equal shares, so six tabs still fit at 360 px; icon over label (#243). */
           > a {
             flex: 1 1 0;
@@ -208,13 +226,32 @@ const SkipLink = styled.a`
 
 function Loading() {
   const { t } = useTranslation();
-  return <p>{t('app.loading')}</p>;
+  return <p role="status">{t('app.loading')}</p>;
+}
+
+/**
+ * WCAG 2.4.3: following a link in the app takes the focus and the scroll to the new screen, as
+ * loading a page would. Back and Forward keep the scroll the browser restores. A screen that
+ * focuses something of its own keeps it.
+ */
+function useFocusOnArrival() {
+  const { pathname } = useLocation();
+  const back = useNavigationType() === 'POP';
+  const arrived = useArrived();
+  const main = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!arrived || !main.current || main.current.contains(document.activeElement)) return;
+    main.current.focus({ preventScroll: true });
+    if (!back) document.documentElement.scrollTop = 0;
+  }, [arrived, pathname]);
+  return main;
 }
 
 function Layout() {
   const { t } = useTranslation();
   const { user } = useSession();
   const wide = useMediaQuery('(min-width: 768px)');
+  const main = useFocusOnArrival();
   const nav = (
     <Nav wide={wide} aria-label={t('nav.label')} data-layout={wide ? 'rail' : 'tab-bar'}>
       {wide && <CourseSelector />}
@@ -238,7 +275,7 @@ function Layout() {
       <Shell wide={wide}>
         <SkipLink href="#main">{t('nav.skip')}</SkipLink>
         {wide && nav}
-        <Main id="main" tabIndex={-1}>
+        <Main ref={main} id="main" tabIndex={-1}>
           <Suspense fallback={<Loading />}>
             <Outlet />
           </Suspense>
@@ -259,9 +296,9 @@ function RequireSignedIn() {
     return (
       <Main>
         <p role="alert">{t('session.unreachable')}</p>
-        <button type="button" onClick={() => dispatch({ type: 'retry' })}>
+        <Button type="button" onClick={() => dispatch({ type: 'retry' })}>
           {t('session.retry')}
-        </button>
+        </Button>
       </Main>
     );
   }
@@ -289,79 +326,81 @@ function RequireAdmin() {
 
 export function App() {
   return (
-    <Suspense fallback={<Loading />}>
-      <Routes>
-        <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/invite" element={<AcceptInvitePage />} />
-        {/* Password reset by emailed link (#23). */}
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route element={<RequireSignedIn />}>
-          {/* Full screen, outside the tab layout (Product Spec section 2). */}
-          <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
-          <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
-          <Route path="/section/:sectionId/test-out" element={<LessonPlayerPage />} />
-          <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
-          <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
-          <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
-          {/* FR-253: a story's comprehension questions. */}
-          <Route path="/story/:storyKey" element={<LessonPlayerPage story />} />
-          <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
-          <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
-          <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
-          <Route
-            path="/component/:courseId/:componentKey"
-            element={<LessonPlayerPage component />}
-          />
-          <Route path="/characters/:courseId/:script" element={<LessonPlayerPage characters />} />
-          {/* FR-114: the review session runs in the same player, full screen. */}
-          <Route path="/review/session" element={<LessonPlayerPage review />} />
-          {/* FR-224: the lesson preview runs the real player, full screen. */}
-          <Route element={<RequireAdmin />}>
+    <PageTitleProvider>
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/invite" element={<AcceptInvitePage />} />
+          {/* Password reset by emailed link (#23). */}
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route element={<RequireSignedIn />}>
+            {/* Full screen, outside the tab layout (Product Spec section 2). */}
+            <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
+            <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
+            <Route path="/section/:sectionId/test-out" element={<LessonPlayerPage />} />
+            <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
+            <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
+            <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
+            {/* FR-253: a story's comprehension questions. */}
+            <Route path="/story/:storyKey" element={<LessonPlayerPage story />} />
+            <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
+            <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
+            <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
             <Route
-              path="/authoring/lessons/:lessonId/preview"
-              element={<LessonPlayerPage preview />}
+              path="/component/:courseId/:componentKey"
+              element={<LessonPlayerPage component />}
             />
-          </Route>
-          <Route path="/change-password" element={<ChangePasswordPage />} />
-          <Route element={<Layout />}>
-            <Route path="/learn" element={<LearnPage />} />
-            {/* FR-020, FR-258: the whole course's path, a step away from Today. */}
-            <Route path="/learn/path" element={<PathPage />} />
-            <Route path="/review" element={<ReviewPage />} />
-            <Route path="/library" element={<LibraryPage />} />
-            <Route path="/library/kanji" element={<CharacterLibraryPage />} />
-            <Route path="/library/kanji/:key" element={<KanjiDetailPage />} />
-            <Route path="/library/kana/:key" element={<KanaDetailPage />} />
-            <Route path="/library/grammar" element={<GrammarReferencePage />} />
-            <Route path="/library/grammar/:key" element={<GrammarPointPage />} />
-            <Route path="/library/words" element={<VocabularyPage />} />
-            <Route path="/library/dictionary" element={<DictionaryPage />} />
-            {/* FR-245: study by topic. */}
-            <Route path="/library/topics" element={<TopicsPage />} />
-            <Route path="/library/topics/:key" element={<TopicPage />} />
-            {/* FR-253: short stories. */}
-            <Route path="/library/stories" element={<StoriesPage />} />
-            <Route path="/library/stories/:key" element={<StoryPage />} />
-            {/* FR-250: the learner's study lists. */}
-            <Route path="/library/lists" element={<StudyListsPage />} />
-            <Route path="/library/lists/:id" element={<StudyListPage />} />
-            {/* FR-248: study kanji by component. */}
-            <Route path="/library/components" element={<ComponentsPage />} />
-            <Route path="/library/components/:component" element={<ComponentPage />} />
-            <Route path="/library/words/:key" element={<WordPage />} />
-            <Route path="/social" element={<SocialPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/about" element={<AboutPage />} />
+            <Route path="/characters/:courseId/:script" element={<LessonPlayerPage characters />} />
+            {/* FR-114: the review session runs in the same player, full screen. */}
+            <Route path="/review/session" element={<LessonPlayerPage review />} />
+            {/* FR-224: the lesson preview runs the real player, full screen. */}
             <Route element={<RequireAdmin />}>
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="/authoring" element={<AuthoringPage />} />
-              <Route path="/authoring/lessons/:lessonId" element={<LessonEditorPage />} />
+              <Route
+                path="/authoring/lessons/:lessonId/preview"
+                element={<LessonPlayerPage preview />}
+              />
             </Route>
-            <Route path="*" element={<Navigate to="/learn" replace />} />
+            <Route path="/change-password" element={<ChangePasswordPage />} />
+            <Route element={<Layout />}>
+              <Route path="/learn" element={<LearnPage />} />
+              {/* FR-020, FR-258: the whole course's path, a step away from Today. */}
+              <Route path="/learn/path" element={<PathPage />} />
+              <Route path="/review" element={<ReviewPage />} />
+              <Route path="/library" element={<LibraryPage />} />
+              <Route path="/library/kanji" element={<CharacterLibraryPage />} />
+              <Route path="/library/kanji/:key" element={<KanjiDetailPage />} />
+              <Route path="/library/kana/:key" element={<KanaDetailPage />} />
+              <Route path="/library/grammar" element={<GrammarReferencePage />} />
+              <Route path="/library/grammar/:key" element={<GrammarPointPage />} />
+              <Route path="/library/words" element={<VocabularyPage />} />
+              <Route path="/library/dictionary" element={<DictionaryPage />} />
+              {/* FR-245: study by topic. */}
+              <Route path="/library/topics" element={<TopicsPage />} />
+              <Route path="/library/topics/:key" element={<TopicPage />} />
+              {/* FR-253: short stories. */}
+              <Route path="/library/stories" element={<StoriesPage />} />
+              <Route path="/library/stories/:key" element={<StoryPage />} />
+              {/* FR-250: the learner's study lists. */}
+              <Route path="/library/lists" element={<StudyListsPage />} />
+              <Route path="/library/lists/:id" element={<StudyListPage />} />
+              {/* FR-248: study kanji by component. */}
+              <Route path="/library/components" element={<ComponentsPage />} />
+              <Route path="/library/components/:component" element={<ComponentPage />} />
+              <Route path="/library/words/:key" element={<WordPage />} />
+              <Route path="/social" element={<SocialPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route element={<RequireAdmin />}>
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/authoring" element={<AuthoringPage />} />
+                <Route path="/authoring/lessons/:lessonId" element={<LessonEditorPage />} />
+              </Route>
+              <Route path="*" element={<Navigate to="/learn" replace />} />
+            </Route>
           </Route>
-        </Route>
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+    </PageTitleProvider>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Segmented } from '../../ui';
+import { Button, MixedText, Segmented, VisuallyHidden } from '../../ui';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link, useLocation } from 'react-router-dom';
@@ -10,7 +10,7 @@ import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
 import { Practice } from './PracticeLink';
-import { ItemTile, bandOf } from './ItemTile';
+import { ItemTile } from './ItemTile';
 import {
   Controls,
   PAGE_SIZE,
@@ -20,6 +20,7 @@ import {
   useItemList,
 } from './itemList';
 import { VirtualGrid } from './VirtualGrid';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-075, FR-102, Product Spec section 5 (Kanji library): every kanji in the course, or every
 // kana, as tiles showing the learner's stage; filtered by level, stroke count, radical and stage,
@@ -51,6 +52,7 @@ const Practising = styled.section`
 const Cell = styled(Link)`
   ${({ theme }) => tapTarget(theme)};
   display: block;
+  position: relative;
   height: 100%;
   color: inherit;
   text-decoration: none;
@@ -152,11 +154,9 @@ export default function CharacterLibraryPage() {
   if (!plugin.features.characterStudy) return <p>{t('characters.unavailable')}</p>;
 
   const set = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch });
-  const tileName = (item: LibraryItem) => {
+  const gloss = (item: LibraryItem) => {
     const c = characterOf(item);
-    const gloss = item.type === 'kanji' ? c.meanings?.[0] : c.romaji;
-    // The visible text in its order first, so voice control finds the tile by what it shows.
-    return [c.character, t(`stage.${bandOf(item.stage)}`), gloss].filter(Boolean).join(', ');
+    return item.type === 'kanji' ? c.meanings?.[0] : c.romaji;
   };
   const tile = (item: LibraryItem) => (
     <ItemTile
@@ -170,6 +170,7 @@ export default function CharacterLibraryPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t(`characters.title.${kind}`)} />
       <h1>{t(`characters.title.${kind}`)}</h1>
       {/* FR-252: practise a script's learned characters; the title is the plugin's, as given. */}
       {scripts.length > 0 && (
@@ -179,7 +180,9 @@ export default function CharacterLibraryPage() {
             script.learned < CHARACTER_PRACTICE_MIN ? (
               <p key={script.id}>
                 <Button type="button" variant="secondary" disabled>
-                  {script.title}
+                  <span>
+                    <MixedText text={script.title} />
+                  </span>
                 </Button>{' '}
                 {t('characterPractice.needMore', { min: CHARACTER_PRACTICE_MIN })}
               </p>
@@ -189,7 +192,9 @@ export default function CharacterLibraryPage() {
                 to={`/characters/${activeCourseId}/${encodeURIComponent(script.id)}`}
                 state={{ from: pathname }}
               >
-                {script.title}
+                <span>
+                  <MixedText text={script.title} />
+                </span>
               </Practice>
             ),
           )}
@@ -270,7 +275,7 @@ export default function CharacterLibraryPage() {
       {query?.radical && (
         <p>
           <Link to={`/library/components/${encodeURIComponent(query.radical)}`}>
-            {t('components.studyLink', { component: query.radical })}
+            <MixedText text={t('components.studyLink', { component: query.radical })} />
           </Link>
         </p>
       )}
@@ -295,11 +300,8 @@ export default function CharacterLibraryPage() {
         gap={GAP}
         onNearEnd={loadMore}
         renderItem={(item) => (
-          <Cell
-            to={`/library/${item.type}/${encodeURIComponent(item.key)}`}
-            aria-label={tileName(item)}
-          >
-            {tile(item)}
+          <Cell to={`/library/${item.type}/${encodeURIComponent(item.key)}`}>
+            {tile(item)} <VisuallyHidden>{gloss(item)}</VisuallyHidden>
           </Cell>
         )}
       />

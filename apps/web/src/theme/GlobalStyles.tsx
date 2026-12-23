@@ -31,6 +31,12 @@ const styles = (theme: Theme) => css`
     color-scheme: ${theme.mode};
     -webkit-text-size-adjust: 100%;
   }
+  /* WCAG 2.4.11: what the focus scrolls to stops clear of the tab bar, or a lesson's button. */
+  @media (max-width: 767px) and (min-height: 361px) {
+    html {
+      scroll-padding-bottom: 96px;
+    }
+  }
 
   body {
     margin: 0;
@@ -168,6 +174,42 @@ const styles = (theme: Theme) => css`
   :focus-visible {
     outline: 3px solid ${theme.colors.primary};
     outline-offset: 2px;
+  }
+
+  /*
+   * Windows' contrast themes drop backgrounds and shadows, which is how buttons, chosen options and
+   * bars are drawn here: a real border and the system's own colors take their place.
+   */
+  @media (forced-colors: active) {
+    button {
+      border: 1px solid ButtonBorder !important;
+    }
+    button:disabled,
+    [aria-disabled='true'] {
+      border-color: GrayText !important;
+      color: GrayText !important;
+    }
+    [aria-pressed='true'],
+    [aria-current]:not([aria-current='false']) {
+      forced-color-adjust: none;
+      background: Highlight !important;
+      color: HighlightText !important;
+    }
+    [aria-pressed='true'] *,
+    [aria-current]:not([aria-current='false']) * {
+      color: inherit !important;
+    }
+    progress {
+      border: 1px solid CanvasText !important;
+    }
+    progress::-webkit-progress-value {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+    progress::-moz-progress-bar {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
   }
 
   /* FR-167: the device's reduced-motion setting always wins. */

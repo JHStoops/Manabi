@@ -4,8 +4,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { ApiRequestError } from '@manabi/api-client';
 import { MIN_PASSWORD_LENGTH, opaqueTokenSchema } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { Card, Form } from './ui';
+import { Card, Form, Outcome } from './ui';
 import { Field } from '../../ui';
+import { PageTitle } from '../../state/pageTitle';
 
 /** FR-005: choose a new password from an emailed link (`/reset-password#<token>`; the fragment keeps it out of server and proxy logs, #349). */
 export default function ResetPasswordPage() {
@@ -19,6 +20,7 @@ export default function ResetPasswordPage() {
   if (!opaqueTokenSchema.safeParse(token).success) {
     return (
       <Card>
+        <PageTitle title={t('passwordReset.resetTitle')} />
         <h1>{t('passwordReset.resetTitle')}</h1>
         <p role="alert">{t('passwordReset.invalidLink')}</p>
         <Link to="/forgot-password">{t('signIn.forgot')}</Link>
@@ -28,17 +30,23 @@ export default function ResetPasswordPage() {
 
   return (
     <Card>
+      <PageTitle title={t('passwordReset.resetTitle')} />
       <h1>{t('passwordReset.resetTitle')}</h1>
       {message ? (
-        <p role="status">{message}</p>
+        <Outcome>{message}</Outcome>
       ) : (
         <Form
           submitLabel={t('passwordReset.save')}
           validate={() => {
             if (next.length < MIN_PASSWORD_LENGTH) {
-              return t('field.passwordTooShort', { min: MIN_PASSWORD_LENGTH });
+              return {
+                field: 'password',
+                message: t('field.passwordTooShort', { min: MIN_PASSWORD_LENGTH }),
+              };
             }
-            return next === confirm ? null : t('field.passwordMismatch');
+            return next === confirm
+              ? null
+              : { field: 'confirm', message: t('field.passwordMismatch') };
           }}
           submit={async () => {
             try {
@@ -57,6 +65,9 @@ export default function ResetPasswordPage() {
         >
           <Field
             label={t('changePassword.new')}
+            name="password"
+            required
+            hint={t('field.passwordHint', { min: MIN_PASSWORD_LENGTH })}
             type="password"
             value={next}
             onChange={(e) => setNext(e.target.value)}
@@ -64,6 +75,8 @@ export default function ResetPasswordPage() {
           />
           <Field
             label={t('field.confirmPassword')}
+            name="confirm"
+            required
             type="password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}

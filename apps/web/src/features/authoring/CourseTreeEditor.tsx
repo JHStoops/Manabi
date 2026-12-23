@@ -8,7 +8,7 @@ import type { CourseTree, LessonType, PublishStatus } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, focusOnMount, MixedText } from '../../ui';
 
 // FR-220, FR-225, Product Spec section 11 (Content editor): the course tree. Sections, units and
 // lessons can be added, renamed, published, deleted and reordered by drag or with the move
@@ -44,6 +44,7 @@ export function CourseTreeEditor({ courseId }: { courseId: number }) {
   const { t } = useTranslation();
   const api = useApi();
   const [tree, setTree] = useState<CourseTree | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   // The row being dragged; drops only land on rows of the same kind and parent.
   const dragging = useRef<{ kind: Kind; id: number; parent: number } | null>(null);
@@ -75,7 +76,10 @@ export function CourseTreeEditor({ courseId }: { courseId: number }) {
   ) => send(api.PATCH(`/api/v1/authoring/${kind}/{id}`, { params: path(id), body }));
   const remove = (kind: Kind, id: number, title: string) => {
     if (window.confirm(t('authoring.confirmDelete', { title }))) {
-      void send(api.DELETE(`/api/v1/authoring/${kind}/{id}`, { params: path(id) }));
+      // The deleted row's buttons are gone; the heading keeps the focus in the tree.
+      void send(api.DELETE(`/api/v1/authoring/${kind}/{id}`, { params: path(id) })).then(
+        (deleted) => deleted && heading.current?.focus(),
+      );
     }
   };
 
@@ -85,7 +89,9 @@ export function CourseTreeEditor({ courseId }: { courseId: number }) {
 
   return (
     <Section aria-labelledby="authoring-tree">
-      <h2 id="authoring-tree">{tree.course.title}</h2>
+      <h2 id="authoring-tree" ref={heading} tabIndex={-1}>
+        <MixedText text={tree.course.title} />
+      </h2>
       {message && <p role="alert">{message}</p>}
       <p>{t('authoring.dragHint')}</p>
       <List aria-label={t('authoring.sections')}>
@@ -190,11 +196,17 @@ function Node(props: {
   const { kind, id, parent, title, index, count, status } = props;
   const [renaming, setRenaming] = useState(false);
   const [newTitle, setNewTitle] = useState(title);
+  // WCAG 2.4.3: Rename puts the focus in the title field; closing the form gives it back.
+  const renameButton = useRef<HTMLButtonElement>(null);
+  const closeRename = () => {
+    setRenaming(false);
+    renameButton.current?.focus();
+  };
   const sameList = () => dragging.current?.kind === kind && dragging.current.parent === parent;
 
   async function rename(event: FormEvent) {
     event.preventDefault();
-    if (await patch(kind, id, { title: newTitle })) setRenaming(false);
+    if (await patch(kind, id, { title: newTitle })) closeRename();
   }
 
   return (
@@ -219,17 +231,24 @@ function Node(props: {
           <Form onSubmit={rename}>
             <label>
               {t('authoring.title')}
-              <input required value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
+              <input
+                ref={focusOnMount}
+                required
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+              />
             </label>
             <Button variant="secondary" type="submit">
               {t('authoring.save')}
             </Button>
-            <Button variant="secondary" type="button" onClick={() => setRenaming(false)}>
+            <Button variant="secondary" type="button" onClick={closeRename}>
               {t('authoring.cancel')}
             </Button>
           </Form>
         ) : (
-          <strong>{title}</strong>
+          <strong>
+            <MixedText text={title} />
+          </strong>
         )}
         <span>{props.detail}</span>
         {status && <span>{t(`authoring.status.${status}`)}</span>}
@@ -244,16 +263,16 @@ function Node(props: {
         <Button
           variant="secondary"
           aria-label={t('authoring.moveUp', { title })}
-          disabled={index === 0}
-          onClick={() => patch(kind, id, { position: index - 1 })}
+          aria-disabled={index === 0}
+          onClick={() => index > 0 && patch(kind, id, { position: index - 1 })}
         >
           {t('authoring.up')}
         </Button>
         <Button
           variant="secondary"
           aria-label={t('authoring.moveDown', { title })}
-          disabled={index === count - 1}
-          onClick={() => patch(kind, id, { position: index + 1 })}
+          aria-disabled={index === count - 1}
+          onClick={() => index < count - 1 && patch(kind, id, { position: index + 1 })}
         >
           {t('authoring.down')}
         </Button>
@@ -264,6 +283,7 @@ function Node(props: {
         )}
         <Button
           variant="secondary"
+          ref={renameButton}
           aria-label={t('authoring.rename', { title })}
           onClick={() => setRenaming(true)}
         >
@@ -303,41 +323,44 @@ function AddForm(props: {
   }
 
   return (
-    <Form aria-label={props.label} onSubmit={submit}>
-      <label>
-        {t('authoring.slug')}
-        <input
-          required
-          pattern="[a-z0-9][a-z0-9\-]*"
-          value={slug}
-          onChange={(e) => setSlug(e.target.value)}
-        />
-      </label>
-      <label>
-        {t('authoring.title')}
-        <input required value={title} onChange={(e) => setTitle(e.target.value)} />
-      </label>
-      {props.withType && (
+    // A named group, not a named form: every unit has one, and a page needs few landmarks.
+    <form onSubmit={submit}>
+      <Form as="div" role="group" aria-label={props.label}>
         <label>
-          {t('authoring.type')}
-          <select value={extra} onChange={(e) => setExtra(e.target.value)}>
-            {lessonTypeSchema.options.map((type) => (
-              <option key={type} value={type}>
-                {t(`learn.lessonType.${type}`)}
-              </option>
-            ))}
-          </select>
+          {t('authoring.slug')}
+          <input
+            required
+            pattern="[a-z0-9][a-z0-9\-]*"
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+          />
         </label>
-      )}
-      {props.withLevel && (
         <label>
-          {t('authoring.level')}
-          <input required value={extra} onChange={(e) => setExtra(e.target.value)} />
+          {t('authoring.title')}
+          <input required value={title} onChange={(e) => setTitle(e.target.value)} />
         </label>
-      )}
-      <Button variant="secondary" type="submit">
-        {props.label}
-      </Button>
-    </Form>
+        {props.withType && (
+          <label>
+            {t('authoring.type')}
+            <select value={extra} onChange={(e) => setExtra(e.target.value)}>
+              {lessonTypeSchema.options.map((type) => (
+                <option key={type} value={type}>
+                  {t(`learn.lessonType.${type}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {props.withLevel && (
+          <label>
+            {t('authoring.level')}
+            <input required value={extra} onChange={(e) => setExtra(e.target.value)} />
+          </label>
+        )}
+        <Button variant="secondary" type="submit">
+          {props.label}
+        </Button>
+      </Form>
+    </form>
   );
 }

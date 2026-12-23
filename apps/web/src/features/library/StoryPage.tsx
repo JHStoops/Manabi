@@ -13,6 +13,7 @@ import { useApi } from '../../state/session';
 import { Button, Segmented } from '../../ui';
 import { BackLink } from './BackLink';
 import { Practice } from './PracticeLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-253: a story, read one sentence at a time or all at once. Each sentence has tap-to-define
 // (FR-093), furigana (FR-140), audio (FR-130) and a translation the learner opens on demand.
@@ -176,6 +177,7 @@ export default function StoryPage() {
     <SpeechProvider locale={plugin.ttsVoice.locale}>
       <Page>
         <BackLink to="/library/stories">{t('stories.title')}</BackLink>
+        <PageTitle title={story.title} />
         <h1 ref={titleRef} tabIndex={-1}>
           {story.icon && <span aria-hidden="true">{story.icon} </span>}
           {story.title}

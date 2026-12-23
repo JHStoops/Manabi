@@ -103,7 +103,7 @@ export function RecordingUpload({ ownerType, ownerId }: Owner) {
 
   function upload(event: FormEvent) {
     event.preventDefault();
-    if (!file) return;
+    if (!file || busy) return;
     const type = uploadType(file);
     if (!type) return setMessage(t('authoring.recording.unsupported'));
     if (file.size > AUDIO_UPLOAD_MAX_BYTES) return setMessage(t('authoring.recording.tooLarge'));
@@ -124,6 +124,7 @@ export function RecordingUpload({ ownerType, ownerId }: Owner) {
   }
 
   const remove = () =>
+    !busy &&
     void change(
       () => api.DELETE('/api/v1/authoring/audio/{ownerType}/{ownerId}', { params }),
       t('authoring.recording.removing'),
@@ -163,11 +164,11 @@ export function RecordingUpload({ ownerType, ownerId }: Owner) {
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
         </label>
-        <Button variant="secondary" type="submit" disabled={!file || busy}>
+        <Button variant="secondary" type="submit" aria-disabled={!file || busy}>
           {t('authoring.recording.upload')}
         </Button>
         {status?.uploaded && (
-          <Button variant="secondary" type="button" onClick={remove} disabled={busy}>
+          <Button variant="secondary" type="button" onClick={remove} aria-disabled={busy}>
             {t('authoring.recording.remove')}
           </Button>
         )}

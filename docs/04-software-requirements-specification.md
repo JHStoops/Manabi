@@ -100,7 +100,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-071 | Play a stroke-order animation for every kanji and kana in the course, with play, step and replay controls | PR-12 | M2 |
 | FR-072 | Accept drawn strokes from mouse, touch and stylus and judge each stroke on order, direction and position within a configurable tolerance | PR-13 | M2 |
 | FR-073 | In trace mode show the next stroke as a guide; in memory mode show a guide only after 2 failed attempts at a stroke | PR-13 | M2 |
-| FR-074 | Let a learner turn drawing exercises off, substituting recognition exercises | PR-13 | M2 |
+| FR-074 | Let a learner turn drawing exercises off, substituting recognition exercises, and skip the drawing exercises of a lesson without penalty | PR-13 | M2 |
 | FR-075 | Provide a kanji grid filterable by level, stroke count, radical and stage, and searchable by character, meaning and reading | PR-14 | M2 |
 | FR-076 | Let a learner save a private note on any item | PR-15 | v1.0 |
 | FR-077 | Store each character's stroke data, converted at import from the language's stroke source (KanjiVG for Japanese) into the stroke component's format (an outline and a median per stroke), and use no character data bundled with the stroke component | PR-12, PR-13 | M0 |
@@ -291,7 +291,7 @@ Performance targets assume the minimum server in section 2 and 10 learners activ
 | NFR-21 | Reliability | A database dump shall be written nightly and kept 14 days, in a folder that the server's Backrest schedule backs up together with the media files |
 | NFR-22 | Reliability | Restore from backup to a working system shall take under 30 minutes following the documented steps |
 | NFR-23 | Reliability | The app shall remain usable for study while the TTS engine or worker is stopped |
-| NFR-30 | Accessibility | Text and controls shall meet WCAG 2.1 AA contrast in every theme and mode |
+| NFR-30 | Accessibility | Every screen, the admin console and content editor included, shall meet WCAG 2.2 level AA in every theme and mode |
 | NFR-31 | Accessibility | Correctness and item stage shall never be conveyed by color alone |
 | NFR-32 | Usability | A new learner shall be able to accept an invite and finish a first lesson in under 5 minutes without help |
 | NFR-40 | Compatibility | The web app shall work on the current and previous major versions of Chrome, Edge, Firefox and Safari, desktop and mobile |

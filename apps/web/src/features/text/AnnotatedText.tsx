@@ -175,6 +175,7 @@ export function AnnotatedText({
         }}
         single={tiles.length === 1}
         role="button"
+        aria-haspopup="dialog"
         tabIndex={0}
         onClick={() => tap(index)}
         onKeyDown={(event) => {

@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
-import { Card, Form } from './ui';
+import { Card, Form, Outcome } from './ui';
 import { Field } from '../../ui';
+import { PageTitle } from '../../state/pageTitle';
 
 /** FR-005, IF-10: ask for a password-reset email. Works only when the server has SMTP. */
 export default function ForgotPasswordPage() {
@@ -15,13 +16,18 @@ export default function ForgotPasswordPage() {
 
   return (
     <Card>
+      <PageTitle title={t('passwordReset.forgotTitle')} />
       <h1>{t('passwordReset.forgotTitle')}</h1>
       {message ? (
-        <p role="status">{message}</p>
+        <Outcome>{message}</Outcome>
       ) : (
         <Form
           submitLabel={t('passwordReset.send')}
-          validate={() => (identifier.trim() ? null : t('passwordReset.noIdentifier'))}
+          validate={() =>
+            identifier.trim()
+              ? null
+              : { field: 'identifier', message: t('passwordReset.noIdentifier') }
+          }
           submit={async () => {
             try {
               await api.POST('/api/v1/auth/password-reset', { body: { identifier } });
@@ -37,6 +43,8 @@ export default function ForgotPasswordPage() {
         >
           <Field
             label={t('signIn.identifier')}
+            name="identifier"
+            required
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
             autoComplete="username"

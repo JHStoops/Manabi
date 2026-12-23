@@ -46,7 +46,7 @@ function progressOf(username: string) {
 
 /** Fills and submits one of the course tree's add forms. */
 async function add(page: Page, form: string, fields: Record<string, string>) {
-  const scope = page.getByRole('form', { name: form });
+  const scope = page.getByRole('group', { name: form });
   for (const [label, value] of Object.entries(fields)) {
     if (label === 'Type') await scope.getByRole('combobox', { name: label }).selectOption(value);
     else await scope.getByLabel(label, { exact: true }).fill(value);

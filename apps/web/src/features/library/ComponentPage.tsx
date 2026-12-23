@@ -7,9 +7,11 @@ import { apiErrorMessage } from '../auth/ui';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
 import { BackLink } from './BackLink';
-import { ItemTile, bandOf } from './ItemTile';
+import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
 import { Words } from './TopicPage';
+import { PageTitle } from '../../state/pageTitle';
+import { MixedText, VisuallyHidden } from '../../ui';
 
 // FR-248: a component's family in the active course, with name, meaning and the learner's stages,
 // and "Practise" to start a component session. Kanji not learned yet can be practised too (owner
@@ -54,10 +56,16 @@ export default function ComponentPage() {
   return (
     <>
       <BackLink to="/library/components">{t('components.title')}</BackLink>
+      <PageTitle title={[detail.component, detail.meaning].filter(Boolean).join(' ')} />
       <h1>
         <span lang={plugin.code}>{detail.component}</span>
         {detail.name && detail.meaning && (
-          <> {t('components.named', { name: detail.name, meaning: detail.meaning })}</>
+          <>
+            {' '}
+            <MixedText
+              text={t('components.named', { name: detail.name, meaning: detail.meaning })}
+            />
+          </>
         )}
       </h1>
       <p>{t('components.learned', { learned: detail.learned, total: detail.total })}</p>
@@ -79,15 +87,11 @@ export default function ComponentPage() {
           const card = plugin.teachingCard(item, item.levelCode ?? '');
           return (
             <li key={item.key}>
-              <Link
-                to={`/library/${item.type}/${encodeURIComponent(item.key)}`}
-                aria-label={[card.term, t(`stage.${bandOf(stage)}`), card.meaning]
-                  .filter(Boolean)
-                  .join(', ')}
-              >
-                <ItemTile label={card.term} stage={stage} lang={plugin.code} />
+              <Link to={`/library/${item.type}/${encodeURIComponent(item.key)}`}>
+                <ItemTile label={card.term} stage={stage} lang={plugin.code} />{' '}
+                <VisuallyHidden>{card.meaning}</VisuallyHidden>
               </Link>
-              {card.meaning && <small>{card.meaning}</small>}
+              {card.meaning && <small aria-hidden="true">{card.meaning}</small>}
               {item.levelCode && <small>{item.levelCode}</small>}
             </li>
           );
