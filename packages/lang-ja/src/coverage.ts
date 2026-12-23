@@ -63,6 +63,10 @@ const KANJI_ONLY = new Set([
   // #495: やきもち (jealousy) not 持ち, こっ(から) not 凝る, さい (dice) not 差異, へる (to get
   // hungry) not 経る, and そり (sled) not 反り.
   ...['持ち', '凝る', '差異', '経る', '反り'],
+  // #497: 遊びにこい (come!) not 鯉, みぞれ (sleet) not 溝, かんしゃく (temper) not 勺, しんとする (to be silent) not 秦,
+  // だらける (to be lazy) not 堕落, あまのじゃく (contrary) not 尼, インフル (flu) not 韻, リン (a name) not 厘, ツボ (sense
+  // of humour) not 坪, モモ (thigh) not 桃, and 三日ばしか (measles) not 鹿.
+  ...['鯉', '溝', '勺', '秦', '堕落', '尼', '韻', '厘', '坪', '桃', '鹿'],
 ]);
 
 /**
