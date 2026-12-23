@@ -1,0 +1,818 @@
+# B2 unit 205. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:elections
+section: es-en:b2-3
+title: Elections
+status: published
+lessons:
+  - key: es-en:b2:elections:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:audiencia
+      - es:word:alcaldía
+      - es:word:consejería
+      - es:word:distrito
+      - es:word:provincial
+      - es:word:comité
+      - es:word:portavoz
+      - es:word:nominar
+      - es:word:burguesía
+      - es:word:burgués
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: burocrático
+              match: bureaucratic
+              item: es:word:burocrático
+            - term: documentación
+              match: documentation
+              item: es:word:documentación
+            - term: matricular
+              match: to enroll
+              item: es:word:matricular
+            - term: autorización
+              match: authorization
+              item: es:word:autorización
+            - term: regulación
+              match: regulation
+              item: es:word:regulación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: especificar
+              match: to specify
+              item: es:word:especificar
+            - term: específico
+              match: specific
+              item: es:word:específico
+            - term: respecto
+              match: respect
+              item: es:word:respecto
+            - term: remitir
+              match: to send
+              item: es:word:remitir
+            - term: deletrear
+              match: to spell
+              item: es:word:deletrear
+  - key: es-en:b2:elections:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:debatir
+      - es:word:contundente
+      - es:word:liderar
+      - es:word:liderazgo
+      - es:word:candidatura
+      - es:word:represión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: normativa
+              match: regulations
+              item: es:word:normativa
+            - term: procedimiento
+              match: procedure
+              item: es:word:procedimiento
+            - term: aprobación
+              match: approval
+              item: es:word:aprobación
+            - term: complementario
+              match: complementary
+              item: es:word:complementario
+            - term: convocatoria
+              match: call
+              item: es:word:convocatoria
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: consonante
+              match: consonant
+              item: es:word:consonante
+            - term: indicación
+              match: instruction
+              item: es:word:indicación
+            - term: incompleto
+              match: incomplete
+              item: es:word:incompleto
+            - term: incorrecto
+              match: wrong
+              item: es:word:incorrecto
+            - term: depósito
+              match: deposit
+              item: es:word:depósito
+  - key: es-en:b2:elections:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:independizar
+      - es:word:sublevar
+      - es:word:revolucionar
+      - es:word:vara
+      - es:word:mercader
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: asignar
+              match: to assign
+              item: es:word:asignar
+            - term: distribución
+              match: distribution
+              item: es:word:distribución
+            - term: modalidad
+              match: type
+              item: es:word:modalidad
+            - term: optativo
+              match: optional
+              item: es:word:optativo
+            - term: indefinido
+              match: indefinite
+              item: es:word:indefinido
+  - key: es-en:b2:elections:llevar-participle
+    type: grammar
+    title: 'Llevo leídos tres libros: how much is done so far'
+    status: published
+    items:
+      - es:grammar:llevar-participle
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They've counted two million votes so far.”?
+          options:
+            - text: Llevan contado dos millones de votos.
+            - text: Llevan contando dos millones de votos hechos.
+            - text: Llevan contados dos millones de votos.
+            - text: Llevan contadas dos millones de votos.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I've written five pages so far.”?
+          options:
+            - text: Llevo escritas cinco páginas.
+            - text: Llevo escrito cinco páginas.
+            - text: Llevo escribir cinco páginas.
+            - text: Llevo escribiendo cinco páginas ya de.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I have the speech prepared.”?
+          options:
+            - text: Tengo preparado el discurso.
+            - text: Tengo preparando el discurso.
+            - text: Tengo preparada el discurso.
+            - text: Tengo preparar el discurso.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I haven't slept for two days.”?
+          options:
+            - text: Llevo dos días no durmiendo sin.
+            - text: Llevo dos días sin dormir.
+            - text: Llevo dos días sin dormido.
+            - text: Llevo sin dos días dormir.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Llevaba leída la mitad cuando me llamaron.” mean?
+          options:
+            - text: I read all of it after they called.
+            - text: I had read half of it when they called me.
+            - text: I was half asleep when they called me.
+            - text: They called me to read the other half.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Llevamos una semana debatiendo la ley.” mean?
+          options:
+            - text: We debated the law a week ago.
+            - text: We have been debating the law for a week.
+            - text: The law has been debated once.
+            - text: We will debate the law next week.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Cuántos kilómetros llevas recorridos?” mean?
+          options:
+            - text: How many kilometers are left?
+            - text: How many kilometers have you covered so far?
+            - text: How many kilometers can you run?
+            - text: How long have you been running?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Este año llevan ___ tres leyes.” (passed) Which form fits?
+          options:
+            - text: aprobado
+            - text: aprobadas
+            - text: aprobando
+            - text: aprobar
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Llevo gastado mucho dinero” suggests that…
+          options:
+            - text: I have stopped spending
+            - text: I have no money
+            - text: I may spend more
+            - text: I never spend
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Llevamos ___ el candidato desde las ocho.” (waiting for) Which one
+            fits?
+          options:
+            - text: esperados
+            - text: esperado
+            - text: sin esperado
+            - text: esperando
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have read three novels so far this month. (use leer)
+          before: 'Este mes llevo '
+          after: ' tres novelas.'
+          accept:
+            - text: leídas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We have sold a hundred tickets so far. (use vender, boleto)
+          before: ''
+          after: ' vendidos cien boletos.'
+          accept:
+            - text: Llevamos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She has the bags packed. (use tener, hacer las maletas)
+          before: 'Tiene '
+          after: ' las maletas.'
+          accept:
+            - text: hechas
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They have been arguing for hours. (use discutir)
+          before: 'Llevan horas '
+          after: .
+          accept:
+            - text: discutiendo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He has not eaten for ten hours.
+          before: 'Lleva diez horas '
+          after: ' comer.'
+          accept:
+            - text: sin
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How much money have you saved so far? (to a friend; use ahorrar)
+          before: '¿Cuánto dinero llevas '
+          after: '?'
+          accept:
+            - text: ahorrado
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They have built two hundred houses so far. (use construir)
+          answer:
+            text: Llevan construidas doscientas casas.
+            tiles:
+              - surface: llevan
+                base: llevar
+                reading: llevan
+                item: es:word:llevar
+              - surface: construidas
+                base: construir
+                reading: construidas
+                item: es:word:construir
+              - surface: doscientas
+                base: doscientos
+                reading: doscientas
+                item: es:word:doscientos
+              - surface: casas
+                base: casa
+                reading: casas
+                item: es:word:casa
+          distractors:
+            - surface: han
+              base: haber
+              reading: han
+              item: es:word:haber
+            - surface: construido
+              base: construir
+              reading: construido
+              item: es:word:construir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: So far she has answered six questions. (use contestar)
+          answer:
+            text: Lleva contestadas seis preguntas.
+            tiles:
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: contestadas
+                base: contestar
+                reading: contestadas
+                item: es:word:contestar
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+              - surface: preguntas
+                base: pregunta
+                reading: preguntas
+                item: es:word:pregunta
+          distractors:
+            - surface: contestado
+              base: contestar
+              reading: contestado
+              item: es:word:contestar
+            - surface: ha
+              base: haber
+              reading: ha
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have the dinner ready. (use tener, preparar)
+          answer:
+            text: Tengo preparada la cena.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: preparada
+                base: preparar
+                reading: preparada
+                item: es:word:preparar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cena
+                base: cena
+                reading: cena
+                item: es:word:cena
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We have painted four rooms so far. (use pintar, habitación)
+          answer:
+            text: Llevamos pintadas cuatro habitaciones.
+            tiles:
+              - surface: llevamos
+                base: llevar
+                reading: llevamos
+                item: es:word:llevar
+              - surface: pintadas
+                base: pintar
+                reading: pintadas
+                item: es:word:pintar
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: habitaciones
+                base: habitación
+                reading: habitaciones
+                item: es:word:habitación
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: He had won two elections by then. (use llevar, ganar, para entonces)
+          answer:
+            text: Para entonces llevaba ganadas dos elecciones.
+            tiles:
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: entonces
+                base: entonces
+                reading: entonces
+                item: es:word:entonces
+              - surface: llevaba
+                base: llevar
+                reading: llevaba
+                item: es:word:llevar
+              - surface: ganadas
+                base: ganar
+                reading: ganadas
+                item: es:word:ganar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: elecciones
+                base: elección
+                reading: elecciones
+                item: es:word:elección
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I have been waiting for you for an hour. (to a friend; use llevar)
+          answer:
+            text: Llevo una hora esperándote.
+            tiles:
+              - surface: llevo
+                base: llevar
+                reading: llevo
+                item: es:word:llevar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: esperándote
+                base: esperar
+                reading: esperándote
+                item: es:word:esperar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: So far I have drunk three coffees today. (use beber)
+          answer:
+            text: Hoy llevo bebidos tres cafés.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: llevo
+                base: llevar
+                reading: llevo
+                item: es:word:llevar
+              - surface: bebidos
+                base: beber
+                reading: bebidos
+                item: es:word:beber
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: cafés
+                base: café
+                reading: cafés
+                item: es:word:café
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+  - key: es-en:b2:elections:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:elections:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The person who speaks for the party is its…”?
+          options:
+            - text: distrito
+            - text: comité
+            - text: mercader
+            - text: portavoz
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Lleva ganadas tres elecciones.” mean?
+          options:
+            - text: She has won three elections so far.
+            - text: She lost three elections.
+            - text: She will win the third election.
+            - text: It took her three elections to win.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The people rise up against the king. They…
+          options:
+            - text: se debaten
+            - text: se nominan
+            - text: se lideran
+            - text: se sublevan
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They have been debating for five hours. (use debatir)
+          before: 'Llevan cinco horas '
+          after: .
+          accept:
+            - text: debatiendo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He was nominated for mayor. (use nominar; they-form)
+          before: 'Lo '
+          after: ' para alcalde.'
+          accept:
+            - text: nominaron
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The speech had a big audience. (use audiencia)
+          before: 'El discurso tuvo una gran '
+          after: .
+          accept:
+            - text: audiencia
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The province wants to become independent. (use la provincia,
+            independizarse)
+          answer:
+            text: La provincia quiere independizarse.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: provincia
+                base: provincia
+                reading: provincia
+                item: es:word:provincia
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+              - surface: independizarse
+                base: independizar
+                reading: independizarse
+                item: es:word:independizar
+          distractors:
+            - surface: independizar
+              base: independizar
+              reading: independizar
+              item: es:word:independizar
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The leadership of the party has changed. (use liderazgo)
+          answer:
+            text: El liderazgo del partido ha cambiado.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: liderazgo
+                base: liderazgo
+                reading: liderazgo
+                item: es:word:liderazgo
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: partido
+                base: partido
+                reading: partido
+                item: es:word:partido
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: cambiado
+                base: cambiar
+                reading: cambiado
+                item: es:word:cambiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: crianza
+              match: upbringing
+              item: es:word:crianza
+            - term: embarazo
+              match: pregnancy
+              item: es:word:embarazo
+            - term: varón
+              match: male
+              item: es:word:varón
+            - term: chaval
+              match: kid
+              item: es:word:chaval
+            - term: adolescencia
+              match: adolescence
+              item: es:word:adolescencia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: educador
+              match: educator
+              item: es:word:educador
+            - term: extraescolar
+              match: extracurricular
+              item: es:word:extraescolar
+            - term: formativo
+              match: training
+              item: es:word:formativo
+            - term: convivencia
+              match: coexistence
+              item: es:word:convivencia
+            - term: heredar
+              match: to inherit
+              item: es:word:heredar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: legado
+              match: legacy
+              item: es:word:legado
+            - term: vínculo
+              match: link
+              item: es:word:vínculo
+            - term: manutención
+              match: living expenses
+              item: es:word:manutención
+            - term: carencia
+              match: lack
+              item: es:word:carencia
+            - term: filial
+              match: subsidiary
+              item: es:word:filial
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: castigar
+              match: to punish
+              item: es:word:castigar
+            - term: castigo
+              match: punishment
+              item: es:word:castigo
+            - term: juicio
+              match: judgment
+              item: es:word:juicio
+            - term: consejero
+              match: adviser
+              item: es:word:consejero
+            - term: bautizar
+              match: to baptize
+              item: es:word:bautizar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bautizo
+              match: christening
+              item: es:word:bautizo
+            - term: disgustar
+              match: to upset
+              item: es:word:disgustar
+            - term: envidiar
+              match: to envy
+              item: es:word:envidiar
+            - term: acoger
+              match: to welcome
+              item: es:word:acoger
+            - term: acomodar
+              match: to arrange
+              item: es:word:acomodar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: asistenta
+              match: maid
+              item: es:word:asistenta
+            - term: inseparable
+              match: inseparable
+              item: es:word:inseparable
+            - term: afecto
+              match: affection
+              item: es:word:afecto
+            - term: afectado
+              match: affected
+              item: es:word:afectado
+            - term: caricia
+              match: caress
+              item: es:word:caricia
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hada
+              match: fairy
+              item: es:word:hada
+            - term: arruga
+              match: wrinkle
+              item: es:word:arruga
+            - term: ceja
+              match: eyebrow
+              item: es:word:ceja
+            - term: flequillo
+              match: bangs
+              item: es:word:flequillo
+            - term: ojera
+              match: dark circle under the eye
+              item: es:word:ojera

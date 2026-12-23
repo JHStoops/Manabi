@@ -1,0 +1,1334 @@
+# B2 unit 193. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:job-hunting
+section: es-en:b2-2
+title: Applying for a job
+status: published
+lessons:
+  - key: es-en:b2:job-hunting:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:aspirante
+      - es:word:currículo
+      - es:word:vacante
+      - es:word:idóneo
+      - es:word:apto
+      - es:word:ascenso
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arrepentir
+              match: to regret
+              item: es:word:arrepentir
+            - term: decepcionar
+              match: to disappoint
+              item: es:word:decepcionar
+            - term: frustrar
+              match: to frustrate
+              item: es:word:frustrar
+            - term: frustración
+              match: frustration
+              item: es:word:frustración
+            - term: angustia
+              match: anguish
+              item: es:word:angustia
+  - key: es-en:b2:job-hunting:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:aptitud
+      - es:word:titulación
+      - es:word:graduación
+      - es:word:graduar
+      - es:word:bachillerato
+      - es:word:cursar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lamentar
+              match: to regret
+              item: es:word:lamentar
+            - term: defraudar
+              match: to disappoint
+              item: es:word:defraudar
+            - term: temor
+              match: fear
+              item: es:word:temor
+            - term: olvido
+              match: oblivion
+              item: es:word:olvido
+            - term: perdido
+              match: lost
+              item: es:word:perdido
+  - key: es-en:b2:job-hunting:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:entrevistador
+      - es:word:asalariado
+      - es:word:empleador
+      - es:word:despido
+      - es:word:jubilación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pérdida
+              match: loss
+              item: es:word:pérdida
+            - term: fallo
+              match: mistake
+              item: es:word:fallo
+            - term: tentación
+              match: temptation
+              item: es:word:tentación
+            - term: confundir
+              match: to confuse
+              item: es:word:confundir
+            - term: confuso
+              match: confusing
+              item: es:word:confuso
+  - key: es-en:b2:job-hunting:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:remunerar
+      - es:word:remuneración
+      - es:word:salarial
+      - es:word:prestación
+      - es:word:huelga
+      - es:word:ascender
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: confusión
+              match: confusion
+              item: es:word:confusión
+            - term: malentender
+              match: to misunderstand
+              item: es:word:malentender
+            - term: cruel
+              match: cruel
+              item: es:word:cruel
+            - term: traicionar
+              match: to betray
+              item: es:word:traicionar
+            - term: romance
+              match: romance
+              item: es:word:romance
+  - key: es-en:b2:job-hunting:de-haber
+    type: grammar
+    title: 'De haberlo sabido: "if" without si'
+    status: published
+    items:
+      - es:grammar:de-haber
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Had I known, I would not have signed.”?
+          options:
+            - text: De lo haber sabido, no habría firmado.
+            - text: De he sabido, no habría firmado.
+            - text: De haberlo sabido, no habría firmado.
+            - text: De habiéndolo sabido, no habría firmado.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If that is so, we accept.”?
+          options:
+            - text: De ser así, aceptamos.
+            - text: De es así, aceptamos.
+            - text: De siendo así, aceptamos.
+            - text: De que sea así, aceptamos.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Sign today; otherwise, you will lose the vacancy.
+            (polite)”?
+          options:
+            - text: Firme hoy; del contrario, perderá la vacante.
+            - text: Firme hoy; al contrario de, perderá la vacante.
+            - text: Firme hoy; de lo contrario, perderá la vacante.
+            - text: Firme hoy; de contrario lo, perderá la vacante.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Had it not been for you, I would have lost the
+            job. (polite)”?
+          options:
+            - text: De haber no sido por usted, habría perdido el puesto.
+            - text: De no ser sido por usted, habría perdido el puesto.
+            - text: De no haber sido por usted, habría perdido el puesto.
+            - text: De no haber sido por usted, habré perdido el puesto.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “De haberme avisado, te habría esperado.” mean?
+          options:
+            - text: If you had let me know, I would have waited for you.
+            - text: I let you know that I was waiting.
+            - text: You let me know, and I waited for you.
+            - text: If you let me know, I will wait for you.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “De ser necesario, trabajaré los sábados.” mean?
+          options:
+            - text: If necessary, I will work on Saturdays.
+            - text: It was necessary to work on Saturdays.
+            - text: It is not necessary to work on Saturdays.
+            - text: I need to be free on Saturdays.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Con más experiencia, le habrían dado el puesto.” mean?
+          options:
+            - text: They gave him the job because of his experience.
+            - text: The job gave him more experience.
+            - text: If he had had more experience, they would have given him the job.
+            - text: He will get the job when he has more experience.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “De haber nacido en otro país, mi vida ___ distinta.” Which form fits?
+          options:
+            - text: sería
+            - text: es
+            - text: fuera de
+            - text: será
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “De no ___ antes de las dos, cerramos.” Which form fits?
+          options:
+            - text: llegar
+            - text: llegado
+            - text: llegando
+            - text: llegue
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one says the same as “Si lo hubieran contratado, estaría feliz”?
+          options:
+            - text: De contratarlo ayer, está feliz.
+            - text: De haberlo contratado, estaría feliz.
+            - text: Por haberlo contratado, está feliz.
+            - text: Al contratarlo, estuvo feliz.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Had we arrived earlier, we would have met the boss. (use llegar)
+          before: 'De '
+          after: ' llegado antes, habríamos conocido a la jefa.'
+          accept:
+            - text: haber
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Had they asked me, I would have said yes. (use preguntar)
+          before: 'De haberme '
+          after: ', habría dicho que sí.'
+          accept:
+            - text: preguntado
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If that is so, call me. (to a friend)
+          before: 'De '
+          after: ' así, llámame.'
+          accept:
+            - text: ser
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Study; otherwise, you will not pass. (to a friend)
+          before: 'Estudia; de lo '
+          after: ', no aprobarás.'
+          accept:
+            - text: contrario
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Had it not been for the strike, we would have finished. (use ser)
+          before: 'De no haber '
+          after: ' por la huelga, habríamos terminado.'
+          accept:
+            - text: sido
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Had I had money, I would have bought it. (use tener)
+          before: ''
+          after: ' haber tenido dinero, lo habría comprado.'
+          accept:
+            - text: De
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Had I studied more, I would have got the degree. (use obtener el título)
+          answer:
+            text: De haber estudiado más, habría obtenido el título.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: haber
+                base: haber
+                reading: haber
+                item: es:word:haber
+              - surface: estudiado
+                base: estudiar
+                reading: estudiado
+                item: es:word:estudiar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: habría
+                base: haber
+                reading: habría
+                item: es:word:haber
+              - surface: obtenido
+                base: obtener
+                reading: obtenido
+                item: es:word:obtener
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: título
+                base: título
+                reading: título
+                item: es:word:título
+          distractors:
+            - surface: si
+              base: si
+              reading: si
+              item: es:word:si
+            - surface: hubiera
+              base: haber
+              reading: hubiera
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Had it been true, they would have told us. (use ser verdad, decir)
+          answer:
+            text: De haber sido verdad, nos lo habrían dicho.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: haber
+                base: haber
+                reading: haber
+                item: es:word:haber
+              - surface: sido
+                base: ser
+                reading: sido
+                item: es:word:ser
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: habrían
+                base: haber
+                reading: habrían
+                item: es:word:haber
+              - surface: dicho
+                base: decir
+                reading: dicho
+                item: es:word:decir
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: hubo
+              base: haber
+              reading: hubo
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Had we known, we would not have come. (use lo, venir)
+          answer:
+            text: De haberlo sabido, no habríamos venido.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: haberlo
+                base: haber
+                reading: haberlo
+                item: es:word:haber
+              - surface: sabido
+                base: saber
+                reading: sabido
+                item: es:word:saber
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: habríamos
+                base: haber
+                reading: habríamos
+                item: es:word:haber
+              - surface: venido
+                base: venir
+                reading: venido
+                item: es:word:venir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Hurry up; otherwise, we will be late. (to a friend; use darse prisa,
+            llegar tarde)
+          answer:
+            text: Date prisa; de lo contrario, llegaremos tarde.
+            tiles:
+              - surface: date
+                base: dar
+                reading: date
+                item: es:word:dar
+              - surface: prisa
+                base: prisa
+                reading: prisa
+                item: es:word:prisa
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: contrario
+                base: contrario
+                reading: contrario
+                item: es:word:contrario
+              - surface: llegaremos
+                base: llegar
+                reading: llegaremos
+                item: es:word:llegar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Without your advice, I would have accepted. (to a friend; use consejo)
+          answer:
+            text: Sin tu consejo, habría aceptado.
+            tiles:
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: consejo
+                base: consejo
+                reading: consejo
+                item: es:word:consejo
+              - surface: habría
+                base: haber
+                reading: habría
+                item: es:word:haber
+              - surface: aceptado
+                base: aceptar
+                reading: aceptado
+                item: es:word:aceptar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: If possible, I would like to start on Monday. (use de ser posible, me
+            gustaría)
+          answer:
+            text: De ser posible, me gustaría empezar el lunes.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: posible
+                base: posible
+                reading: posible
+                item: es:word:posible
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: empezar
+                base: empezar
+                reading: empezar
+                item: es:word:empezar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: lunes
+                base: lunes
+                reading: lunes
+                item: es:word:lunes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Had they paid me more, I would have stayed. (use quedarse)
+          answer:
+            text: De haberme pagado más, me habría quedado.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: haberme
+                base: haber
+                reading: haberme
+                item: es:word:haber
+              - surface: pagado
+                base: pagar
+                reading: pagado
+                item: es:word:pagar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: habría
+                base: haber
+                reading: habría
+                item: es:word:haber
+              - surface: quedado
+                base: quedar
+                reading: quedado
+                item: es:word:quedar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:b2:job-hunting:words-5
+    type: vocabulary
+    title: Words 5
+    status: published
+    items:
+      - es:word:motivación
+      - es:word:perseverancia
+      - es:word:vocación
+      - es:word:desempeñar
+      - es:word:asesor
+      - es:word:asesorar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ruptura
+              match: breakup
+              item: es:word:ruptura
+            - term: enamoramiento
+              match: falling in love
+              item: es:word:enamoramiento
+            - term: desgraciar
+              match: to ruin
+              item: es:word:desgraciar
+            - term: arrepentir
+              match: to regret
+              item: es:word:arrepentir
+            - term: decepcionar
+              match: to disappoint
+              item: es:word:decepcionar
+  - key: es-en:b2:job-hunting:sequence-of-tenses
+    type: grammar
+    title: 'Le pido que venga, le pedí que viniera: matching the tenses'
+    status: published
+    items:
+      - es:grammar:sequence-of-tenses
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They asked me to come.”?
+          options:
+            - text: Me pidieron que viniera.
+            - text: Me pidieron que vengo.
+            - text: Me pidieron que vendría.
+            - text: Me pidieron que venía yo a.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I would prefer that they paid me more.”?
+          options:
+            - text: Preferiría que me pagan más.
+            - text: Preferiría que me pagaran más.
+            - text: Preferiría que me pagarían más.
+            - text: Preferiría que me pagarán más.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm glad they have promoted you. (to a friend; use
+            ascender)”?
+          options:
+            - text: Me alegra que te hayan ascendido.
+            - text: Me alegra que te han ascendido.
+            - text: Me alegra que te hayan ascender.
+            - text: Me alegra que te habrán ascendido.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The company required that you have the diploma.
+            (to a friend; use exigir)”?
+          options:
+            - text: La empresa exigía que tendrás el bachillerato.
+            - text: La empresa exigía que tienes el bachillerato.
+            - text: La empresa exigía que tuvieras el bachillerato.
+            - text: La empresa exigía que tendrías el bachillerato.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Le molestó que no la hubieran entrevistado.” mean?
+          options:
+            - text: It annoys her that they do not interview her.
+            - text: It annoyed her that they had not interviewed her.
+            - text: She was annoyed during the interview.
+            - text: They were annoyed because she did not come.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Han pedido que lleguemos antes.” mean?
+          options:
+            - text: They asked if we had arrived earlier.
+            - text: They have asked us to arrive earlier.
+            - text: They have arrived earlier than us.
+            - text: They said that we would arrive earlier.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Nadie creía que lo lograra.” mean?
+          options:
+            - text: Nobody believes that she has managed it.
+            - text: She managed it, and nobody knew.
+            - text: Nobody believed that she would manage it.
+            - text: Nobody wanted her to manage it.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Será mejor que ___ el currículo hoy.” (you, a friend) Which form fits?
+          options:
+            - text: enviaras
+            - text: envías
+            - text: envíes
+            - text: enviarías
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Fue una pena que no te ___.” (they had not chosen you) Which one fits?
+          options:
+            - text: hayan eligen
+            - text: eligen
+            - text: habrían elegido que
+            - text: hubieran elegido
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Me gustaría que mi hija ___ enfermera.” Which form fits?
+          options:
+            - text: sea que
+            - text: fuera
+            - text: será
+            - text: es
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I told him to bring the documents. (use traer)
+          before: 'Le dije que '
+          after: ' los documentos.'
+          accept:
+            - text: trajera
+            - text: trajese
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will tell him to bring the documents. (use traer)
+          before: 'Le diré que '
+          after: ' los documentos.'
+          accept:
+            - text: traiga
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They were looking for somebody who spoke Chinese. (use hablar)
+          before: 'Buscaban a alguien que '
+          after: ' chino.'
+          accept:
+            - text: hablara
+            - text: hablase
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am surprised that you have resigned. (to a friend; use haber)
+          before: 'Me sorprende que '
+          after: ' renunciado.'
+          accept:
+            - text: hayas
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It was necessary for us to work on Sundays. (use trabajar)
+          before: 'Era necesario que '
+          after: ' los domingos.'
+          accept:
+            - text: trabajáramos
+            - text: trabajásemos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I was afraid that they had already chosen somebody. (use haber)
+          before: 'Temía que ya '
+          after: ' elegido a alguien.'
+          accept:
+            - text: hubieran
+            - text: hubiesen
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They wanted me to start that same day. (use ese mismo día)
+          answer:
+            text: Querían que empezara ese mismo día.
+            tiles:
+              - surface: querían
+                base: querer
+                reading: querían
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: empezara
+                base: empezar
+                reading: empezara
+                item: es:word:empezar
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: mismo
+                base: mismo
+                reading: mismo
+                item: es:word:mismo
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+          distractors:
+            - surface: empiece
+              base: empezar
+              reading: empiece
+              item: es:word:empezar
+            - surface: empezaría
+              base: empezar
+              reading: empezaría
+              item: es:word:empezar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will ask them to pay me in cash. (use pedir, en efectivo)
+          answer:
+            text: Les pediré que me paguen en efectivo.
+            tiles:
+              - surface: les
+                base: le
+                reading: les
+                item: es:word:le
+              - surface: pediré
+                base: pedir
+                reading: pediré
+                item: es:word:pedir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: paguen
+                base: pagar
+                reading: paguen
+                item: es:word:pagar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: efectivo
+                base: efectivo
+                reading: efectivo
+                item: es:word:efectivo
+          distractors:
+            - surface: pagaran
+              base: pagar
+              reading: pagaran
+              item: es:word:pagar
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I did not think that you had finished. (to a friend; use creer)
+          answer:
+            text: No creía que hubieras terminado.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: creía
+                base: creer
+                reading: creía
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hubieras
+                base: haber
+                reading: hubieras
+                item: es:word:haber
+              - surface: terminado
+                base: terminar
+                reading: terminado
+                item: es:word:terminar
+          distractors:
+            - surface: hayas
+              base: haber
+              reading: hayas
+              item: es:word:haber
+            - surface: pensar
+              base: pensar
+              reading: pensar
+              item: es:word:pensar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I was glad that they had called you. (to a friend; use alegrarse, haber)
+          answer:
+            text: Me alegré de que te hubieran llamado.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: alegré
+                base: alegrar
+                reading: alegré
+                item: es:word:alegrar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: hubieran
+                base: haber
+                reading: hubieran
+                item: es:word:haber
+              - surface: llamado
+                base: llamar
+                reading: llamado
+                item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She asked me not to say anything. (use pedir, decir)
+          answer:
+            text: Me pidió que no dijera nada.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: pidió
+                base: pedir
+                reading: pidió
+                item: es:word:pedir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dijera
+                base: decir
+                reading: dijera
+                item: es:word:decir
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They want us to work more.
+          answer:
+            text: Quieren que trabajemos más.
+            tiles:
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: trabajemos
+                base: trabajar
+                reading: trabajemos
+                item: es:word:trabajar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I would like you to see it. (to a friend; use me gustaría, lo)
+          answer:
+            text: Me gustaría que lo vieras.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: vieras
+                base: ver
+                reading: vieras
+                item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b2:job-hunting:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:job-hunting:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The person who asks for a job is the…”?
+          options:
+            - text: empleador
+            - text: asesor
+            - text: aspirante
+            - text: entrevistador
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “De haber obtenido la titulación, le habrían dado el ascenso.”
+            mean?
+          options:
+            - text: She got the degree and the promotion.
+            - text: They promoted her, although she had no degree.
+            - text: If she had got the degree, they would have given her the promotion.
+            - text: They will promote her when she gets the degree.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A job that is free is a…
+          options:
+            - text: huelga
+            - text: vocación
+            - text: prestación
+            - text: vacante
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: When you stop working because of your age, it is the…
+          options:
+            - text: despido
+            - text: graduación
+            - text: aptitud
+            - text: jubilación
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They asked me to send my CV. (use enviar)
+          before: 'Me pidieron que '
+          after: ' mi currículo.'
+          accept:
+            - text: enviara
+            - text: enviase
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She has a vocation to teach. (use vocación)
+          before: 'Tiene '
+          after: ' de maestra.'
+          accept:
+            - text: vocación
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The workers are on strike.
+          before: 'Los trabajadores están en '
+          after: .
+          accept:
+            - text: huelga
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I would like them to promote me. (use ascender)
+          answer:
+            text: Me gustaría que me ascendieran.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: ascendieran
+                base: ascender
+                reading: ascendieran
+                item: es:word:ascender
+          distractors:
+            - surface: asciendan
+              base: ascender
+              reading: asciendan
+              item: es:word:ascender
+            - surface: ascenso
+              base: ascenso
+              reading: ascenso
+              item: es:word:ascenso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She held the post for ten years. (use desempeñar el cargo)
+          answer:
+            text: Desempeñó el cargo durante diez años.
+            tiles:
+              - surface: desempeñó
+                base: desempeñar
+                reading: desempeñó
+                item: es:word:desempeñar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cargo
+                base: cargo
+                reading: cargo
+                item: es:word:cargo
+              - surface: durante
+                base: durante
+                reading: durante
+                item: es:word:durante
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: amasar
+              match: to knead
+              item: es:word:amasar
+            - term: cazuela
+              match: casserole
+              item: es:word:cazuela
+            - term: alcachofa
+              match: artichoke
+              item: es:word:alcachofa
+            - term: alubia
+              match: bean
+              item: es:word:alubia
+            - term: espárrago
+              match: asparagus
+              item: es:word:espárrago
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: garbanzo
+              match: chickpea
+              item: es:word:garbanzo
+            - term: espeso
+              match: thick
+              item: es:word:espeso
+            - term: rodaja
+              match: slice
+              item: es:word:rodaja
+            - term: set
+              match: set
+              item: es:word:set
+            - term: envasar
+              match: to pack
+              item: es:word:envasar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ahumar
+              match: to smoke
+              item: es:word:ahumar
+            - term: ración
+              match: portion
+              item: es:word:ración
+            - term: chupar
+              match: to suck
+              item: es:word:chupar
+            - term: asco
+              match: disgust
+              item: es:word:asco
+            - term: diagnosticar
+              match: to diagnose
+              item: es:word:diagnosticar

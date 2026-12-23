@@ -1,0 +1,1328 @@
+# B2 unit 207. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:politics-b2
+section: es-en:b2-3
+title: Power
+status: published
+lessons:
+  - key: es-en:b2:politics-b2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:gobernante
+      - es:word:ideología
+      - es:word:aristocracia
+      - es:word:liberal
+      - es:word:sindical
+      - es:word:radical
+      - es:word:presidir
+      - es:word:presidencia
+      - es:word:restricción
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: egoísta
+              match: selfish
+              item: es:word:egoísta
+            - term: antipático
+              match: unfriendly
+              item: es:word:antipático
+            - term: maleducado
+              match: rude
+              item: es:word:maleducado
+            - term: caradura
+              match: cheeky person
+              item: es:word:caradura
+            - term: cursi
+              match: corny
+              item: es:word:cursi
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tacto
+              match: touch
+              item: es:word:tacto
+            - term: bondad
+              match: goodness
+              item: es:word:bondad
+            - term: mero
+              match: mere
+              item: es:word:mero
+            - term: reafirmar
+              match: to reaffirm
+              item: es:word:reafirmar
+            - term: egoísta
+              match: selfish
+              item: es:word:egoísta
+  - key: es-en:b2:politics-b2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:constatar
+      - es:word:consolidar
+      - es:word:implantar
+      - es:word:implantación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vulgar
+              match: vulgar
+              item: es:word:vulgar
+            - term: fingir
+              match: to pretend
+              item: es:word:fingir
+            - term: guiño
+              match: wink
+              item: es:word:guiño
+            - term: indiscreto
+              match: indiscreet
+              item: es:word:indiscreto
+            - term: confesión
+              match: confession
+              item: es:word:confesión
+  - key: es-en:b2:politics-b2:impersonal-se-review
+    type: grammar
+    title: 'Se vende, se castigó a los culpables: every use of se'
+    status: published
+    items:
+      - es:grammar:impersonal-se-review
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Two laws were passed.”?
+          options:
+            - text: Se aprobó dos leyes.
+            - text: Se aprobaron a dos leyes.
+            - text: Aprobaron se dos leyes.
+            - text: Se aprobaron dos leyes.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The two ministers were arrested. (use detener)”?
+          options:
+            - text: Se detuvieron a los dos ministros.
+            - text: Se detuvo los dos ministros.
+            - text: Se detuvo a los dos ministros.
+            - text: Se detuvo de los dos ministros.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You get used to everything. (people in general)”?
+          options:
+            - text: Se se acostumbra a todo.
+            - text: Uno se acostumbra a todo.
+            - text: Uno acostumbra se a todo.
+            - text: Se acostumbra uno todo.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We forgot to vote. (use olvidarse)”?
+          options:
+            - text: Se nos olvidó votar.
+            - text: Nos se olvidó votar.
+            - text: Se nos olvidamos votar.
+            - text: Se olvidó nosotros votar.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se busca a los culpables.” mean?
+          options:
+            - text: The guilty ones are looking for each other.
+            - text: The guilty ones have been found.
+            - text: She is looking for a guilty man.
+            - text: They are looking for the guilty ones.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se dice que el presidente va a perder.” mean?
+          options:
+            - text: It is said that the president will lose.
+            - text: The president says that he will lose.
+            - text: The president told himself to lose.
+            - text: Nobody says that the president will lose.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se lo explicaron a la prensa.” mean?
+          options:
+            - text: The press explained it to them.
+            - text: They explained it to the press.
+            - text: It was explained by the press.
+            - text: The press explained itself.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “En esta oficina se ___ tres idiomas.” Which form fits?
+          options:
+            - text: hablan
+            - text: habla a
+            - text: hablar
+            - text: hablando
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Se ___ a muchos inmigrantes.” (they helped them) Which form fits?
+          options:
+            - text: ayudaron
+            - text: ayudó
+            - text: ayudados
+            - text: ayudar
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Se le ___ las llaves.” (she lost them) Which form fits?
+          options:
+            - text: perdieron
+            - text: perdió
+            - text: perdimos
+            - text: perdían a
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Apartments for rent. (a sign; use alquilar)
+          before: 'Se '
+          after: ' apartamentos.'
+          accept:
+            - text: alquilan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: People eat late here. (use comer)
+          before: 'Aquí se '
+          after: ' tarde.'
+          accept:
+            - text: come
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The new ministers were elected yesterday. (use elegir)
+          before: 'Ayer se '
+          after: ' a los nuevos ministros.'
+          accept:
+            - text: eligió
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The two leaders hate each other.
+          before: 'Los dos líderes '
+          after: ' odian.'
+          accept:
+            - text: se
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I dropped the documents. (use caer)
+          before: 'Se '
+          after: ' cayeron los documentos.'
+          accept:
+            - text: me
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Give it to him. (the letter; to a friend)
+          before: ''
+          after: .
+          accept:
+            - text: Dásela
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The witnesses were not believed. (use creer, los testigos)
+          answer:
+            text: No se creyó a los testigos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: creyó
+                base: creer
+                reading: creyó
+                item: es:word:creer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: testigos
+                base: testigo
+                reading: testigos
+                item: es:word:testigo
+          distractors:
+            - surface: creyeron
+              base: creer
+              reading: creyeron
+              item: es:word:creer
+            - surface: ellos
+              base: ellos
+              reading: ellos
+              item: es:word:ellos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Mistakes were made. (use cometer)
+          answer:
+            text: Se cometieron errores.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: cometieron
+                base: cometer
+                reading: cometieron
+                item: es:word:cometer
+              - surface: errores
+                base: error
+                reading: errores
+                item: es:word:error
+          distractors:
+            - surface: cometió
+              base: cometer
+              reading: cometió
+              item: es:word:cometer
+            - surface: hacían
+              base: hacer
+              reading: hacían
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: People live well in this city. (use vivir)
+          answer:
+            text: En esta ciudad se vive bien.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The victims were helped. (use ayudar)
+          answer:
+            text: Se ayudó a las víctimas.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: ayudó
+                base: ayudar
+                reading: ayudó
+                item: es:word:ayudar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: víctimas
+                base: víctima
+                reading: víctimas
+                item: es:word:víctima
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She did not give it to them. (the money)
+          answer:
+            text: No se lo dio.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: A new law is needed. (use necesitar)
+          answer:
+            text: Se necesita una nueva ley.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: necesita
+                base: necesitar
+                reading: necesita
+                item: es:word:necesitar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+              - surface: ley
+                base: ley
+                reading: ley
+                item: es:word:ley
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The computer broke on us. (use romperse)
+          answer:
+            text: Se nos rompió la computadora.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: rompió
+                base: romper
+                reading: rompió
+                item: es:word:romper
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: computadora
+                base: computadora
+                reading: computadora
+                item: es:word:computadora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:b2:politics-b2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:intervención
+      - es:word:revelar
+      - es:word:revelación
+      - es:word:cesar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: juzgar
+              match: to judge
+              item: es:word:juzgar
+            - term: humilde
+              match: humble
+              item: es:word:humilde
+            - term: gentil
+              match: kind
+              item: es:word:gentil
+            - term: seriedad
+              match: seriousness
+              item: es:word:seriedad
+            - term: timidez
+              match: shyness
+              item: es:word:timidez
+  - key: es-en:b2:politics-b2:concession-si-bien
+    type: grammar
+    title: 'Si bien, por mucho que, aun a riesgo de: although and no matter'
+    status: published
+    items:
+      - es:grammar:concession-si-bien
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Although the reform is necessary, it comes late.
+            (formal)”?
+          options:
+            - text: Bien si la reforma es necesaria, llega tarde.
+            - text: Si bien que la reforma es necesaria, llega tarde.
+            - text: Si bien la reforma ser necesaria, llega tarde.
+            - text: Si bien la reforma es necesaria, llega tarde.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “However much they protest, nothing will change.”?
+          options:
+            - text: Por mucho protesten, no cambiará nada.
+            - text: Para mucho que protesten, no cambiará nada.
+            - text: Por mucho que protesten, no cambiará nada.
+            - text: Por mucho que protestar, no cambiará nada.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “whatever happens”?
+          options:
+            - text: pasa que lo pasa
+            - text: pase que pase lo
+            - text: lo que pase pase
+            - text: pase lo que pase
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “However powerful he is, he'll have to answer.”?
+          options:
+            - text: Por muy poderoso que ser, tendrá que contestar.
+            - text: Por muy poderoso sea, tendrá que contestar.
+            - text: Por muy poderoso que sea, tendrá que contestar.
+            - text: Muy por poderoso que sea, tendrá que contestar.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Perdió, y eso que tenía más dinero.” mean?
+          options:
+            - text: He lost, even though he had more money.
+            - text: He lost because he had more money.
+            - text: He lost the money that he had.
+            - text: He lost it, and that was more money.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Digan lo que digan, no pienso callarme.” mean?
+          options:
+            - text: They say that I will not be quiet.
+            - text: I do not think that they will be quiet.
+            - text: Tell them what you want, but be quiet.
+            - text: Whatever they say, I am not going to be quiet.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Por muchas promesas que hagan, nadie les cree.” mean?
+          options:
+            - text: They make promises because nobody believes them.
+            - text: They make many promises to those who believe them.
+            - text: Nobody believes that they make promises.
+            - text: However many promises they make, nobody believes them.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Vayas ___ vayas, te encontraré.” Which word fits?
+          options:
+            - text: donde
+            - text: que
+            - text: como que
+            - text: quien
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Por más que lo ___, no lo entendí.” (I read it many times) Which form
+            fits?
+          options:
+            - text: leer
+            - text: leído
+            - text: leeré
+            - text: leí
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Por ___ horas que trabaje, no termino.” Which word fits?
+          options:
+            - text: muchas
+            - text: mucho
+            - text: muy
+            - text: mucha
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whoever it is, do not open. (to a friend; use ser)
+          before: ''
+          after: ' quien sea, no abras.'
+          accept:
+            - text: Sea
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: However expensive it is, I will buy it. (use caro)
+          before: 'Por muy '
+          after: ' que sea, lo compraré.'
+          accept:
+            - text: caro
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: However hard you try, you will not convince him. (to a friend; use
+            intentar)
+          before: 'Por más que lo '
+          after: ', no lo convencerás.'
+          accept:
+            - text: intentes
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He is tired, even though he has slept ten hours. (use eso)
+          before: 'Está cansado, y '
+          after: ' que ha dormido diez horas.'
+          accept:
+            - text: eso
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Although it is true, few people know it. (formal; use bien)
+          before: 'Si '
+          after: ' es cierto, pocos lo saben.'
+          accept:
+            - text: bien
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whatever you do, do not tell him. (to a friend; use hacer)
+          before: 'Hagas lo que '
+          after: ', no se lo digas.'
+          accept:
+            - text: hagas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: However much I look for it, I cannot find it. (use por mucho, buscar)
+          answer:
+            text: Por mucho que lo busco, no lo encuentro.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: busco
+                base: buscar
+                reading: busco
+                item: es:word:buscar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: encuentro
+                base: encontrar
+                reading: encuentro
+                item: es:word:encontrar
+          distractors:
+            - surface: buscar
+              base: buscar
+              reading: buscar
+              item: es:word:buscar
+            - surface: encontrar
+              base: encontrar
+              reading: encontrar
+              item: es:word:encontrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: However strange it seems, it is true. (use raro, parecer, verdad)
+          answer:
+            text: Por muy raro que parezca, es verdad.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: raro
+                base: raro
+                reading: raro
+                item: es:word:raro
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: parezca
+                base: parecer
+                reading: parezca
+                item: es:word:parecer
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          distractors:
+            - surface: parece
+              base: parecer
+              reading: parece
+              item: es:word:parecer
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whatever happens, I will be with you. (to a friend; use pasar)
+          answer:
+            text: Pase lo que pase, estaré contigo.
+            tiles:
+              - surface: pase
+                base: pasar
+                reading: pase
+                item: es:word:pasar
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: pase
+                base: pasar
+                reading: pase
+                item: es:word:pasar
+              - surface: estaré
+                base: estar
+                reading: estaré
+                item: es:word:estar
+              - surface: contigo
+                base: contigo
+                reading: contigo
+                item: es:word:contigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: However clever he is, he makes mistakes. (use listo, equivocarse)
+          answer:
+            text: Por muy listo que sea, se equivoca.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: listo
+                base: listo
+                reading: listo
+                item: es:word:listo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: equivoca
+                base: equivocar
+                reading: equivoca
+                item: es:word:equivocar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She did not win, even though she was the best. (use y eso que)
+          answer:
+            text: No ganó, y eso que era la mejor.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: ganó
+                base: ganar
+                reading: ganó
+                item: es:word:ganar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: eso
+                base: eso
+                reading: eso
+                item: es:word:eso
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: However much you cry, I will not buy it for you. (to a friend; use por
+            mucho, llorar)
+          answer:
+            text: Por mucho que llores, no te lo compraré.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: llores
+                base: llorar
+                reading: llores
+                item: es:word:llorar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: compraré
+                base: comprar
+                reading: compraré
+                item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Although the plan is good, it is very expensive. (formal; use si bien)
+          answer:
+            text: Si bien el plan es bueno, es muy caro.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: plan
+                base: plan
+                reading: plan
+                item: es:word:plan
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: bueno
+                base: bueno
+                reading: bueno
+                item: es:word:bueno
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: caro
+                base: caro
+                reading: caro
+                item: es:word:caro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: es-en:b2:politics-b2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:politics-b2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The people who come to live in a new country
+            are…”?
+          options:
+            - text: mandatarios
+            - text: inmigrantes
+            - text: burgueses
+            - text: anarquistas
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Se detuvo a los dos ministros.” mean?
+          options:
+            - text: The two ministers stopped.
+            - text: The two ministers arrested him.
+            - text: The two ministers were arrested.
+            - text: The ministers arrested each other.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A country with a king is a…
+          options:
+            - text: federación
+            - text: república
+            - text: monarquía
+            - text: comisión
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Pase lo que ___, votaré.” Which form fits?
+          options:
+            - text: pasa
+            - text: pasará
+            - text: pase
+            - text: pasar
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: However much they protest, the government will not change. (use
+            protestar)
+          before: 'Por mucho que '
+          after: ', el gobierno no cambiará.'
+          accept:
+            - text: protesten
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Two reforms were approved. (use aprobar)
+          before: 'Se '
+          after: ' dos reformas.'
+          accept:
+            - text: aprobaron
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The workers were not listened to. (use escuchar, preterite)
+          before: 'No se '
+          after: ' a los trabajadores.'
+          accept:
+            - text: escuchó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They say that there will be elections. (use decir, haber)
+          answer:
+            text: Se dice que habrá elecciones.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: elecciones
+                base: elección
+                reading: elecciones
+                item: es:word:elección
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: hayan
+              base: haber
+              reading: hayan
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The army defends the city. (use el ejército, defender)
+          answer:
+            text: El ejército defiende la ciudad.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ejército
+                base: ejército
+                reading: ejército
+                item: es:word:ejército
+              - surface: defiende
+                base: defender
+                reading: defiende
+                item: es:word:defender
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: feminista
+              match: feminist
+              item: es:word:feminista
+            - term: sexual
+              match: sexual
+              item: es:word:sexual
+            - term: minoría
+              match: minority
+              item: es:word:minoría
+            - term: gitano
+              match: Romani
+              item: es:word:gitano
+            - term: migratorio
+              match: migratory
+              item: es:word:migratorio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: minoritario
+              match: minority
+              item: es:word:minoritario
+            - term: expatriado
+              match: expat
+              item: es:word:expatriado
+            - term: humanitario
+              match: humanitarian
+              item: es:word:humanitario
+            - term: supervivencia
+              match: survival
+              item: es:word:supervivencia
+            - term: subtropical
+              match: subtropical
+              item: es:word:subtropical
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: excluyente
+              match: exclusive
+              item: es:word:excluyente
+            - term: indiferente
+              match: indifferent
+              item: es:word:indiferente
+            - term: dificultar
+              match: to make difficult
+              item: es:word:dificultar
+            - term: perjudicar
+              match: to harm
+              item: es:word:perjudicar
+            - term: perjudicial
+              match: harmful
+              item: es:word:perjudicial
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: penalizar
+              match: to penalize
+              item: es:word:penalizar
+            - term: intimidar
+              match: to intimidate
+              item: es:word:intimidar
+            - term: agresión
+              match: aggression
+              item: es:word:agresión
+            - term: agresivo
+              match: aggressive
+              item: es:word:agresivo
+            - term: coartar
+              match: to limit
+              item: es:word:coartar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ética
+              match: ethics
+              item: es:word:ética
+            - term: ético
+              match: ethical
+              item: es:word:ético
+            - term: asentar
+              match: to settle
+              item: es:word:asentar
+            - term: cooperante
+              match: aid worker
+              item: es:word:cooperante
+            - term: donación
+              match: donation
+              item: es:word:donación
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: responsabilizar
+              match: to hold responsible
+              item: es:word:responsabilizar
+            - term: totalidad
+              match: whole
+              item: es:word:totalidad
+            - term: conformar
+              match: to form
+              item: es:word:conformar
+            - term: audiencia
+              match: audience
+              item: es:word:audiencia
+            - term: alcaldía
+              match: mayor's office
+              item: es:word:alcaldía

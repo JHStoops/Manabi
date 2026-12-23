@@ -1,0 +1,1325 @@
+# B2 unit 199. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:connected
+section: es-en:b2-2
+title: Connected
+status: published
+lessons:
+  - key: es-en:b2:connected:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:blog
+      - es:word:servidor
+      - es:word:configurar
+      - es:word:adjuntar
+      - es:word:adjunto
+      - es:word:descargar
+      - es:word:saturar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: promocionar
+              match: to promote
+              item: es:word:promocionar
+            - term: propaganda
+              match: advertising
+              item: es:word:propaganda
+            - term: reclamo
+              match: complaint
+              item: es:word:reclamo
+            - term: ranking
+              match: ranking
+              item: es:word:ranking
+            - term: reputación
+              match: reputation
+              item: es:word:reputación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aparte
+              match: apart
+              item: es:word:aparte
+            - term: promocionar
+              match: to promote
+              item: es:word:promocionar
+            - term: propaganda
+              match: advertising
+              item: es:word:propaganda
+            - term: reclamo
+              match: complaint
+              item: es:word:reclamo
+            - term: ranking
+              match: ranking
+              item: es:word:ranking
+  - key: es-en:b2:connected:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:recargar
+      - es:word:editar
+      - es:word:audio
+      - es:word:interactivo
+      - es:word:interactuar
+      - es:word:electromagnético
+      - es:word:potencial
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: clientela
+              match: clientele
+              item: es:word:clientela
+            - term: proveedor
+              match: supplier
+              item: es:word:proveedor
+            - term: sucursal
+              match: branch
+              item: es:word:sucursal
+            - term: céntimo
+              match: cent
+              item: es:word:céntimo
+            - term: importe
+              match: amount
+              item: es:word:importe
+  - key: es-en:b2:connected:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:localización
+      - es:word:radiación
+      - es:word:plantilla
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: saldo
+              match: balance
+              item: es:word:saldo
+            - term: rebajar
+              match: to reduce
+              item: es:word:rebajar
+            - term: cuota
+              match: fee
+              item: es:word:cuota
+            - term: adquisitivo
+              match: purchasing
+              item: es:word:adquisitivo
+            - term: adquisición
+              match: acquisition
+              item: es:word:adquisición
+  - key: es-en:b2:connected:gerund-uses
+    type: grammar
+    title: 'Salió corriendo, siendo así: what the gerund can do'
+    status: published
+    items:
+      - es:grammar:gerund-uses
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She ran out.”?
+          options:
+            - text: Corrió saliendo.
+            - text: Salió corriendo.
+            - text: Salió correr.
+            - text: Salió a corriendo.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I fixed it by turning off the server.”?
+          options:
+            - text: Lo arreglé por apagando el servidor.
+            - text: Lo arreglé apagando el servidor.
+            - text: Lo arreglé apagado el servidor.
+            - text: Lo arreglé de apagar el servidor.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I found her crying.”?
+          options:
+            - text: La encontré llorando.
+            - text: La encontré llorar.
+            - text: La encontré a llorando.
+            - text: La encontré lloraba.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “As it's so late, I won't call.”?
+          options:
+            - text: Ser tan tarde, no llamaré.
+            - text: Siendo tan tarde, no llamaré.
+            - text: Sido tan tarde, no llamaré.
+            - text: Por siendo tan tarde, no llamaré.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Cruzaron el río nadando.” mean?
+          options:
+            - text: They crossed the river to swim.
+            - text: They swam in the river and crossed the road.
+            - text: They swam across the river.
+            - text: They saw the river while swimming.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Habiendo leído las condiciones, no aceptó.” mean?
+          options:
+            - text: He accepted, but he had not read the conditions.
+            - text: He will accept when he has read the conditions.
+            - text: Having read the conditions, he did not accept.
+            - text: He did not read the conditions that he accepted.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se pasa el día editando fotos.” mean?
+          options:
+            - text: She edits photos of the day.
+            - text: She spends all day editing photos.
+            - text: One day she will edit the photos.
+            - text: She has edited the photos in one day.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Me lo dijo ___ de otra cosa.” (while talking) Which form fits?
+          options:
+            - text: hablar
+            - text: hablado
+            - text: al hablando
+            - text: hablando
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ que no era verdad, no lo publicamos.” (as we knew) Which form fits?
+          options:
+            - text: Saber
+            - text: Sabido
+            - text: Sabiendo
+            - text: Por sabiendo
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Los oí ___ en la cocina.” Which form fits?
+          options:
+            - text: discutidos
+            - text: a discutiendo
+            - text: discutiendo
+            - text: discutieron
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He came in singing. (use cantar)
+          before: 'Entró '
+          after: .
+          accept:
+            - text: cantando
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You save a lot by buying online. (use comprar)
+          before: 'Se ahorra mucho '
+          after: ' en línea.'
+          accept:
+            - text: comprando
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I saw them leaving the hotel. (use salir)
+          before: 'Los vi '
+          after: ' del hotel.'
+          accept:
+            - text: saliendo
+            - text: salir
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Having finished the job, they left. (use terminar)
+          before: ''
+          after: ' terminado el trabajo, se fueron.'
+          accept:
+            - text: Habiendo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He fell asleep reading. (use leer)
+          before: 'Se durmió '
+          after: .
+          accept:
+            - text: leyendo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That being so, I agree. (use ser)
+          before: ''
+          after: ' así, estoy de acuerdo.'
+          accept:
+            - text: Siendo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She got the password by asking a colleague. (use conseguir la clave,
+            compañero)
+          answer:
+            text: Consiguió la clave preguntando a un compañero.
+            tiles:
+              - surface: consiguió
+                base: conseguir
+                reading: consiguió
+                item: es:word:conseguir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: clave
+                base: clave
+                reading: clave
+                item: es:word:clave
+              - surface: preguntando
+                base: preguntar
+                reading: preguntando
+                item: es:word:preguntar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: compañero
+                base: compañero
+                reading: compañero
+                item: es:word:compañero
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: preguntado
+              base: preguntar
+              reading: preguntado
+              item: es:word:preguntar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The children went down the stairs running. (use bajar las escaleras)
+          answer:
+            text: Los niños bajaron las escaleras corriendo.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: bajaron
+                base: bajar
+                reading: bajaron
+                item: es:word:bajar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: escaleras
+                base: escalera
+                reading: escaleras
+                item: es:word:escalera
+              - surface: corriendo
+                base: correr
+                reading: corriendo
+                item: es:word:correr
+          distractors:
+            - surface: correr
+              base: correr
+              reading: correr
+              item: es:word:correr
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+            - - 5
+              - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He left walking slowly. (use irse, caminar, despacio)
+          answer:
+            text: Se fue caminando despacio.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fue
+                base: ir
+                reading: fue
+                item: es:word:ir
+              - surface: caminando
+                base: caminar
+                reading: caminando
+                item: es:word:caminar
+              - surface: despacio
+                base: despacio
+                reading: despacio
+                item: es:word:despacio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I spend the day answering messages. (use pasar, contestar)
+          answer:
+            text: Paso el día contestando mensajes.
+            tiles:
+              - surface: paso
+                base: pasar
+                reading: paso
+                item: es:word:pasar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+              - surface: contestando
+                base: contestar
+                reading: contestando
+                item: es:word:contestar
+              - surface: mensajes
+                base: mensaje
+                reading: mensajes
+                item: es:word:mensaje
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'He hurt himself playing football. (use hacerse daño, el fútbol: jugar
+            al)'
+          answer:
+            text: Se hizo daño jugando al fútbol.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: hizo
+                base: hacer
+                reading: hizo
+                item: es:word:hacer
+              - surface: daño
+                base: daño
+                reading: daño
+                item: es:word:daño
+              - surface: jugando
+                base: jugar
+                reading: jugando
+                item: es:word:jugar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: fútbol
+                base: fútbol
+                reading: fútbol
+                item: es:word:fútbol
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: We found him sleeping. (use encontrar)
+          answer:
+            text: Lo encontramos durmiendo.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: encontramos
+                base: encontrar
+                reading: encontramos
+                item: es:word:encontrar
+              - surface: durmiendo
+                base: dormir
+                reading: durmiendo
+                item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Having no money, they walked. (use tener, ir a pie)
+          answer:
+            text: No teniendo dinero, fueron a pie.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: teniendo
+                base: tener
+                reading: teniendo
+                item: es:word:tener
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: fueron
+                base: ir
+                reading: fueron
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: pie
+                base: pie
+                reading: pie
+                item: es:word:pie
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:b2:connected:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:modificar
+      - es:word:modificación
+      - es:word:difusión
+      - es:word:pin
+      - es:word:viñeta
+      - es:word:tebeo
+      - es:word:modernizar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estafar
+              match: to swindle
+              item: es:word:estafar
+            - term: fraude
+              match: fraud
+              item: es:word:fraude
+            - term: reclamación
+              match: complaint
+              item: es:word:reclamación
+            - term: prestigio
+              match: prestige
+              item: es:word:prestigio
+            - term: novedoso
+              match: novel
+              item: es:word:novedoso
+  - key: es-en:b2:connected:gerund-errors
+    type: grammar
+    title: 'Una caja que contiene: where -ing is no gerund'
+    status: published
+    items:
+      - es:grammar:gerund-errors
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “a file containing data”?
+          options:
+            - text: un archivo que contiene datos
+            - text: un archivo conteniendo datos
+            - text: un archivo contener datos
+            - text: un archivo de conteniendo datos
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Downloading music is easy.”?
+          options:
+            - text: Descargando música es fácil.
+            - text: El descargando música es fácil.
+            - text: Descargar música es fácil.
+            - text: Descargada música es fácil.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “without saving”?
+          options:
+            - text: sin guardar
+            - text: sin guardando
+            - text: sin guardado
+            - text: sin que guardar
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “boiling water”?
+          options:
+            - text: agua hirviendo
+            - text: agua que hirviendo
+            - text: agua hervir
+            - text: agua de hirviendo
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Los empleados que trabajan desde casa cobran lo mismo.” mean?
+          options:
+            - text: Employees working from home are paid the same.
+            - text: The employees work from the same house.
+            - text: Employees are paid more for working from home.
+            - text: The employees go home when they are paid.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Odio esperar.” mean?
+          options:
+            - text: I hate waiting.
+            - text: I am waiting for the one I hate.
+            - text: I hope to hate it.
+            - text: Do not wait for me.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Después de editar el audio, lo borré.” mean?
+          options:
+            - text: After editing the audio, I deleted it.
+            - text: I deleted the audio before editing it.
+            - text: I am editing the audio that I deleted.
+            - text: After I deleted the audio, I edited it.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “una carta ___ de su accidente” (telling about) Which one fits?
+          options:
+            - text: hablando
+            - text: que habla
+            - text: hablada
+            - text: hablar
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Se fue sin ___ adiós.” Which form fits?
+          options:
+            - text: diciendo
+            - text: dicho
+            - text: decir
+            - text: dice
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which gerund is right?
+          options:
+            - text: Una caja pesando dos kilos.
+            - text: Viajando es caro.
+            - text: Aprendí viajando.
+            - text: Antes de viajando, llama.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am looking for a person speaking Chinese. (any; use hablar)
+          before: 'Busco una persona que '
+          after: ' chino.'
+          accept:
+            - text: hable
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Smoking is prohibited. (use fumar)
+          before: 'Está prohibido '
+          after: .
+          accept:
+            - text: fumar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Thank you for coming. (use venir)
+          before: 'Gracias por '
+          after: .
+          accept:
+            - text: venir
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They found a bag containing money. (use contener, imperfect)
+          before: 'Encontraron una bolsa que '
+          after: ' dinero.'
+          accept:
+            - text: contenía
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I like swimming. (use nadar)
+          before: 'Me gusta '
+          after: .
+          accept:
+            - text: nadar
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Before downloading it, read this. (to a friend; use descargar)
+          before: 'Antes de '
+          after: ', lee esto.'
+          accept:
+            - text: descargarlo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Writing a blog takes a lot of time. (use llevar)
+          answer:
+            text: Escribir un blog lleva mucho tiempo.
+            tiles:
+              - surface: escribir
+                base: escribir
+                reading: escribir
+                item: es:word:escribir
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: blog
+                base: blog
+                reading: blog
+                item: es:word:blog
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: tiempo
+                base: tiempo
+                reading: tiempo
+                item: es:word:tiempo
+          distractors:
+            - surface: escribiendo
+              base: escribir
+              reading: escribiendo
+              item: es:word:escribir
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The girl wearing the blue dress is my sister. (use llevar)
+          answer:
+            text: La chica que lleva el vestido azul es mi hermana.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: chica
+                base: chico
+                reading: chica
+                item: es:word:chico
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vestido
+                base: vestido
+                reading: vestido
+                item: es:word:vestido
+              - surface: azul
+                base: azul
+                reading: azul
+                item: es:word:azul
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          distractors:
+            - surface: llevando
+              base: llevar
+              reading: llevando
+              item: es:word:llevar
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 8
+              - 9
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They do not let in the students arriving late. (use dejar entrar,
+            llegar)
+          answer:
+            text: No dejan entrar a los estudiantes que llegan tarde.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dejan
+                base: dejar
+                reading: dejan
+                item: es:word:dejar
+              - surface: entrar
+                base: entrar
+                reading: entrar
+                item: es:word:entrar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: estudiantes
+                base: estudiante
+                reading: estudiantes
+                item: es:word:estudiante
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: llegan
+                base: llegar
+                reading: llegan
+                item: es:word:llegar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          distractors:
+            - surface: llegando
+              base: llegar
+              reading: llegando
+              item: es:word:llegar
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am tired of repeating it. (a man; use repetir)
+          answer:
+            text: Estoy cansado de repetirlo.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: cansado
+                base: cansado
+                reading: cansado
+                item: es:word:cansado
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: repetirlo
+                base: repetir
+                reading: repetirlo
+                item: es:word:repetir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Traveling alone can be dangerous. (use poder, peligroso)
+          answer:
+            text: Viajar solo puede ser peligroso.
+            tiles:
+              - surface: viajar
+                base: viajar
+                reading: viajar
+                item: es:word:viajar
+              - surface: solo
+                base: solo
+                reading: solo
+                item: es:word:solo
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: peligroso
+                base: peligroso
+                reading: peligroso
+                item: es:word:peligroso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: He left the house without closing the door. (use salir de casa)
+          answer:
+            text: Salió de casa sin cerrar la puerta.
+            tiles:
+              - surface: salió
+                base: salir
+                reading: salió
+                item: es:word:salir
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: cerrar
+                base: cerrar
+                reading: cerrar
+                item: es:word:cerrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: It is a program that works without an Internet connection. (use
+            programa, funcionar, internet)
+          answer:
+            text: Es un programa que funciona sin internet.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: programa
+                base: programa
+                reading: programa
+                item: es:word:programa
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: funciona
+                base: funcionar
+                reading: funciona
+                item: es:word:funcionar
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: internet
+                base: internet
+                reading: internet
+                item: es:word:internet
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:b2:connected:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:connected:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I sent an email with a photo. I… the photo.”?
+          options:
+            - text: recargué
+            - text: saturé
+            - text: modernicé
+            - text: adjunté
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Modificar la plantilla sin guardar una copia es peligroso.”
+            mean?
+          options:
+            - text: It is not dangerous to change the template.
+            - text: Changing the template without saving a copy is dangerous.
+            - text: The copy that you saved is dangerous.
+            - text: Save a copy of the dangerous template.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: My phone has no battery. I have to… it.
+          options:
+            - text: descargar
+            - text: editar
+            - text: recargar
+            - text: adjuntar
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Stories told in pictures are in a…
+          options:
+            - text: tebeo
+            - text: servidor
+            - text: pin
+            - text: audio
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Click here to download the file. (to a friend; use descargar)
+          before: 'Haz clic aquí para '
+          after: ' el archivo.'
+          accept:
+            - text: descargar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She earns money by writing a blog. (use escribir)
+          before: 'Gana dinero '
+          after: ' un blog.'
+          accept:
+            - text: escribiendo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The server is saturated. (use saturar)
+          before: 'El servidor está '
+          after: .
+          accept:
+            - text: saturado
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have edited the attached audio. (use editar, adjunto)
+          answer:
+            text: He editado el audio adjunto.
+            tiles:
+              - surface: he
+                base: haber
+                reading: he
+                item: es:word:haber
+              - surface: editado
+                base: editar
+                reading: editado
+                item: es:word:editar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: audio
+                base: audio
+                reading: audio
+                item: es:word:audio
+              - surface: adjunto
+                base: adjunto
+                reading: adjunto
+                item: es:word:adjunto
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: edita
+              base: editar
+              reading: edita
+              item: es:word:editar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You can modify the template. (to a friend; use poder, plantilla)
+          answer:
+            text: Puedes modificar la plantilla.
+            tiles:
+              - surface: puedes
+                base: poder
+                reading: puedes
+                item: es:word:poder
+              - surface: modificar
+                base: modificar
+                reading: modificar
+                item: es:word:modificar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: plantilla
+                base: plantilla
+                reading: plantilla
+                item: es:word:plantilla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: telefonear
+              match: to telephone
+              item: es:word:telefonear
+            - term: telefonía
+              match: telephony
+              item: es:word:telefonía
+            - term: contestador
+              match: answering machine
+              item: es:word:contestador
+            - term: auricular
+              match: headphones
+              item: es:word:auricular
+            - term: walkman
+              match: walkman
+              item: es:word:walkman
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: teletrabajo
+              match: remote work
+              item: es:word:teletrabajo
+            - term: movilidad
+              match: mobility
+              item: es:word:movilidad
+            - term: grapa
+              match: staple
+              item: es:word:grapa
+            - term: cartulina
+              match: card
+              item: es:word:cartulina
+            - term: carecer
+              match: to lack
+              item: es:word:carecer
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recurrir
+              match: to resort to
+              item: es:word:recurrir
+            - term: cuadrícula
+              match: grid
+              item: es:word:cuadrícula
+            - term: envío
+              match: shipment
+              item: es:word:envío
+            - term: finalizar
+              match: to finish
+              item: es:word:finalizar
+            - term: disponibilidad
+              match: availability
+              item: es:word:disponibilidad
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: planear
+              match: to plan
+              item: es:word:planear
+            - term: coordinar
+              match: to coordinate
+              item: es:word:coordinar
+            - term: coordinación
+              match: coordination
+              item: es:word:coordinación
+            - term: coordinador
+              match: coordinator
+              item: es:word:coordinador
+            - term: ocupación
+              match: occupation
+              item: es:word:ocupación
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: constar
+              match: to consist of
+              item: es:word:constar
+            - term: empeñar
+              match: to pawn
+              item: es:word:empeñar
+            - term: negociación
+              match: negotiation
+              item: es:word:negociación
+            - term: negociar
+              match: to negotiate
+              item: es:word:negociar
+            - term: pactar
+              match: to agree on
+              item: es:word:pactar

@@ -1,0 +1,882 @@
+# B2 unit 194. Plan: content/es-en/plan/b2.md.
+key: es-en:b2:brands
+section: es-en:b2-2
+title: Brands and customers
+status: published
+lessons:
+  - key: es-en:b2:brands:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:promocionar
+      - es:word:propaganda
+      - es:word:reclamo
+      - es:word:ranking
+      - es:word:reputación
+      - es:word:clientela
+      - es:word:proveedor
+      - es:word:sucursal
+      - es:word:céntimo
+      - es:word:importe
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atmósfera
+              match: atmosphere
+              item: es:word:atmósfera
+            - term: ciclón
+              match: cyclone
+              item: es:word:ciclón
+            - term: nublar
+              match: to cloud
+              item: es:word:nublar
+            - term: anochecer
+              match: nightfall
+              item: es:word:anochecer
+            - term: eclipse
+              match: eclipse
+              item: es:word:eclipse
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: preciso
+              match: precise
+              item: es:word:preciso
+            - term: arder
+              match: to burn
+              item: es:word:arder
+            - term: extinguir
+              match: to put out
+              item: es:word:extinguir
+            - term: extracción
+              match: extraction
+              item: es:word:extracción
+            - term: quemadura
+              match: burn
+              item: es:word:quemadura
+  - key: es-en:b2:brands:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:saldo
+      - es:word:rebajar
+      - es:word:cuota
+      - es:word:adquisitivo
+      - es:word:adquisición
+      - es:word:estafar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: árido
+              match: arid
+              item: es:word:árido
+            - term: ácido
+              match: acid
+              item: es:word:ácido
+            - term: celeste
+              match: light blue
+              item: es:word:celeste
+            - term: desbordar
+              match: to overflow
+              item: es:word:desbordar
+            - term: escasez
+              match: shortage
+              item: es:word:escasez
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: burbuja
+              match: bubble
+              item: es:word:burbuja
+            - term: onda
+              match: wave
+              item: es:word:onda
+            - term: iceberg
+              match: iceberg
+              item: es:word:iceberg
+            - term: atmósfera
+              match: atmosphere
+              item: es:word:atmósfera
+            - term: ciclón
+              match: cyclone
+              item: es:word:ciclón
+  - key: es-en:b2:brands:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:fraude
+      - es:word:reclamación
+      - es:word:prestigio
+      - es:word:novedoso
+      - es:word:aparte
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: temblor
+              match: tremor
+              item: es:word:temblor
+            - term: destrozar
+              match: to destroy
+              item: es:word:destrozar
+            - term: destrucción
+              match: destruction
+              item: es:word:destrucción
+            - term: derribar
+              match: to knock down
+              item: es:word:derribar
+            - term: dañar
+              match: to damage
+              item: es:word:dañar
+  - key: es-en:b2:brands:connectors-adding
+    type: grammar
+    title: 'Además, incluso, asimismo: adding more'
+    status: published
+    items:
+      - es:grammar:connectors-adding
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Besides being cheap, it's pretty.”?
+          options:
+            - text: Además de barato, es bonito.
+            - text: Además barato, es bonito.
+            - text: Además que barato, es bonito.
+            - text: Demás de barato, es bonito.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He arrives late, and on top of that he
+            complains.”?
+          options:
+            - text: Llega tarde y encima de se queja.
+            - text: Llega tarde y arriba se queja.
+            - text: Llega tarde y encima se queja.
+            - text: Llega tarde y asimismo de queja.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even my grandmother bought it.”?
+          options:
+            - text: Hasta de mi abuela lo compró.
+            - text: Hasta mi abuela lo compró.
+            - text: Desde mi abuela lo compró.
+            - text: Ni mi abuela hasta lo compró.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Both the quality and the price are good.”?
+          options:
+            - text: Tanto la calidad y el precio son buenos.
+            - text: Tanto la calidad como el precio son buenos.
+            - text: Tanta la calidad como el precio es bueno.
+            - text: Tan la calidad como el precio son buenos.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No es mala idea; es más, es la mejor que he oído.” mean?
+          options:
+            - text: It is more than an idea; I have heard it.
+            - text: It is not a bad idea, but I have heard better ones.
+            - text: It is a worse idea than the last one.
+            - text: It is not a bad idea. In fact, it is the best that I have heard.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Aparte de caro, es feo.” mean?
+          options:
+            - text: It is expensive, but it is not ugly.
+            - text: Apart from being expensive, it is ugly.
+            - text: The ugly part is expensive.
+            - text: It is expensive because it is ugly.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ni siquiera leyó el contrato.” mean?
+          options:
+            - text: He even read the contract.
+            - text: He never reads contracts.
+            - text: He did not even read the contract.
+            - text: He did not want to read the contract.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one belongs in a formal letter?
+          options:
+            - text: encima
+            - text: asimismo
+            - text: hasta
+            - text: y eso que
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Todos lo criticaron, ___ sus amigos.” (even) Which one fits?
+          options:
+            - text: ni siquiera
+            - text: aparte
+            - text: además de que
+            - text: incluso
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Me cobraron de más y, ___, me gritaron.” Which one fits best?
+          options:
+            - text: asimismo
+            - text: tanto
+            - text: encima
+            - text: es decir
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Besides selling, they repair phones. (use vender)
+          before: 'Además '
+          after: ' vender, reparan teléfonos.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Both the seller and the customer agreed. (use vendedor, cliente)
+          before: ''
+          after: ' el vendedor como el cliente estaban de acuerdo.'
+          accept:
+            - text: Tanto
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Not even the owner knew it. (use siquiera)
+          before: 'Ni '
+          after: ' el dueño lo sabía.'
+          accept:
+            - text: siquiera
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The store is far away. Besides, it is closed.
+          before: 'La tienda está lejos. '
+          after: ', está cerrada.'
+          accept:
+            - text: Además
+            - text: Encima
+            - text: Aparte
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Everybody bought it, even those who had no money.
+          before: 'Lo compraron todos, '
+          after: ' los que no tenían dinero.'
+          accept:
+            - text: incluso
+            - text: hasta
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Apart from the price, I like everything. (use aparte)
+          before: ''
+          after: ' del precio, me gusta todo.'
+          accept:
+            - text: Aparte
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Besides being good, it is cheap. (use ser)
+          answer:
+            text: Además de ser bueno, es barato.
+            tiles:
+              - surface: además
+                base: además
+                reading: además
+                item: es:word:además
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: bueno
+                base: bueno
+                reading: bueno
+                item: es:word:bueno
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: barato
+                base: barato
+                reading: barato
+                item: es:word:barato
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: siendo
+              base: ser
+              reading: siendo
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Both my brother and I work here. (use mi hermano)
+          answer:
+            text: Tanto mi hermano como yo trabajamos aquí.
+            tiles:
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: trabajamos
+                base: trabajar
+                reading: trabajamos
+                item: es:word:trabajar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: y
+              base: y
+              reading: y
+              item: es:word:y
+            - surface: trabajo
+              base: trabajo
+              reading: trabajo
+              item: es:word:trabajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 6
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He did not even thank me. (use ni siquiera, dar las gracias)
+          answer:
+            text: Ni siquiera me dio las gracias.
+            tiles:
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: siquiera
+                base: siquiera
+                reading: siquiera
+                item: es:word:siquiera
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: gracias
+                base: gracia
+                reading: gracias
+                item: es:word:gracia
+          distractors:
+            - surface: no
+              base: no
+              reading: no
+              item: es:word:no
+            - surface: hasta
+              base: hasta
+              reading: hasta
+              item: es:word:hasta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is raining, and on top of that it is cold. (use hacer)
+          answer:
+            text: Llueve y encima hace frío.
+            tiles:
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: encima
+                base: encima
+                reading: encima
+                item: es:word:encima
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even the boss laughed. (use hasta, reírse)
+          answer:
+            text: Hasta el jefe se rio.
+            tiles:
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: rio
+                base: reír
+                reading: rio
+                item: es:word:reír
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: He is not poor. In fact, he is very rich. (use es más, ser)
+          answer:
+            text: No es pobre; es más, es muy rico.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: pobre
+                base: pobre
+                reading: pobre
+                item: es:word:pobre
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: rico
+                base: rico
+                reading: rico
+                item: es:word:rico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: They sell bread and, besides, coffee.
+          answer:
+            text: Venden pan y, además, café.
+            tiles:
+              - surface: venden
+                base: vender
+                reading: venden
+                item: es:word:vender
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: además
+                base: además
+                reading: además
+                item: es:word:además
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+  - key: es-en:b2:brands:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b2:brands:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They tricked me and kept my money. They… me.”?
+          options:
+            - text: estafaron
+            - text: rebajaron
+            - text: promocionaron
+            - text: reclamaron
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Además de rebajar el precio, me regalaron una bolsa.” mean?
+          options:
+            - text: They lowered the price of the bag.
+            - text: They gave me a bag instead of lowering the price.
+            - text: The bag was cheaper than the present.
+            - text: Besides lowering the price, they gave me a bag.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'One hundred of them make one euro: they are…'
+          options:
+            - text: céntimos
+            - text: cuotas
+            - text: importes
+            - text: saldos
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A company that sells you what your store needs is your…
+          options:
+            - text: sucursal
+            - text: proveedor
+            - text: clientela
+            - text: ranking
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They have a branch in every city. (use sucursal)
+          before: 'Tienen una '
+          after: ' en cada ciudad.'
+          accept:
+            - text: sucursal
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Both the brand and the product are new.
+          before: 'Tanto la marca '
+          after: ' el producto son nuevos.'
+          accept:
+            - text: como
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am going to make a complaint. (use reclamación)
+          before: 'Voy a hacer una '
+          after: .
+          accept:
+            - text: reclamación
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The brand has lost its prestige. (use la marca)
+          answer:
+            text: La marca ha perdido su prestigio.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: marca
+                base: marca
+                reading: marca
+                item: es:word:marca
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: perdido
+                base: perder
+                reading: perdido
+                item: es:word:perder
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: prestigio
+                base: prestigio
+                reading: prestigio
+                item: es:word:prestigio
+          distractors:
+            - surface: haya
+              base: haber
+              reading: haya
+              item: es:word:haber
+            - surface: perder
+              base: perder
+              reading: perder
+              item: es:word:perder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a very innovative product. (use novedoso)
+          answer:
+            text: Es un producto muy novedoso.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: producto
+                base: producto
+                reading: producto
+                item: es:word:producto
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: novedoso
+                base: novedoso
+                reading: novedoso
+                item: es:word:novedoso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aspirante
+              match: candidate
+              item: es:word:aspirante
+            - term: currículo
+              match: curriculum
+              item: es:word:currículo
+            - term: vacante
+              match: vacancy
+              item: es:word:vacante
+            - term: idóneo
+              match: suitable
+              item: es:word:idóneo
+            - term: ascenso
+              match: promotion
+              item: es:word:ascenso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apto
+              match: suitable
+              item: es:word:apto
+            - term: aptitud
+              match: aptitude
+              item: es:word:aptitud
+            - term: titulación
+              match: degree
+              item: es:word:titulación
+            - term: graduación
+              match: graduation
+              item: es:word:graduación
+            - term: graduar
+              match: to graduate
+              item: es:word:graduar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bachillerato
+              match: high school diploma
+              item: es:word:bachillerato
+            - term: cursar
+              match: to study
+              item: es:word:cursar
+            - term: entrevistador
+              match: interviewer
+              item: es:word:entrevistador
+            - term: asalariado
+              match: wage earner
+              item: es:word:asalariado
+            - term: empleador
+              match: employer
+              item: es:word:empleador
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: despido
+              match: dismissal
+              item: es:word:despido
+            - term: jubilación
+              match: retirement
+              item: es:word:jubilación
+            - term: remunerar
+              match: to pay
+              item: es:word:remunerar
+            - term: remuneración
+              match: pay
+              item: es:word:remuneración
+            - term: salarial
+              match: salary
+              item: es:word:salarial
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prestación
+              match: benefit
+              item: es:word:prestación
+            - term: huelga
+              match: strike
+              item: es:word:huelga
+            - term: ascender
+              match: to go up
+              item: es:word:ascender
+            - term: motivación
+              match: motivation
+              item: es:word:motivación
+            - term: perseverancia
+              match: perseverance
+              item: es:word:perseverancia
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vocación
+              match: vocation
+              item: es:word:vocación
+            - term: desempeñar
+              match: to carry out
+              item: es:word:desempeñar
+            - term: asesor
+              match: advisor
+              item: es:word:asesor
+            - term: asesorar
+              match: to advise
+              item: es:word:asesorar
+            - term: amasar
+              match: to knead
+              item: es:word:amasar
