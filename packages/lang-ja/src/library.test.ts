@@ -1,4 +1,4 @@
-import { componentInfo, libraryFields, searchKey } from './library';
+import { componentInfo, libraryFields, searchForms, searchKey } from './library';
 
 describe('searchKey', () => {
   it('folds width, case, katakana and reading punctuation', () => {
@@ -6,6 +6,16 @@ describe('searchKey', () => {
     expect(searchKey('スイ')).toBe('すい');
     expect(searchKey('た.べる')).toBe('たべる');
     expect(searchKey('-か')).toBe('か');
+  });
+});
+
+describe('searchForms (FR-263)', () => {
+  it('reads romaji as kana as well', () => {
+    expect(searchForms('Shika')).toEqual(['shika', 'しか']);
+    expect(searchForms('hon')).toEqual(['hon', 'ほん']);
+    expect(searchForms('シカ')).toEqual(['しか']);
+    expect(searchForms('deer')).toEqual(['deer']);
+    expect(searchForms('-')).toEqual([]);
   });
 });
 

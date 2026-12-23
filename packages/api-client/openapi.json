@@ -12946,6 +12946,266 @@
         }
       }
     },
+    "/api/v1/dictionary": {
+      "get": {
+        "summary": "Look up any word in the full dictionary, or list the words of a character",
+        "tags": ["library"],
+        "description": "Give `q` (a word, its reading or an English meaning) or `character`, not both. `words=common` (the default) keeps common words and the course's own words; `all` is the full dictionary. Best matches first, then course words by level, then common words. `item` is the course word an entry stands for, with its level. Cursor paginated.",
+        "parameters": [
+          {
+            "schema": { "type": "string", "maxLength": 512, "pattern": "^[A-Za-z0-9_-]+$" },
+            "in": "query",
+            "name": "cursor",
+            "required": false
+          },
+          {
+            "schema": { "default": 20, "type": "integer", "minimum": 1, "maximum": 100 },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991
+            },
+            "in": "query",
+            "name": "courseId",
+            "required": true
+          },
+          {
+            "schema": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": { "type": "string", "minLength": 1, "maxLength": 2 },
+            "in": "query",
+            "name": "character",
+            "required": false
+          },
+          {
+            "schema": { "default": "common", "type": "string", "enum": ["common", "all"] },
+            "in": "query",
+            "name": "words",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spellings": {
+                            "type": "array",
+                            "items": { "type": "string", "minLength": 1 }
+                          },
+                          "readings": {
+                            "type": "array",
+                            "items": { "type": "string", "minLength": 1 }
+                          },
+                          "senses": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "partsOfSpeech": { "type": "array", "items": { "type": "string" } },
+                                "meanings": {
+                                  "minItems": 1,
+                                  "type": "array",
+                                  "items": { "type": "string", "minLength": 1 }
+                                },
+                                "crude": { "type": "boolean", "enum": [true] }
+                              },
+                              "required": ["partsOfSpeech", "meanings"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "written": { "type": "string", "minLength": 1 },
+                          "reading": { "type": "string", "minLength": 1 },
+                          "common": { "type": "boolean" },
+                          "item": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                              "levelCode": {
+                                "nullable": true,
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                              }
+                            },
+                            "required": ["key", "levelCode"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "spellings",
+                          "readings",
+                          "senses",
+                          "id",
+                          "written",
+                          "reading",
+                          "common",
+                          "item"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nextCursor": {
+                      "nullable": true,
+                      "type": "string",
+                      "maxLength": 512,
+                      "pattern": "^[A-Za-z0-9_-]+$"
+                    }
+                  },
+                  "required": ["items", "nextCursor"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/topics": {
       "get": {
         "summary": "The topics of the caller's enrolled courses, with learned and total words",

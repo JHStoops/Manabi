@@ -16,6 +16,7 @@ export * from './booster';
 export * from './apiError';
 export * from './content';
 export * from './coursePath';
+export * from './dictionary';
 export * from './drill';
 export * from './contentPack';
 export * from './exerciseRegistry';

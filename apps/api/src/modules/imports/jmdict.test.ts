@@ -53,6 +53,7 @@ describeWithDb('importJmdict (FR-226, FR-234, DR-02, DR-09)', () => {
       skippedOwned: [],
       linksAdded: 2,
       unmatched: [{ level: 'N5', written: 'あさって', reading: 'あさって' }],
+      dictionary: { added: 9, updated: 0, removed: 0 },
     });
     expect(await findItemByKey(pool(), 'ja:word:逢う:あう')).toMatchObject({
       type: 'word',

@@ -1,5 +1,6 @@
 import type { LibraryFields } from '@manabi/core';
 import { toHiragana } from './answer';
+import { convertInput } from './convertInput';
 import { itemSchemas } from './itemSchemas';
 
 /**
@@ -8,6 +9,18 @@ import { itemSchemas } from './itemSchemas';
  */
 export const searchKey = (text: string): string =>
   toHiragana(text.normalize('NFKC').toLowerCase()).replace(/[.-]/g, '').trim();
+
+/** FR-263: a dictionary search as typed, and read as romaji (shika is しか, hon is ほん). */
+export function searchForms(text: string): string[] {
+  // The closing apostrophe ends a final n, which live input leaves open for a vowel.
+  const kana = convertInput(`${text.normalize('NFKC').toLowerCase().trim()}'`, 'romaji').replace(
+    /'$/,
+    '',
+  );
+  const forms = [searchKey(text)];
+  if (forms[0] !== '' && !/[a-z']/.test(kana)) forms.push(searchKey(kana));
+  return [...new Set(forms)].filter(Boolean);
+}
 
 const NONE: LibraryFields = { terms: [], strokeCount: null, radical: null };
 

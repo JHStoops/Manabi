@@ -1,7 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { join } from 'node:path';
 import { wordDataSchema } from '@manabi/lang-ja';
-import { parseJmdict } from './jmdict';
+import { parseJmdict, parseJmdictDictionary, type DictionaryImport } from './jmdict';
 
 const JMDICT_FIXTURE = join(__dirname, '../fixtures/jmdict.xml');
 
@@ -108,5 +108,49 @@ describe('parseJmdict (FR-226, DR-02)', () => {
       yield '<JMdict></JMdict>';
     }
     await expect(parseJmdict(xml(), [])).rejects.toThrow(/JMdict created/);
+  });
+});
+
+describe('parseJmdictDictionary (FR-263)', () => {
+  it('stores every entry with its forms, whole meanings, kanji and crude senses marked', async () => {
+    const entries = new Map<string, DictionaryImport>();
+    await parseJmdictDictionary(createReadStream(JMDICT_FIXTURE, 'utf8'), async (batch) => {
+      for (const e of batch) entries.set(e.sourceId, e);
+    });
+
+    expect(entries.size).toBe(9);
+    expect(entries.get('1198180')).toEqual({
+      sourceId: '1198180',
+      written: '会う',
+      reading: 'あう',
+      data: {
+        spellings: ['逢う', '遭う'],
+        readings: [],
+        senses: [
+          { partsOfSpeech: ['v5u', 'vi'], meanings: ['to meet', 'to see'] },
+          { partsOfSpeech: ['v5u', 'vi'], meanings: ['to encounter (e.g. an accident)'] },
+        ],
+      },
+      common: true,
+      crude: false,
+      characters: ['会', '逢', '遭'],
+      forms: ['会う', '逢う', '遭う', 'あう'],
+      meanings: [
+        ...['to meet', 'meet', 'to see', 'see'],
+        ...['to encounter (e.g. an accident)', 'to encounter', 'encounter'],
+      ],
+    });
+    // A search-only spelling (sK) is searched but not shown; a crude meaning is not searched.
+    expect(entries.get('1505390')).toMatchObject({
+      data: { spellings: [], senses: [{ meanings: ['shit'], crude: true }] },
+      common: false,
+      crude: true,
+      forms: ['糞', '屎', 'くそ'],
+      meanings: [],
+    });
+    expect(entries.get('1372600')).toMatchObject({
+      crude: false,
+      meanings: [expect.stringContaining('swimsuit'), 'swimsuit'],
+    });
   });
 });

@@ -247,6 +247,8 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-260 | Keep a unit or section test-out in progress on the server, with every answer checked so far, for one hour after the learner last opened it or answered; reopening it within that time goes on with the exercises not answered yet, after it a new one starts. The first answer saved for an exercise is the one graded on completion | PR-5 | v1.0 |
 | FR-261 | Show, at the top of the side rail, a selector with the active course's language and its flag that lists the learner's enrolled courses and switches the active one; the flag comes from the language plugin. Below 768 px the Learn tab offers the switch | PR-80 | v1.0 |
 | FR-262 | Keep every checked answer of an unfinished lesson, unit challenge or practice session (every session FR-050 keeps) on the server, for 24 hours after the learner last opened it or answered. Reopening it says how far the learner had come and goes on with the exercises not answered yet; teaching cards already passed do not show again, and exercises answered wrong still come back at the end (FR-047). The first answer saved for an exercise is the one graded on completion | PR-1 | v1.0 |
+| FR-263 | Let a learner look up any word of the course's full dictionary (Japanese: every JMdict entry), by its written form, reading (kana or romaji) or English meaning. Best matches come first, then course words by level, then common words. A switch shows common words (the dataset's, and every course word) or all words, and starts on common words. An entry that is a course word shows its level and links to it; the others say they are not on the course's lists. Vulgar and derogatory senses show only when the word itself is searched | PR-32 | v1.0 |
+| FR-264 | List, on a kanji's page, the dictionary words written with it: course words by level, then common words, then the rest, with the switch of FR-263 | PR-30 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -371,9 +373,9 @@ Every PRD requirement maps to at least one requirement here.
 | PR-22 | Grammar reference | FR-092 |
 | PR-23 | Tap-to-define words | FR-093, FR-238, DR-12 |
 | PR-23 | Graded short stories for reading | FR-253 |
-| PR-30, PR-31 | Word entries and kanji links | FR-100 |
+| PR-30, PR-31 | Word entries and kanji links | FR-100, FR-264 |
 | PR-30 | Words in themed sets: study by topic | FR-245 |
-| PR-32 | Vocabulary dictionary | FR-101 |
+| PR-32 | Vocabulary dictionary | FR-101, FR-263 |
 | PR-32 | Personal study lists | FR-250 |
 | PR-40 | Items enter reviews | FR-051, FR-110 |
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |

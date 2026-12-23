@@ -41,7 +41,7 @@ docker compose exec app node dist/cli.js pack import /tmp/content/ja-en
 docker compose exec app node dist/cli.js import tatoeba ja-en /datasets/tatoeba
 ```
 
-Admins can also run or re-run an import from Admin > Imports; its file path is relative to `/datasets` and defaults to where the download script puts the dataset. Run `node dist/cli.js` without arguments for the other import commands. The datasets can be downloaded again at any time, so they need no backup. Outside Docker the same script is `npm run download --workspace @manabi/importers -- <dir>`.
+Admins can also run or re-run an import from Admin > Imports; its file path is relative to `/datasets` and defaults to where the download script puts the dataset. Run `node dist/cli.js` without arguments for the other import commands. The `jmdict` import also fills the dictionary (every JMdict entry, about 230 MB in the database); after an update that adds it, run that import once. The datasets can be downloaded again at any time, so they need no backup. Outside Docker the same script is `npm run download --workspace @manabi/importers -- <dir>`.
 
 ## Nginx Proxy Manager
 
