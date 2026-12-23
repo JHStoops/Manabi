@@ -1,0 +1,1221 @@
+# A1 unit 6. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:my-family
+section: ru-en:a1-1
+title: My family
+status: published
+lessons:
+  - key: ru-en:a1:my-family:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:мой
+      - ru:word:твой
+      - ru:word:наш
+      - ru:word:ваш
+      - ru:word:его
+      - ru:word:её
+      - ru:word:их
+      - ru:word:чей
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама
+            - term: кто
+              match: who
+              item: ru:word:кто
+            - term: там
+              match: there
+              item: ru:word:там
+            - term: как
+              match: how
+              item: ru:word:как
+            - term: так
+              match: so
+              item: ru:word:так
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нос
+              match: nose
+              item: ru:word:нос
+            - term: рука́
+              match: hand
+              item: ru:word:рука
+            - term: река́
+              match: river
+              item: ru:word:река
+            - term: уро́к
+              match: lesson
+              item: ru:word:урок
+            - term: теа́тр
+              match: theater
+              item: ru:word:театр
+  - key: ru-en:a1:my-family:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:отец
+      - ru:word:мать
+      - ru:word:дочь
+      - ru:word:бабушка
+      - ru:word:дедушка
+      - ru:word:дядя
+      - ru:word:тётя
+      - ru:word:родители
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: а
+              match: and
+              item: ru:word:а
+            - term: тот
+              match: that
+              item: ru:word:тот
+            - term: он
+              match: he
+              item: ru:word:он
+            - term: она́
+              match: she
+              item: ru:word:она
+            - term: оно́
+              match: it
+              item: ru:word:оно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: рестора́н
+              match: restaurant
+              item: ru:word:ресторан
+            - term: метро́
+              match: subway
+              item: ru:word:метро
+            - term: ка́рта
+              match: map
+              item: ru:word:карта
+            - term: у́тро
+              match: morning
+              item: ru:word:утро
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама
+  - key: ru-en:a1:my-family:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:внук
+      - ru:word:внучка
+      - ru:word:мальчик
+      - ru:word:девочка
+      - ru:word:ребёнок
+      - ru:word:дети
+      - ru:word:подруга
+      - ru:word:соседка
+      - ru:word:сосед
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нет
+              match: no
+              item: ru:word:нет
+            - term: вот
+              match: here is
+              item: ru:word:вот
+            - term: тут
+              match: here
+              item: ru:word:тут
+            - term: сестра́
+              match: sister
+              item: ru:word:сестра
+            - term: сок
+              match: juice
+              item: ru:word:сок
+  - key: ru-en:a1:my-family:noun-gender
+    type: grammar
+    title: Masculine, feminine, neuter
+    status: published
+    items:
+      - ru:grammar:noun-gender
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which word is feminine?
+          options:
+            - text: дом
+            - text: я́блоко
+            - text: брат
+            - text: кни́га
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word is masculine?
+          options:
+            - text: шко́ла
+            - text: у́тро
+            - text: семья́
+            - text: го́род
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word is neuter?
+          options:
+            - text: ка́рта
+            - text: сок
+            - text: ба́бушка
+            - text: я́блоко
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “де́душка” ends in -а. Which word stands for it?
+          options:
+            - text: она́
+            - text: оно́
+            - text: он
+            - text: они́
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'The book: “Вот ___.” Which word is “it”?'
+          options:
+            - text: он
+            - text: она́
+            - text: оно́
+            - text: они́
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: 'The house: “Вот ___.” Which word is “it”?'
+          options:
+            - text: она́
+            - text: он
+            - text: оно́
+            - text: они́
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which word in -ь is feminine?
+          options:
+            - text: дочь
+            - text: день
+            - text: учи́тель
+            - text: води́тель
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word is not feminine?
+          options:
+            - text: тётя
+            - text: вну́чка
+            - text: дя́дя
+            - text: ба́бушка
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Э́то я́блоко. Оно́ тут.” mean?
+          options:
+            - text: This is an apple. She is here.
+            - text: This apple is not here.
+            - text: These are apples.
+            - text: This is an apple. It is here.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence means “This is the lamp. It is here.”?
+          options:
+            - text: Э́то ла́мпа. Она́ тут.
+            - text: Э́то ла́мпа. Он тут.
+            - text: Э́то ла́мпа. Оно́ тут.
+            - text: Э́то ла́мпа. Они́ тут.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Here is the phone. It is here.
+          before: 'Вот телефо́н. '
+          after: ' тут.'
+          accept:
+            - text: Он
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Here is the car. It is there.
+          before: 'Вот маши́на. '
+          after: ' там.'
+          accept:
+            - text: Она́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is the subway. It is here.
+          before: 'Э́то метро́. '
+          after: ' тут.'
+          accept:
+            - text: Оно́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is my uncle. He is a doctor.
+          before: 'Э́то дя́дя. '
+          after: ' врач.'
+          accept:
+            - text: Он
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This is my daughter. She is a student.
+          before: 'Э́то дочь. '
+          after: ' студе́нтка.'
+          accept:
+            - text: Она́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This is my granddaughter.
+          before: 'Э́то '
+          after: .
+          accept:
+            - text: вну́чка
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is my aunt. She is a doctor.
+          answer:
+            text: Это тётя. Она врач.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: тётя
+                base: тётя
+                reading: тётя
+                item: ru:word:тётя
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: врач
+                base: врач
+                reading: врач
+                item: ru:word:врач
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: дядя
+              base: дядя
+              reading: дя́дя
+              item: ru:word:дядя
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is my grandpa. He is a musician.
+          answer:
+            text: Это дедушка. Он музыкант.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: дедушка
+                base: дедушка
+                reading: де́душка
+                item: ru:word:дедушка
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: музыкант
+                base: музыкант
+                reading: музыка́нт
+                item: ru:word:музыкант
+          distractors:
+            - surface: она
+              base: она
+              reading: она́
+              item: ru:word:она
+            - surface: оно
+              base: оно
+              reading: оно́
+              item: ru:word:оно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The apple? It is there.
+          answer:
+            text: Яблоко? Оно там.
+            tiles:
+              - surface: яблоко
+                base: яблоко
+                reading: я́блоко
+                item: ru:word:яблоко
+              - surface: оно
+                base: оно
+                reading: оно́
+                item: ru:word:оно
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: она
+              base: она
+              reading: она́
+              item: ru:word:она
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The map? It is here.
+          answer:
+            text: Карта? Она тут.
+            tiles:
+              - surface: карта
+                base: карта
+                reading: ка́рта
+                item: ru:word:карта
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+          distractors:
+            - surface: оно
+              base: оно
+              reading: оно́
+              item: ru:word:оно
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: My father is a driver, and my mother is a teacher.
+          answer:
+            text: Отец водитель, а мать учительница.
+            tiles:
+              - surface: отец
+                base: отец
+                reading: оте́ц
+                item: ru:word:отец
+              - surface: водитель
+                base: водитель
+                reading: води́тель
+                item: ru:word:водитель
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: мать
+                base: мать
+                reading: мать
+                item: ru:word:мать
+              - surface: учительница
+                base: учительница
+                reading: учи́тельница
+                item: ru:word:учительница
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: тётя
+              base: тётя
+              reading: тётя
+              item: ru:word:тётя
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandma and grandpa are there.
+          answer:
+            text: Бабушка и дедушка там.
+            tiles:
+              - surface: бабушка
+                base: бабушка
+                reading: ба́бушка
+                item: ru:word:бабушка
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: дедушка
+                base: дедушка
+                reading: де́душка
+                item: ru:word:дедушка
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 1
+              - 0
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 2
+              - 1
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My aunt is a doctor, and my uncle is an actor.
+          answer:
+            text: Тётя врач, а дядя актёр.
+            tiles:
+              - surface: тётя
+                base: тётя
+                reading: тётя
+                item: ru:word:тётя
+              - surface: врач
+                base: врач
+                reading: врач
+                item: ru:word:врач
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: дядя
+                base: дядя
+                reading: дя́дя
+                item: ru:word:дядя
+              - surface: актёр
+                base: актёр
+                reading: актёр
+                item: ru:word:актёр
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a1:my-family:possessives
+    type: grammar
+    title: My, your, our, their
+    status: published
+    items:
+      - ru:grammar:possessives
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my sister.”?
+          options:
+            - text: Э́то мой сестра́.
+            - text: Э́то моя́ сестра́.
+            - text: Э́то моё сестра́.
+            - text: Э́то мои́ сестра́.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “These are our parents.”?
+          options:
+            - text: Э́то наш роди́тели.
+            - text: Э́то на́ша роди́тели.
+            - text: Э́то ва́ши роди́тели.
+            - text: Э́то на́ши роди́тели.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Is this your brother? (to a friend)”?
+          options:
+            - text: Э́то твой брат?
+            - text: Э́то ваш брат?
+            - text: Э́то твоя́ брат?
+            - text: Э́то мой брат?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “His daughter is a doctor.”?
+          options:
+            - text: Её дочь врач.
+            - text: Он дочь врач.
+            - text: Их дочь врач.
+            - text: Его́ дочь врач.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “Whose book is this?”?
+          options:
+            - text: Чей э́то кни́га?
+            - text: Чья э́то кни́га?
+            - text: Кто э́то кни́га?
+            - text: Чьё э́то кни́га?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Их ребёнок там.” mean?
+          options:
+            - text: His child is there.
+            - text: Their child is there.
+            - text: Their children are there.
+            - text: Our child is there.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ва́ша дочь студе́нтка?” mean?
+          options:
+            - text: Is our daughter a student?
+            - text: Your daughter is not a student.
+            - text: Is her daughter a student?
+            - text: Is your daughter a student?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: мой и́мя
+            - text: моё и́мя
+            - text: моя́ и́мя
+            - text: мои́ и́мя
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word never changes?
+          options:
+            - text: её
+            - text: мой
+            - text: наш
+            - text: твой
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A woman talks about her father. What does she say?
+          options:
+            - text: моя́ оте́ц
+            - text: мой оте́ц
+            - text: моё оте́ц
+            - text: мои́ оте́ц
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is my husband.
+          before: 'Э́то '
+          after: ' муж.'
+          accept:
+            - text: мой
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is my family.
+          before: 'Э́то '
+          after: ' семья́.'
+          accept:
+            - text: моя́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: These are my children.
+          before: 'Э́то '
+          after: ' де́ти.'
+          accept:
+            - text: мои́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is our house.
+          before: 'Э́то '
+          after: ' дом.'
+          accept:
+            - text: наш
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Is this your car? (polite)
+          before: 'Э́то '
+          after: ' маши́на?'
+          accept:
+            - text: ва́ша
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Her neighbor is an actor.
+          before: ''
+          after: ' сосе́д актёр.'
+          accept:
+            - text: Её
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Whose apple is this?
+          before: ''
+          after: ' э́то я́блоко?'
+          accept:
+            - text: Чьё
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: my (sister)
+          word: мой
+          accept:
+            - text: моя́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: our (children)
+          word: наш
+          accept:
+            - text: на́ши
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: your, to a friend (apple)
+          word: твой
+          accept:
+            - text: твоё
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is my grandson, and this is my granddaughter.
+          answer:
+            text: Это мой внук, а это моя внучка.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: внук
+                base: внук
+                reading: внук
+                item: ru:word:внук
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: внучка
+                base: внучка
+                reading: вну́чка
+                item: ru:word:внучка
+          distractors:
+            - surface: моё
+              base: мой
+              reading: моё
+              item: ru:word:мой
+            - surface: наш
+              base: наш
+              reading: наш
+              item: ru:word:наш
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Our neighbor is there, his name is Oleg.
+          answer:
+            text: Наш сосед там, его зовут Олег.
+            tiles:
+              - surface: наш
+                base: наш
+                reading: наш
+                item: ru:word:наш
+              - surface: сосед
+                base: сосед
+                reading: сосе́д
+                item: ru:word:сосед
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+              - surface: его
+                base: он
+                reading: его́
+                item: ru:word:он
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+              - surface: Олег
+                base: Олег
+                reading: Оле́г
+          distractors:
+            - surface: она
+              base: она
+              reading: она́
+              item: ru:word:она
+            - surface: моя
+              base: мой
+              reading: моя́
+              item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Is your friend a student too? (a woman, to a friend)
+          answer:
+            text: Твоя подруга тоже студентка?
+            tiles:
+              - surface: твоя
+                base: твой
+                reading: твоя́
+                item: ru:word:твой
+              - surface: подруга
+                base: подруга
+                reading: подру́га
+                item: ru:word:подруга
+              - surface: тоже
+                base: тоже
+                reading: то́же
+                item: ru:word:тоже
+              - surface: студентка
+                base: студентка
+                reading: студе́нтка
+                item: ru:word:студентка
+          distractors:
+            - surface: твой
+              base: твой
+              reading: твой
+              item: ru:word:твой
+            - surface: ваша
+              base: ваш
+              reading: ва́ша
+              item: ru:word:ваш
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Whose child is this?
+          answer:
+            text: Чей это ребёнок?
+            tiles:
+              - surface: чей
+                base: чей
+                reading: чей
+                item: ru:word:чей
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: ребёнок
+                base: ребёнок
+                reading: ребёнок
+                item: ru:word:ребёнок
+          distractors:
+            - surface: чья
+              base: чей
+              reading: чья
+              item: ru:word:чей
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is this your boy, or is this your girl? (polite)
+          answer:
+            text: Это ваш мальчик или ваша девочка?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: ваш
+                base: ваш
+                reading: ваш
+                item: ru:word:ваш
+              - surface: мальчик
+                base: мальчик
+                reading: ма́льчик
+                item: ru:word:мальчик
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: ваша
+                base: ваш
+                reading: ва́ша
+                item: ru:word:ваш
+              - surface: девочка
+                base: девочка
+                reading: де́вочка
+                item: ru:word:девочка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+  - key: ru-en:a1:my-family:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:my-family:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my grandma, her name is Anna.”?
+          options:
+            - text: Э́то мой ба́бушка, её зову́т А́нна.
+            - text: Э́то моя́ ба́бушка, её зову́т А́нна.
+            - text: Э́то моя́ ба́бушка, его́ зову́т А́нна.
+            - text: Э́то моя́ ба́бушка, она́ зову́т А́нна.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Our child is not here.”?
+          options:
+            - text: На́ша ребёнок не тут.
+            - text: Наш ребёнок нет тут.
+            - text: На́ши де́ти тут.
+            - text: Наш ребёнок не тут.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Your mother's sister is your…
+          options:
+            - text: дочь
+            - text: вну́чка
+            - text: подру́га
+            - text: тётя
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which two people are your “роди́тели”?
+          options:
+            - text: брат и сестра́
+            - text: ма́ма и па́па
+            - text: дя́дя и тётя
+            - text: сын и дочь
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Сосе́дка врач, а её муж актёр.” mean?
+          options:
+            - text: The neighbor is an actor, and her husband is a doctor.
+            - text: My husband and the neighbor are doctors.
+            - text: The neighbor is a doctor, and her husband is an actor.
+            - text: Her husband is my neighbor.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My aunt is not a teacher but a translator.
+          before: 'Моя́ тётя '
+          after: ' учи́тельница, а перево́дчик.'
+          accept:
+            - text: не
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Are these your parents? (to a friend)
+          before: 'Э́то '
+          after: ' роди́тели?'
+          accept:
+            - text: твои́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: His son is a pupil.
+          before: ''
+          after: ' сын учени́к.'
+          accept:
+            - text: Его́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Is this your grandson or your son? (polite)
+          answer:
+            text: Это ваш внук или сын?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: ваш
+                base: ваш
+                reading: ваш
+                item: ru:word:ваш
+              - surface: внук
+                base: внук
+                reading: внук
+                item: ru:word:внук
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: сын
+                base: сын
+                reading: сын
+                item: ru:word:сын
+          distractors:
+            - surface: наша
+              base: наш
+              reading: на́ша
+              item: ru:word:наш
+            - surface: твой
+              base: твой
+              reading: твой
+              item: ru:word:твой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My friend and her children are here. (a woman)
+          answer:
+            text: Моя подруга и её дети тут.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: подруга
+                base: подруга
+                reading: подру́га
+                item: ru:word:подруга
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: её
+                base: её
+                reading: её
+                item: ru:word:её
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: не
+              match: not
+              item: ru:word:не
+            - term: и́ли
+              match: or
+              item: ru:word:или
+            - term: то́же
+              match: also
+              item: ru:word:тоже
+            - term: но
+              match: but
+              item: ru:word:но
+            - term: актёр
+              match: actor
+              item: ru:word:актёр
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: актри́са
+              match: actress
+              item: ru:word:актриса
+            - term: певе́ц
+              match: singer
+              item: ru:word:певец
+            - term: спортсме́н
+              match: athlete
+              item: ru:word:спортсмен
+            - term: музыка́нт
+              match: musician
+              item: ru:word:музыкант
+            - term: арти́ст
+              match: performer
+              item: ru:word:артист
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: певи́ца
+              match: singer
+              item: ru:word:певица
+            - term: води́тель
+              match: driver
+              item: ru:word:водитель
+            - term: продаве́ц
+              match: salesman
+              item: ru:word:продавец
+            - term: продавщи́ца
+              match: saleswoman
+              item: ru:word:продавщица
+            - term: преподава́тель
+              match: teacher
+              item: ru:word:преподаватель
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: учени́к
+              match: pupil
+              item: ru:word:ученик
+            - term: полице́йский
+              match: police officer
+              item: ru:word:полицейский
+            - term: милиционе́р
+              match: militia officer
+              item: ru:word:милиционер
+            - term: касси́р
+              match: cashier
+              item: ru:word:кассир
+            - term: тури́ст
+              match: tourist
+              item: ru:word:турист
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пассажи́р
+              match: passenger
+              item: ru:word:пассажир
+            - term: перево́дчик
+              match: translator
+              item: ru:word:переводчик
+            - term: а́втор
+              match: author
+              item: ru:word:автор
+            - term: челове́к
+              match: person
+              item: ru:word:человек
+            - term: лю́ди
+              match: people
+              item: ru:word:люди

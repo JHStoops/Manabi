@@ -51,6 +51,8 @@ docker compose exec app node dist/cli.js pack import /tmp/content/es-en
 docker compose exec app node dist/cli.js import tatoeba es-en /datasets/tatoeba
 ```
 
+The Russian course goes the same way, with `ru-en` in place of `es-en` (about 370 MB in the database with its sentences; the `tatoeba` import needs about 1.5 GB of memory for a few minutes). Its sentences are in the download only since Russian was added.
+
 Admins can also run or re-run an import from Admin > Imports; its file path is relative to `/datasets` and defaults to where the download script puts the dataset. Run `node dist/cli.js` without arguments for the other import commands. The `jmdict` import also fills the dictionary (every JMdict entry, about 230 MB in the database); after an update that adds it, run that import once. The datasets can be downloaded again at any time, so they need no backup. Outside Docker the same script is `npm run download --workspace @manabi/importers -- <dir>`.
 
 ## Nginx Proxy Manager

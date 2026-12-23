@@ -11,7 +11,7 @@ const ROOT = join(__dirname, '../../../../..');
 jest.setTimeout(120_000);
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
-const SPANISH = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 const rows = async (file: string, dir = 'tanos') =>
   (await readFile(join(ROOT, 'packages/importers/data', dir, file), 'utf8'))
@@ -33,8 +33,16 @@ test('no kanji is on two level lists (FR-233)', async () => {
 });
 
 test('no Spanish word is on two level lists, or on one and in the supplementary words (#523, #528)', async () => {
-  const files = SPANISH.map((level) => rows(`${level}-words.tsv`, 'elelex'));
+  const files = CEFR.map((level) => rows(`${level}-words.tsv`, 'elelex'));
   const { supplementaryWords } = await readPack(join(ROOT, 'content/es-en'));
+  const added = supplementaryWords.map((w) => w.written);
+  expect(added.length).toBeGreaterThan(0);
+  expect(repeated([...(await Promise.all(files)).flat(), ...added])).toEqual([]);
+});
+
+test('no Russian word is on two level lists, or on one and in the supplementary words (#563, #568)', async () => {
+  const files = CEFR.map((level) => rows(`${level}-words.tsv`, 'kelly-ru'));
+  const { supplementaryWords } = await readPack(join(ROOT, 'content/ru-en'));
   const added = supplementaryWords.map((w) => w.written);
   expect(added.length).toBeGreaterThan(0);
   expect(repeated([...(await Promise.all(files)).flat(), ...added])).toEqual([]);

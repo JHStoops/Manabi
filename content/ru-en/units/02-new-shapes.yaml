@@ -1,0 +1,1111 @@
+# A1 unit 2. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:new-shapes
+section: ru-en:a1-1
+title: New shapes
+status: published
+lessons:
+  - key: ru-en:a1:new-shapes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:папа
+      - ru:word:дом
+      - ru:word:брат
+      - ru:word:да
+      - ru:word:это
+      - ru:word:и
+      - ru:word:парк
+      - ru:word:привет
+  - key: ru-en:a1:new-shapes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:книга
+      - ru:word:лампа
+      - ru:word:друг
+      - ru:word:телефон
+      - ru:word:кофе
+      - ru:word:диван
+      - ru:word:город
+      - ru:word:пока
+  - key: ru-en:a1:new-shapes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:газета
+      - ru:word:собака
+      - ru:word:банк
+      - ru:word:банан
+      - ru:word:футбол
+      - ru:word:хлеб
+      - ru:word:вода
+      - ru:word:фото
+  - key: ru-en:a1:new-shapes:letters-new
+    type: grammar
+    title: New shapes for sounds you know
+    status: published
+    items:
+      - ru:grammar:letters-new
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What sound does the letter П make?
+          options:
+            - text: p in spot
+            - text: n in net
+            - text: r in red
+            - text: l in full
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What sound does the letter Г make?
+          options:
+            - text: r in red
+            - text: t in stop
+            - text: g in go
+            - text: j in jam
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What sound does the letter И make?
+          options:
+            - text: n in net
+            - text: ee in see
+            - text: u in up
+            - text: oo in moon
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What sound does the letter Л make?
+          options:
+            - text: l in full
+            - text: j in jam
+            - text: p in spot
+            - text: n in net
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: How do you read “ла́мпа”?
+          options:
+            - text: yampa
+            - text: lampa
+            - text: nampa
+            - text: lamna
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How does “друг” end?
+          options:
+            - text: with the sound g
+            - text: with the sound t
+            - text: with the sound k
+            - text: with no sound
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which word means “soccer”?
+          options:
+            - text: телефо́н
+            - text: футбо́л
+            - text: фо́то
+            - text: газе́та
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means “bread”?
+          options:
+            - text: дом
+            - text: банк
+            - text: вода́
+            - text: хлеб
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Приве́т, па́па!” mean?
+          options:
+            - text: Bye, dad!
+            - text: Hi, dad!
+            - text: Here is dad.
+            - text: Dad is there.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence means “Here is the city.”?
+          options:
+            - text: Вот дом.
+            - text: Вот го́род.
+            - text: Вот парк.
+            - text: Вот дива́н.
+          correct: 1
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: Which sentence means “Yes, dad is here.”?
+          options:
+            - text: Да, па́па тут.
+            - text: Нет, па́па тут.
+            - text: Да, па́па там.
+            - text: Па́па, приве́т.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Here is my brother.
+          before: 'Вот '
+          after: .
+          accept:
+            - text: брат
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Here is the bank, and there is the park.
+          before: 'Вот банк, а там '
+          after: .
+          accept:
+            - text: парк
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Here is a book.
+          before: 'Вот '
+          after: .
+          accept:
+            - text: кни́га
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Hi, mom!
+          before: ''
+          after: ', ма́ма!'
+          accept:
+            - text: Приве́т
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Yes, the lamp is there.
+          before: ''
+          after: ', ла́мпа там.'
+          accept:
+            - text: Да
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Dad and mom are there.
+          before: 'Па́па '
+          after: ' ма́ма там.'
+          accept:
+            - text: и
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Here is the sofa.
+          answer:
+            text: Вот диван.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: диван
+                base: диван
+                reading: дива́н
+                item: ru:word:диван
+          distractors:
+            - surface: банан
+              base: банан
+              reading: бана́н
+              item: ru:word:банан
+            - surface: да
+              base: да
+              reading: да
+              item: ru:word:да
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My friend is there.
+          answer:
+            text: Друг там.
+            tiles:
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: дом
+              base: дом
+              reading: дом
+              item: ru:word:дом
+            - surface: вода
+              base: вода
+              reading: вода́
+              item: ru:word:вода
+          acceptedOrders:
+            - - 0
+              - 1
+            - - 1
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Here is coffee and here is water.
+          answer:
+            text: Вот кофе, а вот вода.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: кофе
+                base: кофе
+                reading: ко́фе
+                item: ru:word:кофе
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: вода
+                base: вода
+                reading: вода́
+                item: ru:word:вода
+          distractors:
+            - surface: хлеб
+              base: хлеб
+              reading: хлеб
+              item: ru:word:хлеб
+            - surface: да
+              base: да
+              reading: да
+              item: ru:word:да
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Mom and dad are here.
+          answer:
+            text: Мама и папа тут.
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: папа
+                base: папа
+                reading: па́па
+                item: ru:word:папа
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+          distractors:
+            - surface: брат
+              base: брат
+              reading: брат
+              item: ru:word:брат
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 1
+              - 0
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 2
+              - 1
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The house is here, and the park is there.
+          answer:
+            text: Дом тут, а парк там.
+            tiles:
+              - surface: дом
+                base: дом
+                reading: дом
+                item: ru:word:дом
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: парк
+                base: парк
+                reading: парк
+                item: ru:word:парк
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My brother and sister are there.
+          answer:
+            text: Брат и сестра там.
+            tiles:
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 1
+              - 0
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 2
+              - 1
+              - 0
+  - key: ru-en:a1:new-shapes:eto
+    type: grammar
+    title: This is…
+    status: published
+    items:
+      - ru:grammar:eto
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my friend.”?
+          options:
+            - text: Э́то друг.
+            - text: Вот как друг.
+            - text: Друг там.
+            - text: Кто друг?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is this?”?
+          options:
+            - text: Кто он там?
+            - text: Вот кто.
+            - text: Э́то как?
+            - text: Кто э́то?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a book, and that is a newspaper.”?
+          options:
+            - text: Э́то кни́га, нет газе́та.
+            - text: Кни́га там, газе́та тут.
+            - text: Э́то кни́га, а э́то газе́та.
+            - text: Вот кни́га и вот ла́мпа.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Is this a dog?”?
+          options:
+            - text: Кто соба́ка?
+            - text: Вот соба́ка.
+            - text: Соба́ка там?
+            - text: Э́то соба́ка?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Э́то ма́ма и сестра́.” mean?
+          options:
+            - text: These are my mom and my sister.
+            - text: This is my mom's sister.
+            - text: Who are mom and my sister?
+            - text: Mom and my sister are here.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Кто э́то? Э́то брат.” mean?
+          options:
+            - text: Who is this? This is my brother.
+            - text: Who is there? My brother.
+            - text: Is this my brother? Yes.
+            - text: Where is my brother? Here.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Э́то вода́, а э́то сок.” mean?
+          options:
+            - text: The water and the juice are here.
+            - text: Is this water or juice?
+            - text: This is water, and this is juice.
+            - text: This is not water, it is juice.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means “these are” in “Э́то ма́ма и па́па”?
+          options:
+            - text: и
+            - text: э́то
+            - text: ма́ма
+            - text: There is none
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'You compare two things. Which word joins them: “Э́то банк, ___ э́то
+            парк”?'
+          options:
+            - text: а
+            - text: да
+            - text: вот
+            - text: как
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone shows you a photo of a man. What do you ask?
+          options:
+            - text: Как э́то?
+            - text: Э́то тут?
+            - text: Кто э́то?
+            - text: Вот он?
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is a house.
+          before: ''
+          after: ' дом.'
+          accept:
+            - text: Э́то
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Who is this?
+          before: 'Кто '
+          after: '?'
+          accept:
+            - text: э́то
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a park.
+          before: 'Э́то '
+          after: .
+          accept:
+            - text: парк
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is a phone.
+          before: 'Э́то '
+          after: .
+          accept:
+            - text: телефо́н
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This is my brother, and this is my sister.
+          before: 'Э́то брат, '
+          after: ' э́то сестра́.'
+          accept:
+            - text: а
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Yes, this is coffee.
+          before: ''
+          after: ', э́то ко́фе.'
+          accept:
+            - text: Да
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is a bank.
+          answer:
+            text: Это банк.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: банк
+                base: банк
+                reading: банк
+                item: ru:word:банк
+          distractors:
+            - surface: там
+              base: там
+              reading: там
+              item: ru:word:там
+            - surface: вот
+              base: вот
+              reading: вот
+              item: ru:word:вот
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Who is this? Is this your brother?
+          answer:
+            text: Кто это? Это брат?
+            tiles:
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+          distractors:
+            - surface: там
+              base: там
+              reading: там
+              item: ru:word:там
+            - surface: вот
+              base: вот
+              reading: вот
+              item: ru:word:вот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: No, this is my friend.
+          answer:
+            text: Нет, это друг.
+            tiles:
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+          distractors:
+            - surface: дом
+              base: дом
+              reading: дом
+              item: ru:word:дом
+            - surface: да
+              base: да
+              reading: да
+              item: ru:word:да
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: This is bread, and that is a banana.
+          answer:
+            text: Это хлеб, а это банан.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: хлеб
+                base: хлеб
+                reading: хлеб
+                item: ru:word:хлеб
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: банан
+                base: банан
+                reading: бана́н
+                item: ru:word:банан
+          distractors:
+            - surface: вода
+              base: вода
+              reading: вода́
+              item: ru:word:вода
+            - surface: вот
+              base: вот
+              reading: вот
+              item: ru:word:вот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Is this the city?
+          answer:
+            text: Это город?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: город
+                base: город
+                reading: го́род
+                item: ru:word:город
+          distractors:
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+            - surface: газета
+              base: газета
+              reading: газе́та
+              item: ru:word:газета
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: These are my mom and dad.
+          answer:
+            text: Это мама и папа.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: папа
+                base: папа
+                reading: па́па
+                item: ru:word:папа
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: And this is the lamp, dad.
+          answer:
+            text: А это лампа, папа.
+            tiles:
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: лампа
+                base: лампа
+                reading: ла́мпа
+                item: ru:word:лампа
+              - surface: папа
+                base: папа
+                reading: па́па
+                item: ru:word:папа
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:new-shapes:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:new-shapes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: How do you read “газе́та”?
+          options:
+            - text: gazeta
+            - text: razeta
+            - text: tazeta
+            - text: gaseta
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word means “bye”, to a friend?
+          options:
+            - text: приве́т
+            - text: парк
+            - text: пока́
+            - text: па́па
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Э́то кни́га, а э́то ла́мпа.” mean?
+          options:
+            - text: The book and the lamp are there.
+            - text: This is not a book, it is a lamp.
+            - text: This is a book, and this is a lamp.
+            - text: Is this a book or a lamp?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Hi! Who is this?”?
+          options:
+            - text: Пока́! Кто э́то?
+            - text: Приве́т! Кто там?
+            - text: Приве́т! Как э́то?
+            - text: Приве́т! Кто э́то?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a sofa, and that is a dog.”?
+          options:
+            - text: Э́то дом, а э́то соба́ка.
+            - text: Э́то дива́н и кни́га.
+            - text: Дива́н тут, а соба́ка там.
+            - text: Э́то дива́н, а э́то соба́ка.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is a photo.
+          before: 'Э́то '
+          after: .
+          accept:
+            - text: фо́то
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is soccer.
+          before: 'Э́то '
+          after: .
+          accept:
+            - text: футбо́л
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Here is water, and this is juice.
+          answer:
+            text: Вот вода, а это сок.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: вода
+                base: вода
+                reading: вода́
+                item: ru:word:вода
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: сок
+                base: сок
+                reading: сок
+                item: ru:word:сок
+          distractors:
+            - surface: да
+              base: да
+              reading: да
+              item: ru:word:да
+            - surface: кофе
+              base: кофе
+              reading: ко́фе
+              item: ru:word:кофе
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is my friend, and he is here.
+          answer:
+            text: Это друг, и он тут.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+          distractors:
+            - surface: она
+              base: она
+              reading: она́
+              item: ru:word:она
+            - surface: парк
+              base: парк
+              reading: парк
+              item: ru:word:парк
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Here are my dad and my brother.
+          answer:
+            text: Вот папа и брат.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: папа
+                base: папа
+                reading: па́па
+                item: ru:word:папа
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама
+            - term: кто
+              match: who
+              item: ru:word:кто
+            - term: там
+              match: there
+              item: ru:word:там
+            - term: как
+              match: how
+              item: ru:word:как
+            - term: так
+              match: so
+              item: ru:word:так
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: а
+              match: and
+              item: ru:word:а
+            - term: тот
+              match: that
+              item: ru:word:тот
+            - term: он
+              match: he
+              item: ru:word:он
+            - term: она́
+              match: she
+              item: ru:word:она
+            - term: оно́
+              match: it
+              item: ru:word:оно
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нет
+              match: no
+              item: ru:word:нет
+            - term: вот
+              match: here is
+              item: ru:word:вот
+            - term: тут
+              match: here
+              item: ru:word:тут
+            - term: сестра́
+              match: sister
+              item: ru:word:сестра
+            - term: сок
+              match: juice
+              item: ru:word:сок
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нос
+              match: nose
+              item: ru:word:нос
+            - term: рука́
+              match: hand
+              item: ru:word:рука
+            - term: река́
+              match: river
+              item: ru:word:река
+            - term: уро́к
+              match: lesson
+              item: ru:word:урок
+            - term: теа́тр
+              match: theater
+              item: ru:word:театр
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: рестора́н
+              match: restaurant
+              item: ru:word:ресторан
+            - term: метро́
+              match: subway
+              item: ru:word:метро
+            - term: ка́рта
+              match: map
+              item: ru:word:карта
+            - term: у́тро
+              match: morning
+              item: ru:word:утро
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама

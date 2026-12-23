@@ -21,6 +21,33 @@ _spec = importlib.util.spec_from_file_location('es', os.path.join(HERE, '..', 'w
 es = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(es)
 
+# The app's English is American.
+AMERICAN = {
+    'centre': 'center', 'centred': 'centered', 'theatre': 'theater', 'colour': 'color', 'coloured': 'colored', 'colouring': 'coloring',
+    'colourless': 'colorless', 'colourful': 'colorful', 'favourite': 'favorite', 'favour': 'favor', 'favourable': 'favorable',
+    'neighbour': 'neighbor', 'neighbouring': 'neighboring', 'neighbourhood': 'neighborhood', 'neighbourly': 'neighborly', 'metre': 'meter',
+    'kilometre': 'kilometer', 'centimetre': 'centimeter', 'millimetre': 'millimeter', 'litre': 'liter', 'grey': 'gray', 'greyish': 'grayish',
+    'pyjamas': 'pajamas', 'mum': 'mom', 'yoghurt': 'yogurt', 'labour': 'labor', 'honour': 'honor', 'honourable': 'honorable',
+    'honoured': 'honored', 'travelling': 'traveling', 'traveller': 'traveler', 'programme': 'program', 'behaviour': 'behavior',
+    'armour': 'armor', 'armoured': 'armored', 'harbour': 'harbor', 'humour': 'humor', 'flavour': 'flavor', 'rumour': 'rumor',
+    'odour': 'odor', 'vapour': 'vapor', 'splendour': 'splendor', 'tyre': 'tire', 'plough': 'plow', 'ploughing': 'plowing',
+    'moustache': 'mustache', 'cheque': 'check', 'jewellery': 'jewelry', 'jeweller': 'jeweler', 'analyse': 'analyze', 'organise': 'organize',
+    'realise': 'realize', 'recognise': 'recognize', 'defence': 'defense', 'offence': 'offense', 'licence': 'license', 'catalogue': 'catalog',
+    'sceptic': 'skeptic', 'sceptical': 'skeptical', 'scepticism': 'skepticism', 'aeroplane': 'airplane', 'aluminium': 'aluminum',
+    'whisky': 'whiskey', 'mould': 'mold', 'skilful': 'skillful', 'fulfil': 'fulfill',
+}
+AMERICAN_WORDS = re.compile(r'\b(' + '|'.join(AMERICAN) + r')(s?)\b', re.I)
+
+
+def american(meanings):
+    def one(m):
+        word = AMERICAN[m[1].lower()]
+        return (word.capitalize() if m[1][0].isupper() else word) + m[2]
+    # “theatre/theater” and “liter, litre” were two spellings of one word.
+    done = [re.sub(r'\b([\w-]+)/\1\b', r'\1', AMERICAN_WORDS.sub(one, m)) for m in meanings]
+    return list(dict.fromkeys(done))
+
+
 POS = {'noun': 'noun', 'name': 'noun', 'verb': 'verb', 'adj': 'adjective', 'adv': 'adverb', 'pron': 'pronoun',
        'det': 'determiner', 'num': 'number', 'prep': 'preposition', 'conj': 'conjunction', 'particle': 'particle',
        'intj': 'interjection', 'phrase': 'phrase', 'prep_phrase': 'phrase', 'proverb': 'phrase'}
@@ -524,14 +551,14 @@ def make_entries(lemmas, by_word, primary, level, freq, bases):
             entry['spellings'] = spellings
         if w in level or freq.get(w, 0) >= 1:
             entry['common'] = True
-        entry['senses'] = [{'meanings': m, **({'labels': labels} if labels else {}), **({'crude': True} if crude else {})} for m, labels, crude in senses]
+        entry['senses'] = [{'meanings': american(m), **({'labels': labels} if labels else {}), **({'crude': True} if crude else {})} for m, labels, crude in senses]
         rank = (w, proper, 1e9 if rare else order.get((w, pos), 1e9), ENTRY_RANK.get(pos, 9))
         entries.append((rank, len(entries), entry))
     for w, pos in primary:
         if (w, pos) not in used:  # a part of speech Wiktionary lacks: пора, it is time
             stressed = next((y.stressed for y in by_word[w] if y.stressed and y.stressed != w), None)
             entries.append(((w, False, order[w, pos], 0), len(entries), {
-                'id': f'{w}:{pos}', 'written': w, 'pos': pos, **({'stressed': stressed} if stressed else {}), 'common': True, 'senses': [{'meanings': primary[w, pos]}]}))
+                'id': f'{w}:{pos}', 'written': w, 'pos': pos, **({'stressed': stressed} if stressed else {}), 'common': True, 'senses': [{'meanings': american(primary[w, pos])}]}))
     entries.sort(key=lambda e: e[:2])
     return [e for *_, e in entries], sorted(set(primary) - used)
 

@@ -131,6 +131,8 @@ interface Place {
   hasVerb: boolean;
   /** The clause has a не before its verb. */
   negated: boolean;
+  /** More words come after the next one, in the same clause. */
+  goesOn: boolean;
   /** The sentence is a question. */
   asks: boolean;
 }
@@ -228,7 +230,15 @@ function fit(reading: Reading, place: Place): number {
     if (tag === 'determiner') {
       const neuter =
         nounAt(after, (r) => formOf(r) === 'n') && (surface === 'это' || !isSmall(after!));
-      score += neuter ? (starts && surface === 'это' ? 0.5 : 4) : -6;
+      // Это яблоко. A sentence that ends there says what it is.
+      const whole = (starts && !place.goesOn) || /^чь?[яёеи]й?$/.test(before);
+      score += !neuter
+        ? -6
+        : whole && surface === 'это'
+          ? -12
+          : starts && surface === 'это'
+            ? 0.5
+            : 4;
     }
   }
   return score;
@@ -301,6 +311,7 @@ function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
     amount: governed && !['accusative'].some((c) => governed.includes(c)) ? undefined : amount,
     hasVerb,
     negated,
+    goesOn: isWord(tokens[i + 1]) && isWord(tokens[i + 2]),
     asks: tokens.some((t) => t.surface.includes('?')),
   };
 }
@@ -368,8 +379,16 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
   return chosen;
 }
 
-/** Words the lexicon and a learner sort differently, by surface or base form and part of speech. */
-const LEARNED_AS: Readonly<Record<string, string>> = {};
+/**
+ * Words a learner sorts otherwise than the lexicon: надо было is быть, извините a set phrase, and
+ * часы mostly a clock (hours are counted: два часа, пять часов).
+ */
+const LEARNED_AS: Readonly<Record<string, string>> = {
+  'было particle': 'быть',
+  извините: 'извините',
+  здравствуйте: 'здравствуйте',
+  часы: 'часы',
+};
 
 /**
  * FR-238: one tile per word, its reading with the stress. FR-235: names (a capital inside the
@@ -384,7 +403,11 @@ export function segment(tokens: readonly AnalyzerToken[]): SegmentedTile[] {
     const proper = baseForm === null || pos.includes('proper');
     const name = capital && (proper || !startsSentence(all[i - 1]));
     const digits = pos[0] === 'number' && /^\d/.test(surface);
-    const base = LEARNED_AS[`${baseForm} ${pos[0]}`] ?? baseForm ?? surface;
+    const base =
+      LEARNED_AS[surface.toLowerCase()] ??
+      LEARNED_AS[`${baseForm} ${pos[0]}`] ??
+      baseForm ??
+      surface;
     return [
       {
         surface,
