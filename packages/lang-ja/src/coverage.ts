@@ -60,6 +60,9 @@ const KANJI_ONLY = new Set([
   // #495: きり (end, limit) not 桐, お (oh) not 尾, さよう(なら) not 作用, やみ (stopping) not 闇, ふう (way, manner)
   // not 封, and とく (to comb) not 説く.
   ...['桐', '尾', '作用', '闇', '封', '説く'],
+  // #495: やきもち (jealousy) not 持ち, こっ(から) not 凝る, さい (dice) not 差異, へる (to get
+  // hungry) not 経る, and そり (sled) not 反り.
+  ...['持ち', '凝る', '差異', '経る', '反り'],
 ]);
 
 /**
@@ -108,8 +111,8 @@ const OWN_WORDS = new Set([
   ...['タトエバ', 'お袋', 'たん', 'かに', 'とうに', 'しまいに', 'わたち'],
   ...['ジム', 'ダン', 'シャベル', 'ワン', 'マス', 'キレ', 'カッコウ', 'サイ', 'カン', 'サツ'],
   ...['イタ', 'キジ', 'ハサン', 'ヒョウ', 'ギン'],
-  // #102: 主な "main" is not the adverb 主に.
-  '主',
+  // #102: 主な "main" is not the adverb 主に. #495: 真 and 誠 "truth" are not the adverb 誠に.
+  ...['主', '真', '誠'],
 ]);
 const KATAKANA_WORD = /^[ァ-ヶー]+$/;
 const KANJI = /\p{Script=Han}/u;

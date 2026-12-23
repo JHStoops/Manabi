@@ -1,0 +1,780 @@
+# N1 unit 114 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:the-state-of-things
+section: ja-en:n1-6
+title: Matters of fact
+status: published
+lessons:
+  - key: ja-en:n1:the-state-of-things:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:事項:じこう
+      - ja:word:事柄:ことがら
+      - ja:word:いきさつ:いきさつ
+      - ja:word:情:じょう
+      - ja:word:一概に:いちがいに
+      - ja:word:あえて:あえて
+      - ja:word:対して:たいして
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き起こす
+              match: to cause
+              item: ja:word:引き起こす:ひきおこす
+            - term: もたらす
+              match: to bring about
+              item: ja:word:もたらす:もたらす
+            - term: 導く
+              match: to guide
+              item: ja:word:導く:みちびく
+            - term: 養う
+              match: to support, to raise
+              item: ja:word:養う:やしなう
+            - term: 築く
+              match: to build up
+              item: ja:word:築く:きずく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 結び
+              match: knot, ending
+              item: ja:word:結び:むすび
+            - term: 結び付き
+              match: connection, tie
+              item: ja:word:結び付き:むすびつき
+            - term: たやすい
+              match: easy, simple
+              item: ja:word:たやすい:たやすい
+            - term: 易い
+              match: easy
+              item: ja:word:易い:やすい
+            - term: 手軽
+              match: handy, light
+              item: ja:word:手軽:てがる
+  - key: ja-en:n1:the-state-of-things:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:的:まと
+      - ja:word:盲点:もうてん
+      - ja:word:余地:よち
+      - ja:word:前提:ぜんてい
+      - ja:word:肝心:かんじん
+      - ja:word:不可欠:ふかけつ
+      - ja:word:おのずから:おのずから
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 鍛える
+              match: to train
+              item: ja:word:鍛える:きたえる
+            - term: 添える
+              match: to attach, to add
+              item: ja:word:添える:そえる
+            - term: 据える
+              match: to place, to install
+              item: ja:word:据える:すえる
+            - term: はまる
+              match: to fit into, to be hooked on
+              item: ja:word:はまる:はまる
+            - term: 弾む
+              match: to bounce
+              item: ja:word:弾む:はずむ
+  - key: ja-en:n1:the-state-of-things:kanji-1
+    type: kanji
+    title: Kanji 肝 盲 項 茂 也
+    status: published
+    items:
+      - ja:kanji:肝
+      - ja:kanji:盲
+      - ja:kanji:項
+      - ja:kanji:茂
+      - ja:kanji:也
+  - key: ja-en:n1:the-state-of-things:nami
+    type: grammar
+    title: 'As good as that: 並み'
+    status: published
+    items:
+      - ja:grammar:nami
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Their cooking is on a professional level.”?
+          options:
+            - text: 彼の料理はプロぐるみだ。
+            - text: 彼の料理はプロまみれだ。
+            - text: 彼の料理はプロがてらだ。
+            - text: 彼の料理はプロ並みだ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This year's cold is about average.”?
+          options:
+            - text: 今年の寒さは例年めいた。
+            - text: 今年の寒さは例年並みだ。
+            - text: 今年の寒さは例年なりともだ。
+            - text: 今年の寒さは例年ずくめだ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 私も昨日並みに起きた駅だ。
+            - text: 私も人並みに暮らしたい。
+            - text: 私も水並みに飲みたい。
+            - text: 私も右並みに曲がりたい。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「夏並みの暑さ」mean?
+          options:
+            - text: heat like that of summer
+            - text: the end of summer
+            - text: a cool summer
+            - text: heat only in summer
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「人並み以上の努力」mean?
+          options:
+            - text: less effort than most people make
+            - text: more effort than most people make
+            - text: the effort of many people together
+            - text: no effort
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ホテル並みのサービス」mean?
+          options:
+            - text: service only for hotels
+            - text: worse service than a hotel's
+            - text: service as good as a hotel's
+            - text: a row of hotels
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it follow?
+          options:
+            - text: a noun directly
+            - text: the て-form
+            - text: a noun and の
+            - text: the volitional
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between 並み and a noun?
+          options:
+            - text: の
+            - text: を
+            - text: が
+            - text: と
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does 世界並み mean?
+          options:
+            - text: all over the world
+            - text: on a level with the world
+            - text: the end of the world
+            - text: against the world
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A child plays the piano like a professional. What do you say?
+          options:
+            - text: あの子のピアノはプロとは。
+            - text: あの子のピアノはプロ並みだ。
+            - text: あの子のピアノはプロとてだ。
+            - text: あの子のピアノはプロの手前だ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Today it is as warm as in spring. (use 春)
+          before: 今日は
+          after: 並みの暖かさだ。
+          accept:
+            - text: 春
+            - text: はる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They earn as much as an adult. (use 大人)
+          before: あの子は
+          after: 並みに稼いでいる。
+          accept:
+            - text: 大人
+            - text: おとな
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The rice harvest is about average this year.
+          before: 今年の米は例年
+          after: だ。
+          accept:
+            - text: 並み
+            - text: なみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I want a house as other people have. (use 人)
+          before: ''
+          after: 並みに家が欲しい。
+          accept:
+            - text: 人
+            - text: ひと
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Their Japanese is as good as a Japanese person's. (use 日本人)
+          before: 彼の日本語は
+          after: 並みだ。
+          accept:
+            - text: 日本人
+            - text: にほんじん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is a library on a university level. (use 大学)
+          before: ''
+          after: 並みの図書館だ。
+          accept:
+            - text: 大学
+            - text: だいがく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The dog's strength is like a bear's.
+          before: その犬の力は熊
+          after: だ。
+          accept:
+            - text: 並み
+            - text: なみ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We are treated like family. (use 家族)
+          before: 私たちは
+          after: 並みに扱われている。
+          accept:
+            - text: 家族
+            - text: かぞく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They sing on a professional level.
+          answer:
+            text: 彼はプロ並みに歌う。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: プロ並み
+                base: プロ並み
+                reading: ぷろなみ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 歌う
+                base: 歌う
+                reading: うたう
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is as cold as in winter.
+          answer:
+            text: 冬並みの寒さだ。
+            tiles:
+              - surface: 冬並み
+                base: 冬並み
+                reading: ふゆなみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 寒
+                base: 寒い
+                reading: さむ
+                item: ja:word:寒い:さむい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The prices here are like Tokyo's.
+          answer:
+            text: ここの物価は東京並みだ。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 物価
+                base: 物価
+                reading: ぶっか
+                item: ja:word:物価:ぶっか
+              - surface: は
+                base: は
+                reading: は
+              - surface: 東京並み
+                base: 東京並み
+                reading: とうきょうなみ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have worries like anyone else.
+          answer:
+            text: 私にも人並みに悩みがある。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 人並み
+                base: 人並み
+                reading: ひとなみ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 悩み
+                base: 悩み
+                reading: なやみ
+                item: ja:word:悩み:なやみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This inn is like a hotel.
+          answer:
+            text: この旅館はホテル並みだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 旅館
+                base: 旅館
+                reading: りょかん
+                item: ja:word:旅館:りょかん
+              - surface: は
+                base: は
+                reading: は
+              - surface: ホテル並み
+                base: ホテル並み
+                reading: ほてるなみ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:the-state-of-things:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:総合:そうごう
+      - ja:word:側:がわ
+      - ja:word:とんだ:とんだ
+      - ja:word:とりあえず:とりあえず
+      - ja:word:どうにか:どうにか
+      - ja:word:ありのまま:ありのまま
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 長々
+              match: at great length
+              item: ja:word:長々:ながなが
+            - term: そらす
+              match: to turn away
+              item: ja:word:そらす:そらす
+            - term: 反り
+              match: curve, warp
+              item: ja:word:反り:そり
+            - term: ずれ
+              match: gap, lag
+              item: ja:word:ずれ:ずれ
+            - term: 屈折
+              match: bending, refraction
+              item: ja:word:屈折:くっせつ
+  - key: ja-en:n1:the-state-of-things:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:他方:たほう
+      - ja:word:向け:むけ
+      - ja:word:向き:むき
+      - ja:word:今更:いまさら
+      - ja:word:もはや:もはや
+      - ja:word:目覚ましい:めざましい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たるみ
+              match: slack
+              item: ja:word:たるみ:たるみ
+            - term: たるむ
+              match: to slacken
+              item: ja:word:たるむ:たるむ
+            - term: がる
+              match: to show signs of, to feel
+              item: ja:word:がる:がる
+            - term: 結びつく
+              match: to be connected
+              item: ja:word:結びつく:むすびつく
+            - term: 結びつける
+              match: to connect, to tie
+              item: ja:word:結びつける:むすびつける
+  - key: ja-en:n1:the-state-of-things:kanji-2
+    type: kanji
+    title: Kanji 寂 猶 岬 鳳 倖
+    status: published
+    items:
+      - ja:kanji:寂
+      - ja:kanji:猶
+      - ja:kanji:岬
+      - ja:kanji:鳳
+      - ja:kanji:倖
+  - key: ja-en:n1:the-state-of-things:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:the-state-of-things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 値する
+              match: to be worth
+              item: ja:word:値する:あたいする
+            - term: 値
+              match: value, price
+              item: ja:word:値:あたい
+            - term: ふさわしい
+              match: suitable
+              item: ja:word:ふさわしい:ふさわしい
+            - term: 相応
+              match: fitting, in keeping with
+              item: ja:word:相応:そうおう
+            - term: 合致
+              match: agreement, match
+              item: ja:word:合致:がっち
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「一概には言えない」mean?
+          options:
+            - text: One must not say it.
+            - text: One can say it in a word.
+            - text: One cannot say so as a rule.
+            - text: One said it only once.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「ありのままに話す」mean?
+          options:
+            - text: to tell it with lies
+            - text: to tell it quickly
+            - text: to tell it to nobody
+            - text: to tell it as it is
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 準じる
+              match: to follow, to correspond to
+              item: ja:word:準じる:じゅんじる
+            - term: 類似
+              match: resemblance
+              item: ja:word:類似:るいじ
+            - term: オープン
+              match: open, opening
+              item: ja:word:オープン:オープン
+            - term: 技
+              match: technique
+              item: ja:word:技:わざ
+            - term: 差異
+              match: difference
+              item: ja:word:差異:さい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Their cooking is on a professional level.
+          before: 彼の料理はプロ
+          after: だ。
+          accept:
+            - text: 並み
+            - text: なみ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Water is indispensable to life. (use 不可欠)
+          before: 水は生活に
+          after: だ。
+          accept:
+            - text: 不可欠
+            - text: ふかけつ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 格
+              match: status, rank
+              item: ja:word:格:かく
+            - term: 融通
+              match: flexibility, lending
+              item: ja:word:融通:ゆうずう
+            - term: 有機
+              match: organic
+              item: ja:word:有機:ゆうき
+            - term: 有する
+              match: to possess
+              item: ja:word:有する:ゆうする
+            - term: 利点
+              match: advantage
+              item: ja:word:利点:りてん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The arrow hit the target. (use 的)
+          before: 矢が
+          after: に当たった。
+          accept:
+            - text: 的
+            - text: まと
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: For the time being, let us eat. (use とりあえず)
+          before: ''
+          after: 食べましょう。
+          accept:
+            - text: とりあえず
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 効き目
+              match: effect
+              item: ja:word:効き目:ききめ
+            - term: 和
+              match: harmony
+              item: ja:word:和:わ
+            - term: 経る
+              match: to pass (time), to go through
+              item: ja:word:経る:へる
+            - term: 最善
+              match: the best
+              item: ja:word:最善:さいぜん
+            - term: 良好
+              match: good, favorable
+              item: ja:word:良好:りょうこう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is no room for doubt.
+          answer:
+            text: 疑いの余地はない。
+            tiles:
+              - surface: 疑い
+                base: 疑い
+                reading: うたがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 余地
+                base: 余地
+                reading: よち
+                item: ja:word:余地:よち
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 優越
+              match: superiority
+              item: ja:word:優越:ゆうえつ
+            - term: 優先
+              match: priority
+              item: ja:word:優先:ゆうせん
+            - term: 便宜
+              match: convenience
+              item: ja:word:便宜:べんぎ
+            - term: 充実
+              match: fullness, enrichment
+              item: ja:word:充実:じゅうじつ
+            - term: 生かす
+              match: to make good use of
+              item: ja:word:生かす:いかす
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a book intended for children.
+          answer:
+            text: これは子供向けの本だ。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 子供向け
+                base: 子供向け
+                reading: こどもむけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 役立つ
+              match: to be of use
+              item: ja:word:役立つ:やくだつ
+            - term: 叶える
+              match: to grant (a wish)
+              item: ja:word:叶える:かなえる
+            - term: 持てる
+              match: to be popular
+              item: ja:word:持てる:もてる
+            - term: 携わる
+              match: to take part in
+              item: ja:word:携わる:たずさわる
+            - term: 従事
+              match: engaging in (work)
+              item: ja:word:従事:じゅうじ
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “no longer” or “already”, in a stiff way?
+          answerLanguage: target
+          accept:
+            - text: もはや

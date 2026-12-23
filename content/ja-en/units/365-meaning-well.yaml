@@ -1,0 +1,801 @@
+# N1 unit 113 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:meaning-well
+section: ja-en:n1-6
+title: To good effect
+status: published
+lessons:
+  - key: ja-en:n1:meaning-well:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:値する:あたいする
+      - ja:word:値:あたい
+      - ja:word:ふさわしい:ふさわしい
+      - ja:word:相応:そうおう
+      - ja:word:合致:がっち
+      - ja:word:準じる:じゅんじる
+      - ja:word:類似:るいじ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たやすい
+              match: easy, simple
+              item: ja:word:たやすい:たやすい
+            - term: 易い
+              match: easy
+              item: ja:word:易い:やすい
+            - term: 手軽
+              match: handy, light
+              item: ja:word:手軽:てがる
+            - term: 簡易
+              match: simple, easy
+              item: ja:word:簡易:かんい
+            - term: 簡潔
+              match: concise
+              item: ja:word:簡潔:かんけつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無難
+              match: safe, acceptable
+              item: ja:word:無難:ぶなん
+            - term: 勘弁
+              match: forgiveness
+              item: ja:word:勘弁:かんべん
+            - term: 無能
+              match: incompetent
+              item: ja:word:無能:むのう
+            - term: 無知
+              match: ignorance
+              item: ja:word:無知:むち
+            - term: 無茶
+              match: absurd, reckless
+              item: ja:word:無茶:むちゃ
+  - key: ja-en:n1:meaning-well:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:オープン:オープン
+      - ja:word:技:わざ
+      - ja:word:差異:さい
+      - ja:word:格:かく
+      - ja:word:融通:ゆうずう
+      - ja:word:有機:ゆうき
+      - ja:word:有する:ゆうする
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軽快
+              match: light, nimble
+              item: ja:word:軽快:けいかい
+            - term: 身近
+              match: close to one
+              item: ja:word:身近:みぢか
+            - term: 難い
+              match: difficult
+              item: ja:word:難い:かたい
+            - term: ややこしい
+              match: complicated
+              item: ja:word:ややこしい:ややこしい
+            - term: 煩わしい
+              match: troublesome
+              item: ja:word:煩わしい:わずらわしい
+  - key: ja-en:n1:meaning-well:kanji-1
+    type: kanji
+    title: Kanji 叶 献 析 抵 丹
+    status: published
+    items:
+      - ja:kanji:叶
+      - ja:kanji:献
+      - ja:kanji:析
+      - ja:kanji:抵
+      - ja:kanji:丹
+  - key: ja-en:n1:meaning-well:to-wa-surprise
+    type: grammar
+    title: 'Who would have thought: とは'
+    status: published
+    items:
+      - ja:grammar:to-wa-surprise
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “To think that that child became a doctor!”?
+          options:
+            - text: あの子が医者になるには。
+            - text: あの子が医者になるとは。
+            - text: あの子が医者になるのは。
+            - text: あの子が医者になるでは。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I never thought that we would meet here.”?
+          options:
+            - text: ここで会うとは思わなかった。
+            - text: ここで会うにも思わなかった。
+            - text: ここで会うとて思わなかった。
+            - text: ここで会うなり思わなかった。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 一人で全部食べるとは驚いた。
+            - text: 毎朝パンを食べるとは起きた。
+            - text: 駅へ行くとは電車に乗った。
+            - text: 本を読むとは眠った。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼が負けるとは。」express?
+          options:
+            - text: a wish that they lose
+            - text: surprise that they lost
+            - text: a plan to lose
+            - text: doubt that they can win again
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「こんなに寒いとは思わなかった。」mean?
+          options:
+            - text: I did not think that it would be this cold.
+            - text: I thought that it was cold.
+            - text: I do not think that it is cold.
+            - text: I thought that it would not be hot.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「親切な彼が怒るとは、よほどのことだ。」mean?
+          options:
+            - text: They are kind because they get angry.
+            - text: They are often angry about small things.
+            - text: For someone so kind to get angry, it must be something serious.
+            - text: It is kind to get angry.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the spoken form?
+          options:
+            - text: なんか
+            - text: なんで
+            - text: なんと
+            - text: なんて
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What can come after it?
+          options:
+            - text: ください
+            - text: ましょう
+            - text: でしょうか only
+            - text: 驚いた or nothing at all
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What form goes before it?
+          options:
+            - text: the て-form
+            - text: the ます-stem
+            - text: the plain form
+            - text: the volitional
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is 愛とは何か different?
+          options:
+            - text: 'There it asks for a meaning: “what is love?”.'
+            - text: It shows surprise at love.
+            - text: It means “even love”.
+            - text: It is an order.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: To think that it snows in May! (use 降る)
+          before: 五月に雪が
+          after: とは。
+          accept:
+            - text: 降る
+            - text: ふる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did not think that they would come. (use 来る)
+          before: 彼が
+          after: とは思わなかった。
+          accept:
+            - text: 来る
+            - text: くる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: To think that they were a thief! (use 泥棒)
+          before: あの人が
+          after: だったとは。
+          accept:
+            - text: 泥棒
+            - text: どろぼう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am surprised that you can speak five languages.
+          before: 五つの言葉が話せる
+          after: 驚いた。
+          accept:
+            - text: とは
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: To think that such a small thing costs this much! (use 高い)
+          before: こんなに小さい物が、こんなに
+          after: とは。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I never dreamed that I would win. (use 勝つ)
+          before: 自分が
+          after: とは、夢にも思わなかった。
+          accept:
+            - text: 勝つ
+            - text: かつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: To think that they forgot my name! (use 忘れる)
+          before: 私の名前を
+          after: とは。
+          accept:
+            - text: 忘れる
+            - text: わすれる
+            - text: 忘れた
+            - text: わすれた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: To think that you did it alone!
+          before: 一人でやった
+          after: 。
+          accept:
+            - text: とは
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: To think that they got married!
+          answer:
+            text: あの二人が結婚するとは。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 二人
+                base: 二人
+                reading: ににん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 結婚する
+                base: 結婚する
+                reading: けっこんする
+                item: ja:word:結婚:けっこん
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I did not think that it would be so easy.
+          answer:
+            text: こんなに簡単だとは思わなかった。
+            tiles:
+              - surface: こんなに
+                base: こんなに
+                reading: こんなに
+                item: ja:word:こんなに:こんなに
+              - surface: 簡単
+                base: 簡単
+                reading: かんたん
+                item: ja:word:簡単:かんたん
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 思わなかった
+                base: 思う
+                reading: おもわなかった
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am surprised that the shop closed.
+          answer:
+            text: あの店が閉まるとは驚いた。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 閉まる
+                base: 閉まる
+                reading: しまる
+                item: ja:word:閉まる:しまる
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 驚いた
+                base: 驚く
+                reading: おどろいた
+                item: ja:word:驚く:おどろく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: To think that it ends like this!
+          answer:
+            text: こんな風に終わるとは。
+            tiles:
+              - surface: こんな
+                base: こんな
+                reading: こんな
+                item: ja:word:こんな:こんな
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 終わる
+                base: 終わる
+                reading: おわる
+                item: ja:word:終わる:おわる
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I did not think that you would cry.
+          answer:
+            text: あなたが泣くとは思わなかった。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 泣く
+                base: 泣く
+                reading: なく
+                item: ja:word:泣く:なく
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 思わなかった
+                base: 思う
+                reading: おもわなかった
+                item: ja:word:思う:おもう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:meaning-well:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:利点:りてん
+      - ja:word:効き目:ききめ
+      - ja:word:和:わ
+      - ja:word:経る:へる
+      - ja:word:最善:さいぜん
+      - ja:word:良好:りょうこう
+      - ja:word:優越:ゆうえつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 窮屈
+              match: cramped
+              item: ja:word:窮屈:きゅうくつ
+            - term: ショック
+              match: shock
+              item: ja:word:ショック:ショック
+            - term: お手上げ
+              match: all over, giving up
+              item: ja:word:お手上げ:おてあげ
+            - term: かろうじて
+              match: barely
+              item: ja:word:かろうじて:かろうじて
+            - term: 凌ぐ
+              match: to endure, to surpass
+              item: ja:word:凌ぐ:しのぐ
+  - key: ja-en:n1:meaning-well:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:優先:ゆうせん
+      - ja:word:便宜:べんぎ
+      - ja:word:充実:じゅうじつ
+      - ja:word:生かす:いかす
+      - ja:word:役立つ:やくだつ
+      - ja:word:叶える:かなえる
+      - ja:word:持てる:もてる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まごつく
+              match: to be flustered
+              item: ja:word:まごつく:まごつく
+            - term: しくじる
+              match: to blunder
+              item: ja:word:しくじる:しくじる
+            - term: もくろみ
+              match: scheme, plan
+              item: ja:word:もくろみ:もくろみ
+            - term: 手近
+              match: close at hand
+              item: ja:word:手近:てぢか
+            - term: 手遅れ
+              match: too late
+              item: ja:word:手遅れ:ておくれ
+  - key: ja-en:n1:meaning-well:kanji-2
+    type: kanji
+    title: Kanji 廊 鼓 漆 儒 諄
+    status: published
+    items:
+      - ja:kanji:廊
+      - ja:kanji:鼓
+      - ja:kanji:漆
+      - ja:kanji:儒
+      - ja:kanji:諄
+  - key: ja-en:n1:meaning-well:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:meaning-well:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 携わる
+              match: to take part in
+              item: ja:word:携わる:たずさわる
+            - term: 従事
+              match: engaging in (work)
+              item: ja:word:従事:じゅうじ
+            - term: 営む
+              match: to run (a business)
+              item: ja:word:営む:いとなむ
+            - term: 決意
+              match: determination
+              item: ja:word:決意:けつい
+            - term: 行為
+              match: act, deed
+              item: ja:word:行為:こうい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「融通がきく人」mean?
+          options:
+            - text: a flexible person
+            - text: a strict person
+            - text: a rich person
+            - text: a quiet person
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「経験を生かす」mean?
+          options:
+            - text: to forget one's experience
+            - text: to lack experience
+            - text: to hide one's experience
+            - text: to make good use of one's experience
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 獲得
+              match: acquisition
+              item: ja:word:獲得:かくとく
+            - term: 自主
+              match: independence
+              item: ja:word:自主:じしゅ
+            - term: 誇る
+              match: to be proud of
+              item: ja:word:誇る:ほこる
+            - term: 察する
+              match: to guess, to sense
+              item: ja:word:察する:さっする
+            - term: 澄ます
+              match: to clear, to look unconcerned
+              item: ja:word:澄ます:すます
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I never thought that we would meet here.
+          before: ここで会う
+          after: 思わなかった。
+          accept:
+            - text: とは
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 果てる
+              match: to end, to be exhausted
+              item: ja:word:果てる:はてる
+            - term: 設ける
+              match: to set up
+              item: ja:word:設ける:もうける
+            - term: 施す
+              match: to give, to apply
+              item: ja:word:施す:ほどこす
+            - term: 帯びる
+              match: to take on, to be tinged
+              item: ja:word:帯びる:おびる
+            - term: 徹する
+              match: to devote oneself to
+              item: ja:word:徹する:てっする
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They granted my wish. (use 叶える)
+          before: 彼は私の願いを
+          after: くれた。
+          accept:
+            - text: 叶えて
+            - text: かなえて
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 努めて
+              match: as much as possible
+              item: ja:word:努めて:つとめて
+            - term: 入手
+              match: obtaining
+              item: ja:word:入手:にゅうしゅ
+            - term: 慣らす
+              match: to accustom
+              item: ja:word:慣らす:ならす
+            - term: 問う
+              match: to ask
+              item: ja:word:問う:とう
+            - term: 借り
+              match: debt
+              item: ja:word:借り:かり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This medicine has no effect. (use 効き目)
+          before: この薬は
+          after: がない。
+          accept:
+            - text: 効き目
+            - text: ききめ
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 再発
+              match: recurrence
+              item: ja:word:再発:さいはつ
+            - term: 継ぐ
+              match: to succeed to
+              item: ja:word:継ぐ:つぐ
+            - term: 負う
+              match: to bear, to carry
+              item: ja:word:負う:おう
+            - term: 負担
+              match: burden
+              item: ja:word:負担:ふたん
+            - term: 諮る
+              match: to consult
+              item: ja:word:諮る:はかる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This dress is suitable for a wedding.
+          answer:
+            text: この服は結婚式にふさわしい。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 結婚式
+                base: 結婚式
+                reading: けっこんしき
+                item: ja:word:結婚式:けっこんしき
+              - surface: に
+                base: に
+                reading: に
+              - surface: ふさわしい
+                base: ふさわしい
+                reading: ふさわしい
+                item: ja:word:ふさわしい:ふさわしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 図る
+              match: to plan, to aim for
+              item: ja:word:図る:はかる
+            - term: 自在
+              match: free, at will
+              item: ja:word:自在:じざい
+            - term: 慣れ
+              match: practice, being used to
+              item: ja:word:慣れ:なれ
+            - term: 堂々
+              match: dignified
+              item: ja:word:堂々:どうどう
+            - term: キャッチ
+              match: catch
+              item: ja:word:キャッチ:キャッチ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will do my best.
+          answer:
+            text: 最善を尽くします。
+            tiles:
+              - surface: 最善
+                base: 最善
+                reading: さいぜん
+                item: ja:word:最善:さいぜん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 尽くします
+                base: 尽くす
+                reading: つくします
+                item: ja:word:尽くす:つくす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 知的
+              match: intellectual
+              item: ja:word:知的:ちてき
+            - term: かする
+              match: to graze
+              item: ja:word:かする:かする
+            - term: こぐ
+              match: to row, to pedal
+              item: ja:word:こぐ:こぐ
+            - term: きしむ
+              match: to creak
+              item: ja:word:きしむ:きしむ
+            - term: 凝る
+              match: to grow stiff, to be absorbed in
+              item: ja:word:凝る:こる
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “advantage”, a good point?
+          answerLanguage: target
+          accept:
+            - text: 利点
+            - text: りてん

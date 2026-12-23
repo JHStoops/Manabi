@@ -219,7 +219,7 @@ The JLPT publishes no official lists, so these counts follow widely used communi
 | JMdict (EDRDG) | Vocabulary, readings, parts of speech | CC BY-SA 4.0 | Attribution; share-alike |
 | KanjiVG | Stroke order paths for animation and drawing checks | CC BY-SA 3.0 | Attribution; share-alike |
 | Tatoeba | Example sentences with English translations | CC BY 2.0 FR | Attribution per sentence source |
-| JLPT Resources lists by Jonathan Waller (tanos.co.uk) | Assigning kanji, vocab and grammar to N5 to N3; the site is offline, so a parsed copy is kept in the repository | CC BY | Attribution |
+| JLPT Resources lists by Jonathan Waller (tanos.co.uk) | Assigning kanji, vocab and grammar to N5 to N1; the site is offline, so a parsed copy is kept in the repository | CC BY | Attribution |
 
 The app needs an About page crediting these sources. A private family deployment is low risk, but share-alike matters if the content packs are ever published.
 
@@ -276,7 +276,7 @@ None of these are in v1; they are parked here to draw from later. Add to the lis
 - Audio comes from free text-to-speech: clips generated on the home server and cached, falling back to the voice built into the learner's device. Nothing is recorded by hand.
 - Speech recognition is out of v1.
 - The leaderboard is one weekly board for the whole invited group, not tiered leagues.
-- v1 launches with kana plus N5, N4 and N3 content.
+- v1 launches with kana plus N5 to N1 content.
 
 **Open questions**
 

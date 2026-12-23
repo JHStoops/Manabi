@@ -319,7 +319,7 @@ Imports are repeatable background jobs that fill the `items`, `sentences` and `s
 | Step | Source | Result |
 | --- | --- | --- |
 | 1. Kanji | KANJIDIC2 | One `items` row per kanji in scope, with meanings, readings, stroke count, radical |
-| 2. Levels | JLPT Resources lists (tanos.co.uk, CC BY), from a parsed copy committed in `packages/importers` (the site no longer resolves), plus the per-level supplementary words | `level_code` set on kanji and words; levels above the configured ceiling (N3 for now) are skipped; raising it to N2 or N1 is a setting, not a code change |
+| 2. Levels | JLPT Resources lists (tanos.co.uk, CC BY), from a parsed copy committed in `packages/importers` (the site no longer resolves), plus the per-level supplementary words | `level_code` set on kanji and words; levels above the configured ceiling (`LEVEL_CEILING`, N1 by default) are skipped; changing it is a setting, not a code change |
 | 3. Vocabulary | JMdict, filtered to the level lists and supplementary words | Word items with reading, meanings, part of speech; `item_links` to their kanji |
 | 4. Strokes | KanjiVG | `stroke_data` for every kanji and kana, converted to Hanzi Writer data: a fixed-width ribbon outline around each KanjiVG centreline plus its median, in Hanzi Writer's 1024-unit y-up space |
 | 5. Sentences | Tatoeba Japanese-English pairs, with Tatoeba's user languages export | Filtered, segmented into tiles, grammar level recorded and stored with attribution, flagged "unreviewed" (see the sentence rules below) |

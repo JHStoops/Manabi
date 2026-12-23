@@ -41,6 +41,7 @@ describe('wantedForms (FR-235, #147)', () => {
     expect(wantedForms({ written: '像', reading: 'ぞう' })).toEqual(['像']);
     expect(wantedForms({ written: '私用', reading: 'しよう' })).toEqual(['私用']);
     expect(wantedForms({ written: '闇', reading: 'やみ' })).toEqual(['闇']);
+    expect(wantedForms({ written: '経る', reading: 'へる' })).toEqual(['経る']);
     const hayaru = { written: 'はやる', reading: 'はやる' };
     const data = { ...hayaru, spellings: ['流行る'], senses: [{ meanings: ['to be popular'] }] };
     expect(wantedForms(hayaru, data)).toEqual(['流行る']);
@@ -101,6 +102,8 @@ describe('tileForms (FR-235, #147, #446)', () => {
   it('does not take 主な as the adverb 主に (#102)', () => {
     expect(tileForms(tile('主'))).toEqual(['主']);
     expect(tileForms(tile('主に'))).toContain('主に');
+    // #495: 真 "truth" is not the adverb 誠に.
+    expect(tileForms(tile('真'))).toEqual(['真']);
   });
 
   it('takes ください as the listed word, but not another form of 下さる', () => {
