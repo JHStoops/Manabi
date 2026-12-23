@@ -57,7 +57,8 @@ again if its lessons link the new words.
   FR-233), sets `level_code` on imported kanji items and stores
   the words in `level_list_words`. Run it after KANJIDIC2.
 - Spanish level lists: `npm run manabi -- import level-lists es-en`. Reads `data/elelex/` (CEFR A1 to
-  C2, **CC BY-NC-SA 4.0: no commercial use**). The course's
+  C2, **CC BY-NC-SA 4.0: no commercial use**). The Russian ones are in `data/kelly-ru/`, under the
+  same licence. The course's
   language picks the lists (`LEVEL_LISTS` in `src/levelLists.ts`).
 - JMdict: `npm run manabi -- import jmdict ja-en packages/importers/datasets/jmdict/JMdict_e`, or
   the `import-jmdict` worker job with `{ courseKey, file }`. Imports one word item per level-list

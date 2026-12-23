@@ -49,6 +49,26 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
     );
   });
 
+  it('reads the committed Russian copy, spelled with ё (#563)', async () => {
+    const lists = await readLevelLists(levelListsDir('ru'));
+    expect(await readLevelOrder('ru')).toEqual(lists.levels);
+    expect(lists.licence).toBe('CC BY-NC-SA 4.0');
+    const count = (level: string) => lists.words.filter((w) => w.level === level).length;
+    expect(lists.levels.map(count)).toEqual([1064, 1129, 1729, 3672, 1470, 589]);
+    const levels = new Map(lists.words.map((w) => [w.written, w.level]));
+    // No word twice, also not at two levels.
+    expect(levels.size).toBe(lists.words.length);
+    // The source spells ё as е, and has only the first verb of a pair (data/kelly-ru/README.md).
+    for (const word of ['ещё', 'всё', 'получать', 'получить', 'друг', 'днём', 'Россия'])
+      expect([word, levels.get(word)]).toEqual([word, 'A1']);
+    expect(levels.has('еще')).toBe(false);
+    expect(levels.get('небо')).toBe('A2');
+    expect(levels.get('всё равно')).toBe('B1');
+    expect([...levels.keys()].filter((w) => !/^[А-ЯЁа-яё]+(?:[ -][А-ЯЁа-яё]+)*$/.test(w))).toEqual(
+      [],
+    );
+  });
+
   it('reads the committed Japanese copy', async () => {
     const lists = await readLevelLists(levelListsDir('ja'));
     expect(lists.levels).toEqual(['N5', 'N4', 'N3', 'N2', 'N1']);
