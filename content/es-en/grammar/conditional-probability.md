@@ -29,7 +29,6 @@ formation:
 detection:
   - - surface: serían
     - surface: las
-  - - surface: sería
   - - surface: habría
     - pos:
         - verb

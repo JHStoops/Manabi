@@ -30,10 +30,6 @@ detection:
     - pos:
         - verb
         - infinitive
-  - - surface: no
-    - pos:
-        - verb
-        - infinitive
 related:
   - es:grammar:al-infinitive-b1
 ---

@@ -36,14 +36,6 @@ detection:
     - pos:
         - verb
         - gerund
-  - - surface: estaba
-    - pos:
-        - verb
-        - gerund
-  - - surface: ha
-    - pos:
-        - verb
-        - participle
 related:
   - es:grammar:narrative-tenses
   - es:grammar:preterite-vs-imperfect

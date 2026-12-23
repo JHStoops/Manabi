@@ -26,9 +26,6 @@ formation:
     form: habiendo + participle
     example: habiendo terminado
 detection:
-  - - pos:
-        - verb
-        - gerund
   - - surface: habiendo
     - pos:
         - verb

@@ -1,7 +1,8 @@
 # Authoring the es-en content pack
 
-This course has no topics, stories, authored sentences or blocked words yet: its example sentences
-come from Tatoeba alone.
+This course has no topics, stories or blocked words yet. Its example sentences come from Tatoeba, and
+`sentences.yaml` adds one for each word that Tatoeba's import leaves without any (`manabi pack gaps
+es-en` lists them). They are `unreviewed` until a fluent speaker has read them.
 
 The pack format, lesson and exercise types, rounds, overrides, sentences and topics are the same for
 every course: read [the guide of the Japanese pack](../ja-en/AUTHORING.md) first. This page holds only
@@ -50,7 +51,9 @@ no text or example.
   (`packages/lang-es/src/conjugationMode.ts`), so keep them.
 - `items/word.yaml` puts the meanings a learner needs first. A new `senses` replaces the whole list.
 - `detection` uses the tags of the Spanish word splitter (`pos: [verb, infinitive]`, `[verb, gerund]`,
-  `[verb, preterite, 1s]`).
+  `[verb, preterite, 1s]`). Detect only what is new on the page: a sentence with a point above the
+  level of its words stays out of normal lessons, so a pattern for something taught earlier (any
+  preterite, on a B2 page about telling stories) would take easy sentences away from beginners.
 
 ## Exercises
 

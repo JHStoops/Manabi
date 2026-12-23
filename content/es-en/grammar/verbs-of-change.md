@@ -33,11 +33,6 @@ detection:
         - verb
     - pos:
         - adjective
-  - - base: hacer
-      pos:
-        - verb
-    - pos:
-        - adjective
   - - base: quedar
       pos:
         - verb

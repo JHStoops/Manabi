@@ -27,12 +27,6 @@ detection:
   - - base: querer
       pos:
         - verb
-    - pos:
-        - verb
-        - infinitive
-  - - base: querer
-      pos:
-        - verb
     - surface: que
     - pos:
         - verb

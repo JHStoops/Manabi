@@ -27,8 +27,6 @@ formation:
     form: el señor Ruiz, el lunes, las manos
     example: el doctor Díaz
 detection:
-  - - surface: la
-    - surface: vida
   - - pos:
         - article
     - pos:
@@ -37,8 +35,6 @@ detection:
         - verb
   - - surface: el
     - surface: español
-  - - surface: la
-    - surface: gente
 related:
   - es:grammar:articles-geography
 ---

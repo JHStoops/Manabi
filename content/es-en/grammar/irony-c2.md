@@ -31,7 +31,6 @@ formation:
     example: Claro, como eres rico…
 detection:
   - - surface: menuda
-  - - surface: menudo
   - - surface: valiente
     - pos:
         - noun

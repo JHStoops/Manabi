@@ -31,15 +31,10 @@ formation:
     example: ya terminado el viaje
 detection:
   - - surface: ya
-    - surface: no
-  - - surface: ya
     - surface: ni
   - - surface: ya
     - surface: era
     - surface: hora
-  - - surface: ya
-    - pos:
-        - verb
 related:
   - es:grammar:ya-no
   - es:grammar:perfect-ya-todavia

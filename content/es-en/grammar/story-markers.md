@@ -35,7 +35,6 @@ detection:
     - surface: colmo
   - - surface: por
     - surface: cierto
-  - - surface: encima
   - - surface: el
     - surface: caso
     - surface: es

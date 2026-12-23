@@ -27,13 +27,6 @@ formation:
     form: acabar con; acabarse
     example: Se acabó el pan.
 detection:
-  - - base: acabar
-      pos:
-        - verb
-    - surface: de
-    - pos:
-        - verb
-        - infinitive
   - - surface: recién
     - pos:
         - verb

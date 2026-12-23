@@ -29,9 +29,6 @@ formation:
     form: the adjective's accent stays
     example: fácilmente
 detection:
-  - - surface: y
-    - pos:
-        - adverb
   - - surface: de
     - surface: manera
     - pos:

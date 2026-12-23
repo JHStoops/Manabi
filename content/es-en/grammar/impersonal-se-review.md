@@ -28,14 +28,6 @@ formation:
     example: Se me cayó.
 detection:
   - - surface: se
-    - pos:
-        - verb
-    - surface: a
-  - - surface: se
-    - surface: me
-  - - surface: se
-    - surface: le
-  - - surface: se
     - surface: lo
 related:
   - es:grammar:accidental-se

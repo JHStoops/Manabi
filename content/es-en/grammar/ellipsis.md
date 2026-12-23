@@ -34,8 +34,6 @@ detection:
     - surface: si
   - - surface: yo
     - surface: sí
-  - - surface: yo
-    - surface: no
 related:
   - es:grammar:nominal-sentences
   - es:grammar:textual-reference

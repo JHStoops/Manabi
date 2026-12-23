@@ -28,21 +28,6 @@ formation:
   - wordType: 'OK: agua hirviendo, casa ardiendo'
     form: two fixed gerunds
     example: agua hirviendo
-detection:
-  - - pos:
-        - noun
-    - surface: que
-    - pos:
-        - verb
-  - - surface: antes
-    - surface: de
-    - pos:
-        - verb
-        - infinitive
-  - - surface: sin
-    - pos:
-        - verb
-        - infinitive
 related:
   - es:grammar:gerund-uses
   - es:grammar:infinitive-noun

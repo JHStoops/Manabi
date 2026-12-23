@@ -26,19 +26,6 @@ formation:
   - wordType: 'compare: on purpose'
     form: me + verb + el, la
     example: Me corté el pelo.
-detection:
-  - - surface: se
-    - surface: me
-    - pos:
-        - verb
-  - - surface: se
-    - surface: te
-    - pos:
-        - verb
-  - - surface: se
-    - surface: le
-    - pos:
-        - verb
 related:
   - es:grammar:accidental-se-more
   - es:grammar:ethic-dative

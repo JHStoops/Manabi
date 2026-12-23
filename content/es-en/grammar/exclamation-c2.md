@@ -41,8 +41,6 @@ detection:
     - pos:
         - noun
     - surface: que
-  - - surface: menudo
-  - - surface: menuda
 related:
   - es:grammar:independent-subjunctive
   - es:grammar:exclamation-review

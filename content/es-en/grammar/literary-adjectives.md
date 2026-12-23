@@ -29,11 +29,6 @@ formation:
   - wordType: adjective as noun
     form: lo + adjective; el azul del mar
     example: el verde del pinar
-detection:
-  - - pos:
-        - adjective
-    - pos:
-        - noun
 related:
   - es:grammar:adjective-order
   - es:grammar:adjective-position-change

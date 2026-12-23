@@ -26,17 +26,6 @@ formation:
   - wordType: 'verse: what belongs together, apart'
     form: noun… de…
     example: Del salón en el ángulo oscuro
-detection:
-  - - pos:
-        - verb
-    - surface: el
-    - pos:
-        - noun
-  - - pos:
-        - verb
-    - surface: la
-    - pos:
-        - noun
 related:
   - es:grammar:emphatic-order
   - es:grammar:reporting-verbs

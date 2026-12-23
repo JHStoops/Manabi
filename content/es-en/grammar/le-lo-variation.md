@@ -29,17 +29,6 @@ formation:
   - wordType: with se
     form: se le ve, se les castigó
     example: A Ana se le ve bien.
-detection:
-  - - surface: le
-    - pos:
-        - verb
-  - - surface: lo
-    - pos:
-        - verb
-  - - surface: se
-    - surface: le
-    - pos:
-        - verb
 related:
   - es:grammar:double-object-se
   - es:grammar:vosotros-vos-review

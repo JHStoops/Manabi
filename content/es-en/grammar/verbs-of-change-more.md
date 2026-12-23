@@ -43,11 +43,6 @@ detection:
         - verb
     - pos:
         - adjective
-  - - base: hacer
-      pos:
-        - verb
-    - pos:
-        - adjective
 related:
   - es:grammar:verbs-of-change
 ---

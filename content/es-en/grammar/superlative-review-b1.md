@@ -34,8 +34,6 @@ detection:
     - surface: antes
     - surface: posible
   - - surface: mejor
-    - surface: que
-  - - surface: mejor
     - surface: de
   - - surface: peor
     - surface: de

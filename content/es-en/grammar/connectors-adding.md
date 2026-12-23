@@ -31,8 +31,6 @@ detection:
   - - surface: asimismo
   - - surface: aparte
     - surface: de
-  - - surface: es
-    - surface: más
 related:
   - es:grammar:connectors-argument
   - es:grammar:sino-sino-que

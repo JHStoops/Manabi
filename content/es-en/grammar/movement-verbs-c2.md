@@ -30,11 +30,6 @@ formation:
     form: dirigirse a, pasar de largo, rodear, bordear
     example: pasó de largo
 detection:
-  - - pos:
-        - verb
-    - pos:
-        - verb
-        - gerund
   - - surface: a
     - surface: nado
   - - surface: calle
