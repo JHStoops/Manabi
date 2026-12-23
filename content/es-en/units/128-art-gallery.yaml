@@ -1,0 +1,1338 @@
+# A2 unit 128. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:art-gallery
+section: es-en:a2-7
+title: At the gallery
+status: published
+lessons:
+  - key: es-en:a2:art-gallery:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:artístico
+      - es:word:escultor
+      - es:word:mural
+      - es:word:póster
+      - es:word:lienzo
+      - es:word:marco
+      - es:word:círculo
+      - es:word:redondo
+      - es:word:símbolo
+      - es:word:simbolizar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: conferencia
+              match: lecture
+              item: es:word:conferencia
+            - term: sesión
+              match: session
+              item: es:word:sesión
+            - term: programación
+              match: programming
+              item: es:word:programación
+            - term: previo
+              match: previous
+              item: es:word:previo
+            - term: comienzo
+              match: beginning
+              item: es:word:comienzo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: crítico
+              match: critical
+              item: es:word:crítico
+            - term: aportar
+              match: to contribute
+              item: es:word:aportar
+            - term: aprovechar
+              match: to make the most of
+              item: es:word:aprovechar
+            - term: relacionar
+              match: to relate
+              item: es:word:relacionar
+            - term: adelantar
+              match: to bring forward
+              item: es:word:adelantar
+  - key: es-en:a2:art-gallery:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:lisa
+      - es:word:fotográfico
+      - es:word:fotógrafo
+      - es:word:modelo
+      - es:word:máscara
+      - es:word:bellas_artes
+      - es:word:inauguración
+      - es:word:creación
+      - es:word:escucha
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: objetivo
+              match: goal
+              item: es:word:objetivo
+            - term: resumen
+              match: summary
+              item: es:word:resumen
+            - term: resumir
+              match: to summarize
+              item: es:word:resumir
+            - term: opinión
+              match: opinion
+              item: es:word:opinión
+            - term: complemento
+              match: complement
+              item: es:word:complemento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: coincidir
+              match: to coincide
+              item: es:word:coincidir
+            - term: conversar
+              match: to talk
+              item: es:word:conversar
+            - term: intervenir
+              match: to intervene
+              item: es:word:intervenir
+            - term: hablante
+              match: speaker
+              item: es:word:hablante
+            - term: negativo
+              match: negative
+              item: es:word:negativo
+  - key: es-en:a2:art-gallery:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:autor
+      - es:word:auténtico
+      - es:word:artificial
+      - es:word:surrealista
+      - es:word:contemporáneo
+      - es:word:contemplar
+      - es:word:iluminar
+      - es:word:idéntico
+      - es:word:similar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: consultar
+              match: to consult
+              item: es:word:consultar
+            - term: convencer
+              match: to convince
+              item: es:word:convencer
+            - term: considerar
+              match: to consider
+              item: es:word:considerar
+            - term: criticar
+              match: to criticize
+              item: es:word:criticar
+            - term: crítica
+              match: criticism
+              item: es:word:crítica
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: positivo
+              match: positive
+              item: es:word:positivo
+            - term: afirmar
+              match: to state
+              item: es:word:afirmar
+            - term: afirmación
+              match: statement
+              item: es:word:afirmación
+            - term: afirmativo
+              match: affirmative
+              item: es:word:afirmativo
+            - term: conferencia
+              match: lecture
+              item: es:word:conferencia
+  - key: es-en:a2:art-gallery:sirve-para-parece
+    type: grammar
+    title: 'Parece de oro, es como una nube: saying what a thing is like'
+    status: published
+    items:
+      - es:grammar:sirve-para-parece
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It looks like gold. (what it is made of)”?
+          options:
+            - text: Parece de oro.
+            - text: Parece como oro de.
+            - text: Se parece oro.
+            - text: Parece por oro.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It looks like a mask.”?
+          options:
+            - text: Parece una máscara.
+            - text: Parece como de una máscara a.
+            - text: Se parece una máscara.
+            - text: Parece a una máscara.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is for cutting paper.”?
+          options:
+            - text: Sirve por cortar papel.
+            - text: Sirve para cortar papel.
+            - text: Sirve cortar papel.
+            - text: Sirve para cortando papel.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is like a pencil, but thicker.”?
+          options:
+            - text: Es que un lápiz, pero más grueso.
+            - text: Es como un lápiz, pero más grueso.
+            - text: Parece que un lápiz, pero más grueso.
+            - text: Es tan un lápiz, pero más grueso.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Es una especie de sombrero.” mean?
+          options:
+            - text: It is a special hat.
+            - text: It is a hat for animals.
+            - text: He is looking for a hat.
+            - text: It is a kind of hat.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Esta escultura parece un pez.” mean?
+          options:
+            - text: This sculpture was made by a fish.
+            - text: This fish is a sculpture.
+            - text: The sculpture is next to a fish.
+            - text: This sculpture looks like a fish.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Para qué sirve este botón?” mean?
+          options:
+            - text: Who made this button?
+            - text: What is this button for?
+            - text: Why is this button broken?
+            - text: Where does this button go?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es de metal, es redondo y sirve para pagar.” What is it?
+          options:
+            - text: una moneda
+            - text: un anillo
+            - text: un plato
+            - text: una tarjeta
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El cuadro parece ___ siglo XV.” (from that time) Which word fits?
+          options:
+            - text: el
+            - text: del
+            - text: en el
+            - text: como el
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Something for opening a door is…
+          options:
+            - text: un lienzo
+            - text: una llave
+            - text: un marco
+            - text: una vela
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It looks like a photo, but it is a painting.
+          before: ''
+          after: ' una foto, pero es una pintura.'
+          accept:
+            - text: Parece
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: These flowers look artificial.
+          before: 'Estas flores '
+          after: ' artificiales.'
+          accept:
+            - text: parecen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is used for painting walls.
+          before: ''
+          after: ' para pintar paredes.'
+          accept:
+            - text: Sirve
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a kind of guitar.
+          before: 'Es una '
+          after: ' de guitarra.'
+          accept:
+            - text: especie
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The frame looks like wood. (what it is made of)
+          before: 'El marco parece '
+          after: ' madera.'
+          accept:
+            - text: de
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is like a small house.
+          before: 'Es '
+          after: ' una casa pequeña.'
+          accept:
+            - text: como
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The mask looks like silver. (what it is made of)
+          answer:
+            text: La máscara parece de plata.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: máscara
+                base: máscara
+                reading: máscara
+                item: es:word:máscara
+              - surface: parece
+                base: parecer
+                reading: parece
+                item: es:word:parecer
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: plata
+                base: plata
+                reading: plata
+                item: es:word:plata
+          distractors:
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This machine is used to make coffee.
+          answer:
+            text: Esta máquina sirve para hacer café.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: máquina
+                base: máquina
+                reading: máquina
+                item: es:word:máquina
+              - surface: sirve
+                base: servir
+                reading: sirve
+                item: es:word:servir
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: sirven
+              base: servir
+              reading: sirven
+              item: es:word:servir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The clouds looked like mountains.
+          answer:
+            text: Las nubes parecían montañas.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: nubes
+                base: nube
+                reading: nubes
+                item: es:word:nube
+              - surface: parecían
+                base: parecer
+                reading: parecían
+                item: es:word:parecer
+              - surface: montañas
+                base: montaña
+                reading: montañas
+                item: es:word:montaña
+          distractors:
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+            - surface: parecía
+              base: parecer
+              reading: parecía
+              item: es:word:parecer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is like a big spoon.
+          answer:
+            text: Es como una cuchara grande.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cuchara
+                base: cuchara
+                reading: cuchara
+                item: es:word:cuchara
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What is a frame for?
+          answer:
+            text: ¿Para qué sirve un marco?
+            tiles:
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: sirve
+                base: servir
+                reading: sirve
+                item: es:word:servir
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: marco
+                base: marco
+                reading: marco
+                item: es:word:marco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: This painting looks very old. (use antiguo)
+          answer:
+            text: Este cuadro parece muy antiguo.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: cuadro
+                base: cuadro
+                reading: cuadro
+                item: es:word:cuadro
+              - surface: parece
+                base: parecer
+                reading: parece
+                item: es:word:parecer
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: antiguo
+                base: antiguo
+                reading: antiguo
+                item: es:word:antiguo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Your house looks like a museum! (to a friend)
+          answer:
+            text: ¡Tu casa parece un museo!
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: parece
+                base: parecer
+                reading: parece
+                item: es:word:parecer
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:art-gallery:ninguno-review
+    type: grammar
+    title: 'No me gustó ninguno: none, neither, not any'
+    status: published
+    items:
+      - es:grammar:ninguno-review
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not know any museum here.”?
+          options:
+            - text: No conozco ninguno museo aquí.
+            - text: Conozco ningún museo aquí.
+            - text: No conozco ningún museo aquí.
+            - text: No conozco algún museo aquí.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “None of the paintings is authentic.”?
+          options:
+            - text: Ningún de los cuadros es auténtico.
+            - text: Nadie de los cuadros es auténtico.
+            - text: Ninguno de los cuadros es auténtico.
+            - text: Ninguno de los cuadros no son auténtico.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I did not like any. (of the songs)”?
+          options:
+            - text: No me gustó ninguna.
+            - text: No me gustó ninguno canción.
+            - text: Me gustó ninguna.
+            - text: No me gustaron nadie.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not have any photos.”?
+          options:
+            - text: No tengo ningún foto.
+            - text: No tengo ningunas fotos algunas.
+            - text: Tengo no ninguna foto.
+            - text: No tengo ninguna foto.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ninguno de mis amigos pinta.” mean?
+          options:
+            - text: One of my friends paints.
+            - text: My friends do not like painting.
+            - text: None of my friends paints.
+            - text: Nobody painted my friends.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No me gusta ninguno de los dos.” mean?
+          options:
+            - text: I like only one of the two.
+            - text: I do not like either of them.
+            - text: I like both of them.
+            - text: The two of them do not like me.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Tienes alguna pregunta?” mean?
+          options:
+            - text: Do you have any questions?
+            - text: You have no questions.
+            - text: Do you have the same question?
+            - text: Do you want to ask everybody?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ de las esculturas es de bronce.” Which word fits?
+          options:
+            - text: Ninguno
+            - text: Nadie
+            - text: Ningún
+            - text: Ninguna
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “—¿Cuántos cuadros compraste? —___.” Which word fits?
+          options:
+            - text: Ningún
+            - text: Nadie
+            - text: Alguno
+            - text: Ninguno
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “No vi a ___ en la galería.” (no person) Which word fits?
+          options:
+            - text: ninguno persona
+            - text: nadie
+            - text: nada
+            - text: alguien
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is no solution. (use ninguno)
+          before: 'No hay '
+          after: ' solución.'
+          accept:
+            - text: ninguna
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: None of my brothers is tall.
+          before: ''
+          after: ' de mis hermanos es alto.'
+          accept:
+            - text: Ninguno
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I did not see any similar painting.
+          before: 'No vi '
+          after: ' cuadro similar.'
+          accept:
+            - text: ningún
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Some works are very old.
+          before: ''
+          after: ' obras son muy antiguas.'
+          accept:
+            - text: Algunas
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I tried on three shirts, but I did not buy any.
+          before: 'Me probé tres camisas, pero no compré '
+          after: .
+          accept:
+            - text: ninguna
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He has no idea. (use ninguno)
+          before: 'No tiene '
+          after: ' idea.'
+          accept:
+            - text: ninguna
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: None of the works is his.
+          answer:
+            text: Ninguna de las obras es suya.
+            tiles:
+              - surface: ninguna
+                base: ninguno
+                reading: ninguna
+                item: es:word:ninguno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: obras
+                base: obra
+                reading: obras
+                item: es:word:obra
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: suya
+                base: suyo
+                reading: suya
+                item: es:word:suyo
+          distractors:
+            - surface: ninguno
+              base: ninguno
+              reading: ninguno
+              item: es:word:ninguno
+            - surface: nadie
+              base: nadie
+              reading: nadie
+              item: es:word:nadie
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have never seen any exhibition here. (use ninguno)
+          answer:
+            text: Nunca he visto ninguna exposición aquí.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: he
+                base: haber
+                reading: he
+                item: es:word:haber
+              - surface: visto
+                base: ver
+                reading: visto
+                item: es:word:ver
+              - surface: ninguna
+                base: ninguno
+                reading: ninguna
+                item: es:word:ninguno
+              - surface: exposición
+                base: exposición
+                reading: exposición
+                item: es:word:exposición
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: ningún
+              base: ninguno
+              reading: ningún
+              item: es:word:ninguno
+            - surface: alguna
+              base: alguno
+              reading: alguna
+              item: es:word:alguno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I do not have any problem with that.
+          answer:
+            text: No tengo ningún problema con eso.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: ningún
+                base: ninguno
+                reading: ningún
+                item: es:word:ninguno
+              - surface: problema
+                base: problema
+                reading: problema
+                item: es:word:problema
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: eso
+                base: eso
+                reading: eso
+                item: es:word:eso
+          distractors:
+            - surface: ninguno
+              base: ninguno
+              reading: ninguno
+              item: es:word:ninguno
+            - surface: algún
+              base: alguno
+              reading: algún
+              item: es:word:alguno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: None of us speaks Russian. (men and women)
+          answer:
+            text: Ninguno de nosotros habla ruso.
+            tiles:
+              - surface: ninguno
+                base: ninguno
+                reading: ninguno
+                item: es:word:ninguno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+              - surface: habla
+                base: hablar
+                reading: habla
+                item: es:word:hablar
+              - surface: ruso
+                base: ruso
+                reading: ruso
+                item: es:word:ruso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Neither of the two sisters paints.
+          answer:
+            text: Ninguna de las dos hermanas pinta.
+            tiles:
+              - surface: ninguna
+                base: ninguno
+                reading: ninguna
+                item: es:word:ninguno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: hermanas
+                base: hermano
+                reading: hermanas
+                item: es:word:hermano
+              - surface: pinta
+                base: pintar
+                reading: pinta
+                item: es:word:pintar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I did not buy any of the posters.
+          answer:
+            text: No compré ninguno de los pósters.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: compré
+                base: comprar
+                reading: compré
+                item: es:word:comprar
+              - surface: ninguno
+                base: ninguno
+                reading: ninguno
+                item: es:word:ninguno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: pósters
+                base: póster
+                reading: pósters
+                item: es:word:póster
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: There is no museum in this town. (use ninguno)
+          answer:
+            text: No hay ningún museo en este pueblo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: ningún
+                base: ninguno
+                reading: ningún
+                item: es:word:ninguno
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: pueblo
+                base: pueblo
+                reading: pueblo
+                item: es:word:pueblo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:art-gallery:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:art-gallery:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The painter signed the canvas.”?
+          options:
+            - text: El pintor firmó el círculo.
+            - text: El pintor contempló la escucha.
+            - text: El pintor iluminó el modelo.
+            - text: El pintor firmó el lienzo.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Los dos cuadros son casi idénticos.” mean?
+          options:
+            - text: The two paintings are almost identical.
+            - text: The two paintings are very different.
+            - text: The painter painted two pictures of himself.
+            - text: The two painters are twins.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A very big painting on a wall is a…
+          options:
+            - text: póster
+            - text: marco
+            - text: mural
+            - text: símbolo
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A person who takes photos is a…
+          options:
+            - text: escultor
+            - text: fotógrafo
+            - text: modelo
+            - text: autor
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: A ball is…
+          options:
+            - text: artística
+            - text: contemporánea
+            - text: auténtica
+            - text: redonda
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The white dove is a symbol of freedom.
+          before: 'La paloma blanca es un '
+          after: ' de la libertad.'
+          accept:
+            - text: símbolo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The mask looks like wood. (what it is made of)
+          before: 'La máscara '
+          after: ' de madera.'
+          accept:
+            - text: parece
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I did not like any of the posters.
+          before: 'No me gustó '
+          after: ' de los pósters.'
+          accept:
+            - text: ninguno
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The opening of the exhibition is tonight.
+          answer:
+            text: La inauguración de la exposición es esta noche.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: inauguración
+                base: inauguración
+                reading: inauguración
+                item: es:word:inauguración
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: exposición
+                base: exposición
+                reading: exposición
+                item: es:word:exposición
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: este
+              base: este
+              reading: este
+              item: es:word:este
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The light illuminates the sculpture.
+          answer:
+            text: La luz ilumina la escultura.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+              - surface: ilumina
+                base: iluminar
+                reading: ilumina
+                item: es:word:iluminar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escultura
+                base: escultura
+                reading: escultura
+                item: es:word:escultura
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: álbum
+              match: album
+              item: es:word:álbum
+            - term: ópera
+              match: opera
+              item: es:word:ópera
+            - term: compositor
+              match: composer
+              item: es:word:compositor
+            - term: compás
+              match: rhythm
+              item: es:word:compás
+            - term: canto
+              match: singing
+              item: es:word:canto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gira
+              match: tour
+              item: es:word:gira
+            - term: ensayar
+              match: to rehearse
+              item: es:word:ensayar
+            - term: ensayo
+              match: rehearsal
+              item: es:word:ensayo
+            - term: improvisar
+              match: to improvise
+              item: es:word:improvisar
+            - term: interpretar
+              match: to interpret
+              item: es:word:interpretar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: interpretación
+              match: interpretation
+              item: es:word:interpretación
+            - term: combinar
+              match: to combine
+              item: es:word:combinar
+            - term: armonía
+              match: harmony
+              item: es:word:armonía
+            - term: radio
+              match: radio
+              item: es:word:radio
+            - term: auditorio
+              match: auditorium
+              item: es:word:auditorio
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prestigioso
+              match: prestigious
+              item: es:word:prestigioso
+            - term: carnaval
+              match: carnival
+              item: es:word:carnaval
+            - term: festivo
+              match: festive
+              item: es:word:festivo
+            - term: verbena
+              match: open-air party
+              item: es:word:verbena
+            - term: margarita
+              match: daisy
+              item: es:word:margarita
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: petardo
+              match: firecracker
+              item: es:word:petardo
+            - term: pinta
+              match: look
+              item: es:word:pinta
+            - term: fino
+              match: fine
+              item: es:word:fino
+            - term: actriz
+              match: actress
+              item: es:word:actriz
+            - term: escena
+              match: scene
+              item: es:word:escena
