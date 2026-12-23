@@ -180,7 +180,7 @@ export function plan(repo: Repo, changed: readonly string[]): Plan {
     return (
       READ_BY.some(([read, by]) => by.test(file) && relevant.some((f) => read.test(f))) ||
       [...packs].some((pack) => text.includes(pack)) ||
-      (levelLists && /importers\/data|importLevelLists/.test(text)) ||
+      (levelLists && /importers\/data|importLevelLists|importWiktionary/.test(text)) ||
       (fixtures && /importers\/fixtures/.test(text))
     );
   };

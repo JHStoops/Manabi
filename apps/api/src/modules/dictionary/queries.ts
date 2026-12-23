@@ -111,7 +111,7 @@ export interface EntryRow {
 // `$2` whether to keep common words only, `$3` the limit and `$4` the offset.
 const PAGE = `
   SELECT e.id, e.written, e.reading, e.data, e.common, w.key AS item_key,
-         w.level_code AS item_level, h.rank = 0 AS exact_form
+         w.level_code AS item_level, h.rank <= 0 AS exact_form
     FROM hits h
     JOIN dictionary_entries e ON e.id = h.id
     LEFT JOIN LATERAL (
@@ -121,7 +121,7 @@ const PAGE = `
         LEFT JOIN levels l ON l.level_code = i.level_code
        WHERE d.entry_id = e.id
        ORDER BY l.position NULLS LAST, i.id LIMIT 1) w ON true
-   WHERE e.course_id = $1 AND (NOT e.crude OR h.rank = 0)
+   WHERE e.course_id = $1 AND (NOT e.crude OR h.rank <= 0)
      AND (NOT $2::boolean OR e.common OR w.key IS NOT NULL)
    ORDER BY h.rank, w.position NULLS LAST, w.key IS NULL, e.common DESC, e.id
    LIMIT $3 OFFSET $4`;
@@ -137,7 +137,8 @@ export interface PageOptions {
 }
 
 /**
- * FR-263: entries matching a search, best first: a form exactly; a whole meaning, one of the first
+ * FR-263: entries matching a search, best first: a word written or read just so, then any form exactly (a
+ * search for the Spanish como finds como before comer); a whole meaning, one of the first
  * listed before the others; the start of a form; every word of the search in the meanings; and
  * the same with the last word unfinished. `forms` and `meaning` are folded. A wholly crude entry
  * is found by its exact form only.
@@ -159,6 +160,11 @@ export function searchEntries(
            FROM unnest($5::text[]) AS s (form)
            -- Everything that starts with the form, as a range the index can use.
            JOIN dictionary_forms f ON f.form ~>=~ s.form AND f.form ~<~ (s.form || chr(1114111))
+         UNION ALL
+         SELECT e.id, -1 FROM unnest($5::text[]) AS s (form)
+           JOIN dictionary_forms f ON f.form = s.form
+           JOIN dictionary_entries e ON e.id = f.entry_id
+            AND lower($7) IN (lower(e.written), lower(e.reading))
          UNION ALL
          SELECT id, CASE WHEN array_position(meanings, $6) <= 3 THEN 1 ELSE 2 END
            FROM dictionary_entries WHERE meanings @> ARRAY[$6::text]

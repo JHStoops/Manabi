@@ -14750,7 +14750,7 @@ export interface paths {
         content: {
           'application/json': {
             /** @enum {string} */
-            importer: 'kanjidic2' | 'jmdict' | 'kanjivg' | 'tatoeba' | 'level-lists';
+            importer: 'kanjidic2' | 'jmdict' | 'kanjivg' | 'tatoeba' | 'level-lists' | 'wiktionary';
             courseKey: string;
             file?: string;
           };

@@ -60,6 +60,22 @@ describeWithDb('dictionary API (FR-263, FR-264)', () => {
     return res.json<DictionaryPage>().items.map((e) => e.written);
   }
 
+  it('puts a course word before another word read the same, however it is typed (FR-263)', async () => {
+    await query(
+      pool(),
+      `WITH entry AS (
+         INSERT INTO dictionary_entries (course_id, source_id, written, reading, data, common, crude,
+                                         characters, meanings, meaning_words)
+         SELECT course_id, 'kana', 'みず', 'みず', data, false, false, '{}', meanings, meaning_words
+           FROM dictionary_entries WHERE written = '水' RETURNING id)
+       INSERT INTO dictionary_forms (entry_id, form)
+       SELECT entry.id, f.form FROM entry, dictionary_forms f
+         JOIN dictionary_entries e ON e.id = f.entry_id WHERE e.written = '水'`,
+    );
+    for (const q of ['みず', 'ミズ', 'mizu'])
+      expect((await words({ q, words: 'all' })).slice(0, 2)).toEqual(['水', 'みず']);
+  });
+
   it('finds a word by English, kana, kanji and romaji, with its course word and level', async () => {
     for (const q of ['water', 'みず', 'ミズ', '水', 'mizu']) {
       const [first] = (await get({ q })).json<DictionaryPage>().items;

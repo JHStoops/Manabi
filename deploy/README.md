@@ -41,6 +41,16 @@ docker compose exec app node dist/cli.js pack import /tmp/content/ja-en
 docker compose exec app node dist/cli.js import tatoeba ja-en /datasets/tatoeba
 ```
 
+For the Spanish course the image carries the word lists and the dictionary; its sentences come from the same Tatoeba download (run the download again if yours is from before Spanish was added):
+
+```sh
+docker compose exec app node dist/cli.js pack import /tmp/content/es-en --structure-only
+docker compose exec app node dist/cli.js import level-lists es-en
+docker compose exec app node dist/cli.js import wiktionary es-en   # the dictionary: about 150 MB in the database
+docker compose exec app node dist/cli.js pack import /tmp/content/es-en
+docker compose exec app node dist/cli.js import tatoeba es-en /datasets/tatoeba
+```
+
 Admins can also run or re-run an import from Admin > Imports; its file path is relative to `/datasets` and defaults to where the download script puts the dataset. Run `node dist/cli.js` without arguments for the other import commands. The `jmdict` import also fills the dictionary (every JMdict entry, about 230 MB in the database); after an update that adds it, run that import once. The datasets can be downloaded again at any time, so they need no backup. Outside Docker the same script is `npm run download --workspace @manabi/importers -- <dir>`.
 
 ## Nginx Proxy Manager

@@ -19,6 +19,7 @@ import {
   importKanjiVg,
   importLevelLists,
   importTatoeba,
+  importWiktionary,
 } from './modules/imports/service';
 
 const USAGE = `Usage: manabi pack lint <dir>   (database checks too when DATABASE_URL is set)
@@ -28,6 +29,7 @@ const USAGE = `Usage: manabi pack lint <dir>   (database checks too when DATABAS
        manabi import kanjidic2 <course-key> <file>
        manabi import level-lists <course-key>
        manabi import jmdict <course-key> <file>
+       manabi import wiktionary <course-key>
        manabi import kanjivg <course-key> <file>
        manabi import tatoeba <course-key> <dir>
        manabi create-admin <username>   (asks for the password, or reads it from stdin)
@@ -68,6 +70,9 @@ function command(args: string[]): ((pool: Pool) => Promise<unknown>) | null {
   }
   if (group === 'import' && name === 'level-lists' && !file) {
     return (pool) => importLevelLists(pool, { courseKey: arg });
+  }
+  if (group === 'import' && name === 'wiktionary' && !file) {
+    return (pool) => importWiktionary(pool, { courseKey: arg });
   }
   if (group === 'pack' && name === 'gaps' && !file) {
     return (pool) => wordsWithoutSentence(pool, arg);

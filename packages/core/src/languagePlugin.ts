@@ -113,6 +113,8 @@ export interface TtsVoice {
   locale: string;
   /** Which text to send to the engine. */
   input: 'reading' | 'written';
+  /** Changes that text to what the engine must read to pronounce it right (#527). */
+  respell?: (text: string) => string;
 }
 
 /** Id of a Node-only morphological analyzer adapter in packages/importers, e.g. "kuromoji-ipadic". */
@@ -174,6 +176,22 @@ export interface GrammarPointPatterns {
  * numbers, counters and names do not). Deciding that is language knowledge (FR-240).
  */
 export type SegmentedTile = Tile & { counted: boolean };
+
+/** FR-235: which Tatoeba sentences the import takes for a language. */
+export interface ExampleSentenceRules {
+  /** The language's code in Tatoeba's exports (ISO 639-3), e.g. "jpn". */
+  language: string;
+  /** The longest sentence taken, as `lengthOf` counts. */
+  maxLength: number;
+  lengthOf(text: string): number;
+  /** Whether a learner of the course should meet it (script, regional forms). */
+  suits(text: string, tokens: readonly AnalyzerToken[]): boolean;
+  /**
+   * Leave a sentence out when each of its words already has this many; for a language with far
+   * more sentences than lessons and reviews can use. Absent: every sentence is taken.
+   */
+  enoughPerWord?: number;
+}
 
 /** Text whose tiles `tokenize` returns: a sentence, or authored answer text, and its stored tiles. */
 export interface TokenizeInput {
@@ -423,6 +441,8 @@ export interface LanguagePlugin {
    * null). The plugin never imports the analyzer itself.
    */
   analyzer: AnalyzerId | null;
+  /** FR-235: which sentences the Tatoeba import takes. Absent: the language has no such import. */
+  exampleSentences?: ExampleSentenceRules;
   /**
    * FR-238: pure function from analyzer tokens to tiles (surface, base form, reading), each marked
    * whether it counts toward the vocabulary level (FR-235).

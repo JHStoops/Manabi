@@ -76,22 +76,20 @@ export interface ParsedTatoeba {
 
 /** The FR-235 filters, in the order they are counted; `blocked` is the FR-237 blocklist. */
 const FILTERS = [
-  'noTranslation',
-  'latin',
   'tooLong',
   'notNative',
+  'noTranslation',
+  'unsuited',
   'blocked',
   'unknownWords',
+  // Not a fault: the plugin has `enoughPerWord` sentences for each of its words.
+  'enough',
 ] as const;
 export type TatoebaFilter = (typeof FILTERS)[number];
 
-const MAX_LENGTH = 15;
 // Enough to choose from without filling the import run's row.
 const MAX_EXAMPLES = 5;
 const MAX_BLOCKING_WORDS = 100;
-const LATIN = /\p{Script=Latin}/u;
-// FR-235: only spaces and punctuation are left out of the length; symbols such as ♪ count.
-const SPACE_OR_PUNCTUATION = /[\p{P}\p{Z}]/gu;
 
 function perFilter<T>(value: () => T): Record<TatoebaFilter, T> {
   return Object.fromEntries(FILTERS.map((f) => [f, value()])) as Record<TatoebaFilter, T>;
@@ -104,15 +102,21 @@ async function* rows(file: string): AsyncGenerator<string[]> {
   }
 }
 
+/**
+ * The same text in memory of its own. A field cut out of a line keeps the whole piece of the file
+ * it was read in alive: 1.6 KB for each of 240,000 short sentences.
+ */
+const copy = (text: string) => Buffer.from(text).toString();
+
 // Tatoeba writes \N for an empty field.
 const owner = (value: string | undefined): string | null =>
   !value || value === '\\N' ? null : value;
 
 /**
  * FR-235, SDD section 10 step 5: reads the unpacked Tatoeba exports in `dir` (see `datasets.ts`)
- * and keeps a Japanese sentence only if it has a direct English translation, has no Latin
- * letters, is at most 15 characters excluding spaces and punctuation, its owner declares native
- * Japanese (level 5) in the user languages export, and every tile the plugin counts matches a
+ * and keeps a sentence of the course language only if it has a direct English translation, is
+ * short and suitable by the plugin's `exampleSentences`, its owner declares the language native
+ * (level 5) in the user languages export, and every tile the plugin counts matches a
  * wanted word by its base form, as written or as read, or by other forms the plugin gives the
  * tile and the word (`data`: the word item's merged data, if it has an item). `levels` orders
  * the levels, easiest first.
@@ -127,6 +131,9 @@ export async function parseTatoeba(
   points: readonly LevelledGrammarPoint[],
   blocked: ReadonlySet<string> = new Set(),
 ): Promise<ParsedTatoeba> {
+  const rules = plugin.exampleSentences;
+  if (!rules) throw new Error(`Tatoeba: the ${plugin.name} plugin has no exampleSentences`);
+  const { language } = rules;
   const manifest = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8')) as {
     version?: string;
   };
@@ -134,16 +141,33 @@ export async function parseTatoeba(
 
   const native = new Set<string>();
   for await (const [lang, level, username] of rows(join(dir, 'user_languages.csv'))) {
-    if (lang === 'jpn' && level === '5' && username) native.add(username);
+    if (lang === language && level === '5' && username) native.add(username);
   }
+  const sentences = join(dir, `${language}_sentences_detailed.tsv`);
+  const beforeTranslation = (text: string, user: string | null): TatoebaFilter[] => [
+    ...(rules.lengthOf(text) > rules.maxLength ? (['tooLong'] as const) : []),
+    ...(!user || !native.has(user) ? (['notNative'] as const) : []),
+  ];
+  // The exports hold millions of sentences, so only the links and translations of those that fail
+  // at most one filter by themselves are kept in memory.
   const links = new Map<string, number[]>();
-  for await (const [jpn, eng] of rows(join(dir, 'jpn-eng_links.tsv'))) {
-    links.set(jpn!, [...(links.get(jpn!) ?? []), Number(eng)]);
+  for await (const [id, , text, user] of rows(sentences)) {
+    if (id && text && beforeTranslation(text, owner(user)).length < 2) links.set(id, []);
   }
-  const linked = new Set([...links.values()].flat().map(String));
+  const linked = new Set<string>();
+  for await (const [id, eng] of rows(join(dir, `${language}-eng_links.tsv`))) {
+    const of = links.get(id!);
+    if (!of) continue;
+    of.push(Number(eng));
+    linked.add(eng!);
+  }
   const english = new Map<string, TatoebaText>();
   for await (const [id, , text, user] of rows(join(dir, 'eng_sentences_detailed.tsv'))) {
-    if (linked.has(id!) && text) english.set(id!, { sourceId: id!, text, owner: owner(user) });
+    if (linked.has(id!) && text) {
+      const name = owner(user);
+      const own = { sourceId: copy(id!), text: copy(text), owner: name && copy(name) };
+      english.set(own.sourceId, own);
+    }
   }
 
   // A tile's form matches a word written or read that way, or another form the plugin gives the
@@ -169,23 +193,26 @@ export async function parseTatoeba(
     challenging: {},
   };
   const blocking = new Map<string, BlockingWord>();
-  for await (const [id, , text, user] of rows(join(dir, 'jpn_sentences_detailed.tsv'))) {
+  const perWord = new Map<string, number>();
+  for await (const [id, , text, user] of rows(sentences)) {
     if (!id || !text) continue;
+    const sentenceOwner = owner(user);
+    const failed = beforeTranslation(text, sentenceOwner);
+    if (failed.length > 1) {
+      result.dropped[failed[0]!]++;
+      continue;
+    }
     const translations = (links.get(id) ?? [])
       .sort((a, b) => a - b)
       .map((engId) => english.get(String(engId)))
       .filter((t) => t !== undefined);
-    const sentenceOwner = owner(user);
-    const failed: TatoebaFilter[] = [];
     if (translations.length === 0) failed.push('noTranslation');
-    if (LATIN.test(text)) failed.push('latin');
-    if ([...text.replace(SPACE_OR_PUNCTUATION, '')].length > MAX_LENGTH) failed.push('tooLong');
-    if (!sentenceOwner || !native.has(sentenceOwner)) failed.push('notNative');
     if (failed[0]) result.dropped[failed[0]]++;
     // Its words matter only when it may be kept, or when one filter alone may drop it.
     if (failed.length > 1) continue;
 
     const segmented = await segmentSentence(plugin, text, points);
+    const unsuited = !rules.suits(text, segmented.tokens);
     const isBlocked = findBlockedWords(segmented.tiles, blocked).length > 0;
     const unknown = new Map<string, string>();
     let worst = -1;
@@ -210,7 +237,8 @@ export async function parseTatoeba(
       return { ...tile, word: word ? plugin.wordKey(word) : null };
     });
     if (failed.length === 0) {
-      if (isBlocked) {
+      if (unsuited) result.dropped.unsuited++;
+      else if (isBlocked) {
         result.dropped.blocked++;
         result.blockedIds.push(id);
       } else if (unknown.size > 0) {
@@ -229,6 +257,7 @@ export async function parseTatoeba(
         }
       }
     }
+    if (unsuited) failed.push('unsuited');
     if (isBlocked) failed.push('blocked');
     if (unknown.size > 0) failed.push('unknownWords');
     const [only] = failed;
@@ -239,6 +268,15 @@ export async function parseTatoeba(
         if (report.examples.length < MAX_EXAMPLES) report.examples.push({ sourceId: id, text });
       }
       continue;
+    }
+
+    const counted = tiles.flatMap((t) => t.word ?? []);
+    if (rules.enoughPerWord !== undefined) {
+      if (counted.every((word) => (perWord.get(word) ?? 0) >= rules.enoughPerWord!)) {
+        result.dropped.enough++;
+        continue;
+      }
+      for (const word of new Set(counted)) perWord.set(word, (perWord.get(word) ?? 0) + 1);
     }
 
     const [translation, ...others] = translations;

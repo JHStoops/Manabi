@@ -1,4 +1,4 @@
-import { importLevelListsJobSchema } from '@manabi/core';
+import { importCommittedJobSchema } from '@manabi/core';
 import { importLevelLists } from '../modules/imports/service';
 import { defineJob } from './define';
 
@@ -8,7 +8,7 @@ export const importLevelListsJob = defineJob<{ courseKey: string }>({
   // A failed import is already recorded in import_runs; retrying would only add failed rows.
   queue: { retryLimit: 0 },
   handler: async (data, { db, log }) => {
-    const { courseKey } = importLevelListsJobSchema.parse(data);
+    const { courseKey } = importCommittedJobSchema.parse(data);
     const summary = await importLevelLists(db, { courseKey });
     log.info({ job: 'import-level-lists', ...summary }, 'imported level lists');
     return summary;

@@ -45,12 +45,17 @@ test('content runs the content lint and the tests that read the pack', () => {
   expect(found.tests['apps/api']!.length).toBeLessThan(10);
 });
 
-test('the Spanish plugin runs its own tests and the app tests that name Spanish', () => {
+test('the Spanish plugin runs its own tests and the other tests that name Spanish', () => {
   const found = planFor('packages/lang-es/src/index.ts');
-  expect(found.typecheck).toEqual(['apps/api', 'apps/web', 'packages/lang-es']);
+  expect(found.typecheck).toEqual([
+    'apps/api',
+    'apps/web',
+    'packages/importers',
+    'packages/lang-es',
+  ]);
   expect(found.tests['packages/lang-es']).toBe('all');
   expect(found.tests['packages/lang-ja']).toBeUndefined();
-  expect(found.tests['packages/importers']).toBeUndefined();
+  expect(found.tests['packages/importers']).toBe('all');
   expect(found.tests['apps/web']).toContain('apps/web/src/CourseSelector.test.tsx');
   expect(found.tests['apps/web']!.length).toBeLessThan(count('apps/web') / 4);
   expect(found.tests['apps/api']!.length).toBeLessThan(count('apps/api') / 4);

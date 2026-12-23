@@ -1,0 +1,52 @@
+import { spanish } from '@manabi/lang-es';
+import type { AnalyzerToken } from '@manabi/core';
+import { loadAnalyzer } from './segmentation';
+
+// #526: the Spanish plugin choosing between the readings of the committed lexicon. These are
+// everyday sentences that were once read wrongly.
+let analyze: (text: string) => AnalyzerToken[];
+beforeAll(async () => {
+  analyze = await loadAnalyzer('lexicon-es');
+});
+
+test.each([
+  ['¿Por qué lloras?', 'por qué llorar'],
+  ['Por supuesto.', 'por supuesto'],
+  ['Él me ve.', 'él me ver'],
+  ['Se fue a casa.', 'se ir a casa'],
+  ['Ve a casa.', 'ir a casa'],
+  ['Ven conmigo.', 'venir conmigo'],
+  ['Sé amable.', 'ser amable'],
+  ['Sé la verdad.', 'saber el verdad'],
+  ['Di la verdad.', 'decir el verdad'],
+  ['Haz ejercicio.', 'hacer ejercicio'],
+  ['Nadie vino.', 'nadie venir'],
+  ['Vino sin avisar.', 'venir sin avisar'],
+  ['Vino tinto.', 'vino tinto'],
+  ['Como estaba enfermo, no fui.', 'como estar enfermo no ser'],
+  ['Es la una y media.', 'ser el un y medio'],
+  ['Me siento en la silla.', 'me sentar en el silla'],
+  ['Me siento mal.', 'me sentir mal'],
+  ['No para de llover.', 'no parar de llover'],
+  ['Es para mi hermano.', 'ser para mi hermano'],
+  ['Gana mucho dinero.', 'ganar mucho dinero'],
+  ['Uno de mis amigos.', 'uno de mi amigo'],
+  ['Vivo aquí desde hace un año.', 'vivir aquí desde hacer un año'],
+  ['Es alto e interesante.', 'ser alto y interesante'],
+  ['Son las cuatro y media.', 'ser el cuatro y medio'],
+  ['¿Cuánto cuesta la bicicleta?', 'cuánto costar el bicicleta'],
+  ['La guitarra es demasiado cara.', 'el guitarra ser demasiado caro'],
+  ['Nos gustan las películas divertidas.', 'nos gustar el película divertido'],
+  ['Los martes estudio inglés.', 'el martes estudiar inglés'],
+  ['A veces canto en casa.', 'a vez cantar en casa'],
+  ['Hay más comida.', 'haber más comida'],
+  ['La comida está en la mesa.', 'el comida estar en el mesa'],
+  ['El estudio está cerca.', 'el estudio estar cerca'],
+])('%s', (text, bases) => {
+  expect(
+    spanish
+      .segment(analyze(text))
+      .map((t) => t.base)
+      .join(' '),
+  ).toBe(bases);
+});

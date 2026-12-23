@@ -26,6 +26,7 @@ describeSchema(
   [
     ['an importer with a file', { importer: 'jmdict', courseKey: 'ja-en', file: 'jmdict/x' }],
     ['the default file', { importer: 'level-lists', courseKey: 'ja-en' }],
+    ['the Wiktionary dictionary', { importer: 'wiktionary', courseKey: 'es-en' }],
   ],
   [
     ['an unknown importer', { importer: 'wikipedia', courseKey: 'ja-en' }],

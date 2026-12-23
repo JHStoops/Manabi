@@ -204,7 +204,7 @@ export async function parseJmdict(
   };
 }
 
-/** One JMdict entry as the dictionary stores it (FR-263). */
+/** One entry as the dictionary stores it (FR-263). */
 export interface DictionaryImport {
   sourceId: string;
   written: string;
@@ -213,7 +213,7 @@ export interface DictionaryImport {
   common: boolean;
   crude: boolean;
   characters: string[];
-  /** Every spelling and reading, search-only ones too. */
+  /** Every form that finds it: spellings, readings, search-only and inflected ones too. */
   forms: string[];
   /** Whole meanings as a learner would type them: "deer", not "deer (esp. the sika deer)". */
   meanings: string[];
@@ -223,7 +223,7 @@ const CRUDE = new Set(['vulg', 'derog', 'X']);
 const DICTIONARY_BATCH = 2000;
 
 /** "to eat (e.g. soup)" is also searched as "to eat" and "eat". */
-function meaningTerms(gloss: string): string[] {
+export function meaningTerms(gloss: string): string[] {
   const bare = gloss
     .replace(/\([^()]*\)/g, ' ')
     .replace(/\s+/g, ' ')

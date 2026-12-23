@@ -7,11 +7,13 @@ import {
   wordReviewFacets,
 } from '@manabi/core';
 import { checkAnswer, normalizeAnswer } from './answer';
+import { exampleSentences } from './exampleSentences';
 import { conjugationMode } from './conjugationMode';
 import { itemSchemas } from './itemSchemas';
 import { libraryFields, lookupKeys, phrases, searchKey, wantedForms, wordKey } from './lookup';
 import { numbersMode } from './numbers';
 import { disambiguate, segment } from './segment';
+import { latinAmericanSpelling } from './voice';
 import { answerClip, itemReading, teachingCard, wordGenerators } from './words';
 
 export * from './conjugate';
@@ -52,21 +54,21 @@ export const spanish: LanguagePlugin = {
   reviewFacets: wordReviewFacets,
   libraryFields,
   searchKey,
-  // #527 picks the voice by ear; the locale is the device voice's.
+  // The owner can pick another voice by ear (#542); the locale is the device voice's.
   ttsVoice: {
     provider: 'kokoro',
     voice: 'ef_dora',
     providerLanguage: 'e',
     locale: 'es-MX',
     input: 'written',
+    respell: latinAmericanSpelling,
   },
   readingOf: (tiles) => tiles.map((t) => t.surface).join(' '),
   itemReading,
   voicedItemTypes: ['word'],
   wordKey,
-  // shortcut: words are split on spaces, with no base forms, until #525 adds the lexicon of word
-  // forms whose readings `segment` chooses between.
-  analyzer: null,
+  analyzer: 'lexicon-es',
+  exampleSentences,
   segment,
   wantedForms,
   detectGrammar: (tokens, points) => matchGrammar(disambiguate(tokens), points),
