@@ -4,10 +4,11 @@ import { createLanguagePluginRegistry } from '@manabi/core';
 import type { CourseListEntry, LanguageFeatures, LanguagePlugin } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
 import { spanish } from '@manabi/lang-es';
+import { russian } from '@manabi/lang-ru';
 import { useApi, useSettings } from './session';
 
 /** The language plugins the web app ships; a course names its plugin (FR-242). */
-export const plugins = createLanguagePluginRegistry([japanese, spanish]);
+export const plugins = createLanguagePluginRegistry([japanese, spanish, russian]);
 
 /** The active course's plugin; null while loading, with no active course, or an unknown plugin. */
 export const ActivePluginContext = createContext<LanguagePlugin | null>(null);

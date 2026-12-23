@@ -70,6 +70,8 @@ export type InputMode = string;
 /**
  * An annotation attached to a span of a sentence (e.g. furigana). `start` and
  * `end` are UTF-16 code-unit offsets into the tiles' surfaces joined (end exclusive).
+ * `kind` 'mark': `value` is a combining character drawn on the span (a stress mark) rather than
+ * text above it.
  */
 export type Annotation = { start: number; end: number; kind: string; value: string };
 
@@ -105,8 +107,11 @@ export interface ScriptInfo {
 export interface TtsVoice {
   /** TtsProvider adapter id, e.g. "kokoro". */
   provider: string;
-  /** Provider voice id, e.g. "jf_alpha". */
-  voice: string;
+  /**
+   * Provider voice id, e.g. "jf_alpha". Null: the engine has no voice for the language, so the
+   * server makes no clips and the learner's device speaks (NFR-23).
+   */
+  voice: string | null;
   /** Provider-specific language option (Kokoro's `lang_code`), if the provider needs one. */
   providerLanguage?: string;
   /** BCP 47 locale for the browser speechSynthesis fallback, e.g. "ja-JP". */

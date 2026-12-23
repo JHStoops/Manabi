@@ -16,7 +16,7 @@ the day the extract was downloaded.
 | File                   | What it is                                                           |
 | ---------------------- | -------------------------------------------------------------------- |
 | `manifest.json`        | Version, licence, attribution and homepage (stored on every run)     |
-| `forms.tsv.gz`         | 320,779 forms with 545,293 readings of 42,947 base words             |
+| `forms.tsv.gz`         | 320,778 forms with 545,364 readings of 42,947 base words             |
 | `entries.jsonl.gz`     | 57,740 entries for 56,850 words, 15,554 entries marked common        |
 | `extra-entries.tsv`    | By hand: listed words that Wiktionary lacks or has only as a form    |
 | `phrase-stress.tsv`    | By hand: the stress of words in phrases where two are possible       |
@@ -54,7 +54,7 @@ least once in 10 million words. The first tag is a part of speech (`PARTS_OF_SPE
 `packages/lang-ru/src/itemSchemas.ts`). Then:
 
 - **Cases:** `nominative`, `genitive`, `dative`, `accusative`, `instrumental`, `prepositional`, and for
-  a few words `partitive` (`ча́ю`) and `locative` (`в лесу́`).
+  a few words `partitive` (`ча́ю`), `locative` (`в лесу́`) and `paucal` (`два часа́`).
 - **Nouns:** the case, `s` or `p`, the gender (`m`, `f`, `n`, `mf`), `animate` or `inanimate`, and
   `proper` for names.
 - **Adjectives, determiners, pronouns, numbers:** the case, then `m`, `f`, `n` or `p`; `short` and `m`,

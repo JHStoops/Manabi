@@ -26,7 +26,7 @@ POS = {'noun': 'noun', 'name': 'noun', 'verb': 'verb', 'adj': 'adjective', 'adv'
        'intj': 'interjection', 'phrase': 'phrase', 'prep_phrase': 'phrase', 'proverb': 'phrase'}
 SKIP = {'table-tags', 'inflection-template', 'class', 'romanization', 'dated', 'obsolete', 'archaic', 'error-unrecognized-form',
         'error-unknown-tag'}
-CASES = ['nominative', 'genitive', 'dative', 'accusative', 'instrumental', 'prepositional', 'partitive', 'locative']
+CASES = ['nominative', 'genitive', 'dative', 'accusative', 'instrumental', 'prepositional', 'partitive', 'locative', 'paucal']
 WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
 RUSSIAN = re.compile(r'[а-яё]+(?:[ -][а-яё]+)*', re.I)
 STRESS = '\u0301'
@@ -220,7 +220,9 @@ def add_forms(entry, lemma):
             continue
         if pos == 'noun':
             number = 'p' if 'plural' in t else 's'
-            rows = [[case, number] for case in CASES if case in t and t & {'singular', 'plural'}]
+            rows = [[case, number] for case in CASES if case in t and (t & {'singular', 'plural'} or case == 'paucal')]
+            if 'locative' in t:
+                form = re.sub(r'^(?:в|во|на) ', '', form)
         elif pos == 'verb':
             rows = verb_tags(tags)
         elif pos in ('adjective', 'determiner', 'pronoun'):
@@ -291,7 +293,7 @@ def build_lemmas(entries):
 # --- order of the readings of a surface ------------------------------------------------------------
 
 # Which case a form most likely is, all else being equal: книги is seen as "of a book" and as "books".
-CASE_RANK = {'nominative': 0, 'accusative': 1, 'genitive': 2, 'prepositional': 3, 'dative': 4, 'instrumental': 5, 'partitive': 7, 'locative': 6}
+CASE_RANK = {'nominative': 0, 'accusative': 1, 'genitive': 2, 'prepositional': 3, 'dative': 4, 'instrumental': 5, 'partitive': 7, 'locative': 6, 'paucal': 7}
 POS_RANK = {'pronoun': 0, 'preposition': 0, 'conjunction': 1, 'determiner': 1, 'particle': 2, 'number': 2, 'adverb': 3, 'noun': 4, 'verb': 4,
             'adjective': 5, 'phrase': 6, 'interjection': 7}
 # Which part of speech a dictionary entry shows first; a noun like красный (a Red) is rarer than the adjective.
@@ -430,7 +432,9 @@ def all_forms(lemmas, participles, level):
             if not any(row == ['infinitive'] for _, row in x.forms):
                 add(start, w, [pos, 'infinitive', *aspect])
             for form, row in x.forms:
-                add(form, w, [pos, *row, *aspect])
+                # Two verbs may be written alike, and the tense tells which: помнит (remembers), помнёт (will crumple).
+                other = {('future', 'imperfective'): 'perfective', ('present', 'perfective'): 'imperfective'}.get((row[0], x.aspect))
+                add(form, w, [pos, *row, *([other] if other else aspect)], 3 if other else 0)
         elif pos in ('adjective', 'determiner', 'pronoun', 'number'):
             if not any(row[:1] == ['nominative'] for _, row in x.forms):
                 add(start, w, [pos] if not x.forms else [pos, 'nominative', 'm'])

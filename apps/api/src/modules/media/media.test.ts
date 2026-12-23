@@ -143,6 +143,18 @@ describeWithDb('media audio API', () => {
     ]);
   });
 
+  it('leaves a language without a voice to the device (#567, NFR-23)', async () => {
+    const tts = fakeTts();
+    const get = await start(tts.provider);
+    const id = await seedWord('дом', 'дом');
+    await query(pool(), `UPDATE courses SET plugin = 'ru', target_lang = 'ru'`);
+    const data = { written: 'дом', senses: [{ meanings: ['house'] }] };
+    await query(pool(), `UPDATE items SET data = $1`, [JSON.stringify(data)]);
+    const response = await get(`/api/v1/media/audio/item/${id}`);
+    expect(response.statusCode).toBe(503);
+    expect(tts.calls).toEqual([]);
+  });
+
   it('generates a kana clip from its character (#315, FR-130)', async () => {
     const tts = fakeTts();
     const get = await start(tts.provider);

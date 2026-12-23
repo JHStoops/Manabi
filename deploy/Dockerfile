@@ -8,6 +8,7 @@ COPY apps/web/package.json apps/web/
 COPY apps/api/package.json apps/api/
 COPY packages/core/package.json packages/core/
 COPY packages/lang-es/package.json packages/lang-es/
+COPY packages/lang-ru/package.json packages/lang-ru/
 COPY packages/lang-ja/package.json packages/lang-ja/
 COPY packages/api-client/package.json packages/api-client/
 COPY packages/importers/package.json packages/importers/
@@ -35,6 +36,7 @@ COPY apps/web/package.json apps/web/
 COPY apps/api/package.json apps/api/
 COPY packages/core/package.json packages/core/
 COPY packages/lang-es/package.json packages/lang-es/
+COPY packages/lang-ru/package.json packages/lang-ru/
 COPY packages/lang-ja/package.json packages/lang-ja/
 COPY packages/api-client/package.json packages/api-client/
 COPY packages/importers/package.json packages/importers/

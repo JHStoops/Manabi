@@ -68,7 +68,7 @@ export const en = {
     colorModes: { system: 'Follow the device', light: 'Light', dark: 'Dark' },
     readingAnnotations: 'Furigana',
     readingAnnotationModes: { always: 'Always', unlearned: 'Unlearned words only', never: 'Never' },
-    targetTextSize: 'Japanese text size',
+    targetTextSize: '{{language}} text size',
     textSizes: { normal: 'Normal', large: 'Large' },
     soundEffects: 'Sound effects',
     audioAutoplay: 'Play audio automatically',

@@ -17,7 +17,10 @@ export async function warmUpTts(
   { signal, tries = 24, waitMs = 5000 }: { signal?: AbortSignal; tries?: number; waitMs?: number },
 ): Promise<void> {
   const started = Date.now();
-  const left = languagePlugins.codes().map((code) => languagePlugins.get(code).ttsVoice);
+  const left = languagePlugins.codes().flatMap((code) => {
+    const { voice, providerLanguage } = languagePlugins.get(code).ttsVoice;
+    return voice === null ? [] : [{ voice, providerLanguage }];
+  });
   let error: unknown;
   for (let i = 0; i < tries && !signal?.aborted; i++) {
     try {

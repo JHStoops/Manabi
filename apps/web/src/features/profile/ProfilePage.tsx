@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import styled from '@emotion/styled';
 import { useTheme } from '@emotion/react';
@@ -16,7 +16,7 @@ import {
   updateMeRequestSchema,
 } from '@manabi/core';
 import type { Theme as ThemeName, User, z } from '@manabi/core';
-import { useFeatures } from '../../state/plugins';
+import { ActivePluginContext, useFeatures } from '../../state/plugins';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { fieldEdge, floating, panel, tapTarget, themeFor, visuallyHidden } from '../../theme';
 import type { ManabiTheme } from '../../theme';
@@ -361,6 +361,7 @@ function SettingsForm({ user }: { user: User }) {
   const dispatch = useSessionDispatch();
   const theme = useTheme();
   const features = useFeatures();
+  const plugin = useContext(ActivePluginContext);
   // null: unchanged.
   const [displayName, setDisplayName] = useState<string | null>(null);
   const [changes, setChanges] = useState<Changes>({});
@@ -528,19 +529,25 @@ function SettingsForm({ user }: { user: User }) {
             optionLabel={(mode) => t(`profile.colorModes.${mode}`)}
             onChange={(colorMode) => set({ colorMode })}
           />
-          {/* FR-241. shortcut: the labels say Japanese and furigana since ja is the only course;
-              take them from the plugin once a second language with readings lands. */}
+          {/* FR-241 */}
           {features.readingAnnotations && (
             <>
               <Choice
-                label={t('profile.readingAnnotations')}
-                value={s.readingAnnotations}
-                options={readingAnnotationModeSchema.options}
+                label={plugin?.readingAnnotationsLabel ?? t('profile.readingAnnotations')}
+                // Learned items are characters: without them "unlearned only" marks every word.
+                value={
+                  !features.characterStudy && s.readingAnnotations === 'unlearned'
+                    ? 'always'
+                    : s.readingAnnotations
+                }
+                options={readingAnnotationModeSchema.options.filter(
+                  (mode) => features.characterStudy || mode !== 'unlearned',
+                )}
                 optionLabel={(mode) => t(`profile.readingAnnotationModes.${mode}`)}
                 onChange={(readingAnnotations) => set({ readingAnnotations })}
               />
               <Choice
-                label={t('profile.targetTextSize')}
+                label={t('profile.targetTextSize', { language: plugin?.name })}
                 value={s.targetTextSize}
                 options={textSizeSchema.options}
                 optionLabel={(size) => t(`profile.textSizes.${size}`)}

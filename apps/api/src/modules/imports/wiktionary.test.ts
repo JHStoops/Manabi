@@ -25,13 +25,13 @@ describeWithDb('importWiktionary (#525, FR-226, FR-234, FR-263, NFR-62)', () => 
   });
   afterAll(() => rm(dir, { recursive: true }));
 
-  async function seed(): Promise<number> {
+  async function seed(language = 'es', title = 'Spanish'): Promise<number> {
     const course = await insertCourse(pool(), {
-      key: 'es-en',
-      targetLang: 'es',
+      key: `${language}-en`,
+      targetLang: language,
       baseLang: 'en',
-      plugin: 'es',
-      title: 'Spanish for English speakers',
+      plugin: language,
+      title: `${title} for English speakers`,
     });
     return course.id;
   }
@@ -44,8 +44,8 @@ describeWithDb('importWiktionary (#525, FR-226, FR-234, FR-263, NFR-62)', () => 
       [courseId, level, words],
     );
 
-  async function search(courseId: number, text: string): Promise<string[]> {
-    const meaning = languagePlugins.get('es').searchKey(text);
+  async function search(courseId: number, text: string, language = 'es'): Promise<string[]> {
+    const meaning = languagePlugins.get(language).searchKey(text);
     const page = { courseId, commonOnly: false, limit: 20, offset: 0 };
     return (await searchEntries(pool(), { ...page, forms: [meaning], meaning, text })).map(
       (e) => e.written,
@@ -149,4 +149,24 @@ describeWithDb('importWiktionary (#525, FR-226, FR-234, FR-263, NFR-62)', () => 
     );
     expect(progress).toEqual({ n: 0 });
   }, 120_000);
+
+  it('imports the committed Russian dictionary, and a second time changes nothing (#565)', async () => {
+    const courseId = await seed('ru', 'Russian');
+    await importLevelLists(pool(), { courseKey: 'ru-en' });
+    const first = await importWiktionary(pool(), { courseKey: 'ru-en' });
+    expect(first).toMatchObject({ added: 9636, skipped: 0, unmatched: [] });
+    expect(await findItemByKey(pool(), 'ru:word:книга')).toMatchObject({
+      level_code: 'A1',
+      data: { stressed: 'кни́га', gender: 'f' },
+    });
+    // An inflected form, one with е for ё, and an English meaning.
+    expect((await search(courseId, 'книгу', 'ru'))[0]).toBe('книга');
+    expect((await search(courseId, 'идет', 'ru'))[0]).toBe('идти');
+    expect(await search(courseId, 'book', 'ru')).toContain('книга');
+    expect(await importWiktionary(pool(), { courseKey: 'ru-en' })).toMatchObject({
+      added: 0,
+      updated: 0,
+      dictionary: { added: 0, updated: 0, removed: 0 },
+    });
+  }, 240_000);
 });

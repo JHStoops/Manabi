@@ -84,7 +84,7 @@ function place(text: string | undefined, tiles: readonly Tile[]): number[] | nul
 
 /**
  * FR-140, SDD section 9: stored tiles as text, with `<ruby>` readings from the plugin's
- * `annotate` in the learner's furigana mode and at the learner's target text size. A plugin
+ * `annotate` (or marks on its letters) in the learner's furigana mode and at the learner's target text size. A plugin
  * without reading annotations (FR-241) gets none. `text`, when given, is shown around the tiles,
  * so its punctuation stays. FR-093 (#76): each tile is a button that opens its word card, or its
  * phrase's.
@@ -158,11 +158,17 @@ export function AnnotatedText({
     // Annotations lie within one tile (the plugin annotates tile by tile).
     for (const a of annotations.filter((a) => a.start >= start && a.end <= end)) {
       if (a.start > at) inner.push(joined.slice(at, a.start));
+      const span = joined.slice(a.start, a.end);
+      // A mark belongs to its letter (a stress mark, the dots of ё), so it is plain text.
       inner.push(
-        <ruby key={a.start}>
-          {joined.slice(a.start, a.end)}
-          <rt>{a.value}</rt>
-        </ruby>,
+        a.kind === 'mark' ? (
+          `${span}${a.value}`.normalize('NFC')
+        ) : (
+          <ruby key={a.start}>
+            {span}
+            <rt>{a.value}</rt>
+          </ruby>
+        ),
       );
       at = a.end;
     }

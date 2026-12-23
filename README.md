@@ -39,6 +39,7 @@ apps/api/           Fastify API, worker, SQL migrations
 packages/core/      Shared types, Zod schemas, LanguagePlugin interface
 packages/lang-ja/   Japanese language plugin
 packages/lang-es/   Spanish language plugin
+packages/lang-ru/   Russian language plugin
 packages/api-client/ Typed fetch client generated from the OpenAPI document
 packages/importers/ Content importers (KANJIDIC2, JMdict, Wiktionary, ...)
 content/ja-en/      Japanese-from-English content pack
