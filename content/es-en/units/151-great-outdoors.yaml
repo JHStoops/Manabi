@@ -1,0 +1,1361 @@
+# B1 unit 151. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:great-outdoors
+section: es-en:b1-2
+title: The great outdoors
+status: published
+lessons:
+  - key: es-en:b1:great-outdoors:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:acampar
+      - es:word:colina
+      - es:word:pradera
+      - es:word:ladera
+      - es:word:arroyo
+      - es:word:duna
+      - es:word:cerro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cafetera
+              match: coffee maker
+              item: es:word:cafetera
+            - term: fregar
+              match: to scrub
+              item: es:word:fregar
+            - term: lavadora
+              match: washing machine
+              item: es:word:lavadora
+            - term: detergente
+              match: detergent
+              item: es:word:detergente
+            - term: jarra
+              match: jug
+              item: es:word:jarra
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: utensilio
+              match: utensil
+              item: es:word:utensilio
+            - term: desechable
+              match: disposable
+              item: es:word:desechable
+            - term: inútil
+              match: useless
+              item: es:word:inútil
+            - term: grifo
+              match: faucet
+              item: es:word:grifo
+            - term: gota
+              match: drop
+              item: es:word:gota
+  - key: es-en:b1:great-outdoors:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:remontar
+      - es:word:escalar
+      - es:word:escala
+      - es:word:excursionista
+      - es:word:expedición
+      - es:word:explorar
+      - es:word:safari
+      - es:word:rambla
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bandeja
+              match: tray
+              item: es:word:bandeja
+            - term: filtro
+              match: filter
+              item: es:word:filtro
+            - term: microondas
+              match: microwave
+              item: es:word:microondas
+            - term: derretir
+              match: to melt
+              item: es:word:derretir
+            - term: dorar
+              match: to brown
+              item: es:word:dorar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vaciar
+              match: to empty
+              item: es:word:vaciar
+            - term: vaina
+              match: pod
+              item: es:word:vaina
+            - term: coser
+              match: to sew
+              item: es:word:coser
+            - term: aguja
+              match: needle
+              item: es:word:aguja
+            - term: cafetera
+              match: coffee maker
+              item: es:word:cafetera
+  - key: es-en:b1:great-outdoors:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:atardecer
+      - es:word:madrugada
+      - es:word:relámpago
+      - es:word:rayo
+      - es:word:raya
+      - es:word:tormenta
+      - es:word:caluroso
+      - es:word:humedad
+      - es:word:templar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tostar
+              match: to toast
+              item: es:word:tostar
+            - term: machacar
+              match: to crush
+              item: es:word:machacar
+            - term: revolver
+              match: to stir
+              item: es:word:revolver
+            - term: agregar
+              match: to add
+              item: es:word:agregar
+            - term: enfriar
+              match: to cool
+              item: es:word:enfriar
+  - key: es-en:b1:great-outdoors:aunque-indicative-subjunctive
+    type: grammar
+    title: 'Aunque llueve, aunque llueva: even though, even if'
+    status: published
+    items:
+      - es:grammar:aunque-indicative-subjunctive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even though it's raining, we're going camping.
+            (you can see the rain)”?
+          options:
+            - text: Aunque lloverá, vamos a acampar.
+            - text: Aunque llueve, vamos a acampar.
+            - text: Aunque llover, vamos a acampar.
+            - text: Aunque de llover, vamos a acampar.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it rains tomorrow, we will go camping.”?
+          options:
+            - text: Aunque llueve mañana, iremos a acampar.
+            - text: Aunque llovió mañana, iremos a acampar.
+            - text: Aunque si llueve mañana, iremos a acampar.
+            - text: Aunque llueva mañana, iremos a acampar.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Although it rained all night, we slept well.”?
+          options:
+            - text: Aunque llueva toda la noche, dormimos bien.
+            - text: Aunque llovió toda la noche, dormimos bien.
+            - text: Aunque lloverá toda la noche, dormimos bien.
+            - text: Aunque llover toda la noche, dormimos bien.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He may be your brother, but he is wrong. (use
+            tener razón)”?
+          options:
+            - text: Aunque ser tu hermano, no tiene razón.
+            - text: Aunque será tu hermano, no tiene razón.
+            - text: Aunque sea tu hermano, no tiene razón.
+            - text: Aunque fuiste tu hermano, no tiene razón.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Aunque me lo pidas, no iré.” mean?
+          options:
+            - text: Even if you ask me, I will not go.
+            - text: Although you asked me, I did not go.
+            - text: You asked me, so I will go.
+            - text: If you do not ask me, I will not go.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Subiremos al cerro aunque haga calor.” mean?
+          options:
+            - text: We climbed the hill because it was hot.
+            - text: We will climb the hill even if it is hot.
+            - text: It is hot when we climb the hill.
+            - text: We will climb the hill if it is not hot.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Aunque hace sol, tengo frío.” mean?
+          options:
+            - text: Even though it is sunny, I am cold.
+            - text: Even if it is sunny, I will be cold.
+            - text: It is not sunny, so I am cold.
+            - text: When it is sunny, I am not cold.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Somebody says “Aunque esté enferma, trabajará.” Is she ill now?
+          options:
+            - text: We do not know.
+            - text: Yes, she is ill.
+            - text: No, she is well.
+            - text: She was ill yesterday.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Aunque ayer ___ una tormenta, no pasó nada.” Which form fits?
+          options:
+            - text: hubo
+            - text: haya
+            - text: habrá
+            - text: hay
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Aunque no me ___, te digo la verdad.” (perhaps you will not believe me)
+            Which form fits?
+          options:
+            - text: crees
+            - text: creíste
+            - text: creas
+            - text: creer
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if it is difficult, I will do it. (use ser)
+          before: 'Aunque '
+          after: ' difícil, lo haré.'
+          accept:
+            - text: sea
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Although I am tired, I cannot sleep. (a fact; use estar)
+          before: 'Aunque '
+          after: ' cansado, no puedo dormir.'
+          accept:
+            - text: estoy
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even if you run, you will not arrive in time. (to a friend)
+          before: 'Aunque '
+          after: ', no llegarás a tiempo.'
+          accept:
+            - text: corras
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will not tell you, even if you get angry. (to a friend; use enojarse)
+          before: 'No te lo diré, aunque te '
+          after: .
+          accept:
+            - text: enojes
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even though he had a map, he got lost. (use tener)
+          before: 'Aunque '
+          after: ' un mapa, se perdió.'
+          accept:
+            - text: tenía
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will go even if nobody comes with me. (use venir)
+          before: 'Iré aunque nadie '
+          after: ' conmigo.'
+          accept:
+            - text: venga
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We will leave at dawn even if it is cold. (use al amanecer, hacer)
+          answer:
+            text: Saldremos al amanecer aunque haga frío.
+            tiles:
+              - surface: saldremos
+                base: salir
+                reading: saldremos
+                item: es:word:salir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: amanecer
+                base: amanecer
+                reading: amanecer
+                item: es:word:amanecer
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: haga
+                base: hacer
+                reading: haga
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+          distractors:
+            - surface: hará
+              base: hacer
+              reading: hará
+              item: es:word:hacer
+            - surface: hacer
+              base: hacer
+              reading: hacer
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even though the hill is not high, it is hard to climb. (use ser)
+          answer:
+            text: Aunque la colina no es alta, es difícil subirla.
+            tiles:
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: colina
+                base: colina
+                reading: colina
+                item: es:word:colina
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: alta
+                base: alto
+                reading: alta
+                item: es:word:alto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: difícil
+                base: difícil
+                reading: difícil
+                item: es:word:difícil
+              - surface: subirla
+                base: subir
+                reading: subirla
+                item: es:word:subir
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: sea
+              base: ser
+              reading: sea
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even if it takes hours, we will find it. (use tardar, we)
+          answer:
+            text: Aunque tardemos horas, lo encontraremos.
+            tiles:
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: tardemos
+                base: tardar
+                reading: tardemos
+                item: es:word:tardar
+              - surface: horas
+                base: hora
+                reading: horas
+                item: es:word:hora
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: encontraremos
+                base: encontrar
+                reading: encontraremos
+                item: es:word:encontrar
+          distractors:
+            - surface: tardamos
+              base: tardar
+              reading: tardamos
+              item: es:word:tardar
+            - surface: tardar
+              base: tardar
+              reading: tardar
+              item: es:word:tardar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if you do not like it, you have to eat it. (to a friend; use tener
+            que)
+          answer:
+            text: Aunque no te guste, tienes que comerlo.
+            tiles:
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: guste
+                base: gustar
+                reading: guste
+                item: es:word:gustar
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: comerlo
+                base: comer
+                reading: comerlo
+                item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I love her even though she does not love me. (use querer)
+          answer:
+            text: La quiero aunque ella no me quiere.
+            tiles:
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Although the storm was terrible, nobody was afraid. (use tener miedo)
+          answer:
+            text: Aunque la tormenta era terrible, nadie tenía miedo.
+            tiles:
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tormenta
+                base: tormenta
+                reading: tormenta
+                item: es:word:tormenta
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: terrible
+                base: terrible
+                reading: terrible
+                item: es:word:terrible
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: tenía
+                base: tener
+                reading: tenía
+                item: es:word:tener
+              - surface: miedo
+                base: miedo
+                reading: miedo
+                item: es:word:miedo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I will buy it even if it is expensive. (use ser caro)
+          answer:
+            text: Lo compraré aunque sea caro.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: compraré
+                base: comprar
+                reading: compraré
+                item: es:word:comprar
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: caro
+                base: caro
+                reading: caro
+                item: es:word:caro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:b1:great-outdoors:donde-como-quieras
+    type: grammar
+    title: 'Donde quieras, como quieras: wherever, however you like'
+    status: published
+    items:
+      - es:grammar:donde-como-quieras
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Sit wherever you like. (to a friend)”?
+          options:
+            - text: Siéntate dónde quieres.
+            - text: Siéntate donde querer.
+            - text: Siéntate a donde querrás tú.
+            - text: Siéntate donde quieras.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “—When shall I come? —Whenever you like. (to a
+            friend)”?
+          options:
+            - text: —¿Cuándo vengo? —Cuando quieras.
+            - text: —¿Cuándo vengo? —Cuándo quieres.
+            - text: —¿Cuándo vengo? —Cuando querrás.
+            - text: —¿Cuándo vengo? —Cuando querer.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I do what I want.”?
+          options:
+            - text: Hago lo que quiero.
+            - text: Hago lo que quiera yo hoy.
+            - text: Hago que lo quiero.
+            - text: Hago lo que querer.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do it as best you can. (to a friend)”?
+          options:
+            - text: Hazlo cómo puedes.
+            - text: Hazlo como poder.
+            - text: Hazlo como podrás tú.
+            - text: Hazlo como puedas.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Como tú digas.” mean?
+          options:
+            - text: How do you say it?
+            - text: I eat what you say.
+            - text: You say it like me.
+            - text: As you say.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Puedes invitar a quien quieras.” mean?
+          options:
+            - text: You can invite the person who loves you.
+            - text: Who can you invite?
+            - text: You can invite whoever you like.
+            - text: You can invite someone who wants to come.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Explora la zona, pero no vayas donde no haya nadie.” mean?
+          options:
+            - text: Explore the area where nobody goes.
+            - text: Explore the area, but do not go where there is nobody.
+            - text: Nobody explores the area where you are going.
+            - text: Do not explore the area if there are people.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: A waiter says “Siéntense donde quieran.” Where do you sit?
+          options:
+            - text: at the table he shows you
+            - text: at any table
+            - text: outside
+            - text: at the bar
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Escala con quien ___, pero nunca solo.” Which form fits?
+          options:
+            - text: puedes
+            - text: poder
+            - text: pudiste
+            - text: puedas
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mi abuelo vive donde ___, en su pueblo.” (it is a fact) Which form
+            fits?
+          options:
+            - text: nació
+            - text: nazca
+            - text: nacerá
+            - text: nacer
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Put the bags wherever you can. (to a friend; use poder)
+          before: 'Pon las bolsas donde '
+          after: .
+          accept:
+            - text: puedas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: —How shall I cut it? —However you like. (to a friend)
+          before: —¿Cómo lo corto? —
+          after: ' quieras.'
+          accept:
+            - text: Como
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You can eat as much as you like. (to several people; use querer)
+          before: 'Pueden comer todo lo que '
+          after: .
+          accept:
+            - text: quieran
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Come whenever you want. (to a woman you do not know)
+          before: 'Venga cuando '
+          after: .
+          accept:
+            - text: quiera
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They always do what they want.
+          before: 'Siempre hacen lo que '
+          after: .
+          accept:
+            - text: quieren
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will go wherever you tell me. (to a friend; use decir)
+          before: 'Iré donde me '
+          after: .
+          accept:
+            - text: digas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We can camp wherever there is water. (use haber)
+          answer:
+            text: Podemos acampar donde haya agua.
+            tiles:
+              - surface: podemos
+                base: poder
+                reading: podemos
+                item: es:word:poder
+              - surface: acampar
+                base: acampar
+                reading: acampar
+                item: es:word:acampar
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Paint it whatever color you like. (to a friend)
+          answer:
+            text: Píntalo del color que quieras.
+            tiles:
+              - surface: píntalo
+                base: pintar
+                reading: píntalo
+                item: es:word:pintar
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: color
+                base: color
+                reading: color
+                item: es:word:color
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: quieras
+                base: querer
+                reading: quieras
+                item: es:word:querer
+          distractors:
+            - surface: quieres
+              base: querer
+              reading: quieres
+              item: es:word:querer
+            - surface: cuál
+              base: cuál
+              reading: cuál
+              item: es:word:cuál
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Tell the story as you remember it. (to a friend; use recordarla)
+          answer:
+            text: Cuenta la historia como la recuerdes.
+            tiles:
+              - surface: cuenta
+                base: cuenta
+                reading: cuenta
+                item: es:word:cuenta
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: historia
+                base: historia
+                reading: historia
+                item: es:word:historia
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: recuerdes
+                base: recordar
+                reading: recuerdes
+                item: es:word:recordar
+          distractors:
+            - surface: recordar
+              base: recordar
+              reading: recordar
+              item: es:word:recordar
+            - surface: cómo
+              base: cómo
+              reading: cómo
+              item: es:word:cómo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You can call me whenever you like. (to a friend)
+          answer:
+            text: Puedes llamarme cuando quieras.
+            tiles:
+              - surface: puedes
+                base: poder
+                reading: puedes
+                item: es:word:poder
+              - surface: llamarme
+                base: llamar
+                reading: llamarme
+                item: es:word:llamar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: quieras
+                base: querer
+                reading: quieras
+                item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Whoever wants to come has to get up early. (use quien)
+          answer:
+            text: Quien quiera venir tiene que levantarse temprano.
+            tiles:
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: quiera
+                base: querer
+                reading: quiera
+                item: es:word:querer
+              - surface: venir
+                base: venir
+                reading: venir
+                item: es:word:venir
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: levantarse
+                base: levantar
+                reading: levantarse
+                item: es:word:levantar
+              - surface: temprano
+                base: temprano
+                reading: temprano
+                item: es:word:temprano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I will do whatever you ask me. (to a friend; use lo que, pedir)
+          answer:
+            text: Haré lo que me pidas.
+            tiles:
+              - surface: haré
+                base: hacer
+                reading: haré
+                item: es:word:hacer
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: pidas
+                base: pedir
+                reading: pidas
+                item: es:word:pedir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: We always camp where there is shade. (use sombra)
+          answer:
+            text: Siempre acampamos donde hay sombra.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: acampamos
+                base: acampar
+                reading: acampamos
+                item: es:word:acampar
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: sombra
+                base: sombra
+                reading: sombra
+                item: es:word:sombra
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+  - key: es-en:b1:great-outdoors:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:great-outdoors:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the early hours of the morning”?
+          options:
+            - text: la madrugada
+            - text: el atardecer
+            - text: el relámpago
+            - text: la ladera
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Aunque haya tormenta, la expedición saldrá al atardecer.”
+            mean?
+          options:
+            - text: The expedition left at dusk because of the storm.
+            - text: The storm will start at dusk.
+            - text: Even if there is a storm, the expedition will leave at dusk.
+            - text: Although there was a storm, the expedition left at dawn.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a small river?
+          options:
+            - text: un cerro
+            - text: una duna
+            - text: una pradera
+            - text: un arroyo
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you see in the sky during a storm?
+          options:
+            - text: un relámpago
+            - text: una rambla
+            - text: una colina
+            - text: una escala
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Camp wherever you like. (to several people; use querer)
+          before: 'Acampen donde '
+          after: .
+          accept:
+            - text: quieran
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even though it is very hot, there is no humidity. (use hacer)
+          before: 'Aunque '
+          after: ' mucho calor, no hay humedad.'
+          accept:
+            - text: hace
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We explored the hillside. (use explorar)
+          before: ''
+          after: ' la ladera.'
+          accept:
+            - text: Exploramos
+            - text: Nosotros exploramos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They want to climb that hill. (use escalar, cerro)
+          answer:
+            text: Quieren escalar ese cerro.
+            tiles:
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: escalar
+                base: escalar
+                reading: escalar
+                item: es:word:escalar
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: cerro
+                base: cerro
+                reading: cerro
+                item: es:word:cerro
+          distractors:
+            - surface: escalen
+              base: escalar
+              reading: escalen
+              item: es:word:escalar
+            - surface: esa
+              base: ese
+              reading: esa
+              item: es:word:ese
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'A bolt of lightning fell near the tents. (use caer, casa: the house)'
+          answer:
+            text: Un rayo cayó cerca de la casa.
+            tiles:
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: rayo
+                base: rayo
+                reading: rayo
+                item: es:word:rayo
+              - surface: cayó
+                base: caer
+                reading: cayó
+                item: es:word:caer
+              - surface: cerca de
+                base: cerca de
+                reading: cerca de
+                item: es:word:cerca_de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: navegación
+              match: navigation
+              item: es:word:navegación
+            - term: náutico
+              match: nautical
+              item: es:word:náutico
+            - term: nudo
+              match: knot
+              item: es:word:nudo
+            - term: bordear
+              match: to border
+              item: es:word:bordear
+            - term: coto
+              match: hunting or fishing reserve
+              item: es:word:coto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anzuelo
+              match: fish hook
+              item: es:word:anzuelo
+            - term: concha
+              match: shell
+              item: es:word:concha
+            - term: dragado
+              match: dredging
+              item: es:word:dragado
+            - term: embarcación
+              match: boat
+              item: es:word:embarcación
+            - term: sumergir
+              match: to submerge
+              item: es:word:sumergir
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: volador
+              match: flying
+              item: es:word:volador
+            - term: paraguas
+              match: umbrella
+              item: es:word:paraguas
+            - term: mojar
+              match: to wet
+              item: es:word:mojar
+            - term: visera
+              match: visor
+              item: es:word:visera
+            - term: plataforma
+              match: platform
+              item: es:word:plataforma
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vera
+              match: edge
+              item: es:word:vera
+            - term: golfo
+              match: gulf
+              item: es:word:golfo
+            - term: barlovento
+              match: windward side
+              item: es:word:barlovento
+            - term: buque
+              match: ship
+              item: es:word:buque
+            - term: cabo
+              match: rope
+              item: es:word:cabo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buceo
+              match: diving
+              item: es:word:buceo
+            - term: embarcar
+              match: to board
+              item: es:word:embarcar
+            - term: azafata
+              match: flight attendant
+              item: es:word:azafata
+            - term: cabina
+              match: cabin
+              item: es:word:cabina
+            - term: despistar
+              match: to throw off track
+              item: es:word:despistar

@@ -1,0 +1,1330 @@
+# B1 unit 163. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:wishes-regrets
+section: es-en:b1-3
+title: If only
+status: published
+lessons:
+  - key: es-en:b1:wishes-regrets:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:lamentable
+      - es:word:lágrima
+      - es:word:apartar
+      - es:word:oración
+      - es:word:distante
+      - es:word:seducir
+      - es:word:seductor
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: delantero
+              match: forward
+              item: es:word:delantero
+            - term: empatar
+              match: to tie
+              item: es:word:empatar
+            - term: puntuar
+              match: to score
+              item: es:word:puntuar
+            - term: fallar
+              match: to fail
+              item: es:word:fallar
+            - term: gol
+              match: goal
+              item: es:word:gol
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: boxeador
+              match: boxer
+              item: es:word:boxeador
+            - term: entrenar
+              match: to train
+              item: es:word:entrenar
+            - term: delantero
+              match: forward
+              item: es:word:delantero
+            - term: empatar
+              match: to tie
+              item: es:word:empatar
+            - term: puntuar
+              match: to score
+              item: es:word:puntuar
+  - key: es-en:b1:wishes-regrets:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:engañar
+      - es:word:tender
+      - es:word:voluntad
+      - es:word:rendir
+      - es:word:trato
+      - es:word:sensual
+      - es:word:sexo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: futbolista
+              match: footballer
+              item: es:word:futbolista
+            - term: balón
+              match: ball
+              item: es:word:balón
+            - term: torneo
+              match: tournament
+              item: es:word:torneo
+            - term: pelotero
+              match: baseball player
+              item: es:word:pelotero
+            - term: campeón
+              match: champion
+              item: es:word:campeón
+  - key: es-en:b1:wishes-regrets:ojala-past
+    type: grammar
+    title: 'Ojalá pudiera: wishing for what is not likely'
+    status: published
+    items:
+      - es:grammar:ojala-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I wish I could go. (but I can't)”?
+          options:
+            - text: Ojalá pueda ir.
+            - text: Ojalá podría ir.
+            - text: Ojalá puedo ir.
+            - text: Ojalá pudiera ir.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope I can go. (perhaps)”?
+          options:
+            - text: Ojalá pudiera ir.
+            - text: Ojalá pueda ir.
+            - text: Ojalá podré ir.
+            - text: Ojalá poder ir.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I wish it weren't Monday.”?
+          options:
+            - text: Ojalá no sea lunes.
+            - text: Ojalá no fuera lunes.
+            - text: Ojalá no es lunes.
+            - text: Ojalá no sería lunes.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “If only I were young again!”?
+          options:
+            - text: ¡Quién fuera joven otra vez!
+            - text: ¡Quién sea joven otra vez!
+            - text: ¡Quién sería joven otra vez!
+            - text: ¡Quién es joven otra vez!
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ojalá vivieras más cerca.” mean?
+          options:
+            - text: I hope you will come closer.
+            - text: I would like to live closer.
+            - text: You lived closer before.
+            - text: I wish you lived closer.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¡Quién tuviera tu voluntad!” mean?
+          options:
+            - text: Who has your willpower?
+            - text: Nobody has as much willpower as you!
+            - text: You had more willpower than me!
+            - text: If only I had your willpower!
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “—¿Eres millonario? —¡Ojalá!” mean?
+          options:
+            - text: —Are you a millionaire? —I wish!
+            - text: —Are you a millionaire? —Of course!
+            - text: —Are you a millionaire? —Never!
+            - text: —Are you a millionaire? —Perhaps.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Somebody says “Ojalá tuviera un hermano.” Does that person have a
+            brother?
+          options:
+            - text: No.
+            - text: Yes, one.
+            - text: Yes, but far away.
+            - text: We do not know.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Mañana es la entrevista. Ojalá me ___ el trabajo.” (it is possible)
+            Which form fits?
+          options:
+            - text: dan
+            - text: den
+            - text: darían
+            - text: dieron
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Ojalá mi abuela ___ aquí ahora.” (she cannot be) Which form fits?
+          options:
+            - text: esté
+            - text: estará
+            - text: estuviera
+            - text: estaba
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I wish I knew the answer. (use saber)
+          before: 'Ojalá '
+          after: ' la respuesta.'
+          accept:
+            - text: supiera
+            - text: supiese
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I wish there were more time. (use haber)
+          before: 'Ojalá '
+          after: ' más tiempo.'
+          accept:
+            - text: hubiera
+            - text: hubiese
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I wish we had a garden. (use tener)
+          before: 'Ojalá '
+          after: ' un jardín.'
+          accept:
+            - text: tuviéramos
+            - text: tuviésemos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wish it did not hurt so much. (use doler)
+          before: 'Ojalá no '
+          after: ' tanto.'
+          accept:
+            - text: doliera
+            - text: doliese
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I hope they come tomorrow. (they may; use venir)
+          before: 'Ojalá '
+          after: ' mañana.'
+          accept:
+            - text: vengan
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I wish he loved me. (use querer)
+          before: 'Ojalá me '
+          after: .
+          accept:
+            - text: quisiera
+            - text: quisiese
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I wish I did not have to work today. (use tener que)
+          answer:
+            text: Ojalá no tuviera que trabajar hoy.
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tuviera
+                base: tener
+                reading: tuviera
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: tengo
+              base: tener
+              reading: tengo
+              item: es:word:tener
+            - surface: tendría
+              base: tener
+              reading: tendría
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 5
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I wish my parents understood me. (use entender)
+          answer:
+            text: Ojalá mis padres me entendieran.
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: entendieran
+                base: entender
+                reading: entendieran
+                item: es:word:entender
+          distractors:
+            - surface: entienden
+              base: entender
+              reading: entienden
+              item: es:word:entender
+            - surface: entenderían
+              base: entender
+              reading: entenderían
+              item: es:word:entender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I wish it were easier to say it. (use ser)
+          answer:
+            text: Ojalá fuera más fácil decirlo.
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: fuera
+                base: ser
+                reading: fuera
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+              - surface: decirlo
+                base: decir
+                reading: decirlo
+                item: es:word:decir
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: sería
+              base: ser
+              reading: sería
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I wish I could stay with you. (to a friend; use quedarse)
+          answer:
+            text: Ojalá pudiera quedarme contigo.
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: pudiera
+                base: poder
+                reading: pudiera
+                item: es:word:poder
+              - surface: quedarme
+                base: quedar
+                reading: quedarme
+                item: es:word:quedar
+              - surface: contigo
+                base: contigo
+                reading: contigo
+                item: es:word:contigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I wish I were taller. (a man; use ser)
+          answer:
+            text: Ojalá fuera más alto.
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: fuera
+                base: ser
+                reading: fuera
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: alto
+                base: alto
+                reading: alto
+                item: es:word:alto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I wish winter were shorter. (use el invierno, corto)
+          answer:
+            text: Ojalá el invierno fuera más corto.
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: invierno
+                base: invierno
+                reading: invierno
+                item: es:word:invierno
+              - surface: fuera
+                base: ser
+                reading: fuera
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: corto
+                base: corto
+                reading: corto
+                item: es:word:corto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I hope it is not raining when we arrive. (use llover; it is possible)
+          answer:
+            text: Ojalá no llueva cuando lleguemos.
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: llueva
+                base: llover
+                reading: llueva
+                item: es:word:llover
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: lleguemos
+                base: llegar
+                reading: lleguemos
+                item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+  - key: es-en:b1:wishes-regrets:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:plantear
+      - es:word:pretender
+      - es:word:intención
+      - es:word:intento
+      - es:word:satisfacer
+      - es:word:disfrute
+      - es:word:recompensa
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: competir
+              match: to compete
+              item: es:word:competir
+            - term: triunfo
+              match: triumph
+              item: es:word:triunfo
+            - term: triunfante
+              match: triumphant
+              item: es:word:triunfante
+            - term: triunfador
+              match: winner
+              item: es:word:triunfador
+            - term: seguidor
+              match: fan
+              item: es:word:seguidor
+  - key: es-en:b1:wishes-regrets:me-gustaria-que
+    type: grammar
+    title: 'Me gustaría que vinieras: I would like you to'
+    status: published
+    items:
+      - es:grammar:me-gustaria-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I would like you to come. (to a friend)”?
+          options:
+            - text: Me gustaría que vengas tú ayer.
+            - text: Me gustaría que vendrías.
+            - text: Me gustaría venirte.
+            - text: Me gustaría que vinieras.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I would like to go.”?
+          options:
+            - text: Me gustaría que fuera yo.
+            - text: Me gustaría ir.
+            - text: Me gustaría que voy.
+            - text: Me gustaría iría.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Would you mind if I opened the window? (to a
+            friend)”?
+          options:
+            - text: ¿Te importaría que abriría la ventana?
+            - text: ¿Te importaría abrir yo que la ventana?
+            - text: ¿Te importaría que abriera la ventana?
+            - text: ¿Te importaría que abro la ventana?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Would you mind opening the window? (to a friend)”?
+          options:
+            - text: ¿Te importaría que abrir la ventana?
+            - text: ¿Te importaría abres la ventana?
+            - text: ¿Te importaría abriendo la ventana?
+            - text: ¿Te importaría abrir la ventana?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Preferiría que no se lo dijeras a nadie.” mean?
+          options:
+            - text: I would rather not tell anyone.
+            - text: I would prefer to tell you alone.
+            - text: Nobody would tell you what I prefer.
+            - text: I would rather you did not tell anyone.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Me encantaría que me escribieras más.” mean?
+          options:
+            - text: I would love you to write to me more.
+            - text: I would love to write to you more.
+            - text: I loved what you wrote to me.
+            - text: You love writing to me.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “—¿Le importaría que me sentara aquí? —No, claro que no.”
+            mean?
+          options:
+            - text: The person may sit down.
+            - text: The person may not sit down.
+            - text: The seat belongs to somebody else.
+            - text: The person does not want to sit down.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Nos gustaría que ___ más puntuales.” Which form fits?
+          options:
+            - text: fueran
+            - text: sean
+            - text: serían
+            - text: son
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “A mis padres les gustaría que yo ___ médico.” Which form fits?
+          options:
+            - text: sea
+            - text: sería
+            - text: ser
+            - text: fuera
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is the most polite?
+          options:
+            - text: Cierro la puerta.
+            - text: ¿Le importaría que cerrara la puerta?
+            - text: ¿Cierro la puerta?
+            - text: Quiero cerrar la puerta.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I would like you to be happy. (to a friend; use ser)
+          before: 'Me gustaría que '
+          after: ' feliz.'
+          accept:
+            - text: fueras
+            - text: fueses
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We would like them to know it. (use saber)
+          before: 'Nos gustaría que lo '
+          after: .
+          accept:
+            - text: supieran
+            - text: supiesen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She would prefer us to go by train. (use ir)
+          before: 'Preferiría que '
+          after: ' en tren.'
+          accept:
+            - text: fuéramos
+            - text: fuésemos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I would love it if it snowed. (use nevar)
+          before: 'Me encantaría que '
+          after: .
+          accept:
+            - text: nevara
+            - text: nevase
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I would like to know your intentions. (to a friend; use conocer)
+          before: 'Me gustaría '
+          after: ' tus intenciones.'
+          accept:
+            - text: conocer
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Would you mind if we talked later? (to a friend; use hablar)
+          before: '¿Te importaría que '
+          after: ' luego?'
+          accept:
+            - text: habláramos
+            - text: hablásemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I would like you to give me an answer today. (to a friend; use dar)
+          answer:
+            text: Me gustaría que me dieras una respuesta hoy.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: dieras
+                base: dar
+                reading: dieras
+                item: es:word:dar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: respuesta
+                base: respuesta
+                reading: respuesta
+                item: es:word:respuesta
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: das
+              base: dar
+              reading: das
+              item: es:word:dar
+            - surface: des
+              base: des
+              reading: des
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 7
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My aunt would like us to visit her.
+          answer:
+            text: A mi tía le gustaría que la visitáramos.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: tía
+                base: tío
+                reading: tía
+                item: es:word:tío
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: visitáramos
+                base: visitar
+                reading: visitáramos
+                item: es:word:visitar
+          distractors:
+            - surface: visitamos
+              base: visitar
+              reading: visitamos
+              item: es:word:visitar
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I would rather you did not smoke here. (to a friend)
+          answer:
+            text: Preferiría que no fumaras aquí.
+            tiles:
+              - surface: preferiría
+                base: preferir
+                reading: preferiría
+                item: es:word:preferir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: fumaras
+                base: fumar
+                reading: fumaras
+                item: es:word:fumar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: fumas
+              base: fumar
+              reading: fumas
+              item: es:word:fumar
+            - surface: fumes
+              base: fumar
+              reading: fumes
+              item: es:word:fumar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I would love you to meet my parents. (to a friend; use conocer)
+          answer:
+            text: Me encantaría que conocieras a mis padres.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: encantaría
+                base: encantar
+                reading: encantaría
+                item: es:word:encantar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: conocieras
+                base: conocer
+                reading: conocieras
+                item: es:word:conocer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Would you mind waiting a moment? (to a woman you do not know)
+          answer:
+            text: ¿Le importaría esperar un momento?
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: importaría
+                base: importar
+                reading: importaría
+                item: es:word:importar
+              - surface: esperar
+                base: esperar
+                reading: esperar
+                item: es:word:esperar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: momento
+                base: momento
+                reading: momento
+                item: es:word:momento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: What would you like me to do? (to a friend; use gustar)
+          answer:
+            text: ¿Qué te gustaría que hiciera?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hiciera
+                base: hacer
+                reading: hiciera
+                item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I would like there to be more trees in my street. (use haber)
+          answer:
+            text: Me gustaría que hubiera más árboles en mi calle.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: árboles
+                base: árbol
+                reading: árboles
+                item: es:word:árbol
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 8
+              - 3
+              - 4
+              - 5
+  - key: es-en:b1:wishes-regrets:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:wishes-regrets:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He tried to deceive me. (use engañar)”?
+          options:
+            - text: Intentó engañarme.
+            - text: Intentó apartarme.
+            - text: Intentó tenderme.
+            - text: Intentó rendirme.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “No tenía intención de engañarte.” mean?
+          options:
+            - text: You did not mean to deceive me.
+            - text: I tried to deceive you.
+            - text: I had no way of deceiving you.
+            - text: I did not mean to deceive you.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What runs down your face when you cry?
+          options:
+            - text: una lágrima
+            - text: una oración
+            - text: un trato
+            - text: un sexo
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Se rindió” means that he…
+          options:
+            - text: started again
+            - text: gave up
+            - text: won
+            - text: ran away
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I wish I had more willpower. (use tener)
+          before: 'Ojalá '
+          after: ' más voluntad.'
+          accept:
+            - text: tuviera
+            - text: tuviese
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I would like you to tell me your intentions. (to a friend; use gustar)
+          before: 'Me '
+          after: ' que me dijeras tus intenciones.'
+          accept:
+            - text: gustaría
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Let's make a deal. (use hacer)
+          before: 'Hagamos un '
+          after: .
+          accept:
+            - text: trato
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is lamentable that nobody tries. (use intentarlo)
+          answer:
+            text: Es lamentable que nadie lo intente.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: lamentable
+                base: lamentable
+                reading: lamentable
+                item: es:word:lamentable
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: intente
+                base: intentar
+                reading: intente
+                item: es:word:intentar
+          distractors:
+            - surface: intenta
+              base: intentar
+              reading: intenta
+              item: es:word:intentar
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What do you intend to do? (to a friend; use pretender)
+          answer:
+            text: ¿Qué pretendes hacer?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: pretendes
+                base: pretender
+                reading: pretendes
+                item: es:word:pretender
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lotería
+              match: lottery
+              item: es:word:lotería
+            - term: apostar
+              match: to bet
+              item: es:word:apostar
+            - term: azar
+              match: chance
+              item: es:word:azar
+            - term: partir
+              match: to leave
+              item: es:word:partir
+            - term: partida
+              match: game
+              item: es:word:partida
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aristócrata
+              match: aristocrat
+              item: es:word:aristócrata
+            - term: mansión
+              match: mansion
+              item: es:word:mansión
+            - term: privilegiar
+              match: to favor
+              item: es:word:privilegiar
+            - term: exceso
+              match: excess
+              item: es:word:exceso
+            - term: excesivo
+              match: excessive
+              item: es:word:excesivo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abundancia
+              match: abundance
+              item: es:word:abundancia
+            - term: abundante
+              match: abundant
+              item: es:word:abundante
+            - term: infinito
+              match: infinite
+              item: es:word:infinito
+            - term: eterno
+              match: eternal
+              item: es:word:eterno
+            - term: inesperado
+              match: unexpected
+              item: es:word:inesperado
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inevitable
+              match: inevitable
+              item: es:word:inevitable
+            - term: innecesario
+              match: unnecessary
+              item: es:word:innecesario
+            - term: ventaja
+              match: advantage
+              item: es:word:ventaja
+            - term: poderoso
+              match: powerful
+              item: es:word:poderoso
+            - term: universo
+              match: universe
+              item: es:word:universo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: espacial
+              match: space
+              item: es:word:espacial
+            - term: invento
+              match: invention
+              item: es:word:invento
+            - term: instante
+              match: instant
+              item: es:word:instante
+            - term: predecir
+              match: to predict
+              item: es:word:predecir
+            - term: predicción
+              match: prediction
+              item: es:word:predicción
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ángel
+              match: angel
+              item: es:word:ángel
+            - term: transformación
+              match: transformation
+              item: es:word:transformación
+            - term: narrar
+              match: to narrate
+              item: es:word:narrar
+            - term: relato
+              match: story
+              item: es:word:relato
+            - term: relatar
+              match: to tell
+              item: es:word:relatar

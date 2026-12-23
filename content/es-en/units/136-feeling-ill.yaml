@@ -1,0 +1,1222 @@
+# B1 unit 136. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:feeling-ill
+section: es-en:b1-1
+title: Not feeling well
+status: published
+lessons:
+  - key: es-en:b1:feeling-ill:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:ojalá
+      - es:word:gripe
+      - es:word:infección
+      - es:word:herida
+      - es:word:fractura
+      - es:word:insomnio
+      - es:word:náusea
+      - es:word:vértigo
+      - es:word:malestar
+      - es:word:marear
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diferencia
+              match: difference
+              item: es:word:diferencia
+            - term: comparar
+              match: to compare
+              item: es:word:comparar
+            - term: contrario
+              match: opposite
+              item: es:word:contrario
+            - term: viceversa
+              match: vice versa
+              item: es:word:viceversa
+            - term: correspondiente
+              match: corresponding
+              item: es:word:correspondiente
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: maldito
+              match: damned
+              item: es:word:maldito
+            - term: cojo
+              match: lame
+              item: es:word:cojo
+            - term: chulo
+              match: cute
+              item: es:word:chulo
+            - term: diferencia
+              match: difference
+              item: es:word:diferencia
+            - term: comparar
+              match: to compare
+              item: es:word:comparar
+  - key: es-en:b1:feeling-ill:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:inyección
+      - es:word:pastilla
+      - es:word:clínico
+      - es:word:cirugía
+      - es:word:respiración
+      - es:word:virus
+      - es:word:contagiar
+      - es:word:desmayar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diverso
+              match: diverse
+              item: es:word:diverso
+            - term: adecuar
+              match: to adapt
+              item: es:word:adecuar
+            - term: vincular
+              match: to link
+              item: es:word:vincular
+            - term: tras
+              match: after
+              item: es:word:tras
+            - term: central
+              match: central
+              item: es:word:central
+  - key: es-en:b1:feeling-ill:subjunctive-irregular
+    type: grammar
+    title: 'Sea, tenga, haga, vaya: irregular subjunctives'
+    status: published
+    items:
+      - es:grammar:subjunctive-irregular
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the subjunctive of “tener” with “tú””?
+          options:
+            - text: tienes
+            - text: tengas
+            - text: tenes
+            - text: tendrás
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the subjunctive of “ir” with “nosotros””?
+          options:
+            - text: vamos
+            - text: iremos
+            - text: vayamos
+            - text: íbamos
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the subjunctive of “hacer” with “ella””?
+          options:
+            - text: hace
+            - text: haga
+            - text: hizo
+            - text: hará
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the subjunctive of “saber” with “ustedes””?
+          options:
+            - text: saben
+            - text: sepan
+            - text: sabrán
+            - text: supieron
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Quiero que haya paz.” mean?
+          options:
+            - text: I want to have done it in peace.
+            - text: I want there to be peace.
+            - text: There is peace because I want it.
+            - text: I want him to be calm.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Prefiero que vayas tú.” mean?
+          options:
+            - text: I would rather go with you.
+            - text: You prefer to go.
+            - text: I would rather you went.
+            - text: I prefer you to him.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “La enfermera quiere que esté tranquilo.” mean?
+          options:
+            - text: The nurse wants me to be calm.
+            - text: The nurse is calm.
+            - text: The nurse wants to be left alone.
+            - text: The nurse wanted it to be quiet.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where does “ponga” come from?
+          options:
+            - text: pones
+            - text: puse
+            - text: poner + ga
+            - text: pongo
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No quiero que me ___ la verdad.” Which form fits?
+          options:
+            - text: dices
+            - text: dirás
+            - text: digas
+            - text: dijiste
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Necesito que ___ aquí a las seis.” (you, a friend) Which form fits?
+          options:
+            - text: estás
+            - text: seas
+            - text: estés
+            - text: estar
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want you to be happy. (to a friend; use ser)
+          before: 'Quiero que '
+          after: ' feliz.'
+          accept:
+            - text: seas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you want me to go to the pharmacy? (to a friend)
+          before: '¿Quieres que '
+          after: ' a la farmacia?'
+          accept:
+            - text: vaya
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The doctor wants us to do more exercise. (a man; use hacer)
+          before: 'El médico quiere que '
+          after: ' más ejercicio.'
+          accept:
+            - text: hagamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I need you to give me an injection. (to a nurse, polite)
+          before: 'Necesito que me '
+          after: ' una inyección.'
+          accept:
+            - text: dé
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She does not want her parents to know it.
+          before: 'No quiere que sus padres lo '
+          after: .
+          accept:
+            - text: sepan
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We want you to come tomorrow. (to a friend)
+          before: 'Queremos que '
+          after: ' mañana.'
+          accept:
+            - text: vengas
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo, subjunctive
+          word: poner
+          accept:
+            - text: ponga
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros, subjunctive
+          word: ser
+          accept:
+            - text: seamos
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: tú, subjunctive
+          word: salir
+          accept:
+            - text: salgas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not want you to be afraid. (to a friend; use tener miedo)
+          answer:
+            text: No quiero que tengas miedo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tengas
+                base: tener
+                reading: tengas
+                item: es:word:tener
+              - surface: miedo
+                base: miedo
+                reading: miedo
+                item: es:word:miedo
+          distractors:
+            - surface: tienes
+              base: tener
+              reading: tienes
+              item: es:word:tener
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They want me to tell the truth.
+          answer:
+            text: Quieren que diga la verdad.
+            tiles:
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: diga
+                base: decir
+                reading: diga
+                item: es:word:decir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          distractors:
+            - surface: digo
+              base: decir
+              reading: digo
+              item: es:word:decir
+            - surface: hable
+              base: hablar
+              reading: hable
+              item: es:word:hablar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want you to bring the pills. (to a friend; use pastilla)
+          answer:
+            text: Quiero que traigas las pastillas.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: traigas
+                base: traer
+                reading: traigas
+                item: es:word:traer
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: pastillas
+                base: pastilla
+                reading: pastillas
+                item: es:word:pastilla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I would rather you put it here. (to a friend; use lo)
+          answer:
+            text: Prefiero que lo pongas aquí.
+            tiles:
+              - surface: prefiero
+                base: preferir
+                reading: prefiero
+                item: es:word:preferir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: pongas
+                base: poner
+                reading: pongas
+                item: es:word:poner
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Do you want me to be your friend? (a man, to a friend)
+          answer:
+            text: ¿Quieres que sea tu amigo?
+            tiles:
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b1:feeling-ill:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:sufrimiento
+      - es:word:presión
+      - es:word:colesterol
+      - es:word:ambulancia
+      - es:word:fallecer
+      - es:word:aliviar
+      - es:word:resistencia
+      - es:word:toser
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: corte
+              match: cut
+              item: es:word:corte
+            - term: ejemplar
+              match: copy
+              item: es:word:ejemplar
+            - term: pasivo
+              match: passive
+              item: es:word:pasivo
+            - term: estable
+              match: stable
+              item: es:word:estable
+            - term: miserable
+              match: miserable
+              item: es:word:miserable
+  - key: es-en:b1:feeling-ill:esperar-que
+    type: grammar
+    title: 'Espero que te mejores, ojalá: hoping'
+    status: published
+    items:
+      - es:grammar:esperar-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope you get better soon. (to a friend)”?
+          options:
+            - text: Espero que te mejoras pronto.
+            - text: Espero mejorarte pronto.
+            - text: Espero que te mejores pronto.
+            - text: Espero te mejores que pronto.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope it is not serious.”?
+          options:
+            - text: Espero que no sea grave.
+            - text: Espero que no es grave.
+            - text: Espero no ser grave que.
+            - text: Espero que no será grave a.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's hope it does not rain.”?
+          options:
+            - text: Ojalá no llueve.
+            - text: Ojalá no lloverá.
+            - text: Ojalá no llueva.
+            - text: Ojalá no llover.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope to be well tomorrow.”?
+          options:
+            - text: Espero que esté bien mañana yo.
+            - text: Espero que estoy bien mañana.
+            - text: Espero estar bien mañana.
+            - text: Espero estoy bien mañana.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “—¿Es gripe? —Espero que no.” mean?
+          options:
+            - text: —Is it the flu? —I hope not.
+            - text: —Is it the flu? —I am not waiting.
+            - text: —Is it the flu? —I do not know.
+            - text: —Is it the flu? —I do not hope so much.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ojalá tengan pastillas para el dolor.” mean?
+          options:
+            - text: I hope they have pills for the pain.
+            - text: They have pills for the pain.
+            - text: I hope to have a pill for the pain.
+            - text: They had no pills for the pain.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Esperamos que la herida se cure pronto.” mean?
+          options:
+            - text: We hope that the wound heals soon.
+            - text: We are waiting for a cure.
+            - text: We hope to cure the wound.
+            - text: The wound will heal while we wait.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ojalá ___ buenas noticias.” Which form fits?
+          options:
+            - text: hay
+            - text: habrá
+            - text: había
+            - text: haya
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Espero que los niños no se ___.” (to catch it) Which form fits?
+          options:
+            - text: contagian
+            - text: contagien
+            - text: contagiaron
+            - text: contagiar
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “—¿Aprobarás el examen? —¡___!” Which answer is a hope?
+          options:
+            - text: Enseguida
+            - text: Tampoco
+            - text: De nada
+            - text: Ojalá
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I hope you sleep well. (to a friend; use descansar)
+          before: 'Espero que '
+          after: .
+          accept:
+            - text: descanses
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I hope the ambulance arrives in time.
+          before: 'Espero que la ambulancia '
+          after: ' a tiempo.'
+          accept:
+            - text: llegue
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Let's hope they do not have an infection.
+          before: 'Ojalá no '
+          after: ' una infección.'
+          accept:
+            - text: tengan
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I hope they give me an injection and not a pill.
+          before: 'Espero que me '
+          after: ' una inyección y no una pastilla.'
+          accept:
+            - text: den
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She hopes to leave the hospital tomorrow. (use salir)
+          before: 'Espera '
+          after: ' del hospital mañana.'
+          accept:
+            - text: salir
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: —Will it hurt? —I hope not.
+          before: '—¿Dolerá? —Espero que '
+          after: .
+          accept:
+            - text: no
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I hope you feel better. (to a friend; use estar)
+          answer:
+            text: Espero que estés mejor.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: estés
+                base: estar
+                reading: estés
+                item: es:word:estar
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+          distractors:
+            - surface: estás
+              base: estar
+              reading: estás
+              item: es:word:estar
+            - surface: seas
+              base: ser
+              reading: seas
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I hope the pain goes away soon. (use irse)
+          answer:
+            text: Espero que el dolor se vaya pronto.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dolor
+                base: dolor
+                reading: dolor
+                item: es:word:dolor
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: vaya
+                base: ir
+                reading: vaya
+                item: es:word:ir
+              - surface: pronto
+                base: pronto
+                reading: pronto
+                item: es:word:pronto
+          distractors:
+            - surface: va
+              base: ir
+              reading: va
+              item: es:word:ir
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 6
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I hope the pills work! (use ojalá, funcionar)
+          answer:
+            text: ¡Ojalá funcionen las pastillas!
+            tiles:
+              - surface: ojalá
+                base: ojalá
+                reading: ojalá
+                item: es:word:ojalá
+              - surface: funcionen
+                base: funcionar
+                reading: funcionen
+                item: es:word:funcionar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: pastillas
+                base: pastilla
+                reading: pastillas
+                item: es:word:pastilla
+          distractors:
+            - surface: funcionan
+              base: funcionar
+              reading: funcionan
+              item: es:word:funcionar
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I hope they can help you. (to a friend; use ellos)
+          answer:
+            text: Espero que ellos te ayuden.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: ayuden
+                base: ayudar
+                reading: ayuden
+                item: es:word:ayudar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I hope you are not ill. (to a man, a friend; use enfermo)
+          answer:
+            text: Espero que no estés enfermo.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estés
+                base: estar
+                reading: estés
+                item: es:word:estar
+              - surface: enfermo
+                base: enfermo
+                reading: enfermo
+                item: es:word:enfermo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I hope everything goes well. (use salir)
+          answer:
+            text: Espero que todo salga bien.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: salga
+                base: salir
+                reading: salga
+                item: es:word:salir
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: We hope you like the hospital food. (to a friend)
+          answer:
+            text: Esperamos que te guste la comida del hospital.
+            tiles:
+              - surface: esperamos
+                base: esperar
+                reading: esperamos
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: guste
+                base: gustar
+                reading: guste
+                item: es:word:gustar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: comida
+                base: comida
+                reading: comida
+                item: es:word:comida
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 2
+              - 3
+  - key: es-en:b1:feeling-ill:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:feeling-ill:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have the flu.”?
+          options:
+            - text: Tengo cirugía.
+            - text: Tengo gripe.
+            - text: Tengo presión.
+            - text: Tengo resistencia.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'What does “No tosas sin taparte la boca: puedes contagiar a otros.”
+            mean?'
+          options:
+            - text: Do not cover your mouth when you cough.
+            - text: 'Do not cough without covering your mouth: you can infect others.'
+            - text: Others can give you a cough.
+            - text: Cover your mouth if others cough.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you call when somebody is seriously hurt?
+          options:
+            - text: una ambulancia
+            - text: una pastilla
+            - text: una inyección
+            - text: un malestar
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone who cannot sleep has…
+          options:
+            - text: insomnio
+            - text: náuseas
+            - text: vértigo
+            - text: una fractura
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I hope it is not an infection. (use ser)
+          before: 'Espero que no '
+          after: ' una infección.'
+          accept:
+            - text: sea
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you want me to go with you? (to a friend)
+          before: '¿Quieres que '
+          after: ' contigo?'
+          accept:
+            - text: vaya
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She fainted in the street. (use desmayarse)
+          before: 'Se '
+          after: ' en la calle.'
+          accept:
+            - text: desmayó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I get dizzy on boats. (use marearse)
+          answer:
+            text: Me mareo en los barcos.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: mareo
+                base: marear
+                reading: mareo
+                item: es:word:marear
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: barcos
+                base: barco
+                reading: barcos
+                item: es:word:barco
+          distractors:
+            - surface: mareas
+              base: marear
+              reading: mareas
+              item: es:word:marear
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I hope this relieves the pain.
+          answer:
+            text: Espero que esto alivie el dolor.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: esto
+                base: esto
+                reading: esto
+                item: es:word:esto
+              - surface: alivie
+                base: aliviar
+                reading: alivie
+                item: es:word:aliviar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dolor
+                base: dolor
+                reading: dolor
+                item: es:word:dolor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barbilla
+              match: chin
+              item: es:word:barbilla
+            - term: cabello
+              match: hair
+              item: es:word:cabello
+            - term: mejilla
+              match: cheek
+              item: es:word:mejilla
+            - term: pecho
+              match: chest
+              item: es:word:pecho
+            - term: pestaña
+              match: eyelash
+              item: es:word:pestaña
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: oído
+              match: ear
+              item: es:word:oído
+            - term: rostro
+              match: face
+              item: es:word:rostro
+            - term: pulgar
+              match: thumb
+              item: es:word:pulgar
+            - term: tobillo
+              match: ankle
+              item: es:word:tobillo
+            - term: cadera
+              match: hip
+              item: es:word:cadera
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cintura
+              match: waist
+              item: es:word:cintura
+            - term: hueso
+              match: bone
+              item: es:word:hueso
+            - term: esqueleto
+              match: skeleton
+              item: es:word:esqueleto
+            - term: izquierdo
+              match: left
+              item: es:word:izquierdo
+            - term: flaco
+              match: thin
+              item: es:word:flaco
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pelirrojo
+              match: redheaded
+              item: es:word:pelirrojo
+            - term: maquillar
+              match: to put makeup on
+              item: es:word:maquillar
+            - term: castaño
+              match: brown
+              item: es:word:castaño
+            - term: brillante
+              match: shiny
+              item: es:word:brillante
+            - term: peinado
+              match: hairstyle
+              item: es:word:peinado
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lucir
+              match: to look
+              item: es:word:lucir
+            - term: rapar
+              match: to shave
+              item: es:word:rapar
+            - term: estirar
+              match: to stretch
+              item: es:word:estirar
+            - term: acariciar
+              match: to caress
+              item: es:word:acariciar
+            - term: suspirar
+              match: to sigh
+              item: es:word:suspirar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sudar
+              match: to sweat
+              item: es:word:sudar
+            - term: sudor
+              match: sweat
+              item: es:word:sudor
+            - term: apertura
+              match: opening
+              item: es:word:apertura
+            - term: establecer
+              match: to establish
+              item: es:word:establecer
+            - term: internar
+              match: to hospitalize
+              item: es:word:internar

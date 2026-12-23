@@ -1,0 +1,912 @@
+# B1 unit 152. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:where-did-i-put-it
+section: es-en:b1-2
+title: Where did I put it?
+status: published
+lessons:
+  - key: es-en:b1:where-did-i-put-it:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:despertador
+      - es:word:valija
+      - es:word:lente
+      - es:word:cartero
+      - es:word:manual
+      - es:word:volante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: naranjo
+              match: orange tree
+              item: es:word:naranjo
+            - term: melón
+              match: melon
+              item: es:word:melón
+            - term: banano
+              match: banana tree
+              item: es:word:banano
+            - term: pepino
+              match: cucumber
+              item: es:word:pepino
+            - term: calabaza
+              match: pumpkin
+              item: es:word:calabaza
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anchoa
+              match: anchovy
+              item: es:word:anchoa
+            - term: mortadela
+              match: mortadella
+              item: es:word:mortadela
+            - term: mayonesa
+              match: mayonnaise
+              item: es:word:mayonesa
+            - term: picadillo
+              match: minced meat
+              item: es:word:picadillo
+            - term: pincho
+              match: bar snack
+              item: es:word:pincho
+  - key: es-en:b1:where-did-i-put-it:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:frasco
+      - es:word:tarro
+      - es:word:lata
+      - es:word:encerrar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: guayaba
+              match: guava
+              item: es:word:guayaba
+            - term: yuca
+              match: cassava
+              item: es:word:yuca
+            - term: choclo
+              match: corn
+              item: es:word:choclo
+            - term: soja
+              match: soya
+              item: es:word:soja
+            - term: lenteja
+              match: lentil
+              item: es:word:lenteja
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nata
+              match: cream
+              item: es:word:nata
+            - term: puré
+              match: puree
+              item: es:word:puré
+            - term: nuez
+              match: walnut
+              item: es:word:nuez
+            - term: caramelo
+              match: candy
+              item: es:word:caramelo
+            - term: alfajor
+              match: filled cookie
+              item: es:word:alfajor
+  - key: es-en:b1:where-did-i-put-it:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:apenas
+      - es:word:identificación
+      - es:word:singular
+      - es:word:irregular
+      - es:word:intermedio
+      - es:word:sofisticar
+      - es:word:generalizar
+      - es:word:son
+      - es:word:cartera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: guisante
+              match: pea
+              item: es:word:guisante
+            - term: almendra
+              match: almond
+              item: es:word:almendra
+            - term: atún
+              match: tuna
+              item: es:word:atún
+            - term: bacalao
+              match: cod
+              item: es:word:bacalao
+            - term: merluza
+              match: hake
+              item: es:word:merluza
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: medialuna
+              match: croissant
+              item: es:word:medialuna
+            - term: pastelería
+              match: pastry shop
+              item: es:word:pastelería
+            - term: pizzería
+              match: pizzeria
+              item: es:word:pizzería
+            - term: heladería
+              match: ice cream parlor
+              item: es:word:heladería
+            - term: chiringuito
+              match: beach bar
+              item: es:word:chiringuito
+  - key: es-en:b1:where-did-i-put-it:nada-mas-infinitive
+    type: grammar
+    title: 'Nada más llegar: the moment something happened'
+    status: published
+    items:
+      - es:grammar:nada-mas-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The moment I arrived, I opened the letter. (use
+            nada más)”?
+          options:
+            - text: Nada más llegué, abrí la carta.
+            - text: Nada más que llegar, abrí la carta.
+            - text: Nada más llegando, abrí la carta.
+            - text: Nada más llegar, abrí la carta.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The moment you left, the mailman came. (to a
+            friend)”?
+          options:
+            - text: Nada más saliste tú, llegó el cartero.
+            - text: Nada más salir tú, llegó el cartero.
+            - text: Nada más tú salir de, llegó el cartero.
+            - text: Nada más salgas tú, llegó el cartero.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I can hardly hear you. (to a friend)”?
+          options:
+            - text: Nada más te oír.
+            - text: Apenas te oigo.
+            - text: Apenas oírte.
+            - text: Apenas te oiga.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Call me the moment you arrive. (to a friend; use
+            apenas)”?
+          options:
+            - text: Llámame apenas llegues.
+            - text: Llámame apenas llegar.
+            - text: Llámame apenas llegarás.
+            - text: Llámame apenas llegaste.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Apenas duerme.” mean?
+          options:
+            - text: He is only sleeping.
+            - text: He has just fallen asleep.
+            - text: He hardly sleeps.
+            - text: He sleeps with sorrow.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Nada más acostarme, sonó el despertador.” mean?
+          options:
+            - text: I went to bed when the alarm clock rang.
+            - text: The moment I went to bed, the alarm clock rang.
+            - text: Nothing rang after I went to bed.
+            - text: I do nothing but lie in bed until the alarm rings.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “—¿Algo más? —No, nada más.” mean?
+          options:
+            - text: —Anything else? —No, nothing is better.
+            - text: —Anything else? —Yes, one more.
+            - text: —Anything else? —No, that is all.
+            - text: —Anything else? —No, as soon as I can.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Nada más ___ la maleta, vi que no era la mía.” Which form fits?
+          options:
+            - text: abrir
+            - text: abrí
+            - text: abra
+            - text: abriendo
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Apenas ___ las luces, empezó la película.” Which form fits?
+          options:
+            - text: se apaguen
+            - text: apagarse
+            - text: se apagarán
+            - text: se apagaron
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Apenas quedan frascos.” How many are left?
+          options:
+            - text: none
+            - text: many
+            - text: very few
+            - text: all
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The moment she saw me, she started to cry. (use verme)
+          before: 'Nada más '
+          after: ', empezó a llorar.'
+          accept:
+            - text: verme
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is hardly any bread.
+          before: ''
+          after: ' hay pan.'
+          accept:
+            - text: Apenas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The moment he found his wallet, he lost his keys. (use encontrar)
+          before: 'Nada '
+          after: ' encontrar la cartera, perdió las llaves.'
+          accept:
+            - text: más
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will tell you the moment I know. (to a friend; use apenas, saber)
+          before: 'Te lo diré apenas lo '
+          after: .
+          accept:
+            - text: sepa
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I had hardly sat down when the phone rang. (use apenas me senté)
+          before: 'Apenas me '
+          after: ', sonó el teléfono.'
+          accept:
+            - text: senté
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The moment we finished, we left. (use terminar)
+          before: 'Nada más '
+          after: ', nos fuimos.'
+          accept:
+            - text: terminar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The moment they arrived, it started to rain. (use llegar ellos)
+          answer:
+            text: Nada más llegar ellos, empezó a llover.
+            tiles:
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+              - surface: empezó
+                base: empezar
+                reading: empezó
+                item: es:word:empezar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: llover
+                base: llover
+                reading: llover
+                item: es:word:llover
+          distractors:
+            - surface: llegaron
+              base: llegar
+              reading: llegaron
+              item: es:word:llegar
+            - surface: llovió
+              base: llover
+              reading: llovió
+              item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I hardly know my neighbors.
+          answer:
+            text: Apenas conozco a mis vecinos.
+            tiles:
+              - surface: apenas
+                base: apenas
+                reading: apenas
+                item: es:word:apenas
+              - surface: conozco
+                base: conocer
+                reading: conozco
+                item: es:word:conocer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: vecinos
+                base: vecino
+                reading: vecinos
+                item: es:word:vecino
+          distractors:
+            - surface: nada
+              base: nada
+              reading: nada
+              item: es:word:nada
+            - surface: conocer
+              base: conocer
+              reading: conocer
+              item: es:word:conocer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The moment I woke up, I called you. (to a friend; use nada más)
+          answer:
+            text: Nada más despertarme, te llamé.
+            tiles:
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: despertarme
+                base: despertar
+                reading: despertarme
+                item: es:word:despertar
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: llamé
+                base: llamar
+                reading: llamé
+                item: es:word:llamar
+          distractors:
+            - surface: desperté
+              base: despertar
+              reading: desperté
+              item: es:word:despertar
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The moment he got home, he took off his shoes. (use nada más, quitarse)
+          answer:
+            text: Nada más llegar a casa, se quitó los zapatos.
+            tiles:
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: quitó
+                base: quitar
+                reading: quitó
+                item: es:word:quitar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: zapatos
+                base: zapato
+                reading: zapatos
+                item: es:word:zapato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They hardly eat meat.
+          answer:
+            text: Apenas comen carne.
+            tiles:
+              - surface: apenas
+                base: apenas
+                reading: apenas
+                item: es:word:apenas
+              - surface: comen
+                base: comer
+                reading: comen
+                item: es:word:comer
+              - surface: carne
+                base: carne
+                reading: carne
+                item: es:word:carne
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The moment the film ended, everybody left. (use terminar, irse, todos)
+          answer:
+            text: Nada más terminar la película, todos se fueron.
+            tiles:
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: terminar
+                base: terminar
+                reading: terminar
+                item: es:word:terminar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fueron
+                base: ir
+                reading: fueron
+                item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 7
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I will write to you the moment I get there. (to a friend; use apenas,
+            llegar)
+          answer:
+            text: Te escribiré apenas llegue.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: escribiré
+                base: escribir
+                reading: escribiré
+                item: es:word:escribir
+              - surface: apenas
+                base: apenas
+                reading: apenas
+                item: es:word:apenas
+              - surface: llegue
+                base: llegar
+                reading: llegue
+                item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:b1:where-did-i-put-it:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:where-did-i-put-it:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What wakes you up in the morning?”?
+          options:
+            - text: el frasco
+            - text: el volante
+            - text: la valija
+            - text: el despertador
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Nada más sonar el timbre, encerró al perro.” mean?
+          options:
+            - text: She shut the dog in before the bell rang.
+            - text: The moment the bell rang, she shut the dog in.
+            - text: The dog heard nothing but the bell.
+            - text: The bell rang because the dog was shut in.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: In Argentina, a suitcase is…
+          options:
+            - text: una lata
+            - text: una valija
+            - text: una cartera
+            - text: un tarro
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where do you keep your money?
+          options:
+            - text: en el manual
+            - text: en la cartera
+            - text: en el volante
+            - text: en la lente
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: How do you know what a new machine does?
+          options:
+            - text: con el volante
+            - text: con el tarro
+            - text: con el cartero
+            - text: con el manual
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is hardly any sugar in the jar. (use haber)
+          before: ''
+          after: ' hay azúcar en el tarro.'
+          accept:
+            - text: Apenas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The moment I closed the door, I saw the keys inside. (use cerrar)
+          before: 'Nada más '
+          after: ' la puerta, vi las llaves dentro.'
+          accept:
+            - text: cerrar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The verb “ir” is irregular.
+          before: 'El verbo “ir” es '
+          after: .
+          accept:
+            - text: irregular
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The mailman left a can on the table. (use lata)
+          answer:
+            text: El cartero dejó una lata en la mesa.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cartero
+                base: cartero
+                reading: cartero
+                item: es:word:cartero
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: lata
+                base: lata
+                reading: lata
+                item: es:word:lata
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          distractors:
+            - surface: deja
+              base: dejar
+              reading: deja
+              item: es:word:dejar
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I can hardly read the manual. (use poder)
+          answer:
+            text: Apenas puedo leer el manual.
+            tiles:
+              - surface: apenas
+                base: apenas
+                reading: apenas
+                item: es:word:apenas
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: leer
+                base: leer
+                reading: leer
+                item: es:word:leer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: manual
+                base: manual
+                reading: manual
+                item: es:word:manual
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acampar
+              match: to camp
+              item: es:word:acampar
+            - term: colina
+              match: hill
+              item: es:word:colina
+            - term: pradera
+              match: meadow
+              item: es:word:pradera
+            - term: ladera
+              match: slope
+              item: es:word:ladera
+            - term: arroyo
+              match: stream
+              item: es:word:arroyo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: duna
+              match: dune
+              item: es:word:duna
+            - term: cerro
+              match: hill
+              item: es:word:cerro
+            - term: remontar
+              match: to overcome
+              item: es:word:remontar
+            - term: escalar
+              match: to climb
+              item: es:word:escalar
+            - term: escala
+              match: scale
+              item: es:word:escala
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: excursionista
+              match: hiker
+              item: es:word:excursionista
+            - term: expedición
+              match: expedition
+              item: es:word:expedición
+            - term: explorar
+              match: to explore
+              item: es:word:explorar
+            - term: safari
+              match: safari
+              item: es:word:safari
+            - term: rambla
+              match: boulevard
+              item: es:word:rambla
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atardecer
+              match: sunset
+              item: es:word:atardecer
+            - term: madrugada
+              match: early morning
+              item: es:word:madrugada
+            - term: relámpago
+              match: lightning
+              item: es:word:relámpago
+            - term: rayo
+              match: bolt of lightning
+              item: es:word:rayo
+            - term: raya
+              match: line
+              item: es:word:raya
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tormenta
+              match: storm
+              item: es:word:tormenta
+            - term: caluroso
+              match: hot
+              item: es:word:caluroso
+            - term: humedad
+              match: humidity
+              item: es:word:humedad
+            - term: templar
+              match: to warm up
+              item: es:word:templar
+            - term: navegación
+              match: navigation
+              item: es:word:navegación
