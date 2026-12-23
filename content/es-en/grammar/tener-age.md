@@ -27,4 +27,4 @@ In Spanish you do not **are** an age, you **have** years: **Tengo veinte años**
 - Mi hijo tiene un año. My son is one.
 - Ana es mayor. Ana is older.
 
-From 31 on, join the tens and the ones with **y**: **treinta y uno, cuarenta y cinco, noventa y nueve**. **Cien** is 100.
+From 31 on, join the tens and the ones with **y**: **treinta y uno, cuarenta y cinco, noventa y nueve**. Before **años**, **uno** becomes **un**: **treinta y un años**. **Cien** is 100.

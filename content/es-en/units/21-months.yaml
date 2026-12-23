@@ -40,21 +40,21 @@ lessons:
         type: match_pairs
         payload:
           pairs:
-            - term: azúcar
-              match: sugar
-              item: es:word:azúcar
-            - term: sal
-              match: salt
-              item: es:word:sal
-            - term: jugo
-              match: juice
-              item: es:word:jugo
-            - term: bebida
-              match: drink
-              item: es:word:bebida
-            - term: vino
-              match: wine
-              item: es:word:vino
+            - term: cerveza
+              match: beer
+              item: es:word:cerveza
+            - term: comer
+              match: to eat
+              item: es:word:comer
+            - term: beber
+              match: to drink
+              item: es:word:beber
+            - term: comida
+              match: food
+              item: es:word:comida
+            - term: agua
+              match: water
+              item: es:word:agua
   - key: es-en:a1:months:words-2
     type: vocabulary
     title: Words 2
@@ -87,38 +87,20 @@ lessons:
             - term: pollo
               match: chicken
               item: es:word:pollo
-      - key: earlier-words-2
-        type: match_pairs
-        payload:
-          pairs:
-            - term: cerveza
-              match: beer
-              item: es:word:cerveza
-            - term: comer
-              match: to eat
-              item: es:word:comer
-            - term: beber
-              match: to drink
-              item: es:word:beber
-            - term: comida
-              match: food
-              item: es:word:comida
-            - term: agua
-              match: water
-              item: es:word:agua
   - key: es-en:a1:months:words-3
     type: vocabulary
     title: Words 3
     status: published
     items:
-      - es:word:fiesta
-      - es:word:cuando
-      - es:word:regalo
-      - es:word:invitado
-      - es:word:invitar
-      - es:word:vacaciones
-      - es:word:época
-      - es:word:siglo
+      - es:word:veintiuno
+      - es:word:veintidós
+      - es:word:veintitrés
+      - es:word:veinticuatro
+      - es:word:veinticinco
+      - es:word:veintiséis
+      - es:word:veintisiete
+      - es:word:veintiocho
+      - es:word:veintinueve
     exercises:
       - key: earlier-words
         type: match_pairs
@@ -139,6 +121,39 @@ lessons:
             - term: té
               match: tea
               item: es:word:té
+  - key: es-en:a1:months:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:fiesta
+      - es:word:cuando
+      - es:word:regalo
+      - es:word:invitado
+      - es:word:invitar
+      - es:word:vacaciones
+      - es:word:época
+      - es:word:siglo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: azúcar
+              match: sugar
+              item: es:word:azúcar
+            - term: sal
+              match: salt
+              item: es:word:sal
+            - term: jugo
+              match: juice
+              item: es:word:jugo
+            - term: bebida
+              match: drink
+              item: es:word:bebida
+            - term: vino
+              match: wine
+              item: es:word:vino
   - key: es-en:a1:months:dates
     type: grammar
     title: Saying the date
@@ -199,13 +214,13 @@ lessons:
       - key: pick-6
         type: choice
         payload:
-          prompt: What does “Llegamos el treinta de noviembre.” mean?
+          prompt: What does “Llegamos el veintiocho de noviembre.” mean?
           options:
-            - text: We arrive on November 13.
-            - text: They arrive on November 30.
-            - text: We arrive in thirty days.
-            - text: We arrive on November 30.
-          correct: 3
+            - text: We arrive on November 18.
+            - text: We arrive on November 28.
+            - text: They arrive on November 28.
+            - text: We arrive in twenty-eight days.
+          correct: 1
       - key: pick-7
         type: choice
         payload:
@@ -464,7 +479,89 @@ lessons:
               - 4
               - 0
               - 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The party is on December 25. (in words)
+          before: 'La fiesta es el '
+          after: ' de diciembre.'
+          accept:
+            - text: veinticinco
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My birthday is on May 21. (in words)
+          before: 'Mi cumpleaños es el '
+          after: ' de mayo.'
+          accept:
+            - text: veintiuno
       - key: build-4
+        type: word_bank
+        payload:
+          prompt: The museum closes on January 24.
+          answer:
+            text: El museo cierra el veinticuatro de enero.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+              - surface: cierra
+                base: cerrar
+                reading: cierra
+                item: es:word:cerrar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: veinticuatro
+                base: veinticuatro
+                reading: veinticuatro
+                item: es:word:veinticuatro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: enero
+                base: enero
+                reading: enero
+                item: es:word:enero
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: cuatro
+              base: cuatro
+              reading: cuatro
+              item: es:word:cuatro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 1
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 3
+              - 1
+              - 2
+      - key: build-5
         type: word_bank
         payload:
           prompt: Carlos's party is in April.
@@ -522,7 +619,7 @@ lessons:
               - 1
               - 2
               - 3
-      - key: build-5
+      - key: build-6
         type: word_bank
         payload:
           prompt: Today is Monday, June 6.
@@ -569,7 +666,7 @@ lessons:
               - 3
               - 4
               - 5
-      - key: build-6
+      - key: build-7
         type: word_bank
         payload:
           prompt: There is no class on May 1.
@@ -678,6 +775,13 @@ lessons:
               - 2
               - 0
               - 1
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
             - - 2
               - 0
               - 1

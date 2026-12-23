@@ -18,7 +18,7 @@ formation:
 **Cuánto** asks "how much" and, in the plural, "how many". It agrees with the noun: **¿cuántos libros?**, **¿cuántas sillas?**
 
 - ¿Cuántos son ustedes? How many of you are there?
-- ¿Cuántas personas son? How many people are there?
+- ¿Cuántas llaves son? How many keys is it?
 - ¿Cuánto es? How much is it?
 - ¿Cuánto es dos y tres? How much is two and three?
 

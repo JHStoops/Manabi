@@ -70,6 +70,8 @@ describe('cards', () => {
       senses: senses.map((meanings) => ({ partsOfSpeech: ['verb'], meanings })),
     };
     expect(card({ ...abrir, data })[2]).toBe('to open, to unlock, to start; to begin, to clear');
+    const one = { ...data, senses: data.senses.slice(0, 1) };
+    expect(card({ ...abrir, data: one })[2]).toBe('to open, to unlock, to start, to turn on');
     expect(card(luz)[1]).toBe('las luces');
     const trips = word('vacaciones', 'noun', 'vacation', { gender: 'f', pluralOnly: true });
     expect(card(trips)[0]).toBe('las vacaciones');

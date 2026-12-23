@@ -542,13 +542,13 @@ lessons:
       - key: pick-2
         type: choice
         payload:
-          prompt: Which sentence means “How many women are there?”?
+          prompt: Which sentence means “How many women?”?
           options:
-            - text: ¿Cuántos mujeres son?
-            - text: ¿Cuántas mujeres son?
-            - text: ¿Cuánta mujeres son?
-            - text: ¿Qué mujeres son?
-          correct: 1
+            - text: ¿Cuántos mujeres?
+            - text: ¿Cuánta mujeres?
+            - text: ¿Cuántas mujeres?
+            - text: ¿Qué mujeres?
+          correct: 2
       - key: pick-3
         type: choice
         payload:
@@ -572,23 +572,23 @@ lessons:
       - key: pick-5
         type: choice
         payload:
-          prompt: What does “¿Cuántos estudiantes son?” mean?
+          prompt: What does “¿Cuántos estudiantes?” mean?
           options:
             - text: Who are the students?
             - text: How are the students?
-            - text: How many students are there?
+            - text: How many students?
             - text: Where are the students from?
           correct: 2
       - key: pick-6
         type: choice
         payload:
-          prompt: What does “¿Cuántas llaves son?” mean?
+          prompt: What does “¿Cuántas llaves?” mean?
           options:
             - text: Whose keys are they?
-            - text: How many keys are there?
             - text: Which key is it?
             - text: Where are the keys?
-          correct: 1
+            - text: How many keys?
+          correct: 3
       - key: pick-7
         type: choice
         payload:
@@ -632,9 +632,9 @@ lessons:
       - key: type-1
         type: fill_blank
         payload:
-          prompt: How many brothers are there?
+          prompt: How many brothers?
           before: ¿
-          after: ' hermanos son?'
+          after: ' hermanos?'
           accept:
             - text: Cuántos
       - key: type-2
@@ -664,9 +664,9 @@ lessons:
       - key: type-5
         type: fill_blank
         payload:
-          prompt: How many photos are there?
+          prompt: How many photos?
           before: ¿
-          after: ' fotos son?'
+          after: ' fotos?'
           accept:
             - text: Cuántas
       - key: form-1
@@ -693,22 +693,34 @@ lessons:
       - key: build-1
         type: word_bank
         payload:
-          prompt: How many children are there?
+          prompt: How many are you, four or five? (to a group)
           answer:
-            text: ¿Cuántos niños son?
+            text: ¿Cuántos son ustedes, cuatro o cinco?
             tiles:
               - surface: cuántos
                 base: cuánto
                 reading: cuántos
                 item: es:word:cuánto
-              - surface: niños
-                base: niño
-                reading: niños
-                item: es:word:niño
               - surface: son
                 base: ser
                 reading: son
                 item: es:word:ser
+              - surface: ustedes
+                base: usted
+                reading: ustedes
+                item: es:word:usted
+              - surface: cuatro
+                base: cuatro
+                reading: cuatro
+                item: es:word:cuatro
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
           distractors:
             - surface: cuántas
               base: cuánto
@@ -722,6 +734,9 @@ lessons:
             - - 0
               - 1
               - 2
+              - 3
+              - 4
+              - 5
       - key: build-2
         type: word_bank
         payload:
@@ -737,9 +752,9 @@ lessons:
                 base: estudiante
                 reading: estudiantes
                 item: es:word:estudiante
-              - surface: Dieciséis
+              - surface: dieciséis
                 base: dieciséis
-                reading: Dieciséis
+                reading: dieciséis
                 item: es:word:dieciséis
           distractors:
             - surface: cuántas
@@ -781,9 +796,9 @@ lessons:
                 base: cuatro
                 reading: cuatro
                 item: es:word:cuatro
-              - surface: Siete
+              - surface: siete
                 base: siete
-                reading: Siete
+                reading: siete
                 item: es:word:siete
           distractors:
             - surface: cuántos
@@ -810,34 +825,49 @@ lessons:
       - key: build-4
         type: word_bank
         payload:
-          prompt: How many cities are there?
+          prompt: How much is five and eight?
           answer:
-            text: ¿Cuántas ciudades son?
+            text: ¿Cuánto es cinco y ocho?
             tiles:
-              - surface: cuántas
+              - surface: cuánto
                 base: cuánto
-                reading: cuántas
+                reading: cuánto
                 item: es:word:cuánto
-              - surface: ciudades
-                base: ciudad
-                reading: ciudades
-                item: es:word:ciudad
-              - surface: son
+              - surface: es
                 base: ser
-                reading: son
+                reading: es
                 item: es:word:ser
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
           distractors:
-            - surface: cuántos
+            - surface: cuántas
               base: cuánto
-              reading: cuántos
+              reading: cuántas
               item: es:word:cuánto
-            - surface: es
-              base: ser
-              reading: es
-              item: es:word:ser
+            - surface: nueve
+              base: nueve
+              reading: nueve
+              item: es:word:nueve
           acceptedOrders:
             - - 0
               - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
               - 2
       - key: order-1
         type: reorder
@@ -854,9 +884,9 @@ lessons:
                 base: ser
                 reading: somos
                 item: es:word:ser
-              - surface: Somos
+              - surface: somos
                 base: ser
-                reading: Somos
+                reading: somos
                 item: es:word:ser
               - surface: trece
                 base: trece

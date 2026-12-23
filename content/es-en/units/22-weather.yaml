@@ -295,6 +295,7 @@ lessons:
           after: ' hace hoy?'
           accept:
             - text: tiempo
+            - text: clima
       - key: build-1
         type: word_bank
         payload:
@@ -1186,16 +1187,6 @@ lessons:
       - key: pick-4
         type: choice
         payload:
-          prompt: 'December in New York: it is cold. Which season is it?'
-          options:
-            - text: verano
-            - text: primavera
-            - text: otoño
-            - text: invierno
-          correct: 3
-      - key: pick-5
-        type: choice
-        payload:
           prompt: Which one falls from the sky and is white?
           options:
             - text: la lluvia
@@ -1212,14 +1203,6 @@ lessons:
           accept:
             - text: está
       - key: type-2
-        type: fill_blank
-        payload:
-          prompt: In summer it is very hot.
-          before: 'En verano hace '
-          after: ' calor.'
-          accept:
-            - text: mucho
-      - key: type-3
         type: fill_blank
         payload:
           prompt: When it rains, I do not work.
@@ -1390,16 +1373,51 @@ lessons:
             - term: cumpleaños
               match: birthday
               item: es:word:cumpleaños
-            - term: fiesta
-              match: party
-              item: es:word:fiesta
+            - term: veintiuno
+              match: twenty-one
+              item: es:word:veintiuno
       - key: earlier-words-4
         type: match_pairs
         payload:
           pairs:
+            - term: veintidós
+              match: twenty-two
+              item: es:word:veintidós
+            - term: veintitrés
+              match: twenty-three
+              item: es:word:veintitrés
+            - term: veinticuatro
+              match: twenty-four
+              item: es:word:veinticuatro
+            - term: veinticinco
+              match: twenty-five
+              item: es:word:veinticinco
+            - term: veintiséis
+              match: twenty-six
+              item: es:word:veintiséis
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: veintisiete
+              match: twenty-seven
+              item: es:word:veintisiete
+            - term: veintiocho
+              match: twenty-eight
+              item: es:word:veintiocho
+            - term: veintinueve
+              match: twenty-nine
+              item: es:word:veintinueve
+            - term: fiesta
+              match: party
+              item: es:word:fiesta
             - term: cuando
               match: when
               item: es:word:cuando
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
             - term: regalo
               match: gift
               item: es:word:regalo
@@ -1412,13 +1430,13 @@ lessons:
             - term: vacaciones
               match: vacation
               item: es:word:vacaciones
-      - key: earlier-words-5
-        type: match_pairs
-        payload:
-          pairs:
             - term: época
               match: era
               item: es:word:época
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
             - term: siglo
               match: century
               item: es:word:siglo
@@ -1431,3 +1449,6 @@ lessons:
             - term: lunes
               match: Monday
               item: es:word:lunes
+            - term: martes
+              match: Tuesday
+              item: es:word:martes

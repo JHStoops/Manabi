@@ -70,6 +70,20 @@ describe('pack lint file checks', () => {
     expect(unit.lessons.flatMap((l) => l.items ?? [])).toContain(teachingItemKey);
   }, 30_000);
 
+  // Tiles are compared exactly, so “es” and “Es” in one exercise would refuse a right answer.
+  it('content/es-en has no two tiles that differ only in a capital letter (#528)', async () => {
+    const { units } = await readPack(join(__dirname, '../../../../../content/es-en'));
+    const clashes = units
+      .flatMap((u) => u.lessons)
+      .flatMap((l) => l.exercises ?? [])
+      .filter((e) => {
+        const { tiles = [] } = e.payload as { tiles?: { surface: string }[] };
+        const surfaces = new Set(tiles.map((t) => t.surface));
+        return new Set([...surfaces].map((x) => x.toLowerCase())).size < surfaces.size;
+      });
+    expect(clashes.map((e) => e.key)).toEqual([]);
+  }, 30_000);
+
   it('content/ja-en has the grammar point each conjugation form names (#398)', async () => {
     const { items } = await readPack(join(__dirname, '../../../../../content/ja-en'));
     const keys = new Set(items.map((i) => i.key));

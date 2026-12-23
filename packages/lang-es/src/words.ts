@@ -82,14 +82,19 @@ const CARD_MEANINGS = 5;
 
 /** The first few meanings, senses apart: a common word has 20, which the word page shows. */
 function firstMeanings(senses: WordData['senses']): string {
-  const shown: string[] = [];
   let left = CARD_MEANINGS;
-  for (const { meanings } of senses) {
-    const taken = meanings.slice(0, Math.min(left, shown.length === 0 ? 3 : 2));
-    left -= taken.length;
-    if (taken.length > 0) shown.push(taken.join(', '));
-  }
-  return shown.join('; ');
+  const take = (count: number) => {
+    const taken = Math.min(count, left);
+    left -= taken;
+    return taken;
+  };
+  // Some of each sense first, so that a long first one does not hide the next.
+  const counts = senses.map((s, i) => take(Math.min(s.meanings.length, i === 0 ? 3 : 2)));
+  return senses
+    .map((s, i) => s.meanings.slice(0, counts[i]! + take(s.meanings.length - counts[i]!)))
+    .filter((shown) => shown.length > 0)
+    .map((shown) => shown.join(', '))
+    .join('; ');
 }
 
 /** FR-041: what a teaching card shows for a word or a grammar point. */
