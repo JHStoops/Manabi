@@ -1,0 +1,1310 @@
+# A2 unit 70. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:news
+section: es-en:a2-1
+title: In the news
+status: published
+lessons:
+  - key: es-en:a2:news:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:prensa
+      - es:word:periodismo
+      - es:word:telediario
+      - es:word:reportaje
+      - es:word:titular
+      - es:word:anunciar
+      - es:word:comunicado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ayer
+              match: yesterday
+              item: es:word:ayer
+            - term: anoche
+              match: last night
+              item: es:word:anoche
+            - term: pasado
+              match: past
+              item: es:word:pasado
+            - term: fecha
+              match: date
+              item: es:word:fecha
+            - term: almorzar
+              match: to have lunch
+              item: es:word:almorzar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: amanecer
+              match: to dawn
+              item: es:word:amanecer
+            - term: madrugar
+              match: to get up early
+              item: es:word:madrugar
+            - term: rutina
+              match: routine
+              item: es:word:rutina
+            - term: cotidiano
+              match: daily
+              item: es:word:cotidiano
+            - term: jornada
+              match: working day
+              item: es:word:jornada
+  - key: es-en:a2:news:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:suceder
+      - es:word:ocurrir
+      - es:word:acontecimiento
+      - es:word:incendio
+      - es:word:desastre
+      - es:word:bomba
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: almuerzo
+              match: lunch
+              item: es:word:almuerzo
+            - term: limpiar
+              match: to clean
+              item: es:word:limpiar
+            - term: limpio
+              match: clean
+              item: es:word:limpio
+            - term: ducha
+              match: shower
+              item: es:word:ducha
+            - term: duchar
+              match: to shower
+              item: es:word:duchar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cepillo
+              match: brush
+              item: es:word:cepillo
+            - term: peine
+              match: comb
+              item: es:word:peine
+            - term: peinar
+              match: to comb
+              item: es:word:peinar
+            - term: ayer
+              match: yesterday
+              item: es:word:ayer
+            - term: anoche
+              match: last night
+              item: es:word:anoche
+  - key: es-en:a2:news:preterite-irregular-i
+    type: grammar
+    title: 'Quise, vine, dije, traje: more past verbs'
+    status: published
+    items:
+      - es:grammar:preterite-irregular-i
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The journalist told the truth.”?
+          options:
+            - text: El periodista deció la verdad.
+            - text: El periodista dije la verdad.
+            - text: El periodista dice la verdad.
+            - text: El periodista dijo la verdad.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My friends came to my party.”?
+          options:
+            - text: Mis amigos venieron a mi fiesta.
+            - text: Mis amigos vinieron a mi fiesta.
+            - text: Mis amigos vino a mi fiesta.
+            - text: Mis amigos vienen a mi fiesta.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What did they say on the news?”?
+          options:
+            - text: ¿Qué dijieron en las noticias?
+            - text: ¿Qué dicen en las noticias?
+            - text: ¿Qué dijimos en las noticias?
+            - text: ¿Qué dijeron en las noticias?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I brought the newspaper.”?
+          options:
+            - text: Traí el periódico.
+            - text: Traje el periódico.
+            - text: Trajo el periódico.
+            - text: Traigo el periódico.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Elena no quiso hablar con la prensa.” mean?
+          options:
+            - text: Elena did not want to talk to the press.
+            - text: Elena could not talk to the press.
+            - text: The press did not want to talk to Elena.
+            - text: Elena does not want to talk to the press.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Quién trajo estas revistas?” mean?
+          options:
+            - text: Who brought these magazines?
+            - text: Who read these magazines?
+            - text: Who wrote these magazines?
+            - text: Who is going to bring these magazines?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Vinimos en autobús.” mean?
+          options:
+            - text: We came by bus.
+            - text: They came by bus.
+            - text: We are going by bus.
+            - text: We saw the bus.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ayer ellos me ___ la verdad.” (decir) Which form is right?
+          options:
+            - text: dijeron
+            - text: dijieron
+            - text: decieron
+            - text: dijo
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Marta vino sola.” Which verb is “vino”?
+          options:
+            - text: ver
+            - text: vivir
+            - text: volver
+            - text: venir
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Quise llamarte, pero no ___.” Which form is right?
+          options:
+            - text: puse
+            - text: pude
+            - text: quiso
+            - text: podí
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What did the doctor say to you? (to a friend)
+          before: '¿Qué te '
+          after: ' el médico?'
+          accept:
+            - text: dijo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My sister came yesterday.
+          before: 'Mi hermana '
+          after: ' ayer.'
+          accept:
+            - text: vino
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They brought us the magazines.
+          before: 'Nos '
+          after: ' las revistas.'
+          accept:
+            - text: trajeron
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We said no.
+          before: ''
+          after: ' que no.'
+          accept:
+            - text: Dijimos
+            - text: Nosotros dijimos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Did you bring the camera? (to a friend)
+          before: ¿
+          after: ' la cámara?'
+          accept:
+            - text: Trajiste
+            - text: Tú trajiste
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Carlos did not want to read the report.
+          before: 'Carlos no '
+          after: ' leer el reportaje.'
+          accept:
+            - text: quiso
+            - text: quería
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: decir
+          accept:
+            - text: dije
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ustedes
+          word: traer
+          accept:
+            - text: trajeron
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: tú
+          word: venir
+          accept:
+            - text: viniste
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: él
+          word: querer
+          accept:
+            - text: quiso
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The newspaper said nothing about the accident.
+          answer:
+            text: El periódico no dijo nada sobre el accidente.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: periódico
+                base: periódico
+                reading: periódico
+                item: es:word:periódico
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dijo
+                base: decir
+                reading: dijo
+                item: es:word:decir
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: sobre
+                base: sobre
+                reading: sobre
+                item: es:word:sobre
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: accidente
+                base: accidente
+                reading: accidente
+                item: es:word:accidente
+          distractors:
+            - surface: dice
+              base: decir
+              reading: dice
+              item: es:word:decir
+            - surface: algo
+              base: algo
+              reading: algo
+              item: es:word:algo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 0
+              - 7
+              - 6
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 7
+              - 6
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The journalists came from several countries.
+          answer:
+            text: Los periodistas vinieron de varios países.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: periodistas
+                base: periodista
+                reading: periodistas
+                item: es:word:periodista
+              - surface: vinieron
+                base: venir
+                reading: vinieron
+                item: es:word:venir
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: varios
+                base: varios
+                reading: varios
+                item: es:word:varios
+              - surface: países
+                base: país
+                reading: países
+                item: es:word:país
+          distractors:
+            - surface: vienen
+              base: venir
+              reading: vienen
+              item: es:word:venir
+            - surface: vieron
+              base: ver
+              reading: vieron
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I told my boss the truth. (a man)
+          answer:
+            text: Le dije la verdad a mi jefe.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: dije
+                base: decir
+                reading: dije
+                item: es:word:decir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: dijo
+              base: decir
+              reading: dijo
+              item: es:word:decir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Nobody wanted to answer.
+          answer:
+            text: Nadie quiso contestar.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: quiso
+                base: querer
+                reading: quiso
+                item: es:word:querer
+              - surface: contestar
+                base: contestar
+                reading: contestar
+                item: es:word:contestar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I brought you a magazine. (to a friend)
+          answer:
+            text: Te traje una revista.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: traje
+                base: traer
+                reading: traje
+                item: es:word:traer
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: revista
+                base: revista
+                reading: revista
+                item: es:word:revista
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:news:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:publicación
+      - es:word:artículo
+      - es:word:fuente
+      - es:word:evidente
+      - es:word:terrible
+      - es:word:tragedia
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jabón
+              match: soap
+              item: es:word:jabón
+            - term: champú
+              match: shampoo
+              item: es:word:champú
+            - term: toalla
+              match: towel
+              item: es:word:toalla
+            - term: sucio
+              match: dirty
+              item: es:word:sucio
+            - term: súper
+              match: super
+              item: es:word:súper
+  - key: es-en:a2:news:preterite-y
+    type: grammar
+    title: 'Leyó, oyó, cayó: past verbs with y'
+    status: published
+    items:
+      - es:grammar:preterite-y
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana read the article yesterday.”?
+          options:
+            - text: Ana leió el artículo ayer.
+            - text: Ana leí el artículo ayer.
+            - text: Ana leyó el artículo ayer.
+            - text: Ana lee el artículo ayer.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The neighbors heard the bomb.”?
+          options:
+            - text: Los vecinos oyeron la bomba.
+            - text: Los vecinos oieron la bomba.
+            - text: Los vecinos oyó la bomba.
+            - text: Los vecinos oyen la bomba.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The fire destroyed the factory.”?
+          options:
+            - text: El incendio destruió la fábrica.
+            - text: El incendio destruye la fábrica.
+            - text: El incendio destruyeron la fábrica.
+            - text: El incendio destruyó la fábrica.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Nobody believed the news.”?
+          options:
+            - text: Nadie creió la noticia.
+            - text: Nadie cree la noticia.
+            - text: Nadie creyeron la noticia.
+            - text: Nadie creyó la noticia.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Leí el titular, pero no el artículo.” mean?
+          options:
+            - text: I read the article, but not the headline.
+            - text: I read the headline, but not the article.
+            - text: She read the headline, but not the article.
+            - text: I wrote the headline, but not the article.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Un árbol cayó sobre un carro.” mean?
+          options:
+            - text: A tree fell on a car.
+            - text: A car stopped under a tree.
+            - text: A car crashed into a tree.
+            - text: A man fell from a tree.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Oyeron la noticia en el tren.” mean?
+          options:
+            - text: They heard the news on the train.
+            - text: They read the news on the train.
+            - text: We heard the news on the train.
+            - text: They heard the news about the train.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mis abuelos ___ esta casa hace cincuenta años.” (construir) Which form
+            is right?
+          options:
+            - text: construyeron
+            - text: construieron
+            - text: construyó
+            - text: construyen
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ayer nosotros ___ el comunicado.” (leer) Which form is right?
+          options:
+            - text: leyimos
+            - text: leemos
+            - text: leyeron
+            - text: leímos
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “she heard”?
+          options:
+            - text: oí
+            - text: oyó
+            - text: oye
+            - text: oyeron
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Carlos read the whole report.
+          before: 'Carlos '
+          after: ' todo el reportaje.'
+          accept:
+            - text: leyó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I heard the news on the bus. (use oír)
+          before: ''
+          after: ' la noticia en el autobús.'
+          accept:
+            - text: Oí
+            - text: Yo oí
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My parents did not believe my story.
+          before: 'Mis padres no '
+          after: ' mi historia.'
+          accept:
+            - text: creyeron
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The plane fell into the sea.
+          before: 'El avión '
+          after: ' al mar.'
+          accept:
+            - text: cayó
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The city built a new bridge.
+          before: 'La ciudad '
+          after: ' un puente nuevo.'
+          accept:
+            - text: construyó
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Did you read the article? (to a friend)
+          before: ¿
+          after: ' el artículo?'
+          accept:
+            - text: Leíste
+            - text: Tú leíste
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: ella
+          word: oír
+          accept:
+            - text: oyó
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: leer
+          accept:
+            - text: leyeron
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: usted
+          word: creer
+          accept:
+            - text: creyó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bombs destroyed the bridge.
+          answer:
+            text: Las bombas destruyeron el puente.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: bombas
+                base: bomba
+                reading: bombas
+                item: es:word:bomba
+              - surface: destruyeron
+                base: destruir
+                reading: destruyeron
+                item: es:word:destruir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: puente
+                base: puente
+                reading: puente
+                item: es:word:puente
+          distractors:
+            - surface: destruyó
+              base: destruir
+              reading: destruyó
+              item: es:word:destruir
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They read the headlines and closed the newspaper.
+          answer:
+            text: Leyeron los titulares y cerraron el periódico.
+            tiles:
+              - surface: leyeron
+                base: leer
+                reading: leyeron
+                item: es:word:leer
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: titulares
+                base: titular
+                reading: titulares
+                item: es:word:titular
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cerraron
+                base: cerrar
+                reading: cerraron
+                item: es:word:cerrar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: periódico
+                base: periódico
+                reading: periódico
+                item: es:word:periódico
+          distractors:
+            - surface: leen
+              base: leer
+              reading: leen
+              item: es:word:leer
+            - surface: leyó
+              base: leer
+              reading: leyó
+              item: es:word:leer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My son fell off the chair.
+          answer:
+            text: Mi hijo se cayó de la silla.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: cayó
+                base: caer
+                reading: cayó
+                item: es:word:caer
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: silla
+                base: silla
+                reading: silla
+                item: es:word:silla
+          distractors:
+            - surface: caí
+              base: caer
+              reading: caí
+              item: es:word:caer
+            - surface: me
+              base: me
+              reading: me
+              item: es:word:me
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The journalist read the statement on television. (a woman)
+          answer:
+            text: La periodista leyó el comunicado en la televisión.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: periodista
+                base: periodista
+                reading: periodista
+                item: es:word:periodista
+              - surface: leyó
+                base: leer
+                reading: leyó
+                item: es:word:leer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: comunicado
+                base: comunicado
+                reading: comunicado
+                item: es:word:comunicado
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: televisión
+                base: televisión
+                reading: televisión
+                item: es:word:televisión
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 0
+              - 7
+              - 6
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+            - - 5
+              - 0
+              - 7
+              - 2
+              - 3
+              - 4
+              - 6
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We heard the bell at six.
+          answer:
+            text: Oímos la campana a las seis.
+            tiles:
+              - surface: oímos
+                base: oír
+                reading: oímos
+                item: es:word:oír
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: campana
+                base: campana
+                reading: campana
+                item: es:word:campana
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:news:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:news:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What happened last night?”?
+          options:
+            - text: ¿Qué ocurre anoche?
+            - text: ¿Qué ocurrió anoche?
+            - text: ¿Qué ocurrí anoche?
+            - text: ¿Qué ocurrieron anoche?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “La empresa anunció un nuevo proyecto.” mean?
+          options:
+            - text: The company needs a new project.
+            - text: The company stopped a new project.
+            - text: The company paid for a new project.
+            - text: The company announced a new project.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you read first in an article?
+          options:
+            - text: la bomba
+            - text: el titular
+            - text: el incendio
+            - text: la tragedia
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Evidente” means almost the same as…
+          options:
+            - text: falso
+            - text: terrible
+            - text: claro
+            - text: difícil
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Suceder” means the same as…
+          options:
+            - text: anunciar
+            - text: publicar
+            - text: oír
+            - text: ocurrir
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The press arrived before the police.
+          before: 'La '
+          after: ' llegó antes que la policía.'
+          accept:
+            - text: prensa
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The fire was a tragedy for the town.
+          before: 'El incendio '
+          after: ' una tragedia para el pueblo.'
+          accept:
+            - text: fue
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My brother studied journalism.
+          before: 'Mi hermano estudió '
+          after: .
+          accept:
+            - text: periodismo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They said that the accident was terrible.
+          answer:
+            text: Dijeron que el accidente fue terrible.
+            tiles:
+              - surface: dijeron
+                base: decir
+                reading: dijeron
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: accidente
+                base: accidente
+                reading: accidente
+                item: es:word:accidente
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: terrible
+                base: terrible
+                reading: terrible
+                item: es:word:terrible
+          distractors:
+            - surface: dicen
+              base: decir
+              reading: dicen
+              item: es:word:decir
+            - surface: estuvo
+              base: estar
+              reading: estuvo
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It was the most important event of the year.
+          answer:
+            text: Fue el acontecimiento más importante del año.
+            tiles:
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: acontecimiento
+                base: acontecimiento
+                reading: acontecimiento
+                item: es:word:acontecimiento
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: importante
+                base: importante
+                reading: importante
+                item: es:word:importante
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: accidente
+              match: accident
+              item: es:word:accidente
+            - term: romper
+              match: to break
+              item: es:word:romper
+            - term: moto
+              match: motorcycle
+              item: es:word:moto
+            - term: motor
+              match: engine
+              item: es:word:motor
+            - term: rueda
+              match: wheel
+              item: es:word:rueda
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: polvo
+              match: dust
+              item: es:word:polvo
+            - term: urgencia
+              match: emergency
+              item: es:word:urgencia
+            - term: urgente
+              match: urgent
+              item: es:word:urgente
+            - term: enfermero
+              match: nurse
+              item: es:word:enfermero
+            - term: enfermería
+              match: infirmary
+              item: es:word:enfermería
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: emergencia
+              match: emergency
+              item: es:word:emergencia
+            - term: pierna
+              match: leg
+              item: es:word:pierna
+            - term: rodilla
+              match: knee
+              item: es:word:rodilla
+            - term: conductor
+              match: driver
+              item: es:word:conductor
+            - term: conducir
+              match: to drive
+              item: es:word:conducir
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: manejar
+              match: to drive
+              item: es:word:manejar
+            - term: chofer
+              match: driver
+              item: es:word:chofer
+            - term: vehículo
+              match: vehicle
+              item: es:word:vehículo
+            - term: peligro
+              match: danger
+              item: es:word:peligro
+            - term: grave
+              match: serious
+              item: es:word:grave
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resultar
+              match: to turn out
+              item: es:word:resultar
+            - term: manzana
+              match: apple
+              item: es:word:manzana
+            - term: plátano
+              match: banana
+              item: es:word:plátano
+            - term: uva
+              match: grape
+              item: es:word:uva
+            - term: piña
+              match: pineapple
+              item: es:word:piña

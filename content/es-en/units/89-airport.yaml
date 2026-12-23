@@ -1,0 +1,1371 @@
+# A2 unit 89. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:airport
+section: es-en:a2-3
+title: At the airport
+status: published
+lessons:
+  - key: es-en:a2:airport:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:aéreo
+      - es:word:aterrizar
+      - es:word:piloto
+      - es:word:tripulación
+      - es:word:asiento
+      - es:word:ventanilla
+      - es:word:pase
+      - es:word:consulado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: durar
+              match: to last
+              item: es:word:durar
+            - term: transcurrir
+              match: to pass
+              item: es:word:transcurrir
+            - term: período
+              match: period
+              item: es:word:período
+            - term: temporada
+              match: season
+              item: es:word:temporada
+            - term: plazo
+              match: deadline
+              item: es:word:plazo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: deprisa
+              match: quickly
+              item: es:word:deprisa
+            - term: espera
+              match: wait
+              item: es:word:espera
+            - term: permanecer
+              match: to stay
+              item: es:word:permanecer
+            - term: permanente
+              match: permanent
+              item: es:word:permanente
+            - term: continuar
+              match: to continue
+              item: es:word:continuar
+  - key: es-en:a2:airport:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:carné
+      - es:word:frontera
+      - es:word:seguridad
+      - es:word:control
+      - es:word:controlar
+      - es:word:cargar
+      - es:word:suspender
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: periodo
+              match: period
+              item: es:word:periodo
+            - term: semestre
+              match: semester
+              item: es:word:semestre
+            - term: semanal
+              match: weekly
+              item: es:word:semanal
+            - term: anual
+              match: annual
+              item: es:word:anual
+            - term: milenario
+              match: thousand-year-old
+              item: es:word:milenario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jamás
+              match: never
+              item: es:word:jamás
+            - term: frecuencia
+              match: frequency
+              item: es:word:frecuencia
+            - term: durar
+              match: to last
+              item: es:word:durar
+            - term: transcurrir
+              match: to pass
+              item: es:word:transcurrir
+            - term: período
+              match: period
+              item: es:word:período
+  - key: es-en:a2:airport:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:jet
+      - es:word:trasladar
+      - es:word:traslado
+      - es:word:transportar
+      - es:word:aparcamiento
+      - es:word:parking
+      - es:word:registrar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: calendario
+              match: calendar
+              item: es:word:calendario
+            - term: reloj
+              match: watch
+              item: es:word:reloj
+            - term: puntualidad
+              match: punctuality
+              item: es:word:puntualidad
+            - term: tardar
+              match: to take
+              item: es:word:tardar
+            - term: despacio
+              match: slowly
+              item: es:word:despacio
+  - key: es-en:a2:airport:future-probability
+    type: grammar
+    title: '¿Dónde estará?: wondering and guessing'
+    status: published
+    items:
+      - es:grammar:future-probability
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I wonder where my passport is.”?
+          options:
+            - text: ¿Dónde estaba mi pasaporte?
+            - text: ¿Dónde estará mi pasaporte?
+            - text: ¿Dónde estuvo mi pasaporte?
+            - text: ¿Dónde estarás mi pasaporte?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It must be about ten o'clock.”?
+          options:
+            - text: Eran las diez.
+            - text: Seremos las diez.
+            - text: Fueron las diez.
+            - text: Serán las diez.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Pablo must be tired.”?
+          options:
+            - text: Pablo estuvo cansado.
+            - text: Pablo estaré cansado.
+            - text: Pablo será cansado.
+            - text: Pablo estará cansado.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I wonder who that man is.”?
+          options:
+            - text: ¿Quién fue ese hombre?
+            - text: ¿Quién estará ese hombre?
+            - text: ¿Quién será ese hombre?
+            - text: ¿Quién era ese hombre?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El piloto tendrá unos cincuenta años.” mean?
+          options:
+            - text: The pilot is exactly fifty.
+            - text: The pilot must be about fifty.
+            - text: The pilot was about fifty.
+            - text: The pilot has fifty years of experience.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Qué hora será?” mean?
+          options:
+            - text: What time was it?
+            - text: What time do we leave?
+            - text: What time will he come?
+            - text: I wonder what time it is.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Marta no contesta. Estará en el avión.” mean?
+          options:
+            - text: Marta did not answer because she was on the plane.
+            - text: Marta is not answering. She must be on the plane.
+            - text: Marta never answers on the plane.
+            - text: Marta is not answering. I am on the plane.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Someone calls you late at night. What do you wonder?
+          options:
+            - text: ¿Quién fue?
+            - text: ¿Quiénes somos?
+            - text: ¿Quién era?
+            - text: ¿Quién será?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence is a guess about now?
+          options:
+            - text: Está en la oficina.
+            - text: Estuvo en la oficina ayer.
+            - text: Ahora estará en la oficina.
+            - text: Estaba en la oficina.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Esta maleta es enorme. ¿Cuánto ___?” Which form shows that you are
+            wondering?
+          options:
+            - text: costó
+            - text: costaba
+            - text: costará
+            - text: costaré
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I wonder where Ana is. (use estar)
+          before: '¿Dónde '
+          after: ' Ana?'
+          accept:
+            - text: estará
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It must be about four o'clock. (one word)
+          before: ''
+          after: ' las cuatro.'
+          accept:
+            - text: Serán
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: That woman must be about thirty. (one word)
+          before: 'Esa mujer '
+          after: ' unos treinta años.'
+          accept:
+            - text: tendrá
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are not eating. I guess they are not hungry. (use tener)
+          before: 'No comen. No '
+          after: ' hambre.'
+          accept:
+            - text: tendrán
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I wonder what is in this box. (one word)
+          before: '¿Qué '
+          after: ' en esta caja?'
+          accept:
+            - text: habrá
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The crew must be tired. (one word)
+          before: 'La tripulación '
+          after: ' cansada.'
+          accept:
+            - text: estará
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I wonder why the plane is not landing.
+          answer:
+            text: ¿Por qué no aterrizará el avión?
+            tiles:
+              - surface: por qué
+                base: por qué
+                reading: por qué
+                item: es:word:por_qué
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: aterrizará
+                base: aterrizar
+                reading: aterrizará
+                item: es:word:aterrizar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: avión
+                base: avión
+                reading: avión
+                item: es:word:avión
+          distractors:
+            - surface: aterrizó
+              base: aterrizar
+              reading: aterrizó
+              item: es:word:aterrizar
+            - surface: será
+              base: ser
+              reading: será
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Your card must be in the car. (to a friend)
+          answer:
+            text: Tu tarjeta estará en el carro.
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: tarjeta
+                base: tarjeta
+                reading: tarjeta
+                item: es:word:tarjeta
+              - surface: estará
+                base: estar
+                reading: estará
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: carro
+                base: carro
+                reading: carro
+                item: es:word:carro
+          distractors:
+            - surface: será
+              base: ser
+              reading: será
+              item: es:word:ser
+            - surface: estás
+              base: estar
+              reading: estás
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I wonder how much this jacket costs.
+          answer:
+            text: ¿Cuánto costará esta chaqueta?
+            tiles:
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: costará
+                base: costar
+                reading: costará
+                item: es:word:costar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+          distractors:
+            - surface: costó
+              base: costar
+              reading: costó
+              item: es:word:costar
+            - surface: cuesta
+              base: costar
+              reading: cuesta
+              item: es:word:costar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The passengers must be nervous.
+          answer:
+            text: Los pasajeros estarán nerviosos.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: pasajeros
+                base: pasajero
+                reading: pasajeros
+                item: es:word:pasajero
+              - surface: estarán
+                base: estar
+                reading: estarán
+                item: es:word:estar
+              - surface: nerviosos
+                base: nervioso
+                reading: nerviosos
+                item: es:word:nervioso
+          distractors:
+            - surface: serán
+              base: ser
+              reading: serán
+              item: es:word:ser
+            - surface: estaban
+              base: estar
+              reading: estaban
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It must be about two in the morning.
+          answer:
+            text: Serán las dos de la mañana.
+            tiles:
+              - surface: serán
+                base: ser
+                reading: serán
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I wonder where the parking lot is.
+          answer:
+            text: ¿Dónde estará el aparcamiento?
+            tiles:
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: estará
+                base: estar
+                reading: estará
+                item: es:word:estar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: aparcamiento
+                base: aparcamiento
+                reading: aparcamiento
+                item: es:word:aparcamiento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: There are probably about a hundred people in the line.
+          answer:
+            text: Habrá unas cien personas en la cola.
+            tiles:
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: unas
+                base: un
+                reading: unas
+                item: es:word:un
+              - surface: cien
+                base: cien
+                reading: cien
+                item: es:word:cien
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cola
+                base: cola
+                reading: cola
+                item: es:word:cola
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:airport:al-llegar
+    type: grammar
+    title: 'Al llegar: when you arrive'
+    status: published
+    items:
+      - es:grammar:al-llegar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When I arrived, I called my mother.”?
+          options:
+            - text: Al llegar, llamé a mi madre.
+            - text: Al llegué, llamé a mi madre.
+            - text: Al llegando, llamé a mi madre.
+            - text: A llegar, llamé a mi madre.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You have to show your passport when you go in. (to
+            a friend)”?
+          options:
+            - text: Tienes que mostrar el pasaporte al entrar.
+            - text: Tienes que mostrar el pasaporte al entras.
+            - text: Tienes que mostrar el pasaporte al entrando.
+            - text: Tienes que mostrar el pasaporte en entrar.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “When she saw me, she smiled.”?
+          options:
+            - text: Al me ver, sonrió.
+            - text: Al me vio, sonrió.
+            - text: Al verme, sonrió.
+            - text: Al verse, sonreí.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You have to turn off the light when you leave.”?
+          options:
+            - text: Hay que apagar la luz al salir.
+            - text: Hay que apagar la luz a salir.
+            - text: Hay que apagar la luz al sale.
+            - text: Hay que apagar la luz antes salir.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Al cruzar la frontera, nos pidieron el pasaporte.” mean?
+          options:
+            - text: Before crossing the border, we looked for our passports.
+            - text: They asked us for our passports, but we did not cross the border.
+            - text: When we crossed the border, they asked us for our passports.
+            - text: We lost our passports at the border.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Al despertarme, no sabía dónde estaba.” mean?
+          options:
+            - text: I did not know what time I woke up.
+            - text: Before I woke up, I knew where I was.
+            - text: When I woke up, I did not know where I was.
+            - text: When he woke up, I did not know where he was.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Siempre lloro al oír esa canción.” mean?
+          options:
+            - text: I always cry when I hear that song.
+            - text: I always sing that song when I cry.
+            - text: I cried before I heard that song.
+            - text: I never cry when I hear that song.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Al ___ del avión, sentí mucho calor.” Which form is right?
+          options:
+            - text: bajé
+            - text: bajando
+            - text: bajo
+            - text: bajar
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same as “cuando salimos”?
+          options:
+            - text: antes de salir
+            - text: sin salir
+            - text: para salir
+            - text: al salir
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Al llegar a casa, comeré algo.” When will the person eat?
+          options:
+            - text: on getting home
+            - text: before getting home
+            - text: on the way home
+            - text: before leaving home
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When I left the hotel, I took a taxi.
+          before: ''
+          after: ' salir del hotel, tomé un taxi.'
+          accept:
+            - text: Al
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When we arrived at the airport, we looked for the parking lot.
+          before: 'Al '
+          after: ' al aeropuerto, buscamos el parking.'
+          accept:
+            - text: llegar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When he heard the news, he started to cry.
+          before: 'Al '
+          after: ' la noticia, empezó a llorar.'
+          accept:
+            - text: oír
+            - text: escuchar
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When you open the door, you will see a dog. (to a friend)
+          before: 'Al '
+          after: ' la puerta, verás un perro.'
+          accept:
+            - text: abrir
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When I saw her, I did not know what to say.
+          before: 'Al '
+          after: ', no supe qué decir.'
+          accept:
+            - text: verla
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When they landed, they called us.
+          before: ''
+          after: ' aterrizar, nos llamaron.'
+          accept:
+            - text: Al
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I lost my card when I paid.
+          answer:
+            text: Perdí la tarjeta al pagar.
+            tiles:
+              - surface: perdí
+                base: perder
+                reading: perdí
+                item: es:word:perder
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tarjeta
+                base: tarjeta
+                reading: tarjeta
+                item: es:word:tarjeta
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: pagar
+                base: pagar
+                reading: pagar
+                item: es:word:pagar
+          distractors:
+            - surface: pagué
+              base: pagar
+              reading: pagué
+              item: es:word:pagar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When we finish the course, we will have a party.
+          answer:
+            text: Al terminar el curso, haremos una fiesta.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: terminar
+                base: terminar
+                reading: terminar
+                item: es:word:terminar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: curso
+                base: curso
+                reading: curso
+                item: es:word:curso
+              - surface: haremos
+                base: hacer
+                reading: haremos
+                item: es:word:hacer
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+          distractors:
+            - surface: terminaremos
+              base: terminar
+              reading: terminaremos
+              item: es:word:terminar
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When she got on the train, she looked for her seat.
+          answer:
+            text: Al subir al tren, buscó su asiento.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: subir
+                base: subir
+                reading: subir
+                item: es:word:subir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+              - surface: buscó
+                base: buscar
+                reading: buscó
+                item: es:word:buscar
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: asiento
+                base: asiento
+                reading: asiento
+                item: es:word:asiento
+          distractors:
+            - surface: subió
+              base: subir
+              reading: subió
+              item: es:word:subir
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: When I came in, I said hello to everyone.
+          answer:
+            text: Al entrar, saludé a todos.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: entrar
+                base: entrar
+                reading: entrar
+                item: es:word:entrar
+              - surface: saludé
+                base: saludar
+                reading: saludé
+                item: es:word:saludar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+          distractors:
+            - surface: entré
+              base: entrar
+              reading: entré
+              item: es:word:entrar
+            - surface: entrando
+              base: entrar
+              reading: entrando
+              item: es:word:entrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: On arriving at the hotel, we slept for two hours.
+          answer:
+            text: Al llegar al hotel, dormimos dos horas.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+              - surface: dormimos
+                base: dormir
+                reading: dormimos
+                item: es:word:dormir
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: horas
+                base: hora
+                reading: horas
+                item: es:word:hora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I fell when I got off the bus.
+          answer:
+            text: Me caí al bajar del autobús.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: caí
+                base: caer
+                reading: caí
+                item: es:word:caer
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: bajar
+                base: bajar
+                reading: bajar
+                item: es:word:bajar
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: When he saw the police, he ran away.
+          answer:
+            text: Al ver a la policía, escapó.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: ver
+                base: ver
+                reading: ver
+                item: es:word:ver
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: policía
+                base: policía
+                reading: policía
+                item: es:word:policía
+              - surface: escapó
+                base: escapar
+                reading: escapó
+                item: es:word:escapar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:airport:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:airport:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The plane landed at night.”?
+          options:
+            - text: El avión aterrizó de noche.
+            - text: El avión aterrizará de noche.
+            - text: El avión aterrizaba siempre de noche.
+            - text: El avión aterricé de noche.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Suspendieron el vuelo por la nieve.” mean?
+          options:
+            - text: The flight left in the snow.
+            - text: The flight arrived before the snow.
+            - text: They paid for the flight to see the snow.
+            - text: They canceled the flight because of the snow.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who works on a plane?
+          options:
+            - text: la tripulación
+            - text: la frontera
+            - text: el consulado
+            - text: la ventanilla
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you cross when you go by car from one country to another?
+          options:
+            - text: el asiento
+            - text: el consulado
+            - text: la frontera
+            - text: la ventanilla
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: You lost your passport in another country. Where do you go?
+          options:
+            - text: al aparcamiento
+            - text: al balneario
+            - text: al ayuntamiento
+            - text: al consulado
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I prefer a window seat.
+          before: 'Prefiero un '
+          after: ' de ventanilla.'
+          accept:
+            - text: asiento
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I wonder what the pilot's name is. (use llamar)
+          before: '¿Cómo se '
+          after: ' el piloto?'
+          accept:
+            - text: llamará
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If we do not leave now, we will miss the plane. (future tense)
+          before: 'Si no salimos ahora, '
+          after: ' el avión.'
+          accept:
+            - text: perderemos
+            - text: nosotros perderemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When we went through security, they opened my backpack.
+          answer:
+            text: Al pasar por seguridad, abrieron mi mochila.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: pasar
+                base: pasar
+                reading: pasar
+                item: es:word:pasar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: seguridad
+                base: seguridad
+                reading: seguridad
+                item: es:word:seguridad
+              - surface: abrieron
+                base: abrir
+                reading: abrieron
+                item: es:word:abrir
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: mochila
+                base: mochila
+                reading: mochila
+                item: es:word:mochila
+          distractors:
+            - surface: pasamos
+              base: pasar
+              reading: pasamos
+              item: es:word:pasar
+            - surface: abrirán
+              base: abrir
+              reading: abrirán
+              item: es:word:abrir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This train transports fruit to the market.
+          answer:
+            text: Este tren transporta fruta al mercado.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+              - surface: transporta
+                base: transportar
+                reading: transporta
+                item: es:word:transportar
+              - surface: fruta
+                base: fruta
+                reading: fruta
+                item: es:word:fruta
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: mercado
+                base: mercado
+                reading: mercado
+                item: es:word:mercado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: balneario
+              match: spa
+              item: es:word:balneario
+            - term: bañar
+              match: to bathe
+              item: es:word:bañar
+            - term: sombrero
+              match: hat
+              item: es:word:sombrero
+            - term: coral
+              match: coral
+              item: es:word:coral
+            - term: océano
+              match: ocean
+              item: es:word:océano
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hamaca
+              match: hammock
+              item: es:word:hamaca
+            - term: posada
+              match: inn
+              item: es:word:posada
+            - term: alojar
+              match: to put up
+              item: es:word:alojar
+            - term: recepción
+              match: reception
+              item: es:word:recepción
+            - term: doble
+              match: double
+              item: es:word:doble
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: planificar
+              match: to plan
+              item: es:word:planificar
+            - term: parque nacional
+              match: national park
+              item: es:word:parque_nacional
+            - term: parque natural
+              match: nature reserve
+              item: es:word:parque_natural
+            - term: cumbre
+              match: summit
+              item: es:word:cumbre
+            - term: laguna
+              match: lagoon
+              item: es:word:laguna
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cueva
+              match: cave
+              item: es:word:cueva
+            - term: cocodrilo
+              match: crocodile
+              item: es:word:cocodrilo
+            - term: delfín
+              match: dolphin
+              item: es:word:delfín
+            - term: orquídea
+              match: orchid
+              item: es:word:orquídea
+            - term: futuro
+              match: future
+              item: es:word:futuro

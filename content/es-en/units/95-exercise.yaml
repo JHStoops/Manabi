@@ -1,0 +1,1254 @@
+# A2 unit 95. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:exercise
+section: es-en:a2-3
+title: Keep fit
+status: published
+lessons:
+  - key: es-en:a2:exercise:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:músculo
+      - es:word:muscular
+      - es:word:adelgazar
+      - es:word:engordar
+      - es:word:obeso
+      - es:word:meter
+      - es:word:duro
+      - es:word:capacidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: empleo
+              match: job
+              item: es:word:empleo
+            - term: empleado
+              match: employee
+              item: es:word:empleado
+            - term: emplear
+              match: to use
+              item: es:word:emplear
+            - term: solicitar
+              match: to request
+              item: es:word:solicitar
+            - term: solicitud
+              match: application
+              item: es:word:solicitud
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: responsabilidad
+              match: responsibility
+              item: es:word:responsabilidad
+            - term: despacho
+              match: office
+              item: es:word:despacho
+            - term: requerir
+              match: to require
+              item: es:word:requerir
+            - term: formación
+              match: training
+              item: es:word:formación
+            - term: informe
+              match: report
+              item: es:word:informe
+  - key: es-en:a2:exercise:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:corporal
+      - es:word:hombro
+      - es:word:cuello
+      - es:word:estómago
+      - es:word:vientre
+      - es:word:ombligo
+      - es:word:oreja
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: currículum
+              match: résumé
+              item: es:word:currículum
+            - term: entrevista
+              match: interview
+              item: es:word:entrevista
+            - term: contrato
+              match: contract
+              item: es:word:contrato
+            - term: contratar
+              match: to hire
+              item: es:word:contratar
+            - term: sueldo
+              match: salary
+              item: es:word:sueldo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jubilado
+              match: retiree
+              item: es:word:jubilado
+            - term: turno
+              match: turn
+              item: es:word:turno
+            - term: especialista
+              match: specialist
+              item: es:word:especialista
+            - term: posición
+              match: position
+              item: es:word:posición
+            - term: empleo
+              match: job
+              item: es:word:empleo
+  - key: es-en:a2:exercise:commands-ustedes
+    type: grammar
+    title: 'Hablen, no corran: telling several people what to do'
+    status: published
+    items:
+      - es:grammar:commands-ustedes
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Raise your arms. (to several people)”?
+          options:
+            - text: Levanten los brazos.
+            - text: Levanta los brazos.
+            - text: Levantan los brazos ustedes.
+            - text: Levantaron los brazos.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not run in the hallway. (to several people)”?
+          options:
+            - text: No corren en el pasillo.
+            - text: No corra en el pasillo.
+            - text: No corrieron en el pasillo.
+            - text: No corran en el pasillo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Drink a lot of water after class. (to several
+            people)”?
+          options:
+            - text: Beba mucha agua después de la clase.
+            - text: Beben mucha agua después de la clase.
+            - text: Beban mucha agua después de la clase.
+            - text: Bebieron mucha agua después de la clase.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Sit down on the floor. (to several people)”?
+          options:
+            - text: Siéntese en el suelo.
+            - text: Se sentaron en el suelo.
+            - text: Siéntate en el suelo.
+            - text: Siéntense en el suelo.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Hagan este ejercicio diez veces.” mean?
+          options:
+            - text: They did this exercise ten times.
+            - text: They do this exercise ten times.
+            - text: Do this exercise ten times.
+            - text: I did this exercise ten times.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No se sienten todavía.” mean?
+          options:
+            - text: Sit down now.
+            - text: Do not sit down yet.
+            - text: They are not sitting down yet.
+            - text: They have not finished yet.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Vayan a la piscina con Sofía.” mean?
+          options:
+            - text: They are going to the pool with Sofía.
+            - text: They went to the pool with Sofía.
+            - text: Go to the pool with Sofía.
+            - text: Come out of the pool with Sofía.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Niños, ___ la puerta.” (cerrar) Which form is right?
+          options:
+            - text: cierren
+            - text: cierran
+            - text: cerren
+            - text: cierre
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one tells several people not to do something?
+          options:
+            - text: No hable durante el examen.
+            - text: No hablan durante el examen.
+            - text: No hablen durante el examen.
+            - text: No hablaron durante el examen.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Coma más fruta” is for one person. How do you say it to two?
+          options:
+            - text: Comen más fruta.
+            - text: Comamos más fruta.
+            - text: Comieron más fruta.
+            - text: Coman más fruta.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Open the windows. (to several people)
+          before: ''
+          after: ' las ventanas.'
+          accept:
+            - text: Abran
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Rest for five minutes. (to several people, use descansar)
+          before: ''
+          after: ' cinco minutos.'
+          accept:
+            - text: Descansen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do not eat before swimming. (to several people)
+          before: 'No '
+          after: ' antes de nadar.'
+          accept:
+            - text: coman
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Go to the gym tomorrow at eight. (to several people)
+          before: ''
+          after: ' al gimnasio mañana a las ocho.'
+          accept:
+            - text: Vayan
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Be careful with your backs. (to several people)
+          before: ''
+          after: ' cuidado con la espalda.'
+          accept:
+            - text: Tengan
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Listen to me, please. (to several people, one word)
+          before: ''
+          after: ', por favor.'
+          accept:
+            - text: Escúchenme
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: ustedes
+          word: caminar
+          accept:
+            - text: caminen
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ustedes
+          word: leer
+          accept:
+            - text: lean
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ustedes
+          word: venir
+          accept:
+            - text: vengan
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ustedes
+          word: poner
+          accept:
+            - text: pongan
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Move your neck slowly. (to several people)
+          answer:
+            text: Muevan el cuello despacio.
+            tiles:
+              - surface: muevan
+                base: mover
+                reading: muevan
+                item: es:word:mover
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cuello
+                base: cuello
+                reading: cuello
+                item: es:word:cuello
+              - surface: despacio
+                base: despacio
+                reading: despacio
+                item: es:word:despacio
+          distractors:
+            - surface: mueven
+              base: mover
+              reading: mueven
+              item: es:word:mover
+            - surface: cuellos
+              base: cuello
+              reading: cuellos
+              item: es:word:cuello
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Do not stop now. (to several people)
+          answer:
+            text: No paren ahora.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: paren
+                base: parar
+                reading: paren
+                item: es:word:parar
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+          distractors:
+            - surface: paran
+              base: parar
+              reading: paran
+              item: es:word:parar
+            - surface: pare
+              base: parir
+              reading: pare
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Put your hands on your shoulders. (to several people)
+          answer:
+            text: Pongan las manos sobre los hombros.
+            tiles:
+              - surface: pongan
+                base: poner
+                reading: pongan
+                item: es:word:poner
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: manos
+                base: mano
+                reading: manos
+                item: es:word:mano
+              - surface: sobre
+                base: sobre
+                reading: sobre
+                item: es:word:sobre
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: hombros
+                base: hombro
+                reading: hombros
+                item: es:word:hombro
+          distractors:
+            - surface: ponen
+              base: poner
+              reading: ponen
+              item: es:word:poner
+            - surface: sus
+              base: su
+              reading: sus
+              item: es:word:su
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Breathe slowly and close your eyes. (to several people)
+          answer:
+            text: Respiren despacio y cierren los ojos.
+            tiles:
+              - surface: respiren
+                base: respirar
+                reading: respiren
+                item: es:word:respirar
+              - surface: despacio
+                base: despacio
+                reading: despacio
+                item: es:word:despacio
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cierren
+                base: cerrar
+                reading: cierren
+                item: es:word:cerrar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: ojos
+                base: ojo
+                reading: ojos
+                item: es:word:ojo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do not leave your backpacks here. (to several people)
+          answer:
+            text: No dejen las mochilas aquí.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dejen
+                base: dejar
+                reading: dejen
+                item: es:word:dejar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: mochilas
+                base: mochila
+                reading: mochilas
+                item: es:word:mochila
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+  - key: es-en:a2:exercise:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cansancio
+      - es:word:agotar
+      - es:word:descanso
+      - es:word:acuático
+      - es:word:polideportivo
+      - es:word:pesar
+      - es:word:medir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: laboral
+              match: work
+              item: es:word:laboral
+            - term: empresario
+              match: businessman
+              item: es:word:empresario
+            - term: gerente
+              match: manager
+              item: es:word:gerente
+            - term: disponible
+              match: available
+              item: es:word:disponible
+            - term: exigir
+              match: to demand
+              item: es:word:exigir
+  - key: es-en:a2:exercise:ponerse-adjective
+    type: grammar
+    title: 'Ponerse nervioso: becoming and getting'
+    status: published
+    items:
+      - es:grammar:ponerse-adjective
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I got nervous before the race. (a man)”?
+          options:
+            - text: Me puse nervioso antes de la carrera.
+            - text: Puse nervioso antes de la carrera.
+            - text: Me puso nervioso antes de la carrera.
+            - text: Me puse nerviosa antes de la carrera.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Marta turns red when she runs.”?
+          options:
+            - text: Marta pone roja cuando corre.
+            - text: Marta se pone rojo cuando corre.
+            - text: Marta se pone roja cuando corre.
+            - text: Marta me pone roja cuando corre.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The children got sad.”?
+          options:
+            - text: Los niños se pusieron tristes.
+            - text: Los niños se pusieron triste.
+            - text: Los niños pusieron tristes.
+            - text: Los niños se puso tristes.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My parents will be very happy when they read your
+            letter. (use ponerse)”?
+          options:
+            - text: Mis padres se pondrán muy contentos al leer tu carta.
+            - text: Mis padres se pondrán muy contento al leer tu carta.
+            - text: Mis padres se ponerán muy contentos al leer tu carta.
+            - text: Mis padres se pusieron muy contentos al leer tu carta.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Por qué te pusiste tan serio?” mean?
+          options:
+            - text: Why are you always so serious?
+            - text: Why did he get so serious?
+            - text: Why did you get so serious?
+            - text: Why did you put it there?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi padre se pone nervioso en los aviones.” mean?
+          options:
+            - text: My father got nervous on the plane.
+            - text: My father gets nervous on planes.
+            - text: My father makes me nervous on planes.
+            - text: My father is never nervous on planes.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Elena se puso muy pálida.” mean?
+          options:
+            - text: Elena was always very pale.
+            - text: Elena put on a light color.
+            - text: Elena turned very pale.
+            - text: Elena will turn very pale.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In which sentence does “se puso” mean “put on”?
+          options:
+            - text: Se puso triste.
+            - text: Se puso la gorra.
+            - text: Se puso muy seria.
+            - text: Se puso rojo.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Estábamos tranquilos, pero al oír el ruido ___ nerviosos.” Which one
+            fits?
+          options:
+            - text: nos ponemos
+            - text: se pusieron
+            - text: pusimos
+            - text: nos pusimos
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “I got tired”?
+          options:
+            - text: Me cansaba siempre.
+            - text: Me puse a cansar.
+            - text: Me cansé.
+            - text: Canso.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I got very happy when I heard the news. (a woman, use ponerse)
+          before: 'Me '
+          after: ' muy contenta al oír la noticia.'
+          accept:
+            - text: puse
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Luis turned red.
+          before: 'Luis se puso '
+          after: .
+          accept:
+            - text: rojo
+            - text: colorado
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My sister gets nervous before every exam. (use ponerse)
+          before: 'Mi hermana se '
+          after: ' nerviosa antes de cada examen.'
+          accept:
+            - text: pone
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The players got sad after the game. (use ponerse)
+          before: 'Los jugadores se '
+          after: ' tristes después del partido.'
+          accept:
+            - text: pusieron
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You will get nervous if you drink so much coffee. (to a man, a friend,
+            use ponerse)
+          before: 'Te '
+          after: ' nervioso si bebes tanto café.'
+          accept:
+            - text: pondrás
+            - text: vas a poner
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Do you get nervous when you speak in front of many people? (to a woman,
+            a friend)
+          before: '¿Te pones '
+          after: ' cuando hablas delante de mucha gente?'
+          accept:
+            - text: nerviosa
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo, past
+          word: ponerse
+          accept:
+            - text: me puse
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellos, past
+          word: ponerse
+          accept:
+            - text: se pusieron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My mother got very serious.
+          answer:
+            text: Mi madre se puso muy seria.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: puso
+                base: poner
+                reading: puso
+                item: es:word:poner
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: seria
+                base: serio
+                reading: seria
+                item: es:word:serio
+          distractors:
+            - surface: serio
+              base: serio
+              reading: serio
+              item: es:word:serio
+            - surface: puse
+              base: poner
+              reading: puse
+              item: es:word:poner
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We got nervous before the interview. (a group with men)
+          answer:
+            text: Nos pusimos nerviosos antes de la entrevista.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: pusimos
+                base: poner
+                reading: pusimos
+                item: es:word:poner
+              - surface: nerviosos
+                base: nervioso
+                reading: nerviosos
+                item: es:word:nervioso
+              - surface: antes
+                base: ante
+                reading: antes
+                item: es:word:ante
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: entrevista
+                base: entrevista
+                reading: entrevista
+                item: es:word:entrevista
+          distractors:
+            - surface: nerviosas
+              base: nervioso
+              reading: nerviosas
+              item: es:word:nervioso
+            - surface: pusieron
+              base: poner
+              reading: pusieron
+              item: es:word:poner
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The baby gets happy when he sees the dog.
+          answer:
+            text: El bebé se pone contento cuando ve al perro.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: pone
+                base: poner
+                reading: pone
+                item: es:word:poner
+              - surface: contento
+                base: contento
+                reading: contento
+                item: es:word:contento
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: ve
+                base: ver
+                reading: ve
+                item: es:word:ver
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+          distractors:
+            - surface: contenta
+              base: contento
+              reading: contenta
+              item: es:word:contento
+            - surface: puso
+              base: poner
+              reading: puso
+              item: es:word:poner
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I always get sad in winter.
+          answer:
+            text: Siempre me pongo triste en invierno.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: pongo
+                base: poner
+                reading: pongo
+                item: es:word:poner
+              - surface: triste
+                base: triste
+                reading: triste
+                item: es:word:triste
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: invierno
+                base: invierno
+                reading: invierno
+                item: es:word:invierno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 1
+              - 2
+              - 0
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Why did she get so nervous?
+          answer:
+            text: ¿Por qué se puso tan nerviosa?
+            tiles:
+              - surface: por qué
+                base: por qué
+                reading: por qué
+                item: es:word:por_qué
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: puso
+                base: poner
+                reading: puso
+                item: es:word:poner
+              - surface: tan
+                base: tan
+                reading: tan
+                item: es:word:tan
+              - surface: nerviosa
+                base: nervioso
+                reading: nerviosa
+                item: es:word:nervioso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:exercise:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:exercise:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My shoulder hurts.”?
+          options:
+            - text: Me duele el hombro.
+            - text: Me duele el cuello.
+            - text: Me duele el estómago.
+            - text: Me duelen los hombros.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Quiero adelgazar cinco kilos.” mean?
+          options:
+            - text: I want to gain five kilos.
+            - text: I want to buy five kilos.
+            - text: I weigh five kilos more than you.
+            - text: I want to lose five kilos.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which part of the body is on each side of your head?
+          options:
+            - text: el hombro
+            - text: el ombligo
+            - text: el vientre
+            - text: la oreja
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: How do you find out how tall a child is?
+          options:
+            - text: Hay que pesarlo.
+            - text: Hay que meterlo.
+            - text: Hay que medirlo.
+            - text: Hay que agotarlo.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Después de tanto ejercicio, necesitas un ___.” Which word fits?
+          options:
+            - text: descanso
+            - text: cansancio
+            - text: músculo
+            - text: cuello
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: How much do the suitcases weigh?
+          before: '¿Cuánto '
+          after: ' las maletas?'
+          accept:
+            - text: pesan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not run, please. (to several people)
+          before: 'No '
+          after: ', por favor.'
+          accept:
+            - text: corran
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Write your name here. (polite)
+          before: ''
+          after: ' su nombre aquí.'
+          accept:
+            - text: Escriba
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Put your towels in your backpacks. (to several people, use meter)
+          answer:
+            text: Metan las toallas en las mochilas.
+            tiles:
+              - surface: metan
+                base: meter
+                reading: metan
+                item: es:word:meter
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: toallas
+                base: toalla
+                reading: toallas
+                item: es:word:toalla
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: mochilas
+                base: mochila
+                reading: mochilas
+                item: es:word:mochila
+          distractors:
+            - surface: meten
+              base: meter
+              reading: meten
+              item: es:word:meter
+            - surface: mete
+              base: meter
+              reading: mete
+              item: es:word:meter
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 1
+              - 5
+              - 0
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got nervous before the game. (a woman)
+          answer:
+            text: Me puse nerviosa antes del partido.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: puse
+                base: poner
+                reading: puse
+                item: es:word:poner
+              - surface: nerviosa
+                base: nervioso
+                reading: nerviosa
+                item: es:word:nervioso
+              - surface: antes
+                base: ante
+                reading: antes
+                item: es:word:ante
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: partido
+                base: partido
+                reading: partido
+                item: es:word:partido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atender
+              match: to serve
+              item: es:word:atender
+            - term: atención
+              match: attention
+              item: es:word:atención
+            - term: dependiente
+              match: salesclerk
+              item: es:word:dependiente
+            - term: talla
+              match: size
+              item: es:word:talla
+            - term: opción
+              match: option
+              item: es:word:opción
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pieza
+              match: piece
+              item: es:word:pieza
+            - term: escoger
+              match: to choose
+              item: es:word:escoger
+            - term: factura
+              match: bill
+              item: es:word:factura
+            - term: descuento
+              match: discount
+              item: es:word:descuento
+            - term: gratis
+              match: free
+              item: es:word:gratis
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: crédito
+              match: credit
+              item: es:word:crédito
+            - term: efectivo
+              match: effective
+              item: es:word:efectivo
+            - term: reclamar
+              match: to claim
+              item: es:word:reclamar
+            - term: rogar
+              match: to beg
+              item: es:word:rogar
+            - term: molestia
+              match: nuisance
+              item: es:word:molestia
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: favor
+              match: favor
+              item: es:word:favor
+            - term: bolso
+              match: handbag
+              item: es:word:bolso
+            - term: blusa
+              match: blouse
+              item: es:word:blusa
+            - term: falda
+              match: skirt
+              item: es:word:falda
+            - term: camisa
+              match: shirt
+              item: es:word:camisa
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: traje
+              match: suit
+              item: es:word:traje
+            - term: girar
+              match: to turn
+              item: es:word:girar
+            - term: doblar
+              match: to fold
+              item: es:word:doblar
+            - term: cruce
+              match: crossing
+              item: es:word:cruce
+            - term: cartel
+              match: poster
+              item: es:word:cartel

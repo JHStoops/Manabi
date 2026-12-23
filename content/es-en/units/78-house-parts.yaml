@@ -1,0 +1,1467 @@
+# A2 unit 78. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:house-parts
+section: es-en:a2-2
+title: A house
+status: published
+lessons:
+  - key: es-en:a2:house-parts:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:dentro
+      - es:word:adentro
+      - es:word:afuera
+      - es:word:arriba
+      - es:word:dormitorio
+      - es:word:comedor
+      - es:word:pasillo
+      - es:word:escalera
+      - es:word:escalón
+      - es:word:techo
+      - es:word:garaje
+      - es:word:chimenea
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: campeonato
+              match: championship
+              item: es:word:campeonato
+            - term: jugador
+              match: player
+              item: es:word:jugador
+            - term: ganador
+              match: winner
+              item: es:word:ganador
+            - term: derrotar
+              match: to defeat
+              item: es:word:derrotar
+            - term: victoria
+              match: victory
+              item: es:word:victoria
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afición
+              match: hobby
+              item: es:word:afición
+            - term: espectador
+              match: spectator
+              item: es:word:espectador
+            - term: aplaudir
+              match: to applaud
+              item: es:word:aplaudir
+            - term: emocionante
+              match: exciting
+              item: es:word:emocionante
+            - term: emocionar
+              match: to move
+              item: es:word:emocionar
+  - key: es-en:a2:house-parts:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:ascensor
+      - es:word:portal
+      - es:word:lavabo
+      - es:word:inodoro
+      - es:word:timbre
+      - es:word:vidrio
+      - es:word:metálico
+      - es:word:baja
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vencer
+              match: to defeat
+              item: es:word:vencer
+            - term: lograr
+              match: to achieve
+              item: es:word:lograr
+            - term: baloncesto
+              match: basketball
+              item: es:word:baloncesto
+            - term: béisbol
+              match: baseball
+              item: es:word:béisbol
+            - term: golf
+              match: golf
+              item: es:word:golf
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: triunfar
+              match: to win
+              item: es:word:triunfar
+            - term: récord
+              match: record
+              item: es:word:récord
+            - term: quinto
+              match: fifth
+              item: es:word:quinto
+            - term: sexto
+              match: sixth
+              item: es:word:sexto
+            - term: séptimo
+              match: seventh
+              item: es:word:séptimo
+  - key: es-en:a2:house-parts:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:vivienda
+      - es:word:propietario
+      - es:word:domicilio
+      - es:word:urbanización
+      - es:word:inmobiliario
+      - es:word:mudar
+      - es:word:amplio
+      - es:word:ampliar
+      - es:word:hogar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atlético
+              match: athletic
+              item: es:word:atlético
+            - term: pista
+              match: court
+              item: es:word:pista
+            - term: salto
+              match: jump
+              item: es:word:salto
+            - term: estrellar
+              match: to crash
+              item: es:word:estrellar
+            - term: aficionado
+              match: fan
+              item: es:word:aficionado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: octavo
+              match: eighth
+              item: es:word:octavo
+            - term: noveno
+              match: ninth
+              item: es:word:noveno
+            - term: décimo
+              match: tenth
+              item: es:word:décimo
+            - term: campeonato
+              match: championship
+              item: es:word:campeonato
+            - term: jugador
+              match: player
+              item: es:word:jugador
+  - key: es-en:a2:house-parts:imperfect-habit
+    type: grammar
+    title: 'Todos los días, antes: habits in the past'
+    status: published
+    items:
+      - es:grammar:imperfect-habit
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “On Sundays we used to eat in the dining room.”?
+          options:
+            - text: Los domingos comimos en el comedor.
+            - text: Los domingos comemos en el comedor.
+            - text: Los domingos comían en el comedor.
+            - text: Los domingos comíamos en el comedor.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Last summer we painted the ceiling.”?
+          options:
+            - text: El verano pasado pintábamos el techo.
+            - text: Cada verano pintábamos el techo.
+            - text: El verano pasado pintamos la escalera.
+            - text: El verano pasado pintamos el techo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Every spring my father would paint the stairs.”?
+          options:
+            - text: Cada primavera mi padre pintaba la escalera.
+            - text: Cada primavera mi padre pintó la escalera.
+            - text: Cada primavera mi padre pinta la escalera.
+            - text: Cada primavera mi padre pintaban la escalera.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “One day the elevator did not work.”?
+          options:
+            - text: Todos los días el ascensor no funcionaba.
+            - text: Un día el ascensor no funcionó.
+            - text: Un día el ascensor no funciona.
+            - text: Un día el ascensor no funcioné.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Antes mis tíos vivían en este edificio.” mean?
+          options:
+            - text: My aunt and uncle used to live in this building.
+            - text: My aunt and uncle live in this building now.
+            - text: My aunt and uncle want to live in this building.
+            - text: My aunt and uncle lived here before my parents.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Cada noche mi madre cerraba la puerta del garaje.” mean?
+          options:
+            - text: Last night my mother closed the garage door.
+            - text: My mother closes the garage door every night.
+            - text: My mother never closed the garage door at night.
+            - text: Every night my mother would close the garage door.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Viví dos años en esa casa.” mean?
+          options:
+            - text: I lived in that house for two years.
+            - text: I lived in that house two years ago.
+            - text: I have two houses.
+            - text: I am going to live in that house for two years.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ íbamos a la playa.” Which one fits?
+          options:
+            - text: Ayer
+            - text: Todos los años
+            - text: El sábado pasado
+            - text: Una vez
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ nos mudamos a otra casa.” (it happened once) Which one fits?
+          options:
+            - text: Cada mes
+            - text: Todos los meses
+            - text: El mes pasado
+            - text: Siempre
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Cuando era niña, siempre ___ en la escalera.” (jugar) Which form is
+            right?
+          options:
+            - text: jugaba
+            - text: jugué
+            - text: juego
+            - text: jugó
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Every Saturday I used to clean my bedroom. (use limpiar)
+          before: 'Todos los sábados '
+          after: ' mi dormitorio.'
+          accept:
+            - text: limpiaba
+            - text: yo limpiaba
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Last Saturday I cleaned the garage. (use limpiar)
+          before: 'El sábado pasado '
+          after: ' el garaje.'
+          accept:
+            - text: limpié
+            - text: yo limpié
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We used to have dinner at eight every night.
+          before: 'Todas las noches '
+          after: ' a las ocho.'
+          accept:
+            - text: cenábamos
+            - text: comíamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: One day my grandfather fell on the stairs.
+          before: 'Un día mi abuelo se '
+          after: ' en la escalera.'
+          accept:
+            - text: cayó
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Before, Elena used to live in a big apartment.
+          before: 'Antes Elena '
+          after: ' en un apartamento grande.'
+          accept:
+            - text: vivía
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I went to that house three times. (use ir)
+          before: ''
+          after: ' tres veces a esa casa.'
+          accept:
+            - text: Fui
+            - text: Yo fui
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My neighbors always used to say hello to me in the hallway.
+          before: 'Mis vecinos siempre me '
+          after: ' en el pasillo.'
+          accept:
+            - text: saludaban
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Every afternoon we used to play in the hallway.
+          answer:
+            text: Todas las tardes jugábamos en el pasillo.
+            tiles:
+              - surface: todas
+                base: todo
+                reading: todas
+                item: es:word:todo
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: tardes
+                base: tarde
+                reading: tardes
+                item: es:word:tarde
+              - surface: jugábamos
+                base: jugar
+                reading: jugábamos
+                item: es:word:jugar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pasillo
+                base: pasillo
+                reading: pasillo
+                item: es:word:pasillo
+          distractors:
+            - surface: jugamos
+              base: jugar
+              reading: jugamos
+              item: es:word:jugar
+            - surface: ayer
+              base: ayer
+              reading: ayer
+              item: es:word:ayer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I used to have breakfast in the kitchen.
+          answer:
+            text: Antes desayunaba en la cocina.
+            tiles:
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: desayunaba
+                base: desayunar
+                reading: desayunaba
+                item: es:word:desayunar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+          distractors:
+            - surface: desayuné
+              base: desayunar
+              reading: desayuné
+              item: es:word:desayunar
+            - surface: cada
+              base: cada
+              reading: cada
+              item: es:word:cada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Last year they sold their home.
+          answer:
+            text: El año pasado vendieron su vivienda.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+              - surface: pasado
+                base: pasado
+                reading: pasado
+                item: es:word:pasado
+              - surface: vendieron
+                base: vender
+                reading: vendieron
+                item: es:word:vender
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: vivienda
+                base: vivienda
+                reading: vivienda
+                item: es:word:vivienda
+          distractors:
+            - surface: vendían
+              base: vender
+              reading: vendían
+              item: es:word:vender
+            - surface: cada
+              base: cada
+              reading: cada
+              item: es:word:cada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: On Mondays my mother used to work at home.
+          answer:
+            text: Los lunes mi madre trabajaba en casa.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: lunes
+                base: lunes
+                reading: lunes
+                item: es:word:lunes
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: trabajaba
+                base: trabajar
+                reading: trabajaba
+                item: es:word:trabajar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Sometimes we slept in the living room.
+          answer:
+            text: A veces dormíamos en la sala.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: veces
+                base: vez
+                reading: veces
+                item: es:word:vez
+              - surface: dormíamos
+                base: dormir
+                reading: dormíamos
+                item: es:word:dormir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sala
+                base: sala
+                reading: sala
+                item: es:word:sala
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We always ate in silence.
+          answer:
+            text: Siempre comíamos en silencio.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: comíamos
+                base: comer
+                reading: comíamos
+                item: es:word:comer
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: silencio
+                base: silencio
+                reading: silencio
+                item: es:word:silencio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: es-en:a2:house-parts:adverbs-place
+    type: grammar
+    title: 'Dentro, fuera, arriba, abajo: inside, outside, up, down'
+    status: published
+    items:
+      - es:grammar:adverbs-place
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The bedrooms are upstairs.”?
+          options:
+            - text: Los dormitorios están arriba.
+            - text: Los dormitorios son arriba.
+            - text: Los dormitorios están abajo.
+            - text: Los dormitorios están escalera.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog used to sleep outside.”?
+          options:
+            - text: El perro dormía afuera.
+            - text: El perro dormía adentro.
+            - text: El perro dormía arriba.
+            - text: El perro duerme afuera.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The keys were inside the glass box.”?
+          options:
+            - text: Las llaves estaban dentro la caja de vidrio.
+            - text: Las llaves estaban fuera de la caja de vidrio.
+            - text: Las llaves estaban dentro de la caja de vidrio.
+            - text: Las llaves eran dentro de la caja de vidrio.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My uncle and aunt live outside the city.”?
+          options:
+            - text: Mis tíos viven fuera de la ciudad.
+            - text: Mis tíos viven fuera la ciudad.
+            - text: Mis tíos viven dentro de la ciudad.
+            - text: Mis tíos viven arriba de la ciudad.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El baño está abajo, al lado del comedor.” mean?
+          options:
+            - text: The bathroom is downstairs, next to the dining room.
+            - text: The bathroom is upstairs, next to the dining room.
+            - text: The bathroom is outside, far from the dining room.
+            - text: The dining room is downstairs, below the bathroom.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El vecino de arriba tocaba el piano.” mean?
+          options:
+            - text: The neighbor put the piano upstairs.
+            - text: The downstairs neighbor used to play the piano.
+            - text: The upstairs neighbor used to play the piano.
+            - text: The neighbor plays the piano upstairs.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El inodoro de arriba no funciona.” mean?
+          options:
+            - text: The downstairs toilet does not work.
+            - text: The upstairs sink does not work.
+            - text: The upstairs toilet does not work.
+            - text: There is no toilet upstairs.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means the opposite of “arriba”?
+          options:
+            - text: afuera
+            - text: adentro
+            - text: cerca
+            - text: abajo
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Llueve mucho. Los niños no pueden jugar ___.” Which word fits?
+          options:
+            - text: adentro
+            - text: afuera
+            - text: dentro
+            - text: arriba
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “El ascensor no funciona, y mi apartamento está ___, en el último piso.”
+            Which word fits?
+          options:
+            - text: abajo
+            - text: afuera
+            - text: arriba
+            - text: fuera
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My bedroom is upstairs.
+          before: 'Mi dormitorio está '
+          after: .
+          accept:
+            - text: arriba
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The kitchen is downstairs.
+          before: 'La cocina está '
+          after: .
+          accept:
+            - text: abajo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The children are playing outside.
+          before: 'Los niños están jugando '
+          after: .
+          accept:
+            - text: afuera
+            - text: fuera
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is nobody inside.
+          before: 'No hay nadie '
+          after: .
+          accept:
+            - text: dentro
+            - text: adentro
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is a garden inside the building.
+          before: 'Hay un jardín '
+          after: ' del edificio.'
+          accept:
+            - text: dentro
+            - text: adentro
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They used to live outside the town.
+          before: 'Vivían '
+          after: ' del pueblo.'
+          accept:
+            - text: fuera
+            - text: afuera
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The downstairs neighbors moved away.
+          before: 'Los vecinos de '
+          after: ' se mudaron.'
+          accept:
+            - text: abajo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandparents used to live downstairs.
+          answer:
+            text: Mis abuelos vivían abajo.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: abuelos
+                base: abuelo
+                reading: abuelos
+                item: es:word:abuelo
+              - surface: vivían
+                base: vivir
+                reading: vivían
+                item: es:word:vivir
+              - surface: abajo
+                base: abajo
+                reading: abajo
+                item: es:word:abajo
+          distractors:
+            - surface: arriba
+              base: arriba
+              reading: arriba
+              item: es:word:arriba
+            - surface: viven
+              base: vivir
+              reading: viven
+              item: es:word:vivir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: At night the cat used to sleep inside a box.
+          answer:
+            text: Por la noche el gato dormía dentro de una caja.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gato
+                base: gato
+                reading: gato
+                item: es:word:gato
+              - surface: dormía
+                base: dormir
+                reading: dormía
+                item: es:word:dormir
+              - surface: dentro
+                base: dentro
+                reading: dentro
+                item: es:word:dentro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: caja
+                base: caja
+                reading: caja
+                item: es:word:caja
+          distractors:
+            - surface: arriba
+              base: arriba
+              reading: arriba
+              item: es:word:arriba
+            - surface: durmió
+              base: dormir
+              reading: durmió
+              item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The bathroom was outside, in the patio.
+          answer:
+            text: El baño estaba afuera, en el patio.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: baño
+                base: baño
+                reading: baño
+                item: es:word:baño
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: afuera
+                base: afuera
+                reading: afuera
+                item: es:word:afuera
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: patio
+                base: patio
+                reading: patio
+                item: es:word:patio
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: arriba
+              base: arriba
+              reading: arriba
+              item: es:word:arriba
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 0
+              - 6
+              - 2
+              - 5
+              - 1
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The upstairs apartment is more spacious.
+          answer:
+            text: El apartamento de arriba es más amplio.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: apartamento
+                base: apartamento
+                reading: apartamento
+                item: es:word:apartamento
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: arriba
+                base: arriba
+                reading: arriba
+                item: es:word:arriba
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: amplio
+                base: amplio
+                reading: amplio
+                item: es:word:amplio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It was cold outside.
+          answer:
+            text: Hacía frío afuera.
+            tiles:
+              - surface: hacía
+                base: hacer
+                reading: hacía
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: afuera
+                base: afuera
+                reading: afuera
+                item: es:word:afuera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I left my bike outside the house. (use dejar)
+          answer:
+            text: Dejé mi bici fuera de la casa.
+            tiles:
+              - surface: dejé
+                base: dejar
+                reading: dejé
+                item: es:word:dejar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: bici
+                base: bici
+                reading: bici
+                item: es:word:bici
+              - surface: fuera
+                base: fuera
+                reading: fuera
+                item: es:word:fuera
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:house-parts:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:house-parts:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We used to have a house with a garage.”?
+          options:
+            - text: Tuvimos que una casa con garaje.
+            - text: Tenemos una casa con garaje.
+            - text: Teníamos una casa con chimenea.
+            - text: Teníamos una casa con garaje.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Mis padres se mudaron el mes pasado.” mean?
+          options:
+            - text: My parents move every month.
+            - text: My parents moved last month.
+            - text: My parents changed jobs last month.
+            - text: My parents wanted to move last month.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What takes you to the tenth floor without walking?
+          options:
+            - text: el ascensor
+            - text: la escalera
+            - text: el pasillo
+            - text: el timbre
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you ring when you arrive at a house?
+          options:
+            - text: el lavabo
+            - text: el techo
+            - text: el timbre
+            - text: el escalón
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which word means the place where a family lives, and also its warmth?
+          options:
+            - text: el inodoro
+            - text: el hogar
+            - text: el portal
+            - text: el escalón
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The owner lives downstairs. (a man)
+          before: 'El '
+          after: ' vive abajo.'
+          accept:
+            - text: propietario
+            - text: dueño
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Every night we used to eat in the dining room.
+          before: 'Todas las noches comíamos en el '
+          after: .
+          accept:
+            - text: comedor
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We moved in May.
+          before: 'Nos '
+          after: ' en mayo.'
+          accept:
+            - text: mudamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There was a fireplace in the living room.
+          answer:
+            text: En la sala había una chimenea.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sala
+                base: sala
+                reading: sala
+                item: es:word:sala
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: chimenea
+                base: chimenea
+                reading: chimenea
+                item: es:word:chimenea
+          distractors:
+            - surface: hubo
+              base: haber
+              reading: hubo
+              item: es:word:haber
+            - surface: estaba
+              base: estar
+              reading: estaba
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bedrooms were small, but the kitchen was spacious.
+          answer:
+            text: Los dormitorios eran pequeños, pero la cocina era amplia.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: dormitorios
+                base: dormitorio
+                reading: dormitorios
+                item: es:word:dormitorio
+              - surface: eran
+                base: ser
+                reading: eran
+                item: es:word:ser
+              - surface: pequeños
+                base: pequeño
+                reading: pequeños
+                item: es:word:pequeño
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: amplia
+                base: amplio
+                reading: amplia
+                item: es:word:amplio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: poblado
+              match: village
+              item: es:word:poblado
+            - term: poblar
+              match: to populate
+              item: es:word:poblar
+            - term: ayuntamiento
+              match: city hall
+              item: es:word:ayuntamiento
+            - term: municipal
+              match: municipal
+              item: es:word:municipal
+            - term: municipio
+              match: town
+              item: es:word:municipio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: municipalidad
+              match: municipality
+              item: es:word:municipalidad
+            - term: alcalde
+              match: mayor
+              item: es:word:alcalde
+            - term: plaza de armas
+              match: main square
+              item: es:word:plaza_de_armas
+            - term: cabaña
+              match: cabin
+              item: es:word:cabaña
+            - term: criollo
+              match: Creole
+              item: es:word:criollo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: colonia
+              match: colony
+              item: es:word:colonia
+            - term: campesino
+              match: farmer
+              item: es:word:campesino
+            - term: agricultura
+              match: agriculture
+              item: es:word:agricultura
+            - term: agrícola
+              match: agricultural
+              item: es:word:agrícola
+            - term: llanura
+              match: plain
+              item: es:word:llanura
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: llano
+              match: flat
+              item: es:word:llano
+            - term: monte
+              match: mountain
+              item: es:word:monte
+            - term: orilla
+              match: shore
+              item: es:word:orilla
+            - term: cercano
+              match: near
+              item: es:word:cercano
+            - term: lejano
+              match: distant
+              item: es:word:lejano
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afueras
+              match: outskirts
+              item: es:word:afueras
+            - term: pintoresco
+              match: picturesque
+              item: es:word:pintoresco
+            - term: infancia
+              match: childhood
+              item: es:word:infancia
+            - term: muñeca
+              match: doll
+              item: es:word:muñeca
+            - term: juguete
+              match: toy
+              item: es:word:juguete

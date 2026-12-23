@@ -1,0 +1,1444 @@
+# A2 unit 75. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:family-history
+section: es-en:a2-1
+title: Family history
+status: published
+lessons:
+  - key: es-en:a2:family-history:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:nacimiento
+      - es:word:boda
+      - es:word:matrimonio
+      - es:word:divorciar
+      - es:word:esposo
+      - es:word:viudo
+      - es:word:gemelo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prensa
+              match: press
+              item: es:word:prensa
+            - term: periodismo
+              match: journalism
+              item: es:word:periodismo
+            - term: telediario
+              match: TV news
+              item: es:word:telediario
+            - term: reportaje
+              match: report
+              item: es:word:reportaje
+            - term: titular
+              match: headline
+              item: es:word:titular
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fuente
+              match: source
+              item: es:word:fuente
+            - term: evidente
+              match: obvious
+              item: es:word:evidente
+            - term: terrible
+              match: terrible
+              item: es:word:terrible
+            - term: tragedia
+              match: tragedy
+              item: es:word:tragedia
+            - term: prensa
+              match: press
+              item: es:word:prensa
+  - key: es-en:a2:family-history:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:antepasado
+      - es:word:descendiente
+      - es:word:heredero
+      - es:word:generación
+      - es:word:anciano
+      - es:word:juventud
+      - es:word:adolescente
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anunciar
+              match: to announce
+              item: es:word:anunciar
+            - term: comunicado
+              match: statement
+              item: es:word:comunicado
+            - term: suceder
+              match: to happen
+              item: es:word:suceder
+            - term: acontecimiento
+              match: event
+              item: es:word:acontecimiento
+            - term: incendio
+              match: fire
+              item: es:word:incendio
+  - key: es-en:a2:family-history:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:emigrar
+      - es:word:emigración
+      - es:word:inmigración
+      - es:word:ama
+      - es:word:crecer
+      - es:word:enterrar
+      - es:word:cementerio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ocurrir
+              match: to happen
+              item: es:word:ocurrir
+            - term: desastre
+              match: disaster
+              item: es:word:desastre
+            - term: bomba
+              match: bomb
+              item: es:word:bomba
+            - term: publicación
+              match: publication
+              item: es:word:publicación
+            - term: artículo
+              match: article
+              item: es:word:artículo
+  - key: es-en:a2:family-history:nacer-dates
+    type: grammar
+    title: 'Nació en 1990: births, years and dates'
+    status: published
+    items:
+      - es:grammar:nacer-dates
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I was born in 1990.”?
+          options:
+            - text: Fui nacido en 1990.
+            - text: Nazco en 1990.
+            - text: Nací en 1990.
+            - text: Nació en 1990.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My grandfather died in 2005.”?
+          options:
+            - text: Mi abuelo morió en 2005.
+            - text: Mi abuelo nació en 2005.
+            - text: Mi abuelo morí en 2005.
+            - text: Mi abuelo murió en 2005.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “When were you born? (to a friend)”?
+          options:
+            - text: ¿Cuándo nació?
+            - text: ¿Cuándo fuiste nacido?
+            - text: ¿Cuándo naces?
+            - text: ¿Cuándo naciste?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She was born on June 3, 1978.”?
+          options:
+            - text: Nació el 3 de junio de 1978.
+            - text: Nació en 3 de junio de 1978.
+            - text: Nació el junio 3 en 1978.
+            - text: Nació el 3 junio 1978.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Los gemelos nacieron en marzo.” mean?
+          options:
+            - text: The twins got married in March.
+            - text: The twins are going to be born in March.
+            - text: The twins arrived in March.
+            - text: The twins were born in March.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mis padres se casaron en 1985.” mean?
+          options:
+            - text: My parents met in 1985.
+            - text: My parents got married in 1985.
+            - text: My parents got divorced in 1985.
+            - text: My parents were born in 1985.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿En qué año se divorciaron?” mean?
+          options:
+            - text: What year did they get married?
+            - text: How many years ago did you get divorced?
+            - text: Why did they get divorced?
+            - text: What year did they get divorced?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say the year 1974?
+          options:
+            - text: diecinueve setenta y cuatro
+            - text: mil nueve cientos setenta cuatro
+            - text: mil novecientos setenta y cuatro
+            - text: mil novecientos cuarenta y siete
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “La boda fue ___ 15 de mayo de 2018.” Which word is missing?
+          options:
+            - text: en
+            - text: al
+            - text: el
+            - text: de
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mis hermanas ___ en Lima.” (nacer) Which form is right?
+          options:
+            - text: nació
+            - text: nacimos
+            - text: nacieron
+            - text: nacaron
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was born in May.
+          before: ''
+          after: ' en mayo.'
+          accept:
+            - text: Nací
+            - text: Yo nací
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My grandmother was born in Italy.
+          before: 'Mi abuela '
+          after: ' en Italia.'
+          accept:
+            - text: nació
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We got married in 2010.
+          before: 'Nos '
+          after: ' en 2010.'
+          accept:
+            - text: casamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The first child was born on August 2.
+          before: 'El primer hijo nació '
+          after: ' 2 de agosto.'
+          accept:
+            - text: el
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: His wife died in 2012. (use morir)
+          before: 'Su esposa '
+          after: ' en 2012.'
+          accept:
+            - text: murió
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They emigrated in 1960.
+          before: ''
+          after: ' en 1960.'
+          accept:
+            - text: Emigraron
+            - text: Ellos emigraron
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: nacer
+          accept:
+            - text: nací
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: nacer
+          accept:
+            - text: nacieron
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: él
+          word: crecer
+          accept:
+            - text: creció
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Our son was born on a Sunday.
+          answer:
+            text: Nuestro hijo nació un domingo.
+            tiles:
+              - surface: nuestro
+                base: nuestro
+                reading: nuestro
+                item: es:word:nuestro
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: nació
+                base: nacer
+                reading: nació
+                item: es:word:nacer
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: domingo
+                base: domingo
+                reading: domingo
+                item: es:word:domingo
+          distractors:
+            - surface: fue
+              base: ser
+              reading: fue
+              item: es:word:ser
+            - surface: estuvo
+              base: estar
+              reading: estuvo
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My grandparents emigrated in 1950.
+          answer:
+            text: Mis abuelos emigraron en 1950.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: abuelos
+                base: abuelo
+                reading: abuelos
+                item: es:word:abuelo
+              - surface: emigraron
+                base: emigrar
+                reading: emigraron
+                item: es:word:emigrar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: '1950'
+                base: '1950'
+                reading: '1950'
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: emigró
+              base: emigrar
+              reading: emigró
+              item: es:word:emigrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The wedding was on February 8, 2003.
+          answer:
+            text: La boda fue el 8 de febrero de 2003.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: boda
+                base: boda
+                reading: boda
+                item: es:word:boda
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: '8'
+                base: '8'
+                reading: '8'
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: febrero
+                base: febrero
+                reading: febrero
+                item: es:word:febrero
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: '2003'
+                base: '2003'
+                reading: '2003'
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: estuvo
+              base: estar
+              reading: estuvo
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Her husband died ten years ago.
+          answer:
+            text: Su esposo murió hace diez años.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: esposo
+                base: esposo
+                reading: esposo
+                item: es:word:esposo
+              - surface: murió
+                base: morir
+                reading: murió
+                item: es:word:morir
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In what year was your grandmother born? (to a friend)
+          answer:
+            text: ¿En qué año nació tu abuela?
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+              - surface: nació
+                base: nacer
+                reading: nació
+                item: es:word:nacer
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:family-history:relative-donde
+    type: grammar
+    title: 'La casa donde nací: the place where, in the past'
+    status: published
+    items:
+      - es:grammar:relative-donde
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is the house where I was born.”?
+          options:
+            - text: Esta es la casa que nací.
+            - text: Esta es la casa dónde nací.
+            - text: Esta es la casa cuando nací.
+            - text: Esta es la casa donde nací.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We visited the school where my mother studied.”?
+          options:
+            - text: Visitamos la escuela que estudió mi madre.
+            - text: Visitamos la escuela donde estudié mi madre.
+            - text: Visitamos la escuela donde estudió mi madre.
+            - text: Visitamos la escuela dónde estudió mi madre.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the cemetery where they buried my grandfather”?
+          options:
+            - text: el cementerio que enterraron a mi abuelo
+            - text: el cementerio donde enterró a mi abuelo
+            - text: el cementerio donde enterraron a mi abuelo
+            - text: el cementerio donde enterraron mi abuelo
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The church where we got married is very old.”?
+          options:
+            - text: La iglesia donde nos casamos es muy antigua.
+            - text: La iglesia que nos casamos es muy antigua.
+            - text: La iglesia donde se casaron es muy antigua.
+            - text: La iglesia dónde nos casamos es muy antigua.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Volvimos al pueblo donde crecieron nuestros padres.” mean?
+          options:
+            - text: We went back to the town where our parents are buried.
+            - text: We went back to the town where our parents grew up.
+            - text: Our parents went back to the town where they grew up.
+            - text: Our parents grew up in a town near here.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No recuerdo el lugar donde lo conocí.” mean?
+          options:
+            - text: I do not remember when I met him.
+            - text: I do not remember the place where I met him.
+            - text: He does not remember the place where he met me.
+            - text: I do not remember the place where I lost it.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Cómo se llama la ciudad donde naciste?” mean?
+          options:
+            - text: What is the name of the city where you were born?
+            - text: Where is the city where you were born?
+            - text: What is the name of the city where you live?
+            - text: What is the name of the city he was born in?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Este es el barrio ___ vivió mi esposa.” Which word is missing?
+          options:
+            - text: que
+            - text: dónde
+            - text: cuando
+            - text: donde
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Este es el barrio ___ visitamos ayer.” Which word is missing?
+          options:
+            - text: donde
+            - text: dónde
+            - text: que
+            - text: lo que
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿___ nació tu abuela?” Which word asks about the place?
+          options:
+            - text: Dónde
+            - text: Donde
+            - text: Cuándo
+            - text: Que
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The house where I grew up is blue.
+          before: 'La casa '
+          after: ' crecí es azul.'
+          accept:
+            - text: donde
+            - text: en que
+            - text: en la que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is the photo that I found yesterday.
+          before: 'Esta es la foto '
+          after: ' encontré ayer.'
+          accept:
+            - text: que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is the factory where my grandparents worked.
+          before: 'Esta es la fábrica donde '
+          after: ' mis abuelos.'
+          accept:
+            - text: trabajaron
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The country where he was born is very small.
+          before: 'El país donde '
+          after: ' es muy pequeño.'
+          accept:
+            - text: nació
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I saw the church where they buried the king.
+          before: 'Vi la iglesia '
+          after: ' enterraron al rey.'
+          accept:
+            - text: donde
+            - text: en que
+            - text: en la que
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The house that we bought is very old.
+          before: 'La casa '
+          after: ' compramos es muy antigua.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is the street where I met your father. (to a friend)
+          answer:
+            text: Esta es la calle donde conocí a tu padre.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: conocí
+                base: conocer
+                reading: conocí
+                item: es:word:conocer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My wife wants to see the town where my family lived.
+          answer:
+            text: Mi esposa quiere ver el pueblo donde vivió mi familia.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: esposa
+                base: esposo
+                reading: esposa
+                item: es:word:esposo
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+              - surface: ver
+                base: ver
+                reading: ver
+                item: es:word:ver
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pueblo
+                base: pueblo
+                reading: pueblo
+                item: es:word:pueblo
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: vivió
+                base: vivir
+                reading: vivió
+                item: es:word:vivir
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: familia
+                base: familia
+                reading: familia
+                item: es:word:familia
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: vivieron
+              base: vivir
+              reading: vivieron
+              item: es:word:vivir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 8
+              - 9
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She does not know the country where her ancestors were born.
+          answer:
+            text: No conoce el país donde nacieron sus antepasados.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: conoce
+                base: conocer
+                reading: conoce
+                item: es:word:conocer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: nacieron
+                base: nacer
+                reading: nacieron
+                item: es:word:nacer
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: antepasados
+                base: antepasado
+                reading: antepasados
+                item: es:word:antepasado
+          distractors:
+            - surface: sabe
+              base: saber
+              reading: sabe
+              item: es:word:saber
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 7
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: They sold the apartment where I grew up.
+          answer:
+            text: Vendieron el apartamento donde crecí.
+            tiles:
+              - surface: vendieron
+                base: vender
+                reading: vendieron
+                item: es:word:vender
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: apartamento
+                base: apartamento
+                reading: apartamento
+                item: es:word:apartamento
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: crecí
+                base: crecer
+                reading: crecí
+                item: es:word:crecer
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: creció
+              base: crecer
+              reading: creció
+              item: es:word:crecer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The hospital where the twins were born is downtown.
+          answer:
+            text: El hospital donde nacieron los gemelos está en el centro.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: nacieron
+                base: nacer
+                reading: nacieron
+                item: es:word:nacer
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: gemelos
+                base: gemelo
+                reading: gemelos
+                item: es:word:gemelo
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: centro
+                base: centro
+                reading: centro
+                item: es:word:centro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 7
+              - 0
+              - 9
+              - 6
+              - 8
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 6
+              - 7
+              - 0
+              - 9
+              - 8
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I remember the beach where we learned to swim.
+          answer:
+            text: Recuerdo la playa donde aprendimos a nadar.
+            tiles:
+              - surface: recuerdo
+                base: recordar
+                reading: recuerdo
+                item: es:word:recordar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: aprendimos
+                base: aprender
+                reading: aprendimos
+                item: es:word:aprender
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: nadar
+                base: nadar
+                reading: nadar
+                item: es:word:nadar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We went back to the hotel where we slept the first night.
+          answer:
+            text: Volvimos al hotel donde dormimos la primera noche.
+            tiles:
+              - surface: volvimos
+                base: volver
+                reading: volvimos
+                item: es:word:volver
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: dormimos
+                base: dormir
+                reading: dormimos
+                item: es:word:dormir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: primera
+                base: primero
+                reading: primera
+                item: es:word:primero
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: es-en:a2:family-history:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:family-history:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My grandmother is a widow.”?
+          options:
+            - text: Mi abuela es viudo.
+            - text: Mi abuela es soltera.
+            - text: Mi abuela es viuda.
+            - text: Mi abuela tiene viuda.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Crecí en una familia numerosa.” mean?
+          options:
+            - text: I have a large family.
+            - text: I grew up in a large family.
+            - text: I was born in a poor family.
+            - text: She grew up in a large family.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who is about fifteen years old?
+          options:
+            - text: un anciano
+            - text: un adolescente
+            - text: un viudo
+            - text: un bebé
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you call the people in your family who lived long before you?
+          options:
+            - text: descendientes
+            - text: antepasados
+            - text: herederos
+            - text: gemelos
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What do two people do at their wedding?
+          options:
+            - text: divorciarse
+            - text: emigrar
+            - text: crecer
+            - text: casarse
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The twins were born in 2001.
+          before: 'Los gemelos '
+          after: ' en 2001.'
+          accept:
+            - text: nacieron
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Three generations live in this house.
+          before: 'Tres '
+          after: ' viven en esta casa.'
+          accept:
+            - text: generaciones
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is the town where I was born.
+          before: 'Este es el pueblo '
+          after: ' nací.'
+          accept:
+            - text: donde
+            - text: en que
+            - text: en el que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My parents emigrated in their youth.
+          answer:
+            text: Mis padres emigraron en su juventud.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: emigraron
+                base: emigrar
+                reading: emigraron
+                item: es:word:emigrar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: juventud
+                base: juventud
+                reading: juventud
+                item: es:word:juventud
+          distractors:
+            - surface: emigró
+              base: emigrar
+              reading: emigró
+              item: es:word:emigrar
+            - surface: sus
+              base: su
+              reading: sus
+              item: es:word:su
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They got divorced two years after the wedding.
+          answer:
+            text: Se divorciaron dos años después de la boda.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: divorciaron
+                base: divorciar
+                reading: divorciaron
+                item: es:word:divorciar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: boda
+                base: boda
+                reading: boda
+                item: es:word:boda
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gato
+              match: cat
+              item: es:word:gato
+            - term: conejo
+              match: rabbit
+              item: es:word:conejo
+            - term: pez
+              match: fish
+              item: es:word:pez
+            - term: pato
+              match: duck
+              item: es:word:pato
+            - term: paloma
+              match: pigeon
+              item: es:word:paloma
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: toro
+              match: bull
+              item: es:word:toro
+            - term: vaca
+              match: cow
+              item: es:word:vaca
+            - term: cerdo
+              match: pig
+              item: es:word:cerdo
+            - term: cordero
+              match: lamb
+              item: es:word:cordero
+            - term: pata
+              match: leg
+              item: es:word:pata
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pluma
+              match: feather
+              item: es:word:pluma
+            - term: huella
+              match: footprint
+              item: es:word:huella
+            - term: criar
+              match: to raise
+              item: es:word:criar
+            - term: alimentar
+              match: to feed
+              item: es:word:alimentar
+            - term: jardinero
+              match: gardener
+              item: es:word:jardinero
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: regar
+              match: to water
+              item: es:word:regar
+            - term: fiel
+              match: faithful
+              item: es:word:fiel
+            - term: tonto
+              match: silly
+              item: es:word:tonto
+            - term: desaparecer
+              match: to disappear
+              item: es:word:desaparecer
+            - term: aparecer
+              match: to appear
+              item: es:word:aparecer
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hallar
+              match: to find
+              item: es:word:hallar
+            - term: devolver
+              match: to return
+              item: es:word:devolver
+            - term: cuidado
+              match: care
+              item: es:word:cuidado
+            - term: asustar
+              match: to scare
+              item: es:word:asustar
+            - term: campeonato
+              match: championship
+              item: es:word:campeonato

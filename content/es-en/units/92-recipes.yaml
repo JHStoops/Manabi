@@ -1,0 +1,1351 @@
+# A2 unit 92. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:recipes
+section: es-en:a2-3
+title: A recipe
+status: published
+lessons:
+  - key: es-en:a2:recipes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:cocer
+      - es:word:hervir
+      - es:word:batir
+      - es:word:cortar
+      - es:word:pelar
+      - es:word:trozo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: futuro
+              match: future
+              item: es:word:futuro
+            - term: horóscopo
+              match: horoscope
+              item: es:word:horóscopo
+            - term: adivinar
+              match: to guess
+              item: es:word:adivinar
+            - term: signo
+              match: sign
+              item: es:word:signo
+            - term: capricornio
+              match: Capricorn
+              item: es:word:capricornio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: destinar
+              match: to assign
+              item: es:word:destinar
+            - term: determinar
+              match: to determine
+              item: es:word:determinar
+            - term: transformar
+              match: to transform
+              item: es:word:transformar
+            - term: avanzar
+              match: to advance
+              item: es:word:avanzar
+            - term: inventar
+              match: to invent
+              item: es:word:inventar
+  - key: es-en:a2:recipes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:sartén
+      - es:word:taza
+      - es:word:cucharada
+      - es:word:vinagre
+      - es:word:canela
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: porvenir
+              match: future
+              item: es:word:porvenir
+            - term: virgo
+              match: Virgo
+              item: es:word:virgo
+            - term: probablemente
+              match: probably
+              item: es:word:probablemente
+            - term: fortuna
+              match: fortune
+              item: es:word:fortuna
+            - term: millonario
+              match: millionaire
+              item: es:word:millonario
+  - key: es-en:a2:recipes:commands-tu
+    type: grammar
+    title: 'Habla, come, escribe: telling a friend what to do'
+    status: published
+    items:
+      - es:grammar:commands-tu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Cut the bread. (to a friend)”?
+          options:
+            - text: Corto el pan.
+            - text: Corta el pan.
+            - text: Corté el pan.
+            - text: Corte el pan.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Beat three eggs. (to a friend)”?
+          options:
+            - text: Bate tres huevos.
+            - text: Bato tres huevos.
+            - text: Batí tres huevos.
+            - text: Batió tres huevos.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Add a little salt. (to a friend)”?
+          options:
+            - text: Añado un poco de sal.
+            - text: Añadió un poco de sal.
+            - text: Añadir tú un poco de sal.
+            - text: Añade un poco de sal.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Close the window, please. (to a friend)”?
+          options:
+            - text: Cierra la ventana, por favor.
+            - text: Cierro la ventana, por favor.
+            - text: Cerré la ventana, por favor.
+            - text: Cerró la ventana, por favor.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Prueba la salsa, Ana.” mean?
+          options:
+            - text: Ana is tasting the sauce.
+            - text: Serve the sauce, Ana.
+            - text: Ana already tasted the sauce.
+            - text: Taste the sauce, Ana.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lava la lechuga y sirve la ensalada.” mean?
+          options:
+            - text: Wash the lettuce and serve the salad.
+            - text: I washed the lettuce and served the salad.
+            - text: Buy the lettuce and make the salad.
+            - text: He used to wash the lettuce and serve the salad.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Espera aquí un momento.” mean?
+          options:
+            - text: I am waiting here for a moment.
+            - text: Wait here for a moment.
+            - text: He waited here for a moment.
+            - text: We will wait here for a moment.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Marta, ___ las zanahorias, por favor.” (pelar) Which form is right?
+          options:
+            - text: pela
+            - text: pelo
+            - text: peló
+            - text: pelé
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Diego, ___ la carta.” (leer) Which form is right?
+          options:
+            - text: leo
+            - text: lee
+            - text: leyó
+            - text: leí
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one tells a friend to do something?
+          options:
+            - text: Pablo sirvió el agua.
+            - text: Pablo servirá el agua.
+            - text: Pablo, sirve el agua.
+            - text: Pablo quería servir el agua.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Mix the flour and the sugar. (to a friend)
+          before: ''
+          after: ' la harina y el azúcar.'
+          accept:
+            - text: Mezcla
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Open the oven, please. (to a friend)
+          before: ''
+          after: ' el horno, por favor.'
+          accept:
+            - text: Abre
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Eat more fruit. (to a friend)
+          before: ''
+          after: ' más fruta.'
+          accept:
+            - text: Come
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Write the recipe here. (to a friend)
+          before: ''
+          after: ' la receta aquí.'
+          accept:
+            - text: Escribe
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Boil the milk with the cinnamon. (to a friend, use hervir)
+          before: ''
+          after: ' la leche con la canela.'
+          accept:
+            - text: Hierve
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Wash the grapes and clean the table. (to a friend, use limpiar)
+          before: 'Lava las uvas y '
+          after: ' la mesa.'
+          accept:
+            - text: limpia
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: tú
+          word: cortar
+          accept:
+            - text: corta
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: beber
+          accept:
+            - text: bebe
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: tú
+          word: servir
+          accept:
+            - text: sirve
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Cut the onion and peel the potatoes. (to a friend)
+          answer:
+            text: Corta la cebolla y pela las papas.
+            tiles:
+              - surface: corta
+                base: cortar
+                reading: corta
+                item: es:word:cortar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cebolla
+                base: cebolla
+                reading: cebolla
+                item: es:word:cebolla
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: pela
+                base: pelar
+                reading: pela
+                item: es:word:pelar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: papas
+                base: papa
+                reading: papas
+                item: es:word:papa
+          distractors:
+            - surface: corté
+              base: cortar
+              reading: corté
+              item: es:word:cortar
+            - surface: pelar
+              base: pelar
+              reading: pelar
+              item: es:word:pelar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Heat the oil in the frying pan. (to a friend)
+          answer:
+            text: Calienta el aceite en la sartén.
+            tiles:
+              - surface: calienta
+                base: calentar
+                reading: calienta
+                item: es:word:calentar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: aceite
+                base: aceite
+                reading: aceite
+                item: es:word:aceite
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sartén
+                base: sartén
+                reading: sartén
+                item: es:word:sartén
+          distractors:
+            - surface: calenté
+              base: calentar
+              reading: calenté
+              item: es:word:calentar
+            - surface: calentar
+              base: calentar
+              reading: calentar
+              item: es:word:calentar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Listen to your mother. (to a friend)
+          answer:
+            text: Escucha a tu madre.
+            tiles:
+              - surface: escucha
+                base: escuchar
+                reading: escucha
+                item: es:word:escuchar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+          distractors:
+            - surface: escuché
+              base: escuchar
+              reading: escuché
+              item: es:word:escuchar
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Call the waiter, please. (to a friend)
+          answer:
+            text: Llama al mesero, por favor.
+            tiles:
+              - surface: llama
+                base: llamar
+                reading: llama
+                item: es:word:llamar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: mesero
+                base: mesero
+                reading: mesero
+                item: es:word:mesero
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          distractors:
+            - surface: llamé
+              base: llamar
+              reading: llamé
+              item: es:word:llamar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Serve the soup with a piece of bread. (to a friend)
+          answer:
+            text: Sirve la sopa con un trozo de pan.
+            tiles:
+              - surface: sirve
+                base: servir
+                reading: sirve
+                item: es:word:servir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sopa
+                base: sopa
+                reading: sopa
+                item: es:word:sopa
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: trozo
+                base: trozo
+                reading: trozo
+                item: es:word:trozo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Add two tablespoons of vinegar to the salad. (to a friend)
+          answer:
+            text: Añade dos cucharadas de vinagre a la ensalada.
+            tiles:
+              - surface: añade
+                base: añadir
+                reading: añade
+                item: es:word:añadir
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: cucharadas
+                base: cucharada
+                reading: cucharadas
+                item: es:word:cucharada
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: vinagre
+                base: vinagre
+                reading: vinagre
+                item: es:word:vinagre
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ensalada
+                base: ensalada
+                reading: ensalada
+                item: es:word:ensalada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 5
+              - 6
+              - 7
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Buy eggs at the supermarket. (to a friend)
+          answer:
+            text: Compra huevos en el supermercado.
+            tiles:
+              - surface: compra
+                base: comprar
+                reading: compra
+                item: es:word:comprar
+              - surface: huevos
+                base: huevo
+                reading: huevos
+                item: es:word:huevo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: supermercado
+                base: supermercado
+                reading: supermercado
+                item: es:word:supermercado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:a2:recipes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:relleno
+      - es:word:rellenar
+      - es:word:pasta
+      - es:word:tamal
+      - es:word:churro
+      - es:word:chorizo
+      - es:word:embutido
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: multimillonario
+              match: multimillionaire
+              item: es:word:multimillonario
+            - term: millón
+              match: million
+              item: es:word:millón
+            - term: fracaso
+              match: failure
+              item: es:word:fracaso
+            - term: esperanza
+              match: hope
+              item: es:word:esperanza
+            - term: deseo
+              match: wish
+              item: es:word:deseo
+  - key: es-en:a2:recipes:commands-pronouns
+    type: grammar
+    title: 'Ponlo, dímelo: pronouns with commands'
+    status: published
+    items:
+      - es:grammar:commands-pronouns
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Call me tomorrow. (to a friend)”?
+          options:
+            - text: Llámate mañana.
+            - text: Llámame mañana.
+            - text: Me llamó mañana.
+            - text: Llama a mí mañana.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The onion? Cut it. (to a friend)”?
+          options:
+            - text: ¿La cebolla? Córtala.
+            - text: ¿La cebolla? Córtalo.
+            - text: ¿La cebolla? Córtale.
+            - text: ¿La cebolla? Córtate.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Sit here, next to me. (to a friend)”?
+          options:
+            - text: Te sienta aquí, a mi lado.
+            - text: Siéntame aquí, a mi lado.
+            - text: Siéntate aquí, a mi lado.
+            - text: Sienta aquí te, a mi lado.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which sentence means “The book is mine: give it to me. (to a friend)”?'
+          options:
+            - text: 'El libro es mío: dámelo.'
+            - text: 'El libro es mío: dálome.'
+            - text: 'El libro es mío: dámela.'
+            - text: 'El libro es mío: dáselo.'
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Dime la verdad.” mean?
+          options:
+            - text: I told him the truth.
+            - text: Give me the truth.
+            - text: You told me the truth.
+            - text: Tell me the truth.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lava las uvas y ponlas en un plato.” mean?
+          options:
+            - text: Wash the plates and put the grapes on them.
+            - text: I washed the grapes and put them on a plate.
+            - text: Wash the grapes and put them on a plate.
+            - text: Wash the grapes and eat them.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Si tienes un secreto, dímelo.” mean?
+          options:
+            - text: If you have a secret, keep it.
+            - text: If I have a secret, I will tell you.
+            - text: If you have a secret, tell me.
+            - text: If he has a secret, he will tell me.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El pollo está muy caliente. ___ con la salsa.” Which one is right?
+          options:
+            - text: Sírvelo
+            - text: Sírvela
+            - text: Sírvelos
+            - text: Sírvelas
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ana necesita la llave. ___.” Which one means “give it to her”?
+          options:
+            - text: Dásela
+            - text: Dámela
+            - text: Dáselo
+            - text: Dásele
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is written correctly?
+          options:
+            - text: mézclalo
+            - text: mezclaló
+            - text: mezclalo
+            - text: lo mézcla
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Help me with the filling. (to a friend, one word)
+          before: ''
+          after: ' con el relleno.'
+          accept:
+            - text: Ayúdame
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The eggs? Beat them for two minutes. (to a friend, one word)
+          before: '¿Los huevos? '
+          after: ' dos minutos.'
+          accept:
+            - text: Bátelos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Wait for me at the entrance. (to a friend, one word)
+          before: ''
+          after: ' en la entrada.'
+          accept:
+            - text: Espérame
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Get up, it is late! (to a friend, one word)
+          before: ¡
+          after: ', es tarde!'
+          accept:
+            - text: Levántate
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Give me a cup of coffee, please. (to a friend, one word)
+          before: ''
+          after: ' una taza de café, por favor.'
+          accept:
+            - text: Dame
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The letter is on the table. Read it. (to a friend, one word)
+          before: 'La carta está en la mesa. '
+          after: .
+          accept:
+            - text: Léela
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Calm down, please. (to a friend, use calmar)
+          before: ''
+          after: ', por favor.'
+          accept:
+            - text: Cálmate
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Write to me from Peru. (to a friend)
+          answer:
+            text: Escríbeme desde Perú.
+            tiles:
+              - surface: escríbeme
+                base: escribir
+                reading: escríbeme
+                item: es:word:escribir
+              - surface: desde
+                base: desde
+                reading: desde
+                item: es:word:desde
+              - surface: Perú
+                base: Perú
+                reading: Perú
+          distractors:
+            - surface: escribes
+              base: escribir
+              reading: escribes
+              item: es:word:escribir
+            - surface: me
+              base: me
+              reading: me
+              item: es:word:me
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Peel the carrots and cook them in the oven. (to a friend)
+          answer:
+            text: Pela las zanahorias y cocínalas en el horno.
+            tiles:
+              - surface: pela
+                base: pelar
+                reading: pela
+                item: es:word:pelar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: zanahorias
+                base: zanahoria
+                reading: zanahorias
+                item: es:word:zanahoria
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: cocínalas
+                base: cocinar
+                reading: cocínalas
+                item: es:word:cocinar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: horno
+                base: horno
+                reading: horno
+                item: es:word:horno
+          distractors:
+            - surface: cocínalos
+              base: cocinar
+              reading: cocínalos
+              item: es:word:cocinar
+            - surface: les
+              base: le
+              reading: les
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Give me the big frying pan, please. (to a friend)
+          answer:
+            text: Dame la sartén grande, por favor.
+            tiles:
+              - surface: dame
+                base: dar
+                reading: dame
+                item: es:word:dar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sartén
+                base: sartén
+                reading: sartén
+                item: es:word:sartén
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          distractors:
+            - surface: me
+              base: me
+              reading: me
+              item: es:word:me
+            - surface: da
+              base: dar
+              reading: da
+              item: es:word:dar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Wash your hands with soap. (to a friend)
+          answer:
+            text: Lávate las manos con jabón.
+            tiles:
+              - surface: lávate
+                base: lavar
+                reading: lávate
+                item: es:word:lavar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: manos
+                base: mano
+                reading: manos
+                item: es:word:mano
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: jabón
+                base: jabón
+                reading: jabón
+                item: es:word:jabón
+          distractors:
+            - surface: lavas
+              base: lavar
+              reading: lavas
+              item: es:word:lavar
+            - surface: nos
+              base: nos
+              reading: nos
+              item: es:word:nos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tell me what you want to eat. (to a friend)
+          answer:
+            text: Dime qué quieres comer.
+            tiles:
+              - surface: dime
+                base: decir
+                reading: dime
+                item: es:word:decir
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Put it in the refrigerator, please. (to a friend)
+          answer:
+            text: Ponlo en el refrigerador, por favor.
+            tiles:
+              - surface: ponlo
+                base: poner
+                reading: ponlo
+                item: es:word:poner
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: refrigerador
+                base: refrigerador
+                reading: refrigerador
+                item: es:word:refrigerador
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Listen to me for a moment, please. (to a friend)
+          answer:
+            text: Escúchame un momento, por favor.
+            tiles:
+              - surface: escúchame
+                base: escuchar
+                reading: escúchame
+                item: es:word:escuchar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: momento
+                base: momento
+                reading: momento
+                item: es:word:momento
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: es-en:a2:recipes:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:recipes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Cut the chorizo into small pieces. (to a friend)”?
+          options:
+            - text: Corto el chorizo en trozos pequeños.
+            - text: Corta el chorizo en trozos pequeños.
+            - text: Corté el chorizo en trozos pequeños.
+            - text: Corta el chorizo en tazas pequeñas.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Hay que cocer la pasta diez minutos.” mean?
+          options:
+            - text: You have to boil the pasta for ten minutes.
+            - text: The pasta has been boiling for ten minutes.
+            - text: You have to eat the pasta in ten minutes.
+            - text: I boiled the pasta for ten minutes.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you use to fry an egg?
+          options:
+            - text: una taza
+            - text: un churro
+            - text: un tamal
+            - text: una sartén
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is sweet?
+          options:
+            - text: un churro
+            - text: un chorizo
+            - text: el vinagre
+            - text: el embutido
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What do you do to a potato to take off its skin?
+          options:
+            - text: batir
+            - text: hervir
+            - text: pelar
+            - text: rellenar
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The tamales have a chicken filling.
+          before: 'Los tamales tienen un '
+          after: ' de pollo.'
+          accept:
+            - text: relleno
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The chicken? Put it in the oven. (to a friend, one word)
+          before: '¿El pollo? '
+          after: ' en el horno.'
+          accept:
+            - text: Ponlo
+            - text: Mételo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You should add a little cinnamon. (to a friend)
+          before: ''
+          after: ' añadir un poco de canela.'
+          accept:
+            - text: Deberías
+            - text: Tú deberías
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandmother used to make tamales on Sundays.
+          answer:
+            text: Mi abuela hacía tamales los domingos.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: hacía
+                base: hacer
+                reading: hacía
+                item: es:word:hacer
+              - surface: tamales
+                base: tamal
+                reading: tamales
+                item: es:word:tamal
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: domingos
+                base: domingo
+                reading: domingos
+                item: es:word:domingo
+          distractors:
+            - surface: haría
+              base: hacer
+              reading: haría
+              item: es:word:hacer
+            - surface: hizo
+              base: hacer
+              reading: hizo
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Give me a cup of sugar. (to a friend)
+          answer:
+            text: Dame una taza de azúcar.
+            tiles:
+              - surface: dame
+                base: dar
+                reading: dame
+                item: es:word:dar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: taza
+                base: taza
+                reading: taza
+                item: es:word:taza
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: azúcar
+                base: azúcar
+                reading: azúcar
+                item: es:word:azúcar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: solucionar
+              match: to solve
+              item: es:word:solucionar
+            - term: alternativa
+              match: alternative
+              item: es:word:alternativa
+            - term: preferencia
+              match: preference
+              item: es:word:preferencia
+            - term: conveniente
+              match: convenient
+              item: es:word:conveniente
+            - term: aconsejable
+              match: advisable
+              item: es:word:aconsejable
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resolver
+              match: to solve
+              item: es:word:resolver
+            - term: convenir
+              match: to be advisable
+              item: es:word:convenir
+            - term: calmar
+              match: to calm
+              item: es:word:calmar
+            - term: calma
+              match: calm
+              item: es:word:calma
+            - term: tranquilizar
+              match: to calm down
+              item: es:word:tranquilizar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: relajación
+              match: relaxation
+              item: es:word:relajación
+            - term: estresado
+              match: stressed
+              item: es:word:estresado
+            - term: soportar
+              match: to bear
+              item: es:word:soportar
+            - term: insoportable
+              match: unbearable
+              item: es:word:insoportable
+            - term: impaciente
+              match: impatient
+              item: es:word:impaciente
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: paciencia
+              match: patience
+              item: es:word:paciencia
+            - term: tristeza
+              match: sadness
+              item: es:word:tristeza
+            - term: deprimir
+              match: to depress
+              item: es:word:deprimir
+            - term: depresión
+              match: depression
+              item: es:word:depresión
+            - term: soledad
+              match: loneliness
+              item: es:word:soledad
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apoyar
+              match: to support
+              item: es:word:apoyar
+            - term: consolar
+              match: to console
+              item: es:word:consolar
+            - term: empleo
+              match: job
+              item: es:word:empleo
+            - term: empleado
+              match: employee
+              item: es:word:empleado
+            - term: emplear
+              match: to use
+              item: es:word:emplear

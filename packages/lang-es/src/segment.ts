@@ -84,6 +84,8 @@ function fit(reading: Reading, place: Place): number {
     // Ven aquí, di la verdad; sé amable, but sé la verdad.
     if (COMMANDS.has(surface) && form === 'imperative' && person === '2s') score += 9;
     if (surface === 'sé' && form === 'imperative' && adjectiveNext) score += 9;
+    // Venga conmigo: come, not the exclamation.
+    if (surface === 'venga' && reading.baseForm === 'venir') score += 9;
     // Vino sin avisar, but vino tinto.
     if (surface === 'vino' && finite && !adjectiveNext) score += 5;
     // Gana mucho dinero, compra el pan: a noun is not followed by an article.
@@ -124,7 +126,20 @@ function fit(reading: Reading, place: Place): number {
     if (['ser', 'estar'].includes(before.baseForm ?? '') && tag === 'adjective') score += 2;
     // Sano y contento: two of a kind, not contento from contentar.
     if (/^[yeou]$/.test(word) && paired === tag && tag !== 'verb') score += 5;
+    // Corta la cebolla y pela las papas: the noun would have its article.
+    if (word === 'y' && finite && /^[23]s$/.test(person ?? '') && ARTICLES.has(lower(after)))
+      score += 6;
     if (before.baseForm === 'haber' && form === 'participle') score += 4;
+    // Fue construido por: the verb, not the adjective.
+    if (before.baseForm === 'ser' && form === 'participle' && lower(after) === 'por') score += 6;
+    // La casa en la que vivía era vieja: an age has its article.
+    if (
+      surface === 'era' &&
+      tag === 'noun' &&
+      previous !== 'determiner' &&
+      previous !== 'adjective'
+    )
+      score -= 8;
     if (before.baseForm === 'estar' && form === 'gerund') score += 4;
     // Mi hermano compra, María cocina; but la ropa limpia está…
     const subject = previous === 'noun' || before.baseForm === null;
@@ -180,7 +195,9 @@ function fit(reading: Reading, place: Place): number {
     if (tag === 'pronoun' && verb) score += !nominal ? 3 : object ? 6 : 0;
     // Lo bueno, but never lo and a noun: lo compra.
     const article = surface === 'lo' ? can(after, (r) => r.pos[0] === 'adjective') : nominal;
-    if (tag === 'determiner') score += article ? 2 : -3;
+    // La casa en la que vivo, la de Ana: the article.
+    const alone = surface !== 'lo' && /^(?:que|de)$/.test(lower(after));
+    if (tag === 'determiner') score += article || alone ? 2 : -3;
   }
   return score;
 }

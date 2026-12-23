@@ -1,0 +1,1259 @@
+# A2 unit 96. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:doctors-orders
+section: es-en:a2-3
+title: Doctor's orders
+status: published
+lessons:
+  - key: es-en:a2:doctors-orders:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:doctor
+      - es:word:dentista
+      - es:word:consulta
+      - es:word:fiebre
+      - es:word:tos
+      - es:word:resfriado
+      - es:word:garganta
+      - es:word:muela
+      - es:word:diente
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: solucionar
+              match: to solve
+              item: es:word:solucionar
+            - term: alternativa
+              match: alternative
+              item: es:word:alternativa
+            - term: preferencia
+              match: preference
+              item: es:word:preferencia
+            - term: conveniente
+              match: convenient
+              item: es:word:conveniente
+            - term: aconsejable
+              match: advisable
+              item: es:word:aconsejable
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: paciencia
+              match: patience
+              item: es:word:paciencia
+            - term: tristeza
+              match: sadness
+              item: es:word:tristeza
+            - term: deprimir
+              match: to depress
+              item: es:word:deprimir
+            - term: depresión
+              match: depression
+              item: es:word:depresión
+            - term: soledad
+              match: loneliness
+              item: es:word:soledad
+  - key: es-en:a2:doctors-orders:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:medicamento
+      - es:word:aspirina
+      - es:word:vitamina
+      - es:word:remedio
+      - es:word:infusión
+      - es:word:tratamiento
+      - es:word:terapia
+      - es:word:curar
+      - es:word:enfermo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resolver
+              match: to solve
+              item: es:word:resolver
+            - term: convenir
+              match: to be advisable
+              item: es:word:convenir
+            - term: calmar
+              match: to calm
+              item: es:word:calmar
+            - term: calma
+              match: calm
+              item: es:word:calma
+            - term: tranquilizar
+              match: to calm down
+              item: es:word:tranquilizar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apoyar
+              match: to support
+              item: es:word:apoyar
+            - term: consolar
+              match: to console
+              item: es:word:consolar
+            - term: solucionar
+              match: to solve
+              item: es:word:solucionar
+            - term: alternativa
+              match: alternative
+              item: es:word:alternativa
+            - term: preferencia
+              match: preference
+              item: es:word:preferencia
+  - key: es-en:a2:doctors-orders:commands-negative
+    type: grammar
+    title: 'No hables, no coma: telling someone not to do something'
+    status: published
+    items:
+      - es:grammar:commands-negative
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not eat so fast. (to a friend)”?
+          options:
+            - text: No come tan rápido.
+            - text: No comes tan rápido.
+            - text: No comas tan rápido.
+            - text: No coma tan rápido.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not smoke here. (polite)”?
+          options:
+            - text: No fuma aquí.
+            - text: No fume aquí.
+            - text: No fumes aquí.
+            - text: No fumé aquí.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not worry. (to a friend)”?
+          options:
+            - text: No preocúpate.
+            - text: No te preocupas.
+            - text: No te preocupes.
+            - text: No se preocupe.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not go to work with a fever. (to a friend)”?
+          options:
+            - text: No vayas al trabajo con fiebre.
+            - text: No ve al trabajo con fiebre.
+            - text: No vas al trabajo con fiebre.
+            - text: No vaya al trabajo con fiebre.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No tome este medicamento con alcohol.” mean?
+          options:
+            - text: He does not take this medicine with alcohol.
+            - text: Do not take this medicine with alcohol.
+            - text: Take this medicine without food.
+            - text: I did not take this medicine with alcohol.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No le digas nada a mi madre.” mean?
+          options:
+            - text: My mother did not tell you anything.
+            - text: Do not say anything to my mother.
+            - text: You never say anything to my mother.
+            - text: Say something to my mother.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No seas tan impaciente.” mean?
+          options:
+            - text: You are not so impatient.
+            - text: Do not be so impatient.
+            - text: He was not so impatient.
+            - text: I am not so impatient.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ponlo en la mesa.” What is the opposite?
+          options:
+            - text: No ponlo en la mesa.
+            - text: No póngaslo en la mesa.
+            - text: No lo pongas en la mesa.
+            - text: No lo pon en la mesa.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Señor, no ___ la boca todavía.” (cerrar) Which form is right?
+          options:
+            - text: cierra
+            - text: cierres
+            - text: cierre
+            - text: cerró
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Pablo, no ___ tanto ruido.” (hacer) Which form is right?
+          options:
+            - text: haces
+            - text: haz
+            - text: haga
+            - text: hagas
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do not drink coffee at night. (to a friend)
+          before: 'No '
+          after: ' café por la noche.'
+          accept:
+            - text: bebas
+            - text: tomes
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not open your eyes. (polite)
+          before: 'No '
+          after: ' los ojos.'
+          accept:
+            - text: abra
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do not cry. (to a friend, use llorar)
+          before: 'No '
+          after: .
+          accept:
+            - text: llores
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do not come to class if you have a cough. (to a friend)
+          before: 'No '
+          after: ' a clase si tienes tos.'
+          accept:
+            - text: vengas
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Do not wait any longer: call the dentist. (polite)'
+          before: 'No '
+          after: ' más: llame al dentista.'
+          accept:
+            - text: espere
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This tea is very hot. Do not drink it yet. (to a friend, use beber)
+          before: 'Este té está muy caliente. No lo '
+          after: ' todavía.'
+          accept:
+            - text: bebas
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: tú, no
+          word: hablar
+          accept:
+            - text: no hables
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú, no
+          word: decir
+          accept:
+            - text: no digas
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: usted, no
+          word: correr
+          accept:
+            - text: no corra
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: tú, no
+          word: ser
+          accept:
+            - text: no seas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not get up today. (to a friend)
+          answer:
+            text: No te levantes hoy.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: levantes
+                base: levantar
+                reading: levantes
+                item: es:word:levantar
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: levantas
+              base: levantar
+              reading: levantas
+              item: es:word:levantar
+            - surface: levántate
+              base: levantar
+              reading: levántate
+              item: es:word:levantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Do not take this medicine tonight. (polite)
+          answer:
+            text: No tome esta medicina esta noche.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tome
+                base: tomar
+                reading: tome
+                item: es:word:tomar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: medicina
+                base: medicina
+                reading: medicina
+                item: es:word:medicina
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: toma
+              base: tomar
+              reading: toma
+              item: es:word:tomar
+            - surface: tomas
+              base: tomar
+              reading: tomas
+              item: es:word:tomar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 5
+              - 0
+              - 1
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not forget your vitamins. (to a friend)
+          answer:
+            text: No olvides tus vitaminas.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: olvides
+                base: olvidar
+                reading: olvides
+                item: es:word:olvidar
+              - surface: tus
+                base: tu
+                reading: tus
+                item: es:word:tu
+              - surface: vitaminas
+                base: vitamina
+                reading: vitaminas
+                item: es:word:vitamina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do not touch it with your hands. (polite)
+          answer:
+            text: No lo toque con las manos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: toque
+                base: tocar
+                reading: toque
+                item: es:word:tocar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: manos
+                base: mano
+                reading: manos
+                item: es:word:mano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:doctors-orders:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:enfermedad
+      - es:word:cáncer
+      - es:word:síntoma
+      - es:word:sanidad
+      - es:word:sanitario
+      - es:word:paciente
+      - es:word:padecer
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: relajación
+              match: relaxation
+              item: es:word:relajación
+            - term: estresado
+              match: stressed
+              item: es:word:estresado
+            - term: soportar
+              match: to bear
+              item: es:word:soportar
+            - term: insoportable
+              match: unbearable
+              item: es:word:insoportable
+            - term: impaciente
+              match: impatient
+              item: es:word:impaciente
+  - key: es-en:a2:doctors-orders:dejar-de
+    type: grammar
+    title: 'Dejar de fumar: giving something up'
+    status: published
+    items:
+      - es:grammar:dejar-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I gave up smoking two years ago.”?
+          options:
+            - text: Dejé fumar hace dos años.
+            - text: Dejé de fumar hace dos años.
+            - text: Dejé fumando hace dos años.
+            - text: Dejé de fumando hace dos años.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Stop shouting! (to a friend)”?
+          options:
+            - text: ¡Deja gritar!
+            - text: ¡Deje de gritar!
+            - text: ¡Deja de gritando!
+            - text: ¡Deja de gritar!
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It stopped raining at six.”?
+          options:
+            - text: Dejó llover a las seis.
+            - text: Empezó a llover a las seis.
+            - text: Dejó de llover a las seis.
+            - text: Dejé de llover a las seis.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The doctor does not let me run. (a man)”?
+          options:
+            - text: El médico no me deja de correr.
+            - text: El médico no deja de correr.
+            - text: El médico no me deja corriendo.
+            - text: El médico no me deja correr.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No dejes de llamarme.” mean?
+          options:
+            - text: Stop calling me.
+            - text: Be sure to call me.
+            - text: Do not call me.
+            - text: I never stop calling you.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi hermana dejó de comer carne.” mean?
+          options:
+            - text: My sister stopped eating meat.
+            - text: My sister left the meat.
+            - text: My sister started eating meat.
+            - text: My sister let me eat the meat.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Dejé el medicamento en la oficina.” mean?
+          options:
+            - text: I stopped taking the medicine.
+            - text: He let me take the medicine at the office.
+            - text: I left the medicine at the office.
+            - text: I bought the medicine near the office.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Tenía mucha tos, pero ___ fumar y ahora está bien.” Which one fits?
+          options:
+            - text: dejó
+            - text: empezó a
+            - text: dejó de
+            - text: volvió a
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same as “Ya no trabajo”?
+          options:
+            - text: Dejé de trabajar.
+            - text: Dejé el trabajo para mañana.
+            - text: No dejo de trabajar.
+            - text: Vuelvo a trabajar.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Me dejas ver la foto?” What does the person want?
+          options:
+            - text: to see the photo
+            - text: to stop looking at the photo
+            - text: to leave the photo
+            - text: to take a photo
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My father stopped drinking coffee.
+          before: 'Mi padre '
+          after: ' de beber café.'
+          accept:
+            - text: dejó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You should stop working at night. (to a friend)
+          before: 'Deberías dejar '
+          after: ' trabajar de noche.'
+          accept:
+            - text: de
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you stop smoking, you will feel better. (to a friend)
+          before: 'Si '
+          after: ' de fumar, te sentirás mejor.'
+          accept:
+            - text: dejas
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Stop lying. (polite)
+          before: ''
+          after: ' de mentir.'
+          accept:
+            - text: Deje
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When did you stop studying? (to a friend)
+          before: '¿Cuándo '
+          after: ' de estudiar?'
+          accept:
+            - text: dejaste
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Let me help you. (to a friend, one word)
+          before: ''
+          after: ' ayudarte.'
+          accept:
+            - text: Déjame
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I stopped eating dessert to lose weight.
+          answer:
+            text: Dejé de comer postre para adelgazar.
+            tiles:
+              - surface: dejé
+                base: dejar
+                reading: dejé
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+              - surface: postre
+                base: postre
+                reading: postre
+                item: es:word:postre
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: adelgazar
+                base: adelgazar
+                reading: adelgazar
+                item: es:word:adelgazar
+          distractors:
+            - surface: comiendo
+              base: comer
+              reading: comiendo
+              item: es:word:comer
+            - surface: dejo
+              base: dejar
+              reading: dejo
+              item: es:word:dejar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He never stopped writing to her.
+          answer:
+            text: Nunca dejó de escribirle.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: escribirle
+                base: escribir
+                reading: escribirle
+                item: es:word:escribir
+          distractors:
+            - surface: escribiendo
+              base: escribir
+              reading: escribiendo
+              item: es:word:escribir
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I left my jacket at the dentist's office.
+          answer:
+            text: Dejé mi chaqueta en la consulta del dentista.
+            tiles:
+              - surface: dejé
+                base: dejar
+                reading: dejé
+                item: es:word:dejar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: consulta
+                base: consulta
+                reading: consulta
+                item: es:word:consulta
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: dentista
+                base: dentista
+                reading: dentista
+                item: es:word:dentista
+          distractors:
+            - surface: dejo
+              base: dejar
+              reading: dejo
+              item: es:word:dejar
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Stop worrying about me. (to a friend)
+          answer:
+            text: Deja de preocuparte por mí.
+            tiles:
+              - surface: deja
+                base: dejar
+                reading: deja
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: preocuparte
+                base: preocupar
+                reading: preocuparte
+                item: es:word:preocupar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: mí
+                base: mí
+                reading: mí
+                item: es:word:mí
+          distractors:
+            - surface: preocupas
+              base: preocupar
+              reading: preocupas
+              item: es:word:preocupar
+            - surface: mi
+              base: mi
+              reading: mi
+              item: es:word:mi
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We cannot stop laughing.
+          answer:
+            text: No podemos dejar de reír.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: podemos
+                base: poder
+                reading: podemos
+                item: es:word:poder
+              - surface: dejar
+                base: dejar
+                reading: dejar
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: reír
+                base: reír
+                reading: reír
+                item: es:word:reír
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The baby stopped crying when he saw his mother.
+          answer:
+            text: El bebé dejó de llorar al ver a su madre.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: llorar
+                base: llorar
+                reading: llorar
+                item: es:word:llorar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: ver
+                base: ver
+                reading: ver
+                item: es:word:ver
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I would like to give up smoking.
+          answer:
+            text: Me gustaría dejar de fumar.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: dejar
+                base: dejar
+                reading: dejar
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: fumar
+                base: fumar
+                reading: fumar
+                item: es:word:fumar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:doctors-orders:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:doctors-orders:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a fever and a cough.”?
+          options:
+            - text: Tengo fiebre y tos.
+            - text: Tengo fiebre y hambre.
+            - text: Estoy fiebre y tos.
+            - text: Tengo tos y sueño.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Me duele la garganta.” mean?
+          options:
+            - text: I have a stomachache.
+            - text: I have a toothache.
+            - text: I have a sore neck.
+            - text: I have a sore throat.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who do you see when a tooth hurts?
+          options:
+            - text: al paciente
+            - text: al piloto
+            - text: al gerente
+            - text: al dentista
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is not a medicine?
+          options:
+            - text: un síntoma
+            - text: una aspirina
+            - text: un remedio
+            - text: un medicamento
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Marta tiene un ___: tiene tos y le duele la cabeza.” Which word fits?'
+          options:
+            - text: diente
+            - text: tratamiento
+            - text: resfriado
+            - text: doctor
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The treatment lasts two weeks.
+          before: 'El '
+          after: ' dura dos semanas.'
+          accept:
+            - text: tratamiento
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not smoke. (to a friend)
+          before: 'No '
+          after: .
+          accept:
+            - text: fumes
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do this exercise every day. (polite)
+          before: ''
+          after: ' este ejercicio todos los días.'
+          accept:
+            - text: Haga
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The doctor cured many patients. (a woman)
+          answer:
+            text: La doctora curó a muchos pacientes.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: doctora
+                base: doctor
+                reading: doctora
+                item: es:word:doctor
+              - surface: curó
+                base: curar
+                reading: curó
+                item: es:word:curar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: muchos
+                base: mucho
+                reading: muchos
+                item: es:word:mucho
+              - surface: pacientes
+                base: paciente
+                reading: pacientes
+                item: es:word:paciente
+          distractors:
+            - surface: curé
+              base: curar
+              reading: curé
+              item: es:word:curar
+            - surface: enfermas
+              base: enfermo
+              reading: enfermas
+              item: es:word:enfermo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Vitamins do not cure this illness.
+          answer:
+            text: Las vitaminas no curan esta enfermedad.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: vitaminas
+                base: vitamina
+                reading: vitaminas
+                item: es:word:vitamina
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: curan
+                base: curar
+                reading: curan
+                item: es:word:curar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: enfermedad
+                base: enfermedad
+                reading: enfermedad
+                item: es:word:enfermedad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: músculo
+              match: muscle
+              item: es:word:músculo
+            - term: muscular
+              match: muscular
+              item: es:word:muscular
+            - term: adelgazar
+              match: to lose weight
+              item: es:word:adelgazar
+            - term: engordar
+              match: to gain weight
+              item: es:word:engordar
+            - term: obeso
+              match: obese
+              item: es:word:obeso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: meter
+              match: to put in
+              item: es:word:meter
+            - term: duro
+              match: hard
+              item: es:word:duro
+            - term: capacidad
+              match: ability
+              item: es:word:capacidad
+            - term: corporal
+              match: body
+              item: es:word:corporal
+            - term: hombro
+              match: shoulder
+              item: es:word:hombro
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuello
+              match: neck
+              item: es:word:cuello
+            - term: estómago
+              match: stomach
+              item: es:word:estómago
+            - term: vientre
+              match: belly
+              item: es:word:vientre
+            - term: ombligo
+              match: navel
+              item: es:word:ombligo
+            - term: oreja
+              match: ear
+              item: es:word:oreja
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cansancio
+              match: tiredness
+              item: es:word:cansancio
+            - term: agotar
+              match: to exhaust
+              item: es:word:agotar
+            - term: descanso
+              match: rest
+              item: es:word:descanso
+            - term: acuático
+              match: aquatic
+              item: es:word:acuático
+            - term: polideportivo
+              match: sports center
+              item: es:word:polideportivo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pesar
+              match: to weigh
+              item: es:word:pesar
+            - term: medir
+              match: to measure
+              item: es:word:medir
+            - term: atender
+              match: to serve
+              item: es:word:atender
+            - term: atención
+              match: attention
+              item: es:word:atención
+            - term: dependiente
+              match: salesclerk
+              item: es:word:dependiente

@@ -1,0 +1,1204 @@
+# A2 unit 76. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:childhood
+section: es-en:a2-2
+title: When I was a child
+status: published
+lessons:
+  - key: es-en:a2:childhood:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:infancia
+      - es:word:muñeca
+      - es:word:juguete
+      - es:word:bici
+      - es:word:chiquito
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cóctel
+              match: cocktail
+              item: es:word:cóctel
+            - term: taberna
+              match: tavern
+              item: es:word:taberna
+            - term: bolero
+              match: bolero
+              item: es:word:bolero
+            - term: tango
+              match: tango
+              item: es:word:tango
+            - term: danza
+              match: dance
+              item: es:word:danza
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reggae
+              match: reggae
+              item: es:word:reggae
+            - term: ron
+              match: rum
+              item: es:word:ron
+            - term: soda
+              match: soda
+              item: es:word:soda
+            - term: finalmente
+              match: finally
+              item: es:word:finalmente
+            - term: servilleta
+              match: napkin
+              item: es:word:servilleta
+  - key: es-en:a2:childhood:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:disfraz
+      - es:word:payaso
+      - es:word:circo
+      - es:word:cuerda
+      - es:word:bate
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: orquesta
+              match: orchestra
+              item: es:word:orquesta
+            - term: coro
+              match: choir
+              item: es:word:coro
+            - term: club
+              match: club
+              item: es:word:club
+            - term: champán
+              match: champagne
+              item: es:word:champán
+            - term: banda
+              match: band
+              item: es:word:banda
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: propina
+              match: tip
+              item: es:word:propina
+            - term: dueño
+              match: owner
+              item: es:word:dueño
+            - term: divino
+              match: divine
+              item: es:word:divino
+            - term: apetecer
+              match: to feel like
+              item: es:word:apetecer
+            - term: fila
+              match: line
+              item: es:word:fila
+  - key: es-en:a2:childhood:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:permiso
+      - es:word:permitir
+      - es:word:prohibir
+      - es:word:molestar
+      - es:word:llorar
+      - es:word:abrazar
+      - es:word:cariño
+      - es:word:cariñoso
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cantautor
+              match: singer-songwriter
+              item: es:word:cantautor
+            - term: guitarrista
+              match: guitarist
+              item: es:word:guitarrista
+            - term: micrófono
+              match: microphone
+              item: es:word:micrófono
+            - term: tambor
+              match: drum
+              item: es:word:tambor
+            - term: sonar
+              match: to sound
+              item: es:word:sonar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: máximo
+              match: maximum
+              item: es:word:máximo
+            - term: mínimo
+              match: minimum
+              item: es:word:mínimo
+            - term: cóctel
+              match: cocktail
+              item: es:word:cóctel
+            - term: taberna
+              match: tavern
+              item: es:word:taberna
+            - term: bolero
+              match: bolero
+              item: es:word:bolero
+  - key: es-en:a2:childhood:imperfect
+    type: grammar
+    title: 'Jugaba, comía, vivía: what you used to do'
+    status: published
+    items:
+      - es:grammar:imperfect
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We used to play in the street every afternoon.”?
+          options:
+            - text: Jugamos en la calle todas las tardes.
+            - text: Jugábamos en la calle todas las tardes.
+            - text: Juegábamos en la calle todas las tardes.
+            - text: Jugaban en la calle todas las tardes.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My grandparents used to live in the country.”?
+          options:
+            - text: Mis abuelos viven en el campo.
+            - text: Mis abuelos vivaban en el campo.
+            - text: Mis abuelos vivía en el campo.
+            - text: Mis abuelos vivían en el campo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You used to cry a lot. (to a friend)”?
+          options:
+            - text: Llorabas mucho.
+            - text: Lloras mucho.
+            - text: Llorías mucho.
+            - text: Lloraban mucho.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother would read me a story every night.”?
+          options:
+            - text: Mi madre me lee un cuento todas las noches.
+            - text: Mi madre me leaba un cuento todas las noches.
+            - text: Mi madre me leían un cuento todas las noches.
+            - text: Mi madre me leía un cuento todas las noches.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mis padres no me permitían salir de noche.” mean?
+          options:
+            - text: My parents do not let me go out at night.
+            - text: My parents did not use to go out at night.
+            - text: My parents did not let me go out last night.
+            - text: My parents did not use to let me go out at night.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Dónde vivías antes?” mean?
+          options:
+            - text: Where did you use to live?
+            - text: Where do you live now?
+            - text: Where are you going to live?
+            - text: Who did you use to live with?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “De niño tenía muchos juguetes.” mean?
+          options:
+            - text: The child has a lot of toys.
+            - text: As a child, I wanted a lot of toys.
+            - text: As a child, I had a lot of toys.
+            - text: I bought a lot of toys for the child.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “En mi infancia yo ___ sopa todos los días.” (comer) Which form is
+            right?
+          options:
+            - text: comía
+            - text: comí
+            - text: comaba
+            - text: comían
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ayer jugué con Ana.” Which sentence says that you did it again and
+            again, in the past?
+          options:
+            - text: Jugaba con Ana.
+            - text: Juego con Ana.
+            - text: Voy a jugar con Ana.
+            - text: Quiero jugar con Ana.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mi hermana y yo ___ la cuerda en el parque.” (saltar) Which form is
+            right?
+          options:
+            - text: saltíamos
+            - text: saltaban
+            - text: saltabámos
+            - text: saltábamos
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I used to walk to school every day. (use caminar)
+          before: ''
+          after: ' a la escuela todos los días.'
+          accept:
+            - text: Caminaba
+            - text: Yo caminaba
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As children, we used to live near the sea.
+          before: 'De niños '
+          after: ' cerca del mar.'
+          accept:
+            - text: vivíamos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My dolls had blue eyes.
+          before: 'Mis muñecas '
+          after: ' los ojos azules.'
+          accept:
+            - text: tenían
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Lucía used to hug her father every morning.
+          before: 'Lucía '
+          after: ' a su padre todas las mañanas.'
+          accept:
+            - text: abrazaba
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What did you use to eat at school? (to a friend)
+          before: '¿Qué '
+          after: ' en la escuela?'
+          accept:
+            - text: comías
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My brothers used to bother me all the time.
+          before: 'Mis hermanos me '
+          after: ' todo el tiempo.'
+          accept:
+            - text: molestaban
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: jugar
+          accept:
+            - text: jugaba
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: hablar
+          accept:
+            - text: hablábamos
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: querer
+          accept:
+            - text: querían
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: tú
+          word: escribir
+          accept:
+            - text: escribías
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As a child, I used to sleep with my doll. (a girl)
+          answer:
+            text: De niña dormía con mi muñeca.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: niña
+                base: niño
+                reading: niña
+                item: es:word:niño
+              - surface: dormía
+                base: dormir
+                reading: dormía
+                item: es:word:dormir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: muñeca
+                base: muñeca
+                reading: muñeca
+                item: es:word:muñeca
+          distractors:
+            - surface: duermo
+              base: dormir
+              reading: duermo
+              item: es:word:dormir
+            - surface: dormías
+              base: dormir
+              reading: dormías
+              item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We used to ride our bikes on Sundays.
+          answer:
+            text: Montábamos en bici los domingos.
+            tiles:
+              - surface: montábamos
+                base: montar
+                reading: montábamos
+                item: es:word:montar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: bici
+                base: bici
+                reading: bici
+                item: es:word:bici
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: domingos
+                base: domingo
+                reading: domingos
+                item: es:word:domingo
+          distractors:
+            - surface: montaban
+              base: montar
+              reading: montaban
+              item: es:word:montar
+            - surface: ayer
+              base: ayer
+              reading: ayer
+              item: es:word:ayer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My father used to work at a circus.
+          answer:
+            text: Mi padre trabajaba en un circo.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: trabajaba
+                base: trabajar
+                reading: trabajaba
+                item: es:word:trabajar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: circo
+                base: circo
+                reading: circo
+                item: es:word:circo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My teacher did not use to allow toys in class. (a woman)
+          answer:
+            text: Mi maestra no permitía juguetes en clase.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: maestra
+                base: maestro
+                reading: maestra
+                item: es:word:maestro
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: permitía
+                base: permitir
+                reading: permitía
+                item: es:word:permitir
+              - surface: juguetes
+                base: juguete
+                reading: juguetes
+                item: es:word:juguete
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 4
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:childhood:imperfect-irregular
+    type: grammar
+    title: 'Era, iba, veía: the three irregular verbs'
+    status: published
+    items:
+      - es:grammar:imperfect-irregular
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When I was a child, I used to live in Lima. (a
+            woman)”?
+          options:
+            - text: Cuando era niña, vivía en Lima.
+            - text: Cuando fui niña, vivía en Lima.
+            - text: Cuando soy niña, vivía en Lima.
+            - text: Cuando era niña, vivo en Lima.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We used to go to the beach every summer.”?
+          options:
+            - text: Vamos a la playa todos los veranos.
+            - text: Íbamos a la playa todos los veranos.
+            - text: Iban a la playa todos los veranos.
+            - text: Éramos a la playa todos los veranos.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My cousins used to watch television on
+            Saturdays.”?
+          options:
+            - text: Mis primos ven la televisión los sábados.
+            - text: Mis primos vían la televisión los sábados.
+            - text: Mis primos veía la televisión los sábados.
+            - text: Mis primos veían la televisión los sábados.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You were a very affectionate child. (to a woman, a
+            friend)”?
+          options:
+            - text: Eres una niña muy cariñosa.
+            - text: Eras una niña muy cariñoso.
+            - text: Eras una niña muy cariñosa.
+            - text: Estabas una niña muy cariñosa.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi abuelo era payaso.” mean?
+          options:
+            - text: My grandfather is a clown.
+            - text: My grandfather was a clown.
+            - text: My grandfather used to go to see the clown.
+            - text: My grandfather wanted to be a clown.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Iba al circo con mi tío.” mean?
+          options:
+            - text: I am going to the circus with my uncle.
+            - text: I used to go to the circus with my uncle.
+            - text: My uncle used to work at the circus.
+            - text: I went to the circus once without my uncle.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Cada domingo veían el partido.” mean?
+          options:
+            - text: They used to watch the game every Sunday.
+            - text: They watch the game every Sunday.
+            - text: They used to go to the game every Sunday.
+            - text: They watched the game last Sunday.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Cuando nosotros ___ niños, jugábamos en la calle.” (ser) Which form is
+            right?
+          options:
+            - text: fuimos
+            - text: eramos
+            - text: somos
+            - text: éramos
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: In which sentence did the person go many times?
+          options:
+            - text: Iba al parque.
+            - text: Fui al parque.
+            - text: Voy a ir al parque.
+            - text: Ayer fui al parque.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which of these verbs is irregular in the imperfect?
+          options:
+            - text: ir
+            - text: tener
+            - text: hacer
+            - text: estar
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When I was a child, I was shy. (a man)
+          before: 'Cuando '
+          after: ' niño, era tímido.'
+          accept:
+            - text: era
+            - text: yo era
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My parents used to go to work by bus.
+          before: 'Mis padres '
+          after: ' al trabajo en autobús.'
+          accept:
+            - text: iban
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We used to see our grandmother every Sunday.
+          before: ''
+          after: ' a nuestra abuela todos los domingos.'
+          accept:
+            - text: Veíamos
+            - text: Nosotros veíamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My sister and I were very different.
+          before: 'Mi hermana y yo '
+          after: ' muy diferentes.'
+          accept:
+            - text: éramos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Did you use to go to school on foot? (to a friend)
+          before: ¿
+          after: ' a la escuela a pie?'
+          accept:
+            - text: Ibas
+            - text: Tú ibas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My toys were made of wood.
+          before: 'Mis juguetes '
+          after: ' de madera.'
+          accept:
+            - text: eran
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: ir
+          accept:
+            - text: iba
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: ser
+          accept:
+            - text: éramos
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: ver
+          accept:
+            - text: veían
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When I was a child, I never cried. (a man)
+          answer:
+            text: Cuando era niño, nunca lloraba.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: lloraba
+                base: llorar
+                reading: lloraba
+                item: es:word:llorar
+          distractors:
+            - surface: fui
+              base: ser
+              reading: fui
+              item: es:word:ser
+            - surface: lloro
+              base: llorar
+              reading: lloro
+              item: es:word:llorar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Every winter we used to go to the mountains.
+          answer:
+            text: Todos los inviernos íbamos a las montañas.
+            tiles:
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: inviernos
+                base: invierno
+                reading: inviernos
+                item: es:word:invierno
+              - surface: íbamos
+                base: ir
+                reading: íbamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: montañas
+                base: montaña
+                reading: montañas
+                item: es:word:montaña
+          distractors:
+            - surface: iban
+              base: ir
+              reading: iban
+              item: es:word:ir
+            - surface: fuimos
+              base: ser
+              reading: fuimos
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The clown was very tall.
+          answer:
+            text: El payaso era muy alto.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: payaso
+                base: payaso
+                reading: payaso
+                item: es:word:payaso
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: alto
+                base: alto
+                reading: alto
+                item: es:word:alto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As a child, I used to watch this show with my brother. (a girl)
+          answer:
+            text: De niña veía este programa con mi hermano.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: niña
+                base: niño
+                reading: niña
+                item: es:word:niño
+              - surface: veía
+                base: ver
+                reading: veía
+                item: es:word:ver
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: programa
+                base: programa
+                reading: programa
+                item: es:word:programa
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+  - key: es-en:a2:childhood:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:childhood:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother never used to forbid anything.”?
+          options:
+            - text: Mi madre nunca prohibía nada.
+            - text: Mi madre nunca prohíbe nada.
+            - text: Mi madre nunca prohibaba nada.
+            - text: Mi madre nunca prohibían nada.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Mi hijo tiene un disfraz de payaso.” mean?
+          options:
+            - text: My son has a toy clown.
+            - text: My son has a clown costume.
+            - text: My son is afraid of clowns.
+            - text: My son is dressed as a clown today.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you hit the ball with in baseball?
+          options:
+            - text: la cuerda
+            - text: el bate
+            - text: la muñeca
+            - text: el disfraz
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does a child ask for before going out?
+          options:
+            - text: cariño
+            - text: infancia
+            - text: circo
+            - text: permiso
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “permitir”?
+          options:
+            - text: abrazar
+            - text: prohibir
+            - text: llorar
+            - text: molestar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When we were children, we used to live in a small town.
+          before: 'Cuando '
+          after: ' niños, vivíamos en un pueblo pequeño.'
+          accept:
+            - text: éramos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The baby cried every night.
+          before: 'El bebé '
+          after: ' todas las noches.'
+          accept:
+            - text: lloraba
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was born in 1990, and I had a very happy childhood.
+          before: 'Nací en 1990 y tuve una '
+          after: ' muy feliz.'
+          accept:
+            - text: infancia
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandfather used to give me toys. (use regalar)
+          answer:
+            text: Mi abuelo me regalaba juguetes.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: regalaba
+                base: regalar
+                reading: regalaba
+                item: es:word:regalar
+              - surface: juguetes
+                base: juguete
+                reading: juguetes
+                item: es:word:juguete
+          distractors:
+            - surface: regalaban
+              base: regalar
+              reading: regalaban
+              item: es:word:regalar
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My cousins were very affectionate. (two girls)
+          answer:
+            text: Mis primas eran muy cariñosas.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: primas
+                base: prima
+                reading: primas
+                item: es:word:prima
+              - surface: eran
+                base: ser
+                reading: eran
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: cariñosas
+                base: cariñoso
+                reading: cariñosas
+                item: es:word:cariñoso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nacimiento
+              match: birth
+              item: es:word:nacimiento
+            - term: boda
+              match: wedding
+              item: es:word:boda
+            - term: matrimonio
+              match: marriage
+              item: es:word:matrimonio
+            - term: divorciar
+              match: to divorce
+              item: es:word:divorciar
+            - term: esposo
+              match: husband
+              item: es:word:esposo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: viudo
+              match: widower
+              item: es:word:viudo
+            - term: gemelo
+              match: twin
+              item: es:word:gemelo
+            - term: antepasado
+              match: ancestor
+              item: es:word:antepasado
+            - term: descendiente
+              match: descendant
+              item: es:word:descendiente
+            - term: heredero
+              match: heir
+              item: es:word:heredero
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: generación
+              match: generation
+              item: es:word:generación
+            - term: anciano
+              match: elderly
+              item: es:word:anciano
+            - term: juventud
+              match: youth
+              item: es:word:juventud
+            - term: adolescente
+              match: teenager
+              item: es:word:adolescente
+            - term: emigrar
+              match: to emigrate
+              item: es:word:emigrar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: emigración
+              match: emigration
+              item: es:word:emigración
+            - term: inmigración
+              match: immigration
+              item: es:word:inmigración
+            - term: ama
+              match: owner
+              item: es:word:ama
+            - term: crecer
+              match: to grow
+              item: es:word:crecer
+            - term: enterrar
+              match: to bury
+              item: es:word:enterrar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cementerio
+              match: cemetery
+              item: es:word:cementerio
+            - term: gato
+              match: cat
+              item: es:word:gato
+            - term: conejo
+              match: rabbit
+              item: es:word:conejo
+            - term: pez
+              match: fish
+              item: es:word:pez
+            - term: pato
+              match: duck
+              item: es:word:pato

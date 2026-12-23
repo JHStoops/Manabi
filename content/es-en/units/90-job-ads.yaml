@@ -1,0 +1,1300 @@
+# A2 unit 90. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:job-ads
+section: es-en:a2-3
+title: Looking for a job
+status: published
+lessons:
+  - key: es-en:a2:job-ads:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:empleo
+      - es:word:empleado
+      - es:word:emplear
+      - es:word:solicitar
+      - es:word:solicitud
+      - es:word:currículum
+      - es:word:entrevista
+      - es:word:contrato
+      - es:word:contratar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hobby
+              match: hobby
+              item: es:word:hobby
+            - term: coleccionar
+              match: to collect
+              item: es:word:coleccionar
+            - term: ajedrez
+              match: chess
+              item: es:word:ajedrez
+            - term: dibujar
+              match: to draw
+              item: es:word:dibujar
+            - term: dibujo
+              match: drawing
+              item: es:word:dibujo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: campamento
+              match: camp
+              item: es:word:campamento
+            - term: hoguera
+              match: bonfire
+              item: es:word:hoguera
+            - term: surf
+              match: surfing
+              item: es:word:surf
+            - term: navegar
+              match: to sail
+              item: es:word:navegar
+            - term: hobby
+              match: hobby
+              item: es:word:hobby
+  - key: es-en:a2:job-ads:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:sueldo
+      - es:word:laboral
+      - es:word:empresario
+      - es:word:gerente
+      - es:word:disponible
+      - es:word:exigir
+      - es:word:responsabilidad
+      - es:word:despacho
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pesca
+              match: fishing
+              item: es:word:pesca
+            - term: pescador
+              match: fisherman
+              item: es:word:pescador
+            - term: cazar
+              match: to hunt
+              item: es:word:cazar
+            - term: tejer
+              match: to knit
+              item: es:word:tejer
+            - term: tejido
+              match: fabric
+              item: es:word:tejido
+  - key: es-en:a2:job-ads:conditional
+    type: grammar
+    title: 'Hablaría, comería, viviría: would'
+    status: published
+    items:
+      - es:grammar:conditional
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “With more money, I would buy a house.”?
+          options:
+            - text: Con más dinero, compraríamos una casa.
+            - text: Con más dinero, compré una casa.
+            - text: Con más dinero, compraría una casa.
+            - text: Con más dinero, comprarías una casa.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Would you work on Sundays? (to a friend)”?
+          options:
+            - text: ¿Trabajarías los domingos?
+            - text: ¿Trabajabas los domingos?
+            - text: ¿Trabajarás los domingos?
+            - text: ¿Trabajaría los domingos?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We would never live there.”?
+          options:
+            - text: Nunca vivíamos allí.
+            - text: Nunca viviremos allí.
+            - text: Nunca vivirían allí.
+            - text: Nunca viviríamos allí.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She said that she would call.”?
+          options:
+            - text: Dice que llamará.
+            - text: Dijo que llamó.
+            - text: Dijo que llamarían.
+            - text: Dijo que llamaría.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Yo no aceptaría ese sueldo.” mean?
+          options:
+            - text: I did not accept that salary.
+            - text: I would not accept that salary.
+            - text: I will not accept that salary.
+            - text: I never used to accept that salary.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Hablarías con el gerente?” mean?
+          options:
+            - text: Would you speak with the manager?
+            - text: Did you speak with the manager?
+            - text: Are you going to speak with the manager?
+            - text: Did you use to speak with the manager?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Elena sería una buena jefa.” mean?
+          options:
+            - text: Elena was a good boss.
+            - text: Elena would be a good boss.
+            - text: Elena is a good boss.
+            - text: Elena will be a good boss.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Con más tiempo, nosotros ___ alemán.” Which form means “we would
+            study”?
+          options:
+            - text: estudiábamos
+            - text: estudiaremos
+            - text: estudiarían
+            - text: estudiaríamos
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “I would eat”?
+          options:
+            - text: comía
+            - text: comeré
+            - text: comería
+            - text: comí
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “De niños íbamos al río todos los veranos.” Which one is the right
+            English?
+          options:
+            - text: We would like to go to the river every summer.
+            - text: As children, we would go to the river every summer.
+            - text: The children will go to the river every summer.
+            - text: We went to the river only one summer.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: With a car, I would arrive earlier.
+          before: 'Con un carro, '
+          after: ' más temprano.'
+          accept:
+            - text: llegaría
+            - text: yo llegaría
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I would never sell this ring.
+          before: 'Nunca '
+          after: ' este anillo.'
+          accept:
+            - text: vendería
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They said that they would come back in an hour. (use volver)
+          before: 'Dijeron que '
+          after: ' en una hora.'
+          accept:
+            - text: volverían
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Would you change jobs? (to a friend)
+          before: ¿
+          after: ' de trabajo?'
+          accept:
+            - text: Cambiarías
+            - text: Tú cambiarías
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: With a better salary, we would live downtown.
+          before: 'Con un sueldo mejor, '
+          after: ' en el centro.'
+          accept:
+            - text: viviríamos
+            - text: nosotros viviríamos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It would be an excellent opportunity. (use ser)
+          before: ''
+          after: ' una oportunidad excelente.'
+          accept:
+            - text: Sería
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: pagar
+          accept:
+            - text: pagaría
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: leer
+          accept:
+            - text: leerías
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: ir
+          accept:
+            - text: iríamos
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: pedir
+          accept:
+            - text: pedirían
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My brother would not work at night.
+          answer:
+            text: Mi hermano no trabajaría de noche.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: trabajaría
+                base: trabajar
+                reading: trabajaría
+                item: es:word:trabajar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: trabajaba
+              base: trabajar
+              reading: trabajaba
+              item: es:word:trabajar
+            - surface: trabajará
+              base: trabajar
+              reading: trabajará
+              item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The manager said that they would hire two people.
+          answer:
+            text: El gerente dijo que contratarían a dos personas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gerente
+                base: gerente
+                reading: gerente
+                item: es:word:gerente
+              - surface: dijo
+                base: decir
+                reading: dijo
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: contratarían
+                base: contratar
+                reading: contratarían
+                item: es:word:contratar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+          distractors:
+            - surface: contrató
+              base: contratar
+              reading: contrató
+              item: es:word:contratar
+            - surface: contratar
+              base: contratar
+              reading: contratar
+              item: es:word:contratar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What would you buy with a million dollars? (to a friend)
+          answer:
+            text: ¿Qué comprarías con un millón de dólares?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: comprarías
+                base: comprar
+                reading: comprarías
+                item: es:word:comprar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: millón
+                base: millón
+                reading: millón
+                item: es:word:millón
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: dólares
+                base: dólar
+                reading: dólares
+                item: es:word:dólar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Without your help, I would be very nervous. (a man speaks, to a friend)
+          answer:
+            text: Sin tu ayuda estaría muy nervioso.
+            tiles:
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: ayuda
+                base: ayuda
+                reading: ayuda
+                item: es:word:ayuda
+              - surface: estaría
+                base: estar
+                reading: estaría
+                item: es:word:estar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: nervioso
+                base: nervioso
+                reading: nervioso
+                item: es:word:nervioso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:job-ads:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:requerir
+      - es:word:formación
+      - es:word:informe
+      - es:word:jubilado
+      - es:word:turno
+      - es:word:especialista
+      - es:word:posición
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lana
+              match: wool
+              item: es:word:lana
+            - term: cartón
+              match: cardboard
+              item: es:word:cartón
+            - term: pegar
+              match: to glue
+              item: es:word:pegar
+            - term: senderismo
+              match: hiking
+              item: es:word:senderismo
+            - term: escalada
+              match: climbing
+              item: es:word:escalada
+  - key: es-en:a2:job-ads:polite-conditional
+    type: grammar
+    title: 'Me gustaría, podría: asking politely'
+    status: published
+    items:
+      - es:grammar:polite-conditional
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I would like to work here.”?
+          options:
+            - text: Me gustaría trabajar aquí.
+            - text: Me gusta trabajar aquí.
+            - text: Yo gustaría trabajar aquí.
+            - text: Me gustaría trabajo aquí.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you repeat the question? (polite)”?
+          options:
+            - text: ¿Podía repite la pregunta?
+            - text: ¿Podría repetir la pregunta?
+            - text: ¿Podrías repetir la pregunta?
+            - text: ¿Podré repetir la pregunta?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Would you like to see the office? (to a friend)”?
+          options:
+            - text: ¿Tú gustarías ver la oficina?
+            - text: ¿Te gusta ver la oficina?
+            - text: ¿Te gustaría ves la oficina?
+            - text: ¿Te gustaría ver la oficina?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you help me? (to a friend)”?
+          options:
+            - text: ¿Pudiste ayudarme?
+            - text: ¿Podrías ayudarme?
+            - text: ¿Podrías me ayudar?
+            - text: ¿Podrás ayudarte?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Le importaría esperar en el pasillo?” mean?
+          options:
+            - text: Would you mind waiting in the hallway?
+            - text: Is it important to wait in the hallway?
+            - text: Did you wait in the hallway?
+            - text: Are you going to wait in the hallway?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Nos gustaría contratar a un especialista.” mean?
+          options:
+            - text: We hired a specialist that we liked.
+            - text: We like the specialist that we hired.
+            - text: They would like to hire a specialist.
+            - text: We would like to hire a specialist.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Podrían cambiar la fecha de la entrevista?” mean?
+          options:
+            - text: Did they change the date of the interview?
+            - text: Do you know the date of the interview?
+            - text: Could I change the date of the interview?
+            - text: Could you change the date of the interview?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which question is the most polite?
+          options:
+            - text: ¿Me das la solicitud?
+            - text: ¿Dónde está la solicitud?
+            - text: ¿Podría darme la solicitud?
+            - text: Quiero la solicitud.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “A mis hijos les ___ aprender inglés.” Which one means “would like”?
+          options:
+            - text: gustaría
+            - text: gustarían
+            - text: gustan
+            - text: gustaba
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You are talking to the director of a company, whom you do not know. How
+            do you begin?
+          options:
+            - text: ¿Podrías hacerme una pregunta?
+            - text: ¿Te hago una pregunta?
+            - text: ¿Te importaría una pregunta?
+            - text: ¿Podría hacerle una pregunta?
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I would like to apply for the job.
+          before: 'Me '
+          after: ' solicitar el puesto.'
+          accept:
+            - text: gustaría
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Could you send me the report? (polite)
+          before: ¿
+          after: ' enviarme el informe?'
+          accept:
+            - text: Podría
+            - text: Usted podría
+            - text: Podría usted
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Could you call me tomorrow? (to a friend)
+          before: ¿
+          after: ' llamarme mañana?'
+          accept:
+            - text: Podrías
+            - text: Tú podrías
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Would you mind closing the window? (to a friend)
+          before: '¿Te '
+          after: ' cerrar la ventana?'
+          accept:
+            - text: importaría
+            - text: molestaría
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We would like to see the contract.
+          before: ''
+          after: ' gustaría ver el contrato.'
+          accept:
+            - text: Nos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What would you like to drink? (polite)
+          before: '¿Qué '
+          after: ' gustaría beber?'
+          accept:
+            - text: le
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I would like to change my shift.
+          answer:
+            text: Me gustaría cambiar mi turno.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: cambiar
+                base: cambiar
+                reading: cambiar
+                item: es:word:cambiar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: turno
+                base: turno
+                reading: turno
+                item: es:word:turno
+          distractors:
+            - surface: gusta
+              base: gustar
+              reading: gusta
+              item: es:word:gustar
+            - surface: cambio
+              base: cambio
+              reading: cambio
+              item: es:word:cambio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Could you wait five minutes? (polite)
+          answer:
+            text: ¿Podría esperar cinco minutos?
+            tiles:
+              - surface: podría
+                base: poder
+                reading: podría
+                item: es:word:poder
+              - surface: esperar
+                base: esperar
+                reading: esperar
+                item: es:word:esperar
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+              - surface: minutos
+                base: minuto
+                reading: minutos
+                item: es:word:minuto
+          distractors:
+            - surface: podrías
+              base: poder
+              reading: podrías
+              item: es:word:poder
+            - surface: espera
+              base: esperar
+              reading: espera
+              item: es:word:esperar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My sister would like to be a pilot.
+          answer:
+            text: A mi hermana le gustaría ser piloto.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: piloto
+                base: piloto
+                reading: piloto
+                item: es:word:piloto
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: gusta
+              base: gustar
+              reading: gusta
+              item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Would you mind sending me your résumé? (polite)
+          answer:
+            text: ¿Le importaría enviarme su currículum?
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: importaría
+                base: importar
+                reading: importaría
+                item: es:word:importar
+              - surface: enviarme
+                base: enviar
+                reading: enviarme
+                item: es:word:enviar
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: currículum
+                base: currículum
+                reading: currículum
+                item: es:word:currículum
+          distractors:
+            - surface: te
+              base: te
+              reading: te
+              item: es:word:te
+            - surface: enviándome
+              base: enviar
+              reading: enviándome
+              item: es:word:enviar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Could you explain the contract to me? (to a friend)
+          answer:
+            text: ¿Me podrías explicar el contrato?
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: podrías
+                base: poder
+                reading: podrías
+                item: es:word:poder
+              - surface: explicar
+                base: explicar
+                reading: explicar
+                item: es:word:explicar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: contrato
+                base: contrato
+                reading: contrato
+                item: es:word:contrato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Would you like to come with us? (to a friend)
+          answer:
+            text: ¿Te gustaría venir con nosotros?
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: venir
+                base: venir
+                reading: venir
+                item: es:word:venir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I would like to speak with the manager. (a man)
+          answer:
+            text: Me gustaría hablar con el gerente.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: hablar
+                base: hablar
+                reading: hablar
+                item: es:word:hablar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gerente
+                base: gerente
+                reading: gerente
+                item: es:word:gerente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:job-ads:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:job-ads:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The company is going to hire ten employees.”?
+          options:
+            - text: La empresa contrató a diez empleados.
+            - text: La empresa va contratar a diez empleados.
+            - text: La empresa va a contratar a diez empleados.
+            - text: La empresa va a contratar a diez jubilados.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El sueldo no es alto, pero me gusta el horario.” mean?
+          options:
+            - text: The office is not big, but I like the salary.
+            - text: The salary is high, but I do not like the schedule.
+            - text: The salary is not high, but I like the schedule.
+            - text: The schedule is long, but I like the salary.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you bring to a job interview?
+          options:
+            - text: el sueldo
+            - text: la factura
+            - text: el horóscopo
+            - text: el currículum
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Who no longer works because of age?
+          options:
+            - text: un jubilado
+            - text: un gerente
+            - text: un empresario
+            - text: un especialista
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “El puesto ___ tres años de experiencia.” Which verb fits?
+          options:
+            - text: contrata
+            - text: aterriza
+            - text: transporta
+            - text: requiere
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I signed the contract yesterday.
+          before: 'Ayer firmé el '
+          after: .
+          accept:
+            - text: contrato
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I would like to work in your company. (polite)
+          before: 'Me '
+          after: ' trabajar en su empresa.'
+          accept:
+            - text: gustaría
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If they offer me the job, I will accept it. (future tense)
+          before: 'Si me ofrecen el puesto, lo '
+          after: .
+          accept:
+            - text: aceptaré
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My interview is on Thursday at ten.
+          answer:
+            text: Mi entrevista es el jueves a las diez.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: entrevista
+                base: entrevista
+                reading: entrevista
+                item: es:word:entrevista
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jueves
+                base: jueves
+                reading: jueves
+                item: es:word:jueves
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Are you available on weekends? (polite)
+          answer:
+            text: ¿Usted está disponible los fines de semana?
+            tiles:
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: disponible
+                base: disponible
+                reading: disponible
+                item: es:word:disponible
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: fines
+                base: fin
+                reading: fines
+                item: es:word:fin
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: semana
+                base: semana
+                reading: semana
+                item: es:word:semana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 1
+              - 0
+              - 2
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aéreo
+              match: aerial
+              item: es:word:aéreo
+            - term: aterrizar
+              match: to land
+              item: es:word:aterrizar
+            - term: piloto
+              match: pilot
+              item: es:word:piloto
+            - term: tripulación
+              match: crew
+              item: es:word:tripulación
+            - term: asiento
+              match: seat
+              item: es:word:asiento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ventanilla
+              match: window
+              item: es:word:ventanilla
+            - term: pase
+              match: pass
+              item: es:word:pase
+            - term: consulado
+              match: consulate
+              item: es:word:consulado
+            - term: carné
+              match: ID card
+              item: es:word:carné
+            - term: frontera
+              match: border
+              item: es:word:frontera
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: seguridad
+              match: safety
+              item: es:word:seguridad
+            - term: control
+              match: control
+              item: es:word:control
+            - term: controlar
+              match: to control
+              item: es:word:controlar
+            - term: cargar
+              match: to load
+              item: es:word:cargar
+            - term: suspender
+              match: to fail
+              item: es:word:suspender
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jet
+              match: jet
+              item: es:word:jet
+            - term: trasladar
+              match: to move
+              item: es:word:trasladar
+            - term: traslado
+              match: transfer
+              item: es:word:traslado
+            - term: transportar
+              match: to transport
+              item: es:word:transportar
+            - term: aparcamiento
+              match: parking lot
+              item: es:word:aparcamiento
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: parking
+              match: parking lot
+              item: es:word:parking
+            - term: registrar
+              match: to register
+              item: es:word:registrar
+            - term: balneario
+              match: spa
+              item: es:word:balneario
+            - term: bañar
+              match: to bathe
+              item: es:word:bañar
+            - term: sombrero
+              match: hat
+              item: es:word:sombrero

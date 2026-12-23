@@ -1,0 +1,1288 @@
+# A2 unit 68. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:market
+section: es-en:a2-1
+title: At the market
+status: published
+lessons:
+  - key: es-en:a2:market:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:manzana
+      - es:word:plátano
+      - es:word:uva
+      - es:word:piña
+      - es:word:papaya
+      - es:word:limón
+      - es:word:aguacate
+      - es:word:lima
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: actualidad
+              match: present time
+              item: es:word:actualidad
+            - term: etapa
+              match: stage
+              item: es:word:etapa
+            - term: duración
+              match: duration
+              item: es:word:duración
+            - term: pausa
+              match: pause
+              item: es:word:pausa
+            - term: pionero
+              match: pioneer
+              item: es:word:pionero
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resto
+              match: rest
+              item: es:word:resto
+            - term: regla
+              match: rule
+              item: es:word:regla
+            - term: par
+              match: pair
+              item: es:word:par
+            - term: tanto
+              match: so much
+              item: es:word:tanto
+            - term: actualidad
+              match: present time
+              item: es:word:actualidad
+  - key: es-en:a2:market:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:lechuga
+      - es:word:cebolla
+      - es:word:zanahoria
+      - es:word:pimiento
+      - es:word:maíz
+      - es:word:legumbre
+      - es:word:yerba
+      - es:word:frijol
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: plano
+              match: map
+              item: es:word:plano
+            - term: quizá
+              match: maybe
+              item: es:word:quizá
+            - term: provocar
+              match: to cause
+              item: es:word:provocar
+            - term: dedicar
+              match: to dedicate
+              item: es:word:dedicar
+            - term: prometer
+              match: to promise
+              item: es:word:prometer
+  - key: es-en:a2:market:dar-ver-past
+    type: grammar
+    title: 'Di and vi: gave and saw'
+    status: published
+    items:
+      - es:grammar:dar-ver-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I saw your sister at the market. (to a friend)”?
+          options:
+            - text: Vio a tu hermana en el mercado.
+            - text: Veí a tu hermana en el mercado.
+            - text: Vi a tu hermana en el mercado.
+            - text: Vi tu hermana en el mercado.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They gave me two apples.”?
+          options:
+            - text: Me daron dos manzanas.
+            - text: Me dio dos manzanas.
+            - text: Me dan dos manzanas.
+            - text: Me dieron dos manzanas.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Did you see the price? (to a friend)”?
+          options:
+            - text: ¿Veíste el precio?
+            - text: ¿Viste el precio?
+            - text: ¿Vio el precio?
+            - text: ¿Diste el precio?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We gave our neighbor a lemon. (a woman)”?
+          options:
+            - text: Le damos un limón a nuestra vecina.
+            - text: Le dieron un limón a nuestra vecina.
+            - text: Le dimos un limón a nuestra vecina.
+            - text: La dimos un limón a nuestra vecina.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El vendedor me dio una bolsa.” mean?
+          options:
+            - text: I gave the seller a bag.
+            - text: The seller gave me a bag.
+            - text: The seller sold me a bag.
+            - text: The seller asked me for a bag.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Anoche vimos un partido en la tele.” mean?
+          options:
+            - text: Last night we watched a game on TV.
+            - text: Last night we played a game.
+            - text: Tonight we are going to watch a game on TV.
+            - text: Last night they watched a game on TV.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No vieron el anuncio.” mean?
+          options:
+            - text: We did not see the ad.
+            - text: They did not write the ad.
+            - text: They did not give us the ad.
+            - text: They did not see the ad.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ayer yo le ___ dinero a mi hijo.” Which form is right?
+          options:
+            - text: dé
+            - text: dio
+            - text: doy
+            - text: di
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Qué ___ ustedes ayer en el museo?” (ver) Which form is right?
+          options:
+            - text: veron
+            - text: vio
+            - text: vimos
+            - text: vieron
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Ana me dio la receta.” Which verb is “dio”?
+          options:
+            - text: decir
+            - text: ver
+            - text: deber
+            - text: dar
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Last week I saw an excellent movie.
+          before: 'La semana pasada '
+          after: ' una película excelente.'
+          accept:
+            - text: vi
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My aunt gave me this recipe.
+          before: 'Mi tía me '
+          after: ' esta receta.'
+          accept:
+            - text: dio
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What did you see in Mexico? (to a friend)
+          before: '¿Qué '
+          after: ' en México?'
+          accept:
+            - text: viste
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We gave Ana some flowers.
+          before: 'Le '
+          after: ' flores a Ana.'
+          accept:
+            - text: dimos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The children saw a monkey.
+          before: 'Los niños '
+          after: ' un mono.'
+          accept:
+            - text: vieron
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Did they give you the key? (to a friend)
+          before: '¿Te '
+          after: ' la llave?'
+          accept:
+            - text: dieron
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: dar
+          accept:
+            - text: di
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: usted
+          word: ver
+          accept:
+            - text: vio
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: dar
+          accept:
+            - text: dieron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Pablo gave me a pineapple.
+          answer:
+            text: Pablo me dio una piña.
+            tiles:
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: piña
+                base: piña
+                reading: piña
+                item: es:word:piña
+          distractors:
+            - surface: di
+              base: dar
+              reading: di
+              item: es:word:dar
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I did not see any lettuce at the supermarket.
+          answer:
+            text: No vi lechuga en el supermercado.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: vi
+                base: ver
+                reading: vi
+                item: es:word:ver
+              - surface: lechuga
+                base: lechuga
+                reading: lechuga
+                item: es:word:lechuga
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: supermercado
+                base: supermercado
+                reading: supermercado
+                item: es:word:supermercado
+          distractors:
+            - surface: vio
+              base: ver
+              reading: vio
+              item: es:word:ver
+            - surface: veo
+              base: ver
+              reading: veo
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: On Sunday we went for a walk. (use dar)
+          answer:
+            text: El domingo dimos un paseo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: domingo
+                base: domingo
+                reading: domingo
+                item: es:word:domingo
+              - surface: dimos
+                base: dar
+                reading: dimos
+                item: es:word:dar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: paseo
+                base: paseo
+                reading: paseo
+                item: es:word:paseo
+          distractors:
+            - surface: damos
+              base: dar
+              reading: damos
+              item: es:word:dar
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Who gave you these avocados? (to a friend)
+          answer:
+            text: ¿Quién te dio estos aguacates?
+            tiles:
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: estos
+                base: este
+                reading: estos
+                item: es:word:este
+              - surface: aguacates
+                base: aguacate
+                reading: aguacates
+                item: es:word:aguacate
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I saw Carlos an hour ago.
+          answer:
+            text: Vi a Carlos hace una hora.
+            tiles:
+              - surface: vi
+                base: ver
+                reading: vi
+                item: es:word:ver
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: Carlos
+                base: Carlos
+                reading: Carlos
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:market:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cesta
+      - es:word:caja
+      - es:word:panadería
+      - es:word:carnicería
+      - es:word:gastar
+      - es:word:gasto
+      - es:word:coco
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: quizás
+              match: maybe
+              item: es:word:quizás
+            - term: acordar
+              match: to agree
+              item: es:word:acordar
+            - term: despedir
+              match: to see off
+              item: es:word:despedir
+            - term: decidir
+              match: to decide
+              item: es:word:decidir
+            - term: mantener
+              match: to keep
+              item: es:word:mantener
+  - key: es-en:a2:market:lo-compre
+    type: grammar
+    title: 'Lo compré, las comí: it and them in the past'
+    status: published
+    items:
+      - es:grammar:lo-compre
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I ate them. (the grapes)”?
+          options:
+            - text: Los comí.
+            - text: Comí las.
+            - text: La comí.
+            - text: Las comí.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I bought it yesterday. (the corn)”?
+          options:
+            - text: La compré ayer.
+            - text: Compré lo ayer.
+            - text: Lo compré ayer.
+            - text: Ayer compré él.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Did you see them? (Ana and Luis, to a friend)”?
+          options:
+            - text: ¿Las viste?
+            - text: ¿Los viste?
+            - text: ¿Viste los?
+            - text: ¿Ellos viste?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We did not find it. (the basket)”?
+          options:
+            - text: No la encontramos.
+            - text: No lo encontramos.
+            - text: La no encontramos.
+            - text: No encontramos la.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Las cebollas? Las compré esta mañana.” mean?
+          options:
+            - text: The onions? I bought them this morning.
+            - text: The onions? I am going to buy them in the morning.
+            - text: The onions? She bought them this morning.
+            - text: The onions? I did not buy them this morning.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Perdí mi cesta, pero Elena la encontró.” mean?
+          options:
+            - text: Elena lost her basket, but I found it.
+            - text: I lost my basket, and Elena did not find it.
+            - text: I lost my basket, but Elena found it.
+            - text: I found the basket that Elena lost.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Me llamaron de la panadería.” mean?
+          options:
+            - text: I called the bakery.
+            - text: They called the bakery for me.
+            - text: I called them from the bakery.
+            - text: They called me from the bakery.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Compraste el pan?” Which answer is right?
+          options:
+            - text: Sí, la compré.
+            - text: Sí, compré lo.
+            - text: Sí, lo compré.
+            - text: Sí, lo compró.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Quién comió los plátanos?” “Carlos ___ comió.” Which word is missing?
+          options:
+            - text: los
+            - text: las
+            - text: lo
+            - text: les
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿La lechuga? Diego no lavó.” Where does “la” go?
+          options:
+            - text: before “no”
+            - text: after “lavó”
+            - text: before “Diego”
+            - text: before “lavó”
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The apples are good. I bought them at the market.
+          before: 'Las manzanas están buenas. '
+          after: ' compré en el mercado.'
+          accept:
+            - text: Las
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I looked for beans, but I did not see them.
+          before: 'Busqué frijoles, pero no '
+          after: ' vi.'
+          accept:
+            - text: los
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Elena made the soup and tasted it.
+          before: 'Elena preparó la sopa y '
+          after: ' probó.'
+          accept:
+            - text: la
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Where is Luis? I saw him at the bakery.
+          before: '¿Dónde está Luis? '
+          after: ' vi en la panadería.'
+          accept:
+            - text: Lo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Did Marta call you? (to a friend)
+          before: ¿
+          after: ' llamó Marta?'
+          accept:
+            - text: Te
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The carrots? My mother cooked them.
+          before: '¿Las zanahorias? Mi madre '
+          after: ' cocinó.'
+          accept:
+            - text: las
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We bought it last year. (the house)
+          answer:
+            text: La compramos el año pasado.
+            tiles:
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: compramos
+                base: comprar
+                reading: compramos
+                item: es:word:comprar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+              - surface: pasado
+                base: pasado
+                reading: pasado
+                item: es:word:pasado
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: ella
+              base: ella
+              reading: ella
+              item: es:word:ella
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I bought a coconut, but I did not open it.
+          answer:
+            text: Compré un coco, pero no lo abrí.
+            tiles:
+              - surface: compré
+                base: comprar
+                reading: compré
+                item: es:word:comprar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: coco
+                base: coco
+                reading: coco
+                item: es:word:coco
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: abrí
+                base: abrir
+                reading: abrí
+                item: es:word:abrir
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: él
+              base: él
+              reading: él
+              item: es:word:él
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My children ate them. (the bananas)
+          answer:
+            text: Mis hijos los comieron.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: los
+                base: lo
+                reading: los
+                item: es:word:lo
+              - surface: comieron
+                base: comer
+                reading: comieron
+                item: es:word:comer
+          distractors:
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+            - surface: comió
+              base: comer
+              reading: comió
+              item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Nobody invited us.
+          answer:
+            text: Nadie nos invitó.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: invitó
+                base: invitar
+                reading: invitó
+                item: es:word:invitar
+          distractors:
+            - surface: invitamos
+              base: invitar
+              reading: invitamos
+              item: es:word:invitar
+            - surface: nosotros
+              base: nosotros
+              reading: nosotros
+              item: es:word:nosotros
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I looked for you at the butcher shop. (to a friend)
+          answer:
+            text: Te busqué en la carnicería.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: busqué
+                base: buscar
+                reading: busqué
+                item: es:word:buscar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: carnicería
+                base: carnicería
+                reading: carnicería
+                item: es:word:carnicería
+          distractors:
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+            - surface: busco
+              base: buscar
+              reading: busco
+              item: es:word:buscar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The seller did not see me.
+          answer:
+            text: El vendedor no me vio.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vendedor
+                base: vendedor
+                reading: vendedor
+                item: es:word:vendedor
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: vio
+                base: ver
+                reading: vio
+                item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I lost it at the market. (the money)
+          answer:
+            text: Lo perdí en el mercado.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: perdí
+                base: perder
+                reading: perdí
+                item: es:word:perder
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mercado
+                base: mercado
+                reading: mercado
+                item: es:word:mercado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Did you wash them well? (the grapes, to a friend)
+          answer:
+            text: ¿Las lavaste bien?
+            tiles:
+              - surface: las
+                base: lo
+                reading: las
+                item: es:word:lo
+              - surface: lavaste
+                base: lavar
+                reading: lavaste
+                item: es:word:lavar
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:a2:market:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:market:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We spent a lot of money at the market.”?
+          options:
+            - text: Ganamos mucho dinero en el mercado.
+            - text: Gastamos mucho dinero en el mercado.
+            - text: Gastaron mucho dinero en el mercado.
+            - text: Gastamos muy dinero en el mercado.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Los frijoles y el maíz son la base de muchos platos.” mean?
+          options:
+            - text: There are beans and corn on many plates today.
+            - text: Beans and corn are the base of many dishes.
+            - text: Beans and corn are cheap in many places.
+            - text: Many dishes have no beans or corn.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do you buy meat?
+          options:
+            - text: en la panadería
+            - text: en la caja
+            - text: en la carnicería
+            - text: en la cesta
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is a fruit?
+          options:
+            - text: la lechuga
+            - text: la piña
+            - text: la cebolla
+            - text: la zanahoria
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “¿Viste a mis padres?” Which answer is right?
+          options:
+            - text: Sí, los vi.
+            - text: Sí, las vi.
+            - text: Sí, los di.
+            - text: Sí, lo vi.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Yesterday I saw your brother. (to a friend)
+          before: 'Ayer '
+          after: ' a tu hermano.'
+          accept:
+            - text: vi
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I bought a box of lemons.
+          before: 'Compré una '
+          after: ' de limones.'
+          accept:
+            - text: caja
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They gave us a very good papaya.
+          before: 'Nos '
+          after: ' una papaya muy buena.'
+          accept:
+            - text: dieron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This month we have a lot of expenses.
+          answer:
+            text: Este mes tenemos muchos gastos.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: mes
+                base: mes
+                reading: mes
+                item: es:word:mes
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: muchos
+                base: mucho
+                reading: muchos
+                item: es:word:mucho
+              - surface: gastos
+                base: gasto
+                reading: gastos
+                item: es:word:gasto
+          distractors:
+            - surface: gastamos
+              base: gastar
+              reading: gastamos
+              item: es:word:gastar
+            - surface: mucho
+              base: mucho
+              reading: mucho
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandmother gave me a basket of fruit.
+          answer:
+            text: Mi abuela me dio una cesta de frutas.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cesta
+                base: cesta
+                reading: cesta
+                item: es:word:cesta
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: frutas
+                base: fruta
+                reading: frutas
+                item: es:word:fruta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuaderno
+              match: notebook
+              item: es:word:cuaderno
+            - term: lápiz
+              match: pencil
+              item: es:word:lápiz
+            - term: bolígrafo
+              match: pen
+              item: es:word:bolígrafo
+            - term: pizarra
+              match: blackboard
+              item: es:word:pizarra
+            - term: diccionario
+              match: dictionary
+              item: es:word:diccionario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: copiar
+              match: to copy
+              item: es:word:copiar
+            - term: aceptar
+              match: to accept
+              item: es:word:aceptar
+            - term: gramática
+              match: grammar
+              item: es:word:gramática
+            - term: adjetivo
+              match: adjective
+              item: es:word:adjetivo
+            - term: pronombre
+              match: pronoun
+              item: es:word:pronombre
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: femenino
+              match: feminine
+              item: es:word:femenino
+            - term: acento
+              match: accent
+              item: es:word:acento
+            - term: pronunciar
+              match: to pronounce
+              item: es:word:pronunciar
+            - term: práctica
+              match: practice
+              item: es:word:práctica
+            - term: teoría
+              match: theory
+              item: es:word:teoría
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prueba
+              match: test
+              item: es:word:prueba
+            - term: aprobar
+              match: to pass
+              item: es:word:aprobar
+            - term: repetir
+              match: to repeat
+              item: es:word:repetir
+            - term: principiante
+              match: beginner
+              item: es:word:principiante
+            - term: matrícula
+              match: registration
+              item: es:word:matrícula
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: beca
+              match: scholarship
+              item: es:word:beca
+            - term: facultad
+              match: faculty
+              item: es:word:facultad
+            - term: excepto
+              match: except
+              item: es:word:excepto
+            - term: equipaje
+              match: luggage
+              item: es:word:equipaje
+            - term: mapa
+              match: map
+              item: es:word:mapa

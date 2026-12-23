@@ -1,0 +1,1413 @@
+# A2 unit 72. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:restaurant-visit
+section: es-en:a2-1
+title: Dinner out
+status: published
+lessons:
+  - key: es-en:a2:restaurant-visit:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:postre
+      - es:word:pastel
+      - es:word:galleta
+      - es:word:mermelada
+      - es:word:miel
+      - es:word:mantequilla
+      - es:word:merengue
+      - es:word:grasa
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuaderno
+              match: notebook
+              item: es:word:cuaderno
+            - term: lápiz
+              match: pencil
+              item: es:word:lápiz
+            - term: bolígrafo
+              match: pen
+              item: es:word:bolígrafo
+            - term: pizarra
+              match: blackboard
+              item: es:word:pizarra
+            - term: diccionario
+              match: dictionary
+              item: es:word:diccionario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prueba
+              match: test
+              item: es:word:prueba
+            - term: aprobar
+              match: to pass
+              item: es:word:aprobar
+            - term: repetir
+              match: to repeat
+              item: es:word:repetir
+            - term: principiante
+              match: beginner
+              item: es:word:principiante
+            - term: matrícula
+              match: registration
+              item: es:word:matrícula
+  - key: es-en:a2:restaurant-visit:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:aperitivo
+      - es:word:aceituna
+      - es:word:gamba
+      - es:word:calamar
+      - es:word:trucha
+      - es:word:sardina
+      - es:word:paella
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: copiar
+              match: to copy
+              item: es:word:copiar
+            - term: aceptar
+              match: to accept
+              item: es:word:aceptar
+            - term: gramática
+              match: grammar
+              item: es:word:gramática
+            - term: adjetivo
+              match: adjective
+              item: es:word:adjetivo
+            - term: pronombre
+              match: pronoun
+              item: es:word:pronombre
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: beca
+              match: scholarship
+              item: es:word:beca
+            - term: facultad
+              match: faculty
+              item: es:word:facultad
+            - term: cuaderno
+              match: notebook
+              item: es:word:cuaderno
+            - term: lápiz
+              match: pencil
+              item: es:word:lápiz
+            - term: bolígrafo
+              match: pen
+              item: es:word:bolígrafo
+  - key: es-en:a2:restaurant-visit:double-object-se
+    type: grammar
+    title: 'Se lo doy: two pronouns together'
+    status: published
+    items:
+      - es:grammar:double-object-se
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I gave it to him. (the dessert)”?
+          options:
+            - text: Le lo di.
+            - text: Lo le di.
+            - text: Se la di.
+            - text: Se lo di.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The waiter brought them to us. (the cakes)”?
+          options:
+            - text: El mesero nos les trajo.
+            - text: El mesero los nos trajo.
+            - text: El mesero me los trajo.
+            - text: El mesero nos los trajo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to send it to her. (the photo)”?
+          options:
+            - text: Le la voy a enviar.
+            - text: Se lo voy a enviar.
+            - text: La se voy a enviar.
+            - text: Se la voy a enviar.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Did you give it to them? (the money, to a
+            friend)”?
+          options:
+            - text: ¿Les lo diste?
+            - text: ¿Lo les diste?
+            - text: ¿Se la diste?
+            - text: ¿Se lo diste?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ana me lo dijo ayer.” mean?
+          options:
+            - text: I told Ana yesterday.
+            - text: Ana told him yesterday.
+            - text: Ana told me about yesterday.
+            - text: Ana told me yesterday.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿La receta? Se la pedí a mi abuela.” mean?
+          options:
+            - text: The recipe? My grandmother asked me for it.
+            - text: The recipe? I gave it to my grandmother.
+            - text: The recipe? My grandmother gave it to me.
+            - text: The recipe? I asked my grandmother for it.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Los zapatos? Me los compró mi madre.” mean?
+          options:
+            - text: The shoes? I bought them for my mother.
+            - text: The shoes? My mother sold them to me.
+            - text: The shoes? My mother bought them for me.
+            - text: The shoes? My mother bought them for them.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Le diste el pastel a Diego?” Which answer is right?
+          options:
+            - text: Sí, le lo di.
+            - text: Sí, lo se di.
+            - text: Sí, se lo di.
+            - text: Sí, se lo dio.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Les llevé las galletas.” How do you say it without “las galletas”?
+          options:
+            - text: Les las llevé.
+            - text: Se las llevé.
+            - text: Se los llevé.
+            - text: Las les llevé.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Se lo doy a Marta.” What does “se” mean here?
+          options:
+            - text: herself
+            - text: to her
+            - text: it
+            - text: to me
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I gave it to my sister. (the cake)
+          before: ''
+          after: ' lo di a mi hermana.'
+          accept:
+            - text: Se
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They sold it to me. (the car)
+          before: ''
+          after: ' lo vendieron.'
+          accept:
+            - text: Me
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The honey? I bought it for my father.
+          before: '¿La miel? Se '
+          after: ' compré a mi padre.'
+          accept:
+            - text: la
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you want the recipe, I can give it to you. (to a friend)
+          before: 'Si quieres la receta, te '
+          after: ' puedo dar.'
+          accept:
+            - text: la
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Luis wants the olives. I am going to bring them to him.
+          before: 'Luis quiere las aceitunas. '
+          after: ' las voy a traer.'
+          accept:
+            - text: Se
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Who gave it to you? (the book, to a friend)
+          before: '¿Quién '
+          after: ' lo dio?'
+          accept:
+            - text: te
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The butter? The waitress brought it to us.
+          before: '¿La mantequilla? La mesera '
+          after: ' la trajo.'
+          accept:
+            - text: nos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I gave it to her yesterday. (the letter)
+          answer:
+            text: Se la di ayer.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: di
+                base: dar
+                reading: di
+                item: es:word:dar
+              - surface: ayer
+                base: ayer
+                reading: ayer
+                item: es:word:ayer
+          distractors:
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My uncle told it to me. (the story)
+          answer:
+            text: Mi tío me la contó.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: tío
+                base: tío
+                reading: tío
+                item: es:word:tío
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: contó
+                base: contar
+                reading: contó
+                item: es:word:contar
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Elena did not sell it to him. (the motorcycle)
+          answer:
+            text: Elena no se la vendió.
+            tiles:
+              - surface: Elena
+                base: Elena
+                reading: Elena
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: vendió
+                base: vender
+                reading: vendió
+                item: es:word:vender
+          distractors:
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I want to give them to you. (the flowers, to a friend)
+          answer:
+            text: Te las quiero dar.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: las
+                base: lo
+                reading: las
+                item: es:word:lo
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: dar
+                base: dar
+                reading: dar
+                item: es:word:dar
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am going to explain it to them. (the problem)
+          answer:
+            text: Se lo voy a explicar.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: explicar
+                base: explicar
+                reading: explicar
+                item: es:word:explicar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The owner showed it to us. (the kitchen)
+          answer:
+            text: El dueño nos la mostró.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dueño
+                base: dueño
+                reading: dueño
+                item: es:word:dueño
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: mostró
+                base: mostrar
+                reading: mostró
+                item: es:word:mostrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Did you send it to Sofía? (the message, to a friend)
+          answer:
+            text: ¿Se lo enviaste a Sofía?
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: enviaste
+                base: enviar
+                reading: enviaste
+                item: es:word:enviar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: Sofía
+                base: Sofía
+                reading: Sofía
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:restaurant-visit:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cuchara
+      - es:word:cuchillo
+      - es:word:tenedor
+      - es:word:tostada
+      - es:word:asar
+      - es:word:picante
+      - es:word:crudo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: femenino
+              match: feminine
+              item: es:word:femenino
+            - term: acento
+              match: accent
+              item: es:word:acento
+            - term: pronunciar
+              match: to pronounce
+              item: es:word:pronunciar
+            - term: práctica
+              match: practice
+              item: es:word:práctica
+            - term: teoría
+              match: theory
+              item: es:word:teoría
+  - key: es-en:a2:restaurant-visit:primero-luego
+    type: grammar
+    title: 'Primero, luego, al final: telling things in order'
+    status: published
+    items:
+      - es:grammar:primero-luego
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “First we ordered the appetizer.”?
+          options:
+            - text: Primero pedimos el aperitivo.
+            - text: Primer pedimos el aperitivo.
+            - text: El primero pedimos el aperitivo.
+            - text: Primero pidimos el aperitivo.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “In the end, we did not go to the restaurant.”?
+          options:
+            - text: En el final no fuimos al restaurante.
+            - text: Al final no fuimos al restaurante.
+            - text: A final no fuimos al restaurante.
+            - text: Al final no vamos al restaurante.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Then we ate dessert.”?
+          options:
+            - text: Antes comimos el postre.
+            - text: Luego de comimos el postre.
+            - text: Lejos comimos el postre.
+            - text: Luego comimos el postre.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “After dinner, we danced.”?
+          options:
+            - text: Después la cena, bailamos.
+            - text: Después de la cena, bailamos.
+            - text: Después que la cena, bailamos.
+            - text: Antes de la cena, bailamos.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Primero compré el pan y después preparé las tostadas.” mean?
+          options:
+            - text: First I bought the bread, and then I made the toast.
+            - text: First I made the toast, and then I bought bread.
+            - text: First she bought the bread, and then she made the toast.
+            - text: I bought bread because I like toast.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Al final pagó mi hermana.” mean?
+          options:
+            - text: My sister was the first to pay.
+            - text: In the end, I paid for my sister.
+            - text: My sister did not pay in the end.
+            - text: In the end, my sister paid.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Llovió mucho; entonces nos quedamos en casa.” mean?
+          options:
+            - text: We stayed home until it rained.
+            - text: It did not rain, but we stayed home.
+            - text: It rained a lot, so we stayed home.
+            - text: It rained a lot when we left home.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word comes before the first step of a story?
+          options:
+            - text: luego
+            - text: finalmente
+            - text: primero
+            - text: entonces
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Primero cenamos, ___ fuimos al cine y al final tomamos un taxi.” Which
+            word is missing?
+          options:
+            - text: antes
+            - text: nunca
+            - text: primer
+            - text: luego
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Asé la carne. ___ la puse en los platos.” Which word is missing?
+          options:
+            - text: Después
+            - text: Primer
+            - text: Final
+            - text: Último
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: First I washed the tomatoes.
+          before: ''
+          after: ' lavé los tomates.'
+          accept:
+            - text: Primero
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In the end, Ana ordered the trout.
+          before: 'Al '
+          after: ' Ana pidió la trucha.'
+          accept:
+            - text: final
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: First we had dinner, and then we went dancing.
+          before: 'Primero cenamos y '
+          after: ' fuimos a bailar.'
+          accept:
+            - text: luego
+            - text: después
+            - text: entonces
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: After eating, we washed the dishes.
+          before: ''
+          after: ' de comer, lavamos los platos.'
+          accept:
+            - text: Después
+            - text: Luego
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: First the waiter brought the toast.
+          before: 'Primero el mesero '
+          after: ' las tostadas.'
+          accept:
+            - text: trajo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Then he asked for a fork. (use pedir)
+          before: 'Luego '
+          after: ' un tenedor.'
+          accept:
+            - text: pidió
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: First I put on the butter and then the jam.
+          answer:
+            text: Primero puse la mantequilla y luego la mermelada.
+            tiles:
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: puse
+                base: poner
+                reading: puse
+                item: es:word:poner
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mantequilla
+                base: mantequilla
+                reading: mantequilla
+                item: es:word:mantequilla
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: luego
+                base: luego
+                reading: luego
+                item: es:word:luego
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mermelada
+                base: mermelada
+                reading: mermelada
+                item: es:word:mermelada
+          distractors:
+            - surface: primer
+              base: primero
+              reading: primer
+              item: es:word:primero
+            - surface: pongo
+              base: poner
+              reading: pongo
+              item: es:word:poner
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In the end, nobody ate the squid.
+          answer:
+            text: Al final nadie comió el calamar.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: comió
+                base: comer
+                reading: comió
+                item: es:word:comer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: calamar
+                base: calamar
+                reading: calamar
+                item: es:word:calamar
+          distractors:
+            - surface: último
+              base: último
+              reading: último
+              item: es:word:último
+            - surface: come
+              base: comer
+              reading: come
+              item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: After dessert, we ordered coffee.
+          answer:
+            text: Después del postre pedimos café.
+            tiles:
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: postre
+                base: postre
+                reading: postre
+                item: es:word:postre
+              - surface: pedimos
+                base: pedir
+                reading: pedimos
+                item: es:word:pedir
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: antes
+              base: antes
+              reading: antes
+              item: es:word:antes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: First she read the menu, and then she called the waiter.
+          answer:
+            text: Primero leyó el menú y luego llamó al mesero.
+            tiles:
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: leyó
+                base: leer
+                reading: leyó
+                item: es:word:leer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: menú
+                base: menú
+                reading: menú
+                item: es:word:menú
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: luego
+                base: luego
+                reading: luego
+                item: es:word:luego
+              - surface: llamó
+                base: llamar
+                reading: llamó
+                item: es:word:llamar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: mesero
+                base: mesero
+                reading: mesero
+                item: es:word:mesero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We arrived late, and in the end we did not eat.
+          answer:
+            text: Llegamos tarde y al final no comimos.
+            tiles:
+              - surface: llegamos
+                base: llegar
+                reading: llegamos
+                item: es:word:llegar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: comimos
+                base: comer
+                reading: comimos
+                item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Then my parents ordered paella.
+          answer:
+            text: Luego mis padres pidieron paella.
+            tiles:
+              - surface: luego
+                base: luego
+                reading: luego
+                item: es:word:luego
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: pidieron
+                base: pedir
+                reading: pidieron
+                item: es:word:pedir
+              - surface: paella
+                base: paella
+                reading: paella
+                item: es:word:paella
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: First I ate olives, and in the end I did not want to have dinner.
+          answer:
+            text: Primero comí aceitunas y al final no quise cenar.
+            tiles:
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: comí
+                base: comer
+                reading: comí
+                item: es:word:comer
+              - surface: aceitunas
+                base: aceituna
+                reading: aceitunas
+                item: es:word:aceituna
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quise
+                base: querer
+                reading: quise
+                item: es:word:querer
+              - surface: cenar
+                base: cenar
+                reading: cenar
+                item: es:word:cenar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: es-en:a2:restaurant-visit:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:restaurant-visit:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This meat is raw.”?
+          options:
+            - text: Esta carne está crudo.
+            - text: Esta carne está picante.
+            - text: Esta carne tiene crudo.
+            - text: Esta carne está cruda.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El pescado tiene menos grasa que el jamón.” mean?
+          options:
+            - text: Fish has more fat than ham.
+            - text: Fish costs less than ham.
+            - text: Ham has less fat than fish.
+            - text: Fish has less fat than ham.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you use to eat soup?
+          options:
+            - text: el cuchillo
+            - text: el tenedor
+            - text: la cuchara
+            - text: la tostada
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “¿Le diste la mermelada a Ana?” Which answer is right?
+          options:
+            - text: Sí, le la di.
+            - text: Sí, se lo di.
+            - text: Sí, se la di.
+            - text: Sí, la se di.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This sauce is very spicy.
+          before: 'Esta salsa es muy '
+          after: .
+          accept:
+            - text: picante
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I bought it for my son. (the cake)
+          before: ''
+          after: ' lo compré a mi hijo.'
+          accept:
+            - text: Se
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In the end, I ordered a dessert. (use pedir)
+          before: 'Al final '
+          after: ' un postre.'
+          accept:
+            - text: pedí
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My father roasted the fish with lemon.
+          answer:
+            text: Mi padre asó el pescado con limón.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: asó
+                base: asar
+                reading: asó
+                item: es:word:asar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pescado
+                base: pescado
+                reading: pescado
+                item: es:word:pescado
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: limón
+                base: limón
+                reading: limón
+                item: es:word:limón
+          distractors:
+            - surface: asé
+              base: asar
+              reading: asé
+              item: es:word:asar
+            - surface: pez
+              base: pez
+              reading: pez
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: First we ate cookies, and then we drank milk.
+          answer:
+            text: Primero comimos galletas y luego tomamos leche.
+            tiles:
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: comimos
+                base: comer
+                reading: comimos
+                item: es:word:comer
+              - surface: galletas
+                base: galleta
+                reading: galletas
+                item: es:word:galleta
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: luego
+                base: luego
+                reading: luego
+                item: es:word:luego
+              - surface: tomamos
+                base: tomar
+                reading: tomamos
+                item: es:word:tomar
+              - surface: leche
+                base: leche
+                reading: leche
+                item: es:word:leche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cóctel
+              match: cocktail
+              item: es:word:cóctel
+            - term: taberna
+              match: tavern
+              item: es:word:taberna
+            - term: bolero
+              match: bolero
+              item: es:word:bolero
+            - term: tango
+              match: tango
+              item: es:word:tango
+            - term: danza
+              match: dance
+              item: es:word:danza
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: orquesta
+              match: orchestra
+              item: es:word:orquesta
+            - term: coro
+              match: choir
+              item: es:word:coro
+            - term: club
+              match: club
+              item: es:word:club
+            - term: champán
+              match: champagne
+              item: es:word:champán
+            - term: banda
+              match: band
+              item: es:word:banda
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cantautor
+              match: singer-songwriter
+              item: es:word:cantautor
+            - term: guitarrista
+              match: guitarist
+              item: es:word:guitarrista
+            - term: micrófono
+              match: microphone
+              item: es:word:micrófono
+            - term: tambor
+              match: drum
+              item: es:word:tambor
+            - term: sonar
+              match: to sound
+              item: es:word:sonar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reggae
+              match: reggae
+              item: es:word:reggae
+            - term: ron
+              match: rum
+              item: es:word:ron
+            - term: soda
+              match: soda
+              item: es:word:soda
+            - term: finalmente
+              match: finally
+              item: es:word:finalmente
+            - term: servilleta
+              match: napkin
+              item: es:word:servilleta
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: propina
+              match: tip
+              item: es:word:propina
+            - term: dueño
+              match: owner
+              item: es:word:dueño
+            - term: divino
+              match: divine
+              item: es:word:divino
+            - term: apetecer
+              match: to feel like
+              item: es:word:apetecer
+            - term: fila
+              match: line
+              item: es:word:fila
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: máximo
+              match: maximum
+              item: es:word:máximo
+            - term: mínimo
+              match: minimum
+              item: es:word:mínimo
+            - term: prensa
+              match: press
+              item: es:word:prensa
+            - term: periodismo
+              match: journalism
+              item: es:word:periodismo
+            - term: telediario
+              match: TV news
+              item: es:word:telediario
