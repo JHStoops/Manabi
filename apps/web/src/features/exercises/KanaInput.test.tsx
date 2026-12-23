@@ -1,6 +1,10 @@
+import { ThemeProvider } from '@emotion/react';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { spanish } from '@manabi/lang-es';
 import { japanese } from '@manabi/lang-ja';
 import type { LanguagePlugin } from '@manabi/core';
+import { sakuraLight } from '../../theme';
+import '../../i18n';
 import { KanaInput } from './KanaInput';
 
 const type = (input: HTMLElement, value: string) => fireEvent.change(input, { target: { value } });
@@ -85,6 +89,23 @@ describe('KanaInput (FR-142)', () => {
     type(input, 'ka');
     expect(input.value).toBe('ka');
     expect(onChange).toHaveBeenLastCalledWith('ka');
+  });
+
+  it('offers the letters a keyboard may lack, put where the caret is', () => {
+    const onChange = jest.fn();
+    render(
+      <ThemeProvider theme={sakuraLight}>
+        <KanaInput plugin={spanish} aria-label="answer" onChange={onChange} />
+      </ThemeProvider>,
+    );
+    const input = screen.getByLabelText('answer') as HTMLInputElement;
+    type(input, 'manana');
+    input.setSelectionRange(2, 3);
+    fireEvent.click(screen.getByRole('button', { name: 'ñ' }));
+    expect(input.value).toBe('mañana');
+    expect(input.selectionStart).toBe(3);
+    expect(document.activeElement).toBe(input);
+    expect(onChange).toHaveBeenLastCalledWith('mañana');
   });
 
   describe('caret', () => {

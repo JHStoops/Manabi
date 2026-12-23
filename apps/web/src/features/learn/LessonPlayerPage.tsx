@@ -492,7 +492,7 @@ function TeachingCard(props: {
       <dl>
         {reading && (
           <div>
-            <dt>{t('player.reading')}</dt>
+            <dt>{props.plugin.readingLabel ?? t('player.reading')}</dt>
             <dd lang={lang}>{reading}</dd>
           </div>
         )}
@@ -1393,7 +1393,7 @@ export default function LessonPlayerPage({
           <dl>
             {card.reading && (
               <div>
-                <dt>{t('player.reading')}</dt>
+                <dt>{plugin.readingLabel ?? t('player.reading')}</dt>
                 <dd lang={plugin.code}>{card.reading}</dd>
               </div>
             )}

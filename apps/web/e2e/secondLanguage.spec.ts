@@ -9,10 +9,10 @@ import {
   uniqueUsername,
 } from './helpers';
 
-// FR-242, FR-241 (#82): the stub Spanish course (packages/lang-es and fixtures/es-en) runs a
+// FR-242, FR-241 (#82): the small Spanish course (packages/lang-es and fixtures/es-en) runs a
 // lesson end to end with no app code of its own, and hides the Japanese-only features.
 
-test('stub second language lesson', async ({ page }, testInfo) => {
+test('second language lesson', async ({ page }, testInfo) => {
   await createLearner(page, uniqueUsername('secondlang', testInfo));
   await page.getByRole('button', { name: 'Enroll in Spanish for English speakers' }).click();
 
@@ -21,8 +21,13 @@ test('stub second language lesson', async ({ page }, testInfo) => {
   // The web registry's Spanish plugin draws each teaching card (FR-242), tagged with its code.
   for (const card of session.teachingCards) {
     await expect(
-      page.locator('[lang="es"]').getByText(String(card.item.data.word), { exact: true }).first(),
+      page
+        .locator('[lang="es"]')
+        .getByText((card.item.data as { written: string }).written)
+        .first(),
     ).toBeVisible();
+    // The plugin names the line that is a reading in Japanese.
+    await expect(page.getByText('Reading', { exact: true })).toHaveCount(0);
     await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
   for (const exercise of session.exercises) await answer(page, exercise);

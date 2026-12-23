@@ -65,7 +65,7 @@ describe('pack lint file checks', () => {
     expect(options.filter((o) => !keys.has(o.teachingItemKey!))).toEqual([]);
   }, 30_000); // the whole pack, which grows with each level
 
-  it("passes the stub Spanish pack: a word's audio text comes from its plugin (FR-240, FR-242)", async () => {
+  it("passes the small Spanish pack: a word's audio text comes from its plugin (FR-240, FR-242)", async () => {
     expect(await lintPack(join(__dirname, '../../../../web/e2e/fixtures/es-en'), null)).toEqual([]);
   });
 

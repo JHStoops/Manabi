@@ -41,7 +41,7 @@ Apps depend on packages; packages never depend on apps; language plugins depend 
 | `apps/api` | Fastify server: routes, services, database access, job handlers; also serves the built web app |
 | `packages/core` | Domain types, Zod schemas, exercise type definitions, SRS scheduler, XP and streak rules, the `LanguagePlugin` interface |
 | `packages/lang-ja` | Japanese plugin: kana and kanji handling, romaji conversion, answer normalization, exercise generators, item field schemas, the segmentation merge rules and grammar detection matcher over analyzer tokens (pure functions) |
-| `packages/lang-es` | Spanish plugin (Latin script, no character study). Until #524 a stub, used with the e2e `es-en` pack to prove a second language needs only its plugin, its registry entry and a pack (FR-242) |
+| `packages/lang-es` | Spanish plugin (#524): Latin script, no character study; Latin American Spanish, with the forms of Spain accepted. Exercises and lookups shared by languages written with spaces are in `packages/core/src/spacedLanguage.ts`. The small e2e `es-en` pack proves a second language needs only its plugin, its registry entry and a pack (FR-242) |
 | `packages/api-client` | Typed client generated from the OpenAPI document; used by web and, later, mobile |
 | `packages/importers` | Dataset parsers and import jobs (KANJIDIC2, JMdict, KanjiVG, Tatoeba, level lists); the committed copy of the level lists; a generic, Node-only analyzer adapter registry (kuromoji with its IPADIC dictionary loading) with no language rules, and the segmentation path that runs a plugin's declared analyzer and then the plugin's own rules |
 | `content/ja-en` | The Japanese course content pack: YAML and Markdown under version control |
@@ -65,6 +65,8 @@ Adding a language means writing one plugin package and one content pack; core, A
 | `normalizeAnswer(text, context)` | Canonical form for comparison (kana folding, width, case, punctuation) |
 | `checkAnswer(given, accept, testsKanji)` | Checks a typed answer against an exercise's accept list (only what checking needs, never the whole exercise); returns correct, near-miss with a hint, or wrong |
 | `convertInput(text, mode)` | Live input help (romaji to kana) |
+| `readingLabel` | What a teaching card calls its reading line, when it is not a reading (Spanish: Forms) |
+| `inputKeys` | Letters a keyboard may lack (Spanish: á, é, í, ó, ú, ü, ñ), offered as buttons under a typed answer in the language |
 | `tokenize({ text, tiles })` | Returns a sentence's or answer's tappable words and word-bank tiles: the tiles stored with it, unchanged; only as a last resort, when none are stored, a simple fallback (one tile per run of the same script, or spaces for languages that use them) whose base form and reading are just the surface, so it is never used for audio or furigana |
 | `analyzer` | Which Node-only morphological analyzer the plugin's segmentation needs, by adapter id (Japanese: `'kuromoji-ipadic'`), or null for languages split on spaces: the importers' generic whitespace adapter then supplies the tokens (part-of-speech tags empty, base form and reading null) |
 | `segment(tokens)` | Pure function from analyzer tokens (surface, part-of-speech tags, base form, reading) to tiles with surface, base form and reading (Japanese: merge rules R0 to R10 and the idiom split list), each a `SegmentedTile` whose `counted` flag says whether it counts toward the vocabulary level in the coverage check (particles, auxiliaries, numbers, counters and names do not); only the tile itself is stored |

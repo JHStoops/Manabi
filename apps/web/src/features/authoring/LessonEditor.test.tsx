@@ -306,7 +306,11 @@ describe('LessonEditorPage', () => {
       id: 5,
       key: 'es:word:agua',
       type: 'word',
-      data: { word: 'agua', meaning: 'water' },
+      data: {
+        written: 'agua',
+        gender: 'f',
+        senses: [{ partsOfSpeech: ['noun'], meanings: ['water'] }],
+      },
       overrides: {},
     } as unknown as Item;
     const api = {
@@ -321,7 +325,7 @@ describe('LessonEditorPage', () => {
     };
     page(api);
     const newItems = (await screen.findByRole('heading', { name: 'New items' })).parentElement!;
-    expect(within(newItems).getByText(`agua (${agua.key})`)).toBeTruthy();
+    expect(within(newItems).getByText(`el agua (${agua.key})`)).toBeTruthy();
   });
 
   // #270: refresher items, apart from the new items, sent to their own endpoint.

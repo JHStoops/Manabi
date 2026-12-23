@@ -133,22 +133,26 @@ describe('WordPage', () => {
     expect(screen.queryByRole('heading', { name: 'Kanji' })).toBeNull();
   });
 
-  // #368: a Spanish word has no reading or senses; the page reads it through its plugin.
+  // #368: the page reads a Spanish word through its plugin.
   it('shows a Spanish word with its meaning', async () => {
     mount(
       {
         ...detail([]),
         key: 'es:word:agua',
         levelCode: 'A1',
-        data: { word: 'agua', meaning: 'water' },
+        data: {
+          written: 'agua',
+          gender: 'f',
+          senses: [{ partsOfSpeech: ['noun'], meanings: ['water'] }],
+        },
         sentences: [],
       },
       spanish,
     );
-    await screen.findByRole('heading', { name: 'agua' });
+    await screen.findByRole('heading', { name: 'el agua' });
     screen.getByText('water');
     expect(screen.queryByRole('heading', { name: 'Kanji' })).toBeNull();
-    expect(document.querySelector('ol')).toBeNull(); // no Japanese sense list
+    expect(document.querySelector('ol')!.textContent).toBe('water (noun)');
   });
 
   it("shows a Japanese word's reading and each sense with its parts of speech", async () => {

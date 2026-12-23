@@ -37,8 +37,8 @@ The sections below cover the stack and the local development setup.
 apps/web/           React + Vite frontend
 apps/api/           Fastify API, worker, SQL migrations
 packages/core/      Shared types, Zod schemas, LanguagePlugin interface
-packages/lang-ja/   Japanese language plugin (stub)
-packages/lang-es/   Spanish language plugin (a stub until #524)
+packages/lang-ja/   Japanese language plugin
+packages/lang-es/   Spanish language plugin
 packages/api-client/ Typed fetch client generated from the OpenAPI document
 packages/importers/ Content importers (KANJIDIC2, JMdict, ...)
 content/ja-en/      Japanese-from-English content pack
