@@ -24,6 +24,12 @@ const INTENSIFIERS = words('muy tan demasiado bastante más');
 /** Short commands that are also another word: ven (they see), haz (a beam). */
 const COMMANDS = words('ven di haz ve pon sal ten');
 const ARTICLES = words('la lo los las');
+const ORDINALS = words('primera segunda tercera cuarta quinta sexta séptima octava décima');
+/** Common names that are also a word once the capital of a sentence's start is gone: marta, lucía. */
+const NAMES = words(
+  'Ana Carla Carlos Carmen Diego Elena Emilio Felipe Jaime Juana Julia Julio Laura Linda ' +
+    'Lucas Lucía Luis Marco Marcos Mario Marta Martín Miguel Olivia Pablo Paula Sara Simón Sofía',
+);
 
 const SMALL = words('preposition determiner conjunction');
 
@@ -83,6 +89,11 @@ function fit(reading: Reading, place: Place): number {
     // Gana mucho dinero, compra el pan: a noun is not followed by an article.
     if (finite && person === '3s' && after.pos[0] === 'determiner' && !hasVerb) score += 4;
   }
+  // Mi segunda casa: not the second of a minute, nor a quarter.
+  if (ORDINALS.has(surface) && can(after, ({ pos }) => pos[0] === 'noun'))
+    score += tag === 'adjective' ? 8 : 0;
+  // ¡Qué frío hace!: hardly ever “I fry”.
+  if (surface === 'frío' && finite) score -= 12;
   // Las cuatro y media.
   if (surface === 'media' && word === 'y') score += tag === 'adjective' ? 6 : 0;
   // ¿Cuánto cuesta la bicicleta?
@@ -160,7 +171,12 @@ function fit(reading: Reading, place: Place): number {
     const verb = !one && can(after, isFinite);
     const nominal = one || can(after, isNominal);
     // No la cocina, él la ayuda, me lo compra.
-    const object = CLITICS.has(word) || SUBJECTS.has(word) || word === 'no' || word === 'ya';
+    const object =
+      CLITICS.has(word) ||
+      SUBJECTS.has(word) ||
+      word === 'no' ||
+      word === 'ya' ||
+      (!hasVerb && /^(?:nunca|siempre|también|tampoco|dónde|cuándo|cómo)$/.test(word));
     if (tag === 'pronoun' && verb) score += !nominal ? 3 : object ? 6 : 0;
     // Lo bueno, but never lo and a noun: lo compra.
     const article = surface === 'lo' ? can(after, (r) => r.pos[0] === 'adjective') : nominal;
@@ -169,8 +185,29 @@ function fit(reading: Reading, place: Place): number {
   return score;
 }
 
+const startsSentence = (before: AnalyzerToken | undefined) =>
+  !before || /^[.!?¿¡…:"«“—-]/.test(before.surface);
+
+/** Marta trabaja, Lucía y Ana; but Julio es un mes. */
+const isGivenName = (
+  { surface }: AnalyzerToken,
+  before: AnalyzerToken | undefined,
+  after: AnalyzerToken | undefined,
+) =>
+  NAMES.has(surface) &&
+  startsSentence(before) &&
+  isWord(after) &&
+  !(surface === 'Julio' && ['es', 'tiene'].includes(lower(after)));
+const asName = (token: AnalyzerToken): AnalyzerToken => ({
+  ...token,
+  baseForm: null,
+  pos: ['noun', 'proper'],
+  others: undefined,
+});
+
 /** The tokens with the reading that fits each one's place first, and the rest in `others`. */
-export function disambiguate(tokens: readonly AnalyzerToken[]): AnalyzerToken[] {
+export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
+  const tokens = read.map((t, i) => (isGivenName(t, read[i - 1], read[i + 1]) ? asName(t) : t));
   const chosen: AnalyzerToken[] = [];
   const exclaimed = tokens.some((t) => /[¡!]/.test(t.surface));
   const past = tokens.some((t) => PAST.has(lower(t)));
@@ -219,10 +256,15 @@ const LEARNED_AS: Readonly<Record<string, string>> = {
   'lentes noun': 'lentes',
   'computadoras adjective': 'computadora',
   'ocupada adjective': 'ocupado',
+  'matemáticas noun': 'matemática',
 };
 
-const startsSentence = (before: AnalyzerToken | undefined) =>
-  !before || /^[.!?¿¡…:"«“—-]/.test(before.surface);
+/** Larguísimo is largo, cansadísimas is cansado: the lexicon lacks most of these forms. */
+const plainOf = (base: string) =>
+  base
+    .replace(/guísim[oa]s?$/, 'go')
+    .replace(/quísim[oa]s?$/, 'co')
+    .replace(/([ai])dísim[oa]s?$/, '$1do');
 
 /**
  * FR-238: one tile per word. FR-235: names (a capital inside the sentence, or a word the lexicon
@@ -237,8 +279,9 @@ export function segment(tokens: readonly AnalyzerToken[]): SegmentedTile[] {
     const name = capital && (proper || !startsSentence(all[i - 1]));
     const digits = pos[0] === 'number' && /^\d/.test(surface);
     // A name keeps its own spelling: Rosa is not the color.
-    const base =
-      name || baseForm === null ? surface : (LEARNED_AS[`${lower(token)} ${pos[0]}`] ?? baseForm);
+    const base = name
+      ? surface
+      : (LEARNED_AS[`${lower(token)} ${pos[0]}`] ?? plainOf(baseForm ?? surface));
     return [{ surface, base, reading: surface, counted: !name && !digits }];
   });
 }
