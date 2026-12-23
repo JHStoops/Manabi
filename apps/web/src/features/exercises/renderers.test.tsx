@@ -23,6 +23,25 @@ import './renderers';
 // FR-042 (EX-01 to EX-06), FR-043 (EX-09, EX-10) and IF-03: the registered renderers report answers the shared grader
 // accepts, by tap and by keyboard, with tap targets of at least 44 px.
 
+// The renderers load on first use, and Jest compiles them then. On a busy machine that took longer
+// than the second a query waits, so the first test failed. Load them before any test is timed.
+beforeAll(
+  () =>
+    Promise.all([
+      import('./ChoiceRenderer'),
+      import('./ConjugateRenderer'),
+      import('./DictationRenderer'),
+      import('./FillBlankRenderer'),
+      import('./ListenChooseRenderer'),
+      import('./MatchPairsRenderer'),
+      import('./ReadingInContextRenderer'),
+      import('./ReorderRenderer'),
+      import('./TypedAnswerRenderer'),
+      import('./WordBankRenderer'),
+    ]),
+  60_000,
+);
+
 beforeEach(() => {
   window.matchMedia = (() => ({
     matches: false,
@@ -55,9 +74,12 @@ const choice: Exercise = {
 };
 
 describe('EX-01 choice renderer', () => {
+  // Also when a test fails, so that it cannot fail the next one.
+  afterEach(() => jest.restoreAllMocks());
+
   // WCAG 2.1.4: a single-key shortcut can be turned off.
   it('ignores the number keys when the learner has turned them off', async () => {
-    const settings = jest
+    jest
       .spyOn(session, 'useSettings')
       .mockReturnValue(learnerSettingsSchema.parse({ answerShortcuts: false }));
     const { onAnswer } = renderExercise(choice);
@@ -65,7 +87,6 @@ describe('EX-01 choice renderer', () => {
     expect(gold.hasAttribute('aria-keyshortcuts')).toBe(false);
     fireEvent.keyDown(window, { key: '4' });
     expect(onAnswer).not.toHaveBeenCalled();
-    settings.mockRestore();
   });
 
   it('selects an option by click', async () => {
