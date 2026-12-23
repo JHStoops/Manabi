@@ -34,10 +34,9 @@ export interface Plan {
 
 /** Changes to these can affect any check. */
 const SHARED =
-  /^(package(-lock)?\.json|tsconfig[^/]*\.json|jest\.config\.base\.js|eslint\.config\.mjs|\.nvmrc|\.prettier[^/]*|\.github\/workflows\/.*|scripts\/.*|(apps|packages)\/[^/]+\/(package|tsconfig)\.json|(apps|packages)\/[^/]+\/jest\..*)$/;
+  /^(package(-lock)?\.json|tsconfig[^/]*\.json|jest\.config\.base\.js|eslint\.config\.mjs|\.nvmrc|\.editorconfig|\.prettier[^/]*|\.github\/workflows\/.*|scripts\/.*|(apps|packages)\/[^/]+\/(package|tsconfig)\.json|(apps|packages)\/[^/]+\/jest\..*)$/;
 /** Nothing in these is run or read by a check but the format check. */
-const DOCS =
-  /^(docs|deploy|spikes|\.githooks|\.claude)\/|^content\/[^/]+\/(plan\/.*|AUTHORING\.md)$/;
+const DOCS = /^(docs|deploy|\.githooks|\.claude)\/|^content\/[^/]+\/(plan\/.*|AUTHORING\.md)$/;
 const CODE = /\.(ts|tsx|mts)$/;
 const TEST = /\.test\.tsx?$/;
 const WORKSPACE = /^((?:apps|packages)\/[^/]+)\//;
@@ -46,6 +45,14 @@ const WORKSPACE = /^((?:apps|packages)\/[^/]+)\//;
  * A language reached only through them affects the tests that name it (see `namesLanguage`).
  */
 const REGISTRIES = ['apps/api/src/plugins.ts', 'apps/web/src/state/plugins.tsx'];
+/** Files that tests run or read without importing them, and the tests that do. */
+const READ_BY: readonly (readonly [RegExp, RegExp])[] = [
+  [/^apps\/api\/src\/worker\.ts$/, /^apps\/api\/src\/worker\.test\.ts$/],
+  [/^apps\/api\/src\/cli\.ts$/, /^apps\/api\/src\/modules\/content\/lint\.test\.ts$/],
+  [/^apps\/api\/src\/test\/global(Setup|Teardown)\.ts$/, /^apps\/api\//],
+  [/^apps\/web\/e2e\/fixtures\//, /^apps\/api\/src\/modules\/content\/lint\.test\.ts$/],
+  [/^spikes\/stroke-matching\//, /^packages\/importers\/src\/strokeMatching\.test\.ts$/],
+];
 /** The language of the shared test fixtures: a test that names no language uses this one. */
 const FIXTURE_LANGUAGE = 'ja';
 
@@ -149,8 +156,8 @@ export function plan(repo: Repo, changed: readonly string[]): Plan {
     relevant.flatMap((f) => {
       const workspace = WORKSPACE.exec(f)?.[1];
       const known =
-        code.has(f) ||
-        f.endsWith('.md') ||
+        (code.has(f) && !/\.config\.\w+$/.test(f)) ||
+        /(^|\/)README\.md$/.test(f) ||
         f.startsWith('packages/importers/data/') ||
         f.startsWith('packages/importers/fixtures/') ||
         f.startsWith('apps/web/e2e/');
@@ -171,6 +178,7 @@ export function plan(repo: Repo, changed: readonly string[]): Plan {
   const reads = (file: string): boolean => {
     const text = repo.read(file);
     return (
+      READ_BY.some(([read, by]) => by.test(file) && relevant.some((f) => read.test(f))) ||
       [...packs].some((pack) => text.includes(pack)) ||
       (levelLists && /importers\/data|importLevelLists/.test(text)) ||
       (fixtures && /importers\/fixtures/.test(text))
@@ -289,7 +297,7 @@ function main([check = 'plan', base]: string[]): void {
     },
     format() {
       const files = changed?.filter((f) => existsSync(f));
-      if (!files) return run('npm', ['run', 'format:check']);
+      if (!files || todo.everything) return run('npm', ['run', 'format:check']);
       if (files.length > 0) {
         run('npx', ['prettier', '--check', '--ignore-unknown', ...files]);
       }
@@ -299,8 +307,9 @@ function main([check = 'plan', base]: string[]): void {
       for (const workspace of todo.typecheck) run('npm', ['run', 'typecheck'], workspace);
     },
     test() {
+      // Always: it checks that the files named above are where this script expects them.
+      run('npx', ['jest', '--config', 'scripts/jest.config.js']);
       if (todo.everything) {
-        run('npx', ['jest', '--config', 'scripts/jest.config.js']);
         return run('npm', ['run', 'test:coverage']);
       }
       for (const [workspace, tests] of Object.entries(todo.tests)) {

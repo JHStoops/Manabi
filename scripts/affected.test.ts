@@ -110,3 +110,27 @@ test('shared configuration, or this script, runs everything', () => {
     expect(planFor(file)).toMatchObject({ everything: true, e2e: 'all' });
   }
 });
+
+test('files that tests read or run without importing them run those tests', () => {
+  const lint = 'apps/api/src/modules/content/lint.test.ts';
+  for (const [file, test] of [
+    ['apps/web/e2e/fixtures/es-en/course.yaml', lint],
+    ['apps/api/src/cli.ts', lint],
+    ['apps/api/src/worker.ts', 'apps/api/src/worker.test.ts'],
+  ] as const) {
+    expect(planFor(file).tests['apps/api']).toContain(test);
+  }
+  expect(planFor('apps/api/src/test/globalSetup.ts').tests['apps/api']).toHaveLength(
+    count('apps/api'),
+  );
+  expect(planFor('spikes/stroke-matching/data.json').tests['packages/importers']).toBe('all');
+  expect(planFor('apps/api/src/test/fixtures/ja-en/grammar/te-kudasai.md').tests).toMatchObject({
+    'apps/api': 'all',
+  });
+});
+
+test('a build or test configuration runs its whole workspace', () => {
+  for (const file of ['apps/web/vite.config.mts', 'apps/web/playwright.config.ts']) {
+    expect(planFor(file)).toMatchObject({ tests: { 'apps/web': 'all' }, e2e: 'all', bundle: true });
+  }
+});
