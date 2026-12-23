@@ -1,0 +1,1046 @@
+# A1 unit 46. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:news
+section: ru-en:a1-4
+title: In the news
+status: published
+lessons:
+  - key: ru-en:a1:news:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:весь
+      - ru:word:все
+      - ru:word:всё
+      - ru:word:народ
+      - ru:word:республика
+      - ru:word:Украина
+      - ru:word:Беларусь
+      - ru:word:олимпиада
+      - ru:word:может
+      - ru:word:сам
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мужско́й
+              match: men's
+              item: ru:word:мужской
+            - term: же́нский
+              match: women's
+              item: ru:word:женский
+            - term: настоя́щий
+              match: real
+              item: ru:word:настоящий
+            - term: настоя́щее
+              match: present
+              item: ru:word:настоящее
+            - term: называ́ть
+              match: to call
+              item: ru:word:называть
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: выходи́ть
+              match: to go out
+              item: ru:word:выходить
+            - term: посо́л
+              match: ambassador
+              item: ru:word:посол
+            - term: ко́нсул
+              match: consul
+              item: ru:word:консул
+            - term: ко́нсульство
+              match: consulate
+              item: ru:word:консульство
+            - term: мужско́й
+              match: men's
+              item: ru:word:мужской
+  - key: ru-en:a1:news:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:родиться
+      - ru:word:рождение
+      - ru:word:место_рождения
+      - ru:word:умереть
+      - ru:word:умирать
+      - ru:word:дата
+      - ru:word:прошлое
+      - ru:word:круг
+      - ru:word:род
+      - ru:word:бок
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: называ́ться
+              match: to be called
+              item: ru:word:называться
+            - term: назва́ть
+              match: to call
+              item: ru:word:назвать
+            - term: ва́жный
+              match: important
+              item: ru:word:важный
+            - term: часть
+              match: part
+              item: ru:word:часть
+            - term: росси́йский
+              match: Russian
+              item: ru:word:российский
+  - key: ru-en:a1:news:rodilsya
+    type: grammar
+    title: I was born in Moscow
+    status: published
+    items:
+      - ru:grammar:rodilsya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I was born in Moscow. (a man)”?
+          options:
+            - text: Я родила́сь в Москве́.
+            - text: Я был роди́ться в Москве́.
+            - text: Я роди́лся в Москве́.
+            - text: Я роди́лся в Москву́.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My sister was born in June.”?
+          options:
+            - text: Моя́ сестра́ родила́сь в ию́не.
+            - text: Моя́ сестра́ роди́лся в ию́не.
+            - text: Моя́ сестра́ родила́сь в ию́нь.
+            - text: Моя́ сестра́ родила́ в ию́не.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the first of May”?
+          options:
+            - text: пе́рвый май
+            - text: пе́рвое ма́я
+            - text: пе́рвый ма́я
+            - text: пе́рвое май
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “on the second of January”?
+          options:
+            - text: второ́е января́
+            - text: в второ́й янва́рь
+            - text: второ́го января́
+            - text: второ́го янва́рь
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мой де́душка у́мер, когда́ мне бы́ло пять лет.” mean?
+          options:
+            - text: My grandpa was five when he died.
+            - text: My grandpa died five years ago.
+            - text: My grandpa died when I was five.
+            - text: When my grandpa was born, I was five.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Где вы родили́сь?” mean?
+          options:
+            - text: When were you born?
+            - text: Where do you live?
+            - text: Where were they born?
+            - text: Where were you born?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Де́ти ___ весно́й.” Which form fits?
+          options:
+            - text: роди́лся
+            - text: родили́сь
+            - text: родила́сь
+            - text: роди́ть
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ба́бушка ___ в про́шлом году́.” She is dead. Which form fits?
+          options:
+            - text: умерла́
+            - text: у́мер
+            - text: у́мерли
+            - text: умира́ет
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 03.09 on a Russian form is…
+          options:
+            - text: March 9
+            - text: September 3
+            - text: September 9
+            - text: March 3
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What goes into “ме́сто рожде́ния”?
+          options:
+            - text: пя́тое ма́я
+            - text: Москва́
+            - text: мужско́й
+            - text: жена́тый
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Where was your son born? (polite)
+          before: 'Где '
+          after: ' ваш сын?'
+          accept:
+            - text: роди́лся
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She was born in London.
+          before: 'Она́ '
+          after: ' в Ло́ндоне.'
+          accept:
+            - text: родила́сь
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My birthday is on the third of June.
+          before: 'Мой день рожде́ния '
+          after: ' ию́ня.'
+          accept:
+            - text: тре́тьего
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In which year were they born?
+          before: 'В како́м году́ они́ '
+          after: '?'
+          accept:
+            - text: родили́сь
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: His father died in winter.
+          before: 'Его́ оте́ц '
+          after: ' зимо́й.'
+          accept:
+            - text: у́мер
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Today is the first of September.
+          before: 'Сего́дня пе́рвое '
+          after: .
+          accept:
+            - text: сентября́
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: она́
+          word: роди́ться
+          accept:
+            - text: родила́сь
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: они́
+          word: роди́ться
+          accept:
+            - text: родили́сь
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: она́
+          word: умере́ть
+          accept:
+            - text: умерла́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My wife was born in a small village.
+          answer:
+            text: Моя жена родилась в маленькой деревне.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: жена
+                base: жена
+                reading: жена́
+                item: ru:word:жена
+              - surface: родилась
+                base: родиться
+                reading: родила́сь
+                item: ru:word:родиться
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: маленькой
+                base: маленький
+                reading: ма́ленькой
+                item: ru:word:маленький
+              - surface: деревне
+                base: деревня
+                reading: дере́вне
+                item: ru:word:деревня
+          distractors:
+            - surface: родился
+              base: родиться
+              reading: роди́лся
+              item: ru:word:родиться
+            - surface: маленькая
+              base: маленький
+              reading: ма́ленькая
+              item: ru:word:маленький
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Oleg was born in the fall.
+          answer:
+            text: Олег родился осенью.
+            tiles:
+              - surface: Олег
+                base: Олег
+                reading: Оле́г
+              - surface: родился
+                base: родиться
+                reading: роди́лся
+                item: ru:word:родиться
+              - surface: осенью
+                base: осенью
+                reading: о́сенью
+                item: ru:word:осенью
+          distractors:
+            - surface: родилась
+              base: родиться
+              reading: родила́сь
+              item: ru:word:родиться
+            - surface: осень
+              base: осень
+              reading: о́сень
+              item: ru:word:осень
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 1
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Write the date of birth here. (polite)
+          answer:
+            text: Напишите здесь дату рождения.
+            tiles:
+              - surface: напишите
+                base: написать
+                reading: напиши́те
+                item: ru:word:написать
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: дату
+                base: дата
+                reading: да́ту
+                item: ru:word:дата
+              - surface: рождения
+                base: рождение
+                reading: рожде́ния
+                item: ru:word:рождение
+          distractors:
+            - surface: дата
+              base: дата
+              reading: да́та
+              item: ru:word:дата
+            - surface: рождение
+              base: рождение
+              reading: рожде́ние
+              item: ru:word:рождение
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I was born on the first of January. (a woman)
+          answer:
+            text: Я родилась первого января.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: родилась
+                base: родиться
+                reading: родила́сь
+                item: ru:word:родиться
+              - surface: первого
+                base: первый
+                reading: пе́рвого
+                item: ru:word:первый
+              - surface: января
+                base: январь
+                reading: января́
+                item: ru:word:январь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: ru-en:a1:news:vse-vsyo
+    type: grammar
+    title: Everybody and everything
+    status: published
+    items:
+      - ru:grammar:vse-vsyo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Everybody knows this.”?
+          options:
+            - text: Всё э́то зна́ют.
+            - text: Все э́то зна́ет.
+            - text: Все э́то зна́ют.
+            - text: Весь э́то зна́ют.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Everything is fine.”?
+          options:
+            - text: Никто́ хорошо́.
+            - text: Весь хорошо́.
+            - text: Вся хорошо́.
+            - text: Всё хорошо́.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The whole family is at home.”?
+          options:
+            - text: Вся семья́ до́ма.
+            - text: Весь семья́ до́ма.
+            - text: Все семья́ до́ма.
+            - text: Всё семья́ до́ма.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I did it myself. (a woman)”?
+          options:
+            - text: Я сде́лала э́то сам.
+            - text: Я сде́лала э́то са́ми.
+            - text: Я сде́лала э́то сама́.
+            - text: Я сде́лал э́то сама́.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Все пришли́, и всё бы́ло о́чень вку́сно.” mean?
+          options:
+            - text: Everybody came, but nothing was tasty.
+            - text: Everything came, and everybody ate.
+            - text: The whole family came for a tasty meal.
+            - text: Everybody came, and everything was very tasty.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Мы всё ле́то жи́ли в дере́вне.” mean?
+          options:
+            - text: We all lived in the village in summer.
+            - text: We live in the village every summer.
+            - text: Everybody lives in the village in summer.
+            - text: We lived in the village all summer.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“___ лю́ди”: which word fits?'
+          options:
+            - text: всё
+            - text: весь
+            - text: все
+            - text: вся
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“___ день”: which word fits?'
+          options:
+            - text: всё
+            - text: весь
+            - text: вся
+            - text: все
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ поня́тно” means “Everything is clear.” Which word fits?
+          options:
+            - text: Все
+            - text: Весь
+            - text: Вся
+            - text: Всё
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Мо́жет, она́ до́ма.” What does “мо́жет” mean here?
+          options:
+            - text: she can
+            - text: she must
+            - text: maybe
+            - text: when
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Everybody is sleeping.
+          before: ''
+          after: ' спят.'
+          accept:
+            - text: Все
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I forgot everything. (a man)
+          before: 'Я '
+          after: ' забы́л.'
+          accept:
+            - text: всё
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We watched television the whole evening.
+          before: 'Мы смотре́ли телеви́зор '
+          after: ' ве́чер.'
+          accept:
+            - text: весь
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The whole country knows this name.
+          before: ''
+          after: ' страна́ зна́ет э́то и́мя.'
+          accept:
+            - text: Вся
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The boy got dressed by himself.
+          before: 'Ма́льчик '
+          after: ' оде́лся.'
+          accept:
+            - text: сам
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Everybody likes ice cream.
+          before: 'Моро́женое лю́бят '
+          after: .
+          accept:
+            - text: все
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: '(неде́ля: the whole)'
+          word: весь
+          accept:
+            - text: вся
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(у́тро: the whole)'
+          word: весь
+          accept:
+            - text: всё
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: '(де́ти: all)'
+          word: весь
+          accept:
+            - text: все
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Did everybody understand?
+          answer:
+            text: Все поняли?
+            tiles:
+              - surface: все
+                base: все
+                reading: все
+                item: ru:word:все
+              - surface: поняли
+                base: понять
+                reading: по́няли
+                item: ru:word:понять
+          distractors:
+            - surface: всё
+              base: всё
+              reading: всё
+              item: ru:word:всё
+            - surface: понял
+              base: понять
+              reading: по́нял
+              item: ru:word:понять
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I read all his books. (a woman, to the end)
+          answer:
+            text: Я прочитала все его книги.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: прочитала
+                base: прочитать
+                reading: прочита́ла
+                item: ru:word:прочитать
+              - surface: все
+                base: все
+                reading: все
+                item: ru:word:все
+              - surface: его
+                base: его
+                reading: его́
+                item: ru:word:его
+              - surface: книги
+                base: книга
+                reading: кни́ги
+                item: ru:word:книга
+          distractors:
+            - surface: весь
+              base: весь
+              reading: весь
+              item: ru:word:весь
+            - surface: прочитал
+              base: прочитать
+              reading: прочита́л
+              item: ru:word:прочитать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In the evening everything was quiet.
+          answer:
+            text: Вечером всё было тихо.
+            tiles:
+              - surface: вечером
+                base: вечером
+                reading: ве́чером
+                item: ru:word:вечером
+              - surface: всё
+                base: всё
+                reading: всё
+                item: ru:word:всё
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: тихо
+                base: тихо
+                reading: ти́хо
+                item: ru:word:тихо
+          distractors:
+            - surface: все
+              base: все
+              reading: все
+              item: ru:word:все
+            - surface: были
+              base: быть
+              reading: бы́ли
+              item: ru:word:быть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to know everything about you. (to a friend)
+          answer:
+            text: Я хочу всё о тебе знать.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: всё
+                base: всё
+                reading: всё
+                item: ru:word:всё
+              - surface: о
+                base: о
+                reading: о
+                item: ru:word:о
+              - surface: тебе
+                base: ты
+                reading: тебе́
+                item: ru:word:ты
+              - surface: знать
+                base: знать
+                reading: знать
+                item: ru:word:знать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 5
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 5
+              - 3
+              - 4
+              - 2
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 1
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+              - 5
+  - key: ru-en:a1:news:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:news:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When were you born? (polite)”?
+          options:
+            - text: Когда́ вы родили́сь?
+            - text: Когда́ вы роди́лся?
+            - text: Когда́ вы роди́ться?
+            - text: Когда́ вас родили́сь?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Everybody was watching the Olympics.”?
+          options:
+            - text: Всё смотре́ло олимпиа́ду.
+            - text: Все смотре́л олимпиа́ду.
+            - text: Все смотре́ли олимпиа́ду.
+            - text: Всё смотре́ли олимпиа́да.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one has no corners?
+          options:
+            - text: круг
+            - text: бок
+            - text: да́та
+            - text: род
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is a country?
+          options:
+            - text: наро́д
+            - text: олимпиа́да
+            - text: респу́блика
+            - text: Украи́на
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Он сам не зна́ет, что хо́чет.” mean?
+          options:
+            - text: He himself doesn't know what he wants.
+            - text: He doesn't know what everybody wants.
+            - text: Nobody knows what he wants.
+            - text: He knows himself what he wants.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Ivan died in January.
+          before: 'Ива́н '
+          after: ' в январе́.'
+          accept:
+            - text: у́мер
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The whole city was dark.
+          before: ''
+          after: ' го́род был тёмный.'
+          accept:
+            - text: Весь
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My date of birth is the first of July.
+          before: 'Моя́ '
+          after: ' рожде́ния — пе́рвое ию́ля.'
+          accept:
+            - text: да́та
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Maybe everybody is on the street already.
+          answer:
+            text: Может, все уже на улице.
+            tiles:
+              - surface: может
+                base: мочь
+                reading: мо́жет
+                item: ru:word:мочь
+              - surface: все
+                base: все
+                reading: все
+                item: ru:word:все
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: улице
+                base: улица
+                reading: у́лице
+                item: ru:word:улица
+          distractors:
+            - surface: всё
+              base: всё
+              reading: всё
+              item: ru:word:всё
+            - surface: улица
+              base: улица
+              reading: у́лица
+              item: ru:word:улица
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Lena likes to read about the past.
+          answer:
+            text: Лена любит читать о прошлом.
+            tiles:
+              - surface: Лена
+                base: Лена
+                reading: Ле́на
+              - surface: любит
+                base: любить
+                reading: лю́бит
+                item: ru:word:любить
+              - surface: читать
+                base: читать
+                reading: чита́ть
+                item: ru:word:читать
+              - surface: о
+                base: о
+                reading: о
+                item: ru:word:о
+              - surface: прошлом
+                base: прошлое
+                reading: про́шлом
+                item: ru:word:прошлое
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: класс
+              match: class
+              item: ru:word:класс
+            - term: глаго́л
+              match: verb
+              item: ru:word:глагол
+            - term: местоиме́ние
+              match: pronoun
+              item: ru:word:местоимение
+            - term: паде́ж
+              match: case
+              item: ru:word:падеж
+            - term: предло́г
+              match: preposition
+              item: ru:word:предлог
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: имени́тельный
+              match: nominative
+              item: ru:word:именительный
+            - term: гла́сный
+              match: vowel
+              item: ru:word:гласный
+            - term: алфави́т
+              match: alphabet
+              item: ru:word:алфавит
+            - term: запята́я
+              match: comma
+              item: ru:word:запятая
+            - term: знак
+              match: sign
+              item: ru:word:знак
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: а́збука
+              match: alphabet
+              item: ru:word:азбука
+            - term: вопроси́тельный
+              match: question
+              item: ru:word:вопросительный
+            - term: восклица́тельный
+              match: exclamation
+              item: ru:word:восклицательный
+            - term: заня́тие
+              match: class
+              item: ru:word:занятие
+            - term: проше́дшее вре́мя
+              match: past tense
+              item: ru:word:прошедшее_время
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: проше́дший
+              match: past
+              item: ru:word:прошедший
+            - term: наизу́сть
+              match: by heart
+              item: ru:word:наизусть
+            - term: кра́ткий
+              match: short
+              item: ru:word:краткий
+            - term: зада́ть
+              match: to ask
+              item: ru:word:задать
+            - term: выу́чивать
+              match: to learn
+              item: ru:word:выучивать
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: задава́ть
+              match: to ask
+              item: ru:word:задавать
+            - term: предложе́ние
+              match: sentence
+              item: ru:word:предложение
+            - term: назва́ние
+              match: name
+              item: ru:word:название
+            - term: страни́ца
+              match: page
+              item: ru:word:страница
+            - term: кото́рый
+              match: which
+              item: ru:word:который

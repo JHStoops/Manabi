@@ -1,0 +1,1226 @@
+# A1 unit 45. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:school
+section: ru-en:a1-4
+title: School and grammar
+status: published
+lessons:
+  - key: ru-en:a1:school:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:класс
+      - ru:word:глагол
+      - ru:word:местоимение
+      - ru:word:падеж
+      - ru:word:предлог
+      - ru:word:именительный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: напи́ток
+              match: drink
+              item: ru:word:напиток
+            - term: ча́йный
+              match: tea
+              item: ru:word:чайный
+            - term: ча́йник
+              match: kettle
+              item: ru:word:чайник
+            - term: столо́вая
+              match: cafeteria
+              item: ru:word:столовая
+            - term: ме́жду
+              match: between
+              item: ru:word:между
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пиджа́к
+              match: jacket
+              item: ru:word:пиджак
+            - term: перча́тка
+              match: glove
+              item: ru:word:перчатка
+            - term: снима́ть
+              match: to take off
+              item: ru:word:снимать
+            - term: напи́ток
+              match: drink
+              item: ru:word:напиток
+            - term: ча́йный
+              match: tea
+              item: ru:word:чайный
+  - key: ru-en:a1:school:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:гласный
+      - ru:word:алфавит
+      - ru:word:азбука
+      - ru:word:запятая
+      - ru:word:знак
+      - ru:word:вопросительный
+      - ru:word:восклицательный
+      - ru:word:занятие
+      - ru:word:прошедшее_время
+      - ru:word:прошедший
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пе́ред
+              match: in front of
+              item: ru:word:перед
+            - term: над
+              match: above
+              item: ru:word:над
+            - term: под
+              match: under
+              item: ru:word:под
+            - term: за
+              match: behind
+              item: ru:word:за
+            - term: дру́жба
+              match: friendship
+              item: ru:word:дружба
+  - key: ru-en:a1:school:chto-clause
+    type: grammar
+    title: I think that…
+    status: published
+    items:
+      - ru:grammar:chto-clause
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I think that he is at home.”?
+          options:
+            - text: Я ду́маю, он что до́ма.
+            - text: Я ду́маю, что он до́ма.
+            - text: Я ду́маю, когда́ он до́ма.
+            - text: Я ду́маю, что его́ до́ма.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I know that you're working. (to a friend)”?
+          options:
+            - text: Я зна́ю ты рабо́таешь что.
+            - text: Я зна́ю, кото́рый ты рабо́таешь.
+            - text: Я зна́ю, е́сли ты рабо́таешь.
+            - text: Я зна́ю, что ты рабо́таешь.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She said that she would come tomorrow.”?
+          options:
+            - text: Она́ сказа́ла, что пришла́ за́втра.
+            - text: Она́ сказа́ла, что приходи́ть за́втра.
+            - text: Она́ сказа́ла, придёт что за́втра.
+            - text: Она́ сказа́ла, что придёт за́втра.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't know where my key is.”?
+          options:
+            - text: Я не зна́ю, что где мой ключ.
+            - text: Я не зна́ю, где есть мой ключа́.
+            - text: Я не зна́ю, куда́ мой ключ.
+            - text: Я не зна́ю, где мой ключ.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Он говори́т, что не лю́бит шко́лу.” mean?
+          options:
+            - text: He says that he doesn't like school.
+            - text: He says that school doesn't like him.
+            - text: He doesn't say that he likes school.
+            - text: He said he liked school.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Учи́тель спроси́л, кто сде́лал оши́бку.” mean?
+          options:
+            - text: The teacher said that he had made a mistake.
+            - text: The teacher asked what the mistake was.
+            - text: The teacher asked who had made the mistake.
+            - text: The teacher asked if there was a mistake.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 'He said: “Я рабо́таю.” How do you report it?'
+          options:
+            - text: Он сказа́л, что рабо́тать.
+            - text: Он сказа́л, что рабо́тает.
+            - text: Он сказа́л, что бу́дет рабо́тал.
+            - text: Он сказа́л, рабо́тает что.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Вы зна́ете, ___ начина́ется уро́к?” (when) Which word fits?
+          options:
+            - text: что
+            - text: когда́
+            - text: е́сли
+            - text: кото́рый
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one can you leave out in English, but not in Russian?
+          options:
+            - text: не
+            - text: и
+            - text: где
+            - text: что
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What stands before “что” in such a sentence?
+          options:
+            - text: a dot
+            - text: “и”
+            - text: nothing
+            - text: a comma
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I think that it is a verb.
+          before: 'Я ду́маю, '
+          after: ' э́то глаго́л.'
+          accept:
+            - text: что
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you know that today is an exam? (polite)
+          before: 'Вы '
+          after: ', что сего́дня экза́мен?'
+          accept:
+            - text: зна́ете
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He said that this word is short.
+          before: 'Он '
+          after: ', что э́то сло́во коро́ткое.'
+          accept:
+            - text: сказа́л
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I see that you understand. (polite)
+          before: 'Я ви́жу, '
+          after: ' вы понима́ете.'
+          accept:
+            - text: что
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Tell me how much it costs. (polite)
+          before: 'Скажи́те, '
+          after: ' э́то сто́ит.'
+          accept:
+            - text: ско́лько
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I don't know why he left.
+          before: 'Я не зна́ю, '
+          after: ' он ушёл.'
+          accept:
+            - text: почему́
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Mom thinks that I'm sleeping.
+          before: 'Ма́ма '
+          after: ', что я сплю.'
+          accept:
+            - text: ду́мает
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We know that he will help us.
+          answer:
+            text: Мы знаем, что он нам поможет.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: знаем
+                base: знать
+                reading: зна́ем
+                item: ru:word:знать
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: поможет
+                base: помочь
+                reading: помо́жет
+                item: ru:word:помочь
+          distractors:
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+            - surface: нас
+              base: мы
+              reading: нас
+              item: ru:word:мы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I think the lesson has already ended.
+          answer:
+            text: Я думаю, что урок уже кончился.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: думаю
+                base: думать
+                reading: ду́маю
+                item: ru:word:думать
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: урок
+                base: урок
+                reading: уро́к
+                item: ru:word:урок
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: кончился
+                base: кончиться
+                reading: ко́нчился
+                item: ru:word:кончиться
+          distractors:
+            - surface: кончилась
+              base: кончиться
+              reading: ко́нчилась
+              item: ru:word:кончиться
+            - surface: если
+              base: если
+              reading: е́сли
+              item: ru:word:если
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you know where he lives? (to a friend)
+          answer:
+            text: Ты знаешь, где он живёт?
+            tiles:
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: знаешь
+                base: знать
+                reading: зна́ешь
+                item: ru:word:знать
+              - surface: где
+                base: где
+                reading: где
+                item: ru:word:где
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: живёт
+                base: жить
+                reading: живёт
+                item: ru:word:жить
+          distractors:
+            - surface: куда
+              base: куда
+              reading: куда́
+              item: ru:word:куда
+            - surface: его
+              base: он
+              reading: его́
+              item: ru:word:он
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I know that it is important.
+          answer:
+            text: Я знаю, что это важно.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: знаю
+                base: знать
+                reading: зна́ю
+                item: ru:word:знать
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: важно
+                base: важно
+                reading: ва́жно
+                item: ru:word:важно
+          distractors:
+            - surface: который
+              base: который
+              reading: кото́рый
+            - surface: важный
+              base: важный
+              reading: ва́жный
+              item: ru:word:важный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: She says that she likes to read.
+          answer:
+            text: Она говорит, что любит читать.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: говорит
+                base: говорить
+                reading: говори́т
+                item: ru:word:говорить
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: любит
+                base: любить
+                reading: лю́бит
+                item: ru:word:любить
+              - surface: читать
+                base: читать
+                reading: чита́ть
+                item: ru:word:читать
+          distractors:
+            - surface: который
+              base: который
+              reading: кото́рый
+            - surface: любить
+              base: любить
+              reading: люби́ть
+              item: ru:word:любить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He says that he doesn't have time.
+          answer:
+            text: Он говорит, что у него нет времени.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: говорит
+                base: говорить
+                reading: говори́т
+                item: ru:word:говорить
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: него
+                base: он
+                reading: него́
+                item: ru:word:он
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: времени
+                base: время
+                reading: вре́мени
+                item: ru:word:время
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 3
+              - 4
+              - 5
+  - key: ru-en:a1:school:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:наизусть
+      - ru:word:краткий
+      - ru:word:задать
+      - ru:word:задавать
+      - ru:word:выучивать
+      - ru:word:предложение
+      - ru:word:название
+      - ru:word:страница
+      - ru:word:который
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: доска́
+              match: board
+              item: ru:word:доска
+            - term: сапо́г
+              match: boot
+              item: ru:word:сапог
+            - term: сапоги́
+              match: boots
+              item: ru:word:сапоги
+            - term: носо́к
+              match: sock
+              item: ru:word:носок
+            - term: сви́тер
+              match: sweater
+              item: ru:word:свитер
+  - key: ru-en:a1:school:kotoryy
+    type: grammar
+    title: The man who, the book that
+    status: published
+    items:
+      - ru:grammar:kotoryy
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is the girl who works here.”?
+          options:
+            - text: Э́то де́вушка, кото́рый здесь рабо́тает.
+            - text: Э́то де́вушка, кото́рую здесь рабо́тает.
+            - text: Э́то де́вушка, что кото́рая здесь рабо́тает.
+            - text: Э́то де́вушка, кото́рая здесь рабо́тает.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the book that I am reading”?
+          options:
+            - text: кни́га, кото́рая я чита́ю
+            - text: кни́га, кото́рый я чита́ю
+            - text: кни́га, кото́рую я чита́ю
+            - text: кни́га, кото́рой я чита́ю
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the house in which I live”?
+          options:
+            - text: дом, кото́рый я живу́
+            - text: дом, в кото́ром я живу́
+            - text: дом, в кото́рый я живу́
+            - text: дом, в кото́рой я живу́
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the friends who came yesterday (on foot)”?
+          options:
+            - text: друзья́, кото́рый вчера́ пришли́
+            - text: друзья́, кото́рые вчера́ пришли́
+            - text: друзья́, кото́рых вчера́ пришли́
+            - text: друзья́, кто вчера́ пришёл
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Студе́нт, кото́рый сиди́т там, мой брат.” mean?
+          options:
+            - text: The student who is sitting there is my brother.
+            - text: My brother is sitting there with a student.
+            - text: The student is sitting there with my brother.
+            - text: My brother knows the student who is sitting there.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Где ключ, кото́рый лежа́л на столе́?” mean?
+          options:
+            - text: Where is the key that was lying on the table?
+            - text: Which key is lying on the table?
+            - text: Is the key lying on the table?
+            - text: Where is the table with the key on it?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“письмо́, ___ я получи́л”: which form fits?'
+          options:
+            - text: кото́рый
+            - text: кото́рая
+            - text: кото́рое
+            - text: кото́рую
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“врач, ___ мне помо́г”: which form fits?'
+          options:
+            - text: кото́рого
+            - text: кото́рому
+            - text: кото́рое
+            - text: кото́рый
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“челове́к, ___ я ви́дел”: which form fits?'
+          options:
+            - text: кото́рого
+            - text: кото́рый
+            - text: кото́рое
+            - text: кото́ром
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“фильм, о ___ мы говори́ли”: which form fits?'
+          options:
+            - text: кото́ром
+            - text: кото́рый
+            - text: кото́рого
+            - text: кото́рой
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is the city that I love.
+          before: 'Э́то го́род, '
+          after: ' я люблю́.'
+          accept:
+            - text: кото́рый
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The woman who is singing is my aunt.
+          before: 'Же́нщина, '
+          after: ' поёт, моя́ тётя.'
+          accept:
+            - text: кото́рая
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Where are the glasses that I bought? (a man)
+          before: 'Где очки́, '
+          after: ' я купи́л?'
+          accept:
+            - text: кото́рые
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is the song that Mom likes. (люби́ть)
+          before: 'Э́то пе́сня, '
+          after: ' лю́бит ма́ма.'
+          accept:
+            - text: кото́рую
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The word that you wrote is a verb. (to a friend, a man)
+          before: 'Сло́во, '
+          after: ' ты написа́л, — глаго́л.'
+          accept:
+            - text: кото́рое
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This is the school in which I studied. (a woman)
+          before: 'Э́то шко́ла, в '
+          after: ' я учи́лась.'
+          accept:
+            - text: кото́рой
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (маши́на, … е́дет)
+          word: кото́рый
+          accept:
+            - text: кото́рая
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (я́блоко, … я ем)
+          word: кото́рый
+          accept:
+            - text: кото́рое
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (сестра́, … я люблю́)
+          word: кото́рый
+          accept:
+            - text: кото́рую
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have a friend who speaks Japanese.
+          answer:
+            text: У меня есть друг, который говорит по-японски.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+              - surface: который
+                base: который
+                reading: кото́рый
+                item: ru:word:который
+              - surface: говорит
+                base: говорить
+                reading: говори́т
+                item: ru:word:говорить
+              - surface: по-японски
+                base: по-японски
+                reading: по-япо́нски
+          distractors:
+            - surface: которая
+              base: который
+              reading: кото́рая
+              item: ru:word:который
+            - surface: друга
+              base: друг
+              reading: дру́га
+              item: ru:word:друг
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is the present that Ivan gave me.
+          answer:
+            text: Это подарок, который дал мне Иван.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: подарок
+                base: подарок
+                reading: пода́рок
+                item: ru:word:подарок
+              - surface: который
+                base: который
+                reading: кото́рый
+                item: ru:word:который
+              - surface: дал
+                base: дать
+                reading: дал
+                item: ru:word:дать
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: Иван
+                base: Иван
+                reading: Ива́н
+          distractors:
+            - surface: которого
+              base: который
+              reading: кото́рого
+              item: ru:word:который
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I don't understand the word that is on this page.
+          answer:
+            text: Я не понимаю слово, которое на этой странице.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: понимаю
+                base: понимать
+                reading: понима́ю
+                item: ru:word:понимать
+              - surface: слово
+                base: слово
+                reading: сло́во
+                item: ru:word:слово
+              - surface: которое
+                base: который
+                reading: кото́рое
+                item: ru:word:который
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: этой
+                base: этот
+                reading: э́той
+                item: ru:word:этот
+              - surface: странице
+                base: страница
+                reading: страни́це
+                item: ru:word:страница
+          distractors:
+            - surface: который
+              base: который
+              reading: кото́рый
+              item: ru:word:который
+            - surface: страница
+              base: страница
+              reading: страни́ца
+              item: ru:word:страница
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The dog that lives here is very old.
+          answer:
+            text: Собака, которая здесь живёт, очень старая.
+            tiles:
+              - surface: собака
+                base: собака
+                reading: соба́ка
+                item: ru:word:собака
+              - surface: которая
+                base: который
+                reading: кото́рая
+                item: ru:word:который
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: живёт
+                base: жить
+                reading: живёт
+                item: ru:word:жить
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: старая
+                base: старый
+                reading: ста́рая
+                item: ru:word:старый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+  - key: ru-en:a1:school:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:school:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher said that tomorrow there would be a
+            test.”?
+          options:
+            - text: Учи́тель сказа́л, что за́втра бу́дет тест.
+            - text: Учи́тель сказа́л, за́втра был тест.
+            - text: Учи́тель сказа́л, что за́втра был тест.
+            - text: Учи́тель сказа́л, кото́рый за́втра бу́дет тест.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know these words by heart? (to a friend)”?
+          options:
+            - text: Ты зна́ешь э́тих слова́х наизу́сть?
+            - text: Ты зна́ет э́ти слова́ наизу́сть?
+            - text: Ты зна́ешь э́ти слова́ наизу́сть?
+            - text: Ты зна́ешь э́то слова́ наизу́сть?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a mark like “,”?
+          options:
+            - text: запята́я
+            - text: а́збука
+            - text: глаго́л
+            - text: паде́ж
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “?” is a … знак.
+          options:
+            - text: восклица́тельный
+            - text: гла́сный
+            - text: имени́тельный
+            - text: вопроси́тельный
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does ““Я, ты, он” — э́то местоиме́ния? Да, “я” — местоиме́ние.”
+            mean?
+          options:
+            - text: Are “I, you, he” verbs? No, “I” is a pronoun.
+            - text: Is “I” a preposition? No, it is a pronoun.
+            - text: Are “I, you, he” pronouns? Yes, “I” is a pronoun.
+            - text: Are “I” and “you” the same pronoun?
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The first case is the nominative.
+          before: 'Пе́рвый '
+          after: ' — имени́тельный.'
+          accept:
+            - text: паде́ж
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is the text that he translated.
+          before: 'Э́то текст, '
+          after: ' он перевёл.'
+          accept:
+            - text: кото́рый
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Open the textbook to page ten. (polite)
+          before: 'Откро́йте уче́бник на '
+          after: ' де́сять.'
+          accept:
+            - text: страни́це
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't know what this sentence means.
+          answer:
+            text: Я не знаю, что значит это предложение.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: знаю
+                base: знать
+                reading: зна́ю
+                item: ru:word:знать
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: значит
+                base: значить
+                reading: зна́чит
+                item: ru:word:значить
+              - surface: это
+                base: этот
+                reading: э́то
+                item: ru:word:этот
+              - surface: предложение
+                base: предложение
+                reading: предложе́ние
+                item: ru:word:предложение
+          distractors:
+            - surface: который
+              base: который
+              reading: кото́рый
+              item: ru:word:который
+            - surface: эта
+              base: этот
+              reading: э́та
+              item: ru:word:этот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The teacher asked a difficult question. (зада́ть)
+          answer:
+            text: Учитель задал трудный вопрос.
+            tiles:
+              - surface: учитель
+                base: учитель
+                reading: учи́тель
+                item: ru:word:учитель
+              - surface: задал
+                base: задать
+                reading: за́дал
+                item: ru:word:задать
+              - surface: трудный
+                base: трудный
+                reading: тру́дный
+                item: ru:word:трудный
+              - surface: вопрос
+                base: вопрос
+                reading: вопро́с
+                item: ru:word:вопрос
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: почему́
+              match: why
+              item: ru:word:почему
+            - term: потому́ что
+              match: because
+              item: ru:word:потому_что
+            - term: поэ́тому
+              match: so
+              item: ru:word:поэтому
+            - term: е́сли
+              match: if
+              item: ru:word:если
+            - term: наприме́р
+              match: for example
+              item: ru:word:например
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: означа́ть
+              match: to mean
+              item: ru:word:означать
+            - term: ве́рно
+              match: correctly
+              item: ru:word:верно
+            - term: то
+              match: that
+              item: ru:word:то
+            - term: ничего́
+              match: nothing
+              item: ru:word:ничего
+            - term: никто́
+              match: nobody
+              item: ru:word:никто
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: зна́чить
+              match: to mean
+              item: ru:word:значить
+            - term: опя́ть
+              match: again
+              item: ru:word:опять
+            - term: внима́ние
+              match: attention
+              item: ru:word:внимание
+            - term: ошиба́ться
+              match: to make a mistake
+              item: ru:word:ошибаться
+            - term: па́дать
+              match: to fall
+              item: ru:word:падать
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ошиби́ться
+              match: to make a mistake
+              item: ru:word:ошибиться
+            - term: лома́ть
+              match: to break
+              item: ru:word:ломать
+            - term: ворова́ть
+              match: to steal
+              item: ru:word:воровать
+            - term: шу́тка
+              match: joke
+              item: ru:word:шутка
+            - term: нехорошо́
+              match: not good
+              item: ru:word:нехорошо
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: печь
+              match: to bake
+              item: ru:word:печь
+            - term: ко́жа
+              match: skin
+              item: ru:word:кожа
+            - term: тако́й
+              match: such
+              item: ru:word:такой
+            - term: бы́стрый
+              match: fast
+              item: ru:word:быстрый
+            - term: пра́вый
+              match: right
+              item: ru:word:правый

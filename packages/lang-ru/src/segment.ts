@@ -152,7 +152,9 @@ const RARE: ReadonlySet<string> = new Set([
 ]);
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
-const RARE_BASES = words('деть чаять гот лёт лука ежели вона го кой часа оный');
+const RARE_BASES = words(
+  'деть чаять гот лёт лука дал маять мороженый первое третье ежели вона го кой часа оный',
+);
 
 const TWO = words('два две три четыре полтора полторы');
 
@@ -205,6 +207,13 @@ function fit(reading: Reading, place: Place): number {
   if (reading.pos[1] === 'paucal') score += amount === 'two' ? 2 : -6;
   // Мой дом, not “wash!”; пять, not “back away!”.
   if (reading.pos[1] === 'imperative') score += !starts ? -4 : asks ? -1 : 1;
+  // Пришли друзья: they came; пришли мне письмо: send me a letter.
+  if (
+    surface === 'пришли' &&
+    reading.pos[1] === 'imperative' &&
+    !/^(?:мне|нам|им|ему|ей)$/.test(lower(after))
+  )
+    score -= 6;
   // Есть is mostly “there is”; to eat after a verb: хочу есть.
   if (surface === 'есть') {
     const eat = reading.baseForm === 'есть';
@@ -255,7 +264,13 @@ function join(a: Reading, b: Reading, { amount }: Place): number {
     const nominal = isNoun(b) || isDescribing(b);
     // Две старые девы: after 2, 3 and 4 the adjective is plural and the noun is not.
     const few = amount === 'two' && a.pos.includes('p') && isNoun(b) && caseOf(b) === 'genitive';
-    if (nominal && (few || agree(a, b))) score += 4;
+    // Три сестры́, not три сёстры: only оди́н agrees with what it counts.
+    const counts =
+      a.pos[0] === 'number' &&
+      a.baseForm !== 'один' &&
+      /^(?:nomin|accus)ative$/.test(caseOf(a) ?? '');
+    if (nominal && counts) score += caseOf(b) === 'genitive' ? 4 : 0;
+    else if (nominal && (few || agree(a, b))) score += 4;
     else if (nominal && isDescribing(a)) score -= 2;
     // Новой живёт: an adjective has its noun.
     else if (isDescribing(a) && isFinite(b)) score -= 0.5;
@@ -392,13 +407,14 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
 
 /**
  * Words a learner sorts otherwise than the lexicon: надо было is быть, извините a set phrase, and
- * часы mostly a clock (hours are counted: два часа, пять часов).
+ * ничего a word of its own, часы mostly a clock (hours are counted: два часа, пять часов).
  */
 const LEARNED_AS: Readonly<Record<string, string>> = {
   'было particle': 'быть',
   извините: 'извините',
   здравствуйте: 'здравствуйте',
   часы: 'часы',
+  ничего: 'ничего',
   разведённый: 'разведённый',
 };
 
