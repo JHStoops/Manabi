@@ -1,0 +1,1362 @@
+# A2 unit 116. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:weather-forecast
+section: es-en:a2-5
+title: The climate
+status: published
+lessons:
+  - key: es-en:a2:weather-forecast:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:temporal
+      - es:word:grado
+      - es:word:constante
+      - es:word:regular
+      - es:word:circular
+      - es:word:imprescindible
+      - es:word:tierra
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: finca
+              match: farm
+              item: es:word:finca
+            - term: gaucho
+              match: gaucho
+              item: es:word:gaucho
+            - term: paja
+              match: straw
+              item: es:word:paja
+            - term: trigo
+              match: wheat
+              item: es:word:trigo
+            - term: cultivar
+              match: to grow
+              item: es:word:cultivar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aromático
+              match: aromatic
+              item: es:word:aromático
+            - term: moler
+              match: to grind
+              item: es:word:moler
+            - term: elaborar
+              match: to make
+              item: es:word:elaborar
+            - term: casero
+              match: homemade
+              item: es:word:casero
+            - term: producción
+              match: production
+              item: es:word:producción
+  - key: es-en:a2:weather-forecast:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:bombero
+      - es:word:refugiado
+      - es:word:alarma
+      - es:word:refresco
+      - es:word:superficie
+      - es:word:recuperación
+      - es:word:horizonte
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: viña
+              match: vineyard
+              item: es:word:viña
+            - term: lácteo
+              match: dairy
+              item: es:word:lácteo
+            - term: yogur
+              match: yogurt
+              item: es:word:yogur
+            - term: proteína
+              match: protein
+              item: es:word:proteína
+            - term: cereal
+              match: cereal
+              item: es:word:cereal
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: productor
+              match: producer
+              item: es:word:productor
+            - term: consumo
+              match: consumption
+              item: es:word:consumo
+            - term: consumidor
+              match: consumer
+              item: es:word:consumidor
+            - term: pesquero
+              match: fishing
+              item: es:word:pesquero
+            - term: barca
+              match: small boat
+              item: es:word:barca
+  - key: es-en:a2:weather-forecast:future-review
+    type: grammar
+    title: 'Hará sol, habrá nubes: the forecast'
+    status: published
+    items:
+      - es:grammar:future-review
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There will be clouds in the morning.”?
+          options:
+            - text: Habrán nubes por la mañana.
+            - text: Hará nubes por la mañana.
+            - text: Habrá nubes por la mañana.
+            - text: Serán nubes por la mañana.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Tomorrow it will be very cold.”?
+          options:
+            - text: Mañana será mucho frío.
+            - text: Mañana habrá mucho frío que.
+            - text: Mañana hará mucho frío.
+            - text: Mañana hacerá mucho frío.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “In the afternoon the sun will come out.”?
+          options:
+            - text: Por la tarde salirá el sol.
+            - text: Por la tarde sale ayer el sol.
+            - text: Por la tarde saldrán el sol.
+            - text: Por la tarde saldrá el sol.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The temperature will go up five degrees.”?
+          options:
+            - text: La temperatura subirá cinco grados.
+            - text: La temperatura subiré cinco grados.
+            - text: La temperatura subió cinco grados.
+            - text: La temperatura subirán cinco grados.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El lunes nevará en la sierra.” mean?
+          options:
+            - text: On Monday it will snow in the mountains.
+            - text: On Monday it snowed in the mountains.
+            - text: It snows in the mountains every Monday.
+            - text: We will go to the snow on Monday.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los barcos no podrán salir del puerto.” mean?
+          options:
+            - text: The boats did not leave the port.
+            - text: The boats do not want to leave the port.
+            - text: There will be no boats in the port.
+            - text: The boats will not be able to leave the port.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Estamos a cinco grados bajo cero.” mean?
+          options:
+            - text: It is five degrees below zero.
+            - text: There are five of us below zero.
+            - text: It is less than five degrees above zero.
+            - text: We are five kilometers down.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mañana ___ dos accidentes menos.” (there will be) Which form fits?
+          options:
+            - text: habrá
+            - text: habrán
+            - text: hay
+            - text: había
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ustedes ___ que llevar abrigo.” (will have to) Which form is right?
+          options:
+            - text: tendrán
+            - text: teneremos
+            - text: tenerán
+            - text: tendrás
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one would you hear on the radio?
+          options:
+            - text: ¡Uf, qué lluvia!
+            - text: Lloverá en todo el país.
+            - text: Va a llover, ¿no?
+            - text: Llueve, llueve.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It will rain in the north.
+          before: ''
+          after: ' en el norte.'
+          accept:
+            - text: Lloverá
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There will be a lot of wind tomorrow. (use haber)
+          before: 'Mañana '
+          after: ' mucho viento.'
+          accept:
+            - text: habrá
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It will be hot all week.
+          before: ''
+          after: ' calor toda la semana.'
+          accept:
+            - text: Hará
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We will be able to go to the beach.
+          before: ''
+          after: ' ir a la playa.'
+          accept:
+            - text: Podremos
+            - text: Nosotros podremos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The rain will come from the west. (use venir)
+          before: 'La lluvia '
+          after: ' del oeste.'
+          accept:
+            - text: vendrá
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The temperature will go down at night.
+          before: 'La temperatura '
+          after: ' por la noche.'
+          accept:
+            - text: bajará
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: ellos, future
+          word: salir
+          accept:
+            - text: saldrán
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: yo, future
+          word: hacer
+          accept:
+            - text: haré
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There will be no sun until Friday.
+          answer:
+            text: No habrá sol hasta el viernes.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viernes
+                base: viernes
+                reading: viernes
+                item: es:word:viernes
+          distractors:
+            - surface: hará
+              base: hacer
+              reading: hará
+              item: es:word:hacer
+            - surface: habrán
+              base: haber
+              reading: habrán
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In the south it will be more than thirty degrees. (use haber)
+          answer:
+            text: En el sur habrá más de treinta grados.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sur
+                base: sur
+                reading: sur
+                item: es:word:sur
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: treinta
+                base: treinta
+                reading: treinta
+                item: es:word:treinta
+              - surface: grados
+                base: grado
+                reading: grados
+                item: es:word:grado
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: habrán
+              base: haber
+              reading: habrán
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What will the weather be like tomorrow?
+          answer:
+            text: ¿Qué tiempo hará mañana?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: tiempo
+                base: tiempo
+                reading: tiempo
+                item: es:word:tiempo
+              - surface: hará
+                base: hacer
+                reading: hará
+                item: es:word:hacer
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The firefighters will arrive in ten minutes.
+          answer:
+            text: Los bomberos llegarán en diez minutos.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: bomberos
+                base: bombero
+                reading: bomberos
+                item: es:word:bombero
+              - surface: llegarán
+                base: llegar
+                reading: llegarán
+                item: es:word:llegar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: minutos
+                base: minuto
+                reading: minutos
+                item: es:word:minuto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It will snow all night.
+          answer:
+            text: Nevará toda la noche.
+            tiles:
+              - surface: nevará
+                base: nevar
+                reading: nevará
+                item: es:word:nevar
+              - surface: toda
+                base: todo
+                reading: toda
+                item: es:word:todo
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: es-en:a2:weather-forecast:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:corriente
+      - es:word:interrumpir
+      - es:word:interrupción
+      - es:word:cierre
+      - es:word:superar
+      - es:word:provenir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fibra
+              match: fiber
+              item: es:word:fibra
+            - term: vegano
+              match: vegan
+              item: es:word:vegano
+            - term: vegetariano
+              match: vegetarian
+              item: es:word:vegetariano
+            - term: sabor
+              match: flavor
+              item: es:word:sabor
+            - term: saborear
+              match: to savor
+              item: es:word:saborear
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: zafra
+              match: sugar cane harvest
+              item: es:word:zafra
+            - term: tamaño
+              match: size
+              item: es:word:tamaño
+            - term: volumen
+              match: volume
+              item: es:word:volumen
+            - term: cantidad
+              match: amount
+              item: es:word:cantidad
+            - term: salina
+              match: salt mine
+              item: es:word:salina
+  - key: es-en:a2:weather-forecast:si-command
+    type: grammar
+    title: 'Si llueve, quédate en casa: if this happens, do that'
+    status: published
+    items:
+      - es:grammar:si-command
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If it rains, stay home. (to a friend)”?
+          options:
+            - text: Si lloverá, quédate en casa.
+            - text: Si llueve, quédate en casa.
+            - text: Sí llueve, quédate en casa.
+            - text: Si llueve, te quedes en casa.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you need help, call this number. (polite)”?
+          options:
+            - text: Si necesitará ayuda, llame a este número.
+            - text: Si necesita ayuda, llama usted a este número ayer.
+            - text: Si necesite ayuda, llame a este número.
+            - text: Si necesita ayuda, llame a este número.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If there is ice, do not drive. (to a friend)”?
+          options:
+            - text: Si hay hielo, no conduzcas.
+            - text: Si hay hielo, no conduce.
+            - text: Si habrá hielo, no conduzcas.
+            - text: Si hay hielo, conduces no.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Come early if you can. (to a friend)”?
+          options:
+            - text: Ven temprano si puedes.
+            - text: Ven temprano si podrás.
+            - text: Vienes temprano sí puedes.
+            - text: Ven temprano si poder.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Si oyes la alarma, sal del edificio.” mean?
+          options:
+            - text: If you hear the alarm, leave the building.
+            - text: When you leave the building, the alarm goes off.
+            - text: If you do not hear the alarm, stay in the building.
+            - text: You heard the alarm and left the building.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Si no entienden algo, pregunten.” mean?
+          options:
+            - text: If they ask something, you do not understand.
+            - text: If you do not understand something, ask.
+            - text: They did not understand, so they asked.
+            - text: Ask only if you understand.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No abras la puerta si estás sola.” mean?
+          options:
+            - text: Do not open the door if you are alone.
+            - text: Open the door if you are alone.
+            - text: If you open the door, you will be alone.
+            - text: The door does not open if you are alone.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Si ___ frío, ponte el abrigo.” Which form fits?
+          options:
+            - text: tendrás
+            - text: tener
+            - text: tienes
+            - text: ten
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Si ves a Luis, ___ que lo espero.” (to a friend) Which form fits?
+          options:
+            - text: le dices no
+            - text: digas
+            - text: dígale tú
+            - text: dile
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the difference between “si” and “sí”?
+          options:
+            - text: “Si” is “if”, and “sí” is “yes”.
+            - text: “Si” is “yes”, and “sí” is “if”.
+            - text: There is no difference.
+            - text: “Sí” is only for questions.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If you are thirsty, drink water. (to a friend)
+          before: 'Si tienes sed, '
+          after: ' agua.'
+          accept:
+            - text: bebe
+            - text: toma
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If it snows, do not go out. (to a friend)
+          before: 'Si nieva, no '
+          after: .
+          accept:
+            - text: salgas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you have a question, ask the assistant. (polite; use dependiente)
+          before: 'Si '
+          after: ' una pregunta, pregúntele al dependiente.'
+          accept:
+            - text: tiene
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you go out, put on your coat. (to a friend; use ponerse)
+          before: 'Si sales, '
+          after: ' el abrigo.'
+          accept:
+            - text: ponte
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Call me if there is any problem. (to a friend)
+          before: ''
+          after: ' si hay algún problema.'
+          accept:
+            - text: Llámame
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If they come, open the door for them. (to a friend)
+          before: 'Si vienen, '
+          after: ' la puerta.'
+          accept:
+            - text: ábreles
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you are cold, close the window. (to a friend)
+          answer:
+            text: Si tienes frío, cierra la ventana.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: cierra
+                base: cerrar
+                reading: cierra
+                item: es:word:cerrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ventana
+                base: ventana
+                reading: ventana
+                item: es:word:ventana
+          distractors:
+            - surface: tendrás
+              base: tener
+              reading: tendrás
+              item: es:word:tener
+            - surface: cierre
+              base: cierre
+              reading: cierre
+              item: es:word:cierre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you see the bus, tell me. (to a friend; use avisar)
+          answer:
+            text: Si ves el autobús, avísame.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: ves
+                base: ver
+                reading: ves
+                item: es:word:ver
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+              - surface: avísame
+                base: avisar
+                reading: avísame
+                item: es:word:avisar
+          distractors:
+            - surface: verás
+              base: ver
+              reading: verás
+              item: es:word:ver
+            - surface: me
+              base: me
+              reading: me
+              item: es:word:me
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If you do not know the answer, do not answer. (to a friend)
+          answer:
+            text: Si no sabes la respuesta, no contestes.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sabes
+                base: saber
+                reading: sabes
+                item: es:word:saber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: respuesta
+                base: respuesta
+                reading: respuesta
+                item: es:word:respuesta
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: contestes
+                base: contestar
+                reading: contestes
+                item: es:word:contestar
+          distractors:
+            - surface: sí
+              base: sí
+              reading: sí
+              item: es:word:sí
+            - surface: contestas
+              base: contestar
+              reading: contestas
+              item: es:word:contestar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 6
+              - 0
+              - 5
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If you are tired, rest a little. (to a man, a friend)
+          answer:
+            text: Si estás cansado, descansa un poco.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: estás
+                base: estar
+                reading: estás
+                item: es:word:estar
+              - surface: cansado
+                base: cansado
+                reading: cansado
+                item: es:word:cansado
+              - surface: descansa
+                base: descansar
+                reading: descansa
+                item: es:word:descansar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If you go to the beach, do not forget the towel. (to a friend)
+          answer:
+            text: Si vas a la playa, no olvides la toalla.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: vas
+                base: ir
+                reading: vas
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: olvides
+                base: olvidar
+                reading: olvides
+                item: es:word:olvidar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: toalla
+                base: toalla
+                reading: toalla
+                item: es:word:toalla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 3
+              - 8
+              - 0
+              - 1
+              - 2
+              - 7
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: If you want to learn, practice every day. (to several people)
+          answer:
+            text: Si quieren aprender, practiquen todos los días.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: aprender
+                base: aprender
+                reading: aprender
+                item: es:word:aprender
+              - surface: practiquen
+                base: practicar
+                reading: practiquen
+                item: es:word:practicar
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: días
+                base: día
+                reading: días
+                item: es:word:día
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: If you do not feel well, go to the doctor. (polite)
+          answer:
+            text: Si no se siente bien, vaya al médico.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: siente
+                base: sentir
+                reading: siente
+                item: es:word:sentir
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: vaya
+                base: ir
+                reading: vaya
+                item: es:word:ir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:weather-forecast:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:weather-forecast:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is twenty degrees today.”?
+          options:
+            - text: Hoy hay veinte cierres.
+            - text: Hoy hay veinte grados.
+            - text: Hoy hace veinte refrescos.
+            - text: Hoy hay veinte superficies.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “La lluvia interrumpió el partido.” mean?
+          options:
+            - text: They played the match in the rain.
+            - text: The match ended before the rain.
+            - text: It rained after the match.
+            - text: The rain interrupted the match.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who puts out a fire?
+          options:
+            - text: el bombero
+            - text: el refugiado
+            - text: el pescador
+            - text: el piloto
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you see where the sky meets the sea?
+          options:
+            - text: la tierra
+            - text: el horizonte
+            - text: la alarma
+            - text: la corriente
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Something that you cannot do without is…
+          options:
+            - text: imprescindible
+            - text: regular
+            - text: constante
+            - text: temporal
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There will be storms on the coast. (use haber)
+          before: ''
+          after: ' temporales en la costa.'
+          accept:
+            - text: Habrá
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you hear the alarm, go out. (to a friend)
+          before: 'Si oyes la alarma, '
+          after: .
+          accept:
+            - text: sal
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It will be sunny tomorrow. (use hacer)
+          before: 'Mañana '
+          after: ' sol.'
+          accept:
+            - text: hará
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The earth is wet after the rain.
+          answer:
+            text: La tierra está húmeda después de la lluvia.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tierra
+                base: tierra
+                reading: tierra
+                item: es:word:tierra
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: húmeda
+                base: húmedo
+                reading: húmeda
+                item: es:word:húmedo
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: lluvia
+                base: lluvia
+                reading: lluvia
+                item: es:word:lluvia
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: húmedo
+              base: húmedo
+              reading: húmedo
+              item: es:word:húmedo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 0
+              - 7
+              - 6
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If it snows, there will be no classes.
+          answer:
+            text: Si nieva, no habrá clases.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: nieva
+                base: nevar
+                reading: nieva
+                item: es:word:nevar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: clases
+                base: clase
+                reading: clases
+                item: es:word:clase
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cerebro
+              match: brain
+              item: es:word:cerebro
+            - term: mente
+              match: mind
+              item: es:word:mente
+            - term: medicinal
+              match: medicinal
+              item: es:word:medicinal
+            - term: infectar
+              match: to infect
+              item: es:word:infectar
+            - term: fatiga
+              match: fatigue
+              item: es:word:fatiga
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: liberar
+              match: to free
+              item: es:word:liberar
+            - term: materno
+              match: maternal
+              item: es:word:materno
+            - term: droga
+              match: drug
+              item: es:word:droga
+            - term: alcohólico
+              match: alcoholic
+              item: es:word:alcohólico
+            - term: medida
+              match: measure
+              item: es:word:medida
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fortaleza
+              match: fortress
+              item: es:word:fortaleza
+            - term: resistente
+              match: resistant
+              item: es:word:resistente
+            - term: frágil
+              match: fragile
+              item: es:word:frágil
+            - term: natación
+              match: swimming
+              item: es:word:natación
+            - term: olimpiada
+              match: Olympics
+              item: es:word:olimpiada
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sauna
+              match: sauna
+              item: es:word:sauna
+            - term: habitual
+              match: usual
+              item: es:word:habitual
+            - term: movimiento
+              match: movement
+              item: es:word:movimiento
+            - term: arco
+              match: arch
+              item: es:word:arco
+            - term: cruz
+              match: cross
+              item: es:word:cruz
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barra
+              match: bar
+              item: es:word:barra
+            - term: pila
+              match: battery
+              item: es:word:pila
+            - term: informática
+              match: computer science
+              item: es:word:informática
+            - term: informático
+              match: computer
+              item: es:word:informático
+            - term: tecnología
+              match: technology
+              item: es:word:tecnología

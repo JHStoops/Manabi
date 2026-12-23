@@ -1,0 +1,1412 @@
+# A2 unit 114. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:technology
+section: es-en:a2-5
+title: Computers
+status: published
+lessons:
+  - key: es-en:a2:technology:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:informática
+      - es:word:informático
+      - es:word:tecnología
+      - es:word:tecnológico
+      - es:word:portátil
+      - es:word:web
+      - es:word:imposible
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: león
+              match: lion
+              item: es:word:león
+            - term: tigre
+              match: tiger
+              item: es:word:tigre
+            - term: puma
+              match: puma
+              item: es:word:puma
+            - term: vicuña
+              match: vicuna
+              item: es:word:vicuña
+            - term: cóndor
+              match: condor
+              item: es:word:cóndor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: flora
+              match: flora
+              item: es:word:flora
+            - term: hábitat
+              match: habitat
+              item: es:word:hábitat
+            - term: acuario
+              match: aquarium
+              item: es:word:acuario
+            - term: variedad
+              match: variety
+              item: es:word:variedad
+            - term: visión
+              match: vision
+              item: es:word:visión
+  - key: es-en:a2:technology:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:vía
+      - es:word:usuario
+      - es:word:usual
+      - es:word:aplicación
+      - es:word:aplicar
+      - es:word:programar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: caimán
+              match: alligator
+              item: es:word:caimán
+            - term: mamífero
+              match: mammal
+              item: es:word:mamífero
+            - term: reptil
+              match: reptile
+              item: es:word:reptil
+            - term: salvaje
+              match: wild
+              item: es:word:salvaje
+            - term: insecto
+              match: insect
+              item: es:word:insecto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: olfato
+              match: sense of smell
+              item: es:word:olfato
+            - term: oler
+              match: to smell
+              item: es:word:oler
+            - term: olor
+              match: smell
+              item: es:word:olor
+            - term: león
+              match: lion
+              item: es:word:león
+            - term: tigre
+              match: tiger
+              item: es:word:tigre
+  - key: es-en:a2:technology:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:grabar
+      - es:word:guardar
+      - es:word:desconectar
+      - es:word:red
+      - es:word:chip
+      - es:word:cable
+      - es:word:máquina
+      - es:word:falla
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mariposa
+              match: butterfly
+              item: es:word:mariposa
+            - term: gallina
+              match: hen
+              item: es:word:gallina
+            - term: langosta
+              match: lobster
+              item: es:word:langosta
+            - term: ratón
+              match: mouse
+              item: es:word:ratón
+            - term: uña
+              match: nail
+              item: es:word:uña
+  - key: es-en:a2:technology:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:instalar
+      - es:word:instalación
+      - es:word:automático
+      - es:word:función
+      - es:word:uso
+      - es:word:activar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: macho
+              match: male
+              item: es:word:macho
+            - term: pico
+              match: beak
+              item: es:word:pico
+            - term: ex
+              match: former
+              item: es:word:ex
+            - term: extinción
+              match: extinction
+              item: es:word:extinción
+            - term: fauna
+              match: fauna
+              item: es:word:fauna
+  - key: es-en:a2:technology:estar-a-punto
+    type: grammar
+    title: 'Estoy a punto de salir: about to do something'
+    status: published
+    items:
+      - es:grammar:estar-a-punto
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The program is about to start.”?
+          options:
+            - text: El programa está a punto de empezar.
+            - text: El programa es a punto de empezar.
+            - text: El programa está a punto empezar.
+            - text: El programa está al punto de empieza.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I was about to call you. (to a friend)”?
+          options:
+            - text: Estuve a punto llamarte.
+            - text: Estaba a punto de llamarte.
+            - text: Estaba a punto de te llamar.
+            - text: Estoy a punto de llamarte.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I have just installed it. (the application)”?
+          options:
+            - text: Acabo de instalarla.
+            - text: Acabo instalarla.
+            - text: Estoy a punto de instalarla.
+            - text: Voy a instalarla.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is about to rain.”?
+          options:
+            - text: Está a punto de lloviendo.
+            - text: Es a punto de llover.
+            - text: Está a punto de llover.
+            - text: Acaba de llover.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “La batería está a punto de acabarse.” mean?
+          options:
+            - text: The battery is about to run out.
+            - text: The battery has just run out.
+            - text: The battery never runs out.
+            - text: I am about to buy a battery.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Estábamos a punto de comer cuando llegaste.” mean?
+          options:
+            - text: We had just eaten when you arrived.
+            - text: We were about to eat when you arrived.
+            - text: We ate when you arrived.
+            - text: We are going to eat when you arrive.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mi hermana está a punto de terminar la carrera.” mean?
+          options:
+            - text: My sister is about to finish her degree.
+            - text: My sister has just finished her degree.
+            - text: My sister is about to start her degree.
+            - text: My sister does not want to finish her degree.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: The bus will leave in ten seconds. What do you say?
+          options:
+            - text: Acaba de salir.
+            - text: Ya ha salido.
+            - text: Está a punto de salir.
+            - text: Saldrá mañana.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Estoy ___ punto de salir.” Which word is missing?
+          options:
+            - text: a
+            - text: en
+            - text: de
+            - text: al
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ a punto de guardar el archivo cuando se fue la luz.” Which form
+            fits?
+          options:
+            - text: Estuve siempre
+            - text: Estoy
+            - text: Estaba
+            - text: Estaré
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The movie is about to end.
+          before: 'La película está a '
+          after: ' de terminar.'
+          accept:
+            - text: punto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are about to arrive.
+          before: 'Están '
+          after: ' punto de llegar.'
+          accept:
+            - text: a
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was about to go to bed. (use acostarse)
+          before: 'Estaba a punto de '
+          after: .
+          accept:
+            - text: acostarme
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are about to buy a house.
+          before: ''
+          after: ' a punto de comprar una casa.'
+          accept:
+            - text: Estamos
+            - text: Nosotros estamos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My phone has just turned off. (use apagarse)
+          before: 'Mi teléfono '
+          after: ' de apagarse.'
+          accept:
+            - text: acaba
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The computer was about to break. (use romperse)
+          before: 'La computadora '
+          after: ' a punto de romperse.'
+          accept:
+            - text: estaba
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Hurry up, the train is about to leave! (to a friend)
+          answer:
+            text: ¡Apúrate, el tren está a punto de salir!
+            tiles:
+              - surface: apúrate
+                base: apurar
+                reading: apúrate
+                item: es:word:apurar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: salir
+                base: salir
+                reading: salir
+                item: es:word:salir
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: saliendo
+              base: salir
+              reading: saliendo
+              item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I was about to tell you. (to a friend; use decir)
+          answer:
+            text: Estaba a punto de decírtelo.
+            tiles:
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: decírtelo
+                base: decir
+                reading: decírtelo
+                item: es:word:decir
+          distractors:
+            - surface: diciendo
+              base: decir
+              reading: diciendo
+              item: es:word:decir
+            - surface: estuve
+              base: estar
+              reading: estuve
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The battery is about to run out.
+          answer:
+            text: La batería está a punto de acabarse.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: batería
+                base: batería
+                reading: batería
+                item: es:word:batería
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: acabarse
+                base: acabar
+                reading: acabarse
+                item: es:word:acabar
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: acaba
+              base: acabar
+              reading: acaba
+              item: es:word:acabar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: They are about to close the store.
+          answer:
+            text: Están a punto de cerrar la tienda.
+            tiles:
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cerrar
+                base: cerrar
+                reading: cerrar
+                item: es:word:cerrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: cierran
+              base: cerrar
+              reading: cierran
+              item: es:word:cerrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am about to finish the book.
+          answer:
+            text: Estoy a punto de terminar el libro.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: terminar
+                base: terminar
+                reading: terminar
+                item: es:word:terminar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The boat is about to sink.
+          answer:
+            text: El barco está a punto de hundirse.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: barco
+                base: barco
+                reading: barco
+                item: es:word:barco
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: hundirse
+                base: hundir
+                reading: hundirse
+                item: es:word:hundir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Careful, the glass is about to fall!
+          answer:
+            text: ¡Cuidado, el vaso está a punto de caerse!
+            tiles:
+              - surface: cuidado
+                base: cuidado
+                reading: cuidado
+                item: es:word:cuidado
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vaso
+                base: vaso
+                reading: vaso
+                item: es:word:vaso
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: caerse
+                base: caer
+                reading: caerse
+                item: es:word:caer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: We were about to leave when you called. (to a friend; use salir)
+          answer:
+            text: Estábamos a punto de salir cuando llamaste.
+            tiles:
+              - surface: estábamos
+                base: estar
+                reading: estábamos
+                item: es:word:estar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: punto
+                base: punto
+                reading: punto
+                item: es:word:punto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: salir
+                base: salir
+                reading: salir
+                item: es:word:salir
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: llamaste
+                base: llamar
+                reading: llamaste
+                item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:technology:prefixes-des-in
+    type: grammar
+    title: 'Desconectar, imposible: words with des- and in-'
+    status: published
+    items:
+      - es:grammar:prefixes-des-in
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “an uncomfortable chair”?
+          options:
+            - text: una silla descómoda
+            - text: una silla imcómoda
+            - text: una silla no comodidad
+            - text: una silla incómoda
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is impossible.”?
+          options:
+            - text: Es inposible.
+            - text: Es desposible.
+            - text: Es imposible.
+            - text: Es iposible.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Disconnect the cable, please. (polite)”?
+          options:
+            - text: Inconecte el cable, por favor.
+            - text: Conecte el cable, por favor.
+            - text: Desconecte el cable, por favor.
+            - text: No conectado el cable, por favor.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My sister is very impatient.”?
+          options:
+            - text: Mi hermana es muy inpaciente.
+            - text: Mi hermana es muy despaciente.
+            - text: Mi hermana es muy paciente.
+            - text: Mi hermana es muy impaciente.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El dinero desapareció.” mean?
+          options:
+            - text: The money appeared.
+            - text: The money was dirty.
+            - text: The money was not enough.
+            - text: The money disappeared.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Es una zona insegura de noche.” mean?
+          options:
+            - text: It is an unsafe area at night.
+            - text: It is a safe area at night.
+            - text: I am not sure about the area.
+            - text: The area is closed at night.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No desordenes mi cuarto.” mean?
+          options:
+            - text: Do not mess up my room.
+            - text: Do not tidy my room.
+            - text: Do not come into my room.
+            - text: My room is not a mess.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “confiar”?
+          options:
+            - text: inconfiar
+            - text: desconfiar
+            - text: imconfiar
+            - text: no confianza
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “In-” or “im-”? The opposite of “perfecto” is…
+          options:
+            - text: imperfecto
+            - text: inperfecto
+            - text: desperfecto
+            - text: irperfecto
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word means “not very useful”?
+          options:
+            - text: muy útil
+            - text: desútil
+            - text: poco útil
+            - text: imútil
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The sofa is very uncomfortable.
+          before: 'El sofá es muy '
+          after: .
+          accept:
+            - text: incómodo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is impossible to finish today.
+          before: 'Es '
+          after: ' terminar hoy.'
+          accept:
+            - text: imposible
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The cat disappeared a week ago. (use aparecer)
+          before: 'El gato '
+          after: ' hace una semana.'
+          accept:
+            - text: desapareció
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Before you leave, disconnect the computer. (to a friend; use irse)
+          before: 'Antes de irte, '
+          after: ' la computadora.'
+          accept:
+            - text: desconecta
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not trust him. (use confiar)
+          before: ''
+          after: ' de él.'
+          accept:
+            - text: Desconfío
+            - text: No confío
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is insecure and shy.
+          before: 'Es '
+          after: ' y tímido.'
+          accept:
+            - text: inseguro
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: opposite
+          word: posible
+          accept:
+            - text: imposible
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: opposite
+          word: conectar
+          accept:
+            - text: desconectar
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: opposite
+          word: cómodo
+          accept:
+            - text: incómodo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is impossible to sleep with this noise.
+          answer:
+            text: Es imposible dormir con este ruido.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: imposible
+                base: imposible
+                reading: imposible
+                item: es:word:imposible
+              - surface: dormir
+                base: dormir
+                reading: dormir
+                item: es:word:dormir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: ruido
+                base: ruido
+                reading: ruido
+                item: es:word:ruido
+          distractors:
+            - surface: durmiendo
+              base: dormir
+              reading: durmiendo
+              item: es:word:dormir
+            - surface: desposible
+              base: desposible
+              reading: desposible
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My brother always messes up the kitchen.
+          answer:
+            text: Mi hermano siempre desordena la cocina.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: desordena
+                base: desordenar
+                reading: desordena
+                item: es:word:desordenar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+          distractors:
+            - surface: ordena
+              base: ordenar
+              reading: ordena
+              item: es:word:ordenar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not disconnect the machine. (to a friend)
+          answer:
+            text: No desconectes la máquina.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: desconectes
+                base: desconectar
+                reading: desconectes
+                item: es:word:desconectar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: máquina
+                base: máquina
+                reading: máquina
+                item: es:word:máquina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Why are you so impatient? (to a friend)
+          answer:
+            text: ¿Por qué eres tan impaciente?
+            tiles:
+              - surface: por qué
+                base: por qué
+                reading: por qué
+                item: es:word:por_qué
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: tan
+                base: tan
+                reading: tan
+                item: es:word:tan
+              - surface: impaciente
+                base: impaciente
+                reading: impaciente
+                item: es:word:impaciente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:technology:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:technology:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Save the file before you turn it off. (to a
+            friend)”?
+          options:
+            - text: Guarda el archivo antes de apagarla.
+            - text: Graba la red antes de apagarla.
+            - text: Guarda el cable antes de apagarla.
+            - text: Instala el archivo antes de apagarla.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “La máquina tiene una falla.” mean?
+          options:
+            - text: The machine is missing.
+            - text: The machine fell.
+            - text: The machine has a new function.
+            - text: The machine has a fault.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you call a computer that you can carry with you?
+          options:
+            - text: usual
+            - text: automático
+            - text: tecnológico
+            - text: portátil
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “conectar”?
+          options:
+            - text: activar
+            - text: desconectar
+            - text: instalar
+            - text: aplicar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have to install a new application.
+          before: 'Tengo que '
+          after: ' una nueva aplicación.'
+          accept:
+            - text: instalar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The screen is about to turn off.
+          before: 'La pantalla está a '
+          after: ' de apagarse.'
+          accept:
+            - text: punto
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The door opens automatically.
+          answer:
+            text: La puerta se abre de forma automática.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: abre
+                base: abrir
+                reading: abre
+                item: es:word:abrir
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: forma
+                base: forma
+                reading: forma
+                item: es:word:forma
+              - surface: automática
+                base: automático
+                reading: automática
+                item: es:word:automático
+          distractors:
+            - surface: automático
+              base: automático
+              reading: automático
+              item: es:word:automático
+            - surface: abren
+              base: abrir
+              reading: abren
+              item: es:word:abrir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This machine is very easy to use.
+          answer:
+            text: Esta máquina es muy fácil de usar.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: máquina
+                base: máquina
+                reading: máquina
+                item: es:word:máquina
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: usar
+                base: usar
+                reading: usar
+                item: es:word:usar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ciencia
+              match: science
+              item: es:word:ciencia
+            - term: científico
+              match: scientific
+              item: es:word:científico
+            - term: laboratorio
+              match: laboratory
+              item: es:word:laboratorio
+            - term: experimentar
+              match: to experiment
+              item: es:word:experimentar
+            - term: experto
+              match: expert
+              item: es:word:experto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: investigar
+              match: to investigate
+              item: es:word:investigar
+            - term: investigación
+              match: research
+              item: es:word:investigación
+            - term: descubrimiento
+              match: discovery
+              item: es:word:descubrimiento
+            - term: invención
+              match: invention
+              item: es:word:invención
+            - term: biólogo
+              match: biologist
+              item: es:word:biólogo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: biológico
+              match: biological
+              item: es:word:biológico
+            - term: demostrar
+              match: to demonstrate
+              item: es:word:demostrar
+            - term: observación
+              match: observation
+              item: es:word:observación
+            - term: hecho
+              match: fact
+              item: es:word:hecho
+            - term: fórmula
+              match: formula
+              item: es:word:fórmula
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: elemento
+              match: element
+              item: es:word:elemento
+            - term: líquido
+              match: liquid
+              item: es:word:líquido
+            - term: compuesto
+              match: compound
+              item: es:word:compuesto
+            - term: mineral
+              match: mineral
+              item: es:word:mineral
+            - term: fenómeno
+              match: phenomenon
+              item: es:word:fenómeno
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: absoluto
+              match: absolute
+              item: es:word:absoluto
+            - term: matemático
+              match: mathematical
+              item: es:word:matemático
+            - term: técnica
+              match: technique
+              item: es:word:técnica
+            - term: técnico
+              match: technician
+              item: es:word:técnico
+            - term: averiguar
+              match: to find out
+              item: es:word:averiguar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: precisar
+              match: to specify
+              item: es:word:precisar
+            - term: definir
+              match: to define
+              item: es:word:definir
+            - term: identificar
+              match: to identify
+              item: es:word:identificar
+            - term: detalle
+              match: detail
+              item: es:word:detalle
+            - term: concreto
+              match: specific
+              item: es:word:concreto
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: concepto
+              match: concept
+              item: es:word:concepto
+            - term: ecología
+              match: ecology
+              item: es:word:ecología
+            - term: contaminación
+              match: pollution
+              item: es:word:contaminación
+            - term: sostenible
+              match: sustainable
+              item: es:word:sostenible
+            - term: energía
+              match: energy
+              item: es:word:energía
