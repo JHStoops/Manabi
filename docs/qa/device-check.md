@@ -4,7 +4,7 @@ What to check by hand before v1.0 (issue #87; SRS section 7, "Manual check on re
 
 ## Already automated
 
-- `apps/web/e2e/accessibility.spec.ts` runs [axe](https://github.com/dequelabs/axe-core) on the main screens, the lesson player and the admin screens, at desktop and phone size, and fails on any serious or critical finding. It checks three screens in all five themes, light and dark (NFR-30).
+- `apps/web/e2e/accessibility.spec.ts` runs [axe](https://github.com/dequelabs/axe-core) on the main screens, the lesson player and the admin screens, at desktop and phone size, and fails on any finding. It checks four screens in all five themes, light and dark, that each screen has its own title, that following a link moves the focus and says the new screen's name, and that the learner's screens fit 320 px (NFR-30).
 - `contrast.test.ts` and `themes.test.ts` check every theme's color pairs (NFR-30).
 - `smoke.spec.ts` checks the size of the tabs and their keyboard order (IF-03).
 - `drawing.spec.ts` draws kanji with a mouse and with touch in Chromium (FR-072).
@@ -35,7 +35,9 @@ NFR-40: the current and the previous major version of each. Write the version te
 Once on a desktop, without touching the mouse:
 
 - [ ] Tab reaches every control in a sensible order, and the focused control is always visible.
-- [ ] A lesson can be finished with the keyboard alone: number keys choose, Enter checks and continues.
+- [ ] A lesson can be finished with the keyboard alone: number keys choose, Enter checks and continues; "Can't draw now" passes a drawing exercise.
+- [ ] With the number keys turned off in the profile, they do nothing in a lesson.
+- [ ] In a high-contrast mode (Windows contrast themes, or forced colors in the browser's developer tools), what is chosen, where the focus is and every button are plain to see.
 - [ ] Menus and dialogs (course selector, word card, add to list, achievements) close with Escape and give the focus back.
 - [ ] With text at 200% zoom nothing is cut off or overlaps.
 
@@ -43,7 +45,10 @@ Once with a screen reader (VoiceOver on an iPhone or a Mac, TalkBack on Android,
 
 - [ ] The Learn path reads each lesson's name and state.
 - [ ] An exercise reads its question and options, and the result after Check is read out.
-- [ ] Japanese text is read in Japanese.
+- [ ] Following a link reads the new screen's name, and reading on starts at its top.
+- [ ] Matching a pair and moving a word or sentence piece are read out.
+- [ ] A refused form reads what is wrong, with the focus in the field to put right.
+- [ ] Japanese text is read in Japanese, also inside an English title such as "Kanji 上 下 中".
 
 ## New learner trial (NFR-32)
 

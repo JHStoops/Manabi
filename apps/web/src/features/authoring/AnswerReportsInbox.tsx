@@ -4,7 +4,7 @@ import type { AcceptScope, AnswerReport } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Section } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, MixedText } from '../../ui';
 
 // FR-229, Product Spec section 11: the answer reports inbox. Open reports, oldest first; accept
 // adds the reported answer to the exercise's accept list (pinning a generated exercise first) or,
@@ -99,12 +99,22 @@ export function AnswerReportsInbox() {
                     reporter: report.reporter ?? t('authoring.reports.deletedReporter'),
                   })}
                 </p>
-                {typeof prompt === 'string' && <p>{prompt}</p>}
+                {typeof prompt === 'string' && (
+                  <p>
+                    <MixedText text={prompt} />
+                  </p>
+                )}
                 <p>
-                  {t('authoring.reports.answer')} <strong>{report.givenAnswer}</strong>
+                  {t('authoring.reports.answer')}{' '}
+                  <strong>
+                    <MixedText text={report.givenAnswer} />
+                  </strong>
                 </p>
                 <p>
-                  {t('authoring.reports.acceptList')} <span>{acceptList(report).join(', ')}</span>
+                  {t('authoring.reports.acceptList')}{' '}
+                  <span>
+                    <MixedText text={acceptList(report).join(', ')} />
+                  </span>
                 </p>
                 {report.acceptScopes.length > 1 ? (
                   <fieldset>

@@ -3,9 +3,18 @@ import type { ApiClient } from '@manabi/api-client';
 import type { LibraryItemDetail } from '@manabi/core';
 import '../../i18n';
 import { ApiContext } from '../../state/session';
+import { AppThemeProvider } from '../../theme';
 import { ItemProgressButtons } from './ItemProgressButtons';
 
 // FR-116: reset to stage 1 or retire, from an item's detail page.
+
+beforeAll(() => {
+  window.matchMedia = (() => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+  })) as unknown as typeof window.matchMedia;
+});
 
 const item = (stage: number | null) =>
   ({
@@ -28,7 +37,9 @@ function show(stage: number | null, PATCH = jest.fn(() => Promise.resolve({ face
   const onChange = jest.fn();
   render(
     <ApiContext.Provider value={{ PATCH } as unknown as ApiClient}>
-      <ItemProgressButtons item={item(stage)} onChange={onChange} />
+      <AppThemeProvider>
+        <ItemProgressButtons item={item(stage)} onChange={onChange} />
+      </AppThemeProvider>
     </ApiContext.Provider>,
   );
   return { PATCH, onChange };

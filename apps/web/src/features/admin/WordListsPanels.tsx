@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BlockedWord, SupplementaryWord } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { Form, Section, scrollable } from './ui';
-import { Button, Table } from '../../ui';
+import { Button, Table, MixedText } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** FR-234: the supplementary common words per level; add, edit, remove, filter by level. */
@@ -12,6 +12,7 @@ export function SupplementaryWordsPanel() {
   const { t } = useTranslation();
   const api = useApi();
   const [words, setWords] = useState<SupplementaryWord[]>([]);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   const [filter, setFilter] = useState('');
   const [editing, setEditing] = useState<number | null>(null);
@@ -30,6 +31,12 @@ export function SupplementaryWordsPanel() {
     [api, fail],
   );
   useEffect(() => void load(), [load]);
+
+  // WCAG 2.4.3: Edit opens the form above the table, so the focus goes there.
+  const firstField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (editing !== null) firstField.current?.focus();
+  }, [editing]);
 
   const levels = [...new Set(words.map((w) => w.level))].sort();
   const shown = filter && levels.includes(filter) ? words.filter((w) => w.level === filter) : words;
@@ -64,6 +71,7 @@ export function SupplementaryWordsPanel() {
           body: { level, written, reading, note: note || null },
         });
       }
+      if (editing !== null) heading.current?.focus();
       reset();
       await load();
     } catch (err) {
@@ -85,6 +93,7 @@ export function SupplementaryWordsPanel() {
       });
       if (editing === word.id) reset();
       await load();
+      heading.current?.focus();
     } catch (err) {
       fail(err);
     }
@@ -92,7 +101,9 @@ export function SupplementaryWordsPanel() {
 
   return (
     <Section aria-labelledby="admin-supplementary" {...scrollable}>
-      <h2 id="admin-supplementary">{t('admin.wordLists.supplementaryTitle')}</h2>
+      <h2 id="admin-supplementary" ref={heading} tabIndex={-1}>
+        {t('admin.wordLists.supplementaryTitle')}
+      </h2>
       <p>{t('admin.wordLists.saveNote')}</p>
       <Form onSubmit={submit}>
         <label>
@@ -106,7 +117,12 @@ export function SupplementaryWordsPanel() {
         </label>
         <label>
           {t('admin.wordLists.level')}
-          <input required value={level} onChange={(e) => setLevel(e.target.value)} />
+          <input
+            ref={firstField}
+            required
+            value={level}
+            onChange={(e) => setLevel(e.target.value)}
+          />
         </label>
         <label>
           {t('admin.wordLists.written')}
@@ -124,12 +140,19 @@ export function SupplementaryWordsPanel() {
           {editing === null ? t('admin.wordLists.add') : t('admin.wordLists.save')}
         </Button>
         {editing !== null && (
-          <Button variant="secondary" type="button" onClick={reset}>
+          <Button
+            variant="secondary"
+            type="button"
+            onClick={() => {
+              reset();
+              heading.current?.focus();
+            }}
+          >
             {t('admin.wordLists.cancel')}
           </Button>
         )}
       </Form>
-      {message && <p role="status">{message}</p>}
+      {message && <p role="alert">{message}</p>}
       <label>
         {t('admin.wordLists.level')}{' '}
         <select
@@ -163,8 +186,12 @@ export function SupplementaryWordsPanel() {
               <tr key={w.id}>
                 <td>{w.course}</td>
                 <td>{w.level}</td>
-                <td>{w.written}</td>
-                <td>{w.reading}</td>
+                <td>
+                  <MixedText text={w.written} />
+                </td>
+                <td>
+                  <MixedText text={w.reading} />
+                </td>
                 <td>{w.note ?? ''}</td>
                 <td>
                   <Button
@@ -196,6 +223,7 @@ export function BlockedWordsPanel() {
   const { t } = useTranslation();
   const api = useApi();
   const [words, setWords] = useState<BlockedWord[]>([]);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   const [lang, setLang] = useState('');
   const [word, setWord] = useState('');
@@ -231,6 +259,7 @@ export function BlockedWordsPanel() {
         params: { path: { id: String(w.id) } },
       });
       await load();
+      heading.current?.focus();
     } catch (err) {
       fail(err);
     }
@@ -238,7 +267,9 @@ export function BlockedWordsPanel() {
 
   return (
     <Section aria-labelledby="admin-blocked" {...scrollable}>
-      <h2 id="admin-blocked">{t('admin.wordLists.blockedTitle')}</h2>
+      <h2 id="admin-blocked" ref={heading} tabIndex={-1}>
+        {t('admin.wordLists.blockedTitle')}
+      </h2>
       <Form onSubmit={add}>
         <label>
           {t('admin.wordLists.lang')}
@@ -252,7 +283,7 @@ export function BlockedWordsPanel() {
           {t('admin.wordLists.block')}
         </Button>
       </Form>
-      {message && <p role="status">{message}</p>}
+      {message && <p role="alert">{message}</p>}
       {words.length === 0 ? (
         <p>{t('admin.wordLists.noBlocked')}</p>
       ) : (
@@ -268,7 +299,7 @@ export function BlockedWordsPanel() {
             {words.map((w) => (
               <tr key={w.id}>
                 <td>{w.lang}</td>
-                <td>{w.word}</td>
+                <td lang={w.lang}>{w.word}</td>
                 <td>
                   <Button
                     variant="secondary"

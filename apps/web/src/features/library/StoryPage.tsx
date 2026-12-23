@@ -1,3 +1,4 @@
+import { panel } from '../../theme';
 import { useEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
@@ -9,9 +10,10 @@ import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { plugins } from '../../state/plugins';
 import { useApi } from '../../state/session';
-import { Button } from '../../ui';
+import { Button, Segmented } from '../../ui';
 import { BackLink } from './BackLink';
 import { Practice } from './PracticeLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-253: a story, read one sentence at a time or all at once. Each sentence has tap-to-define
 // (FR-093), furigana (FR-140), audio (FR-130) and a translation the learner opens on demand.
@@ -24,7 +26,30 @@ const Controls = styled.div`
   margin: ${({ theme }) => theme.spacing(3)} 0;
 `;
 
+const Page = styled.div`
+  max-width: 760px;
+  margin: 0 auto;
+  > [role='group'] + p {
+    margin: ${({ theme }) => theme.spacing(4)} 0 ${({ theme }) => theme.spacing(2)};
+    color: ${({ theme }) => theme.colors.textMuted};
+    font-size: ${({ theme }) => theme.fontSizes.small};
+  }
+  > [role='note'] {
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+`;
+
+/** Back and Next: as wide as a thumb needs on a phone. */
+const Steps = styled(Controls)`
+  button {
+    flex: 1 1 8rem;
+    min-height: 52px;
+  }
+`;
+
 const Block = styled.div`
+  ${({ theme }) => panel(theme)};
+  padding: ${({ theme }) => theme.spacing(4)} ${({ theme }) => theme.spacing(5)};
   margin: ${({ theme }) => theme.spacing(3)} 0;
   font-size: ${({ theme }) => theme.fontSizes.title};
   line-height: 2;
@@ -150,102 +175,95 @@ export default function StoryPage() {
 
   return (
     <SpeechProvider locale={plugin.ttsVoice.locale}>
-      <BackLink to="/library/stories">{t('stories.title')}</BackLink>
-      <h1 ref={titleRef} tabIndex={-1}>
-        {story.icon && <span aria-hidden="true">{story.icon} </span>}
-        {story.title}
-      </h1>
-      {story.beyond && !beyondDismissed && (
-        <p role="note">
-          {t('stories.beyond', {
-            level: story.beyond.levelCode,
-            unit: story.beyond.unitTitle,
-          })}{' '}
-          <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
-            {t('stories.dismiss')}
-          </Button>
-        </p>
-      )}
-      <Controls role="group" aria-label={t('stories.view')}>
-        <Button
-          type="button"
-          variant="secondary"
-          aria-pressed={!wholePage}
-          onClick={() => setWholePage(false)}
-        >
-          {t('stories.bySentence')}
-        </Button>
-        <Button
-          type="button"
-          variant="secondary"
-          aria-pressed={wholePage}
-          onClick={() => setWholePage(true)}
-        >
-          {t('stories.fullPage')}
-        </Button>
-      </Controls>
-      {wholePage ? (
-        <>
-          {story.paragraphs.map((paragraph) => (
-            <section key={paragraph[0]!.id}>
-              {paragraph.map((sentence) => (
-                <Sentence
-                  key={sentence.id}
-                  sentence={sentence}
-                  plugin={plugin}
-                  learnedItems={story.learnedItems}
-                />
-              ))}
-            </section>
-          ))}
-          {!finished && doneButton}
-        </>
-      ) : (
-        <>
-          <p ref={positionRef} tabIndex={-1}>
-            {t('stories.sentenceOf', { position: index + 1, total: sentences.length })}
-          </p>
-          <Sentence
-            key={sentences[index]!.id}
-            sentence={sentences[index]!}
-            plugin={plugin}
-            learnedItems={story.learnedItems}
-          />
-          <Controls>
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={index === 0}
-              onClick={() => {
-                moved.current = true;
-                setIndex(index - 1);
-              }}
-            >
-              {t('stories.back')}
+      <Page>
+        <BackLink to="/library/stories">{t('stories.title')}</BackLink>
+        <PageTitle title={story.title} />
+        <h1 ref={titleRef} tabIndex={-1}>
+          {story.icon && <span aria-hidden="true">{story.icon} </span>}
+          {story.title}
+        </h1>
+        {story.beyond && !beyondDismissed && (
+          <p role="note">
+            {t('stories.beyond', {
+              level: story.beyond.levelCode,
+              unit: story.beyond.unitTitle,
+            })}{' '}
+            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
+              {t('stories.dismiss')}
             </Button>
-            {index < last ? (
+          </p>
+        )}
+        <Segmented role="group" aria-label={t('stories.view')}>
+          <button type="button" aria-pressed={!wholePage} onClick={() => setWholePage(false)}>
+            {t('stories.bySentence')}
+          </button>
+          <button type="button" aria-pressed={wholePage} onClick={() => setWholePage(true)}>
+            {t('stories.fullPage')}
+          </button>
+        </Segmented>
+        {wholePage ? (
+          <>
+            {story.paragraphs.map((paragraph) => (
+              <section key={paragraph[0]!.id}>
+                {paragraph.map((sentence) => (
+                  <Sentence
+                    key={sentence.id}
+                    sentence={sentence}
+                    plugin={plugin}
+                    learnedItems={story.learnedItems}
+                  />
+                ))}
+              </section>
+            ))}
+            {!finished && doneButton}
+          </>
+        ) : (
+          <>
+            <p ref={positionRef} tabIndex={-1}>
+              {t('stories.sentenceOf', { position: index + 1, total: sentences.length })}
+            </p>
+            <Sentence
+              key={sentences[index]!.id}
+              sentence={sentences[index]!}
+              plugin={plugin}
+              learnedItems={story.learnedItems}
+            />
+            <Steps>
               <Button
                 type="button"
+                variant="secondary"
+                disabled={index === 0}
                 onClick={() => {
-                  save(index + 1);
                   moved.current = true;
-                  setIndex(index + 1);
+                  setIndex(index - 1);
                 }}
               >
-                {t('stories.next')}
+                {t('stories.back')}
               </Button>
-            ) : (
-              !finished && doneButton
-            )}
-          </Controls>
-        </>
-      )}
-      {/* The questions follow the last sentence; they are never required. */}
-      {finished && story.questionCount > 0 && (
-        <Practice to={`/story/${encodeURIComponent(story.key)}`} state={{ from: pathname }}>
-          {t('stories.answerQuestions')}
-        </Practice>
-      )}
+              {index < last ? (
+                <Button
+                  type="button"
+                  onClick={() => {
+                    save(index + 1);
+                    moved.current = true;
+                    setIndex(index + 1);
+                  }}
+                >
+                  {t('stories.next')}
+                </Button>
+              ) : (
+                !finished && doneButton
+              )}
+            </Steps>
+          </>
+        )}
+        {/* The questions follow the last sentence; they are never required. */}
+        {finished && story.questionCount > 0 && (
+          <Practice to={`/story/${encodeURIComponent(story.key)}`} state={{ from: pathname }}>
+            {t('stories.answerQuestions')}
+          </Practice>
+        )}
+      </Page>
     </SpeechProvider>
   );
 }

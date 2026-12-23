@@ -94,7 +94,9 @@ describe('CourseTreeEditor', () => {
       params: { path: { id: '7' } },
     });
     expect(lessonTitles()).toEqual(['a', 'b', 'c']);
-    expect(screen.getByRole('button', { name: 'Move a up' })).toHaveProperty('disabled', true);
+    expect(screen.getByRole('button', { name: 'Move a up' }).getAttribute('aria-disabled')).toBe(
+      'true',
+    );
 
     // Keyboard alternative: the move buttons.
     api.PATCH.mockResolvedValueOnce(
@@ -139,7 +141,7 @@ describe('CourseTreeEditor', () => {
     api.POST.mockResolvedValueOnce(
       tree([...tree().sections[0]!.units[0]!.lessons, lesson(4, 'd', 3)]),
     );
-    const add = screen.getByRole('form', { name: 'Add lesson to Greetings' });
+    const add = screen.getByRole('group', { name: 'Add lesson to Greetings' });
     fireEvent.change(within(add).getByLabelText('Key'), { target: { value: 'd' } });
     fireEvent.change(within(add).getByLabelText('Title'), { target: { value: 'd' } });
     fireEvent.change(within(add).getByLabelText('Type'), { target: { value: 'grammar' } });
@@ -192,7 +194,7 @@ describe('CourseTreeEditor', () => {
         error: { code: 'conflict', message: 'That key is already used', details: null },
       }),
     );
-    const add = screen.getByRole('form', { name: 'Add section' });
+    const add = screen.getByRole('group', { name: 'Add section' });
     fireEvent.change(within(add).getByLabelText('Key'), { target: { value: 'n5' } });
     fireEvent.change(within(add).getByLabelText('Title'), { target: { value: 'N5' } });
     fireEvent.change(within(add).getByLabelText('Level'), { target: { value: 'N5' } });

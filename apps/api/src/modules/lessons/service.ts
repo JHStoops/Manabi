@@ -1189,17 +1189,22 @@ function storedStep(
 
 /**
  * FR-165: the characters drawn from memory (EX-12) in a completed session. A draw-from-memory
- * answer is only reported once every stroke is right, so each one counts.
+ * answer is only reported once every stroke is right, so each one counts; a skipped one (graded
+ * null, FR-074) was not drawn.
  */
-function drawnItemKeys(exercises: readonly SessionExercise[]): string[] {
+function drawnItemKeys(
+  exercises: readonly SessionExercise[],
+  graded: readonly (boolean | null)[],
+): string[] {
   return exercises
-    .filter((e) => e.type === DRAW_MEMORY_TYPE)
+    .filter((e, i) => e.type === DRAW_MEMORY_TYPE && graded[i] !== null)
     .map((e) => drawMemoryPayloadSchema.parse(e.payload).itemKey);
 }
 
 /**
  * FR-053, FR-134: the whole percentage of answered exercises the shared grader counts right
- * (near-misses count). Skipped listening exercises are left out; with none answered it is 0.
+ * (near-misses count). Skipped listening and drawing exercises are left out; with
+ * none answered it is 0.
  */
 function accuracyOf(graded: readonly (boolean | null)[]): number {
   const answered = graded.filter((g) => g !== null);
@@ -1229,7 +1234,7 @@ async function awardDrillXp(
 
 /**
  * FR-053: whether the shared grader counts each response right (near-misses count); null for a
- * skipped listening exercise (FR-134, FR-135), which counts neither way.
+ * skipped listening (FR-134, FR-135) or drawing (FR-074) exercise, which counts neither way.
  */
 function gradeAll(
   exercises: SessionExercise[],
@@ -1244,10 +1249,16 @@ function gradeAll(
   return exercises.map((exercise, i) => {
     const response = responses[i]!;
     if ('skipped' in response) {
-      if (LISTENING_EXERCISE_TYPES.includes(exercise.type)) return null;
-      throw new AppError('validation_failed', 'Only listening exercises can be skipped', [
-        { location: 'body', path: ['responses', i], message: 'Not a listening exercise' },
-      ]);
+      if (
+        LISTENING_EXERCISE_TYPES.includes(exercise.type) ||
+        DRAWING_EXERCISE_TYPES.includes(exercise.type)
+      )
+        return null;
+      throw new AppError(
+        'validation_failed',
+        'Only listening and drawing exercises can be skipped',
+        [{ location: 'body', path: ['responses', i], message: 'Not an exercise to skip' }],
+      );
     }
     try {
       return gradeResponse(exercise, response, plugin).result !== 'wrong';
@@ -1367,9 +1378,8 @@ export async function completeSession(
       const lesson = await q.findLesson(client, session.lesson_id);
       if (!lesson) throw new AppError('not_found', 'Lesson not found');
       const { exercises } = lessonSessionStateSchema.parse(session.state);
-      const accuracy = accuracyOf(
-        gradeAll(exercises, body.responses, languagePlugins.get(lesson.plugin)),
-      );
+      const graded = gradeAll(exercises, body.responses, languagePlugins.get(lesson.plugin));
+      const accuracy = accuracyOf(graded);
 
       // FR-257: the server counts the rounds. The last one completes the lesson; the ones before
       // it earn round XP and add the items to reviews, but record no lesson progress.
@@ -1398,7 +1408,7 @@ export async function completeSession(
         languagePlugins.get(lesson.plugin),
         srsIntervalHours,
       );
-      await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
+      await recordDrawnCharacters(client, userId, drawnItemKeys(exercises, graded));
       await q.deleteSession(client, session.id);
       // FR-169: a perfect lesson has no exercise marked incorrect; skipped listening exercises
       // (FR-134) don't count, but a lesson with nothing answered (accuracy 0) is not perfect.
@@ -1687,7 +1697,7 @@ export async function completeTestOut(
         }
       }
       // FR-165: a failed test-out changes no progress, its drawings included.
-      if (passed) await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
+      if (passed) await recordDrawnCharacters(client, userId, drawnItemKeys(exercises, graded));
       await q.deleteSession(client, sessionId);
       // FR-169: a pass that finished a unit (and so earned test-out XP) completes it.
       await grantEarnedBoosters(

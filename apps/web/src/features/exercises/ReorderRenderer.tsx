@@ -4,10 +4,12 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { ReorderPayload } from '@manabi/core';
 import type { ExerciseRendererProps } from './registry';
-import { ChoiceButton, Prompt, shuffled } from './ui';
+import { MixedText, VisuallyHidden } from '../../ui';
+import { ChoiceButton, PROMPT_ID, Prompt, shuffled } from './ui';
 
 // EX-06 reorder (FR-042): drag the sentence's chunks into order with mouse or touch, or move a
-// focused chunk with the arrow keys (IF-03). The current order is always the answer.
+// focused chunk with the arrow keys (IF-03). WCAG 2.5.7: without dragging, choose a chunk and
+// then the place it goes to. The current order is always the answer.
 
 const Row = styled.div`
   display: flex;
@@ -56,6 +58,10 @@ export default function ReorderRenderer({
   const { tiles } = payload.answer;
   const [order, setOrder] = useState(() => startOrder(payload));
   const [dragging, setDragging] = useState<number | null>(null);
+  // The chunk chosen by a click, waiting for the click on its new place.
+  const [picked, setPicked] = useState<number | null>(null);
+  // Whether the pointer now down has moved its chunk, so the click it ends in chooses nothing.
+  const dragged = useRef(false);
   const root = useRef<HTMLDivElement>(null);
   // A moved chunk button is re-rendered in its new place; keep keyboard focus on it.
   const focusChunk = useRef<number | null>(null);
@@ -109,12 +115,29 @@ export default function ReorderRenderer({
     const middle = rect.left + rect.width / 2;
     if (!otherRow && (forward ? event.clientX <= middle : event.clientX >= middle)) return;
     swapped.current = index;
+    dragged.current = true;
     moveTo(dragging, to);
+  };
+
+  const onClick = (index: number) => {
+    if (dragged.current) {
+      dragged.current = false;
+      return;
+    }
+    if (picked === null || picked === index) {
+      setPicked(picked === null ? index : null);
+      return;
+    }
+    focusChunk.current = picked;
+    moveTo(picked, order.indexOf(index));
+    setPicked(null);
   };
 
   return (
     <div>
-      <Prompt>{payload.prompt}</Prompt>
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={payload.prompt} lang={plugin.code} />
+      </Prompt>
       <Row
         ref={root}
         role="group"
@@ -125,21 +148,17 @@ export default function ReorderRenderer({
           <Chunk
             key={index}
             type="button"
-            lang={plugin.code}
-            // Read again after a keyboard move, so screen readers hear the new position.
-            aria-label={t('exercise.reorder.chunk', {
-              text: tiles[index]!.surface,
-              position: position + 1,
-              count: order.length,
-            })}
+            aria-pressed={picked === index}
             data-chunk={index}
             data-dragging={dragging === index}
             onKeyDown={(event) => onKeyDown(event, index)}
+            onClick={() => onClick(index)}
             onPointerDown={(event) => {
               if (event.button !== 0) return;
               // Captured, so the moves keep coming to this chunk while it passes over others.
               event.currentTarget.setPointerCapture(event.pointerId);
               swapped.current = null;
+              dragged.current = false;
               setDragging(index);
             }}
             onPointerMove={onPointerMove}
@@ -147,7 +166,11 @@ export default function ReorderRenderer({
             onPointerCancel={() => setDragging(null)}
             onLostPointerCapture={() => setDragging(null)}
           >
-            {tiles[index]!.surface}
+            <span lang={plugin.code}>{tiles[index]!.surface}</span>
+            {/* Read again after a move, so screen readers hear the new position. */}
+            <VisuallyHidden>
+              {t('exercise.reorder.position', { position: position + 1, count: order.length })}
+            </VisuallyHidden>
           </Chunk>
         ))}
       </Row>

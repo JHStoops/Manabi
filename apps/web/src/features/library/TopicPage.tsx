@@ -1,3 +1,5 @@
+import { Actions } from './layout';
+import { panel } from '../../theme';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
@@ -9,6 +11,7 @@ import { useApi } from '../../state/session';
 import { BackLink } from './BackLink';
 import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-245: a topic's words with the learner's stages, and "Practise" to start a topic session.
 // Words not learned yet can be practised too (owner decision on #288): the session teaches them.
@@ -22,9 +25,22 @@ export const Words = styled.ul`
   gap: ${({ theme }) => theme.spacing(2)};
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   li {
+    ${({ theme }) => panel(theme)};
+    padding: ${({ theme }) => theme.spacing(3)};
+    border-radius: ${({ theme }) => theme.radii.medium};
     display: flex;
     flex-direction: column;
     gap: ${({ theme }) => theme.spacing(1)};
+  }
+  /* The item's tile gives its frame to the cell. */
+  [data-stage-band] {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
   small {
     color: ${({ theme }) => theme.colors.textMuted};
@@ -62,14 +78,17 @@ export default function TopicPage() {
   return (
     <>
       <BackLink to="/library/topics">{t('topics.title')}</BackLink>
+      <PageTitle title={topic.title} />
       <h1>
         <span aria-hidden="true">{topic.icon}</span> {topic.title}
       </h1>
       <p>{t('topics.learned', { learned: topic.learned, total: topic.total })}</p>
       {topic.words.some((w) => w.taught) ? (
-        <Practice to={`/topic/${encodeURIComponent(topic.key)}`} state={{ from: pathname }}>
-          {t('topics.practise')}
-        </Practice>
+        <Actions>
+          <Practice to={`/topic/${encodeURIComponent(topic.key)}`} state={{ from: pathname }}>
+            {t('topics.practise')}
+          </Practice>
+        </Actions>
       ) : (
         <p>{t('topics.nothingTaught')}</p>
       )}

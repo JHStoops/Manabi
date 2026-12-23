@@ -6,11 +6,12 @@ import { STAGE_BANDS } from '@manabi/core';
 import type { LanguagePlugin, LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { Button } from '../../ui';
+import { panel, tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { LIBRARY_SECTION, cardItem } from './cardItem';
-import { ItemTile, bandOf } from './ItemTile';
+import { ItemTile } from './ItemTile';
 import {
   Controls,
   PAGE_SIZE,
@@ -20,6 +21,7 @@ import {
   useItemList,
 } from './itemList';
 import { VirtualGrid } from './VirtualGrid';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-101, FR-102: every word in the course as a row with its reading, first meaning and the
 // learner's stage, searched by the word, its reading or an English meaning and filtered by level
@@ -28,9 +30,12 @@ import { VirtualGrid } from './VirtualGrid';
 // FR-250: the row's link and its "Add to list" sit side by side.
 const Cell = styled.div`
   display: flex;
+  ${({ theme }) => panel(theme)};
   align-items: center;
   gap: ${({ theme }) => theme.spacing(2)};
   height: 100%;
+  padding: 0 ${({ theme }) => theme.spacing(3)} 0 ${({ theme }) => theme.spacing(1)};
+  border-radius: ${({ theme }) => theme.radii.medium};
 `;
 
 const Row = styled(Link)`
@@ -43,6 +48,12 @@ const Row = styled(Link)`
   height: 100%;
   color: inherit;
   text-decoration: none;
+  /* The word's tile gives its frame to the row. */
+  > [data-stage-band] {
+    flex: 0 1 auto;
+    border: 0;
+    background: none;
+  }
   > span:last-child {
     display: flex;
     flex-direction: column;
@@ -50,9 +61,12 @@ const Row = styled(Link)`
   }
   small {
     color: ${({ theme }) => theme.colors.textMuted};
+    /* Two lines, so wider letter spacing hides nothing one line held (WCAG 1.4.12). */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.3;
   }
 `;
 
@@ -117,6 +131,7 @@ export default function VocabularyPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t('words.title')} />
       <h1>{t('words.title')}</h1>
       <Controls role="search" onSubmit={(e) => e.preventDefault()}>
         <label>
@@ -159,9 +174,9 @@ export default function VocabularyPage() {
       {list.problem && (
         <p role="alert">
           {list.problem}{' '}
-          <button type="button" onClick={retry}>
+          <Button type="button" variant="secondary" onClick={retry}>
             {t('characters.retry')}
-          </button>
+          </Button>
         </p>
       )}
       {list.generation > 0 && !list.loading && !list.problem && list.items.length === 0 && (
@@ -179,19 +194,14 @@ export default function VocabularyPage() {
           const { term, reading, meaning } = rowOf(plugin, item);
           return (
             <Cell>
-              <Row
-                to={`/library/words/${encodeURIComponent(item.key)}`}
-                aria-label={[term, t(`stage.${bandOf(item.stage)}`), reading, meaning]
-                  .filter(Boolean)
-                  .join(', ')}
-              >
+              <Row to={`/library/words/${encodeURIComponent(item.key)}`}>
                 <ItemTile label={term} stage={item.stage} lang={lang} />{' '}
                 <span>
                   {reading && <span lang={lang}>{reading}</span>}{' '}
                   {meaning && <small>{meaning}</small>}
                 </span>
               </Row>
-              <AddToList itemKey={item.key} label={term} />
+              <AddToList itemKey={item.key} label={term} compact />
             </Cell>
           );
         }}

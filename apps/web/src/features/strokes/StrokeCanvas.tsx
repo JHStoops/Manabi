@@ -6,6 +6,7 @@ import HanziWriter from 'hanzi-writer';
 import { STROKE_LENIENCY } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { Button } from '../../ui';
+import { strengthened } from '../../theme';
 
 // The stroke canvas (SDD section 9; Product Spec section 5): Hanzi Writer (MIT, bundled) fed our
 // KanjiVG-derived data from GET /media/strokes/:itemKey, never its CDN or bundled data (FR-077).
@@ -23,11 +24,12 @@ const shake = keyframes`
 
 // A faint square grid: the frame plus a centre cross, like practice paper.
 const Board = styled.div`
-  width: ${SIZE}px;
-  height: ${SIZE}px;
+  /* WCAG 1.4.10: smaller on a screen, or a zoomed page, with no room for the whole of it. */
+  width: min(100%, ${SIZE}px);
+  aspect-ratio: 1;
   margin: 0 auto;
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.small};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.large};
   background:
     linear-gradient(${({ theme }) => theme.colors.border}, ${({ theme }) => theme.colors.border})
       center / 1px 100% no-repeat,
@@ -78,20 +80,24 @@ export function StrokeCanvas({ itemKey, character, mode, onComplete }: StrokeCan
   const [strokeCount, setStrokeCount] = useState(0);
   const [stroke, setStroke] = useState(0);
   const [status, setStatus] = useState('');
+  // Makes the same message, said again, a new one for a screen reader.
+  const [mistakes, setMistakes] = useState(0);
   const [shaking, setShaking] = useState(false);
   const [playing, setPlaying] = useState(false);
   const paused = useRef(false);
 
   useEffect(() => {
     const node = board.current!;
+    const size = () => node.clientWidth || SIZE;
     const created = HanziWriter.create(node, character, {
-      width: SIZE,
-      height: SIZE,
+      width: size(),
+      height: size(),
       padding: 16,
       showCharacter: mode === 'animate',
       showOutline: mode !== 'memory',
       strokeColor: theme.colors.text,
-      outlineColor: theme.colors.border,
+      // The shape to trace is what the exercise is about (WCAG 1.4.11).
+      outlineColor: strengthened(theme.colors.border, theme.colors.text, theme.colors.surface, 3),
       highlightColor: theme.colors.primary,
       drawingColor: theme.colors.primary,
       radicalColor: null,
@@ -106,6 +112,14 @@ export function StrokeCanvas({ itemKey, character, mode, onComplete }: StrokeCan
       onLoadCharDataError: () => setStatus(t('strokes.loadFailed')),
     });
     writer.current = created;
+    const resized =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(() => {
+            if (node.firstElementChild?.getAttribute('width') !== String(size()))
+              created.updateDimensions({ width: size(), height: size(), padding: 16 });
+          });
+    resized?.observe(node);
     if (mode !== 'animate') {
       const trace = mode === 'trace';
       void created.quiz({
@@ -116,6 +130,7 @@ export function StrokeCanvas({ itemKey, character, mode, onComplete }: StrokeCan
         onMistake: ({ strokeNum, mistakesOnStroke }) => {
           setShaking(true);
           setStatus(t('strokes.mistake'));
+          setMistakes((n) => n + 1);
           if (!trace && mistakesOnStroke === 2) void created.highlightStroke(strokeNum);
         },
         onCorrectStroke: ({ strokeNum, strokesRemaining }) => {
@@ -131,6 +146,7 @@ export function StrokeCanvas({ itemKey, character, mode, onComplete }: StrokeCan
       if (trace) void created.highlightStroke(0);
     }
     return () => {
+      resized?.disconnect();
       created.cancelQuiz();
       node.replaceChildren();
       writer.current = null;
@@ -201,11 +217,13 @@ export function StrokeCanvas({ itemKey, character, mode, onComplete }: StrokeCan
         </Controls>
       )}
       <Status role="status">
-        {status ||
-          // Memory mode keeps the stroke count to itself: it is part of what is tested.
-          (mode !== 'memory' && strokeCount > 0 && stroke > 0
-            ? t('strokes.progress', { stroke, count: strokeCount })
-            : '')}
+        <span key={mistakes}>
+          {status ||
+            // Memory mode keeps the stroke count to itself: it is part of what is tested.
+            (mode !== 'memory' && strokeCount > 0 && stroke > 0
+              ? t('strokes.progress', { stroke, count: strokeCount })
+              : '')}
+        </span>
       </Status>
     </div>
   );

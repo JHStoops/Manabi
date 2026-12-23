@@ -91,14 +91,14 @@ describe('GrammarReferencePage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'By theme' }));
     screen.getByRole('heading', { name: 'particles' });
     screen.getByRole('heading', { name: 'Other' });
-    expect(screen.getByRole('link', { name: 'Verb + はず' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: /^Verb \+ はず/ }).getAttribute('href')).toBe(
       '/library/grammar/ja%3Agrammar%3Ahazu',
     );
   });
 
   it('gives each point link a 44 px tap target (#263, IF-03)', async () => {
     mount(<GrammarReferencePage />, list, '/library/grammar');
-    const style = getComputedStyle(await screen.findByRole('link', { name: 'Verb + はず' }));
+    const style = getComputedStyle(await screen.findByRole('link', { name: /^Verb \+ はず/ }));
     expect(style.minHeight).toBe('44px');
     expect(style.minWidth).toBe('44px');
   });
@@ -230,7 +230,7 @@ describe('GrammarPointPage states', () => {
     const stub = { ...detail0(), stage: null, data: { pattern: 'Verb + はず' } };
     mount(<GrammarPointPage />, () => stub, '/library/grammar/ja:grammar:hazu');
     await screen.findByRole('heading', { name: 'Verb + はず' });
-    screen.getByText('Not yet learned');
+    screen.getByText(/Not yet learned$/);
     // FR-094: no lesson teaches it, so it has no drill.
     expect(screen.queryByRole('link', { name: 'Practice this' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Formation' })).toBeNull();

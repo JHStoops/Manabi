@@ -40,7 +40,7 @@ test('leaderboard shows this week’s XP of opted-in learners', async ({ page },
 
   await nav.getByRole('link', { name: 'Social' }).click();
   await untilBoard(() =>
-    expect(ownRow).toHaveText(new RegExp(`^\\d+\\. E2E Learner: ${xp} XP \\(you\\)$`), {
+    expect(ownRow).toHaveText(new RegExp(`^\\d+EE2E Learner\\(you\\)${xp} XP$`), {
       timeout: 1_000,
     }),
   );

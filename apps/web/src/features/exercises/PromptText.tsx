@@ -2,9 +2,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { PromptWord } from '@manabi/core';
-import { Button } from '../../ui';
+import { floating } from '../../theme';
+import { Button, MixedText } from '../../ui';
 import { SpeakerButtons } from '../audio/SpeakerButton';
-import { Prompt } from './ui';
+import { PROMPT_ID, Prompt } from './ui';
 
 // FR-138 (#453): a prompt whose word opens a small popover with its reading, its sound and, on
 // request, its meaning, instead of printing the reading in the prompt.
@@ -37,34 +38,33 @@ const Popover = styled.div`
   justify-items: start;
   gap: ${({ theme }) => theme.spacing(2)};
   margin-top: ${({ theme }) => theme.spacing(1)};
-  padding: ${({ theme }) => theme.spacing(3)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
-  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  padding: ${({ theme }) => theme.spacing(4)};
+  ${({ theme }) => floating(theme)};
+  font-size: 1.125rem;
   p {
     margin: 0;
   }
 `;
 
 export function PromptText({
-  id,
   text,
   word,
   lang,
 }: {
-  id: string;
   text: string;
   word?: PromptWord;
   /** The course language's code. */
   lang: string;
 }) {
   const at = word ? text.indexOf(word.text) : -1;
-  if (!word || at < 0) return <Prompt id={id}>{text}</Prompt>;
+  if (!word || at < 0)
+    return (
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={text} lang={lang} />
+      </Prompt>
+    );
   return (
     <WordPrompt
-      id={id}
       before={text.slice(0, at)}
       after={text.slice(at + word.text.length)}
       word={word}
@@ -74,13 +74,11 @@ export function PromptText({
 }
 
 function WordPrompt({
-  id,
   before,
   after,
   word,
   lang,
 }: {
-  id: string;
   before: string;
   after: string;
   word: PromptWord;
@@ -124,8 +122,8 @@ function WordPrompt({
 
   return (
     <Block ref={block}>
-      <Prompt id={id}>
-        {before}
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={before} lang={lang} />
         <Word
           ref={button}
           type="button"
@@ -140,7 +138,7 @@ function WordPrompt({
         >
           {word.text}
         </Word>
-        {after}
+        <MixedText text={after} lang={lang} />
       </Prompt>
       {open && (
         <Popover

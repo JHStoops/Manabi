@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import styled from '@emotion/styled';
 import { useTheme } from '@emotion/react';
@@ -15,16 +15,18 @@ import {
   themeSchema,
   updateMeRequestSchema,
 } from '@manabi/core';
-import type { User, z } from '@manabi/core';
+import type { Theme as ThemeName, User, z } from '@manabi/core';
 import { useFeatures } from '../../state/plugins';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { fieldEdge, floating, panel, tapTarget, themeFor, visuallyHidden } from '../../theme';
+import type { ManabiTheme } from '../../theme';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Field, Select } from '../../ui';
+import { Avatar, Button, Field, Select } from '../../ui';
 import SessionsList from '../auth/SessionsList';
 import DataSettings from './DataSettings';
 import Badges from '../social/Badges';
 import SignOutButton from '../auth/SignOutButton';
+import { PageTitle } from '../../state/pageTitle';
 
 // The active course changes only by enrolling, so PATCH /me refuses it.
 const editable = learnerSettingsSchema.omit({ activeCourseId: true });
@@ -37,36 +39,292 @@ type Changes = Partial<Omit<Settings, 'newItemCap' | 'reviewCap'>> & {
 
 const GOALS = dailyGoalSchema.options.map((goal) => goal.value);
 
-// A readable line length for the settings fields on wide screens.
-const Settings = styled.form`
-  max-width: 40rem;
+// Side by side while both fit. The widths are in rem, so with larger text the second column goes
+// below the first instead of off the screen (WCAG 1.4.4).
+const Columns = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: ${({ theme }) => theme.spacing(5)};
+  > * {
+    flex: 1 1 min(21.25rem, 100%);
+    min-width: 0;
+  }
+  > :first-of-type {
+    flex: 999 1 min(26rem, 100%);
+  }
 `;
 
-const Group = styled.fieldset`
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  padding: ${({ theme }) => theme.spacing(3)};
-`;
-
-const Label = styled.label`
-  ${({ theme }) => tapTarget(theme)};
+const Header = styled.header`
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing(2)};
-  margin-bottom: ${({ theme }) => theme.spacing(2)};
+  gap: ${({ theme }) => theme.spacing(4)};
+  margin-bottom: ${({ theme }) => theme.spacing(5)};
+  h1,
+  p {
+    margin: 0;
+  }
+  p {
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+  > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+`;
+
+/** Badges, sessions and account data, beside the settings where there is room. */
+const Side = styled.div`
+  display: grid;
+  gap: ${({ theme }) => theme.spacing(5)};
+  min-width: 0;
+  > section {
+    ${({ theme }) => panel(theme)};
+    padding: ${({ theme }) => theme.spacing(5)};
+    h2 {
+      margin: 0 0 ${({ theme }) => theme.spacing(3)};
+    }
+  }
+  > p {
+    margin: 0;
+    text-align: center;
+  }
+`;
+
+/** One group of settings: a panel of rows, each with its label left and its control right. */
+const Group = styled.fieldset`
+  ${({ theme }) => panel(theme)};
+  margin: 0 0 ${({ theme }) => theme.spacing(5)};
+  padding: ${({ theme }) => theme.spacing(5)};
+  > legend {
+    float: left;
+    width: 100%;
+    margin-bottom: ${({ theme }) => theme.spacing(2)};
+    padding: 0;
+    font-size: ${({ theme }) => theme.fontSizes.title};
+    font-weight: 600;
+    & + * {
+      clear: both;
+    }
+  }
+  > label {
+    ${({ theme }) => tapTarget(theme)};
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: ${({ theme }) => theme.spacing(4)};
+    margin: 0;
+    padding: ${({ theme }) => theme.spacing(2)} 0;
+    color: ${({ theme }) => theme.colors.text};
+    font-size: ${({ theme }) => theme.fontSizes.body};
+    font-weight: 400;
+    > input:not([type='checkbox'], [type='color']),
+    > select {
+      flex: 0 1 14rem;
+      min-width: 0;
+      width: 50%;
+    }
+    > input[type='number'] {
+      flex-basis: 6rem;
+    }
+  }
+  > label + label {
+    border-top: 1px solid ${({ theme }) => theme.colors.border};
+  }
+  input[type='color'] {
+    width: 52px;
+    height: 44px;
+    padding: 4px;
+    border: 1px solid ${({ theme }) => fieldEdge(theme)};
+    border-radius: ${({ theme }) => theme.radii.small};
+    background: ${({ theme }) => theme.colors.surface};
+    cursor: pointer;
+  }
+`;
+
+/** A native checkbox drawn as a switch; the knob's place says on or off, not only the color. */
+const Switch = styled.input`
+  && {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 52px;
+    height: 32px;
+    margin: 0;
+    border: 0;
+    border-radius: ${({ theme }) => theme.radii.pill};
+    background: ${({ theme }) => fieldEdge(theme)};
+    cursor: pointer;
+    transition: background 120ms;
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      border: 1px solid ButtonBorder;
+      background: Canvas;
+    }
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.colors.surface};
+    transition: transform 120ms;
+    @media (forced-colors: active) {
+      background: ButtonText;
+    }
+  }
+  &&:checked {
+    background: ${({ theme }) => theme.colors.primary};
+    @media (forced-colors: active) {
+      background: Highlight;
+    }
+  }
+  &:checked::after {
+    transform: translateX(20px);
+  }
+`;
+
+const Themes = styled.div`
+  padding: ${({ theme }) => theme.spacing(2)} 0 ${({ theme }) => theme.spacing(4)};
+  > div {
+    display: grid;
+    gap: ${({ theme }) => theme.spacing(2)};
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    margin-top: ${({ theme }) => theme.spacing(3)};
+  }
+  label {
+    ${({ theme }) => tapTarget(theme)};
+    position: relative;
+    display: grid;
+    gap: ${({ theme }) => theme.spacing(2)};
+    padding: ${({ theme }) => theme.spacing(2)};
+    border: 1px solid ${({ theme }) => theme.colors.border};
+    border-radius: ${({ theme }) => theme.radii.medium};
+    font-size: ${({ theme }) => theme.fontSizes.small};
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    &:has(input:checked) {
+      border-color: ${({ theme }) => theme.colors.primary};
+      box-shadow: inset 0 0 0 1px ${({ theme }) => theme.colors.primary};
+      font-weight: 700;
+      @media (forced-colors: active) {
+        outline: 3px solid Highlight;
+      }
+    }
+    &:has(input:focus-visible) {
+      outline: 3px solid ${({ theme }) => theme.colors.primary};
+      outline-offset: 2px;
+    }
+  }
+  input {
+    ${visuallyHidden};
+  }
+`;
+
+const Swatch = styled.span<{ of: ManabiTheme }>`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  align-items: end;
+  height: 48px;
+  padding: 8px;
+  border-radius: ${({ theme }) => theme.radii.small};
+  background: ${({ of }) => of.colors.background};
+  /* The colors are what it shows. */
+  forced-color-adjust: none;
+  box-shadow: inset 0 0 0 1px ${({ of }) => of.colors.border};
+  i {
+    height: 16px;
+    border-radius: 5px;
+    background: ${({ of }) => of.colors.primary};
+  }
+  i:first-of-type {
+    grid-column: 1 / -1;
+    height: 8px;
+    width: 60%;
+    background: ${({ of }) => of.colors.text};
+  }
+  i:last-of-type {
+    background: ${({ of }) => of.sectionColors[1]};
+  }
+`;
+
+/** The themes as they look, in the light or dark the learner has on. */
+function ThemePicker(props: { value: ThemeName; onChange: (name: ThemeName) => void }) {
+  const { t } = useTranslation();
+  const { mode } = useTheme();
+  return (
+    <Themes role="radiogroup" aria-labelledby="theme-label">
+      <span id="theme-label">{t('profile.theme')}</span>
+      <div>
+        {themeSchema.options.map((name) => (
+          <label key={name}>
+            <input
+              type="radio"
+              name="theme"
+              value={name}
+              checked={props.value === name}
+              onChange={() => props.onChange(name)}
+            />
+            <Swatch of={themeFor(name, mode, false)} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </Swatch>
+            {t(`profile.themes.${name}`)}
+          </label>
+        ))}
+      </div>
+    </Themes>
+  );
+}
+
+/** With unsaved changes it stays in view: above the tab bar on phones, at the bottom elsewhere. */
+const Save = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(4)};
+  p {
+    margin: 0;
+  }
+  &[data-unsaved='true'] {
+    ${({ theme }) => floating(theme)};
+    position: sticky;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 3;
+    padding: ${({ theme }) => theme.spacing(3)};
+    border-radius: ${({ theme }) => theme.radii.large};
+    button {
+      flex: 1;
+    }
+    p:empty {
+      margin-left: -${({ theme }) => theme.spacing(4)};
+    }
+    @media (min-width: 768px) {
+      bottom: ${({ theme }) => theme.spacing(4)};
+    }
+    /* On a short or zoomed screen it would cover the settings (WCAG 2.4.11). */
+    @media (max-height: 480px) {
+      position: static;
+    }
+  }
 `;
 
 function Toggle(props: { label: string; checked: boolean; onChange: (on: boolean) => void }) {
   return (
-    <Label>
-      <input
+    <label>
+      {props.label}
+      <Switch
         type="checkbox"
         checked={props.checked}
         onChange={(e) => props.onChange(e.target.checked)}
       />
-      {props.label}
-    </Label>
+    </label>
   );
 }
 
@@ -78,7 +336,7 @@ function Choice<T extends string | number>(props: {
   onChange: (value: T) => void;
 }) {
   return (
-    <Label>
+    <label>
       {props.label}
       <Select
         value={String(props.value)}
@@ -90,7 +348,7 @@ function Choice<T extends string | number>(props: {
           </option>
         ))}
       </Select>
-    </Label>
+    </label>
   );
 }
 
@@ -110,6 +368,12 @@ function SettingsForm({ user }: { user: User }) {
   const [problem, setProblem] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
+  // WCAG 3.3.1: a refused save goes to the first field to put right, which its message describes.
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (invalid.length > 0)
+      form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [invalid]);
 
   const set = (patch: Changes) => {
     setSaved(false);
@@ -133,6 +397,7 @@ function SettingsForm({ user }: { user: User }) {
 
   async function save(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setSaved(false);
     setProblem(null);
     const parsed = updateMeRequestSchema.safeParse({
@@ -166,7 +431,7 @@ function SettingsForm({ user }: { user: User }) {
   );
 
   return (
-    <Settings onSubmit={save} noValidate>
+    <form ref={form} onSubmit={save} noValidate>
       {group(
         t('profile.groups.profile'),
         <>
@@ -181,7 +446,7 @@ function SettingsForm({ user }: { user: User }) {
             }}
           />
           {name.message}
-          <Label>
+          <label>
             {t('profile.avatarColor')}
             {/* Null derives the color from the name; the picker shows the theme color until set. */}
             <input
@@ -189,7 +454,7 @@ function SettingsForm({ user }: { user: User }) {
               value={s.avatarColor ?? theme.colors.primary}
               onChange={(e) => set({ avatarColor: e.target.value })}
             />
-          </Label>
+          </label>
           <Field
             label={t('profile.avatarInitial')}
             value={s.avatarInitial ?? ''}
@@ -244,18 +509,18 @@ function SettingsForm({ user }: { user: User }) {
             checked={s.preferWordBank}
             onChange={(preferWordBank) => set({ preferWordBank })}
           />
+          {/* WCAG 2.1.4 */}
+          <Toggle
+            label={t('profile.answerShortcuts')}
+            checked={s.answerShortcuts}
+            onChange={(answerShortcuts) => set({ answerShortcuts })}
+          />
         </>,
       )}
       {group(
         t('profile.groups.display'),
         <>
-          <Choice
-            label={t('profile.theme')}
-            value={s.theme}
-            options={themeSchema.options}
-            optionLabel={(name) => t(`profile.themes.${name}`)}
-            onChange={(themeName) => set({ theme: themeName })}
-          />
+          <ThemePicker value={s.theme} onChange={(theme) => set({ theme })} />
           <Choice
             label={t('profile.colorMode')}
             value={s.colorMode}
@@ -321,11 +586,13 @@ function SettingsForm({ user }: { user: User }) {
         </>,
       )}
       {problem && <p role="alert">{problem}</p>}
-      <p role="status">{saved ? t('profile.saved') : ''}</p>
-      <Button type="submit" disabled={busy}>
-        {t('profile.save')}
-      </Button>
-    </Settings>
+      <Save data-unsaved={displayName !== null || Object.keys(changes).length > 0}>
+        <Button type="submit" aria-disabled={busy}>
+          {t('profile.save')}
+        </Button>
+        <p role="status">{saved ? t('profile.saved') : ''}</p>
+      </Save>
+    </form>
   );
 }
 
@@ -334,15 +601,33 @@ export default function ProfilePage() {
   const { user } = useSession();
   return (
     <>
-      <h1>{t('area.profile')}</h1>
-      {user && <SettingsForm user={user} />}
-      <Badges />
-      <SignOutButton />
-      <SessionsList />
-      <DataSettings />
-      <p>
-        <Link to="/about">{t('about.link')}</Link>
-      </p>
+      <Header>
+        {user && (
+          <Avatar
+            name={user.displayName}
+            color={user.settings.avatarColor}
+            initial={user.settings.avatarInitial}
+            size={64}
+          />
+        )}
+        <div>
+          <PageTitle title={t('area.profile')} />
+          <h1>{t('area.profile')}</h1>
+          {user && <p>{user.displayName}</p>}
+        </div>
+      </Header>
+      <Columns>
+        {user && <SettingsForm user={user} />}
+        <Side>
+          <Badges />
+          <SessionsList />
+          <DataSettings />
+          <SignOutButton />
+          <p>
+            <Link to="/about">{t('about.link')}</Link>
+          </p>
+        </Side>
+      </Columns>
     </>
   );
 }

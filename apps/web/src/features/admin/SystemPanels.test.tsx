@@ -68,7 +68,9 @@ describe('SystemPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back up now' }));
     expect(await screen.findByText(/Backup started/)).toBeTruthy();
     expect(api.POST).toHaveBeenCalledWith('/api/v1/admin/backups', { body: {} });
-    expect(screen.getByRole('button', { name: 'Back up now' })).toHaveProperty('disabled', true);
+    expect(screen.getByRole('button', { name: 'Back up now' }).getAttribute('aria-disabled')).toBe(
+      'true',
+    );
 
     api.GET.mockResolvedValueOnce({ ...system, lastBackupAt: '2026-12-04T03:00:00.000Z' });
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));

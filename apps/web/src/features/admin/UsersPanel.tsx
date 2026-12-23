@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUser, UpdateUserRequest } from '@manabi/core';
 import { useApi, useSession } from '../../state/session';
 import { Form, Section, scrollable } from './ui';
-import { Button, Table } from '../../ui';
+import { Button, Table, focusOnMount, StatusLine } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** FR-200, FR-005: list users; change role, disable or enable, set a temporary password. */
@@ -14,15 +14,23 @@ export function UsersPanel() {
   const me = useSession().user;
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const heading = useRef<HTMLHeadingElement>(null);
   const [tempFor, setTempFor] = useState<AdminUser | null>(null);
   const [tempPassword, setTempPassword] = useState('');
 
-  const fail = (err: unknown) => setMessage(apiErrorMessage(t, err));
+  const fail = (err: unknown) => setError(apiErrorMessage(t, err));
+
+  /** A button's name says which user it is for, out of the table's context too. */
+  const named = (
+    action: 'makeLearner' | 'makeAdmin' | 'enable' | 'disable' | 'tempPassword',
+    user: AdminUser,
+  ) => t('app.actionFor', { action: t(`admin.users.${action}`), name: user.username });
 
   useEffect(() => {
     api.GET('/api/v1/admin/users').then(
       (body) => setUsers(body.users),
-      (err: unknown) => setMessage(apiErrorMessage(t, err)),
+      (err: unknown) => setError(apiErrorMessage(t, err)),
     );
   }, [api, t]);
 
@@ -37,6 +45,7 @@ export function UsersPanel() {
     )
       return;
     setMessage('');
+    setError('');
     try {
       const updated = await api.PATCH('/api/v1/admin/users/{id}', {
         params: { path: { id: String(user.id) } },
@@ -51,6 +60,8 @@ export function UsersPanel() {
   async function submitTemp(event: FormEvent) {
     event.preventDefault();
     if (!tempFor) return;
+    setMessage('');
+    setError('');
     try {
       await api.POST('/api/v1/admin/users/{id}/temporary-password', {
         params: { path: { id: String(tempFor.id) } },
@@ -59,6 +70,8 @@ export function UsersPanel() {
       setMessage(t('admin.users.tempPasswordSet', { username: tempFor.username }));
       setTempFor(null);
       setTempPassword('');
+      // The form goes with its button; the heading keeps the focus in the panel.
+      heading.current?.focus();
     } catch (err) {
       fail(err);
     }
@@ -66,13 +79,18 @@ export function UsersPanel() {
 
   return (
     <Section aria-labelledby="admin-users" {...scrollable}>
-      <h2 id="admin-users">{t('admin.users.title')}</h2>
-      {message && <p role="status">{message}</p>}
+      <h2 id="admin-users" ref={heading} tabIndex={-1}>
+        {t('admin.users.title')}
+      </h2>
+      <StatusLine>{message}</StatusLine>
+      {error && <p role="alert">{error}</p>}
       {tempFor && (
         <Form onSubmit={submitTemp}>
           <label>
             {t('admin.users.tempPasswordFor', { username: tempFor.username })}
             <input
+              key={tempFor.id}
+              ref={focusOnMount}
               type="text"
               autoComplete="off"
               required
@@ -112,6 +130,7 @@ export function UsersPanel() {
                   <>
                     <Button
                       variant="secondary"
+                      aria-label={named(user.role === 'admin' ? 'makeLearner' : 'makeAdmin', user)}
                       onClick={() =>
                         update(user, { role: user.role === 'admin' ? 'learner' : 'admin' })
                       }
@@ -122,11 +141,16 @@ export function UsersPanel() {
                     </Button>{' '}
                     <Button
                       variant="secondary"
+                      aria-label={named(user.disabledAt ? 'enable' : 'disable', user)}
                       onClick={() => update(user, { disabled: !user.disabledAt })}
                     >
                       {user.disabledAt ? t('admin.users.enable') : t('admin.users.disable')}
                     </Button>{' '}
-                    <Button variant="secondary" onClick={() => setTempFor(user)}>
+                    <Button
+                      variant="secondary"
+                      aria-label={named('tempPassword', user)}
+                      onClick={() => setTempFor(user)}
+                    >
                       {t('admin.users.tempPassword')}
                     </Button>
                   </>

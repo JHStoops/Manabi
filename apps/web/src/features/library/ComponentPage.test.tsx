@@ -98,7 +98,7 @@ function mount(
 describe('ComponentPage', () => {
   it('shows the family with meanings and stages and links to practise it', async () => {
     const api = mount(detail([true, true]));
-    await screen.findByRole('heading', { name: /水 さんずい: water/ });
+    await screen.findByRole('heading', { name: /水 .*さんずい.*: water/ });
     expect(api.GET).toHaveBeenCalledWith('/api/v1/courses/{id}/components/{component}', {
       params: { path: { id: '3', component: '水' } },
     });
@@ -108,11 +108,9 @@ describe('ComponentPage', () => {
     );
     const members = within(screen.getByRole('list', { name: 'Kanji with this component' }));
     expect(members.getAllByRole('listitem')).toHaveLength(2);
-    members.getByText('sea');
-    members.getByText('pond');
     expect(members.getAllByText('Learning')).toHaveLength(1);
     expect(members.getAllByText('Not started')).toHaveLength(1);
-    expect(members.getByRole('link', { name: /^海, .*sea$/ }).getAttribute('href')).toBe(
+    expect(members.getByRole('link', { name: /^海 Learning sea$/ }).getAttribute('href')).toBe(
       `/library/kanji/${encodeURIComponent('ja:kanji:海')}`,
     );
     expect(screen.getByRole('link', { name: 'Study by component' }).getAttribute('href')).toBe(

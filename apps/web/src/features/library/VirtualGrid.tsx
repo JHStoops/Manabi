@@ -6,6 +6,9 @@ import styled from '@emotion/styled';
 // thousands of kanji scroll smoothly on a phone. The page (window) scrolls, not the grid.
 
 const Outer = styled.div`
+  /* The rows drawn change as it scrolls; keeping one of them still would undo the scroll that
+     brings a focused row into view (WCAG 2.4.11). */
+  overflow-anchor: none;
   position: relative;
   width: 100%;
 `;
@@ -45,13 +48,17 @@ export function visibleRows(
   return [startRow, endRow];
 }
 
+/** How much larger than usual the learner's browser shows text: 1 at a 16 px root font. */
+const textScale = () =>
+  (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
+
 export function VirtualGrid<T>({
   items,
   itemKey,
   renderItem,
   label,
-  minCellWidth,
-  cellHeight,
+  minCellWidth: baseCellWidth,
+  cellHeight: baseCellHeight,
   gap,
   onNearEnd,
 }: {
@@ -59,6 +66,7 @@ export function VirtualGrid<T>({
   itemKey: (item: T) => string;
   renderItem: (item: T) => ReactNode;
   label: string;
+  /** In pixels at the usual text size; larger text gets larger cells (WCAG 1.4.4). */
   minCellWidth: number;
   cellHeight: number;
   gap: number;
@@ -69,6 +77,9 @@ export function VirtualGrid<T>({
   const [width, setWidth] = useState(0);
   const [top, setTop] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(() => window.innerHeight);
+  const scale = textScale();
+  const minCellWidth = baseCellWidth * scale;
+  const cellHeight = baseCellHeight * scale;
   const rowHeight = cellHeight + gap;
 
   const measure = useCallback(() => {

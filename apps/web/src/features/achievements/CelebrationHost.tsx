@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
+import { Flame, Trophy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { isFullScreenCelebration } from '@manabi/core';
 import {
@@ -9,7 +10,7 @@ import {
   useCelebrations,
 } from '../../state/celebrations';
 import { useApi } from '../../state/session';
-import { Confetti, useMotion, useSound } from '../../theme';
+import { Confetti, wash, useMotion, useSound } from '../../theme';
 import { Button } from '../../ui';
 
 // FR-165, FR-167: the one-time achievement celebration. Streak milestones fill the screen
@@ -27,8 +28,9 @@ const Backdrop = styled.div<{ full: boolean }>`
   inset: 0;
   z-index: 10;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
+  overflow-y: auto;
   padding: ${({ theme }) => theme.spacing(4)};
   background: ${({ full, theme }) =>
     full ? theme.colors.background : `color-mix(in srgb, ${theme.colors.text} 45%, transparent)`};
@@ -39,7 +41,7 @@ const Panel = styled.div<{ full: boolean; motion: boolean }>`
   max-width: ${({ full }) => (full ? '480px' : '360px')};
   box-sizing: border-box;
   padding: ${({ theme }) => theme.spacing(6)};
-  border-radius: ${({ theme }) => theme.radii.medium};
+  border-radius: ${({ theme }) => theme.radii.large};
   background: ${({ theme }) => theme.colors.surface};
   color: ${({ theme }) => theme.colors.text};
   text-align: center;
@@ -56,10 +58,15 @@ const Panel = styled.div<{ full: boolean; motion: boolean }>`
   }
 `;
 
-const Icon = styled.span<{ full: boolean }>`
-  display: block;
-  font-size: ${({ full }) => (full ? '4rem' : '2.5rem')};
-  line-height: 1;
+const Badge = styled.span<{ full: boolean }>`
+  display: grid;
+  place-items: center;
+  width: ${({ full }) => (full ? '128px' : '88px')};
+  height: ${({ full }) => (full ? '128px' : '88px')};
+  margin: 0 auto ${({ theme }) => theme.spacing(4)};
+  border-radius: 50%;
+  background: ${({ theme }) => wash(theme, theme.lessonColors.review)};
+  color: ${({ theme }) => theme.lessonColors.review};
 `;
 
 const Dismiss = styled(Button)`
@@ -128,9 +135,9 @@ export function CelebrationHost() {
         aria-labelledby="celebration-title"
         aria-describedby="celebration-kind"
       >
-        <Icon full={full} aria-hidden="true">
-          {full ? '🔥' : '🏆'}
-        </Icon>
+        <Badge full={full} aria-hidden="true">
+          {full ? <Flame size={72} /> : <Trophy size={44} />}
+        </Badge>
         <p id="celebration-kind">
           {t(full ? 'achievements.streakMilestone' : 'achievements.unlocked')}
         </p>

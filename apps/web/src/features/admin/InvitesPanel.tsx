@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CreateInviteResponse, Invite, Role } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { Form, Section, scrollable } from './ui';
-import { Button, Table } from '../../ui';
+import { Button, Table, focusOnMount, StatusLine, VisuallyHidden } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** FR-002, IF-10: create an invite (its link shown to copy, emailed when possible), list, revoke. */
@@ -12,6 +12,7 @@ export function InvitesPanel() {
   const { t } = useTranslation();
   const api = useApi();
   const [invites, setInvites] = useState<Invite[]>([]);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<Role>('learner');
@@ -53,6 +54,8 @@ export function InvitesPanel() {
         params: { path: { id: String(invite.id) } },
       });
       await load();
+      // The invite's button is gone; the heading keeps the focus in the panel.
+      heading.current?.focus();
     } catch (err) {
       fail(err);
     }
@@ -65,7 +68,9 @@ export function InvitesPanel() {
 
   return (
     <Section aria-labelledby="admin-invites" {...scrollable}>
-      <h2 id="admin-invites">{t('admin.invites.title')}</h2>
+      <h2 id="admin-invites" ref={heading} tabIndex={-1}>
+        {t('admin.invites.title')}
+      </h2>
       <Form onSubmit={create}>
         <label>
           {t('admin.invites.email')}
@@ -93,17 +98,27 @@ export function InvitesPanel() {
           {t('admin.invites.create')}
         </Button>
       </Form>
-      {message && <p role="status">{message}</p>}
+      {message && <p role="alert">{message}</p>}
+      <StatusLine>
+        {created && t(created.emailed ? 'admin.invites.emailed' : 'admin.invites.notEmailed')}
+      </StatusLine>
       {created && (
-        <div role="status">
+        <div>
           <label>
             {t('admin.invites.link')}
-            <input readOnly value={created.link} onFocus={(e) => e.target.select()} size={60} />
+            <input
+              key={created.link}
+              ref={focusOnMount}
+              readOnly
+              value={created.link}
+              onFocus={(e) => e.target.select()}
+              size={60}
+            />
           </label>{' '}
           <Button variant="secondary" onClick={() => void copy(created.link)}>
             {copied ? t('admin.invites.copied') : t('admin.invites.copy')}
           </Button>
-          <p>{created.emailed ? t('admin.invites.emailed') : t('admin.invites.notEmailed')}</p>
+          <VisuallyHidden role="status">{copied && t('admin.invites.copied')}</VisuallyHidden>
         </div>
       )}
       {invites.length === 0 ? (
@@ -128,7 +143,18 @@ export function InvitesPanel() {
                 <td>{t(`admin.invites.statuses.${invite.status}`)}</td>
                 <td>
                   {invite.status === 'pending' && (
-                    <Button variant="secondary" onClick={() => void revoke(invite)}>
+                    <Button
+                      variant="secondary"
+                      aria-label={
+                        invite.email
+                          ? t('app.actionFor', {
+                              action: t('admin.invites.revoke'),
+                              name: invite.email,
+                            })
+                          : undefined
+                      }
+                      onClick={() => void revoke(invite)}
+                    >
                       {t('admin.invites.revoke')}
                     </Button>
                   )}

@@ -6,6 +6,8 @@ import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plug
 import { useApi, useSettings } from '../../state/session';
 import { BackLink } from './BackLink';
 import { Card, Grid } from './TopicsPage';
+import { PageTitle } from '../../state/pageTitle';
+import { MixedText } from '../../ui';
 
 // FR-248: study kanji by component. The active course's components shared by two or more kanji,
 // as a grid with each component's name, meaning and learned count. FR-241: only with character
@@ -46,6 +48,7 @@ export default function ComponentsPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t('components.title')} />
       <h1>{t('components.title')}</h1>
       {components.length === 0 && <p>{t('components.none')}</p>}
       <Grid>
@@ -54,7 +57,9 @@ export default function ComponentsPage() {
             <Card to={`/library/components/${encodeURIComponent(c.component)}`}>
               <span lang={plugin.code}>{c.component}</span>
               {c.name && c.meaning && (
-                <strong>{t('components.named', { name: c.name, meaning: c.meaning })}</strong>
+                <strong>
+                  <MixedText text={t('components.named', { name: c.name, meaning: c.meaning })} />
+                </strong>
               )}
               <small>{t('components.learned', { learned: c.learned, total: c.total })}</small>
             </Card>

@@ -3,7 +3,8 @@ import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { DefineResult, Item, LanguagePlugin, Tile } from '@manabi/core';
-import { tapTarget } from '../../theme';
+import { X } from 'lucide-react';
+import { floating, tapTarget } from '../../theme';
 import { AddToList } from '../library/AddToList';
 
 // FR-093 (#76): the card a tapped word or phrase opens, over the bottom of the screen.
@@ -14,14 +15,16 @@ const Panel = styled.div`
   bottom: 0;
   left: 0;
   z-index: 20;
-  max-width: 480px;
-  margin: 0 auto ${({ theme }) => theme.spacing(4)};
-  padding: ${({ theme }) => theme.spacing(4)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
-  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  ${({ theme }) => floating(theme)};
+  width: min(480px, calc(100% - ${({ theme }) => theme.spacing(6)}));
+  margin: 0 auto max(${({ theme }) => theme.spacing(4)}, env(safe-area-inset-bottom));
+  padding: ${({ theme }) => theme.spacing(5)};
+  border-radius: ${({ theme }) => theme.radii.large};
+  /* WCAG 1.4.10: on a short or zoomed screen the card scrolls, its menu opening inside it. */
+  @media (max-height: 480px) {
+    max-height: calc(100dvh - ${({ theme }) => theme.spacing(8)});
+    overflow-y: auto;
+  }
   h2 {
     margin: 0;
     font-size: ${({ theme }) => theme.fontSizes.title};
@@ -45,14 +48,16 @@ const Row = styled.div`
 const Close = styled.button`
   ${({ theme }) => tapTarget(theme)};
   float: right;
+  display: grid;
+  place-items: center;
+  margin: -8px -8px 0 0;
   border: none;
+  border-radius: 50%;
   background: none;
   color: ${({ theme }) => theme.colors.textMuted};
   font-size: ${({ theme }) => theme.fontSizes.title};
   cursor: pointer;
 `;
-
-const CLOSE_ICON = '✕';
 
 /** The library page of an item, for the item types that have one. */
 const LIBRARY_PAGES: Record<string, string> = {
@@ -161,7 +166,7 @@ export function WordCard({
   return (
     <Panel role="dialog" aria-label={t('wordCard.label')}>
       <Close ref={closeRef} type="button" aria-label={t('wordCard.close')} onClick={onClose}>
-        <span aria-hidden="true">{CLOSE_ICON}</span>
+        <X size={22} aria-hidden="true" />
       </Close>
       {body}
     </Panel>

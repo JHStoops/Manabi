@@ -86,9 +86,10 @@ describe('Leaderboard', () => {
     );
     await screen.findByRole('button', { name: 'Follow: Hana' });
     expect(screen.getAllByRole('listitem').map((i) => i.textContent)).toEqual([
-      '1. Hana: 120 XP Follow',
-      '2. Ken: 80 XP (you)',
-      '2. Rei: 80 XP (following) Unfollow',
+      // The rank, the avatar's initial, then the row.
+      '1HHana120 XPFollow',
+      '2KKen(you)80 XP',
+      '2RRei(following)80 XPUnfollow',
     ]);
     screen.getByRole('button', { name: 'Unfollow: Rei' });
     expect(screen.queryByText(/not on the board/)).toBeNull();
@@ -113,7 +114,7 @@ describe('Leaderboard', () => {
       params: { path: { userId: '1' } },
       body: {},
     });
-    expect(within(unfollow.closest('li')!).getByText(/\(following\)/)).toBeTruthy();
+    expect(within(unfollow.closest('li')!).getByText('(following)')).toBeTruthy();
     // A polite live region says what happened.
     expect(screen.getByRole('status').textContent).toBe('Following Hana');
     fireEvent.click(unfollow);
@@ -184,7 +185,7 @@ describe('Leaderboard', () => {
       { '/api/v1/leaderboard': board, '/api/v1/friends': new Promise(() => {}) },
       <Leaderboard />,
     );
-    await screen.findByText('1. Hana: 120 XP');
+    await screen.findByText('120 XP');
     expect(screen.queryByRole('button')).toBeNull();
   });
 

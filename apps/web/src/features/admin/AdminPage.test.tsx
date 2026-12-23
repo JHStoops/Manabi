@@ -85,26 +85,29 @@ describe('UsersPanel', () => {
     const own = (await screen.findByText(/cannot change your own role/)).closest('tr')!;
     expect(within(own).queryByRole('button')).toBeNull();
 
-    fireEvent.click(within(row).getByRole('button', { name: 'Make admin' }));
-    await within(row).findByRole('button', { name: 'Make learner' });
+    fireEvent.click(within(row).getByRole('button', { name: 'Make admin: hana' }));
+    await within(row).findByRole('button', { name: 'Make learner: hana' });
     expect(api.PATCH).toHaveBeenLastCalledWith('/api/v1/admin/users/{id}', {
       params: { path: { id: '2' } },
       body: { role: 'admin' },
     });
 
-    fireEvent.click(within(row).getByRole('button', { name: 'Disable' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Disable: hana' }));
     await within(row).findByText('Disabled');
     expect(api.PATCH).toHaveBeenLastCalledWith('/api/v1/admin/users/{id}', {
       params: { path: { id: '2' } },
       body: { disabled: true },
     });
 
-    fireEvent.click(within(row).getByRole('button', { name: 'Temporary password' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Temporary password: hana' }));
+    // WCAG 2.4.3: the form opens above the table and takes the focus.
+    expect(document.activeElement).toBe(screen.getByLabelText('Temporary password for hana'));
     fireEvent.change(screen.getByLabelText('Temporary password for hana'), {
       target: { value: 'temporary pass 1' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Set temporary password' }));
-    expect(await screen.findByText(/Temporary password set for hana/)).toBeTruthy();
+    await screen.findByText(/Temporary password set for hana/, { selector: '[role=status]' });
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Users' }));
     expect(api.POST).toHaveBeenCalledWith('/api/v1/admin/users/{id}/temporary-password', {
       params: { path: { id: '2' } },
       body: { password: 'temporary pass 1' },
@@ -116,8 +119,8 @@ describe('UsersPanel', () => {
     const api = fakeApi({ '/api/v1/admin/users': { users: [boss, hana] } });
     show(<UsersPanel />, api);
     const row = (await screen.findByText('hana')).closest('tr')!;
-    fireEvent.click(within(row).getByRole('button', { name: 'Make admin' }));
-    fireEvent.click(within(row).getByRole('button', { name: 'Disable' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Make admin: hana' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Disable: hana' }));
     expect(window.confirm).toHaveBeenCalledTimes(2);
     expect(api.PATCH).not.toHaveBeenCalled();
   });
@@ -129,8 +132,8 @@ describe('UsersPanel', () => {
     );
     show(<UsersPanel />, api);
     const row = (await screen.findByText('hana')).closest('tr')!;
-    fireEvent.click(within(row).getByRole('button', { name: 'Disable' }));
-    expect(await screen.findByText('You cannot change your own role')).toBeTruthy();
+    fireEvent.click(within(row).getByRole('button', { name: 'Disable: hana' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('You cannot change your own role');
   });
 });
 
@@ -163,6 +166,7 @@ describe('InvitesPanel', () => {
 
     const link = (await screen.findByLabelText('Invite link')) as HTMLInputElement;
     expect(link.value).toBe('https://manabi.example.com/invite#abc');
+    expect(document.activeElement).toBe(link);
     expect(screen.getByText(/not emailed/)).toBeTruthy();
     expect(api.POST).toHaveBeenCalledWith('/api/v1/admin/invites', {
       body: { role: 'admin', expiresInDays: 3, email: 'kenji@example.com' },
@@ -174,7 +178,7 @@ describe('InvitesPanel', () => {
     show(<InvitesPanel />, api);
     const row = (await screen.findByText('kenji@example.com')).closest('tr')!;
     expect(within(row).getByText('Pending')).toBeTruthy();
-    fireEvent.click(within(row).getByRole('button', { name: 'Revoke' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Revoke: kenji@example.com' }));
     await waitFor(() =>
       expect(api.DELETE).toHaveBeenCalledWith('/api/v1/admin/invites/{id}', {
         params: { path: { id: '5' } },
@@ -186,7 +190,7 @@ describe('InvitesPanel', () => {
     window.confirm = jest.fn(() => false);
     const api = fakeApi({ '/api/v1/admin/invites': { invites: [pending] } });
     show(<InvitesPanel />, api);
-    fireEvent.click(await screen.findByRole('button', { name: 'Revoke' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Revoke: kenji@example.com' }));
     expect(window.confirm).toHaveBeenCalled();
     expect(api.DELETE).not.toHaveBeenCalled();
   });

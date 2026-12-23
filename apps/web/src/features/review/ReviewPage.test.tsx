@@ -43,7 +43,7 @@ function show(body: ReviewSummary | Error) {
 describe('ReviewPage', () => {
   it('shows the due count, a start link and a count for each forecast day', async () => {
     show(summary(12));
-    expect(await screen.findByText('Due now: 12')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: '12 reviews due now' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Start review' }).getAttribute('href')).toBe(
       '/review/session',
     );
@@ -53,7 +53,7 @@ describe('ReviewPage', () => {
 
   it('offers no start when nothing is due', async () => {
     show(summary(0));
-    expect(await screen.findByText('Nothing is due right now.')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'You are all caught up' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Start review' })).toBeNull();
   });
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { exerciseTypeIds } from '@manabi/core';
@@ -7,10 +7,11 @@ import { plugins } from '../../state/plugins';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, MixedText, StatusLine } from '../../ui';
 import { DetachedPin } from './DetachedPin';
 import { ExerciseForm, exerciseSummary as summary } from './ExerciseForm';
 import { ItemPicker } from './ItemPicker';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-223, FR-224, FR-049, Product Spec section 11: the lesson editor. Choose the new items, then
 // let the generators make exercises to pin, or hand-write them; edit or remove stored ones, and
@@ -40,6 +41,7 @@ export default function LessonEditorPage() {
     setEditing(next);
   };
   const [newType, setNewType] = useState(exerciseTypeIds()[0] ?? '');
+  const exercisesHeading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   // A move is computed from the last server state, so the pickers wait for each save.
   const [busy, setBusy] = useState(false);
@@ -53,13 +55,16 @@ export default function LessonEditorPage() {
     void load();
   }, [api, lessonId]);
 
-  async function send(request: Promise<LessonEditor>) {
+  /** Sends one change; the API answers with the whole lesson. True when it succeeded. */
+  async function send(request: Promise<LessonEditor>): Promise<boolean> {
     setMessage('');
     setBusy(true);
     try {
       setEditor(await request);
+      return true;
     } catch (err) {
       setMessage(apiErrorMessage(t, err));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -84,7 +89,10 @@ export default function LessonEditorPage() {
       <p>
         <Link to="/authoring">{t('lessonEditor.back')}</Link>
       </p>
-      <h1>{lesson.title}</h1>
+      <PageTitle title={lesson.title} />
+      <h1>
+        <MixedText text={lesson.title} />
+      </h1>
       <p>
         {t('lessonEditor.typeAndStatus', {
           type: t(`learn.lessonType.${lesson.type}`),
@@ -120,13 +128,15 @@ export default function LessonEditorPage() {
       />
 
       <Section aria-labelledby="lesson-exercises">
-        <h2 id="lesson-exercises">{t('lessonEditor.exercises')}</h2>
+        <h2 id="lesson-exercises" ref={exercisesHeading} tabIndex={-1}>
+          {t('lessonEditor.exercises')}
+        </h2>
         {editor.exercises.length === 0 && <p>{t('lessonEditor.noExercises')}</p>}
         <ol>
           {editor.exercises.map((e) => (
             <li key={e.id}>
-              <strong>{e.type}</strong> {t(`lessonEditor.origin.${e.origin}`)} {summary(e)}{' '}
-              <DetachedPin exercise={e} />
+              <strong>{e.type}</strong> {t(`lessonEditor.origin.${e.origin}`)}{' '}
+              <MixedText text={summary(e)} /> <DetachedPin exercise={e} />
               <Button
                 variant="secondary"
                 aria-label={t('lessonEditor.editEntry', { title: summary(e) })}
@@ -143,7 +153,8 @@ export default function LessonEditorPage() {
                     api.DELETE('/api/v1/authoring/exercises/{id}', {
                       params: { path: { id: String(e.id) } },
                     }),
-                  )
+                    // The removed exercise's button is gone.
+                  ).then((removed) => removed && exercisesHeading.current?.focus())
                 }
               >
                 {t('lessonEditor.remove')}
@@ -165,7 +176,10 @@ export default function LessonEditorPage() {
               setEditing(write.exercise);
               void load();
             }}
-            onCancel={() => setEditing(null)}
+            onCancel={() => {
+              setEditing(null);
+              exercisesHeading.current?.focus();
+            }}
           />
         ) : (
           <Form
@@ -195,12 +209,12 @@ export default function LessonEditorPage() {
         <Button variant="secondary" onClick={() => void generate()}>
           {t('lessonEditor.generate')}
         </Button>
-        {generated && generated.length === 0 && <p>{t('lessonEditor.noneGenerated')}</p>}
+        <StatusLine>{generated?.length === 0 && t('lessonEditor.noneGenerated')}</StatusLine>
         {generated && (
           <ol>
             {generated.map((e, i) => (
               <li key={i}>
-                <strong>{e.type}</strong> {summary(e)}{' '}
+                <strong>{e.type}</strong> <MixedText text={summary(e)} />{' '}
                 <Button
                   variant="secondary"
                   aria-label={t('lessonEditor.pinEntry', { n: i + 1 })}

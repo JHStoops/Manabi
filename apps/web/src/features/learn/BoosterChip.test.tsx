@@ -23,7 +23,7 @@ describe('BoosterChip', () => {
     renderChip('2026-11-28T12:01:05Z');
     expect(screen.getByRole('timer', { name: '2x XP booster, 1:05 left' })).toBeTruthy();
     act(() => jest.advanceTimersByTime(6000));
-    expect(screen.getByRole('timer').textContent).toBe('⚡ 2x · 0:59');
+    expect(screen.getByRole('timer').textContent).toBe('2x · 0:59');
     act(() => jest.advanceTimersByTime(59_000));
     expect(screen.queryByRole('timer')).toBeNull();
   });

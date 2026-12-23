@@ -100,7 +100,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-071 | Play a stroke-order animation for every kanji and kana in the course, with play, step and replay controls | PR-12 | M2 |
 | FR-072 | Accept drawn strokes from mouse, touch and stylus and judge each stroke on order, direction and position within a configurable tolerance | PR-13 | M2 |
 | FR-073 | In trace mode show the next stroke as a guide; in memory mode show a guide only after 2 failed attempts at a stroke | PR-13 | M2 |
-| FR-074 | Let a learner turn drawing exercises off, substituting recognition exercises | PR-13 | M2 |
+| FR-074 | Let a learner turn drawing exercises off, substituting recognition exercises, and skip the drawing exercises of a lesson without penalty | PR-13 | M2 |
 | FR-075 | Provide a kanji grid filterable by level, stroke count, radical and stage, and searchable by character, meaning and reading | PR-14 | M2 |
 | FR-076 | Let a learner save a private note on any item | PR-15 | v1.0 |
 | FR-077 | Store each character's stroke data, converted at import from the language's stroke source (KanjiVG for Japanese) into the stroke component's format (an outline and a median per stroke), and use no character data bundled with the stroke component | PR-12, PR-13 | M0 |
@@ -249,6 +249,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-262 | Keep every checked answer of an unfinished lesson, unit challenge or practice session (every session FR-050 keeps) on the server, for 24 hours after the learner last opened it or answered. Reopening it says how far the learner had come and goes on with the exercises not answered yet; teaching cards already passed do not show again, and exercises answered wrong still come back at the end (FR-047). The first answer saved for an exercise is the one graded on completion | PR-1 | v1.0 |
 | FR-263 | Let a learner look up any word of the course's full dictionary (Japanese: every JMdict entry), by its written form, reading (kana or romaji) or English meaning. Best matches come first, then course words by level, then common words. A switch shows common words (the dataset's, and every course word) or all words, and starts on common words. An entry that is a course word shows its level and links to it; the others say they are not on the course's lists. Vulgar and derogatory senses show only when the word itself is searched | PR-32 | v1.0 |
 | FR-264 | List, on a kanji's page, after the course's words (each with its level), the other dictionary words written with it: common words, or all words with the switch of FR-263 | PR-30 | v1.0 |
+| FR-265 | Open the Learn tab on a Today page that shows the daily goal, the streak, the next lesson with a button that starts or continues it, the number of reviews due and the next stretch of the path, and link from it to the whole path on a page of its own (FR-020, FR-258) | PR-1 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -290,7 +291,7 @@ Performance targets assume the minimum server in section 2 and 10 learners activ
 | NFR-21 | Reliability | A database dump shall be written nightly and kept 14 days, in a folder that the server's Backrest schedule backs up together with the media files |
 | NFR-22 | Reliability | Restore from backup to a working system shall take under 30 minutes following the documented steps |
 | NFR-23 | Reliability | The app shall remain usable for study while the TTS engine or worker is stopped |
-| NFR-30 | Accessibility | Text and controls shall meet WCAG 2.1 AA contrast in every theme and mode |
+| NFR-30 | Accessibility | Every screen, the admin console and content editor included, shall meet WCAG 2.2 level AA in every theme and mode |
 | NFR-31 | Accessibility | Correctness and item stage shall never be conveyed by color alone |
 | NFR-32 | Usability | A new learner shall be able to accept an invite and finish a first lesson in under 5 minutes without help |
 | NFR-40 | Compatibility | The web app shall work on the current and previous major versions of Chrome, Edge, Firefox and Safari, desktop and mobile |
@@ -354,7 +355,7 @@ Every PRD requirement maps to at least one requirement here.
 
 | PRD | Topic | SRS requirements |
 | --- | --- | --- |
-| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257, FR-258 |
+| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257, FR-258, FR-265 |
 | PR-2 | Lesson types | FR-040 |
 | PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056, FR-138, FR-257 |
 | PR-4 | Immediate feedback, retry | FR-046, FR-047, FR-053, FR-054 |

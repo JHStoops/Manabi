@@ -118,7 +118,7 @@ describe('WordPage', () => {
 
   it('has 44 px back and kanji links (#263, IF-03)', async () => {
     mount(detail([kanjiLink('日')]));
-    expectTapTarget(await screen.findByRole('link', { name: 'Library' }));
+    expectTapTarget(await screen.findByRole('link', { name: 'Words' }));
     expectTapTarget(screen.getByRole('link', { name: '日' }));
   });
 

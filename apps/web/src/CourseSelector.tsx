@@ -2,18 +2,30 @@ import { useContext, useEffect, useId, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { ChevronDown } from 'lucide-react';
 import type { CourseListEntry, LanguagePlugin } from '@manabi/core';
 import { useSettings } from './state/session';
 import { EnrolledCoursesContext, plugins } from './state/plugins';
 import { useSwitchCourse } from './state/switchCourse';
-import { tapTarget } from './theme';
+import { floating, tapTarget, well } from './theme';
 
 // FR-261 (#447): the course selector at the top of the side rail: the active course's language
 // with its flag, opening the list of the learner's other courses.
 
 const Root = styled.div`
   position: relative;
-  margin-bottom: ${({ theme }) => theme.spacing(3)};
+  margin-bottom: ${({ theme }) => theme.spacing(4)};
+  /* On the narrow rail the language sits under its flag. */
+  @media (max-width: 1119px) {
+    > button {
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.75rem;
+      > svg {
+        margin: 0;
+      }
+    }
+  }
 `;
 
 const Choice = styled.button`
@@ -22,7 +34,7 @@ const Choice = styled.button`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing(2)};
-  padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(1)};
+  padding: ${({ theme }) => theme.spacing(2)};
   border: 0;
   box-shadow: none;
   border-radius: ${({ theme }) => theme.radii.small};
@@ -30,12 +42,17 @@ const Choice = styled.button`
   color: ${({ theme }) => theme.colors.text};
   font: inherit;
   font-size: ${({ theme }) => theme.fontSizes.small};
-  font-weight: 700;
+  font-weight: 600;
   text-align: start;
   cursor: pointer;
   &:hover,
   &[aria-current='true'] {
-    background: ${({ theme }) => theme.colors.background};
+    background: ${({ theme }) => well(theme)};
+  }
+  > svg {
+    flex: none;
+    margin-left: auto;
+    color: ${({ theme }) => theme.colors.textMuted};
   }
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.primary};
@@ -51,21 +68,19 @@ const Flag = styled.img`
 `;
 
 const List = styled.ul`
+  ${({ theme }) => floating(theme)};
   position: absolute;
   z-index: 10;
   min-width: 100%;
   width: max-content;
   max-width: 280px;
-  margin: 0;
+  margin: ${({ theme }) => theme.spacing(1)} 0 0;
   padding: ${({ theme }) => theme.spacing(1)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.surface};
-  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
   list-style: none;
+  @media (max-height: 480px) {
+    position: static;
+  }
 `;
-
-const OPENS = '▾';
 
 const flagUrl = (plugin: LanguagePlugin) => `data:image/svg+xml,${encodeURIComponent(plugin.flag)}`;
 
@@ -138,7 +153,7 @@ export function CourseSelector() {
         onClick={() => setOpen(!open)}
       >
         <CourseName course={active} all={courses} />
-        <span aria-hidden="true">{OPENS}</span>
+        <ChevronDown size={18} aria-hidden="true" />
       </Choice>
       {open && (
         <List id={listId}>

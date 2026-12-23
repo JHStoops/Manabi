@@ -109,7 +109,7 @@ describe('StudyListsPage', () => {
     const api = mount({ POST: jest.fn(() => Promise.resolve(list(5, 'Greetings'))) });
     await screen.findByRole('link', { name: /Food/ });
     const create = screen.getByRole('button', { name: 'Create list' });
-    expect(create.hasAttribute('disabled')).toBe(true);
+    expect(create.getAttribute('aria-disabled')).toBe('true');
     fireEvent.change(screen.getByLabelText('List name'), { target: { value: ' Greetings ' } });
     fireEvent.click(create);
     await screen.findByRole('link', { name: /Greetings/ });

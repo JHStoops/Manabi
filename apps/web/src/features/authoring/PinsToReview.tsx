@@ -4,7 +4,7 @@ import type { PinToReview } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Section } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, MixedText } from '../../ui';
 
 // FR-229 (#305): report pins that moved to item-level answers but were kept, because an author
 // also edited more than their accepted answers. An admin keeps each one or removes it.
@@ -74,9 +74,16 @@ export function PinsToReview() {
               <p>
                 <strong>{pin.type}</strong> {where}
               </p>
-              {prompt && <p>{prompt}</p>}
+              {prompt && (
+                <p>
+                  <MixedText text={prompt} />
+                </p>
+              )}
               <p>
-                {t('authoring.pinsToReview.acceptList')} <span>{accept.join(', ')}</span>
+                {t('authoring.pinsToReview.acceptList')}{' '}
+                <span>
+                  <MixedText text={accept.join(', ')} />
+                </span>
               </p>
               <p>{t(`authoring.pinsToReview.reasons.${pin.reason}`)}</p>
               {/* #286: a pin without its sentence never stands for a generated question again. */}

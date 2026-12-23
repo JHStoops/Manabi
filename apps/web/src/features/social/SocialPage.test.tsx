@@ -101,7 +101,7 @@ function mount(
 describe('SocialPage', () => {
   it('lists friends with streak, level, weekly XP and section', async () => {
     mount();
-    const row = (await screen.findByText('Ken', { selector: 'td' })).closest('tr')!;
+    const row = (await screen.findByText('Ken', { selector: 'h3' })).closest('li')!;
     expect(row.textContent).toContain('12');
     expect(row.textContent).toContain('4');
     expect(row.textContent).toContain('250');
@@ -143,7 +143,7 @@ describe('SocialPage', () => {
   it('unfollows a friend', async () => {
     const { del } = mount();
     fireEvent.click(await screen.findByRole('button', { name: 'Unfollow: Ken' }));
-    await waitFor(() => expect(screen.queryByText('Ken', { selector: 'td' })).toBeNull());
+    await waitFor(() => expect(screen.queryByText('Ken', { selector: 'h3' })).toBeNull());
     expect(del).toHaveBeenCalledWith('/api/v1/follows/{userId}', {
       params: { path: { userId: '2' } },
     });
@@ -177,7 +177,7 @@ describe('SocialPage', () => {
       return Promise.resolve(null);
     });
     fireEvent.click(await screen.findByRole('button', { name: 'Follow: Mei' }));
-    const row = (await screen.findByText('Mei', { selector: 'td' })).closest('tr')!;
+    const row = (await screen.findByText('Mei', { selector: 'h3' })).closest('li')!;
     expect(row.textContent).toContain('90');
     expect(put).toHaveBeenCalledWith('/api/v1/follows/{userId}', {
       params: { path: { userId: '3' } },
@@ -190,7 +190,7 @@ describe('SocialPage', () => {
     expect(unfollows).toHaveLength(2);
     fireEvent.click(unfollows[1]!);
     await screen.findByRole('button', { name: 'Follow: Mei' });
-    expect(screen.queryByText('Mei', { selector: 'td' })).toBeNull();
+    expect(screen.queryByText('Mei', { selector: 'h3' })).toBeNull();
   });
 
   // #367 review: an unfollow while a follow's list reload is in flight must stick.
@@ -206,7 +206,7 @@ describe('SocialPage', () => {
         entries: [{ rank: 1, userId: 3, displayName: 'Mei', xp: 90 }],
       },
     });
-    await screen.findByText('Ken', { selector: 'td' });
+    await screen.findByText('Ken', { selector: 'h3' });
     // The reload after following Mei hangs, and answers late with the list from before.
     lists = [() => new Promise<FriendList>((resolve) => (resolveStale = resolve))];
     fireEvent.click(await screen.findByRole('button', { name: 'Follow: Mei' }));
@@ -214,10 +214,10 @@ describe('SocialPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Unfollow: Ken' }));
     await screen.findByText('Unfollowed Ken');
     expect(del).toHaveBeenCalledTimes(1);
-    await screen.findByText('Mei', { selector: 'td' });
+    await screen.findByText('Mei', { selector: 'h3' });
     await act(async () => resolveStale({ friends: [ken, mei] }));
-    expect(screen.queryByText('Ken', { selector: 'td' })).toBeNull();
-    screen.getByText('Mei', { selector: 'td' });
+    expect(screen.queryByText('Ken', { selector: 'h3' })).toBeNull();
+    screen.getByText('Mei', { selector: 'h3' });
   });
 
   it('lists nudges, marks the unseen ones new and marks them seen', async () => {

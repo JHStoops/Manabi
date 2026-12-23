@@ -1,3 +1,4 @@
+import { Button, MixedText, Segmented, VisuallyHidden } from '../../ui';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link, useLocation } from 'react-router-dom';
@@ -9,7 +10,7 @@ import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
 import { Practice } from './PracticeLink';
-import { ItemTile, bandOf } from './ItemTile';
+import { ItemTile } from './ItemTile';
 import {
   Controls,
   PAGE_SIZE,
@@ -19,25 +20,39 @@ import {
   useItemList,
 } from './itemList';
 import { VirtualGrid } from './VirtualGrid';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-075, FR-102, Product Spec section 5 (Kanji library): every kanji in the course, or every
 // kana, as tiles showing the learner's stage; filtered by level, stroke count, radical and stage,
 // and searched by character, meaning or reading. The server filters and searches (GET /items).
 // FR-241: the Library shows the entry here only when the course plugin has character study.
 
-const Kinds = styled.div`
+/** FR-252: a row of scripts to practise, above the filters so it is met before the long grid. */
+const Practising = styled.section`
   display: flex;
-  gap: ${({ theme }) => theme.spacing(2)};
-  width: 100%;
-  button[aria-pressed='true'] {
-    border-color: ${({ theme }) => theme.colors.primary};
-    font-weight: 700;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(3)};
+  margin-bottom: ${({ theme }) => theme.spacing(5)};
+  h2 {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: ${({ theme }) => theme.fontSizes.body};
+  }
+  p,
+  a {
+    margin: 0;
+  }
+  p {
+    color: ${({ theme }) => theme.colors.textMuted};
+    font-size: ${({ theme }) => theme.fontSizes.small};
   }
 `;
 
 const Cell = styled(Link)`
   ${({ theme }) => tapTarget(theme)};
   display: block;
+  position: relative;
   height: 100%;
   color: inherit;
   text-decoration: none;
@@ -139,11 +154,9 @@ export default function CharacterLibraryPage() {
   if (!plugin.features.characterStudy) return <p>{t('characters.unavailable')}</p>;
 
   const set = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch });
-  const tileName = (item: LibraryItem) => {
+  const gloss = (item: LibraryItem) => {
     const c = characterOf(item);
-    const gloss = item.type === 'kanji' ? c.meanings?.[0] : c.romaji;
-    // The visible text in its order first, so voice control finds the tile by what it shows.
-    return [c.character, t(`stage.${bandOf(item.stage)}`), gloss].filter(Boolean).join(', ');
+    return item.type === 'kanji' ? c.meanings?.[0] : c.romaji;
   };
   const tile = (item: LibraryItem) => (
     <ItemTile
@@ -157,15 +170,44 @@ export default function CharacterLibraryPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t(`characters.title.${kind}`)} />
       <h1>{t(`characters.title.${kind}`)}</h1>
+      {/* FR-252: practise a script's learned characters; the title is the plugin's, as given. */}
+      {scripts.length > 0 && (
+        <Practising aria-labelledby="character-practice">
+          <h2 id="character-practice">{t('characterPractice.heading')}</h2>
+          {scripts.map((script) =>
+            script.learned < CHARACTER_PRACTICE_MIN ? (
+              <p key={script.id}>
+                <Button type="button" variant="secondary" disabled>
+                  <span>
+                    <MixedText text={script.title} />
+                  </span>
+                </Button>{' '}
+                {t('characterPractice.needMore', { min: CHARACTER_PRACTICE_MIN })}
+              </p>
+            ) : (
+              <Practice
+                key={script.id}
+                to={`/characters/${activeCourseId}/${encodeURIComponent(script.id)}`}
+                state={{ from: pathname }}
+              >
+                <span>
+                  <MixedText text={script.title} />
+                </span>
+              </Practice>
+            ),
+          )}
+        </Practising>
+      )}
       <Controls role="search" onSubmit={(e) => e.preventDefault()}>
-        <Kinds>
+        <Segmented role="group" aria-label={t('area.library')}>
           {(['kanji', 'kana'] as const).map((k) => (
             <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
               {t(`characters.kind.${k}`)}
             </button>
           ))}
-        </Kinds>
+        </Segmented>
         <label>
           {t('characters.search')}
           <input
@@ -229,35 +271,11 @@ export default function CharacterLibraryPage() {
           </select>
         </label>
       </Controls>
-      {/* FR-252: practise a script's learned characters; the title is the plugin's, as given. */}
-      {scripts.length > 0 && (
-        <section aria-labelledby="character-practice">
-          <h2 id="character-practice">{t('characterPractice.heading')}</h2>
-          {scripts.map((script) =>
-            script.learned < CHARACTER_PRACTICE_MIN ? (
-              <p key={script.id}>
-                <button type="button" disabled>
-                  {script.title}
-                </button>{' '}
-                {t('characterPractice.needMore', { min: CHARACTER_PRACTICE_MIN })}
-              </p>
-            ) : (
-              <Practice
-                key={script.id}
-                to={`/characters/${activeCourseId}/${encodeURIComponent(script.id)}`}
-                state={{ from: pathname }}
-              >
-                {script.title}
-              </Practice>
-            ),
-          )}
-        </section>
-      )}
       {/* FR-248: a radical filter leads to that component's page and practice. */}
       {query?.radical && (
         <p>
           <Link to={`/library/components/${encodeURIComponent(query.radical)}`}>
-            {t('components.studyLink', { component: query.radical })}
+            <MixedText text={t('components.studyLink', { component: query.radical })} />
           </Link>
         </p>
       )}
@@ -265,9 +283,9 @@ export default function CharacterLibraryPage() {
       {list.problem && (
         <p role="alert">
           {list.problem}{' '}
-          <button type="button" onClick={retry}>
+          <Button type="button" variant="secondary" onClick={retry}>
             {t('characters.retry')}
-          </button>
+          </Button>
         </p>
       )}
       {list.generation > 0 && !list.loading && !list.problem && list.items.length === 0 && (
@@ -282,11 +300,8 @@ export default function CharacterLibraryPage() {
         gap={GAP}
         onNearEnd={loadMore}
         renderItem={(item) => (
-          <Cell
-            to={`/library/${item.type}/${encodeURIComponent(item.key)}`}
-            aria-label={tileName(item)}
-          >
-            {tile(item)}
+          <Cell to={`/library/${item.type}/${encodeURIComponent(item.key)}`}>
+            {tile(item)} <VisuallyHidden>{gloss(item)}</VisuallyHidden>
           </Cell>
         )}
       />

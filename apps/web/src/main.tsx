@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import '@fontsource-variable/rubik/wght.css';
 import { App } from './App';
 import { SessionProvider } from './state/session';
 import { AppThemeProvider } from './theme';

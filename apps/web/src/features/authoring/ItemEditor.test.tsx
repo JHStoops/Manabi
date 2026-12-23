@@ -390,9 +390,7 @@ describe('ItemEditor', () => {
       expect(document.activeElement).toBe(
         screen.getByRole('heading', { name: 'Item-level exercises of ja:kanji:水' }),
       );
-      expect(screen.getByRole('status').textContent).toBe(
-        'Removed typed_answer 11: Meaning of 水 11.',
-      );
+      screen.getByText('Removed typed_answer 11: Meaning of 水 11.', { selector: '[role=status]' });
       confirm.mockRestore();
     });
 

@@ -1,3 +1,4 @@
+import { Actions, Chips, Header, ItemPage, Lines, WordLine } from './layout';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link, useParams } from 'react-router-dom';
@@ -9,7 +10,6 @@ import { SpeechProvider } from '../audio/speech';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
-import { tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
@@ -19,28 +19,36 @@ import { SentenceCredit } from './SentenceCredit';
 import { grammarOf } from './grammar';
 import { bandOf } from './ItemTile';
 import { Markdown } from './Markdown';
+import { PageTitle } from '../../state/pageTitle';
+import { MixedText } from '../../ui';
 
 // FR-090: pattern header, formation table, explanation, examples with audio and furigana, and
 // related points (Product Spec section 6).
 // shortcut: the matched pattern is not highlighted in examples (sentences store no match span);
 // add it when sentences carry detection spans.
 
-// IF-03: related point links are 44 px tap targets. Links inside the explanation's running text
-// are exempt, as inline links are under WCAG 2.5.8.
-const LinkList = styled.ul`
-  li a {
-    ${({ theme }) => tapTarget(theme)};
-    display: inline-flex;
-    align-items: center;
-  }
+const Meaning = styled.span`
+  font-size: 1.25rem;
+`;
+
+const Text = styled.div`
+  font-size: 1.125rem;
 `;
 
 const Table = styled.table`
+  width: 100%;
   border-collapse: collapse;
+  th {
+    color: ${({ theme }) => theme.colors.textMuted};
+    font-size: ${({ theme }) => theme.fontSizes.small};
+    font-weight: 500;
+  }
+  tbody tr {
+    border-top: 1px solid ${({ theme }) => theme.colors.border};
+  }
   th,
   td {
-    border: 1px solid ${({ theme }) => theme.colors.border};
-    padding: ${({ theme }) => theme.spacing(2)};
+    padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(2)};
     text-align: left;
   }
 `;
@@ -87,19 +95,34 @@ function GrammarPoint() {
     ).values(),
   ];
   return (
-    <>
+    <ItemPage>
       <BackLink to="/library/grammar">{t('grammar.title')}</BackLink>
-      <header>
-        <h1 lang={plugin?.code}>{pattern}</h1>
-        {meaning && <p>{meaning}</p>}
-        <p>
-          {item.levelCode && <span>{t('grammar.level', { level: item.levelCode })}</span>}
-          {item.stage === null ? t('grammar.notYetLearned') : t(`stage.${bandOf(item.stage)}`)}
-        </p>
+      <Header>
+        <div>
+          <PageTitle title={pattern} />
+          <h1>
+            <MixedText text={pattern} />
+          </h1>
+          {meaning && (
+            <Meaning>
+              <MixedText text={meaning} />
+            </Meaning>
+          )}
+          <p>
+            {[
+              item.levelCode && t('grammar.level', { level: item.levelCode }),
+              item.stage === null ? t('grammar.notYetLearned') : t(`stage.${bandOf(item.stage)}`),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        </div>
+      </Header>
+      <Actions>
         {item.taught && <PracticeLink itemKey={item.key} />}
         <AddToList itemKey={item.key} />
         <ItemProgressButtons item={item} onChange={setItem} />
-      </header>
+      </Actions>
       {formation.length > 0 && (
         <section>
           <h2>{t('grammar.formation')}</h2>
@@ -114,7 +137,9 @@ function GrammarPoint() {
             <tbody>
               {formation.map((row) => (
                 <tr key={row.wordType}>
-                  <td>{row.wordType}</td>
+                  <td>
+                    <MixedText text={row.wordType} />
+                  </td>
                   <td lang={plugin?.code}>{row.form}</td>
                   <td lang={plugin?.code}>{row.example}</td>
                 </tr>
@@ -132,10 +157,21 @@ function GrammarPoint() {
       {item.sentences.length > 0 && (
         <section>
           <h2>{t('grammar.examples')}</h2>
-          <ul>
+          <Lines>
             {item.sentences.map((s) => (
-              <li key={s.id}>
-                {plugin ? <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} /> : s.text}
+              <WordLine key={s.id}>
+                <div>
+                  <Text>
+                    {plugin ? (
+                      <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} />
+                    ) : (
+                      s.text
+                    )}
+                  </Text>
+                  <SentenceCredit credit={s.credit} side="sentence" />
+                  <div>{s.translation}</div>
+                  <SentenceCredit credit={s.credit} side="translation" />
+                </div>
                 {plugin && (
                   <SpeakerButtons
                     what="example"
@@ -143,29 +179,26 @@ function GrammarPoint() {
                     owner={{ type: 'sentence', id: s.id }}
                   />
                 )}
-                <SentenceCredit credit={s.credit} side="sentence" />
-                <div>{s.translation}</div>
-                <SentenceCredit credit={s.credit} side="translation" />
-              </li>
+              </WordLine>
             ))}
-          </ul>
+          </Lines>
         </section>
       )}
       {related.length > 0 && (
         <section>
           <h2>{t('grammar.related')}</h2>
-          <LinkList>
+          <Chips>
             {related.map((point) => (
               <li key={point.key}>
                 <Link to={`/library/grammar/${encodeURIComponent(point.key)}`}>
-                  {grammarOf(point).pattern}
+                  <MixedText text={grammarOf(point).pattern} />
                 </Link>
               </li>
             ))}
-          </LinkList>
+          </Chips>
         </section>
       )}
       <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
-    </>
+    </ItemPage>
   );
 }

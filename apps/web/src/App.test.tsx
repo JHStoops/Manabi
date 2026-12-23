@@ -109,7 +109,7 @@ describe('App shell', () => {
 
   it('hides the admin entry from learners and never loads the admin chunk for them', async () => {
     await renderApp('/admin', 'learner');
-    expect(await screen.findByRole('heading', { name: 'Learn' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Today' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Admin' })).toBeNull();
     expect(mockAdminLoaded).not.toHaveBeenCalled();
   });

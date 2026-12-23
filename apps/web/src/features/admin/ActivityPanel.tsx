@@ -22,7 +22,7 @@ export function ActivityPanel() {
   return (
     <Section aria-labelledby="admin-activity" {...scrollable}>
       <h2 id="admin-activity">{t('admin.activity.title')}</h2>
-      {message && <p role="status">{message}</p>}
+      {message && <p role="alert">{message}</p>}
       {activity && (
         <>
           <p>{t('admin.activity.openReports', { count: activity.openAnswerReports })}</p>

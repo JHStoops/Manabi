@@ -1,9 +1,10 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { FillBlankPayload } from '@manabi/core';
 import type { ExerciseRendererProps } from './registry';
-import { ChoiceButton, KanaField, Prompt } from './ui';
+import { MixedText } from '../../ui';
+import { ChoiceButton, KanaField, PROMPT_ID, Prompt } from './ui';
 
 // EX-05 fill the blank (FR-042): choose the missing word from the options, or type it with
 // romaji-to-kana input (FR-142) when the payload has none. The player grades it (FR-143).
@@ -14,7 +15,8 @@ const Sentence = styled.p`
   align-items: center;
   gap: ${({ theme }) => theme.spacing(1)};
   margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  font-size: ${({ theme }) => theme.fontSizes.title};
+  font-size: 1.75rem;
+  line-height: 1.5;
   color: ${({ theme }) => theme.colors.text};
 `;
 
@@ -41,11 +43,12 @@ export default function FillBlankRenderer({
   onAnswer,
 }: ExerciseRendererProps<FillBlankPayload, string>) {
   const { t } = useTranslation();
-  const promptId = useId();
   const [selected, setSelected] = useState<string | null>(null);
   return (
     <div>
-      <Prompt id={promptId}>{payload.prompt}</Prompt>
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={payload.prompt} lang={plugin.code} />
+      </Prompt>
       <Sentence lang={plugin.code}>
         {payload.before}
         {payload.options ? (
@@ -60,7 +63,7 @@ export default function FillBlankRenderer({
         {payload.after}
       </Sentence>
       {payload.options && (
-        <Options role="group" aria-labelledby={promptId}>
+        <Options role="group" aria-labelledby={PROMPT_ID}>
           {payload.options.map((option) => (
             <ChoiceButton
               key={option}

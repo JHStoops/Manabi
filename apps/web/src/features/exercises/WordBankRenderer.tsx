@@ -3,8 +3,10 @@ import type { KeyboardEvent } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { WordBankPayload } from '@manabi/core';
+import { well } from '../../theme';
 import type { ExerciseRendererProps } from './registry';
-import { ChoiceButton, Prompt, shuffled } from './ui';
+import { MixedText, VisuallyHidden } from '../../ui';
+import { ChoiceButton, PROMPT_ID, Prompt, shuffled } from './ui';
 
 // EX-03 word bank (FR-042): tap bank tiles to add them to the answer, tap an answer tile to put
 // it back, and move a focused answer tile with the arrow keys.
@@ -18,8 +20,18 @@ const Row = styled.div`
 `;
 
 const Answer = styled(Row)`
-  padding-bottom: ${({ theme }) => theme.spacing(2)};
-  border-bottom: 2px solid ${({ theme }) => theme.colors.border};
+  align-content: flex-start;
+  min-height: 84px;
+  padding: ${({ theme }) => theme.spacing(3)};
+  border-radius: ${({ theme }) => theme.radii.large};
+  background: ${({ theme }) => well(theme)};
+`;
+
+/** A used tile leaves its hollow behind, so the bank keeps its shape. */
+const Bank = styled(Row)`
+  > [aria-disabled='true'] {
+    color: transparent;
+  }
 `;
 
 const Hint = styled.p`
@@ -29,6 +41,7 @@ const Hint = styled.p`
 
 export default function WordBankRenderer({
   payload,
+  plugin,
   onAnswer,
 }: ExerciseRendererProps<WordBankPayload, number[]>) {
   const { t } = useTranslation();
@@ -63,7 +76,9 @@ export default function WordBankRenderer({
 
   return (
     <div ref={root}>
-      <Prompt>{payload.prompt}</Prompt>
+      <Prompt id={PROMPT_ID}>
+        <MixedText text={payload.prompt} lang={plugin.code} />
+      </Prompt>
       <Answer role="group" aria-label={t('exercise.wordBank.answer')} aria-describedby={hintId}>
         {built.map((index, position) => (
           <ChoiceButton
@@ -78,11 +93,17 @@ export default function WordBankRenderer({
             }
             onKeyDown={(event) => move(event, position)}
           >
-            {bank[index]!.surface}
+            <span>
+              <MixedText text={bank[index]!.surface} lang={plugin.code} />
+            </span>
           </ChoiceButton>
         ))}
       </Answer>
-      <Row role="group" aria-label={t('exercise.wordBank.bank')}>
+      {/* The answer so far, said as it changes: a tile added keeps the focus in the bank. */}
+      <VisuallyHidden aria-live="polite">
+        <MixedText text={built.map((i) => bank[i]!.surface).join(' ')} lang={plugin.code} />
+      </VisuallyHidden>
+      <Bank role="group" aria-label={t('exercise.wordBank.bank')}>
         {bankOrder.map((index) => {
           const used = built.includes(index);
           return (
@@ -93,11 +114,13 @@ export default function WordBankRenderer({
               aria-disabled={used}
               onClick={() => !used && update([...built, index], null)}
             >
-              {bank[index]!.surface}
+              <span>
+                <MixedText text={bank[index]!.surface} lang={plugin.code} />
+              </span>
             </ChoiceButton>
           );
         })}
-      </Row>
+      </Bank>
       <Hint id={hintId}>{t('exercise.wordBank.hint')}</Hint>
     </div>
   );

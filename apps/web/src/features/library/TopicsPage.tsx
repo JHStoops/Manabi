@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import type { Topic } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { fieldEdge, panel, tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-245: study by topic. The active course's topics as a grid, each with its icon and how many
 // of its words the learner has learned; two columns on phones, more as the screen widens.
@@ -29,15 +30,17 @@ export const Card = styled(Link)`
   gap: ${({ theme }) => theme.spacing(1)};
   box-sizing: border-box;
   height: 100%;
-  padding: ${({ theme }) => theme.spacing(3)};
+  padding: ${({ theme }) => theme.spacing(4)} ${({ theme }) => theme.spacing(3)};
+  justify-content: center;
   color: ${({ theme }) => theme.colors.text};
   text-align: center;
   text-decoration: none;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
+  ${({ theme }) => panel(theme)};
+  &:hover {
+    border-color: ${({ theme }) => fieldEdge(theme)};
+  }
   > span:first-of-type {
-    font-size: 2rem;
+    font-size: 2.25rem;
     line-height: 1;
   }
   small {
@@ -72,6 +75,7 @@ export default function TopicsPage() {
   return (
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
+      <PageTitle title={t('topics.title')} />
       <h1>{t('topics.title')}</h1>
       {shown.length === 0 && <p>{t('topics.none')}</p>}
       <Grid>

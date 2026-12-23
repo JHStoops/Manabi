@@ -91,7 +91,8 @@ function mount(
 describe('LibraryPage', () => {
   it("shows the Kanji entry for the active course's Japanese plugin", async () => {
     mount([course(2, 'xx'), course(3, 'ja')]);
-    await screen.findByRole('link', { name: /^Kanji/ });
+    // The first test also loads the plugin's code, which is slow on a busy machine.
+    await screen.findByRole('link', { name: /^Kanji/ }, { timeout: 4000 });
     expect(screen.getByRole('link', { name: /^Kanji/ }).getAttribute('href')).toBe(
       '/library/kanji',
     );

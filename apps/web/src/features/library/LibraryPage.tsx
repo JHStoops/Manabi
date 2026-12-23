@@ -1,14 +1,18 @@
 import { useContext, useEffect, useState } from 'react';
-import { css, type Theme } from '@emotion/react';
+import { css, useTheme, type Theme } from '@emotion/react';
 import styled from '@emotion/styled';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BookA, BookOpen, ChevronRight, Component, Dumbbell, ListChecks, Tags } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
 import type { CoursePath, PracticeModeEntry } from '@manabi/core';
 import { ActivePluginContext, useFeatures } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
-import { tapTarget } from '../../theme';
-import { Button } from '../../ui';
+import { fieldEdge, panel, tapTarget, wash } from '../../theme';
+import { Button, Input, MixedText } from '../../ui';
+import { lessonIcons } from '../learn/PathTrack';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-241, IF-03: the Library landing page. One large tappable entry per area, stacked on phones
 // and in columns from 768 px.
@@ -19,37 +23,109 @@ const Entries = styled.ul`
   padding: 0;
   display: grid;
   gap: ${({ theme }) => theme.spacing(3)};
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: ${({ theme }) => theme.spacing(4)};
   }
 `;
 
 const entryStyle = (theme: Theme) => css`
   ${tapTarget(theme)};
-  display: block;
+  ${panel(theme)};
   box-sizing: border-box;
   height: 100%;
   padding: ${theme.spacing(4)};
   color: ${theme.colors.text};
-  text-decoration: none;
-  background: ${theme.colors.surface};
-  border: 1px solid ${theme.colors.border};
-  border-radius: ${theme.radii.medium};
   strong {
     display: block;
-    font-size: ${theme.fontSizes.body};
+    font-size: 1.0625rem;
+    font-weight: 600;
   }
-  span {
+  strong + span {
     color: ${theme.colors.textMuted};
     font-size: ${theme.fontSizes.small};
   }
 `;
 
-const Entry = styled(Link)(({ theme }) => entryStyle(theme));
+const EntryLink = styled(Link)`
+  ${({ theme }) => entryStyle(theme)};
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(4)};
+  text-decoration: none;
+  > svg {
+    flex: none;
+    margin-left: auto;
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+  @media (hover: hover) {
+    &:hover {
+      border-color: ${({ theme }) => fieldEdge(theme)};
+    }
+  }
+`;
 
-const PracticeModes = styled.section`
-  margin-top: ${({ theme }) => theme.spacing(6)};
+/** An area's icon on a tint of its color; the areas a lesson type teaches share its color. */
+const Mark = styled.div<{ tint: string }>`
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: ${({ theme }) => theme.radii.medium};
+  background: ${({ theme, tint }) => wash(theme, tint, 14)};
+  color: ${({ theme, tint }) => `color-mix(in srgb, ${tint} 75%, ${theme.colors.text})`};
+`;
+
+function Entry(props: {
+  to: string;
+  state?: unknown;
+  title: string;
+  text: string;
+  Icon: LucideIcon;
+  tint?: string;
+}) {
+  const theme = useTheme();
+  const { Icon } = props;
+  return (
+    <EntryLink to={props.to} state={props.state}>
+      <Mark tint={props.tint ?? theme.colors.primary} aria-hidden="true">
+        <Icon size={24} />
+      </Mark>
+      <div>
+        <strong>
+          <MixedText text={props.title} />
+        </strong>
+        <span>
+          <MixedText text={props.text} />
+        </span>
+      </div>
+      <ChevronRight size={20} aria-hidden="true" />
+    </EntryLink>
+  );
+}
+
+const Group = styled.section`
+  margin-top: ${({ theme }) => theme.spacing(7)};
+  h2 {
+    margin: 0 0 ${({ theme }) => theme.spacing(3)};
+  }
+`;
+
+const LookUp = styled.form`
+  display: flex;
+  gap: ${({ theme }) => theme.spacing(2)};
+  max-width: 560px;
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    border-radius: ${({ theme }) => theme.radii.medium};
+  }
+  button {
+    min-height: 52px;
+  }
 `;
 
 // FR-249: a mode with a picker is a panel, not a link: it starts from its Start button.
@@ -63,29 +139,41 @@ const Panel = styled.div(
 );
 
 const Picks = styled.fieldset`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.spacing(2)};
   border: 0;
-  margin: ${({ theme }) => theme.spacing(3)} 0;
+  margin: ${({ theme }) => theme.spacing(4)} 0;
   padding: 0;
   legend {
     padding: 0;
     margin-bottom: ${({ theme }) => theme.spacing(2)};
+    font-size: ${({ theme }) => theme.fontSizes.small};
+    font-weight: 500;
   }
 `;
 
 const Pick = styled.label`
   ${({ theme }) => tapTarget(theme)};
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: ${({ theme }) => theme.spacing(2)};
-  color: ${({ theme }) => theme.colors.text};
+  padding: 0 ${({ theme }) => theme.spacing(3)};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.medium};
+  line-height: 1.2;
+  cursor: pointer;
+  &:has(input:checked) {
+    border-color: ${({ theme }) => theme.colors.primary};
+    background: ${({ theme }) => wash(theme, theme.colors.primary, 8)};
+  }
   input {
     flex: none;
-    margin: ${({ theme }) => theme.spacing(1)} 0;
   }
   small {
     display: block;
     color: ${({ theme }) => theme.colors.textMuted};
-    font-size: ${({ theme }) => theme.fontSizes.small};
+    font-size: 0.75rem;
   }
 `;
 
@@ -116,8 +204,12 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
   };
   return (
     <Panel>
-      <strong>{mode.title}</strong>
-      <span>{mode.description}</span>
+      <strong>
+        <MixedText text={mode.title} />
+      </strong>
+      <span>
+        <MixedText text={mode.description} />
+      </span>
       <Picks>
         <legend>{t('practiceModes.pick')}</legend>
         {mode.options.map((option) => (
@@ -128,7 +220,7 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
               onChange={(e) => toggle(option.id, e.target.checked)}
             />
             <div>
-              {option.label}
+              <MixedText text={option.label} />
               {!option.learned && <small>{t('practiceModes.notLearned')}</small>}
             </div>
           </Pick>
@@ -242,72 +334,113 @@ function PracticeModeEntries() {
   }, [api, activeCourseId]);
   if (modes.length === 0 && !listening) return null;
   return (
-    <PracticeModes aria-labelledby="practice-modes">
+    <Group aria-labelledby="practice-modes">
       <h2 id="practice-modes">{t('practiceModes.heading')}</h2>
       <Entries>
-        {modes.map((mode) => (
-          <li key={mode.id}>
-            {mode.options.length > 0 ? (
-              <PracticeModePicker mode={mode} courseId={activeCourseId!} />
-            ) : (
-              <Entry
-                to={`/practice/${activeCourseId}/${encodeURIComponent(mode.id)}`}
-                state={{ from: pathname }}
-              >
-                <strong>{mode.title}</strong>
-                <span>{mode.description}</span>
-              </Entry>
-            )}
-          </li>
-        ))}
+        {/* The plain ones first, so the taller panels with choices sit together. */}
+        {[...modes]
+          .sort((a, b) => Math.sign(a.options.length) - Math.sign(b.options.length))
+          .map((mode) => (
+            <li key={mode.id}>
+              {mode.options.length > 0 ? (
+                <PracticeModePicker mode={mode} courseId={activeCourseId!} />
+              ) : (
+                <Entry
+                  to={`/practice/${activeCourseId}/${encodeURIComponent(mode.id)}`}
+                  state={{ from: pathname }}
+                  title={mode.title}
+                  text={mode.description}
+                  Icon={Dumbbell}
+                />
+              )}
+            </li>
+          ))}
         {listening && (
           <li>
             <ListeningPicker courseId={activeCourseId} />
           </li>
         )}
       </Entries>
-    </PracticeModes>
+    </Group>
   );
 }
 
+type Area = { title: string; text: string; to: string; Icon: LucideIcon; tint?: string };
+
 export default function LibraryPage() {
   const { t } = useTranslation();
+  const { lessonColors } = useTheme();
   const { characterStudy } = useFeatures();
-  const areas = [
-    // FR-101: the vocabulary list, for every course.
-    { id: 'words' as const, to: '/library/words' },
-    // FR-263: the full dictionary, for every course.
-    { id: 'dictionary' as const, to: '/library/dictionary' },
-    { id: 'grammar' as const, to: '/library/grammar' },
-    // FR-245: study by topic, for every course.
-    { id: 'topics' as const, to: '/library/topics' },
-    // FR-253: short stories, for every course.
-    { id: 'stories' as const, to: '/library/stories' },
-    // FR-241: the Kanji area only for a course whose plugin has character study.
-    ...(characterStudy ? [{ id: 'kanji' as const, to: '/library/kanji' }] : []),
-    // FR-248: study kanji by component, also only with character study.
-    ...(characterStudy ? [{ id: 'byComponent' as const, to: '/library/components' }] : []),
-  ];
+  const navigate = useNavigate();
+  const [word, setWord] = useState('');
+  const area = (
+    id: 'words' | 'kanji' | 'grammar' | 'dictionary' | 'topics' | 'stories' | 'byComponent',
+    to: string,
+    Icon: LucideIcon,
+    tint?: string,
+  ): Area => ({ title: t(`library.${id}`), text: t(`library.landing.${id}`), to, Icon, tint });
+  const groups = {
+    reference: [
+      // FR-101: the vocabulary list, for every course.
+      area('words', '/library/words', lessonIcons.vocabulary, lessonColors.vocabulary),
+      // FR-241: the Kanji area only for a course whose plugin has character study.
+      ...(characterStudy
+        ? [area('kanji', '/library/kanji', lessonIcons.kanji, lessonColors.kanji)]
+        : []),
+      area('grammar', '/library/grammar', lessonIcons.grammar, lessonColors.grammar),
+      // FR-263: the full dictionary, for every course.
+      area('dictionary', '/library/dictionary', BookA),
+    ],
+    explore: [
+      // FR-253: short stories, for every course.
+      area('stories', '/library/stories', BookOpen),
+      // FR-245: study by topic, for every course.
+      area('topics', '/library/topics', Tags),
+      // FR-248: study kanji by component, also only with character study.
+      ...(characterStudy ? [area('byComponent', '/library/components', Component)] : []),
+      // FR-250: the learner's study lists, for every course.
+      {
+        title: t('studyLists.title'),
+        text: t('studyLists.landing'),
+        to: '/library/lists',
+        Icon: ListChecks,
+      },
+    ] satisfies Area[],
+  };
   return (
     <>
+      <PageTitle title={t('area.library')} />
       <h1>{t('area.library')}</h1>
-      <Entries>
-        {areas.map(({ id, to }) => (
-          <li key={id}>
-            <Entry to={to}>
-              <strong>{t(`library.${id}`)}</strong>
-              <span>{t(`library.landing.${id}`)}</span>
-            </Entry>
-          </li>
-        ))}
-        {/* FR-250: the learner's study lists, for every course. */}
-        <li>
-          <Entry to="/library/lists">
-            <strong>{t('studyLists.title')}</strong>
-            <span>{t('studyLists.landing')}</span>
-          </Entry>
-        </li>
-      </Entries>
+      {/* FR-263: the most common errand, a word met somewhere, starts right here. */}
+      <LookUp
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (word.trim()) navigate(`/library/dictionary?q=${encodeURIComponent(word.trim())}`);
+        }}
+      >
+        <Input
+          type="search"
+          maxLength={100}
+          value={word}
+          aria-label={t('library.lookUp')}
+          placeholder={t('library.lookUp')}
+          onChange={(e) => setWord(e.target.value)}
+        />
+        <Button type="submit">{t('library.find')}</Button>
+      </LookUp>
+      {(['reference', 'explore'] as const).map((group) => (
+        <Group key={group} aria-labelledby={`group-${group}`}>
+          <h2 id={`group-${group}`}>{t(`library.groups.${group}`)}</h2>
+          <Entries>
+            {groups[group].map((entry) => (
+              <li key={entry.to}>
+                <Entry {...entry} />
+              </li>
+            ))}
+          </Entries>
+        </Group>
+      ))}
       <PracticeModeEntries />
     </>
   );

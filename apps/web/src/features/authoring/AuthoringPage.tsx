@@ -8,6 +8,7 @@ import { PinsToReview } from './PinsToReview';
 import { CourseTreeEditor } from './CourseTreeEditor';
 import { ItemEditor } from './ItemEditor';
 import { SentenceEditor } from './SentenceEditor';
+import { PageTitle } from '../../state/pageTitle';
 
 // Product Spec section 11 (Content editor). The course tree comes with #41; the item and lesson
 // editors with #42 and #43; the answer reports inbox with #63.
@@ -31,6 +32,7 @@ export default function AuthoringPage() {
 
   return (
     <>
+      <PageTitle title={t('area.authoring')} />
       <h1>{t('area.authoring')}</h1>
       {message && <p role="alert">{message}</p>}
       {courses.length > 1 && (

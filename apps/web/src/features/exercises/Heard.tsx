@@ -2,7 +2,20 @@ import { listeningAudioSchema } from '@manabi/core';
 import type { LanguagePlugin, ListeningAudio } from '@manabi/core';
 import type { ClipOwner } from '../audio/speech';
 import { SpeakerButtons } from '../audio/SpeakerButton';
+import styled from '@emotion/styled';
 import { Prompt } from './ui';
+
+/** The clip is the question here, so its buttons are large. */
+const Player = styled.div`
+  margin-bottom: ${({ theme }) => theme.spacing(5)};
+  > p {
+    margin: ${({ theme }) => theme.spacing(4)} 0 0;
+  }
+  button {
+    width: 72px;
+    height: 64px;
+  }
+`;
 
 /** FR-130, #394: what a listening exercise plays the clip of; null when it has none. */
 export function audioOwner(audio: unknown): ClipOwner | null {
@@ -27,13 +40,17 @@ export function Heard({
 }) {
   const owner = audioOwner(audio);
   return (
-    <div>
+    <Player>
       <SpeakerButtons
         what={audio.sentenceId ? 'example' : 'word'}
         reading={audio.reading}
         owner={owner}
       />
-      {checked && <Prompt lang={plugin.code}>{audio.text}</Prompt>}
-    </div>
+      {checked && (
+        <Prompt as="p" lang={plugin.code}>
+          {audio.text}
+        </Prompt>
+      )}
+    </Player>
   );
 }

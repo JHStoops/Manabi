@@ -31,14 +31,14 @@ test('review session after the first lesson', async ({ page }, testInfo) => {
     name: 'Review',
   });
   await reviewTab.click();
-  await expect(page.getByText('Due now: 0')).toBeVisible();
-  await expect(page.getByText('Nothing is due right now.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You are all caught up' })).toBeVisible();
+  await expect(page.getByText('Nothing is due right now.', { exact: false })).toBeVisible();
 
   // Time travel: every facet the lesson started is now due.
   const due = await makeAllDue(username);
   expect(due).toBeGreaterThan(0);
   await page.reload();
-  await expect(page.getByText(`Due now: ${due}`)).toBeVisible();
+  await expect(page.getByText(new RegExp(`^${due}\\s*reviews? due now$`)).first()).toBeVisible();
 
   const stages = () =>
     withDb(async (db) => {
@@ -88,5 +88,5 @@ test('review session after the first lesson', async ({ page }, testInfo) => {
   expect([...after.keys()]).toEqual([...stagesBefore.keys()]);
   for (const [facet, stage] of after) expect(stage, facet).toBe(stagesBefore.get(facet)! + 1);
   await page.goto('/review');
-  await expect(page.getByText('Due now: 0')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You are all caught up' })).toBeVisible();
 });

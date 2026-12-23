@@ -55,7 +55,7 @@ describe('DataSettings', () => {
     const del = jest.fn(() => Promise.resolve(null));
     mount(del);
     await screen.findByText('signedIn');
-    expect(deleteButton()).toHaveProperty('disabled', true);
+    expect(deleteButton().getAttribute('aria-disabled')).toBe('true');
     fireEvent.change(screen.getByLabelText('Your password'), { target: { value: 'secret' } });
     fireEvent.click(deleteButton());
     await screen.findByText('signedOut');

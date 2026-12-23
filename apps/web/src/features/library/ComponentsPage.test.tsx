@@ -83,7 +83,8 @@ describe('ComponentsPage', () => {
       params: { path: { id: '3' } },
     });
     expect(water.getAttribute('href')).toBe('/library/components/%E6%B0%B4');
-    within(water).getByText('さんずい: water');
+    expect(water.textContent).toContain('さんずい: water');
+    expect(within(water).getByText('さんずい').getAttribute('lang')).toBe('ja');
     within(water).getByText('2 of 10 kanji learned');
     // A component the plugin does not name shows only itself.
     const tree = screen.getByRole('link', { name: /木/ });

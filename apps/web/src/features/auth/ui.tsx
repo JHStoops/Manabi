@@ -1,20 +1,78 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import styled from '@emotion/styled';
 import { ApiRequestError } from '@manabi/api-client';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Button } from '../../ui';
+import { panel, wash } from '../../theme';
+import { Button, FieldProblemContext, focusOnMount } from '../../ui';
 
-export const Card = styled.main`
-  max-width: 420px;
-  margin: 0 auto;
-  padding: ${({ theme }) => theme.spacing(10)} ${({ theme }) => theme.spacing(4)};
+const Screen = styled.main`
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: ${({ theme }) => theme.spacing(6)};
+  min-height: 100dvh;
+  padding: ${({ theme }) => theme.spacing(6)} ${({ theme }) => theme.spacing(4)};
 `;
 
+const Brand = styled.p`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(3)};
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  img {
+    display: block;
+    border-radius: ${({ theme }) => theme.radii.medium};
+  }
+`;
+
+const Sheet = styled.div`
+  ${({ theme }) => panel(theme)};
+  width: 100%;
+  max-width: 420px;
+  padding: ${({ theme }) => theme.spacing(6)};
+  h1 {
+    margin: 0 0 ${({ theme }) => theme.spacing(5)};
+    font-size: 1.75rem;
+  }
+  input,
+  select {
+    min-height: 52px;
+  }
+  form > button[type='submit'] {
+    width: 100%;
+    min-height: 52px;
+    margin-top: ${({ theme }) => theme.spacing(2)};
+  }
+  > p:last-child {
+    margin: ${({ theme }) => theme.spacing(4)} 0 0;
+    text-align: center;
+  }
+`;
+
+/** The signed-out screens and the ones a new account goes through: one sheet under the name. */
+export function Card({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <Screen>
+      <Brand>
+        <img src="/icon-192.png" alt={''} width="48" height="48" />
+        {t('app.name')}
+      </Brand>
+      <Sheet>{children}</Sheet>
+    </Screen>
+  );
+}
+
 const Problem = styled.p`
-  border-left: 4px solid ${({ theme }) => theme.colors.primary};
-  padding-left: ${({ theme }) => theme.spacing(2)};
+  margin: 0 0 ${({ theme }) => theme.spacing(4)};
+  padding: ${({ theme }) => theme.spacing(3)};
+  border-radius: ${({ theme }) => theme.radii.small};
+  background: ${({ theme }) => wash(theme, theme.colors.wrong, 12)};
 `;
 
 /**
@@ -35,27 +93,42 @@ export function apiErrorMessage(t: TFunction, err: unknown): string {
   return t(`errors.${err.code}`);
 }
 
-/** A form with one error line: `validate` returns a message to block the submit; `submit` may throw. */
+/** What a form's `validate` found wrong: the message, and the `name` of the field to put right. */
+export interface FieldProblem {
+  field: string;
+  message: string;
+}
+
+/**
+ * A form with one error line: `validate` returns a problem to block the submit; `submit` may throw.
+ * WCAG 3.3.1: the field at fault is marked, described by the message and given the focus.
+ */
 export function Form(props: {
   submitLabel: string;
-  validate: () => string | null;
+  validate: () => FieldProblem | null;
   submit: () => Promise<void>;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
-  const [problem, setProblem] = useState<string | null>(null);
+  const [problem, setProblem] = useState<{ field: string | null; message: string } | null>(null);
+  const messageId = useId();
   const [busy, setBusy] = useState(false);
 
-  async function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     const invalid = props.validate();
     setProblem(invalid);
-    if (invalid) return;
+    if (invalid) {
+      const field = event.currentTarget.elements.namedItem(invalid.field);
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
     setBusy(true);
     try {
       await props.submit();
     } catch (err) {
-      setProblem(apiErrorMessage(t, err));
+      setProblem({ field: null, message: apiErrorMessage(t, err) });
       setBusy(false);
     }
     // No reset on success: the screen is replaced by a redirect.
@@ -63,11 +136,29 @@ export function Form(props: {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      {problem && <Problem role="alert">{problem}</Problem>}
-      {props.children}
-      <Button type="submit" disabled={busy}>
+      {problem && (
+        <Problem role="alert" id={messageId}>
+          {problem.message}
+        </Problem>
+      )}
+      <FieldProblemContext.Provider
+        value={problem?.field ? { field: problem.field, messageId } : null}
+      >
+        {props.children}
+      </FieldProblemContext.Provider>
+      {/* aria-disabled, not disabled: the focus stays on it if the request fails. */}
+      <Button type="submit" aria-disabled={busy}>
         {props.submitLabel}
       </Button>
     </form>
+  );
+}
+
+/** What a sent form came to, in its place. It takes the focus the form's button had. */
+export function Outcome({ children }: { children: ReactNode }) {
+  return (
+    <p ref={focusOnMount} tabIndex={-1}>
+      {children}
+    </p>
   );
 }

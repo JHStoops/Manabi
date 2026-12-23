@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import styled from '@emotion/styled';
+import { ListPlus } from 'lucide-react';
+import { floating } from '../../theme';
 import { useTranslation } from 'react-i18next';
 import { STUDY_LIST_NAME_MAX } from '@manabi/core';
 import type { StudyListSummary } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
-import { Button, Field } from '../../ui';
+import { Button, Field, MixedText, VisuallyHidden } from '../../ui';
 
 // FR-250: "Add to list" on an item, wherever it is shown: a menu of the learner's lists in the
 // active course plus "New list…", which names a list, creates it and adds the item.
@@ -28,10 +30,12 @@ const Popup = styled.div<{ up: boolean; left: boolean }>`
   max-height: 60vh;
   overflow-y: auto;
   padding: ${({ theme }) => theme.spacing(2)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
+  ${({ theme }) => floating(theme)};
+  margin: ${({ theme }) => theme.spacing(1)} 0;
+  @media (max-height: 480px) {
+    position: static;
+    max-height: none;
+  }
   form {
     display: flex;
     flex-direction: column;
@@ -39,6 +43,7 @@ const Popup = styled.div<{ up: boolean; left: boolean }>`
 `;
 
 const MenuItem = styled(Button)`
+  width: 100%;
   justify-content: flex-start;
   text-align: left;
 `;
@@ -53,12 +58,15 @@ export function AddToList({
   itemKey,
   label,
   up = false,
+  compact = false,
 }: {
   itemKey: string;
   /** The item as text, so each button names its item where many are listed. */
   label?: string;
   /** Opens the menu above the button (for a card pinned to the bottom of the screen). */
   up?: boolean;
+  /** Icon only, for rows of a list; needs `label`. */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
@@ -138,6 +146,7 @@ export function AddToList({
   }
 
   async function run(action: () => Promise<void>) {
+    if (busy) return;
     setBusy(true);
     try {
       await action();
@@ -150,6 +159,7 @@ export function AddToList({
 
   const create = (event: FormEvent) => {
     event.preventDefault();
+    if (!name.trim()) return;
     void run(async () => {
       const list = await api.POST('/api/v1/study-lists', {
         body: { courseId: activeCourseId, name: name.trim() },
@@ -187,10 +197,16 @@ export function AddToList({
         variant="secondary"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={label ? t('studyLists.addItem', { item: label }) : undefined}
         onClick={toggle}
       >
-        {t('studyLists.add')}
+        <ListPlus size={20} aria-hidden="true" />
+        {/* Beside other rows of the same, the icon says it; the name is in the label. */}
+        {!compact && <span aria-hidden={!!label}>{t('studyLists.add')}</span>}
+        {label && (
+          <VisuallyHidden>
+            <MixedText text={t('studyLists.addItem', { item: label })} />
+          </VisuallyHidden>
+        )}
       </Button>
       {open && (
         <Popup ref={popupRef} up={up} left={left} onKeyDown={onKeyDown}>
@@ -203,7 +219,7 @@ export function AddToList({
                 maxLength={STUDY_LIST_NAME_MAX}
                 onChange={(event) => setName(event.target.value)}
               />
-              <Button type="submit" disabled={busy || !name.trim()}>
+              <Button type="submit" aria-disabled={busy || !name.trim()}>
                 {t('studyLists.createAndAdd')}
               </Button>
               {message?.error && (
@@ -223,7 +239,7 @@ export function AddToList({
                   variant="quiet"
                   role="menuitem"
                   tabIndex={-1}
-                  disabled={busy}
+                  aria-disabled={busy}
                   onClick={() => void run(() => add(list))}
                 >
                   {list.name}

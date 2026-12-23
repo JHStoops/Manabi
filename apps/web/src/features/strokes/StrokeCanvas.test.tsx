@@ -141,7 +141,7 @@ describe('stroke drawing renderers', () => {
         />
       </ApiContext.Provider>,
     );
-    expect(await screen.findByText('Trace 二, one stroke at a time')).toBeTruthy();
+    expect((await screen.findByRole('heading')).textContent).toBe('Trace 二, one stroke at a time');
     const board = screen.getByRole('img', { name: 'Drawing area for 二' });
     await waitFor(() => expect(get).toHaveBeenCalled());
     await waitFor(() => expect(document.querySelector('svg path')).toBeTruthy());

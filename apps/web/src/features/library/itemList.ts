@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { DictionaryEntry, DictionaryQuery, LibraryItemsQuery, Page } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { fieldStyle } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 // The paged, server-filtered item lists of the Library (FR-075 kanji and kana grid, FR-101
@@ -14,33 +14,47 @@ export const PAGE_SIZE = 100;
 export const SEARCH_DELAY_MS = 300;
 
 export const Controls = styled.form`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing(2)};
-  margin-bottom: ${({ theme }) => theme.spacing(4)};
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: ${({ theme }) => theme.spacing(3)};
+  margin-bottom: ${({ theme }) => theme.spacing(5)};
   label {
     display: flex;
     flex-direction: column;
+    gap: ${({ theme }) => theme.spacing(1)};
     font-size: ${({ theme }) => theme.fontSizes.small};
+    font-weight: 500;
     color: ${({ theme }) => theme.colors.textMuted};
   }
+  /* The search has the first line to itself on a phone, and most of the line beyond. */
+  label:has([type='search']),
+  > [role='group'] {
+    grid-column: 1 / -1;
+  }
+  > [role='group'] {
+    justify-self: start;
+  }
   input,
-  select,
-  button {
-    ${({ theme }) => tapTarget(theme)};
-    box-sizing: border-box;
-    padding: 0 ${({ theme }) => theme.spacing(3)};
-    border-radius: ${({ theme }) => theme.radii.small};
-    border: 1px solid ${({ theme }) => theme.colors.border};
-    background: ${({ theme }) => theme.colors.surface};
-    color: ${({ theme }) => theme.colors.text};
-    font-size: ${({ theme }) => theme.fontSizes.body};
+  select {
+    ${({ theme }) => fieldStyle(theme)};
+    width: 100%;
+    min-width: 0;
+    font-weight: 400;
   }
-  input[type='number'] {
-    width: 6rem;
-  }
-  input[name='radical'] {
-    width: 5rem;
+  @media (min-width: 768px) {
+    display: flex;
+    flex-wrap: wrap;
+    label:has([type='search']) {
+      flex: 1 1 16rem;
+    }
+    > [role='group'] {
+      flex: none;
+    }
+    input[type='number'],
+    input[name='radical'] {
+      width: 7rem;
+    }
   }
 `;
 

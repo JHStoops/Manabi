@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
@@ -7,9 +7,10 @@ import '../../i18n';
 import { PathSectionProvider } from '../../state/pathSection';
 import { ApiContext, SessionProvider, useSettings } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
-import LearnPage, { stateIcons } from './LearnPage';
+import LearnPage from './LearnPage';
+import PathPage from './PathPage';
 
-// Component tests for the Learn tab path screen (#25): FR-020, FR-023, NFR-31.
+// Component tests for the Learn tab: Today and the whole path. FR-020, FR-023, FR-265, NFR-31.
 
 beforeEach(() => {
   window.matchMedia = (() => ({
@@ -120,21 +121,22 @@ function ActiveCourse() {
   return <p>active course {useSettings().activeCourseId ?? 'none'}</p>;
 }
 
-function show(api: ReturnType<typeof fakeApi>) {
+function show(api: ReturnType<typeof fakeApi>, at = '/learn') {
   render(
     <ApiContext.Provider value={api as unknown as ApiClient}>
       <SessionProvider>
         <ActiveCourse />
         <AppThemeProvider>
-          <MemoryRouter initialEntries={['/learn']}>
+          <MemoryRouter initialEntries={[at]}>
             <PathSectionProvider>
               <Routes>
                 <Route path="/learn" element={<LearnPage />} />
+                <Route path="/learn/path" element={<PathPage />} />
                 <Route
                   path="/lesson/:lessonId"
                   element={
                     <p>
-                      lesson intro <Link to="/learn">back</Link>
+                      lesson intro <Link to="/learn/path">back</Link>
                     </p>
                   }
                 />
@@ -161,17 +163,21 @@ describe('LearnPage', () => {
       // FR-257: an open lesson says how many of its rounds are done.
       name: 'Numbers, Vocabulary lesson, available, 1 of 3 rounds done',
     });
-    expect(screen.getAllByText(/^\d\/\d$/).map((el) => el.textContent)).toEqual(['1/3']);
+    const counts = [...document.querySelectorAll('[data-count]')];
+    expect(counts.map((el) => el.getAttribute('data-count'))).toEqual([
+      '1/3', // the next lesson's card
+      '1/3', // and its node
+    ]);
     const locked = screen.getByRole('button', { name: 'Family, Vocabulary lesson, locked' });
 
-    expect(completed.textContent).toContain(stateIcons.completed);
-    expect(available.textContent).toContain(stateIcons.available);
-    expect(locked.textContent).toContain(stateIcons.locked);
-    expect(new Set(Object.values(stateIcons)).size).toBe(3);
+    const icon = (el: HTMLElement) => el.querySelector('svg')!.classList.value;
+    expect(icon(completed)).toContain('lucide-check');
+    expect(locked.querySelector('.lucide-lock')).toBeTruthy();
+    expect(available.querySelector('.lucide-lock, .lucide-check')).toBeNull();
     expect((locked as HTMLButtonElement).disabled).toBe(true);
     // Styled props stay off the DOM.
     expect(locked.getAttribute('color')).toBeNull();
-    expect(locked.getAttribute('offset')).toBeNull();
+    expect(locked.getAttribute('at')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Japanese section' })).toBeTruthy();
     // One enrolled course: no switcher.
     expect(screen.queryByRole('combobox', { name: 'Course' })).toBeNull();
@@ -258,8 +264,13 @@ describe('LearnPage', () => {
     const open = () =>
       screen
         .getAllByRole('button', { expanded: true })
-        .map((el) => el.textContent!.replace(/[^\w ]/g, ''));
-    const band = (name: string) => screen.getByRole('button', { name });
+        .map(
+          (el) =>
+            document.getElementById(el.getAttribute('aria-labelledby')!.split(' ')[0]!)!
+              .textContent,
+        );
+    const band = (name: string) =>
+      screen.getByRole('button', { name: new RegExp(`^${name} \\d+ of \\d+ lessons`) });
     const original = paths['1']!;
     afterEach(() => {
       paths['1'] = original;
@@ -267,7 +278,7 @@ describe('LearnPage', () => {
 
     it('opens the section the learner is working on and closes the others', async () => {
       paths['1'] = inOrder(['completed', 'available', 'locked']);
-      show(fakeApi([japanese]));
+      show(fakeApi([japanese]), '/learn/path');
       expect(await screen.findByRole('button', { name: /^N5 part 1 lesson/ })).toBeTruthy();
       expect(open()).toEqual(['N5 part 1']);
       expect(screen.queryByRole('button', { name: /^Kana lesson/ })).toBeNull();
@@ -276,14 +287,14 @@ describe('LearnPage', () => {
 
     it('opens the last section once the course is completed', async () => {
       paths['1'] = inOrder(['completed', 'completed', 'completed']);
-      show(fakeApi([japanese]));
+      show(fakeApi([japanese]), '/learn/path');
       expect(await screen.findByRole('button', { name: /^N5 part 2 lesson/ })).toBeTruthy();
       expect(open()).toEqual(['N5 part 2']);
     });
 
     it('shows any other section, also one ahead, and can close the open one', async () => {
       paths['1'] = inOrder(['completed', 'available', 'locked']);
-      show(fakeApi([japanese]));
+      show(fakeApi([japanese]), '/learn/path');
       await screen.findByRole('button', { name: /^N5 part 1 lesson/ });
 
       fireEvent.click(band('N5 part 2'));
@@ -296,7 +307,7 @@ describe('LearnPage', () => {
 
     it('keeps the choice on return, until the learner moves on to another section', async () => {
       paths['1'] = inOrder(['completed', 'available', 'locked']);
-      show(fakeApi([japanese]));
+      show(fakeApi([japanese]), '/learn/path');
       await screen.findByRole('button', { name: /^N5 part 1 lesson/ });
       fireEvent.click(band('Kana'));
       fireEvent.click(screen.getByRole('button', { name: /^Kana lesson/ }));
@@ -317,13 +328,13 @@ describe('LearnPage', () => {
     const api = fakeApi([japanese]);
     paths['1']!.sections[0]!.units[0]!.testOutAvailable = true;
     try {
-      show(api);
+      show(api, '/learn/path');
       fireEvent.click(await screen.findByRole('link', { name: 'Test out of Unit 1' }));
       expect(await screen.findByText('test-out')).toBeTruthy();
     } finally {
       paths['1']!.sections[0]!.units[0]!.testOutAvailable = false;
     }
-    show(api);
+    show(api, '/learn/path');
     await screen.findAllByRole('button', { name: /^Greetings/ });
     expect(screen.queryByRole('link', { name: /^Test out/ })).toBeNull();
   });
@@ -332,14 +343,14 @@ describe('LearnPage', () => {
   it('offers a section test-out only where the path does, linking to the player', async () => {
     const section = paths['1']!.sections[0]!;
     const name = 'Test out of the whole section: Japanese section';
-    show(fakeApi([japanese]));
+    show(fakeApi([japanese]), '/learn/path');
     await screen.findByRole('button', { name: /^Greetings/ });
     expect(screen.queryByRole('link', { name })).toBeNull();
     cleanup();
 
     section.testOutAvailable = true;
     try {
-      show(fakeApi([japanese]));
+      show(fakeApi([japanese]), '/learn/path');
       fireEvent.click(await screen.findByRole('link', { name }));
       expect(await screen.findByText('section test-out')).toBeTruthy();
     } finally {
@@ -351,24 +362,26 @@ describe('LearnPage', () => {
   it('shows the Challenge node only when the path offers it, with an accessible label', async () => {
     const api = fakeApi([japanese]);
     const unit = paths['1']!.sections[0]!.units[0]!;
-    show(api);
+    show(api, '/learn/path');
     await screen.findAllByRole('button', { name: /^Greetings/ });
     expect(screen.queryByRole('button', { name: /^Challenge/ })).toBeNull();
 
     Object.assign(unit, { challengeAvailable: true, challengeCompleted: true });
     try {
-      show(api);
+      cleanup();
+      show(api, '/learn/path');
       expect(
         await screen.findByRole('button', {
-          name: 'Challenge for Unit 1, optional, completed',
+          name: 'Challenge, optional, for Unit 1, completed',
         }),
       ).toBeTruthy();
       unit.challengeCompleted = false;
-      show(api);
-      const nodes = await screen.findAllByRole('button', {
-        name: 'Challenge for Unit 1, optional, available',
+      cleanup();
+      show(api, '/learn/path');
+      const node = await screen.findByRole('button', {
+        name: 'Challenge, optional, for Unit 1, available',
       });
-      fireEvent.click(nodes.at(-1)!);
+      fireEvent.click(node);
       expect(await screen.findByText('challenge')).toBeTruthy();
     } finally {
       Object.assign(unit, { challengeAvailable: false, challengeCompleted: false });
@@ -395,7 +408,9 @@ describe('LearnPage', () => {
         params: { path: { id: '2' } },
       }),
     );
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Spanish');
+    const select = screen.getByRole('combobox', { name: 'Course' }) as HTMLSelectElement;
+    expect(select.value).toBe('2');
+    expect(screen.getByRole('heading', { name: 'Spanish section' })).toBeTruthy();
   });
 
   // FR-115, FR-168: the notices suggest, but every open lesson still starts.
@@ -409,12 +424,83 @@ describe('LearnPage', () => {
       }),
     );
     expect((await screen.findByText(/151 reviews are due/)).getAttribute('role')).toBe('status');
-    expect(screen.getByRole('link', { name: 'Go to reviews' }).getAttribute('href')).toBe(
-      '/review',
+    expect(screen.getByRole('link', { name: 'Start review' }).getAttribute('href')).toBe(
+      '/review/session',
     );
-    expect(screen.getByText(/today's limit of new items/)).toBeTruthy();
+    expect(await screen.findByText(/today's limit of new items/)).toBeTruthy();
     fireEvent.click(await screen.findByRole('button', { name: /^Numbers/ }));
     expect(await screen.findByText(/lesson intro/)).toBeTruthy();
+  });
+
+  // FR-265
+  it('leads with the next lesson, the reviews due and the way to the whole path', async () => {
+    show(fakeApi([japanese]));
+    const next = await screen.findByRole('region', { name: 'Next lesson' });
+    expect(next.textContent).toContain('Numbers');
+    expect(next.textContent).toContain('Vocabulary in Unit 1');
+    // One round is done, so the lesson is continued rather than started.
+    expect(within(next).getByRole('link', { name: 'Continue lesson' }).getAttribute('href')).toBe(
+      '/lesson/2',
+    );
+    expect(await screen.findByRole('heading', { name: '3 reviews due' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'See the whole path' }).getAttribute('href')).toBe(
+      '/learn/path',
+    );
+  });
+
+  it('says when nothing is due and when reviews come back', async () => {
+    show(
+      fakeApi([japanese], stats, {
+        ...quiet,
+        dueNow: 0,
+        forecast: [
+          { date: '2026-07-01', count: 0 },
+          { date: '2026-07-02', count: 5 },
+        ],
+      }),
+    );
+    expect(await screen.findByRole('heading', { name: 'No reviews due' })).toBeTruthy();
+    expect(screen.getByText('5 come due on Thursday.')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Start review' })).toBeNull();
+  });
+
+  it('shows the last lesson done and what follows, not the whole course', async () => {
+    const original = paths['1']!;
+    paths['1'] = pathOf(
+      japanese,
+      Array.from({ length: 20 }, (_, i) =>
+        lesson(i + 1, `L${i + 1}`, i < 5 ? 'completed' : i === 5 ? 'available' : 'locked'),
+      ),
+    );
+    try {
+      show(fakeApi([japanese]));
+      await screen.findByRole('button', { name: /^L6,/ });
+      const nodes = screen.getAllByRole('button', { name: /^L\d+,/ });
+      expect(nodes.map((el) => el.textContent!.split(',')[0])).toEqual([
+        'L5',
+        'L6',
+        'L7',
+        'L8',
+        'L9',
+        'L10',
+        'L11',
+        'L12',
+      ]);
+    } finally {
+      paths['1'] = original;
+    }
+  });
+
+  it('says so once the course is finished', async () => {
+    const original = paths['1']!;
+    paths['1'] = pathOf(japanese, [lesson(1, 'Greetings', 'completed')]);
+    try {
+      show(fakeApi([japanese]));
+      expect(await screen.findByRole('region', { name: 'You finished the course' })).toBeTruthy();
+      expect(screen.getByRole('button', { name: /^Greetings/ })).toBeTruthy();
+    } finally {
+      paths['1'] = original;
+    }
   });
 
   it('shows no notices on a quiet day', async () => {

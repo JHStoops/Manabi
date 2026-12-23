@@ -12,7 +12,7 @@ Behavior is described for Japanese. Anything marked *language-specific* comes fr
 
 > Diagram: app map · 5 learner tabs plus the admin area. See the live document.
 
-The five tabs sit in a bottom bar on phones and a side rail on wider screens. The lesson player and review session open full screen and hide the tabs until finished. The admin area appears as a sixth entry only for admins.
+The five tabs sit in a bottom bar on phones and a side rail on wider screens. The Learn tab opens on **Today** (daily goal, streak, the next lesson, reviews due and the next stretch of the path); "See the whole path" opens the path itself on its own page. The lesson player and review session open full screen and hide the tabs until finished. The admin area appears as a sixth entry only for admins.
 
 ## 3. Course structure
 
@@ -141,7 +141,7 @@ Kanji get their own lessons, their own reference pages and two review facets eac
 - Trace mode shows the next stroke as a guide; a stroke that starts at the wrong end or in the wrong order shakes and is discarded.
 - Memory mode shows no guide; after 2 failed attempts at a stroke the guide flashes once.
 - Tolerance is forgiving: stroke order, direction and approximate position count, neatness does not.
-- Learners who cannot or prefer not to draw can turn drawing exercises off in settings; they are replaced by recognition exercises.
+- Learners who cannot or prefer not to draw can turn drawing exercises off in settings; they are replaced by recognition exercises. "Can't draw now" on a drawing exercise skips the drawing in that lesson only; a skipped drawing counts neither for nor against the learner.
 
 **Kanji library**
 
@@ -357,6 +357,8 @@ The app is bright, rounded and playful, and gets its personality from color, sha
 - **Shape language.** Chunky rounded buttons with a pressed-down state, pill-shaped progress bars, circular lesson nodes on a winding path, large friendly type.
 - **Color as meaning.** Each lesson type keeps its color in every theme (vocabulary blue, kanji purple, grammar green, listening orange, review gold). Correct is green, wrong is red, and both always carry an icon as well.
 - **Celebration without characters.** Confetti, a growing streak flame icon, XP counters that tick up, progress rings that close, and short sound effects. All motion and sound can be reduced or turned off.
+- **Neutral ground.** Backgrounds and cards are neutral in every theme; the theme's accent marks what can be acted on and where the learner is, so color keeps its meaning.
+- **Type and icons.** Interface text is set in Rubik and the interface's own icons are drawn line icons (Lucide), both served by the app. Emoji appear only where content supplies them (topics, stories).
 - **Themes.** The learner picks one in settings; each has a light and a dark variant.
 
 | Theme | Feel | Accent |
@@ -367,7 +369,7 @@ The app is bright, rounded and playful, and gets its personality from color, sha
 | Yuyake | Energetic | Sunset orange |
 | Sumi | High contrast, minimal | Ink black and white |
 
-- **Accessibility.** Text contrast meets WCAG AA in every theme; nothing depends on color alone; every action is reachable by keyboard; tap targets are at least 44 px.
+- **Accessibility.** Every screen meets WCAG 2.2 AA in every theme; nothing depends on color alone; every action is reachable by keyboard and never needs a drag; tap targets are at least 44 px; each screen names itself in the tab and to screen readers; words in the course language are marked with it, so they are read in it; the number keys that pick an answer can be turned off.
 
 ## 11. Accounts, settings and administration
 
@@ -386,7 +388,7 @@ Sign-in is by username or email and password, and a device stays signed in for 3
 | Group | Settings |
 | --- | --- |
 | Profile | Display name, avatar color and initial, password |
-| Study | Daily goal, new-item cap, review cap, drawing exercises on or off, prefer word bank on phones |
+| Study | Daily goal, new-item cap, review cap, drawing exercises on or off, prefer word bank on phones, number keys pick an answer on or off |
 | Display | Theme, light, dark or follow the device (default), furigana mode, Japanese text size |
 | Sound and motion | Sound effects, audio auto-play, reduced motion |
 | Social | Appear on leaderboard, allow nudges |

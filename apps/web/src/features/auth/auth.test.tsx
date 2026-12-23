@@ -90,6 +90,14 @@ describe('SignInPage', () => {
     submit('Sign in');
     expect((await screen.findByRole('alert')).textContent).toMatch(/Enter your username or email/);
     expect(post).not.toHaveBeenCalled();
+    // WCAG 3.3.1: the field to put right is marked, described by the message and focused.
+    const field = screen.getByLabelText('Username or email');
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    expect(field.getAttribute('aria-describedby')).toBe(screen.getByRole('alert').id);
+    expect(document.activeElement).toBe(field);
+    type('Username or email', 'hana');
+    submit('Sign in');
+    expect(document.activeElement).toBe(screen.getByLabelText('Password'));
   });
 
   it('signs in and lands on the Learn tab', async () => {
@@ -167,16 +175,17 @@ describe('AcceptInvitePage', () => {
   };
 
   it.each([
-    [{ Username: 'ha na' }, /Choose a username/],
-    [{ 'Display name': ' ' }, /Enter a display name/],
-    [{ Password: 'short', 'Confirm password': 'short' }, /at least 10 characters/],
-    [{ 'Confirm password': 'different' }, /do not match/],
-  ])('rejects invalid input %j without calling the API', async (overrides, message) => {
+    [{ Username: 'ha na' }, /Choose a username/, 'Username'],
+    [{ 'Display name': ' ' }, /Enter a display name/, 'Display name'],
+    [{ Password: 'short', 'Confirm password': 'short' }, /at least 10 characters/, 'Password'],
+    [{ 'Confirm password': 'different' }, /do not match/, 'Confirm password'],
+  ])('rejects invalid input %j without calling the API', async (overrides, message, field) => {
     const post = jest.fn();
     mount(post);
     await fill(overrides);
     submit('Create account');
     expect((await screen.findByRole('alert')).textContent).toMatch(message);
+    expect(document.activeElement).toBe(screen.getByLabelText(field));
     expect(post).not.toHaveBeenCalled();
   });
 
@@ -251,13 +260,18 @@ describe('ChangePasswordPage', () => {
   };
 
   it.each([
-    [{ 'Current password': '' }, /Enter your current password/],
-    [{ 'New password': 'short', 'Confirm password': 'short' }, /at least 10 characters/],
-    [{ 'Confirm password': 'different' }, /do not match/],
-  ])('rejects invalid input %j', async (overrides, message) => {
+    [{ 'Current password': '' }, /Enter your current password/, 'Current password'],
+    [
+      { 'New password': 'short', 'Confirm password': 'short' },
+      /at least 10 characters/,
+      'New password',
+    ],
+    [{ 'Confirm password': 'different' }, /do not match/, 'Confirm password'],
+  ])('rejects invalid input %j', async (overrides, message, field) => {
     const post = open();
     await fill(overrides);
     submit('Change password');
+    expect(document.activeElement).toBe(screen.getByLabelText(field));
     expect((await screen.findByRole('alert')).textContent).toMatch(message);
     expect(post).not.toHaveBeenCalled();
   });
@@ -362,6 +376,8 @@ describe('SessionsList', () => {
     expect(screen.getByText(/Web browser \(this device\)/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /^Sign out Mobile app/ }));
     await waitFor(() => expect(screen.queryByText(/Mobile app/)).toBeNull());
+    // WCAG 2.4.3: the pressed button is gone, not the learner's place.
+    expect(document.activeElement?.tagName).toBe('H2');
     expect(del).toHaveBeenCalledWith('/api/v1/me/sessions/{id}', {
       params: { path: { id: '2' } },
     });

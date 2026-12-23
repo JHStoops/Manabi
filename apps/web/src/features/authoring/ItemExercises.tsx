@@ -4,7 +4,7 @@ import type { EditorExercise, ItemExercises as ItemExerciseList } from '@manabi/
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Section } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, MixedText } from '../../ui';
 import { DetachedPin } from './DetachedPin';
 import { ExerciseForm, exerciseSummary as summary } from './ExerciseForm';
 
@@ -61,7 +61,7 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
   return (
     <Section aria-labelledby={headingId}>
       <h4 id={headingId} ref={heading} tabIndex={-1}>
-        {t('authoring.items.exercises', { key: itemKey })}
+        <MixedText text={t('authoring.items.exercises', { key: itemKey })} />
       </h4>
       <p>{t('authoring.items.exercisesHint')}</p>
       {message && <p role="alert">{message}</p>}
@@ -71,8 +71,8 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
         <ol>
           {exercises.map((e) => (
             <li key={e.id}>
-              <strong>{e.type}</strong> {t(`lessonEditor.origin.${e.origin}`)} {summary(e)}{' '}
-              <DetachedPin exercise={e} />
+              <strong>{e.type}</strong> {t(`lessonEditor.origin.${e.origin}`)}{' '}
+              <MixedText text={summary(e)} /> <DetachedPin exercise={e} />
               <Button
                 variant="secondary"
                 type="button"
@@ -101,7 +101,10 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
           exerciseId={editing.id}
           payload={editing.payload}
           onSaved={() => void load()}
-          onCancel={() => setEditing(null)}
+          onCancel={() => {
+            setEditing(null);
+            heading.current?.focus();
+          }}
         />
       )}
     </Section>

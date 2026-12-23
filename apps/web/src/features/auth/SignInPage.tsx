@@ -5,6 +5,7 @@ import { ApiRequestError } from '@manabi/api-client';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { Card, Form } from './ui';
 import { Field } from '../../ui';
+import { PageTitle } from '../../state/pageTitle';
 
 // FR-003
 export default function SignInPage() {
@@ -19,10 +20,15 @@ export default function SignInPage() {
 
   return (
     <Card>
+      <PageTitle title={t('area.signIn')} />
       <h1>{t('area.signIn')}</h1>
       <Form
         submitLabel={t('area.signIn')}
-        validate={() => (identifier.trim() && password ? null : t('signIn.required'))}
+        validate={() => {
+          if (identifier.trim() && password) return null;
+          const field = identifier.trim() ? 'password' : 'identifier';
+          return { field, message: t('signIn.required') };
+        }}
         submit={async () => {
           try {
             const { user } = await api.POST('/api/v1/auth/login', {
@@ -40,6 +46,8 @@ export default function SignInPage() {
       >
         <Field
           label={t('signIn.identifier')}
+          name="identifier"
+          required
           value={identifier}
           onChange={(e) => setIdentifier(e.target.value)}
           autoComplete="username"
@@ -47,6 +55,8 @@ export default function SignInPage() {
         />
         <Field
           label={t('field.password')}
+          name="password"
+          required
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}

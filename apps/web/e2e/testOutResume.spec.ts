@@ -6,6 +6,7 @@ import { expect, test } from './sameOrigin';
 test('a refreshed test-out keeps its answers', async ({ page }, testInfo) => {
   await createLearner(page, uniqueUsername('testout', testInfo));
   await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
+  await page.getByRole('link', { name: 'See the whole path' }).click();
 
   const session = async (act: () => Promise<unknown>) => {
     const response = page.waitForResponse((r) => /\/units\/\d+\/test-out$/.test(r.url()) && r.ok());
