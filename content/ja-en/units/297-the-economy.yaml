@@ -1,0 +1,1250 @@
+# N1 unit 45 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:the-economy
+section: ja-en:n1-3
+title: Boom and bust
+status: published
+lessons:
+  - key: ja-en:n1:the-economy:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:好況:こうきょう
+      - ja:word:不況:ふきょう
+      - ja:word:不景気:ふけいき
+      - ja:word:インフレ:インフレ
+      - ja:word:黒字:くろじ
+      - ja:word:赤字:あかじ
+      - ja:word:相場:そうば
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 教え
+              match: teaching
+              item: ja:word:教え:おしえ
+            - term: 崇拝
+              match: worship
+              item: ja:word:崇拝:すうはい
+            - term: 祈り
+              match: prayer
+              item: ja:word:祈り:いのり
+            - term: 禅
+              match: Zen
+              item: ja:word:禅:ぜん
+            - term: 僧
+              match: monk
+              item: ja:word:僧:そう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 信者
+              match: believer
+              item: ja:word:信者:しんじゃ
+            - term: 聖書
+              match: the Bible
+              item: ja:word:聖書:せいしょ
+            - term: 奉仕
+              match: service
+              item: ja:word:奉仕:ほうし
+            - term: 救い
+              match: help, salvation
+              item: ja:word:救い:すくい
+            - term: 捧げる
+              match: to offer, to dedicate
+              item: ja:word:捧げる:ささげる
+  - key: ja-en:n1:the-economy:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:流通:りゅうつう
+      - ja:word:独占:どくせん
+      - ja:word:投資:とうし
+      - ja:word:外貨:がいか
+      - ja:word:関税:かんぜい
+      - ja:word:貨幣:かへい
+      - ja:word:資金:しきん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 死
+              match: death
+              item: ja:word:死:し
+            - term: 鳥居
+              match: shrine gate
+              item: ja:word:鳥居:とりい
+            - term: 神殿
+              match: shrine, temple (of a god)
+              item: ja:word:神殿:しんでん
+            - term: 神聖
+              match: holy
+              item: ja:word:神聖:しんせい
+            - term: 神秘
+              match: mystery
+              item: ja:word:神秘:しんぴ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 厳か
+              match: solemn
+              item: ja:word:厳か:おごそか
+            - term: 美術
+              match: fine arts
+              item: ja:word:美術:びじゅつ
+            - term: 版画
+              match: woodblock print
+              item: ja:word:版画:はんが
+            - term: 油絵
+              match: oil painting
+              item: ja:word:油絵:あぶらえ
+            - term: 仏像
+              match: statue of Buddha
+              item: ja:word:仏像:ぶつぞう
+  - key: ja-en:n1:the-economy:kanji-1
+    type: kanji
+    title: Kanji 蓄 幣 房 縄 宏 翻
+    status: published
+    items:
+      - ja:kanji:蓄
+      - ja:kanji:幣
+      - ja:kanji:房
+      - ja:kanji:縄
+      - ja:kanji:宏
+      - ja:kanji:翻
+  - key: ja-en:n1:the-economy:ga-hayai-ka
+    type: grammar
+    title: 'The very next moment: が早いか'
+    status: published
+    items:
+      - ja:grammar:ga-hayai-ka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “No sooner had they sat down than they began to eat.”?
+          options:
+            - text: 彼は席に着くが早いか、食べ始めた。
+            - text: 彼は席に着くが早くて、食べ始めた。
+            - text: 彼は席に着くを早いか、食べ始めた。
+            - text: 彼は席に着くも早いか、食べ始めた。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The moment the bell rang, the students left the classroom.”?
+          options:
+            - text: ベルが鳴るが早いか、学生は教室を出た。
+            - text: ベルが鳴るがてら、学生は教室を出た。
+            - text: ベルが鳴るとしたところで、学生は教室を出た。
+            - text: ベルが鳴るに足る、学生は教室を出た。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 私を見るが早いか、彼は走ってきた。
+            - text: 私を見るが早いか、走ってください。
+            - text: 私を見るが早いか、走りたい。
+            - text: 私を見るが早いか、走りましょう。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「子供は私を見るが早いか、逃げ出した。」mean?
+          options:
+            - text: The child ran faster than I did.
+            - text: I ran away before the child saw me.
+            - text: The child saw me running away early.
+            - text: No sooner did the child see me than they ran away.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「店が開くが早いか、客が入ってきた。」mean?
+          options:
+            - text: Customers came in before the shop opened.
+            - text: The shop opened early.
+            - text: Few customers came to the shop.
+            - text: The moment the shop opened, customers came in.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は電話を切るが早いか、家を出た。」mean?
+          options:
+            - text: They left home the moment they hung up.
+            - text: They hung up because they had left home.
+            - text: They left home early to make a call.
+            - text: They made a call after leaving home.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How much time is between the two actions?
+          options:
+            - text: about an hour
+            - text: a day
+            - text: almost none
+            - text: nobody knows
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does NOT follow it?
+          options:
+            - text: an order
+            - text: a real event
+            - text: a quick action
+            - text: something past
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What kind of language is it?
+          options:
+            - text: children's talk
+            - text: slang
+            - text: written
+            - text: a greeting
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: とたんに
+            - text: くせに
+            - text: おかげで
+            - text: わりに
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: No sooner had they come home than they went out again. (use 帰る)
+          before: 彼は家に
+          after: が早いか、また出かけた。
+          accept:
+            - text: 帰る
+            - text: かえる
+            - text: 帰った
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: No sooner did they lie down than they fell asleep.
+          before: 横になるが
+          after: 、眠ってしまった。
+          accept:
+            - text: 早いか
+            - text: はやいか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: No sooner did the dog see the meat than it ate it. (use 見る)
+          before: 犬は肉を
+          after: が早いか、食べてしまった。
+          accept:
+            - text: 見る
+            - text: みる
+            - text: 見た
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: No sooner had class ended than they ran outside. (use 終わる)
+          before: 授業が
+          after: が早いか、外へ走っていった。
+          accept:
+            - text: 終わる
+            - text: おわる
+            - text: 終わった
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: No sooner did they hear the news than they began to cry. (use 聞く)
+          before: 知らせを
+          after: が早いか、泣き出した。
+          accept:
+            - text: 聞く
+            - text: きく
+            - text: 聞いた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They took off their coat the moment they came in.
+          before: 部屋に入る
+          after: 早いか、コートを脱いだ。
+          accept:
+            - text: が
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The moment the train stopped, everyone got off. (use 止まる)
+          before: 電車が
+          after: が早いか、みんな降りた。
+          accept:
+            - text: 止まる
+            - text: とまる
+            - text: 止まった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The moment they got the letter, they opened it.
+          before: 手紙をもらうが
+          after: 、開けた。
+          accept:
+            - text: 早いか
+            - text: はやいか
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The moment they got up, they turned on the TV.
+          answer:
+            text: 彼は起きるが早いかテレビをつけた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 起きる
+                base: 起きる
+                reading: おきる
+                item: ja:word:起きる:おきる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 早い
+                base: 早い
+                reading: はやい
+                item: ja:word:早い:はやい
+              - surface: か
+                base: か
+                reading: か
+              - surface: テレビ
+                base: テレビ
+                reading: てれび
+                item: ja:word:テレビ:テレビ
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけた
+                base: つける
+                reading: つけた
+                item: ja:word:つける:つける
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The moment the rain stopped, the children went out.
+          answer:
+            text: 雨がやむが早いか子供たちは外へ出た。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: やむ
+                base: やむ
+                reading: やむ
+                item: ja:word:止む:やむ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 早い
+                base: 早い
+                reading: はやい
+                item: ja:word:早い:はやい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: 外
+                base: 外
+                reading: そと
+                item: ja:word:外:そと
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The moment they got money, they spent it.
+          answer:
+            text: お金をもらうが早いか使ってしまった。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: もらう
+                base: もらう
+                reading: もらう
+                item: ja:word:もらう:もらう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 早い
+                base: 早い
+                reading: はやい
+                item: ja:word:早い:はやい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 使ってしまった
+                base: 使う
+                reading: つかってしまった
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The moment the door opened, the cat went out.
+          answer:
+            text: ドアが開くが早いか猫が外へ出た。
+            tiles:
+              - surface: ドア
+                base: ドア
+                reading: どあ
+                item: ja:word:ドア:ドア
+              - surface: が
+                base: が
+                reading: が
+              - surface: 開く
+                base: 開く
+                reading: ひらく
+                item: ja:word:開く:あく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 早い
+                base: 早い
+                reading: はやい
+                item: ja:word:早い:はやい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 外
+                base: 外
+                reading: そと
+                item: ja:word:外:そと
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The moment they ate, they left.
+          answer:
+            text: 食べるが早いか出ていった。
+            tiles:
+              - surface: 食べる
+                base: 食べる
+                reading: たべる
+                item: ja:word:食べる:たべる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 早い
+                base: 早い
+                reading: はやい
+                item: ja:word:早い:はやい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 出ていった
+                base: 出る
+                reading: でていった
+                item: ja:word:出る:でる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:the-economy:wo-kawakiri-ni
+    type: grammar
+    title: 'The first of many: を皮切りに'
+    status: published
+    items:
+      - ja:grammar:wo-kawakiri-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Starting with Tokyo, they hold concerts all over the country.”?
+          options:
+            - text: 東京を皮切りに、全国でコンサートを開く。
+            - text: 東京が皮切りに、全国でコンサートを開く。
+            - text: 東京に皮切りに、全国でコンサートを開く。
+            - text: 東京で皮切りに、全国でコンサートを開く。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Starting with this book, they wrote one novel after another.”?
+          options:
+            - text: この本はおろか、彼は次々と小説を書いた。
+            - text: この本なしに、彼は次々と小説を書いた。
+            - text: この本を皮切りに、彼は次々と小説を書いた。
+            - text: この本とあって、彼は次々と小説を書いた。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 彼の質問を皮切りに、みんなが意見を言った。
+            - text: 彼の質問を皮切りに、誰も話さなかった。
+            - text: 彼の質問を皮切りに、終わった。
+            - text: 彼の質問を皮切りに、一度だけ話した。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この町の店を皮切りに、十の町に店を出した。」mean?
+          options:
+            - text: They closed the shop in this town and ten others.
+            - text: They have ten shops in this town.
+            - text: They opened a shop in this town first, and then in ten towns.
+            - text: They opened ten shops, and the last was in this town.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この映画を皮切りに、彼女は有名になった。」say?
+          options:
+            - text: This film was her last one.
+            - text: This film was the start of her rise.
+            - text: This film made her stop acting.
+            - text: This film was about a famous person.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「月曜日の会を皮切りに、毎日会議がある。」mean?
+          options:
+            - text: There are meetings every day, and Monday's is the first.
+            - text: There is a meeting only on Monday.
+            - text: There is no meeting on Monday.
+            - text: Monday's meeting is the last.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does を皮切りに name?
+          options:
+            - text: the last of a series
+            - text: the only one
+            - text: the first of a series
+            - text: the best one
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What follows it?
+          options:
+            - text: a single event
+            - text: the end of everything
+            - text: a request
+            - text: a string of similar events
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is it NOT used for?
+          options:
+            - text: concerts
+            - text: opening shops
+            - text: natural disasters
+            - text: giving opinions
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A band plays in Tokyo first and then in five other cities. What do you say?
+          options:
+            - text: 東京をものともせず、六つの町で歌う。
+            - text: 東京を皮切りに、六つの町で歌う。
+            - text: 東京をおして、六つの町で歌う。
+            - text: 東京を控えて、六つの町で歌う。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Starting with Japan, they traveled around Asia. (use 日本)
+          before: ''
+          after: を皮切りに、アジアを旅行した。
+          accept:
+            - text: 日本
+            - text: にほん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Starting with the first win, the team won ten games.
+          before: 最初の勝利を
+          after: 、チームは十回勝った。
+          accept:
+            - text: 皮切りに
+            - text: かわきりに
+            - text: 皮切りとして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Starting with one question, many hands went up. (use 質問)
+          before: 一つの
+          after: を皮切りに、たくさんの手が上がった。
+          accept:
+            - text: 質問
+            - text: しつもん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Starting with the spring festival, there are many events. (use 祭り)
+          before: 春の
+          after: を皮切りに、行事が続く。
+          accept:
+            - text: 祭り
+            - text: まつり
+            - text: お祭り
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Starting with one school, the plan spread to the whole town.
+          before: 一つの学校
+          after: 皮切りに、計画は町全体に広がった。
+          accept:
+            - text: を
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Starting with today's lecture, there are five in all. (use 講演)
+          before: 今日の
+          after: を皮切りに、五回行われる。
+          accept:
+            - text: 講演
+            - text: こうえん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Starting with a small part, they played many roles.
+          before: 小さな役を
+          after: 、いろいろな役を演じた。
+          accept:
+            - text: 皮切りに
+            - text: かわきりに
+            - text: 皮切りとして
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Starting with this town, the train will run in the whole country. (use 町)
+          before: この
+          after: を皮切りに、電車は全国を走る。
+          accept:
+            - text: 町
+            - text: まち
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Starting with my hometown, they sing in ten towns.
+          answer:
+            text: 故郷を皮切りに十の町で歌う。
+            tiles:
+              - surface: 故郷
+                base: 故郷
+                reading: こきょう
+                item: ja:word:故郷:こきょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 皮切り
+                base: 皮切り
+                reading: かわきり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 十
+                base: 十
+                reading: じゅう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: で
+                base: で
+                reading: で
+              - surface: 歌う
+                base: 歌う
+                reading: うたう
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Starting with this song, they became popular.
+          answer:
+            text: この歌を皮切りに人気が出た。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 皮切り
+                base: 皮切り
+                reading: かわきり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 人気
+                base: 人気
+                reading: にんき
+                item: ja:word:人気:にんき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Starting with my brother, everyone began to sing.
+          answer:
+            text: 兄を皮切りにみんなが歌い始めた。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: を
+                base: を
+                reading: を
+              - surface: 皮切り
+                base: 皮切り
+                reading: かわきり
+              - surface: に
+                base: に
+                reading: に
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 歌い始めた
+                base: 歌う
+                reading: うたいはじめた
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Starting with this town, they opened many shops.
+          answer:
+            text: この町を皮切りに多くの店を出した。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 皮切り
+                base: 皮切り
+                reading: かわきり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 多く
+                base: 多く
+                reading: おおく
+                item: ja:word:多く:おおく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 出した
+                base: 出す
+                reading: だした
+                item: ja:word:出す:だす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Starting with one letter, many arrived.
+          answer:
+            text: 一通の手紙を皮切りにたくさん届いた。
+            tiles:
+              - surface: 一通
+                base: 一通
+                reading: いちつう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 皮切り
+                base: 皮切り
+                reading: かわきり
+              - surface: に
+                base: に
+                reading: に
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: 届いた
+                base: 届く
+                reading: とどいた
+                item: ja:word:届く:とどく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:the-economy:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:資産:しさん
+      - ja:word:財:ざい
+      - ja:word:財源:ざいげん
+      - ja:word:財政:ざいせい
+      - ja:word:蓄積:ちくせき
+      - ja:word:上昇:じょうしょう
+      - ja:word:下火:したび
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 牧師
+              match: pastor
+              item: ja:word:牧師:ぼくし
+            - term: 宣教
+              match: missionary work
+              item: ja:word:宣教:せんきょう
+            - term: 地獄
+              match: hell
+              item: ja:word:地獄:じごく
+            - term: 天国
+              match: heaven
+              item: ja:word:天国:てんごく
+            - term: 極楽
+              match: paradise (Buddhist)
+              item: ja:word:極楽:ごくらく
+  - key: ja-en:n1:the-economy:kanji-2
+    type: kanji
+    title: Kanji 鐘 喝 藍 嬉 遵
+    status: published
+    items:
+      - ja:kanji:鐘
+      - ja:kanji:喝
+      - ja:kanji:藍
+      - ja:kanji:嬉
+      - ja:kanji:遵
+  - key: ja-en:n1:the-economy:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:the-economy:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 事業
+              match: enterprise, project
+              item: ja:word:事業:じぎょう
+            - term: 実業家
+              match: businessman
+              item: ja:word:実業家:じつぎょうか
+            - term: 企画
+              match: planning
+              item: ja:word:企画:きかく
+            - term: 業者
+              match: trader, contractor
+              item: ja:word:業者:ぎょうしゃ
+            - term: 業績
+              match: (business) results
+              item: ja:word:業績:ぎょうせき
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「今月は赤字だ」mean?
+          options:
+            - text: We spent more than we earned this month.
+            - text: We earned a lot this month.
+            - text: We write in red this month.
+            - text: There is no work this month.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「物価が上昇する」mean?
+          options:
+            - text: Prices fall.
+            - text: Prices stay the same.
+            - text: Prices are unknown.
+            - text: Prices rise.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 創立
+              match: founding
+              item: ja:word:創立:そうりつ
+            - term: 設立
+              match: establishment
+              item: ja:word:設立:せつりつ
+            - term: 控室
+              match: waiting room
+              item: ja:word:控室:ひかえしつ
+            - term: 給仕
+              match: waiting on tables
+              item: ja:word:給仕:きゅうじ
+            - term: 株式
+              match: shares, stock
+              item: ja:word:株式:かぶしき
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「流行が下火になる」mean?
+          options:
+            - text: The fashion is at its height.
+            - text: The fashion has just begun.
+            - text: The fashion comes back.
+            - text: The fashion is dying down.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They invested money in a new company. (use 投資)
+          before: 新しい会社に
+          after: した。
+          accept:
+            - text: 投資
+            - text: とうし
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合併
+              match: merger
+              item: ja:word:合併:がっぺい
+            - term: 提携
+              match: cooperation, tie-up
+              item: ja:word:提携:ていけい
+            - term: 兼業
+              match: side business
+              item: ja:word:兼業:けんぎょう
+            - term: 倒産
+              match: bankruptcy
+              item: ja:word:倒産:とうさん
+            - term: 運営
+              match: management, running
+              item: ja:word:運営:うんえい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: No sooner had they sat down than they began to eat.
+          before: 席に着くが
+          after: 、食べ始めた。
+          accept:
+            - text: 早いか
+            - text: はやいか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Starting with Tokyo, they sing in the whole country.
+          before: 東京を
+          after: 、全国で歌う。
+          accept:
+            - text: 皮切りに
+            - text: かわきりに
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 経路
+              match: route, channel
+              item: ja:word:経路:けいろ
+            - term: 後退
+              match: retreat, going backward
+              item: ja:word:後退:こうたい
+            - term: ビジネス
+              match: business
+              item: ja:word:ビジネス:ビジネス
+            - term: メーカー
+              match: manufacturer
+              item: ja:word:メーカー:メーカー
+            - term: インテリ
+              match: intellectual
+              item: ja:word:インテリ:インテリ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We do not have enough funds.
+          answer:
+            text: 資金が足りない。
+            tiles:
+              - surface: 資金
+                base: 資金
+                reading: しきん
+                item: ja:word:資金:しきん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 足りない
+                base: 足りる
+                reading: たりない
+                item: ja:word:足りる:たりる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: エンジニア
+              match: engineer
+              item: ja:word:エンジニア:エンジニア
+            - term: ベスト
+              match: best
+              item: ja:word:ベスト:ベスト
+            - term: セクション
+              match: section
+              item: ja:word:セクション:セクション
+            - term: 負債
+              match: debt, liabilities
+              item: ja:word:負債:ふさい
+            - term: 部門
+              match: department, field
+              item: ja:word:部門:ぶもん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The recession has lasted for three years.
+          answer:
+            text: 不況が三年続いている。
+            tiles:
+              - surface: 不況
+                base: 不況
+                reading: ふきょう
+                item: ja:word:不況:ふきょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 三年
+                base: 三年
+                reading: さんねん
+              - surface: 続いている
+                base: 続く
+                reading: つづいている
+                item: ja:word:続く:つづく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 本体
+              match: main body
+              item: ja:word:本体:ほんたい
+            - term: 興業
+              match: promoting industry
+              item: ja:word:興業:こうぎょう
+            - term: 履歴
+              match: personal history
+              item: ja:word:履歴:りれき
+            - term: 経歴
+              match: career history
+              item: ja:word:経歴:けいれき
+            - term: 採用
+              match: hiring, adoption
+              item: ja:word:採用:さいよう
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “inflation”?
+          answerLanguage: target
+          accept:
+            - text: インフレ

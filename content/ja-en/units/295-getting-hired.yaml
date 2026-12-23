@@ -1,0 +1,849 @@
+# N1 unit 43 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:getting-hired
+section: ja-en:n1-3
+title: Getting hired
+status: published
+lessons:
+  - key: ja-en:n1:getting-hired:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:履歴:りれき
+      - ja:word:経歴:けいれき
+      - ja:word:採用:さいよう
+      - ja:word:雇用:こよう
+      - ja:word:志向:しこう
+      - ja:word:適性:てきせい
+      - ja:word:資格:しかく
+      - ja:word:オリエンテーション:オリエンテーション
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合唱
+              match: chorus
+              item: ja:word:合唱:がっしょう
+            - term: 吹奏
+              match: playing wind instruments
+              item: ja:word:吹奏:すいそう
+            - term: 楽譜
+              match: sheet music
+              item: ja:word:楽譜:がくふ
+            - term: 音色
+              match: tone color
+              item: ja:word:音色:ねいろ
+            - term: 弾く
+              match: to flick, to repel
+              item: ja:word:弾く:はじく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ベース
+              match: bass, base
+              item: ja:word:ベース:ベース
+            - term: ストロボ
+              match: strobe light
+              item: ja:word:ストロボ:ストロボ
+            - term: ネガ
+              match: negative (photo)
+              item: ja:word:ネガ:ネガ
+            - term: スプリング
+              match: spring (coil)
+              item: ja:word:スプリング:スプリング
+            - term: 現像
+              match: developing (film)
+              item: ja:word:現像:げんぞう
+  - key: ja-en:n1:getting-hired:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:人材:じんざい
+      - ja:word:キャリア:キャリア
+      - ja:word:応募:おうぼ
+      - ja:word:公募:こうぼ
+      - ja:word:登録:とうろく
+      - ja:word:届け:とどけ
+      - ja:word:労力:ろうりょく
+      - ja:word:職員:しょくいん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 唱える
+              match: to chant, to recite
+              item: ja:word:唱える:となえる
+            - term: 三味線
+              match: shamisen
+              item: ja:word:三味線:しゃみせん
+            - term: ソロ
+              match: solo
+              item: ja:word:ソロ:ソロ
+            - term: メロディー
+              match: melody
+              item: ja:word:メロディー:メロディー
+            - term: ミュージック
+              match: music
+              item: ja:word:ミュージック:ミュージック
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 描写
+              match: depiction
+              item: ja:word:描写:びょうしゃ
+            - term: 演出
+              match: direction (of a play)
+              item: ja:word:演出:えんしゅつ
+            - term: 演じる
+              match: to act, to play
+              item: ja:word:演じる:えんじる
+            - term: 演ずる
+              match: to act (older form)
+              item: ja:word:演ずる:えんずる
+            - term: 主演
+              match: leading role
+              item: ja:word:主演:しゅえん
+  - key: ja-en:n1:getting-hired:kanji-1
+    type: kanji
+    title: Kanji 禄 履 博 甲 帝 虐
+    status: published
+    items:
+      - ja:kanji:禄
+      - ja:kanji:履
+      - ja:kanji:博
+      - ja:kanji:甲
+      - ja:kanji:帝
+      - ja:kanji:虐
+  - key: ja-en:n1:getting-hired:to-shita-tokoro-de
+    type: grammar
+    title: 'It would not help: としたところで'
+    status: published
+    items:
+      - ja:grammar:to-shita-tokoro-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even I have no good idea.”?
+          options:
+            - text: 私がしたところで、いい考えはない。
+            - text: 私をしたところで、いい考えはない。
+            - text: 私としたところで、いい考えはない。
+            - text: 私のしたところで、いい考えはない。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if we hurry now, we will not be in time.”?
+          options:
+            - text: 今から急いだとしたところで、間に合う。
+            - text: 今から急いだとしたところを、間に合わない。
+            - text: 今から急いだとしたところに、間に合わない。
+            - text: 今から急いだとしたところで、間に合わない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 話したとしたところで、よく分かってくれた。
+            - text: 話したとしたところで、分かってもらえない。
+            - text: 話したとしたところで、聞いてください。
+            - text: 話したとしたところで、話しましょう。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「社長にしたところで、何もできないだろう。」mean?
+          options:
+            - text: Even the company president could probably do nothing.
+            - text: The company president will do something.
+            - text: Only the company president can do it.
+            - text: I will become the company president.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「謝ったとしたところで、許してはくれない。」mean?
+          options:
+            - text: I apologized, and they forgave me.
+            - text: If I apologize, they will forgive me.
+            - text: They apologized, but I did not forgive them.
+            - text: Even if I apologize, they will not forgive me.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生にしたところで、答えは分からない。」mean?
+          options:
+            - text: A teacher gave the answer.
+            - text: Even the teacher does not know the answer.
+            - text: Ask a teacher for the answer.
+            - text: The answer made them a teacher.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of thing follows?
+          options:
+            - text: something wonderful
+            - text: a request
+            - text: something negative
+            - text: an invitation
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is neutral?
+          options:
+            - text: としても
+            - text: としたところで
+            - text: としたって
+            - text: にしたって
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does it say about the outcome?
+          options:
+            - text: It gets better.
+            - text: It is unknown.
+            - text: It surprises everyone.
+            - text: It does not change.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Selling the car would not pay the debt. What do you say?
+          options:
+            - text: 車を売ったが最後、借金は返せない。
+            - text: 車を売るべく、借金は返せない。
+            - text: 車を売ったとしたところで、借金は返せない。
+            - text: 車を売るに足る、借金は返せない。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even the teacher cannot answer it. (use 先生)
+          before: ''
+          after: としたところで、答えられない。
+          accept:
+            - text: 先生
+            - text: せんせい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if we go now, the shop is shut.
+          before: 今から行ったと
+          after: 、店は閉まっている。
+          accept:
+            - text: したところで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even if I had money, I would not buy it. (use ある)
+          before: お金が
+          after: としたところで、買わない。
+          accept:
+            - text: あった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even my father cannot fix it.
+          before: 父に
+          after: 、直せない。
+          accept:
+            - text: したところで
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even if you tell a lie, they will know at once. (use つく)
+          before: 嘘を
+          after: としたところで、すぐに分かる。
+          accept:
+            - text: ついた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if they win, nobody will be glad. (use 勝つ)
+          before: ''
+          after: としたところで、誰も喜ばない。
+          accept:
+            - text: 勝った
+            - text: かった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even a doctor cannot cure it. (use 医者)
+          before: ''
+          after: にしたところで、治せない。
+          accept:
+            - text: 医者
+            - text: いしゃ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if I run, I will miss the train. (use 走る)
+          before: ''
+          after: としたところで、電車には乗れない。
+          accept:
+            - text: 走った
+            - text: はしった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if you call, nobody will answer.
+          answer:
+            text: 電話したとしたところで誰も出ない。
+            tiles:
+              - surface: 電話した
+                base: 電話する
+                reading: でんわした
+                item: ja:word:電話:でんわ
+              - surface: と
+                base: と
+                reading: と
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 出ない
+                base: 出る
+                reading: でない
+                item: ja:word:出る:でる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even I do not know everything.
+          answer:
+            text: 私としたところですべてを知らない。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: と
+                base: と
+                reading: と
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: すべて
+                base: すべて
+                reading: すべて
+                item: ja:word:全て:すべて
+              - surface: を
+                base: を
+                reading: を
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even if it stops raining, we cannot go.
+          answer:
+            text: 雨がやんだとしたところで行けない。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: やんだ
+                base: やむ
+                reading: やんだ
+                item: ja:word:止む:やむ
+              - surface: と
+                base: と
+                reading: と
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 行けない
+                base: 行ける
+                reading: いけない
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if you are angry, nothing will change.
+          answer:
+            text: 怒ったとしたところで何も変わらない。
+            tiles:
+              - surface: 怒った
+                base: 怒る
+                reading: おこった
+                item: ja:word:怒る:おこる
+              - surface: と
+                base: と
+                reading: と
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: も
+                base: も
+                reading: も
+              - surface: 変わらない
+                base: 変わる
+                reading: かわらない
+                item: ja:word:変わる:かわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even they cannot do it alone.
+          answer:
+            text: 彼にしたところで一人ではできない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: で
+                base: だ
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n1:getting-hired:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:辞職:じしょく
+      - ja:word:退職:たいしょく
+      - ja:word:定年:ていねん
+      - ja:word:失格:しっかく
+      - ja:word:任命:にんめい
+      - ja:word:任務:にんむ
+      - ja:word:貫禄:かんろく
+      - ja:word:見込み:みこみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ジャズ
+              match: jazz
+              item: ja:word:ジャズ:ジャズ
+            - term: 短波
+              match: shortwave
+              item: ja:word:短波:たんぱ
+            - term: トーン
+              match: tone
+              item: ja:word:トーン:トーン
+            - term: 指揮
+              match: conducting, command
+              item: ja:word:指揮:しき
+            - term: レギュラー
+              match: regular
+              item: ja:word:レギュラー:レギュラー
+  - key: ja-en:n1:getting-hired:kanji-2
+    type: kanji
+    title: Kanji 賓 款 朋 酌 蕗
+    status: published
+    items:
+      - ja:kanji:賓
+      - ja:kanji:款
+      - ja:kanji:朋
+      - ja:kanji:酌
+      - ja:kanji:蕗
+  - key: ja-en:n1:getting-hired:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:getting-hired:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勤務
+              match: duty, working (for)
+              item: ja:word:勤務:きんむ
+            - term: 職務
+              match: one's duties
+              item: ja:word:職務:しょくむ
+            - term: 業務
+              match: business operations
+              item: ja:word:業務:ぎょうむ
+            - term: 役職
+              match: managerial post
+              item: ja:word:役職:やくしょく
+            - term: 上司
+              match: boss, superior
+              item: ja:word:上司:じょうし
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「定年」mean?
+          options:
+            - text: the first year at work
+            - text: a year off
+            - text: the end of the year
+            - text: the age at which people retire
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「雨がやむ見込みはない」mean?
+          options:
+            - text: There is no prospect of the rain stopping.
+            - text: The rain has stopped.
+            - text: I did not see the rain.
+            - text: It will not rain.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 部下
+              match: subordinate
+              item: ja:word:部下:ぶか
+            - term: 新人
+              match: newcomer
+              item: ja:word:新人:しんじん
+            - term: 幹部
+              match: executive, leader
+              item: ja:word:幹部:かんぶ
+            - term: 行員
+              match: bank clerk
+              item: ja:word:行員:こういん
+            - term: 警部
+              match: police inspector
+              item: ja:word:警部:けいぶ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I applied for a job at the bank. (use 応募)
+          before: 銀行の仕事に
+          after: した。
+          accept:
+            - text: 応募
+            - text: おうぼ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even I have no good idea.
+          before: 私と
+          after: 、いい考えはない。
+          accept:
+            - text: したところで
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主任
+              match: person in charge, chief
+              item: ja:word:主任:しゅにん
+            - term: 次いで
+              match: next, subsequently
+              item: ja:word:次いで:ついで
+            - term: 昇進
+              match: promotion
+              item: ja:word:昇進:しょうしん
+            - term: 異動
+              match: personnel change
+              item: ja:word:異動:いどう
+            - term: 転任
+              match: change of post
+              item: ja:word:転任:てんにん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have a teaching qualification. (use 資格)
+          before: 先生の
+          after: を持っている。
+          accept:
+            - text: 資格
+            - text: しかく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please register your name. (use 登録)
+          before: 名前を
+          after: してください。
+          accept:
+            - text: 登録
+            - text: とうろく
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 転勤
+              match: job transfer
+              item: ja:word:転勤:てんきん
+            - term: 赴任
+              match: moving to a new post
+              item: ja:word:赴任:ふにん
+            - term: 派遣
+              match: dispatch
+              item: ja:word:派遣:はけん
+            - term: 就業
+              match: starting work
+              item: ja:word:就業:しゅうぎょう
+            - term: 従業員
+              match: employee
+              item: ja:word:従業員:じゅうぎょういん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The company hired ten people this year.
+          answer:
+            text: 会社は今年十人を採用した。
+            tiles:
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 今年
+                base: 今年
+                reading: ことし
+                item: ja:word:今年:ことし
+              - surface: 十人
+                base: 十人
+                reading: じゅうにん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 採用した
+                base: 採用する
+                reading: さいようした
+                item: ja:word:採用:さいよう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勤労
+              match: labor
+              item: ja:word:勤労:きんろう
+            - term: 日当
+              match: daily allowance
+              item: ja:word:日当:にっとう
+            - term: 秘書
+              match: secretary
+              item: ja:word:秘書:ひしょ
+            - term: 庶務
+              match: general affairs
+              item: ja:word:庶務:しょむ
+            - term: 本館
+              match: main building
+              item: ja:word:本館:ほんかん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Good people gather at that company.
+          answer:
+            text: あの会社にはいい人材が集まる。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 人材
+                base: 人材
+                reading: じんざい
+                item: ja:word:人材:じんざい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 集まる
+                base: 集まる
+                reading: あつまる
+                item: ja:word:集まる:あつまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 策
+              match: plan, measure
+              item: ja:word:策:さく
+            - term: 愚痴
+              match: grumbling
+              item: ja:word:愚痴:ぐち
+            - term: ぼやく
+              match: to grumble
+              item: ja:word:ぼやく:ぼやく
+            - term: 雑談
+              match: small talk
+              item: ja:word:雑談:ざつだん
+            - term: 対談
+              match: talk between two people
+              item: ja:word:対談:たいだん
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “aptitude”?
+          answerLanguage: target
+          accept:
+            - text: 適性
+            - text: てきせい

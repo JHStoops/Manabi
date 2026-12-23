@@ -1,0 +1,823 @@
+# N1 unit 46 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:money-in-money-out
+section: ja-en:n1-3
+title: Money in, money out
+status: published
+lessons:
+  - key: ja-en:n1:money-in-money-out:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:収支:しゅうし
+      - ja:word:収益:しゅうえき
+      - ja:word:利潤:りじゅん
+      - ja:word:利子:りし
+      - ja:word:利息:りそく
+      - ja:word:所得:しょとく
+      - ja:word:賃金:ちんぎん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 愚痴
+              match: grumbling
+              item: ja:word:愚痴:ぐち
+            - term: ぼやく
+              match: to grumble
+              item: ja:word:ぼやく:ぼやく
+            - term: 雑談
+              match: small talk
+              item: ja:word:雑談:ざつだん
+            - term: 対談
+              match: talk between two people
+              item: ja:word:対談:たいだん
+            - term: 座談会
+              match: round-table talk
+              item: ja:word:座談会:ざだんかい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 咎める
+              match: to blame, to reproach
+              item: ja:word:咎める:とがめる
+            - term: ナンセンス
+              match: nonsense
+              item: ja:word:ナンセンス:ナンセンス
+            - term: ばかばかしい
+              match: absurd
+              item: ja:word:ばかばかしい:ばかばかしい
+            - term: 滑稽
+              match: funny, comical
+              item: ja:word:滑稽:こっけい
+            - term: 代弁
+              match: speaking for someone
+              item: ja:word:代弁:だいべん
+  - key: ja-en:n1:money-in-money-out:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:大金:たいきん
+      - ja:word:まかなう:まかなう
+      - ja:word:出費:しゅっぴ
+      - ja:word:経費:けいひ
+      - ja:word:実費:じっぴ
+      - ja:word:光熱費:こうねつひ
+      - ja:word:月謝:げっしゃ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あべこべ
+              match: the wrong way round
+              item: ja:word:あべこべ:あべこべ
+            - term: 吟味
+              match: close examination
+              item: ja:word:吟味:ぎんみ
+            - term: ねえ
+              match: hey, you know
+              item: ja:word:ねえ:ねえ
+            - term: 打ち消し
+              match: denial, negation
+              item: ja:word:打ち消し:うちけし
+            - term: ごまかす
+              match: to cover up, to cheat
+              item: ja:word:ごまかす:ごまかす
+  - key: ja-en:n1:money-in-money-out:kanji-1
+    type: kanji
+    title: Kanji 潤 賦 益 賃 納 滞
+    status: published
+    items:
+      - ja:kanji:潤
+      - ja:kanji:賦
+      - ja:kanji:益
+      - ja:kanji:賃
+      - ja:kanji:納
+      - ja:kanji:滞
+  - key: ja-en:n1:money-in-money-out:koto-tote
+    type: grammar
+    title: 'An apology with a reason: こととて'
+    status: published
+    items:
+      - ja:grammar:koto-tote
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As it was a holiday, the shop was closed.”?
+          options:
+            - text: 休みにこととて、店は閉まっていた。
+            - text: 休みをこととて、店は閉まっていた。
+            - text: 休みもこととて、店は閉まっていた。
+            - text: 休みのこととて、店は閉まっていた。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As I am not used to this, please forgive me.”?
+          options:
+            - text: 慣れないところで、許してください。
+            - text: 慣れないこととて、許してください。
+            - text: 慣れないが早いか、許してください。
+            - text: 慣れないに足る、許してください。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 急なこととて、とても楽しいです。
+            - text: 急なこととて、よくできました。
+            - text: 急なこととて、何も用意ができません。
+            - text: 急なこととて、いい天気です。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「子供のしたこととて、許してください。」mean?
+          options:
+            - text: As it was done by a child, please forgive it.
+            - text: The child asked me to forgive them.
+            - text: Please let the child do it.
+            - text: A child must not do such a thing.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「夜中のこととて、誰もいなかった。」mean?
+          options:
+            - text: As it was the middle of the night, nobody was there.
+            - text: Nobody was there until midnight.
+            - text: Everyone was there at midnight.
+            - text: They came in the middle of the night.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「知らぬこととて、失礼しました。」mean?
+          options:
+            - text: I knew, but I was rude.
+            - text: I do not know who was rude.
+            - text: You were rude, and I know it.
+            - text: I did not know, so please forgive my rudeness.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does こととて give?
+          options:
+            - text: a reason, often with an apology
+            - text: a wish
+            - text: a comparison
+            - text: an order
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: old-fashioned and polite
+            - text: like slang
+            - text: like a child
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes between a noun and こととて?
+          options:
+            - text: の
+            - text: を
+            - text: に
+            - text: が
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your office is shut for the holidays and you could not answer a letter. What do you write?
+          options:
+            - text: 休み中のことなく、お返事が遅れました。
+            - text: 休み中のことだけ、お返事が遅れました。
+            - text: 休み中のことまで、お返事が遅れました。
+            - text: 休み中のこととて、お返事が遅れました。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As they are still a child, they do not understand. (use 子供)
+          before: まだ
+          after: のこととて、分からないのです。
+          accept:
+            - text: 子供
+            - text: こども
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As it was my first time, I was very nervous. (use 初めて)
+          before: ''
+          after: のこととて、とても緊張しました。
+          accept:
+            - text: 初めて
+            - text: はじめて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As it was sudden, I could not prepare anything. (use 急な)
+          before: ''
+          after: こととて、何も準備できませんでした。
+          accept:
+            - text: 急な
+            - text: きゅうな
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As it is in the country, there are no good shops.
+          before: 田舎の
+          after: 、いい店がありません。
+          accept:
+            - text: こととて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: As it happened long ago, I do not remember it. (use 昔)
+          before: ''
+          after: のこととて、覚えていません。
+          accept:
+            - text: 昔
+            - text: むかし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As I am not used to it, it took time. (use 慣れる)
+          before: ''
+          after: こととて、時間がかかりました。
+          accept:
+            - text: 慣れない
+            - text: なれない
+            - text: 慣れぬ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As it was seven in the morning, the town was quiet.
+          before: 朝の七時の
+          after: 、町は静かだった。
+          accept:
+            - text: こととて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As I was ill, I could not come. (use 病気)
+          before: ''
+          after: のこととて、伺えませんでした。
+          accept:
+            - text: 病気
+            - text: びょうき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As it was winter, there were few guests.
+          answer:
+            text: 冬のこととて客は少なかった。
+            tiles:
+              - surface: 冬
+                base: 冬
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 客
+                base: 客
+                reading: きゃく
+                item: ja:word:客:きゃく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 少なかった
+                base: 少ない
+                reading: すくなかった
+                item: ja:word:少ない:すくない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As it is an old house, it is cold.
+          answer:
+            text: 古い家のこととて寒いのです。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 寒い
+                base: 寒い
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: のです
+                base: の
+                reading: のです
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As I did not know, I made a mistake.
+          answer:
+            text: 知らないこととて間違えました。
+            tiles:
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 間違えました
+                base: 間違える
+                reading: まちがえました
+                item: ja:word:間違える:まちがえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As it is Sunday, the bank is closed.
+          answer:
+            text: 日曜日のこととて銀行は閉まっています。
+            tiles:
+              - surface: 日曜日
+                base: 日曜日
+                reading: にちようび
+                item: ja:word:日曜日:にちようび
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 銀行
+                base: 銀行
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 閉まっています
+                base: 閉まる
+                reading: しまっています
+                item: ja:word:閉まる:しまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As it was at night, I could not see well.
+          answer:
+            text: 夜のこととてよく見えませんでした。
+            tiles:
+              - surface: 夜
+                base: 夜
+                reading: よる
+                item: ja:word:夜:よる
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: よく
+                base: よい
+                reading: よく
+                item: ja:word:よい:よい
+              - surface: 見えません
+                base: 見える
+                reading: みえません
+                item: ja:word:見える:みえる
+              - surface: でした
+                base: です
+                reading: でした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:money-in-money-out:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:月賦:げっぷ
+      - ja:word:生計:せいけい
+      - ja:word:家計:かけい
+      - ja:word:送金:そうきん
+      - ja:word:返済:へんさい
+      - ja:word:滞納:たいのう
+      - ja:word:貯蓄:ちょちく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 白状
+              match: confession (of guilt)
+              item: ja:word:白状:はくじょう
+            - term: 告白
+              match: confession (of love, a secret)
+              item: ja:word:告白:こくはく
+            - term: 弁解
+              match: excuse, explanation
+              item: ja:word:弁解:べんかい
+            - term: 忠告
+              match: warning advice
+              item: ja:word:忠告:ちゅうこく
+            - term: アドバイス
+              match: piece of advice
+              item: ja:word:アドバイス:アドバイス
+  - key: ja-en:n1:money-in-money-out:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:預金:よきん
+      - ja:word:残高:ざんだか
+      - ja:word:残金:ざんきん
+      - ja:word:差額:さがく
+      - ja:word:差し引く:さしひく
+      - ja:word:控除:こうじょ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ううん
+              match: no (casual), um
+              item: ja:word:ううん:ううん
+            - term: 助言
+              match: advice
+              item: ja:word:助言:じょげん
+            - term: 大げさ
+              match: exaggerated
+              item: ja:word:大げさ:おおげさ
+            - term: 誇張
+              match: exaggeration
+              item: ja:word:誇張:こちょう
+            - term: 婉曲
+              match: roundabout
+              item: ja:word:婉曲:えんきょく
+  - key: ja-en:n1:money-in-money-out:kanji-2
+    type: kanji
+    title: Kanji 憾 胎 賊 蒼 燎
+    status: published
+    items:
+      - ja:kanji:憾
+      - ja:kanji:胎
+      - ja:kanji:賊
+      - ja:kanji:蒼
+      - ja:kanji:燎
+  - key: ja-en:n1:money-in-money-out:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:money-in-money-out:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 好況
+              match: economic boom
+              item: ja:word:好況:こうきょう
+            - term: 不況
+              match: recession
+              item: ja:word:不況:ふきょう
+            - term: 不景気
+              match: hard times
+              item: ja:word:不景気:ふけいき
+            - term: インフレ
+              match: inflation
+              item: ja:word:インフレ:インフレ
+            - term: 黒字
+              match: (being in the) black, surplus
+              item: ja:word:黒字:くろじ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「光熱費」pay for?
+          options:
+            - text: food
+            - text: clothes
+            - text: travel
+            - text: heating and lighting
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「家賃を滞納する」mean?
+          options:
+            - text: to pay the rent early
+            - text: to raise the rent
+            - text: to fall behind with the rent
+            - text: to live without rent
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 赤字
+              match: deficit
+              item: ja:word:赤字:あかじ
+            - term: 相場
+              match: market price
+              item: ja:word:相場:そうば
+            - term: 流通
+              match: distribution, circulation
+              item: ja:word:流通:りゅうつう
+            - term: 独占
+              match: monopoly
+              item: ja:word:独占:どくせん
+            - term: 投資
+              match: investment
+              item: ja:word:投資:とうし
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「月賦で買う」mean?
+          options:
+            - text: to buy and pay a part each month
+            - text: to buy once a month
+            - text: to buy with cash
+            - text: to buy on the first of the month
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I pay back the debt every month. (use 返済)
+          before: 毎月借金を
+          after: している。
+          accept:
+            - text: 返済
+            - text: へんさい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 外貨
+              match: foreign currency
+              item: ja:word:外貨:がいか
+            - term: 関税
+              match: customs duty
+              item: ja:word:関税:かんぜい
+            - term: 貨幣
+              match: money, currency
+              item: ja:word:貨幣:かへい
+            - term: 資金
+              match: funds
+              item: ja:word:資金:しきん
+            - term: 資産
+              match: assets
+              item: ja:word:資産:しさん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As it was a holiday, the shop was closed.
+          before: 休みの
+          after: 、店は閉まっていた。
+          accept:
+            - text: こととて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I send money to my parents every month. (use 送金)
+          before: 毎月両親に
+          after: する。
+          accept:
+            - text: 送金
+            - text: そうきん
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 財
+              match: wealth
+              item: ja:word:財:ざい
+            - term: 財源
+              match: source of revenue
+              item: ja:word:財源:ざいげん
+            - term: 財政
+              match: public finance
+              item: ja:word:財政:ざいせい
+            - term: 蓄積
+              match: accumulation
+              item: ja:word:蓄積:ちくせき
+            - term: 上昇
+              match: rise
+              item: ja:word:上昇:じょうしょう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There were many expenses this month. (use 出費)
+          before: 今月は
+          after: が多かった。
+          accept:
+            - text: 出費
+            - text: しゅっぴ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have a deposit at this bank.
+          answer:
+            text: この銀行に預金がある。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 銀行
+                base: 銀行
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 預金
+                base: 預金
+                reading: よきん
+                item: ja:word:預金:よきん
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下火
+              match: dying down
+              item: ja:word:下火:したび
+            - term: 事業
+              match: enterprise, project
+              item: ja:word:事業:じぎょう
+            - term: 実業家
+              match: businessman
+              item: ja:word:実業家:じつぎょうか
+            - term: 企画
+              match: planning
+              item: ja:word:企画:きかく
+            - term: 業者
+              match: trader, contractor
+              item: ja:word:業者:ぎょうしゃ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Income and expenses are written in this book.
+          answer:
+            text: 収支はこのノートに書いてある。
+            tiles:
+              - surface: 収支
+                base: 収支
+                reading: しゅうし
+                item: ja:word:収支:しゅうし
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ノート
+                base: ノート
+                reading: のーと
+                item: ja:word:ノート:ノート
+              - surface: に
+                base: に
+                reading: に
+              - surface: 書いてある
+                base: 書く
+                reading: かいてある
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “household budget”?
+          answerLanguage: target
+          accept:
+            - text: 家計
+            - text: かけい

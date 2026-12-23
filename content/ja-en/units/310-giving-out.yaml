@@ -1,0 +1,855 @@
+# N1 unit 58 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:giving-out
+section: ja-en:n1-3
+title: Giving and getting
+status: published
+lessons:
+  - key: ja-en:n1:giving-out:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:配布:はいふ
+      - ja:word:配給:はいきゅう
+      - ja:word:配分:はいぶん
+      - ja:word:配置:はいち
+      - ja:word:分配:ぶんぱい
+      - ja:word:納入:のうにゅう
+      - ja:word:交付:こうふ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: データ
+              match: data
+              item: ja:word:データ:データ
+            - term: 目録
+              match: catalog, list
+              item: ja:word:目録:もくろく
+            - term: 記載
+              match: writing down, mention
+              item: ja:word:記載:きさい
+            - term: 掲載
+              match: printing (in a paper)
+              item: ja:word:掲載:けいさい
+            - term: 年鑑
+              match: yearbook
+              item: ja:word:年鑑:ねんかん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 分子
+              match: molecule, numerator
+              item: ja:word:分子:ぶんし
+            - term: 分母
+              match: denominator
+              item: ja:word:分母:ぶんぼ
+            - term: 倍率
+              match: magnification, competition rate
+              item: ja:word:倍率:ばいりつ
+            - term: 比率
+              match: ratio
+              item: ja:word:比率:ひりつ
+            - term: 比重
+              match: specific gravity, weight
+              item: ja:word:比重:ひじゅう
+  - key: ja-en:n1:giving-out:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:割り当て:わりあて
+      - ja:word:進呈:しんてい
+      - ja:word:寄贈:きぞう
+      - ja:word:募金:ぼきん
+      - ja:word:寄与:きよ
+      - ja:word:基金:ききん
+      - ja:word:融資:ゆうし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カテゴリー
+              match: category
+              item: ja:word:カテゴリー:カテゴリー
+            - term: 等級
+              match: grade, rank
+              item: ja:word:等級:とうきゅう
+            - term: 版
+              match: edition
+              item: ja:word:版:はん
+            - term: 概略
+              match: outline
+              item: ja:word:概略:がいりゃく
+            - term: 概説
+              match: general explanation
+              item: ja:word:概説:がいせつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 座標
+              match: coordinates
+              item: ja:word:座標:ざひょう
+            - term: 誤差
+              match: margin of error
+              item: ja:word:誤差:ごさ
+            - term: 換算
+              match: conversion (of units)
+              item: ja:word:換算:かんさん
+            - term: 手順
+              match: procedure
+              item: ja:word:手順:てじゅん
+            - term: 手際
+              match: skill, efficiency
+              item: ja:word:手際:てぎわ
+  - key: ja-en:n1:giving-out:kanji-1
+    type: kanji
+    title: Kanji 償 賠 酬 呈 基 融
+    status: published
+    items:
+      - ja:kanji:償
+      - ja:kanji:賠
+      - ja:kanji:酬
+      - ja:kanji:呈
+      - ja:kanji:基
+      - ja:kanji:融
+  - key: ja-en:n1:giving-out:to-iu-ka-to-iu-ka
+    type: grammar
+    title: 'Which word fits?: というか〜というか'
+    status: published
+    items:
+      - ja:grammar:to-iu-ka-to-iu-ka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “Honest, should I say, or foolish: they cannot tell a lie.”?'
+          options:
+            - text: 彼は正直というと、ばかというと、嘘がつけない。
+            - text: 彼は正直というか、ばかというか、嘘がつけない。
+            - text: 彼は正直という、ばかという、嘘がつけない。
+            - text: 彼は正直といい、ばかといっても、嘘がつけない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is hard to say whether this color is red or brown.”?
+          options:
+            - text: この色は赤たりとも、茶色たりとも、難しい。
+            - text: この色は赤つ、茶色つ、難しい。
+            - text: この色は赤はおろか、茶色も難しい。
+            - text: この色は赤というか、茶色というか、難しい。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 三時というか、東京というか、変な気持ちだ。
+            - text: うれしいというか、寂しいというか、変な気持ちだ。
+            - text: うれしいというか、寂しいというか、来てください。
+            - text: うれしいというか、うれしいというか、行きましょう。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「大胆というか、無礼というか、彼には驚いた。」mean?
+          options:
+            - text: 'Bold, should I say, or rude: they surprised me.'
+            - text: They are neither bold nor rude.
+            - text: They told me to be bold, not rude.
+            - text: I was surprised that they were not bold.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「安いというか、ただみたいだ。」mean?
+          options:
+            - text: It is said to be cheap.
+            - text: It is not cheap at all.
+            - text: It is cheap, or rather, almost free.
+            - text: It is free, but not good.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「子供っぽいというか、無邪気というか、かわいい人だ。」say?
+          options:
+            - text: The speaker looks for the right word for a charming person.
+            - text: The speaker dislikes the person.
+            - text: The person is a child.
+            - text: The person says two words.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Why does one use it?
+          options:
+            - text: One is sure of the word.
+            - text: One repeats what another said.
+            - text: One cannot find the one right word.
+            - text: One counts things.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often follows?
+          options:
+            - text: an order
+            - text: a judgment in other words
+            - text: a time
+            - text: a price
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does a single というか do?
+          options:
+            - text: It asks for the time.
+            - text: It ends a letter.
+            - text: It gives thanks.
+            - text: 'It corrects oneself: “or rather”.'
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You ate a strange soup, neither sweet nor spicy. What do you say?
+          options:
+            - text: 甘いというか、からいというか、変な味だ。
+            - text: 甘いやら否や、からいや否や、変な味だ。
+            - text: 甘いであれ、からいであれば、変な味だ。
+            - text: 甘いものを、からいものを、変な味だ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Brave, should I say, or foolish. (use 勇敢)
+          before: ''
+          after: というか、ばかというか、すごい人だ。
+          accept:
+            - text: 勇敢
+            - text: ゆうかん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Should I say sad, or angry? I could not speak. (use 悲しい)
+          before: ''
+          after: というか、悔しいというか、何も言えなかった。
+          accept:
+            - text: 悲しい
+            - text: かなしい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Quiet, should I say, or dull: it is that kind of town.'
+          before: 静かというか、つまらない
+          after: 、そんな町だ。
+          accept:
+            - text: というか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are a friend, or rather, a brother. (use 友達)
+          before: 彼は
+          after: というか、兄弟だ。
+          accept:
+            - text: 友達
+            - text: ともだち
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Is it a novel, should I say, or a poem? (use 詩)
+          before: 小説というか、
+          after: というか、不思議な本だ。
+          accept:
+            - text: 詩
+            - text: し
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Should I say big, or fat? It is a funny cat. (use 大きい)
+          before: ''
+          after: というか、太っているというか、おもしろい猫だ。
+          accept:
+            - text: 大きい
+            - text: おおきい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: 'Kind, should I say, or weak: they never say no.'
+          before: 優しい
+          after: 、弱いというか、断れない人だ。
+          accept:
+            - text: というか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am tired, or rather, sleepy. (use 眠い)
+          before: 疲れたというか、
+          after: 。
+          accept:
+            - text: 眠い
+            - text: ねむい
+            - text: 眠いです
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Should I say good, or bad? It is a strange taste.
+          answer:
+            text: いいというか悪いというか変な味だ。
+            tiles:
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: という
+                base: という
+                reading: という
+              - surface: か
+                base: か
+                reading: か
+              - surface: 悪い
+                base: 悪い
+                reading: わるい
+                item: ja:word:悪い:わるい
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 変
+                base: 変
+                reading: へん
+                item: ja:word:変:へん
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 味
+                base: 味
+                reading: あじ
+                item: ja:word:味:あじ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is blue, should I say, or green.
+          answer:
+            text: 青というか緑というか難しい色だ。
+            tiles:
+              - surface: 青
+                base: 青
+                reading: あお
+                item: ja:word:青:あお
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 緑
+                base: 緑
+                reading: みどり
+                item: ja:word:緑:みどり
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are cheerful, or rather, noisy.
+          answer:
+            text: 明るいというかうるさい人だ。
+            tiles:
+              - surface: 明るい
+                base: 明るい
+                reading: あかるい
+                item: ja:word:明るい:あかるい
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: うるさい
+                base: うるさい
+                reading: うるさい
+                item: ja:word:煩い:うるさい
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Free, should I say, or sloppy.
+          answer:
+            text: 自由というかだらしないというか。
+            tiles:
+              - surface: 自由
+                base: 自由
+                reading: じゆう
+                item: ja:word:自由:じゆう
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: だらし
+                base: だらし
+                reading: だらし
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: という
+                base: という
+                reading: という
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is old, or rather, broken.
+          answer:
+            text: 古いというか壊れている。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 壊れている
+                base: 壊れる
+                reading: こわれている
+                item: ja:word:壊れる:こわれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:giving-out:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:補助:ほじょ
+      - ja:word:物資:ぶっし
+      - ja:word:補給:ほきゅう
+      - ja:word:補充:ほじゅう
+      - ja:word:補足:ほそく
+      - ja:word:補償:ほしょう
+      - ja:word:賠償:ばいしょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 詳細
+              match: details
+              item: ja:word:詳細:しょうさい
+            - term: 要因
+              match: factor
+              item: ja:word:要因:よういん
+            - term: 該当
+              match: falling under, matching
+              item: ja:word:該当:がいとう
+            - term: 照合
+              match: checking against
+              item: ja:word:照合:しょうごう
+            - term: 参照
+              match: reference
+              item: ja:word:参照:さんしょう
+  - key: ja-en:n1:giving-out:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:弁償:べんしょう
+      - ja:word:報酬:ほうしゅう
+      - ja:word:懸賞:けんしょう
+      - ja:word:奨励:しょうれい
+      - ja:word:激励:げきれい
+      - ja:word:提供:ていきょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 報告書
+              match: written report
+              item: ja:word:報告書:ほうこくしょ
+            - term: グラフ
+              match: graph
+              item: ja:word:グラフ:グラフ
+            - term: 目盛り
+              match: scale marks
+              item: ja:word:目盛り:めもり
+            - term: 調べ
+              match: investigation
+              item: ja:word:調べ:しらべ
+            - term: 集計
+              match: adding up
+              item: ja:word:集計:しゅうけい
+  - key: ja-en:n1:giving-out:kanji-2
+    type: kanji
+    title: Kanji 激 懸 充 奨 誼
+    status: published
+    items:
+      - ja:kanji:激
+      - ja:kanji:懸
+      - ja:kanji:充
+      - ja:kanji:奨
+      - ja:kanji:誼
+  - key: ja-en:n1:giving-out:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:giving-out:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 指図
+              match: directions, orders
+              item: ja:word:指図:さしず
+            - term: 指令
+              match: order, command
+              item: ja:word:指令:しれい
+            - term: 指示
+              match: instructions
+              item: ja:word:指示:しじ
+            - term: 主導
+              match: taking the lead
+              item: ja:word:主導:しゅどう
+            - term: 首脳
+              match: head of state, top leader
+              item: ja:word:首脳:しゅのう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「窓ガラスを弁償する」mean?
+          options:
+            - text: to pay for the window one broke
+            - text: to clean the window
+            - text: to open the window
+            - text: to sell the window
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「駅で募金をする」mean?
+          options:
+            - text: to beg for food at the station
+            - text: to collect money for a good cause at the station
+            - text: to buy a ticket at the station
+            - text: to lose money at the station
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 権限
+              match: authority, power
+              item: ja:word:権限:けんげん
+            - term: 権威
+              match: authority, expert
+              item: ja:word:権威:けんい
+            - term: 司る
+              match: to be in charge of
+              item: ja:word:司る:つかさどる
+            - term: 仕える
+              match: to serve
+              item: ja:word:仕える:つかえる
+            - term: 信任
+              match: confidence, trust
+              item: ja:word:信任:しんにん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「本を寄贈する」mean?
+          options:
+            - text: to borrow books
+            - text: to donate books
+            - text: to write books
+            - text: to sell books
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They handed out maps to everyone. (use 配布)
+          before: みんなに地図を
+          after: した。
+          accept:
+            - text: 配布
+            - text: はいふ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 使命
+              match: mission
+              item: ja:word:使命:しめい
+            - term: 責務
+              match: duty, obligation
+              item: ja:word:責務:せきむ
+            - term: 重んじる
+              match: to value
+              item: ja:word:重んじる:おもんじる
+            - term: 重んずる
+              match: to value (older form)
+              item: ja:word:重んずる:おもんずる
+            - term: 授ける
+              match: to grant, to award
+              item: ja:word:授ける:さずける
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Honest, should I say, or foolish.
+          before: 正直
+          after: 、ばかというか。
+          accept:
+            - text: というか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They received a high fee for the work. (use 報酬)
+          before: 仕事で高い
+          after: をもらった。
+          accept:
+            - text: 報酬
+            - text: ほうしゅう
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 委託
+              match: entrusting
+              item: ja:word:委託:いたく
+            - term: 任す
+              match: to leave to someone
+              item: ja:word:任す:まかす
+            - term: 束縛
+              match: restraint, tie
+              item: ja:word:束縛:そくばく
+            - term: 拘束
+              match: restriction, detention
+              item: ja:word:拘束:こうそく
+            - term: 重宝
+              match: handy, useful
+              item: ja:word:重宝:ちょうほう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The company provides the food. (use 提供)
+          before: 会社が食べ物を
+          after: する。
+          accept:
+            - text: 提供
+            - text: ていきょう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Relief goods reached the village.
+          answer:
+            text: 物資が村に届いた。
+            tiles:
+              - surface: 物資
+                base: 物資
+                reading: ぶっし
+                item: ja:word:物資:ぶっし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 村
+                base: 村
+                reading: むら
+                item: ja:word:村:むら
+              - surface: に
+                base: に
+                reading: に
+              - surface: 届いた
+                base: 届く
+                reading: とどいた
+                item: ja:word:届く:とどく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 人質
+              match: hostage
+              item: ja:word:人質:ひとじち
+            - term: 使用人
+              match: servant, employee
+              item: ja:word:使用人:しようにん
+            - term: 守衛
+              match: guard, doorkeeper
+              item: ja:word:守衛:しゅえい
+            - term: 結成
+              match: forming (a group)
+              item: ja:word:結成:けっせい
+            - term: 結束
+              match: banding together
+              item: ja:word:結束:けっそく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I arranged the desks in the room.
+          answer:
+            text: 部屋に机を配置した。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: に
+                base: に
+                reading: に
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 配置した
+                base: 配置する
+                reading: はいちした
+                item: ja:word:配置:はいち
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “compensation”, as for a loss?
+          answerLanguage: target
+          accept:
+            - text: 補償
+            - text: 賠償
+            - text: ほしょう
+            - text: ばいしょう

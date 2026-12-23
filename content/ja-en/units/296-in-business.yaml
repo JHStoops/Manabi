@@ -1,0 +1,783 @@
+# N1 unit 44 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:in-business
+section: ja-en:n1-3
+title: In business
+status: published
+lessons:
+  - key: ja-en:n1:in-business:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:事業:じぎょう
+      - ja:word:実業家:じつぎょうか
+      - ja:word:企画:きかく
+      - ja:word:業者:ぎょうしゃ
+      - ja:word:業績:ぎょうせき
+      - ja:word:創立:そうりつ
+      - ja:word:設立:せつりつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 美術
+              match: fine arts
+              item: ja:word:美術:びじゅつ
+            - term: 版画
+              match: woodblock print
+              item: ja:word:版画:はんが
+            - term: 油絵
+              match: oil painting
+              item: ja:word:油絵:あぶらえ
+            - term: 仏像
+              match: statue of Buddha
+              item: ja:word:仏像:ぶつぞう
+            - term: デッサン
+              match: rough sketch
+              item: ja:word:デッサン:デッサン
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 象徴
+              match: symbol
+              item: ja:word:象徴:しょうちょう
+            - term: 創刊
+              match: first issue (of a magazine)
+              item: ja:word:創刊:そうかん
+            - term: 光沢
+              match: gloss, luster
+              item: ja:word:光沢:こうたく
+            - term: 鮮やか
+              match: vivid
+              item: ja:word:鮮やか:あざやか
+            - term: 合唱
+              match: chorus
+              item: ja:word:合唱:がっしょう
+  - key: ja-en:n1:in-business:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:控室:ひかえしつ
+      - ja:word:給仕:きゅうじ
+      - ja:word:株式:かぶしき
+      - ja:word:合併:がっぺい
+      - ja:word:提携:ていけい
+      - ja:word:兼業:けんぎょう
+      - ja:word:倒産:とうさん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 色彩
+              match: color, coloring
+              item: ja:word:色彩:しきさい
+            - term: 手法
+              match: technique
+              item: ja:word:手法:しゅほう
+            - term: 手芸
+              match: handicraft
+              item: ja:word:手芸:しゅげい
+            - term: 細工
+              match: craftsmanship, handiwork
+              item: ja:word:細工:さいく
+            - term: 陶器
+              match: pottery
+              item: ja:word:陶器:とうき
+  - key: ja-en:n1:in-business:kanji-1
+    type: kanji
+    title: Kanji 債 併 提 企 株 携
+    status: published
+    items:
+      - ja:kanji:債
+      - ja:kanji:併
+      - ja:kanji:提
+      - ja:kanji:企
+      - ja:kanji:株
+      - ja:kanji:携
+  - key: ja-en:n1:in-business:to-iu-tokoro-da
+    type: grammar
+    title: 'Roughly that: というところだ'
+    status: published
+    items:
+      - ja:grammar:to-iu-tokoro-da
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is about ten minutes to the station on foot.”?
+          options:
+            - text: 駅まで歩いて十分ということだ。
+            - text: 駅まで歩いて十分というものだ。
+            - text: 駅まで歩いて十分というのだ。
+            - text: 駅まで歩いて十分というところだ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There are about twenty participants, at most.”?
+          options:
+            - text: 参加者は二十人としたところだ。
+            - text: 参加者は二十人にしたところだ。
+            - text: 参加者は二十人といったところだ。
+            - text: 参加者は二十人であったところだ。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The work is just about to be finished.”?
+          options:
+            - text: 仕事はもう少しで終わるというところだ。
+            - text: 仕事はもう少しで終わるに足るところだ。
+            - text: 仕事はもう少しで終わるべくところだ。
+            - text: 仕事はもう少しで終わったが最後だ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この車なら百万円というところだ。」mean?
+          options:
+            - text: This car is exactly a million yen.
+            - text: Someone said that the car is expensive.
+            - text: This car costs far more than a million yen.
+            - text: This car would be about a million yen.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「テストは七十点といったところだろう。」mean?
+          options:
+            - text: I got at least ninety points.
+            - text: I probably got about seventy points on the test.
+            - text: The test had seventy questions.
+            - text: I must get seventy points.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「あと少しで完成というところだ。」mean?
+          options:
+            - text: It was completed long ago.
+            - text: It is nearly complete.
+            - text: It will never be completed.
+            - text: A little was completed.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it often suggest with amounts?
+          options:
+            - text: that much at the most
+            - text: much more than that
+            - text: exactly that
+            - text: nobody knows
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What other form means the same?
+          options:
+            - text: といったところだ
+            - text: ということだ
+            - text: というものだ
+            - text: というわけだ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How exact is it?
+          options:
+            - text: It is exact.
+            - text: It is a lie.
+            - text: It is a law.
+            - text: It is a rough estimate.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks how long you sleep. What do you say?
+          options:
+            - text: まあ、六時間たりともだね。
+            - text: まあ、六時間というところだね。
+            - text: まあ、六時間ともなるとだね。
+            - text: まあ、六時間を皮切りにだね。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It will take about three days. (use 三日)
+          before: 時間は
+          after: というところだ。
+          accept:
+            - text: 三日
+            - text: みっか
+            - text: 3日
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My salary is about two hundred thousand yen, at most.
+          before: 給料は二十万円
+          after: ところだ。
+          accept:
+            - text: という
+            - text: といった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are about forty years old.
+          before: 年は四十歳という
+          after: だろう。
+          accept:
+            - text: ところ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I read about two books a month. (use 二冊)
+          before: 本は一か月に
+          after: といったところです。
+          accept:
+            - text: 二冊
+            - text: にさつ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The mountain is just about to turn red. (use 始まる)
+          before: 紅葉がもうすぐ
+          after: というところだ。
+          accept:
+            - text: 始まる
+            - text: はじまる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It takes about an hour by car.
+          before: 車で一時間と
+          after: ところだ。
+          accept:
+            - text: いった
+            - text: いう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I can speak only simple Japanese, at most.
+          before: 簡単な会話ができるという
+          after: です。
+          accept:
+            - text: ところ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: One portion is about five hundred yen.
+          before: 一人五百円
+          after: ところだ。
+          accept:
+            - text: という
+            - text: といった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The town has about ten thousand people.
+          answer:
+            text: 町の人口は一万人というところだ。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人口
+                base: 人口
+                reading: じんこう
+                item: ja:word:人口:じんこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一万人
+                base: 一万人
+                reading: いちまんにん
+              - surface: という
+                base: という
+                reading: という
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Our team is about third.
+          answer:
+            text: 私たちのチームは三位といったところだ。
+            tiles:
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: チーム
+                base: チーム
+                reading: ちーむ
+                item: ja:word:チーム:チーム
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三位
+                base: 三位
+                reading: さんい
+              - surface: といった
+                base: といった
+                reading: といった
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It costs about a thousand yen.
+          answer:
+            text: ねだんは千円というところだ。
+            tiles:
+              - surface: ねだん
+                base: ねだる
+                reading: ねだん
+                item: ja:word:ねだる:ねだる
+              - surface: は
+                base: は
+                reading: は
+              - surface: 千円
+                base: 千円
+                reading: せんえん
+              - surface: という
+                base: という
+                reading: という
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It takes about twenty minutes by bus.
+          answer:
+            text: バスで二十分というところだ。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: で
+                base: で
+                reading: で
+              - surface: 二十分
+                base: 二十分
+                reading: にじゅうふん
+              - surface: という
+                base: という
+                reading: という
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am just about to go out.
+          answer:
+            text: これから出かけるというところだ。
+            tiles:
+              - surface: これから
+                base: これから
+                reading: これから
+                item: ja:word:これから:これから
+              - surface: 出かける
+                base: 出かける
+                reading: でかける
+                item: ja:word:出かける:でかける
+              - surface: という
+                base: という
+                reading: という
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:in-business:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:運営:うんえい
+      - ja:word:経路:けいろ
+      - ja:word:後退:こうたい
+      - ja:word:ビジネス:ビジネス
+      - ja:word:メーカー:メーカー
+      - ja:word:インテリ:インテリ
+      - ja:word:エンジニア:エンジニア
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 刷り
+              match: printing
+              item: ja:word:刷り:すり
+            - term: 華やか
+              match: gorgeous, brilliant
+              item: ja:word:華やか:はなやか
+            - term: あつらえる
+              match: to order (made to measure)
+              item: ja:word:あつらえる:あつらえる
+            - term: 何色
+              match: what color
+              item: ja:word:何色:なにいろ
+            - term: 賛美
+              match: praise
+              item: ja:word:賛美:さんび
+  - key: ja-en:n1:in-business:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:ベスト:ベスト
+      - ja:word:セクション:セクション
+      - ja:word:負債:ふさい
+      - ja:word:部門:ぶもん
+      - ja:word:本体:ほんたい
+      - ja:word:興業:こうぎょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 展示
+              match: exhibition, display
+              item: ja:word:展示:てんじ
+            - term: 陳列
+              match: putting on display
+              item: ja:word:陳列:ちんれつ
+            - term: 優美
+              match: elegance
+              item: ja:word:優美:ゆうび
+            - term: 巧妙
+              match: clever, skillful
+              item: ja:word:巧妙:こうみょう
+            - term: 精巧
+              match: elaborate, precise
+              item: ja:word:精巧:せいこう
+  - key: ja-en:n1:in-business:kanji-2
+    type: kanji
+    title: Kanji 兼 偵 坑 蚕 瑚
+    status: published
+    items:
+      - ja:kanji:兼
+      - ja:kanji:偵
+      - ja:kanji:坑
+      - ja:kanji:蚕
+      - ja:kanji:瑚
+  - key: ja-en:n1:in-business:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:in-business:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 履歴
+              match: personal history
+              item: ja:word:履歴:りれき
+            - term: 経歴
+              match: career history
+              item: ja:word:経歴:けいれき
+            - term: 採用
+              match: hiring, adoption
+              item: ja:word:採用:さいよう
+            - term: 雇用
+              match: employment
+              item: ja:word:雇用:こよう
+            - term: 志向
+              match: intention, leaning
+              item: ja:word:志向:しこう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「会社が倒産する」mean?
+          options:
+            - text: The company grows.
+            - text: The company moves.
+            - text: The company is founded.
+            - text: The company goes bankrupt.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「二つの会社が合併する」mean?
+          options:
+            - text: Two companies fight.
+            - text: Two companies close.
+            - text: One company becomes two.
+            - text: Two companies become one.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 適性
+              match: aptitude
+              item: ja:word:適性:てきせい
+            - term: 資格
+              match: qualification
+              item: ja:word:資格:しかく
+            - term: オリエンテーション
+              match: orientation
+              item: ja:word:オリエンテーション:オリエンテーション
+            - term: 人材
+              match: talented person
+              item: ja:word:人材:じんざい
+            - term: キャリア
+              match: career
+              item: ja:word:キャリア:キャリア
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「負債がある」mean?
+          options:
+            - text: to have savings
+            - text: to have a job
+            - text: to owe money
+            - text: to have a plan
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They run a small hotel. (use 運営)
+          before: 彼は小さなホテルを
+          after: している。
+          accept:
+            - text: 運営
+            - text: うんえい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 応募
+              match: application
+              item: ja:word:応募:おうぼ
+            - term: 公募
+              match: open recruitment
+              item: ja:word:公募:こうぼ
+            - term: 登録
+              match: registration
+              item: ja:word:登録:とうろく
+            - term: 届け
+              match: report, notification
+              item: ja:word:届け:とどけ
+            - term: 労力
+              match: effort, labor
+              item: ja:word:労力:ろうりょく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is about ten minutes on foot.
+          before: 歩いて十分と
+          after: ところだ。
+          accept:
+            - text: いう
+            - text: いった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are an engineer. (use エンジニア)
+          before: 彼は
+          after: だ。
+          accept:
+            - text: エンジニア
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 職員
+              match: staff member
+              item: ja:word:職員:しょくいん
+            - term: 辞職
+              match: resignation
+              item: ja:word:辞職:じしょく
+            - term: 退職
+              match: leaving a job
+              item: ja:word:退職:たいしょく
+            - term: 定年
+              match: retirement age
+              item: ja:word:定年:ていねん
+            - term: 失格
+              match: disqualification
+              item: ja:word:失格:しっかく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The school was founded a hundred years ago. (use 創立)
+          before: 学校は百年前に
+          after: された。
+          accept:
+            - text: 創立
+            - text: そうりつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please wait in the waiting room.
+          answer:
+            text: 控室で待ってください。
+            tiles:
+              - surface: 控室
+                base: 控室
+                reading: ひかえしつ
+                item: ja:word:控室:ひかえしつ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 待って
+                base: 待つ
+                reading: まって
+                item: ja:word:待つ:まつ
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 任命
+              match: appointment (to a post)
+              item: ja:word:任命:にんめい
+            - term: 任務
+              match: mission, task
+              item: ja:word:任務:にんむ
+            - term: 貫禄
+              match: dignity, presence
+              item: ja:word:貫禄:かんろく
+            - term: 見込み
+              match: prospect, expectation
+              item: ja:word:見込み:みこみ
+            - term: 勤務
+              match: duty, working (for)
+              item: ja:word:勤務:きんむ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am planning a new event.
+          answer:
+            text: 新しい企画を考えている。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 企画
+                base: 企画
+                reading: きかく
+                item: ja:word:企画:きかく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 考えている
+                base: 考える
+                reading: かんがえている
+                item: ja:word:考える:かんがえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “business results”, as of a company?
+          answerLanguage: target
+          accept:
+            - text: 業績
+            - text: ぎょうせき

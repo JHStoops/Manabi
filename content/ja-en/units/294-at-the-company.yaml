@@ -1,0 +1,810 @@
+# N1 unit 42 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:at-the-company
+section: ja-en:n1-3
+title: At the company
+status: published
+lessons:
+  - key: ja-en:n1:at-the-company:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:勤務:きんむ
+      - ja:word:職務:しょくむ
+      - ja:word:業務:ぎょうむ
+      - ja:word:役職:やくしょく
+      - ja:word:上司:じょうし
+      - ja:word:部下:ぶか
+      - ja:word:新人:しんじん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 演出
+              match: direction (of a play)
+              item: ja:word:演出:えんしゅつ
+            - term: 演じる
+              match: to act, to play
+              item: ja:word:演じる:えんじる
+            - term: 演ずる
+              match: to act (older form)
+              item: ja:word:演ずる:えんずる
+            - term: 主演
+              match: leading role
+              item: ja:word:主演:しゅえん
+            - term: 出演
+              match: appearing (on stage, TV)
+              item: ja:word:出演:しゅつえん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スタジオ
+              match: studio
+              item: ja:word:スタジオ:スタジオ
+            - term: タレント
+              match: TV personality
+              item: ja:word:タレント:タレント
+            - term: カメラマン
+              match: cameraman
+              item: ja:word:カメラマン:カメラマン
+            - term: ショー
+              match: show
+              item: ja:word:ショー:ショー
+            - term: ゲスト
+              match: guest
+              item: ja:word:ゲスト:ゲスト
+  - key: ja-en:n1:at-the-company:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:幹部:かんぶ
+      - ja:word:行員:こういん
+      - ja:word:警部:けいぶ
+      - ja:word:主任:しゅにん
+      - ja:word:次いで:ついで
+      - ja:word:昇進:しょうしん
+      - ja:word:異動:いどう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 上演
+              match: staging a play
+              item: ja:word:上演:じょうえん
+            - term: 公演
+              match: public performance
+              item: ja:word:公演:こうえん
+            - term: 天才
+              match: genius
+              item: ja:word:天才:てんさい
+            - term: 脚色
+              match: dramatization
+              item: ja:word:脚色:きゃくしょく
+            - term: 喜劇
+              match: comedy
+              item: ja:word:喜劇:きげき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: モニター
+              match: monitor
+              item: ja:word:モニター:モニター
+            - term: 伝説
+              match: legend
+              item: ja:word:伝説:でんせつ
+            - term: 怪獣
+              match: monster
+              item: ja:word:怪獣:かいじゅう
+            - term: 化ける
+              match: to turn into, to take the shape of
+              item: ja:word:化ける:ばける
+            - term: 殿様
+              match: feudal lord
+              item: ja:word:殿様:とのさま
+  - key: ja-en:n1:at-the-company:kanji-1
+    type: kanji
+    title: Kanji 庶 赴 派 策 幹 従
+    status: published
+    items:
+      - ja:kanji:庶
+      - ja:kanji:赴
+      - ja:kanji:派
+      - ja:kanji:策
+      - ja:kanji:幹
+      - ja:kanji:従
+  - key: ja-en:n1:at-the-company:ni-taru
+    type: grammar
+    title: 'Good enough for it: に足る'
+    status: published
+    items:
+      - ja:grammar:ni-taru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They are a person worthy of trust.”?
+          options:
+            - text: 彼は信頼するに足る人だ。
+            - text: 彼は信頼するを足る人だ。
+            - text: 彼は信頼してに足る人だ。
+            - text: 彼は信頼するが足る人だ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “That is a trivial problem.”?
+          options:
+            - text: それは取るに足る問題だ。
+            - text: それは取りに足らない問題だ。
+            - text: それは取って足らない問題だ。
+            - text: それは取るに足らない問題だ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 忘れるに足る朝だ。
+            - text: 転ぶに足る道だ。
+            - text: 尊敬するに足る先生だ。
+            - text: 眠いに足る夜だ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「満足するに足る結果が出た。」mean?
+          options:
+            - text: We were not satisfied with the result.
+            - text: We got a result good enough to be satisfied with.
+            - text: The result was not enough.
+            - text: We are waiting for a good result.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一生をかけるに足る仕事」mean?
+          options:
+            - text: work that lasts only a day
+            - text: work worth giving one's whole life to
+            - text: work that nobody wants
+            - text: work that costs too much
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼の話は信じるに足りない。」mean?
+          options:
+            - text: Their story is easy to believe.
+            - text: Their story is too short.
+            - text: They do not believe the story.
+            - text: Their story is not worth believing.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does に足る say about something?
+          options:
+            - text: It is good enough to deserve it.
+            - text: It is too much.
+            - text: It is not finished.
+            - text: It is too late.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What form goes before に足る?
+          options:
+            - text: the て-form
+            - text: the dictionary form
+            - text: the た-form
+            - text: the verb stem
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: rude
+            - text: formal
+            - text: like a child
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You recommend a person for an important job. What do you write?
+          options:
+            - text: 任せるに足らない人物です。
+            - text: 任せる始末の人物です。
+            - text: 任せるに足る人物です。
+            - text: 任せるそばからの人物です。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is a fact worth being surprised at. (use 驚く)
+          before: ''
+          after: に足る事実だ。
+          accept:
+            - text: 驚く
+            - text: おどろく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are a leader worthy of respect. (use 尊敬する)
+          before: 彼は
+          after: に足る指導者だ。
+          accept:
+            - text: 尊敬する
+            - text: そんけいする
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a book worth reading. (use 読む)
+          before: ''
+          after: に足る本だ。
+          accept:
+            - text: 読む
+            - text: よむ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is no story worth believing. (use 信じる)
+          before: ''
+          after: に足る話がない。
+          accept:
+            - text: 信じる
+            - text: しんじる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do not worry about such a trivial thing.
+          before: 取るに
+          after: ことを心配するな。
+          accept:
+            - text: 足らない
+            - text: たらない
+            - text: 足りない
+            - text: たりない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is a result worth being glad about. (use 喜ぶ)
+          before: ''
+          after: に足る結果だ。
+          accept:
+            - text: 喜ぶ
+            - text: よろこぶ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There are few people one can rely on. (use 頼る)
+          before: ''
+          after: に足る人は少ない。
+          accept:
+            - text: 頼る
+            - text: たよる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is a life worth living.
+          before: 生きるに
+          after: 人生だ。
+          accept:
+            - text: 足る
+            - text: たる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They are a friend worthy of trust.
+          answer:
+            text: 彼は信頼するに足る友達だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 信頼する
+                base: 信頼する
+                reading: しんらいする
+                item: ja:word:信頼:しんらい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 足る
+                base: 足る
+                reading: たる
+                item: ja:word:足る:たる
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is a story worth telling.
+          answer:
+            text: 語るに足る話だ。
+            tiles:
+              - surface: 語る
+                base: 語る
+                reading: かたる
+                item: ja:word:語る:かたる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 足る
+                base: 足る
+                reading: たる
+                item: ja:word:足る:たる
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: That is a trivial mistake.
+          answer:
+            text: それは取るに足らない間違いだ。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 取る
+                base: 取る
+                reading: とる
+                item: ja:word:取る:とる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 足らない
+                base: 足る
+                reading: たらない
+                item: ja:word:足る:たる
+              - surface: 間違い
+                base: 間違い
+                reading: まちがい
+                item: ja:word:間違い:まちがい
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a film worth seeing.
+          answer:
+            text: 見るに足る映画だ。
+            tiles:
+              - surface: 見る
+                base: 見る
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 足る
+                base: 足る
+                reading: たる
+                item: ja:word:足る:たる
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They did work worthy of praise.
+          answer:
+            text: ほめるに足る仕事をした。
+            tiles:
+              - surface: ほめる
+                base: ほめる
+                reading: ほめる
+                item: ja:word:ほめる:ほめる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 足る
+                base: 足る
+                reading: たる
+                item: ja:word:足る:たる
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:at-the-company:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:転任:てんにん
+      - ja:word:転勤:てんきん
+      - ja:word:赴任:ふにん
+      - ja:word:派遣:はけん
+      - ja:word:就業:しゅうぎょう
+      - ja:word:従業員:じゅうぎょういん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 戯曲
+              match: drama, play text
+              item: ja:word:戯曲:ぎきょく
+            - term: 劇団
+              match: theater company
+              item: ja:word:劇団:げきだん
+            - term: 映写
+              match: projection (of a film)
+              item: ja:word:映写:えいしゃ
+            - term: 台本
+              match: script (for actors)
+              item: ja:word:台本:だいほん
+            - term: 映像
+              match: picture, footage
+              item: ja:word:映像:えいぞう
+  - key: ja-en:n1:at-the-company:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:勤労:きんろう
+      - ja:word:日当:にっとう
+      - ja:word:秘書:ひしょ
+      - ja:word:庶務:しょむ
+      - ja:word:本館:ほんかん
+      - ja:word:策:さく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 台詞
+              match: lines (in a play)
+              item: ja:word:台詞:せりふ
+            - term: 舞う
+              match: to dance, to flutter
+              item: ja:word:舞う:まう
+            - term: 観衆
+              match: spectators
+              item: ja:word:観衆:かんしゅう
+            - term: 満場
+              match: the whole house
+              item: ja:word:満場:まんじょう
+            - term: アンコール
+              match: encore
+              item: ja:word:アンコール:アンコール
+  - key: ja-en:n1:at-the-company:kanji-2
+    type: kanji
+    title: Kanji 就 異 遣 司 恕
+    status: published
+    items:
+      - ja:kanji:就
+      - ja:kanji:異
+      - ja:kanji:遣
+      - ja:kanji:司
+      - ja:kanji:恕
+  - key: ja-en:n1:at-the-company:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:at-the-company:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 愚痴
+              match: grumbling
+              item: ja:word:愚痴:ぐち
+            - term: ぼやく
+              match: to grumble
+              item: ja:word:ぼやく:ぼやく
+            - term: 雑談
+              match: small talk
+              item: ja:word:雑談:ざつだん
+            - term: 対談
+              match: talk between two people
+              item: ja:word:対談:たいだん
+            - term: 座談会
+              match: round-table talk
+              item: ja:word:座談会:ざだんかい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who is above you at work?
+          options:
+            - text: 部下
+            - text: 新人
+            - text: 行員
+            - text: 上司
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「昇進する」mean?
+          options:
+            - text: to quit a job
+            - text: to be promoted
+            - text: to be moved to another town
+            - text: to be late for work
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あべこべ
+              match: the wrong way round
+              item: ja:word:あべこべ:あべこべ
+            - term: 吟味
+              match: close examination
+              item: ja:word:吟味:ぎんみ
+            - term: ねえ
+              match: hey, you know
+              item: ja:word:ねえ:ねえ
+            - term: 打ち消し
+              match: denial, negation
+              item: ja:word:打ち消し:うちけし
+            - term: ごまかす
+              match: to cover up, to cheat
+              item: ja:word:ごまかす:ごまかす
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「転勤になる」mean?
+          options:
+            - text: to get a holiday
+            - text: to be sent to another office of the company
+            - text: to get a raise
+            - text: to lose one's job
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They work as a secretary. (use 秘書)
+          before: 彼は
+          after: として働いている。
+          accept:
+            - text: 秘書
+            - text: ひしょ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 白状
+              match: confession (of guilt)
+              item: ja:word:白状:はくじょう
+            - term: 告白
+              match: confession (of love, a secret)
+              item: ja:word:告白:こくはく
+            - term: 弁解
+              match: excuse, explanation
+              item: ja:word:弁解:べんかい
+            - term: 忠告
+              match: warning advice
+              item: ja:word:忠告:ちゅうこく
+            - term: アドバイス
+              match: piece of advice
+              item: ja:word:アドバイス:アドバイス
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The company has five hundred employees. (use 従業員)
+          before: 会社には五百人の
+          after: がいる。
+          accept:
+            - text: 従業員
+            - text: じゅうぎょういん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are a person worthy of trust.
+          before: 信頼するに
+          after: 人だ。
+          accept:
+            - text: 足る
+            - text: たる
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ううん
+              match: no (casual), um
+              item: ja:word:ううん:ううん
+            - term: 助言
+              match: advice
+              item: ja:word:助言:じょげん
+            - term: 大げさ
+              match: exaggerated
+              item: ja:word:大げさ:おおげさ
+            - term: 誇張
+              match: exaggeration
+              item: ja:word:誇張:こちょう
+            - term: 婉曲
+              match: roundabout
+              item: ja:word:婉曲:えんきょく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We must think of a good plan. (use 策)
+          before: いい
+          after: を考えなければならない。
+          accept:
+            - text: 策
+            - text: さく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My boss is a kind person.
+          answer:
+            text: 上司は親切な人です。
+            tiles:
+              - surface: 上司
+                base: 上司
+                reading: じょうし
+                item: ja:word:上司:じょうし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 親切
+                base: 親切
+                reading: しんせつ
+                item: ja:word:親切:しんせつ
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 咎める
+              match: to blame, to reproach
+              item: ja:word:咎める:とがめる
+            - term: ナンセンス
+              match: nonsense
+              item: ja:word:ナンセンス:ナンセンス
+            - term: ばかばかしい
+              match: absurd
+              item: ja:word:ばかばかしい:ばかばかしい
+            - term: 滑稽
+              match: funny, comical
+              item: ja:word:滑稽:こっけい
+            - term: 代弁
+              match: speaking for someone
+              item: ja:word:代弁:だいべん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The entrance is in the main building.
+          answer:
+            text: 入口は本館にあります。
+            tiles:
+              - surface: 入口
+                base: 入口
+                reading: いりぐち
+                item: ja:word:入口:いりぐち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本館
+                base: 本館
+                reading: ほんかん
+                item: ja:word:本館:ほんかん
+              - surface: に
+                base: に
+                reading: に
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “subordinate”?
+          answerLanguage: target
+          accept:
+            - text: 部下
+            - text: ぶか

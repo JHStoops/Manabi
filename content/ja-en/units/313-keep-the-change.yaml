@@ -1,0 +1,815 @@
+# N1 unit 61 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:keep-the-change
+section: ja-en:n1-3
+title: Bits and pieces
+status: published
+lessons:
+  - key: ja-en:n1:keep-the-change:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:小切手:こぎって
+      - ja:word:抽選:ちゅうせん
+      - ja:word:切れ目:きれめ
+      - ja:word:継ぎ目:つぎめ
+      - ja:word:掛け:かけ
+      - ja:word:刃:は
+      - ja:word:矢:や
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 結成
+              match: forming (a group)
+              item: ja:word:結成:けっせい
+            - term: 結束
+              match: banding together
+              item: ja:word:結束:けっそく
+            - term: 協調
+              match: harmony, cooperation
+              item: ja:word:協調:きょうちょう
+            - term: 一括
+              match: all in one lot
+              item: ja:word:一括:いっかつ
+            - term: 分担
+              match: sharing (work, costs)
+              item: ja:word:分担:ぶんたん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まとめ
+              match: summary
+              item: ja:word:まとめ:まとめ
+            - term: 率いる
+              match: to lead
+              item: ja:word:率いる:ひきいる
+            - term: 統率
+              match: command, leadership
+              item: ja:word:統率:とうそつ
+            - term: 両立
+              match: managing two things at once
+              item: ja:word:両立:りょうりつ
+            - term: 見通し
+              match: outlook, forecast
+              item: ja:word:見通し:みとおし
+  - key: ja-en:n1:keep-the-change:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:鉄棒:てつぼう
+      - ja:word:クレーン:クレーン
+      - ja:word:計器:けいき
+      - ja:word:シート:シート
+      - ja:word:取っ手:とって
+      - ja:word:模型:もけい
+      - ja:word:冊:さつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 連帯
+              match: solidarity
+              item: ja:word:連帯:れんたい
+            - term: 同盟
+              match: alliance
+              item: ja:word:同盟:どうめい
+            - term: 連盟
+              match: league
+              item: ja:word:連盟:れんめい
+            - term: 加入
+              match: joining
+              item: ja:word:加入:かにゅう
+            - term: 脱退
+              match: withdrawal
+              item: ja:word:脱退:だったい
+  - key: ja-en:n1:keep-the-change:kanji-1
+    type: kanji
+    title: Kanji 班 刃 矢 抽 唯 聡
+    status: published
+    items:
+      - ja:kanji:班
+      - ja:kanji:刃
+      - ja:kanji:矢
+      - ja:kanji:抽
+      - ja:kanji:唯
+      - ja:kanji:聡
+  - key: ja-en:n1:keep-the-change:ikan-ni-yorazu
+    type: grammar
+    title: 'Whatever the case: いかんによらず'
+    status: published
+    items:
+      - ja:grammar:ikan-ni-yorazu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Whatever the reason, being late is not allowed.”?
+          options:
+            - text: 理由のいかんによって、遅刻は許されません。
+            - text: 理由のいかんをおいて、遅刻は許されません。
+            - text: 理由のいかんにより、遅刻は許されません。
+            - text: 理由のいかんによらず、遅刻は許されません。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Anyone can take part, regardless of age.”?
+          options:
+            - text: 年齢のいかんを踏まえ、誰でも参加できます。
+            - text: 年齢のいかんを控え、誰でも参加できます。
+            - text: 年齢のいかんを問わず、誰でも参加できます。
+            - text: 年齢のいかんをもって、誰でも参加できます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 天気のいかんによらず、晴れです。
+            - text: 天気のいかんによらず、試合を行います。
+            - text: 天気のいかんによらず、天気で決めます。
+            - text: 天気のいかんによらず、雨が降りたいです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「結果のいかんにかかわらず、お知らせします。」mean?
+          options:
+            - text: We will let you know only a good result.
+            - text: We will not let you know the result.
+            - text: We will let you know, whatever the result is.
+            - text: The result depends on us.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「理由のいかんによらず、お金は返しません。」mean?
+          options:
+            - text: We give the money back if there is a reason.
+            - text: We do not know why the money was given back.
+            - text: The reason is that there is no money.
+            - text: We do not give the money back, whatever the reason.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「国籍のいかんを問わない」mean?
+          options:
+            - text: Nationality does not matter.
+            - text: Nationality matters most.
+            - text: They ask about nationality.
+            - text: One nationality is not allowed.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is いかんで different?
+          options:
+            - text: There, the outcome is always the same.
+            - text: It is more polite.
+            - text: There, the outcome depends on it.
+            - text: It means the same.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where do you often read it?
+          options:
+            - text: in love letters
+            - text: in rules and notices
+            - text: in children's books
+            - text: on birthday cards
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes between the noun and いかんによらず?
+          options:
+            - text: を
+            - text: に
+            - text: の
+            - text: で
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A shop never gives money back. What does the notice say?
+          options:
+            - text: 理由の始末によらず、お金は返せません。
+            - text: 理由の限りによらず、お金は返せません。
+            - text: 理由のいかんによらず、お金は返せません。
+            - text: 理由の至りによらず、お金は返せません。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Everyone must pay, regardless of income. (use 収入)
+          before: ''
+          after: のいかんによらず、払わなければならない。
+          accept:
+            - text: 収入
+            - text: しゅうにゅう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Whatever the reason, it is not allowed. (use 理由)
+          before: ''
+          after: のいかんによらず、許されない。
+          accept:
+            - text: 理由
+            - text: りゆう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Regardless of the results, I am proud of you.
+          before: 結果のいかんに
+          after: 、あなたを誇りに思う。
+          accept:
+            - text: よらず
+            - text: かかわらず
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They hire people regardless of nationality. (use 国籍)
+          before: ''
+          after: のいかんを問わず、人を雇う。
+          accept:
+            - text: 国籍
+            - text: こくせき
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We leave tomorrow, whatever the weather. (use 天気)
+          before: ''
+          after: のいかんによらず、明日出発する。
+          accept:
+            - text: 天気
+            - text: てんき
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whatever the content is, we read every letter.
+          before: 内容の
+          after: によらず、すべての手紙を読む。
+          accept:
+            - text: いかん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Regardless of your answer, I will go. (use 返事)
+          before: あなたの
+          after: のいかんにかかわらず、私は行く。
+          accept:
+            - text: 返事
+            - text: へんじ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Regardless of the amount, please pay in cash.
+          before: 金額のいかんを
+          after: 、現金で払ってください。
+          accept:
+            - text: 問わず
+            - text: とわず
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Whatever the reason, fighting is not allowed.
+          answer:
+            text: 理由のいかんによらずけんかは許されない。
+            tiles:
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: の
+                base: の
+                reading: の
+              - surface: いかん
+                base: いかん
+                reading: いかん
+              - surface: に
+                base: に
+                reading: に
+              - surface: よらず
+                base: よる
+                reading: よらず
+                item: ja:word:よる:よる
+              - surface: けんか
+                base: けんか
+                reading: けんか
+                item: ja:word:けんか:けんか
+              - surface: は
+                base: は
+                reading: は
+              - surface: 許されない
+                base: 許す
+                reading: ゆるされない
+                item: ja:word:許す:ゆるす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Regardless of age, you can join.
+          answer:
+            text: 年齢のいかんによらず入ることができる。
+            tiles:
+              - surface: 年齢
+                base: 年齢
+                reading: ねんれい
+                item: ja:word:年齢:ねんれい
+              - surface: の
+                base: の
+                reading: の
+              - surface: いかん
+                base: いかん
+                reading: いかん
+              - surface: に
+                base: に
+                reading: に
+              - surface: よらず
+                base: よる
+                reading: よらず
+                item: ja:word:よる:よる
+              - surface: 入る
+                base: 入る
+                reading: はいる
+                item: ja:word:入る:はいる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できる
+                base: できる
+                reading: できる
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Whatever the result, let's meet again.
+          answer:
+            text: 結果のいかんによらずまた会いましょう。
+            tiles:
+              - surface: 結果
+                base: 結果
+                reading: けっか
+                item: ja:word:結果:けっか
+              - surface: の
+                base: の
+                reading: の
+              - surface: いかん
+                base: いかん
+                reading: いかん
+              - surface: に
+                base: に
+                reading: に
+              - surface: よらず
+                base: よる
+                reading: よらず
+                item: ja:word:よる:よる
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 会いましょう
+                base: 会う
+                reading: あいましょう
+                item: ja:word:会う:あう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We go regardless of the weather.
+          answer:
+            text: 天気のいかんによらず行きます。
+            tiles:
+              - surface: 天気
+                base: 天気
+                reading: てんき
+                item: ja:word:天気:てんき
+              - surface: の
+                base: の
+                reading: の
+              - surface: いかん
+                base: いかん
+                reading: いかん
+              - surface: に
+                base: に
+                reading: に
+              - surface: よらず
+                base: よる
+                reading: よらず
+                item: ja:word:よる:よる
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Regardless of the price, I will buy it.
+          answer:
+            text: ねだんのいかんによらず買います。
+            tiles:
+              - surface: ね
+                base: ね
+                reading: ね
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: の
+                base: の
+                reading: の
+              - surface: いかん
+                base: いかん
+                reading: いかん
+              - surface: に
+                base: に
+                reading: に
+              - surface: よらず
+                base: よる
+                reading: よらず
+                item: ja:word:よる:よる
+              - surface: 買います
+                base: 買う
+                reading: かいます
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:keep-the-change:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:コーナー:コーナー
+      - ja:word:ジャンボ:ジャンボ
+      - ja:word:ペア:ペア
+      - ja:word:バット:バット
+      - ja:word:マーク:マーク
+      - ja:word:ポーズ:ポーズ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 協会
+              match: association
+              item: ja:word:協会:きょうかい
+            - term: 公団
+              match: public corporation
+              item: ja:word:公団:こうだん
+            - term: 主体
+              match: main constituent
+              item: ja:word:主体:しゅたい
+            - term: 共存
+              match: coexistence
+              item: ja:word:共存:きょうぞん
+            - term: 同調
+              match: going along with
+              item: ja:word:同調:どうちょう
+  - key: ja-en:n1:keep-the-change:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:並み:なみ
+      - ja:word:班:はん
+      - ja:word:像:ぞう
+      - ja:word:日の丸:ひのまる
+      - ja:word:張り紙:はりがみ
+      - ja:word:橋渡し:はしわたし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 同志
+              match: comrade
+              item: ja:word:同志:どうし
+            - term: 支持
+              match: support
+              item: ja:word:支持:しじ
+            - term: 伴う
+              match: to accompany, to involve
+              item: ja:word:伴う:ともなう
+            - term: 中枢
+              match: center, nucleus
+              item: ja:word:中枢:ちゅうすう
+            - term: まとまり
+              match: unity, coherence
+              item: ja:word:まとまり:まとまり
+  - key: ja-en:n1:keep-the-change:kanji-2
+    type: kanji
+    title: Kanji 寮 奔 杜 朔 墾
+    status: published
+    items:
+      - ja:kanji:寮
+      - ja:kanji:奔
+      - ja:kanji:杜
+      - ja:kanji:朔
+      - ja:kanji:墾
+  - key: ja-en:n1:keep-the-change:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:keep-the-change:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 十字路
+              match: crossroads
+              item: ja:word:十字路:じゅうじろ
+            - term: 街道
+              match: highway (old road)
+              item: ja:word:街道:かいどう
+            - term: 徐行
+              match: going slowly
+              item: ja:word:徐行:じょこう
+            - term: 徒歩
+              match: on foot
+              item: ja:word:徒歩:とほ
+            - term: 遠回り
+              match: detour
+              item: ja:word:遠回り:とおまわり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「抽選で決める」mean?
+          options:
+            - text: to decide by vote
+            - text: to decide by drawing lots
+            - text: to decide by age
+            - text: to decide by a fight
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you hold to open a door?
+          options:
+            - text: 刃
+            - text: 切れ目
+            - text: 矢
+            - text: 取っ手
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立ち寄る
+              match: to stop by
+              item: ja:word:立ち寄る:たちよる
+            - term: 辿り着く
+              match: to finally reach
+              item: ja:word:辿り着く:たどりつく
+            - term: たどる
+              match: to follow (a path)
+              item: ja:word:たどる:たどる
+            - term: ガイド
+              match: guide
+              item: ja:word:ガイド:ガイド
+            - term: ガイドブック
+              match: guidebook
+              item: ja:word:ガイドブック:ガイドブック
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is on the「日の丸」?
+          options:
+            - text: a blue star
+            - text: a white bird
+            - text: a red circle
+            - text: a green tree
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please do not lean out. Read the notice. (use 張り紙)
+          before: 壁の
+          after: を読んでください。
+          accept:
+            - text: 張り紙
+            - text: はりがみ
+            - text: 貼り紙
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: フロント
+              match: front desk
+              item: ja:word:フロント:フロント
+            - term: 赴く
+              match: to go, to proceed to
+              item: ja:word:赴く:おもむく
+            - term: 免許証
+              match: (driver's) license
+              item: ja:word:免許証:めんきょしょう
+            - term: 左側
+              match: left side
+              item: ja:word:左側:ひだりがわ
+            - term: 遠方
+              match: distant place
+              item: ja:word:遠方:えんぽう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Whatever the reason, being late is not allowed.
+          before: 理由の
+          after: によらず、遅刻は許されない。
+          accept:
+            - text: いかん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like making model trains. (use 模型)
+          before: 電車の
+          after: を作るのが好きだ。
+          accept:
+            - text: 模型
+            - text: もけい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 近郊
+              match: suburbs
+              item: ja:word:近郊:きんこう
+            - term: はるか
+              match: far off
+              item: ja:word:はるか:はるか
+            - term: 途上
+              match: on the way
+              item: ja:word:途上:とじょう
+            - term: 果て
+              match: the end, limit
+              item: ja:word:果て:はて
+            - term: 市街
+              match: city streets
+              item: ja:word:市街:しがい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They hit the ball with the bat. (use バット)
+          before: ''
+          after: でボールを打った。
+          accept:
+            - text: バット
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I paid with a check.
+          answer:
+            text: 小切手で払った。
+            tiles:
+              - surface: 小切手
+                base: 小切手
+                reading: こぎって
+                item: ja:word:小切手:こぎって
+              - surface: で
+                base: で
+                reading: で
+              - surface: 払った
+                base: 払う
+                reading: はらった
+                item: ja:word:払う:はらう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 街頭
+              match: on the street
+              item: ja:word:街頭:がいとう
+            - term: 丁目
+              match: block (in an address)
+              item: ja:word:丁目:ちょうめ
+            - term: 渡り鳥
+              match: migratory bird
+              item: ja:word:渡り鳥:わたりどり
+            - term: インフォメーション
+              match: information
+              item: ja:word:インフォメーション:インフォメーション
+            - term: 船舶
+              match: ships, vessels
+              item: ja:word:船舶:せんぱく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They made a pose for the photo.
+          answer:
+            text: 写真のためにポーズをとった。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: に
+                base: に
+                reading: に
+              - surface: ポーズ
+                base: ポーズ
+                reading: ぽーず
+                item: ja:word:ポーズ:ポーズ
+              - surface: を
+                base: を
+                reading: を
+              - surface: とった
+                base: とる
+                reading: とった
+                item: ja:word:取る:とる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “statue”?
+          answerLanguage: target
+          accept:
+            - text: 像
+            - text: ぞう

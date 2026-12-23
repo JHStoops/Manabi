@@ -1,0 +1,766 @@
+# N1 unit 52 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:office-hours
+section: ja-en:n1-3
+title: Getting it done
+status: published
+lessons:
+  - key: ja-en:n1:office-hours:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:手順:てじゅん
+      - ja:word:手際:てぎわ
+      - ja:word:手配:てはい
+      - ja:word:手はず:てはず
+      - ja:word:手分け:てわけ
+      - ja:word:手回し:てまわし
+      - ja:word:仕事中:しごとちゅう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 小売
+              match: retail
+              item: ja:word:小売:こうり
+            - term: 問屋
+              match: wholesaler
+              item: ja:word:問屋:とんや
+            - term: 仕入れる
+              match: to stock up on
+              item: ja:word:仕入れる:しいれる
+            - term: 在庫
+              match: stock (goods)
+              item: ja:word:在庫:ざいこ
+            - term: 品質
+              match: quality
+              item: ja:word:品質:ひんしつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 売り出す
+              match: to put on sale
+              item: ja:word:売り出す:うりだす
+            - term: 前売り
+              match: advance sale
+              item: ja:word:前売り:まえうり
+            - term: 付き
+              match: with ..., attached
+              item: ja:word:付き:つき
+            - term: 雑貨
+              match: general goods
+              item: ja:word:雑貨:ざっか
+            - term: 偽物
+              match: fake
+              item: ja:word:偽物:にせもの
+  - key: ja-en:n1:office-hours:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:取り扱い:とりあつかい
+      - ja:word:取り扱う:とりあつかう
+      - ja:word:取り組む:とりくむ
+      - ja:word:取り立てる:とりたてる
+      - ja:word:手掛かり:てがかり
+      - ja:word:手掛ける:てがける
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 品種
+              match: kind, variety
+              item: ja:word:品種:ひんしゅ
+            - term: 良質
+              match: good quality
+              item: ja:word:良質:りょうしつ
+            - term: 繁盛
+              match: prosperity (of a shop)
+              item: ja:word:繁盛:はんじょう
+            - term: 本屋
+              match: bookstore
+              item: ja:word:本屋:ほんや
+            - term: 購入
+              match: purchase
+              item: ja:word:購入:こうにゅう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ダース
+              match: dozen
+              item: ja:word:ダース:ダース
+            - term: 流し
+              match: sink
+              item: ja:word:流し:ながし
+            - term: 収支
+              match: income and expenses
+              item: ja:word:収支:しゅうし
+            - term: 収益
+              match: earnings
+              item: ja:word:収益:しゅうえき
+            - term: 利潤
+              match: profit
+              item: ja:word:利潤:りじゅん
+  - key: ja-en:n1:office-hours:kanji-1
+    type: kanji
+    title: Kanji 第 松 撤 薦 撲 荘
+    status: published
+    items:
+      - ja:kanji:第
+      - ja:kanji:松
+      - ja:kanji:撤
+      - ja:kanji:薦
+      - ja:kanji:撲
+      - ja:kanji:荘
+  - key: ja-en:n1:office-hours:ni-kamakete
+    type: grammar
+    title: 'Too busy with it: にかまけて'
+    status: published
+    items:
+      - ja:grammar:ni-kamakete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They are so busy with work that they forget their family.”?
+          options:
+            - text: 彼は仕事にかまけて、家族を忘れている。
+            - text: 彼は仕事をかまけて、家族を忘れている。
+            - text: 彼は仕事がかまけて、家族を忘れている。
+            - text: 彼は仕事とかまけて、家族を忘れている。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I was too busy having fun to study.”?
+          options:
+            - text: 遊びを踏まえて、勉強をしなかった。
+            - text: 遊びを控えて、勉強をしなかった。
+            - text: 遊びをもって、勉強をしなかった。
+            - text: 遊びにかまけて、勉強をしなかった。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 仕事にかまけて、友達に連絡しなかった。
+            - text: 仕事にかまけて、仕事をした。
+            - text: 仕事にかまけて、よく休んだ。
+            - text: 仕事にかまけて、天気がいい。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「忙しさにかまけて、返事を書かなかった。」mean?
+          options:
+            - text: I was busy writing an answer.
+            - text: I was so busy that I did not write an answer.
+            - text: I wrote an answer although I was busy.
+            - text: I was not busy, so I wrote an answer.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「子供にかまけて、自分のことは何もしない。」mean?
+          options:
+            - text: I put the children last.
+            - text: Busy with the children, I do nothing for myself.
+            - text: The children do my things for me.
+            - text: The children are too busy for me.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ゲームにかまけて、宿題を忘れる。」mean?
+          options:
+            - text: to forget one's homework because of games
+            - text: to play games after homework
+            - text: to do homework about games
+            - text: to forget a game because of homework
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What feeling does it carry?
+          options:
+            - text: pride
+            - text: blame or regret
+            - text: joy
+            - text: thanks
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What follows it?
+          options:
+            - text: what was neglected
+            - text: what was finished
+            - text: a request
+            - text: the time
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which noun goes with it?
+          options:
+            - text: りんご
+            - text: 仕事
+            - text: 椅子
+            - text: 雨
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You did not visit your grandmother for a year because of work. What do you say?
+          options:
+            - text: 仕事ともなると、会いに行きませんでした。
+            - text: 仕事を皮切りに、会いに行きませんでした。
+            - text: 仕事に足る、会いに行きませんでした。
+            - text: 仕事にかまけて、会いに行きませんでした。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They are so busy with their hobby that they do not work. (use 趣味)
+          before: 彼は
+          after: にかまけて、働かない。
+          accept:
+            - text: 趣味
+            - text: しゅみ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Too busy with work, they ruined their health. (use 仕事)
+          before: ''
+          after: にかまけて、体を壊した。
+          accept:
+            - text: 仕事
+            - text: しごと
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Taken up with love, they do not study. (use 恋)
+          before: ''
+          after: にかまけて、勉強をしない。
+          accept:
+            - text: 恋
+            - text: こい
+            - text: 恋愛
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I was so busy that I did not clean the room.
+          before: 忙しさに
+          after: 、部屋の掃除をしなかった。
+          accept:
+            - text: かまけて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Busy with having fun, they do not come home. (use 遊び)
+          before: ''
+          after: にかまけて、家に帰らない。
+          accept:
+            - text: 遊び
+            - text: あそび
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I was so busy with the children that I did not read.
+          before: 子供
+          after: かまけて、本を読まなかった。
+          accept:
+            - text: に
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Too busy with the festival, they forgot the exam. (use 祭り)
+          before: ''
+          after: にかまけて、試験を忘れていた。
+          accept:
+            - text: 祭り
+            - text: まつり
+            - text: お祭り
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They neglect their friends because of work.
+          before: 仕事に
+          after: 、友達を大切にしない。
+          accept:
+            - text: かまけて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was so busy with work that I forgot lunch.
+          answer:
+            text: 仕事にかまけて昼ご飯を忘れた。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: に
+                base: に
+                reading: に
+              - surface: かまけて
+                base: かまける
+                reading: かまけて
+              - surface: 昼ご飯
+                base: 昼ご飯
+                reading: ひるごはん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 忘れた
+                base: 忘れる
+                reading: わすれた
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They play games and do not help.
+          answer:
+            text: ゲームにかまけて手伝わない。
+            tiles:
+              - surface: ゲーム
+                base: ゲーム
+                reading: げーむ
+                item: ja:word:ゲーム:ゲーム
+              - surface: に
+                base: に
+                reading: に
+              - surface: かまけて
+                base: かまける
+                reading: かまけて
+              - surface: 手伝わない
+                base: 手伝う
+                reading: てつだわない
+                item: ja:word:手伝う:てつだう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I was too busy to call my mother.
+          answer:
+            text: 忙しさにかまけて母に電話しなかった。
+            tiles:
+              - surface: 忙し
+                base: 忙しい
+                reading: いそがし
+                item: ja:word:忙しい:いそがしい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: に
+                base: に
+                reading: に
+              - surface: かまけて
+                base: かまける
+                reading: かまけて
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話しなかった
+                base: 電話する
+                reading: でんわしなかった
+                item: ja:word:電話:でんわ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They were too busy having fun to sleep.
+          answer:
+            text: 遊びにかまけて寝なかった。
+            tiles:
+              - surface: 遊び
+                base: 遊び
+                reading: あそび
+                item: ja:word:遊び:あそび
+              - surface: に
+                base: に
+                reading: に
+              - surface: かまけて
+                base: かまける
+                reading: かまけて
+              - surface: 寝なかった
+                base: 寝る
+                reading: ねなかった
+                item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Busy with work, I did not rest.
+          answer:
+            text: 仕事にかまけて休まなかった。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: に
+                base: に
+                reading: に
+              - surface: かまけて
+                base: かまける
+                reading: かまけて
+              - surface: 休まなかった
+                base: 休む
+                reading: やすまなかった
+                item: ja:word:休む:やすむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:office-hours:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:着手:ちゃくしゅ
+      - ja:word:はかどる:はかどる
+      - ja:word:済ます:すます
+      - ja:word:後回し:あとまわし
+      - ja:word:効率:こうりつ
+      - ja:word:急かす:せかす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 購読
+              match: subscription
+              item: ja:word:購読:こうどく
+            - term: 購買
+              match: buying
+              item: ja:word:購買:こうばい
+            - term: セール
+              match: sale
+              item: ja:word:セール:セール
+            - term: 値引き
+              match: discount
+              item: ja:word:値引き:ねびき
+            - term: 引き下げる
+              match: to lower
+              item: ja:word:引き下げる:ひきさげる
+  - key: ja-en:n1:office-hours:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:多忙:たぼう
+      - ja:word:期日:きじつ
+      - ja:word:手数:てすう
+      - ja:word:手引き:てびき
+      - ja:word:務まる:つとまる
+      - ja:word:勤め先:つとめさき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 値打ち
+              match: value, worth
+              item: ja:word:値打ち:ねうち
+            - term: 安っぽい
+              match: cheap-looking
+              item: ja:word:安っぽい:やすっぽい
+            - term: 下取り
+              match: trade-in
+              item: ja:word:下取り:したどり
+            - term: 取り寄せる
+              match: to order (from somewhere)
+              item: ja:word:取り寄せる:とりよせる
+            - term: 売り出し
+              match: bargain sale
+              item: ja:word:売り出し:うりだし
+  - key: ja-en:n1:office-hours:kanji-2
+    type: kanji
+    title: Kanji 粗 窃 孔 凱 嵩
+    status: published
+    items:
+      - ja:kanji:粗
+      - ja:kanji:窃
+      - ja:kanji:孔
+      - ja:kanji:凱
+      - ja:kanji:嵩
+  - key: ja-en:n1:office-hours:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:office-hours:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 漁船
+              match: fishing boat
+              item: ja:word:漁船:ぎょせん
+            - term: 漁村
+              match: fishing village
+              item: ja:word:漁村:ぎょそん
+            - term: 捕鯨
+              match: whaling
+              item: ja:word:捕鯨:ほげい
+            - term: 網
+              match: net
+              item: ja:word:網:あみ
+            - term: 獲物
+              match: game, catch
+              item: ja:word:獲物:えもの
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「みんなで手分けする」mean?
+          options:
+            - text: to share the work among everyone
+            - text: to shake hands with everyone
+            - text: to wave to everyone
+            - text: to pay for everyone
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「仕事がはかどる」mean?
+          options:
+            - text: The work stops.
+            - text: The work is boring.
+            - text: The work is lost.
+            - text: The work goes well.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 捕獲
+              match: capture
+              item: ja:word:捕獲:ほかく
+            - term: 鉱業
+              match: mining industry
+              item: ja:word:鉱業:こうぎょう
+            - term: 鉱山
+              match: mine
+              item: ja:word:鉱山:こうざん
+            - term: 採掘
+              match: digging (ore)
+              item: ja:word:採掘:さいくつ
+            - term: 炭素
+              match: carbon
+              item: ja:word:炭素:たんそ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「急かす」mean?
+          options:
+            - text: to tell someone to wait
+            - text: to hurry home
+            - text: to slow down
+            - text: to tell someone to hurry
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The police found a clue. (use 手掛かり)
+          before: 警察は
+          after: を見つけた。
+          accept:
+            - text: 手掛かり
+            - text: てがかり
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 鉛
+              match: lead (metal)
+              item: ja:word:鉛:なまり
+            - term: アルミ
+              match: aluminum
+              item: ja:word:アルミ:アルミ
+            - term: 産出
+              match: output, production
+              item: ja:word:産出:さんしゅつ
+            - term: 産物
+              match: product (of a place)
+              item: ja:word:産物:さんぶつ
+            - term: 特産
+              match: local specialty
+              item: ja:word:特産:とくさん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are so busy with work that they forget their family.
+          before: 仕事に
+          after: 、家族を忘れている。
+          accept:
+            - text: かまけて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please handle it with care. (use 取り扱う)
+          before: 大切に
+          after: ください。
+          accept:
+            - text: 取り扱って
+            - text: とりあつかって
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名産
+              match: famous product
+              item: ja:word:名産:めいさん
+            - term: 林業
+              match: forestry
+              item: ja:word:林業:りんぎょう
+            - term: 埋蔵
+              match: lying underground
+              item: ja:word:埋蔵:まいぞう
+            - term: アルカリ
+              match: alkali
+              item: ja:word:アルカリ:アルカリ
+            - term: 原油
+              match: crude oil
+              item: ja:word:原油:げんゆ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I put the hard question off. (use 後回し)
+          before: 難しい問題を
+          after: にした。
+          accept:
+            - text: 後回し
+            - text: あとまわし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They are tackling a new problem.
+          answer:
+            text: 新しい問題に取り組んでいる。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 取り組んでいる
+                base: 取り組む
+                reading: とりくんでいる
+                item: ja:word:取り組む:とりくむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 燃料
+              match: fuel
+              item: ja:word:燃料:ねんりょう
+            - term: 岩石
+              match: rock
+              item: ja:word:岩石:がんせき
+            - term: 農耕
+              match: farming
+              item: ja:word:農耕:のうこう
+            - term: 農場
+              match: farm
+              item: ja:word:農場:のうじょう
+            - term: 農地
+              match: farmland
+              item: ja:word:農地:のうち
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got my homework done early.
+          answer:
+            text: 宿題を早く済ました。
+            tiles:
+              - surface: 宿題
+                base: 宿題
+                reading: しゅくだい
+                item: ja:word:宿題:しゅくだい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 済ました
+                base: 済ます
+                reading: すました
+                item: ja:word:済ます:すます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “procedure”, the steps of doing something?
+          answerLanguage: target
+          accept:
+            - text: 手順
+            - text: てじゅん

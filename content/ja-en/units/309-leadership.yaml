@@ -1,0 +1,752 @@
+# N1 unit 57 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:leadership
+section: ja-en:n1-3
+title: In charge
+status: published
+lessons:
+  - key: ja-en:n1:leadership:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:指図:さしず
+      - ja:word:指令:しれい
+      - ja:word:指示:しじ
+      - ja:word:主導:しゅどう
+      - ja:word:首脳:しゅのう
+      - ja:word:権限:けんげん
+      - ja:word:権威:けんい
+      - ja:word:司る:つかさどる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手順
+              match: procedure
+              item: ja:word:手順:てじゅん
+            - term: 手際
+              match: skill, efficiency
+              item: ja:word:手際:てぎわ
+            - term: 手配
+              match: arrangement
+              item: ja:word:手配:てはい
+            - term: 手はず
+              match: plan, preparations
+              item: ja:word:手はず:てはず
+            - term: 手分け
+              match: splitting up the work
+              item: ja:word:手分け:てわけ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 済ます
+              match: to get done
+              item: ja:word:済ます:すます
+            - term: 後回し
+              match: putting off
+              item: ja:word:後回し:あとまわし
+            - term: 効率
+              match: efficiency
+              item: ja:word:効率:こうりつ
+            - term: 急かす
+              match: to rush (someone)
+              item: ja:word:急かす:せかす
+            - term: 多忙
+              match: very busy
+              item: ja:word:多忙:たぼう
+  - key: ja-en:n1:leadership:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:仕える:つかえる
+      - ja:word:信任:しんにん
+      - ja:word:使命:しめい
+      - ja:word:責務:せきむ
+      - ja:word:重んじる:おもんじる
+      - ja:word:重んずる:おもんずる
+      - ja:word:授ける:さずける
+      - ja:word:委託:いたく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手回し
+              match: getting things ready
+              item: ja:word:手回し:てまわし
+            - term: 仕事中
+              match: at work
+              item: ja:word:仕事中:しごとちゅう
+            - term: 取り扱い
+              match: handling
+              item: ja:word:取り扱い:とりあつかい
+            - term: 取り扱う
+              match: to handle
+              item: ja:word:取り扱う:とりあつかう
+            - term: 取り組む
+              match: to tackle
+              item: ja:word:取り組む:とりくむ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 期日
+              match: fixed date, deadline
+              item: ja:word:期日:きじつ
+            - term: 手数
+              match: trouble, bother
+              item: ja:word:手数:てすう
+            - term: 手引き
+              match: guide, manual
+              item: ja:word:手引き:てびき
+            - term: 務まる
+              match: to be fit for (a role)
+              item: ja:word:務まる:つとまる
+            - term: 勤め先
+              match: place of work
+              item: ja:word:勤め先:つとめさき
+  - key: ja-en:n1:leadership:kanji-1
+    type: kanji
+    title: Kanji 託 拘 威 縛 絞 冠
+    status: published
+    items:
+      - ja:kanji:託
+      - ja:kanji:拘
+      - ja:kanji:威
+      - ja:kanji:縛
+      - ja:kanji:絞
+      - ja:kanji:冠
+  - key: ja-en:n1:leadership:sa-mo-nai-to
+    type: grammar
+    title: 'Or else: さもないと'
+    status: published
+    items:
+      - ja:grammar:sa-mo-nai-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Hurry up, or else you will be late.”?
+          options:
+            - text: 急ぎなさい。ひいては、遅れますよ。
+            - text: 急ぎなさい。さもないと、遅れますよ。
+            - text: 急ぎなさい。それでも、遅れますよ。
+            - text: 急ぎなさい。おかげで、遅れますよ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Take your medicine, or else you will not get well.”?
+          options:
+            - text: 薬を飲みなさい。さもないと、治るよ。
+            - text: 薬を飲みなさい。さもないと、治らないよ。
+            - text: 薬を飲みなさい。さもなくて、治らないよ。
+            - text: 薬を飲みなさい。さもあると、治らないよ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 静かにした。さもないと、ほめられた。
+            - text: 静かにしろ。さもないと、怒られるぞ。
+            - text: 静かだ。さもないと、きれいだ。
+            - text: 静かにしろ。さもないと、静かだ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「早く寝なさい。さもないと、明日起きられないよ。」mean?
+          options:
+            - text: You went to bed early, so you can get up.
+            - text: Do not go to bed, or you cannot get up.
+            - text: Go to bed early, or else you cannot get up tomorrow.
+            - text: You need not go to bed early tomorrow.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今出よう。さもなければ、電車に遅れる。」mean?
+          options:
+            - text: Let's leave now, otherwise we will miss the train.
+            - text: Let's leave after the train has gone.
+            - text: If we leave now, we will miss the train.
+            - text: We need not leave, because the train is late.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「予約したほうがいい。さもないと、入れない。」mean?
+          options:
+            - text: You had better reserve, or else you cannot get in.
+            - text: You cannot get in if you reserve.
+            - text: You need not reserve.
+            - text: You reserved, but could not get in.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes before さもないと?
+          options:
+            - text: a greeting
+            - text: a past event
+            - text: a number
+            - text: an order, advice or a duty
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes after it?
+          options:
+            - text: a good result
+            - text: thanks
+            - text: a request
+            - text: a bad result
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does it stand?
+          options:
+            - text: at the very end
+            - text: after a noun
+            - text: before a verb stem
+            - text: at the start of the second sentence
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You warn a child who plays near the fire. What do you say?
+          options:
+            - text: 離れなさい。ちなみに、やけどするよ。
+            - text: 離れなさい。ひいては、やけどするよ。
+            - text: 離れなさい。さもないと、やけどするよ。
+            - text: 離れなさい。すると、やけどするよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Study, or else you will fail. (use 落ちる)
+          before: 勉強しなさい。さもないと、試験に
+          after: よ。
+          accept:
+            - text: 落ちる
+            - text: おちる
+            - text: 落ちます
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Wear a coat, or else you will catch a cold.
+          before: コートを着なさい。
+          after: 、風邪をひくよ。
+          accept:
+            - text: さもないと
+            - text: さもなければ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Write it down, or else you will forget it. (use 忘れる)
+          before: 書いておきなさい。さもないと、
+          after: よ。
+          accept:
+            - text: 忘れる
+            - text: わすれる
+            - text: 忘れます
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Pay the money, or else I will call the police.
+          before: お金を払え。さも
+          after: 、警察を呼ぶぞ。
+          accept:
+            - text: ないと
+            - text: なければ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We must run, or else we will not be in time. (use 間に合う)
+          before: 走ろう。さもないと、
+          after: 。
+          accept:
+            - text: 間に合わない
+            - text: まにあわない
+            - text: 間に合いません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Tell the truth, or else nobody will believe you.
+          before: 本当のことを言いなさい。
+          after: 、誰も信じないよ。
+          accept:
+            - text: さもないと
+            - text: さもなければ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Shut the window, or else the rain will come in. (use 閉める)
+          before: 窓を
+          after: なさい。さもないと、雨が入るよ。
+          accept:
+            - text: 閉め
+            - text: しめ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Stop, or else I will be angry. (use 怒る)
+          before: やめなさい。さもないと、
+          after: よ。
+          accept:
+            - text: 怒る
+            - text: おこる
+            - text: 怒ります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Or else you will be late for school.
+          answer:
+            text: さもないと学校に遅れるよ。
+            tiles:
+              - surface: さも
+                base: さも
+                reading: さも
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 遅れる
+                base: 遅れる
+                reading: おくれる
+                item: ja:word:遅れる:おくれる
+              - surface: よ
+                base: よ
+                reading: よ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Or else you will fall.
+          answer:
+            text: さもないと落ちるよ。
+            tiles:
+              - surface: さも
+                base: さも
+                reading: さも
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 落ちる
+                base: 落ちる
+                reading: おちる
+                item: ja:word:落ちる:おちる
+              - surface: よ
+                base: よ
+                reading: よ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Otherwise the plan will fail.
+          answer:
+            text: さもなければ計画は失敗する。
+            tiles:
+              - surface: さもなければ
+                base: さもなければ
+                reading: さもなければ
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 失敗する
+                base: 失敗する
+                reading: しっぱいする
+                item: ja:word:失敗:しっぱい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Or else we will lose.
+          answer:
+            text: さもないと負けるぞ。
+            tiles:
+              - surface: さも
+                base: さも
+                reading: さも
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 負ける
+                base: 負ける
+                reading: まける
+                item: ja:word:負ける:まける
+              - surface: ぞ
+                base: ぞ
+                reading: ぞ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Or else you will regret it.
+          answer:
+            text: さもないと後悔するよ。
+            tiles:
+              - surface: さも
+                base: さも
+                reading: さも
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 後悔する
+                base: 後悔する
+                reading: こうかいする
+                item: ja:word:後悔:こうかい
+              - surface: よ
+                base: よ
+                reading: よ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:leadership:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:任す:まかす
+      - ja:word:束縛:そくばく
+      - ja:word:拘束:こうそく
+      - ja:word:重宝:ちょうほう
+      - ja:word:人質:ひとじち
+      - ja:word:使用人:しようにん
+      - ja:word:守衛:しゅえい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 取り立てる
+              match: to collect (a debt)
+              item: ja:word:取り立てる:とりたてる
+            - term: 手掛かり
+              match: clue
+              item: ja:word:手掛かり:てがかり
+            - term: 手掛ける
+              match: to deal with, to work on
+              item: ja:word:手掛ける:てがける
+            - term: 着手
+              match: starting on
+              item: ja:word:着手:ちゃくしゅ
+            - term: はかどる
+              match: to make good progress
+              item: ja:word:はかどる:はかどる
+  - key: ja-en:n1:leadership:kanji-2
+    type: kanji
+    title: Kanji 寧 伍 嬢 嗣 燿
+    status: published
+    items:
+      - ja:kanji:寧
+      - ja:kanji:伍
+      - ja:kanji:嬢
+      - ja:kanji:嗣
+      - ja:kanji:燿
+  - key: ja-en:n1:leadership:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:leadership:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 結成
+              match: forming (a group)
+              item: ja:word:結成:けっせい
+            - term: 結束
+              match: banding together
+              item: ja:word:結束:けっそく
+            - term: 協調
+              match: harmony, cooperation
+              item: ja:word:協調:きょうちょう
+            - term: 一括
+              match: all in one lot
+              item: ja:word:一括:いっかつ
+            - term: 分担
+              match: sharing (work, costs)
+              item: ja:word:分担:ぶんたん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「この道具は重宝だ」mean?
+          options:
+            - text: This tool is heavy.
+            - text: This tool is very handy.
+            - text: This tool is a treasure from the past.
+            - text: This tool is broken.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who guards the entrance of a building?
+          options:
+            - text: 人質
+            - text: 首脳
+            - text: 守衛
+            - text: 使命
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 連帯
+              match: solidarity
+              item: ja:word:連帯:れんたい
+            - term: 同盟
+              match: alliance
+              item: ja:word:同盟:どうめい
+            - term: 連盟
+              match: league
+              item: ja:word:連盟:れんめい
+            - term: 加入
+              match: joining
+              item: ja:word:加入:かにゅう
+            - term: 脱退
+              match: withdrawal
+              item: ja:word:脱退:だったい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「時間に束縛される」mean?
+          options:
+            - text: to have much time
+            - text: to forget the time
+            - text: to ask the time
+            - text: to be tied down by time
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please follow the teacher's instructions. (use 指示)
+          before: 先生の
+          after: に従ってください。
+          accept:
+            - text: 指示
+            - text: しじ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 協会
+              match: association
+              item: ja:word:協会:きょうかい
+            - term: 公団
+              match: public corporation
+              item: ja:word:公団:こうだん
+            - term: 主体
+              match: main constituent
+              item: ja:word:主体:しゅたい
+            - term: 共存
+              match: coexistence
+              item: ja:word:共存:きょうぞん
+            - term: 同調
+              match: going along with
+              item: ja:word:同調:どうちょう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Hurry, or else you will be late.
+          before: 急ぎなさい。
+          after: 、遅れますよ。
+          accept:
+            - text: さもないと
+            - text: さもなければ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are an authority on medicine. (use 権威)
+          before: 彼は医学の
+          after: だ。
+          accept:
+            - text: 権威
+            - text: けんい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 同志
+              match: comrade
+              item: ja:word:同志:どうし
+            - term: 支持
+              match: support
+              item: ja:word:支持:しじ
+            - term: 伴う
+              match: to accompany, to involve
+              item: ja:word:伴う:ともなう
+            - term: 中枢
+              match: center, nucleus
+              item: ja:word:中枢:ちゅうすう
+            - term: まとまり
+              match: unity, coherence
+              item: ja:word:まとまり:まとまり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I leave this job to you. (use 任す)
+          before: この仕事はあなたに
+          after: 。
+          accept:
+            - text: 任す
+            - text: まかす
+            - text: 任せる
+            - text: 任せます
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They were awarded a prize.
+          answer:
+            text: 彼は賞を授けられた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 賞
+                base: 賞
+                reading: しょう
+                item: ja:word:賞:しょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 授けられた
+                base: 授ける
+                reading: さづけられた
+                item: ja:word:授ける:さずける
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まとめ
+              match: summary
+              item: ja:word:まとめ:まとめ
+            - term: 率いる
+              match: to lead
+              item: ja:word:率いる:ひきいる
+            - term: 統率
+              match: command, leadership
+              item: ja:word:統率:とうそつ
+            - term: 両立
+              match: managing two things at once
+              item: ja:word:両立:りょうりつ
+            - term: 見通し
+              match: outlook, forecast
+              item: ja:word:見通し:みとおし
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We must respect tradition.
+          answer:
+            text: 伝統を重んじなければならない。
+            tiles:
+              - surface: 伝統
+                base: 伝統
+                reading: でんとう
+                item: ja:word:伝統:でんとう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 重んじなければならない
+                base: 重んじる
+                reading: おもんじなければならない
+                item: ja:word:重んじる:おもんじる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “mission”, a task given to you?
+          answerLanguage: target
+          accept:
+            - text: 使命
+            - text: しめい
+            - text: 任務
+            - text: にんむ

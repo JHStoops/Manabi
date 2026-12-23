@@ -1,0 +1,850 @@
+# N1 unit 49 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:making-things
+section: ja-en:n1-3
+title: Made in the factory
+status: published
+lessons:
+  - key: ja-en:n1:making-things:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:製法:せいほう
+      - ja:word:加工:かこう
+      - ja:word:製鉄:せいてつ
+      - ja:word:鉄鋼:てっこう
+      - ja:word:規格:きかく
+      - ja:word:合成:ごうせい
+      - ja:word:原形:げんけい
+      - ja:word:素材:そざい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 事業
+              match: enterprise, project
+              item: ja:word:事業:じぎょう
+            - term: 実業家
+              match: businessman
+              item: ja:word:実業家:じつぎょうか
+            - term: 企画
+              match: planning
+              item: ja:word:企画:きかく
+            - term: 業者
+              match: trader, contractor
+              item: ja:word:業者:ぎょうしゃ
+            - term: 業績
+              match: (business) results
+              item: ja:word:業績:ぎょうせき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 経路
+              match: route, channel
+              item: ja:word:経路:けいろ
+            - term: 後退
+              match: retreat, going backward
+              item: ja:word:後退:こうたい
+            - term: ビジネス
+              match: business
+              item: ja:word:ビジネス:ビジネス
+            - term: メーカー
+              match: manufacturer
+              item: ja:word:メーカー:メーカー
+            - term: インテリ
+              match: intellectual
+              item: ja:word:インテリ:インテリ
+  - key: ja-en:n1:making-things:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:仕様:しよう
+      - ja:word:仕組み:しくみ
+      - ja:word:仕掛け:しかけ
+      - ja:word:仕掛ける:しかける
+      - ja:word:仕上がり:しあがり
+      - ja:word:仕上げ:しあげ
+      - ja:word:仕上げる:しあげる
+      - ja:word:作り:つくり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 創立
+              match: founding
+              item: ja:word:創立:そうりつ
+            - term: 設立
+              match: establishment
+              item: ja:word:設立:せつりつ
+            - term: 控室
+              match: waiting room
+              item: ja:word:控室:ひかえしつ
+            - term: 給仕
+              match: waiting on tables
+              item: ja:word:給仕:きゅうじ
+            - term: 株式
+              match: shares, stock
+              item: ja:word:株式:かぶしき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: エンジニア
+              match: engineer
+              item: ja:word:エンジニア:エンジニア
+            - term: ベスト
+              match: best
+              item: ja:word:ベスト:ベスト
+            - term: セクション
+              match: section
+              item: ja:word:セクション:セクション
+            - term: 負債
+              match: debt, liabilities
+              item: ja:word:負債:ふさい
+            - term: 部門
+              match: department, field
+              item: ja:word:部門:ぶもん
+  - key: ja-en:n1:making-things:kanji-1
+    type: kanji
+    title: Kanji 鋼 製 素 密 泰 盾
+    status: published
+    items:
+      - ja:kanji:鋼
+      - ja:kanji:製
+      - ja:kanji:素
+      - ja:kanji:密
+      - ja:kanji:泰
+      - ja:kanji:盾
+  - key: ja-en:n1:making-things:hiite-wa
+    type: grammar
+    title: 'It goes further: ひいては'
+    status: published
+    items:
+      - ja:grammar:hiite-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is good for the company, and in turn for society.”?
+          options:
+            - text: それは会社のため、ひいては社会のためになる。
+            - text: それは会社のため、さもないと社会のためになる。
+            - text: それは会社のため、ところが社会のためになる。
+            - text: それは会社のため、すなわち社会のためになる。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 世界のため、ひいては自分の猫のために働く。
+            - text: 自分のため、ひいてはりんごのために働く。
+            - text: 自分のため、ひいては家族のために働く。
+            - text: 自分のため、ひいては昨日のために働く。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where does ひいては stand?
+          options:
+            - text: at the very end
+            - text: before a verb stem
+            - text: between the two parts
+            - text: after a number
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「森を守ることは、ひいては海を守ることになる。」mean?
+          options:
+            - text: To protect the forest is in turn to protect the sea.
+            - text: To protect the forest, one must leave the sea.
+            - text: The sea is more important than the forest.
+            - text: The forest is protected by the sea.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一人の間違いが、ひいては会社全体の問題になる。」mean?
+          options:
+            - text: The whole company makes one mistake.
+            - text: One person solved the company's problem.
+            - text: The mistake of the company is one person's problem.
+            - text: One person's mistake becomes in turn a problem for the whole company.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「健康は自分のため、ひいては家族のためだ。」mean?
+          options:
+            - text: Being healthy is good for the family, not for you.
+            - text: Being healthy is good for yourself, and in turn for your family.
+            - text: Your family makes you healthy.
+            - text: Your family is healthier than you.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: In which direction does it go?
+          options:
+            - text: from large to small
+            - text: from late to early
+            - text: from good to bad
+            - text: from small to large
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: rude
+            - text: like a child
+            - text: formal
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one could follow「町のため、ひいては…」?
+          options:
+            - text: りんごのため
+            - text: 国のため
+            - text: 昨日のため
+            - text: 猫のため
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You explain why reading is good for children and for the country's future. What do you say?
+          options:
+            - text: 子供のため、さぞ国のためになります。
+            - text: 子供のため、いざ国のためになります。
+            - text: 子供のため、せめて国のためになります。
+            - text: 子供のため、ひいては国のためになります。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It helps the town, and in turn the whole country.
+          before: それは町のため、
+          after: 国全体のためになる。
+          accept:
+            - text: ひいては
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Studying is for yourself, and in turn for the world. (use 世界)
+          before: 勉強は自分のため、ひいては
+          after: のためだ。
+          accept:
+            - text: 世界
+            - text: せかい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It troubles the family, and in turn the whole village.
+          before: 家族、
+          after: 村全体を困らせる。
+          accept:
+            - text: ひいては
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: A small lie leads in turn to a big problem. (use 問題)
+          before: 小さい嘘が、ひいては大きな
+          after: になる。
+          accept:
+            - text: 問題
+            - text: もんだい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: To save electricity is in turn to protect nature. (use 自然)
+          before: 電気を節約することは、ひいては
+          after: を守ることになる。
+          accept:
+            - text: 自然
+            - text: しぜん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It harms the company, and in turn the customers. (use 客)
+          before: それは会社、ひいては
+          after: に害を与える。
+          accept:
+            - text: 客
+            - text: きゃく
+            - text: お客さん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Peace in the home leads in turn to peace in the world.
+          before: 家庭の平和が、
+          after: 世界の平和になる。
+          accept:
+            - text: ひいては
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is for the children, and in turn for the future. (use 未来)
+          before: 子供のため、ひいては
+          after: のためだ。
+          accept:
+            - text: 未来
+            - text: みらい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is good for me, and in turn for everyone.
+          answer:
+            text: 自分のためひいてはみんなのためになる。
+            tiles:
+              - surface: 自分
+                base: 自分
+                reading: じぶん
+                item: ja:word:自分:じぶん
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: ひいては
+                base: ひいては
+                reading: ひいては
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It becomes a problem of the town, and in turn of the country.
+          answer:
+            text: 町ひいては国の問題になる。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: ひいては
+                base: ひいては
+                reading: ひいては
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: の
+                base: の
+                reading: の
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: To protect trees is in turn to protect people.
+          answer:
+            text: 木を守ることはひいては人を守ることだ。
+            tiles:
+              - surface: 木
+                base: 木
+                reading: き
+                item: ja:word:木:き
+              - surface: を
+                base: を
+                reading: を
+              - surface: 守る
+                base: 守る
+                reading: まもる
+                item: ja:word:守る:まもる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ひいては
+                base: ひいては
+                reading: ひいては
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 守る
+                base: 守る
+                reading: まもる
+                item: ja:word:守る:まもる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is for the school, and in turn for the town.
+          answer:
+            text: 学校のためひいては町のためだ。
+            tiles:
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: ひいては
+                base: ひいては
+                reading: ひいては
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It helps Asia, and in turn the world.
+          answer:
+            text: アジアひいては世界のためになる。
+            tiles:
+              - surface: アジア
+                base: アジア
+                reading: あじあ
+              - surface: ひいては
+                base: ひいては
+                reading: ひいては
+              - surface: 世界
+                base: 世界
+                reading: せかい
+                item: ja:word:世界:せかい
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:making-things:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:揃い:そろい
+      - ja:word:開発:かいはつ
+      - ja:word:改良:かいりょう
+      - ja:word:精密:せいみつ
+      - ja:word:国産:こくさん
+      - ja:word:粉末:ふんまつ
+      - ja:word:本格:ほんかく
+      - ja:word:分業:ぶんぎょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合併
+              match: merger
+              item: ja:word:合併:がっぺい
+            - term: 提携
+              match: cooperation, tie-up
+              item: ja:word:提携:ていけい
+            - term: 兼業
+              match: side business
+              item: ja:word:兼業:けんぎょう
+            - term: 倒産
+              match: bankruptcy
+              item: ja:word:倒産:とうさん
+            - term: 運営
+              match: management, running
+              item: ja:word:運営:うんえい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 本体
+              match: main body
+              item: ja:word:本体:ほんたい
+            - term: 興業
+              match: promoting industry
+              item: ja:word:興業:こうぎょう
+            - term: 履歴
+              match: personal history
+              item: ja:word:履歴:りれき
+            - term: 経歴
+              match: career history
+              item: ja:word:経歴:けいれき
+            - term: 採用
+              match: hiring, adoption
+              item: ja:word:採用:さいよう
+  - key: ja-en:n1:making-things:kanji-2
+    type: kanji
+    title: Kanji 磁 硫 遼 只 侑
+    status: published
+    items:
+      - ja:kanji:磁
+      - ja:kanji:硫
+      - ja:kanji:遼
+      - ja:kanji:只
+      - ja:kanji:侑
+  - key: ja-en:n1:making-things:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:making-things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 取り引き
+              match: deal, transaction
+              item: ja:word:取り引き:とりひき
+            - term: 交渉
+              match: negotiation
+              item: ja:word:交渉:こうしょう
+            - term: 交易
+              match: trade, commerce
+              item: ja:word:交易:こうえき
+            - term: 契機
+              match: turning point, trigger
+              item: ja:word:契機:けいき
+            - term: 打ち合わせる
+              match: to arrange beforehand
+              item: ja:word:打ち合わせる:うちあわせる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「国産の車」mean?
+          options:
+            - text: a car from abroad
+            - text: an old car
+            - text: a car made in this country
+            - text: a car of the government
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「時計の仕組み」mean?
+          options:
+            - text: the price of a clock
+            - text: the owner of a clock
+            - text: the color of a clock
+            - text: how a clock works
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 根回し
+              match: groundwork (behind the scenes)
+              item: ja:word:根回し:ねまわし
+            - term: 見積り
+              match: estimate
+              item: ja:word:見積り:みつもり
+            - term: 合意
+              match: agreement
+              item: ja:word:合意:ごうい
+            - term: 妥協
+              match: compromise
+              item: ja:word:妥協:だきょう
+            - term: 妥結
+              match: settlement
+              item: ja:word:妥結:だけつ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「牛乳を加工する」mean?
+          options:
+            - text: to drink milk
+            - text: to spill milk
+            - text: to process milk
+            - text: to sell milk
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I finished the work in one night. (use 仕上げる)
+          before: 一晩で仕事を
+          after: 。
+          accept:
+            - text: 仕上げた
+            - text: しあげた
+            - text: 仕上げました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 調印
+              match: signing (a treaty)
+              item: ja:word:調印:ちょういん
+            - term: 協定
+              match: pact
+              item: ja:word:協定:きょうてい
+            - term: 条約
+              match: treaty
+              item: ja:word:条約:じょうやく
+            - term: 譲歩
+              match: concession
+              item: ja:word:譲歩:じょうほ
+            - term: 申し入れる
+              match: to propose formally
+              item: ja:word:申し入れる:もうしいれる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is good for the company, and in turn for society.
+          before: 会社のため、
+          after: 社会のためになる。
+          accept:
+            - text: ひいては
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They developed a new medicine. (use 開発)
+          before: 新しい薬を
+          after: した。
+          accept:
+            - text: 開発
+            - text: かいはつ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 申し込み
+              match: application
+              item: ja:word:申し込み:もうしこみ
+            - term: 申し出
+              match: offer
+              item: ja:word:申し出:もうしで
+            - term: 申し出る
+              match: to come forward with
+              item: ja:word:申し出る:もうしでる
+            - term: 引き取る
+              match: to take over, to take back
+              item: ja:word:引き取る:ひきとる
+            - term: 取り次ぐ
+              match: to pass on (a message)
+              item: ja:word:取り次ぐ:とりつぐ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The medicine is a powder. (use 粉末)
+          before: この薬は
+          after: だ。
+          accept:
+            - text: 粉末
+            - text: ふんまつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This machine is very precise.
+          answer:
+            text: この機械はとても精密だ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 精密
+                base: 精密
+                reading: せいみつ
+                item: ja:word:精密:せいみつ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 了承
+              match: approval
+              item: ja:word:了承:りょうしょう
+            - term: 了解
+              match: understanding, "roger"
+              item: ja:word:了解:りょうかい
+            - term: オーケー
+              match: OK
+              item: ja:word:オーケー:オーケー
+            - term: イエス
+              match: yes
+              item: ja:word:イエス:イエス
+            - term: 折衷
+              match: blending, compromise
+              item: ja:word:折衷:せっちゅう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They set a trap for the animal.
+          answer:
+            text: 動物にわなを仕掛けた。
+            tiles:
+              - surface: 動物
+                base: 動物
+                reading: どうぶつ
+                item: ja:word:動物:どうぶつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: わな
+                base: わな
+                reading: わな
+              - surface: を
+                base: を
+                reading: を
+              - surface: 仕掛けた
+                base: 仕掛ける
+                reading: しかけた
+                item: ja:word:仕掛ける:しかける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “improvement”, as of a product?
+          answerLanguage: target
+          accept:
+            - text: 改良
+            - text: かいりょう

@@ -1,0 +1,822 @@
+# N1 unit 50 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:on-the-farm
+section: ja-en:n1-3
+title: On the farm
+status: published
+lessons:
+  - key: ja-en:n1:on-the-farm:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:農耕:のうこう
+      - ja:word:農場:のうじょう
+      - ja:word:農地:のうち
+      - ja:word:水田:すいでん
+      - ja:word:耕作:こうさく
+      - ja:word:栽培:さいばい
+      - ja:word:苗:なえ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 好況
+              match: economic boom
+              item: ja:word:好況:こうきょう
+            - term: 不況
+              match: recession
+              item: ja:word:不況:ふきょう
+            - term: 不景気
+              match: hard times
+              item: ja:word:不景気:ふけいき
+            - term: インフレ
+              match: inflation
+              item: ja:word:インフレ:インフレ
+            - term: 黒字
+              match: (being in the) black, surplus
+              item: ja:word:黒字:くろじ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 財
+              match: wealth
+              item: ja:word:財:ざい
+            - term: 財源
+              match: source of revenue
+              item: ja:word:財源:ざいげん
+            - term: 財政
+              match: public finance
+              item: ja:word:財政:ざいせい
+            - term: 蓄積
+              match: accumulation
+              item: ja:word:蓄積:ちくせき
+            - term: 上昇
+              match: rise
+              item: ja:word:上昇:じょうしょう
+  - key: ja-en:n1:on-the-farm:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:豊作:ほうさく
+      - ja:word:凶作:きょうさく
+      - ja:word:肥料:ひりょう
+      - ja:word:畜産:ちくさん
+      - ja:word:家畜:かちく
+      - ja:word:飼育:しいく
+      - ja:word:開拓:かいたく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 赤字
+              match: deficit
+              item: ja:word:赤字:あかじ
+            - term: 相場
+              match: market price
+              item: ja:word:相場:そうば
+            - term: 流通
+              match: distribution, circulation
+              item: ja:word:流通:りゅうつう
+            - term: 独占
+              match: monopoly
+              item: ja:word:独占:どくせん
+            - term: 投資
+              match: investment
+              item: ja:word:投資:とうし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下火
+              match: dying down
+              item: ja:word:下火:したび
+            - term: 事業
+              match: enterprise, project
+              item: ja:word:事業:じぎょう
+            - term: 実業家
+              match: businessman
+              item: ja:word:実業家:じつぎょうか
+            - term: 企画
+              match: planning
+              item: ja:word:企画:きかく
+            - term: 業者
+              match: trader, contractor
+              item: ja:word:業者:ぎょうしゃ
+  - key: ja-en:n1:on-the-farm:kanji-1
+    type: kanji
+    title: Kanji 殖 培 肥 栽 拓 穂
+    status: published
+    items:
+      - ja:kanji:殖
+      - ja:kanji:培
+      - ja:kanji:肥
+      - ja:kanji:栽
+      - ja:kanji:拓
+      - ja:kanji:穂
+  - key: ja-en:n1:on-the-farm:to-mo-naru-to
+    type: grammar
+    title: 'At that level: ともなると'
+    status: published
+    items:
+      - ja:grammar:to-mo-naru-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When it gets to December, the town is lively.”?
+          options:
+            - text: 十二月ともなると、町はにぎやかだ。
+            - text: 十二月をなると、町はにぎやかだ。
+            - text: 十二月がなると、町はにぎやかだ。
+            - text: 十二月でなると、町はにぎやかだ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When one is a company president, one has no free time.”?
+          options:
+            - text: 社長たりともなく、自由な時間はない。
+            - text: 社長ともなれば、自由な時間はない。
+            - text: 社長とあいまって、自由な時間はない。
+            - text: 社長とばかりに、自由な時間はない。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 大学生ともなると、自分で何でも決める。
+            - text: 大学生ともなると、昨日来た。
+            - text: 大学生ともなると、来てください。
+            - text: 大学生ともなると、雨が降る。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「六十歳ともなると、体が弱くなる。」mean?
+          options:
+            - text: When one gets to be sixty, the body grows weak.
+            - text: At sixty one is still a child.
+            - text: Sixty people grew weak.
+            - text: One must live for sixty years.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「日曜日ともなると、公園は人でいっぱいだ。」mean?
+          options:
+            - text: The park is empty on Sunday.
+            - text: The park is open only on Sunday.
+            - text: When it comes to Sunday, the park is full of people.
+            - text: People do not like the park on Sunday.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「プロともなれば、やはり違う。」mean?
+          options:
+            - text: A professional is just the same as others.
+            - text: When someone is a professional, it does make a difference.
+            - text: I want to become a professional.
+            - text: They are not a professional yet.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it say about the level?
+          options:
+            - text: Nothing changes there.
+            - text: Nobody gets there.
+            - text: It is a low level.
+            - text: Things are naturally different there.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is neutral?
+          options:
+            - text: ともなると
+            - text: ともなれば
+            - text: たりとも
+            - text: になると
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes before it?
+          options:
+            - text: a verb in the て-form
+            - text: an adverb
+            - text: a question word
+            - text: an age, a position or a time
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend's son is now fifteen and never talks to his parents. What do you say?
+          options:
+            - text: 十五歳をおいて、親とは話しませんね。
+            - text: 十五歳を皮切りに、親とは話しませんね。
+            - text: 十五歳をもって、親とは話しませんね。
+            - text: 十五歳ともなると、親とは話しませんね。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When it gets to summer, the beach is crowded. (use 夏)
+          before: ''
+          after: ともなると、海は込む。
+          accept:
+            - text: 夏
+            - text: なつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When one is a mother, one gets up early. (use 母親)
+          before: ''
+          after: ともなると、朝早く起きる。
+          accept:
+            - text: 母親
+            - text: ははおや
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When one is a famous singer, one cannot walk around town.
+          before: 有名な歌手
+          after: 、町を歩けない。
+          accept:
+            - text: ともなると
+            - text: ともなれば
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When it gets to be midnight, there are no trains. (use 夜中)
+          before: ''
+          after: ともなると、電車はない。
+          accept:
+            - text: 夜中
+            - text: よなか
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When a child gets to be ten, they can cook. (use 十歳)
+          before: ''
+          after: ともなると、料理もできる。
+          accept:
+            - text: 十歳
+            - text: じゅっさい
+            - text: じっさい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When it is a final, everyone is nervous. (use 決勝)
+          before: ''
+          after: ともなれば、誰でも緊張する。
+          accept:
+            - text: 決勝
+            - text: けっしょう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When one is a doctor, one works at night too.
+          before: 医者とも
+          after: 、夜も働く。
+          accept:
+            - text: なると
+            - text: なれば
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: When it gets to winter, this village is covered in snow.
+          before: 冬
+          after: なると、この村は雪でいっぱいだ。
+          accept:
+            - text: とも
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When one is a parent, one worries every day.
+          answer:
+            text: 親ともなると毎日心配する。
+            tiles:
+              - surface: 親
+                base: 親
+                reading: おや
+                item: ja:word:親:おや
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 心配する
+                base: 心配する
+                reading: しんぱいする
+                item: ja:word:心配:しんぱい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When it gets to spring, many flowers bloom.
+          answer:
+            text: 春ともなると花がたくさん咲く。
+            tiles:
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: が
+                base: が
+                reading: が
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: 咲く
+                base: 咲く
+                reading: さく
+                item: ja:word:咲く:さく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When it is a big company, the salary is good.
+          answer:
+            text: 大きい会社ともなると給料もいい。
+            tiles:
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 給料
+                base: 給料
+                reading: きゅうりょう
+                item: ja:word:給料:きゅうりょう
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When one gets to be eighty, walking is hard.
+          answer:
+            text: 八十歳ともなると歩くのもたいへんだ。
+            tiles:
+              - surface: 八十歳
+                base: 八十歳
+                reading: はちじゅうさい
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 歩く
+                base: 歩く
+                reading: あるく
+                item: ja:word:歩く:あるく
+              - surface: の
+                base: の
+                reading: の
+              - surface: も
+                base: も
+                reading: も
+              - surface: たいへん
+                base: たいへん
+                reading: たいへん
+                item: ja:word:たいへん:たいへん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: When it gets to New Year, everyone goes home.
+          answer:
+            text: お正月ともなるとみんな家に帰る。
+            tiles:
+              - surface: お正月
+                base: お正月
+                reading: おしょうがつ
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: みんな家
+                base: みんな家
+                reading: みんなか
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰る
+                base: 帰る
+                reading: かえる
+                item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:on-the-farm:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:穂:ほ
+      - ja:word:田園:でんえん
+      - ja:word:野生:やせい
+      - ja:word:生やす:はやす
+      - ja:word:花壇:かだん
+      - ja:word:生育:せいいく
+      - ja:word:繁殖:はんしょく
+      - ja:word:ブーム:ブーム
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 外貨
+              match: foreign currency
+              item: ja:word:外貨:がいか
+            - term: 関税
+              match: customs duty
+              item: ja:word:関税:かんぜい
+            - term: 貨幣
+              match: money, currency
+              item: ja:word:貨幣:かへい
+            - term: 資金
+              match: funds
+              item: ja:word:資金:しきん
+            - term: 資産
+              match: assets
+              item: ja:word:資産:しさん
+  - key: ja-en:n1:on-the-farm:kanji-2
+    type: kanji
+    title: Kanji 凶 苗 飼 肢 謁
+    status: published
+    items:
+      - ja:kanji:凶
+      - ja:kanji:苗
+      - ja:kanji:飼
+      - ja:kanji:肢
+      - ja:kanji:謁
+  - key: ja-en:n1:on-the-farm:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:on-the-farm:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 製法
+              match: way of making
+              item: ja:word:製法:せいほう
+            - term: 加工
+              match: processing
+              item: ja:word:加工:かこう
+            - term: 製鉄
+              match: iron making
+              item: ja:word:製鉄:せいてつ
+            - term: 鉄鋼
+              match: steel
+              item: ja:word:鉄鋼:てっこう
+            - term: 規格
+              match: standard
+              item: ja:word:規格:きかく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「豊作」mean?
+          options:
+            - text: a bad harvest
+            - text: a farm
+            - text: a new plant
+            - text: a good harvest
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does a farmer give to plants to make them grow?
+          options:
+            - text: 肥料
+            - text: 家畜
+            - text: 花壇
+            - text: 獲物
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合成
+              match: synthesis
+              item: ja:word:合成:ごうせい
+            - term: 原形
+              match: original form
+              item: ja:word:原形:げんけい
+            - term: 素材
+              match: raw material
+              item: ja:word:素材:そざい
+            - term: 仕様
+              match: specification, way
+              item: ja:word:仕様:しよう
+            - term: 仕組み
+              match: mechanism, how it works
+              item: ja:word:仕組み:しくみ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ひげを生やす」mean?
+          options:
+            - text: to shave
+            - text: to grow a beard
+            - text: to have no beard
+            - text: to wash one's face
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Rice grows in a rice paddy. (use 水田)
+          before: お米は
+          after: で育つ。
+          accept:
+            - text: 水田
+            - text: すいでん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 仕掛け
+              match: device, trick
+              item: ja:word:仕掛け:しかけ
+            - term: 仕掛ける
+              match: to set up, to start
+              item: ja:word:仕掛ける:しかける
+            - term: 仕上がり
+              match: finish, result
+              item: ja:word:仕上がり:しあがり
+            - term: 仕上げ
+              match: finishing touches
+              item: ja:word:仕上げ:しあげ
+            - term: 仕上げる
+              match: to finish off
+              item: ja:word:仕上げる:しあげる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When it gets to December, the town is lively.
+          before: 十二月
+          after: 、町はにぎやかだ。
+          accept:
+            - text: ともなると
+            - text: ともなれば
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They grow tomatoes. (use 栽培)
+          before: 彼はトマトを
+          after: している。
+          accept:
+            - text: 栽培
+            - text: さいばい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 作り
+              match: build, structure
+              item: ja:word:作り:つくり
+            - term: 揃い
+              match: set, suit
+              item: ja:word:揃い:そろい
+            - term: 開発
+              match: development
+              item: ja:word:開発:かいはつ
+            - term: 改良
+              match: improvement
+              item: ja:word:改良:かいりょう
+            - term: 精密
+              match: precise
+              item: ja:word:精密:せいみつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There are wild horses on this mountain. (use 野生)
+          before: この山には
+          after: の馬がいる。
+          accept:
+            - text: 野生
+            - text: やせい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I planted flowers in the flower bed.
+          answer:
+            text: 花壇に花を植えた。
+            tiles:
+              - surface: 花壇
+                base: 花壇
+                reading: かだん
+                item: ja:word:花壇:かだん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: を
+                base: を
+                reading: を
+              - surface: 植えた
+                base: 植える
+                reading: うえた
+                item: ja:word:植える:うえる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国産
+              match: made in one's country
+              item: ja:word:国産:こくさん
+            - term: 粉末
+              match: powder
+              item: ja:word:粉末:ふんまつ
+            - term: 本格
+              match: the real thing, full-scale
+              item: ja:word:本格:ほんかく
+            - term: 分業
+              match: division of labor
+              item: ja:word:分業:ぶんぎょう
+            - term: 取り引き
+              match: deal, transaction
+              item: ja:word:取り引き:とりひき
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tennis is having a boom now.
+          answer:
+            text: 今テニスがブームだ。
+            tiles:
+              - surface: 今テニス
+                base: 今テニス
+                reading: こんてにす
+              - surface: が
+                base: が
+                reading: が
+              - surface: ブーム
+                base: ブーム
+                reading: ぶーむ
+                item: ja:word:ブーム:ブーム
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “farm”?
+          answerLanguage: target
+          accept:
+            - text: 農場
+            - text: のうじょう

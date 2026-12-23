@@ -1,0 +1,783 @@
+# N1 unit 47 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:shopping-around
+section: ja-en:n1-3
+title: Shopping around
+status: published
+lessons:
+  - key: ja-en:n1:shopping-around:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:小売:こうり
+      - ja:word:問屋:とんや
+      - ja:word:仕入れる:しいれる
+      - ja:word:在庫:ざいこ
+      - ja:word:品質:ひんしつ
+      - ja:word:品種:ひんしゅ
+      - ja:word:良質:りょうしつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勤務
+              match: duty, working (for)
+              item: ja:word:勤務:きんむ
+            - term: 職務
+              match: one's duties
+              item: ja:word:職務:しょくむ
+            - term: 業務
+              match: business operations
+              item: ja:word:業務:ぎょうむ
+            - term: 役職
+              match: managerial post
+              item: ja:word:役職:やくしょく
+            - term: 上司
+              match: boss, superior
+              item: ja:word:上司:じょうし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勤労
+              match: labor
+              item: ja:word:勤労:きんろう
+            - term: 日当
+              match: daily allowance
+              item: ja:word:日当:にっとう
+            - term: 秘書
+              match: secretary
+              item: ja:word:秘書:ひしょ
+            - term: 庶務
+              match: general affairs
+              item: ja:word:庶務:しょむ
+            - term: 本館
+              match: main building
+              item: ja:word:本館:ほんかん
+  - key: ja-en:n1:shopping-around:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:繁盛:はんじょう
+      - ja:word:本屋:ほんや
+      - ja:word:購入:こうにゅう
+      - ja:word:購読:こうどく
+      - ja:word:購買:こうばい
+      - ja:word:セール:セール
+      - ja:word:値引き:ねびき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 部下
+              match: subordinate
+              item: ja:word:部下:ぶか
+            - term: 新人
+              match: newcomer
+              item: ja:word:新人:しんじん
+            - term: 幹部
+              match: executive, leader
+              item: ja:word:幹部:かんぶ
+            - term: 行員
+              match: bank clerk
+              item: ja:word:行員:こういん
+            - term: 警部
+              match: police inspector
+              item: ja:word:警部:けいぶ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 策
+              match: plan, measure
+              item: ja:word:策:さく
+            - term: 愚痴
+              match: grumbling
+              item: ja:word:愚痴:ぐち
+            - term: ぼやく
+              match: to grumble
+              item: ja:word:ぼやく:ぼやく
+            - term: 雑談
+              match: small talk
+              item: ja:word:雑談:ざつだん
+            - term: 対談
+              match: talk between two people
+              item: ja:word:対談:たいだん
+  - key: ja-en:n1:shopping-around:kanji-1
+    type: kanji
+    title: Kanji 購 偽 繁 盛 唆 糖
+    status: published
+    items:
+      - ja:kanji:購
+      - ja:kanji:偽
+      - ja:kanji:繁
+      - ja:kanji:盛
+      - ja:kanji:唆
+      - ja:kanji:糖
+  - key: ja-en:n1:shopping-around:wo-fumaete
+    type: grammar
+    title: 'With the facts in mind: を踏まえて'
+    status: published
+    items:
+      - ja:grammar:wo-fumaete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We make a plan based on the results.”?
+          options:
+            - text: 結果が踏まえて、計画を立てる。
+            - text: 結果を踏まえて、計画を立てる。
+            - text: 結果に踏まえて、計画を立てる。
+            - text: 結果で踏まえて、計画を立てる。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will decide taking your opinions into account.”?
+          options:
+            - text: 皆さんの意見をおして決めます。
+            - text: 皆さんの意見を踏まえて決めます。
+            - text: 皆さんの意見を控えて決めます。
+            - text: 皆さんの意見をよそに決めます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 失敗を踏まえて、やり方を変えた。
+            - text: りんごを踏まえて、食べた。
+            - text: 友達を踏まえて、遊んだ。
+            - text: 椅子を踏まえて、座った。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「経験を踏まえた話」mean?
+          options:
+            - text: a talk without experience
+            - text: a talk based on experience
+            - text: a talk before the experience
+            - text: a talk about someone else
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「昨日の会議を踏まえて話します。」mean?
+          options:
+            - text: I will talk about something other than the meeting.
+            - text: I will speak with yesterday's meeting in mind.
+            - text: I will speak at the meeting.
+            - text: I did not go to the meeting.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「事実を踏まえていない意見」mean?
+          options:
+            - text: an opinion based on facts
+            - text: an opinion that ignores the facts
+            - text: an opinion about facts
+            - text: the only true opinion
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where is it common?
+          options:
+            - text: among children
+            - text: in love letters
+            - text: in meetings and reports
+            - text: in songs
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is it different from に基づいて?
+          options:
+            - text: It ignores it.
+            - text: It is casual.
+            - text: It only takes something into account.
+            - text: It is used only for laws.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes before a noun?
+          options:
+            - text: を踏まえて
+            - text: を踏まえた
+            - text: を踏まえ
+            - text: を踏まえに
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You plan a trip after last year's troubles. What do you say?
+          options:
+            - text: 去年のことを踏まえて、早く予約しよう。
+            - text: 去年のことをおいて、早く予約しよう。
+            - text: 去年のことをものともせず、早く予約しよう。
+            - text: 去年のことをもって、早く予約しよう。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They made a new plan based on the investigation. (use 調査)
+          before: ''
+          after: を踏まえて、新しい計画を作った。
+          accept:
+            - text: 調査
+            - text: ちょうさ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please think with the present situation in mind. (use 状況)
+          before: 今の
+          after: を踏まえて考えてください。
+          accept:
+            - text: 状況
+            - text: じょうきょう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We must learn, bearing history in mind.
+          before: 歴史を
+          after: 学ばなければならない。
+          accept:
+            - text: 踏まえて
+            - text: ふまえて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They changed the rules based on people's opinions. (use 意見)
+          before: みんなの
+          after: を踏まえて、規則を変えた。
+          accept:
+            - text: 意見
+            - text: いけん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Let's think of a plan that takes reality into account.
+          before: 現実を
+          after: 計画を考えよう。
+          accept:
+            - text: 踏まえた
+            - text: ふまえた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They wrote it based on their own experience. (use 経験)
+          before: 自分の
+          after: を踏まえて書いた。
+          accept:
+            - text: 経験
+            - text: けいけん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The price was decided taking the costs into account.
+          before: 費用
+          after: 踏まえて、ねだんを決めた。
+          accept:
+            - text: を
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We practice with the last game in mind. (use 試合)
+          before: 前の
+          after: を踏まえて練習する。
+          accept:
+            - text: 試合
+            - text: しあい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I answer with the facts in mind.
+          answer:
+            text: 事実を踏まえて答える。
+            tiles:
+              - surface: 事実
+                base: 事実
+                reading: じじつ
+                item: ja:word:事実:じじつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 踏まえて
+                base: 踏まえる
+                reading: ふまえて
+              - surface: 答える
+                base: 答える
+                reading: こたえる
+                item: ja:word:答える:こたえる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They bought it taking the price into account.
+          answer:
+            text: ねだんを踏まえて買った。
+            tiles:
+              - surface: ね
+                base: ね
+                reading: ね
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 踏まえて
+                base: 踏まえる
+                reading: ふまえて
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please speak with this point in mind.
+          answer:
+            text: この点を踏まえて話してください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 点
+                base: 点
+                reading: てん
+                item: ja:word:点:てん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 踏まえて
+                base: 踏まえる
+                reading: ふまえて
+              - surface: 話して
+                base: 話す
+                reading: はなして
+                item: ja:word:話す:はなす
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's decide based on the results.
+          answer:
+            text: 結果を踏まえて決めましょう。
+            tiles:
+              - surface: 結果
+                base: 結果
+                reading: けっか
+                item: ja:word:結果:けっか
+              - surface: を
+                base: を
+                reading: を
+              - surface: 踏まえて
+                base: 踏まえる
+                reading: ふまえて
+              - surface: 決めましょう
+                base: 決める
+                reading: きめましょう
+                item: ja:word:決める:きめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is advice based on experience.
+          answer:
+            text: 経験を踏まえたアドバイスだ。
+            tiles:
+              - surface: 経験
+                base: 経験
+                reading: けいけん
+                item: ja:word:経験:けいけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 踏まえた
+                base: 踏まえる
+                reading: ふまえた
+              - surface: アドバイス
+                base: アドバイス
+                reading: あどばいす
+                item: ja:word:アドバイス:アドバイス
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:shopping-around:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:引き下げる:ひきさげる
+      - ja:word:値打ち:ねうち
+      - ja:word:安っぽい:やすっぽい
+      - ja:word:下取り:したどり
+      - ja:word:取り寄せる:とりよせる
+      - ja:word:売り出し:うりだし
+      - ja:word:売り出す:うりだす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主任
+              match: person in charge, chief
+              item: ja:word:主任:しゅにん
+            - term: 次いで
+              match: next, subsequently
+              item: ja:word:次いで:ついで
+            - term: 昇進
+              match: promotion
+              item: ja:word:昇進:しょうしん
+            - term: 異動
+              match: personnel change
+              item: ja:word:異動:いどう
+            - term: 転任
+              match: change of post
+              item: ja:word:転任:てんにん
+  - key: ja-en:n1:shopping-around:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:前売り:まえうり
+      - ja:word:付き:つき
+      - ja:word:雑貨:ざっか
+      - ja:word:偽物:にせもの
+      - ja:word:ダース:ダース
+      - ja:word:流し:ながし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 転勤
+              match: job transfer
+              item: ja:word:転勤:てんきん
+            - term: 赴任
+              match: moving to a new post
+              item: ja:word:赴任:ふにん
+            - term: 派遣
+              match: dispatch
+              item: ja:word:派遣:はけん
+            - term: 就業
+              match: starting work
+              item: ja:word:就業:しゅうぎょう
+            - term: 従業員
+              match: employee
+              item: ja:word:従業員:じゅうぎょういん
+  - key: ja-en:n1:shopping-around:kanji-2
+    type: kanji
+    title: Kanji 猪 酵 搾 暉 虞
+    status: published
+    items:
+      - ja:kanji:猪
+      - ja:kanji:酵
+      - ja:kanji:搾
+      - ja:kanji:暉
+      - ja:kanji:虞
+  - key: ja-en:n1:shopping-around:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:shopping-around:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 収支
+              match: income and expenses
+              item: ja:word:収支:しゅうし
+            - term: 収益
+              match: earnings
+              item: ja:word:収益:しゅうえき
+            - term: 利潤
+              match: profit
+              item: ja:word:利潤:りじゅん
+            - term: 利子
+              match: interest (on money)
+              item: ja:word:利子:りし
+            - term: 利息
+              match: interest (bank)
+              item: ja:word:利息:りそく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「店が繁盛する」mean?
+          options:
+            - text: The shop closes.
+            - text: The shop is robbed.
+            - text: The shop does very well.
+            - text: The shop moves.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「在庫がない」mean?
+          options:
+            - text: It is cheap.
+            - text: There is no shop.
+            - text: There is no key.
+            - text: It is out of stock.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 所得
+              match: income
+              item: ja:word:所得:しょとく
+            - term: 賃金
+              match: wages
+              item: ja:word:賃金:ちんぎん
+            - term: 大金
+              match: large sum of money
+              item: ja:word:大金:たいきん
+            - term: まかなう
+              match: to cover (costs)
+              item: ja:word:まかなう:まかなう
+            - term: 出費
+              match: expense
+              item: ja:word:出費:しゅっぴ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This picture is a fake. (use 偽物)
+          before: この絵は
+          after: だ。
+          accept:
+            - text: 偽物
+            - text: にせもの
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I ordered the book from abroad. (use 取り寄せる)
+          before: 外国から本を
+          after: 。
+          accept:
+            - text: 取り寄せた
+            - text: とりよせた
+            - text: 取り寄せました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 経費
+              match: running costs
+              item: ja:word:経費:けいひ
+            - term: 実費
+              match: actual cost
+              item: ja:word:実費:じっぴ
+            - term: 光熱費
+              match: heating and lighting costs
+              item: ja:word:光熱費:こうねつひ
+            - term: 月謝
+              match: monthly fee (for lessons)
+              item: ja:word:月謝:げっしゃ
+            - term: 月賦
+              match: monthly installments
+              item: ja:word:月賦:げっぷ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We make a plan based on the results.
+          before: 結果を
+          after: 、計画を立てる。
+          accept:
+            - text: 踏まえて
+            - text: ふまえて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They gave me a discount. (use 値引き)
+          before: 店の人が
+          after: してくれた。
+          accept:
+            - text: 値引き
+            - text: ねびき
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生計
+              match: livelihood
+              item: ja:word:生計:せいけい
+            - term: 家計
+              match: household budget
+              item: ja:word:家計:かけい
+            - term: 送金
+              match: sending money
+              item: ja:word:送金:そうきん
+            - term: 返済
+              match: repayment
+              item: ja:word:返済:へんさい
+            - term: 滞納
+              match: falling behind in payment
+              item: ja:word:滞納:たいのう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The quality of this cloth is good.
+          answer:
+            text: この布は品質がいい。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 布
+                base: 布
+                reading: ぬの
+                item: ja:word:布:ぬの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 品質
+                base: 品質
+                reading: ひんしつ
+                item: ja:word:品質:ひんしつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貯蓄
+              match: savings
+              item: ja:word:貯蓄:ちょちく
+            - term: 預金
+              match: bank deposit
+              item: ja:word:預金:よきん
+            - term: 残高
+              match: balance (of an account)
+              item: ja:word:残高:ざんだか
+            - term: 残金
+              match: remaining money
+              item: ja:word:残金:ざんきん
+            - term: 差額
+              match: difference (in price)
+              item: ja:word:差額:さがく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I bought it at the sale.
+          answer:
+            text: セールで買った。
+            tiles:
+              - surface: セール
+                base: セール
+                reading: せーる
+                item: ja:word:セール:セール
+              - surface: で
+                base: で
+                reading: で
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 差し引く
+              match: to deduct
+              item: ja:word:差し引く:さしひく
+            - term: 控除
+              match: (tax) deduction
+              item: ja:word:控除:こうじょ
+            - term: 好況
+              match: economic boom
+              item: ja:word:好況:こうきょう
+            - term: 不況
+              match: recession
+              item: ja:word:不況:ふきょう
+            - term: 不景気
+              match: hard times
+              item: ja:word:不景気:ふけいき
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “bookstore”?
+          answerLanguage: target
+          accept:
+            - text: 本屋
+            - text: ほんや
