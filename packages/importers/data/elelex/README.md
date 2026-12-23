@@ -15,9 +15,9 @@ importer reads only the files here and makes no network request (FR-233).
 | File           | Words |
 | -------------- | ----- |
 | `A1-words.tsv` | 1287  |
-| `A2-words.tsv` | 1641  |
-| `B1-words.tsv` | 1364  |
-| `B2-words.tsv` | 906   |
+| `A2-words.tsv` | 1643  |
+| `B1-words.tsv` | 1363  |
+| `B2-words.tsv` | 905   |
 | `C1-words.tsv` | 763   |
 | `C2-words.tsv` | 1500  |
 
@@ -65,7 +65,7 @@ ELELex's _vídeo_, _fríjol_, _guión_ and _chófer_. _sin embargo_ (A2) stands 
 ## Moved by hand
 
 Everyday words that few of the texts happen to use, and words whose count is split by the tagger:
-_nos_ to A1, _tercero_ from C1 to A1, _cuarto_ from A2 to A1, _como_ from B1 to A1, _cómo_, _domingo_, _otoño_, _menor_, _doler_, _izquierda_, _derecha_, _quien_, _sueño_, _sed_, _cumpleaños_, _temprano_, _té_ and _jugo_ from A2 to A1, _celular_ from A2 to A1, _tuyo_ from A2 to A1, _suyo_ from A2 to A1, _papa_ from B1 to A1, _esto_ from A2 to A1, _incluir_ from A2 to A1, _destruir_ from A2 to A1, _lavar_ from A2 to A1 (#528), _nariz_ from B1 to A2, _cuchillo_ from B1 to A2, _cuchara_ from B2 to A2, _tenedor_ from B2 to A2, _servilleta_ from B2 to A2, _toalla_ from B1 to A2, _lápiz_ from B1 to A2, _calcetín_ from B1 to A2, _abrigo_ from B1 to A2, _zanahoria_ from B1 to A2, _lechuga_ from B1 to A2, _cerdo_ from B1 to A2, _pato_ from C1 to A2, _conejo_ from C1 to A2, _rodilla_ from B1 to A2, _plátano_ from B1 to A2, _cual_ from C2 to B1, _a través de_ from C1 to B1, _oveja_ from B2 to B1, _cocaína_ from A1 to B2.
+_nos_ to A1, _tercero_ from C1 to A1, _cuarto_ from A2 to A1, _como_ from B1 to A1, _cómo_, _domingo_, _otoño_, _menor_, _doler_, _izquierda_, _derecha_, _quien_, _sueño_, _sed_, _cumpleaños_, _temprano_, _té_ and _jugo_ from A2 to A1, _celular_ from A2 to A1, _tuyo_ from A2 to A1, _suyo_ from A2 to A1, _papa_ from B1 to A1, _esto_ from A2 to A1, _incluir_ from A2 to A1, _destruir_ from A2 to A1, _lavar_ from A2 to A1, _encima_ from B1 to A2, _debajo_ from B2 to A2 (#528), _nariz_ from B1 to A2, _cuchillo_ from B1 to A2, _cuchara_ from B2 to A2, _tenedor_ from B2 to A2, _servilleta_ from B2 to A2, _toalla_ from B1 to A2, _lápiz_ from B1 to A2, _calcetín_ from B1 to A2, _abrigo_ from B1 to A2, _zanahoria_ from B1 to A2, _lechuga_ from B1 to A2, _cerdo_ from B1 to A2, _pato_ from C1 to A2, _conejo_ from C1 to A2, _rodilla_ from B1 to A2, _plátano_ from B1 to A2, _cual_ from C2 to B1, _a través de_ from C1 to B1, _oveja_ from B2 to B1, _cocaína_ from A1 to B2.
 
 ## Common words that are still missing
 

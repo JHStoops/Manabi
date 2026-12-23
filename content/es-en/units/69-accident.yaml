@@ -1,0 +1,1347 @@
+# A2 unit 69. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:accident
+section: es-en:a2-1
+title: An accident
+status: published
+lessons:
+  - key: es-en:a2:accident:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:accidente
+      - es:word:romper
+      - es:word:moto
+      - es:word:motor
+      - es:word:rueda
+      - es:word:polvo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alimentación
+              match: food
+              item: es:word:alimentación
+            - term: mate
+              match: mate
+              item: es:word:mate
+            - term: fruto
+              match: fruit
+              item: es:word:fruto
+            - term: paraíso
+              match: paradise
+              item: es:word:paraíso
+            - term: compra
+              match: purchase
+              item: es:word:compra
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aquello
+              match: that
+              item: es:word:aquello
+            - term: valer
+              match: to be worth
+              item: es:word:valer
+            - term: menudo
+              match: small
+              item: es:word:menudo
+            - term: bravo
+              match: angry
+              item: es:word:bravo
+            - term: alimentación
+              match: food
+              item: es:word:alimentación
+  - key: es-en:a2:accident:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:urgencia
+      - es:word:emergencia
+      - es:word:urgente
+      - es:word:enfermero
+      - es:word:enfermería
+      - es:word:pierna
+      - es:word:rodilla
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alimento
+              match: food
+              item: es:word:alimento
+            - term: nocturno
+              match: night
+              item: es:word:nocturno
+            - term: guía
+              match: guide
+              item: es:word:guía
+            - term: ambiente
+              match: atmosphere
+              item: es:word:ambiente
+            - term: donde
+              match: where
+              item: es:word:donde
+  - key: es-en:a2:accident:preterite-irregular-u
+    type: grammar
+    title: 'Tuve, estuve, pude: past verbs with u'
+    status: published
+    items:
+      - es:grammar:preterite-irregular-u
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I had an accident on Monday.”?
+          options:
+            - text: Tení un accidente el lunes.
+            - text: Tengo un accidente el lunes.
+            - text: Tuvo un accidente el lunes.
+            - text: Tuve un accidente el lunes.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We were at the hospital all night.”?
+          options:
+            - text: Estamos en el hospital toda la noche.
+            - text: Estuvieron en el hospital toda la noche.
+            - text: Fuimos en el hospital toda la noche.
+            - text: Estuvimos en el hospital toda la noche.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She could not walk.”?
+          options:
+            - text: No podió caminar.
+            - text: No pude caminar.
+            - text: No puede caminar.
+            - text: No pudo caminar.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Where did you put the keys? (to a friend)”?
+          options:
+            - text: ¿Dónde poniste las llaves?
+            - text: ¿Dónde pones las llaves?
+            - text: ¿Dónde puso las llaves?
+            - text: ¿Dónde pusiste las llaves?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ayer supe la verdad.” mean?
+          options:
+            - text: Yesterday I told the truth.
+            - text: Yesterday she found out the truth.
+            - text: Yesterday I did not want to know the truth.
+            - text: Yesterday I found out the truth.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El enfermero me puso una crema en la rodilla.” mean?
+          options:
+            - text: The nurse gave me a cream for my hand.
+            - text: The nurse put a cream on my knee.
+            - text: I put a cream on the nurse's knee.
+            - text: The nurse put a cream on his knee.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Tuvimos que esperar dos horas.” mean?
+          options:
+            - text: We have to wait for two hours.
+            - text: They had to wait for two hours.
+            - text: We could not wait for two hours.
+            - text: We had to wait for two hours.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mis padres ___ en Chile el verano pasado.” (estar) Which form is right?
+          options:
+            - text: estaron
+            - text: estuvo
+            - text: estuvieron
+            - text: están
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ana puso la mesa.” Which verb is “puso”?
+          options:
+            - text: poder
+            - text: poner
+            - text: perder
+            - text: probar
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say “I was able to”?
+          options:
+            - text: pude
+            - text: puse
+            - text: puede
+            - text: podí
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Luis had an accident with his motorcycle.
+          before: 'Luis '
+          after: ' un accidente con su moto.'
+          accept:
+            - text: tuvo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Yesterday I was at home all day.
+          before: 'Ayer '
+          after: ' en casa todo el día.'
+          accept:
+            - text: estuve
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I could not sleep last night.
+          before: 'Anoche no '
+          after: ' dormir.'
+          accept:
+            - text: pude
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They put the motorcycle in the yard.
+          before: ''
+          after: ' la moto en el patio.'
+          accept:
+            - text: Pusieron
+            - text: Ellos pusieron
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When did you find out? (to a friend, use saber)
+          before: '¿Cuándo lo '
+          after: '?'
+          accept:
+            - text: supiste
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We had to call the doctor.
+          before: ''
+          after: ' que llamar al médico.'
+          accept:
+            - text: Tuvimos
+            - text: Nosotros tuvimos
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: poder
+          accept:
+            - text: pude
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: tener
+          accept:
+            - text: tuvieron
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ella
+          word: estar
+          accept:
+            - text: estuvo
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: poner
+          accept:
+            - text: pusimos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The nurse was with me all morning. (a woman)
+          answer:
+            text: La enfermera estuvo conmigo toda la mañana.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: enfermera
+                base: enfermero
+                reading: enfermera
+                item: es:word:enfermero
+              - surface: estuvo
+                base: estar
+                reading: estuvo
+                item: es:word:estar
+              - surface: conmigo
+                base: conmigo
+                reading: conmigo
+                item: es:word:conmigo
+              - surface: toda
+                base: todo
+                reading: toda
+                item: es:word:todo
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: estuve
+              base: estar
+              reading: estuve
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 0
+              - 6
+              - 2
+              - 3
+              - 5
+              - 1
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+              - 3
+            - - 4
+              - 0
+              - 6
+              - 5
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I had to go to the hospital with my son.
+          answer:
+            text: Tuve que ir al hospital con mi hijo.
+            tiles:
+              - surface: tuve
+                base: tener
+                reading: tuve
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: ir
+                base: ir
+                reading: ir
+                item: es:word:ir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+          distractors:
+            - surface: tengo
+              base: tener
+              reading: tengo
+              item: es:word:tener
+            - surface: fui
+              base: ser
+              reading: fui
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We could not find the problem with the engine.
+          answer:
+            text: No pudimos encontrar el problema del motor.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: pudimos
+                base: poder
+                reading: pudimos
+                item: es:word:poder
+              - surface: encontrar
+                base: encontrar
+                reading: encontrar
+                item: es:word:encontrar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: problema
+                base: problema
+                reading: problema
+                item: es:word:problema
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: motor
+                base: motor
+                reading: motor
+                item: es:word:motor
+          distractors:
+            - surface: podemos
+              base: poder
+              reading: podemos
+              item: es:word:poder
+            - surface: pudo
+              base: poder
+              reading: pudo
+              item: es:word:poder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Nobody could open the door.
+          answer:
+            text: Nadie pudo abrir la puerta.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: pudo
+                base: poder
+                reading: pudo
+                item: es:word:poder
+              - surface: abrir
+                base: abrir
+                reading: abrir
+                item: es:word:abrir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I put the wheel in the car.
+          answer:
+            text: Puse la rueda en el carro.
+            tiles:
+              - surface: puse
+                base: poner
+                reading: puse
+                item: es:word:poner
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: rueda
+                base: rueda
+                reading: rueda
+                item: es:word:rueda
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: carro
+                base: carro
+                reading: carro
+                item: es:word:carro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:accident:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:conductor
+      - es:word:conducir
+      - es:word:manejar
+      - es:word:chofer
+      - es:word:vehículo
+      - es:word:peligro
+      - es:word:grave
+      - es:word:resultar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: esto
+              match: this
+              item: es:word:esto
+            - term: eso
+              match: that
+              item: es:word:eso
+            - term: ante
+              match: in front of
+              item: es:word:ante
+            - term: principio
+              match: beginning
+              item: es:word:principio
+            - term: voz
+              match: voice
+              item: es:word:voz
+  - key: es-en:a2:accident:reflexive-past
+    type: grammar
+    title: 'Me caí, se rompió: reflexive verbs in the past'
+    status: published
+    items:
+      - es:grammar:reflexive-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I fell in the street.”?
+          options:
+            - text: Caí me en la calle.
+            - text: Me caí en la calle.
+            - text: Me cayo en la calle.
+            - text: Se caí en la calle.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My computer broke.”?
+          options:
+            - text: Se rompí mi computadora.
+            - text: Se rompió mi computadora.
+            - text: Me rompió mi computadora.
+            - text: Se rompieron mi computadora.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Diego broke his leg.”?
+          options:
+            - text: Diego se rompí la pierna.
+            - text: Diego me rompió la pierna.
+            - text: Diego se rompió la pierna.
+            - text: Diego se rompió la rodilla.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday we got up at six.”?
+          options:
+            - text: Ayer levantamos a las seis.
+            - text: Ayer nos levantaron a las seis.
+            - text: Ayer nos levantamos a las seis.
+            - text: Ayer se levantamos a las seis.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se rompió el motor del carro.” mean?
+          options:
+            - text: The car's engine broke.
+            - text: I broke the car's engine.
+            - text: The car has a new engine.
+            - text: The car's wheel broke.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Te caíste de la moto?” mean?
+          options:
+            - text: Did you sell the motorcycle?
+            - text: Did you fall off the motorcycle?
+            - text: Did he fall off the motorcycle?
+            - text: Did you stop the motorcycle?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “La conductora se enojó mucho.” mean?
+          options:
+            - text: The driver got very angry.
+            - text: The driver got very tired.
+            - text: The driver made me very angry.
+            - text: The driver is always very angry.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El año pasado Ana y Pablo ___.” (casarse) Which one is right?
+          options:
+            - text: se casaron
+            - text: casaron
+            - text: se casó
+            - text: nos casamos
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How do you say “I washed my hands”?
+          options:
+            - text: Lavé me las manos.
+            - text: Se lavó las manos.
+            - text: Me lavo las manos.
+            - text: Me lavé las manos.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “Se rompió la ventana” tell you?
+          options:
+            - text: I broke the window.
+            - text: The window is open.
+            - text: Somebody closed the window.
+            - text: The window broke.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I fell, but it was not serious.
+          before: ''
+          after: ' caí, pero no fue grave.'
+          accept:
+            - text: Me
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The bottle broke. (use romper)
+          before: 'La botella se '
+          after: .
+          accept:
+            - text: rompió
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My parents got worried. (use preocupar)
+          before: 'Mis padres se '
+          after: .
+          accept:
+            - text: preocuparon
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What time did you go to bed? (to a friend)
+          before: '¿A qué hora te '
+          after: '?'
+          accept:
+            - text: acostaste
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We sat near the door.
+          before: 'Nos '
+          after: ' cerca de la puerta.'
+          accept:
+            - text: sentamos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Elena broke her arm two years ago.
+          before: 'Elena '
+          after: ' rompió el brazo hace dos años.'
+          accept:
+            - text: se
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I got up late and missed the bus.
+          answer:
+            text: Me levanté tarde y perdí el autobús.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: levanté
+                base: levantar
+                reading: levanté
+                item: es:word:levantar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: perdí
+                base: perder
+                reading: perdí
+                item: es:word:perder
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+          distractors:
+            - surface: levantó
+              base: levantar
+              reading: levantó
+              item: es:word:levantar
+            - surface: perdió
+              base: perder
+              reading: perdió
+              item: es:word:perder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The chair broke.
+          answer:
+            text: La silla se rompió.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: silla
+                base: silla
+                reading: silla
+                item: es:word:silla
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: rompió
+                base: romper
+                reading: rompió
+                item: es:word:romper
+          distractors:
+            - surface: rompe
+              base: romper
+              reading: rompe
+              item: es:word:romper
+            - surface: me
+              base: me
+              reading: me
+              item: es:word:me
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I did not fall off the horse.
+          answer:
+            text: No me caí del caballo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: caí
+                base: caer
+                reading: caí
+                item: es:word:caer
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: caballo
+                base: caballo
+                reading: caballo
+                item: es:word:caballo
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: cae
+              base: caer
+              reading: cae
+              item: es:word:caer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My grandfather got tired and sat down.
+          answer:
+            text: Mi abuelo se cansó y se sentó.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: cansó
+                base: cansar
+                reading: cansó
+                item: es:word:cansar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: sentó
+                base: sentar
+                reading: sentó
+                item: es:word:sentar
+          distractors:
+            - surface: me
+              base: me
+              reading: me
+              item: es:word:me
+            - surface: sienta
+              base: sentar
+              reading: sienta
+              item: es:word:sentar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We fell in the snow.
+          answer:
+            text: Nos caímos en la nieve.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: caímos
+                base: caer
+                reading: caímos
+                item: es:word:caer
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: nieve
+                base: nieve
+                reading: nieve
+                item: es:word:nieve
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Lucía got up, took a shower and left.
+          answer:
+            text: Lucía se levantó, se duchó y salió.
+            tiles:
+              - surface: Lucía
+                base: Lucía
+                reading: Lucía
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: levantó
+                base: levantar
+                reading: levantó
+                item: es:word:levantar
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: duchó
+                base: duchar
+                reading: duchó
+                item: es:word:duchar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: salió
+                base: salir
+                reading: salió
+                item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The plates broke during the trip.
+          answer:
+            text: Los platos se rompieron durante el viaje.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: platos
+                base: plato
+                reading: platos
+                item: es:word:plato
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: rompieron
+                base: romper
+                reading: rompieron
+                item: es:word:romper
+              - surface: durante
+                base: durante
+                reading: durante
+                item: es:word:durante
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:accident:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:accident:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I need to speak with a nurse. It is urgent.”?
+          options:
+            - text: Necesito hablar con un enfermero. Está urgente.
+            - text: Necesito hablo con un enfermero. Es urgente.
+            - text: Necesito hablar con un enfermero. Es urgente.
+            - text: Necesito hablar con un ingeniero. Es urgente.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El accidente no fue grave.” mean?
+          options:
+            - text: The accident was not serious.
+            - text: The accident was very serious.
+            - text: There was no accident.
+            - text: The accident was not my fault.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who drives a car or a bus?
+          options:
+            - text: el enfermero
+            - text: el chofer
+            - text: la rodilla
+            - text: el motor
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is part of the leg?
+          options:
+            - text: el brazo
+            - text: la rueda
+            - text: la cara
+            - text: la rodilla
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Ayer yo ___ que llamar a la policía.” Which form is right?
+          options:
+            - text: tuve
+            - text: tení
+            - text: tuvo
+            - text: puse
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My father taught me to drive.
+          before: 'Mi padre me enseñó a '
+          after: .
+          accept:
+            - text: manejar
+            - text: conducir
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The car is full of dust.
+          before: 'El carro está lleno de '
+          after: .
+          accept:
+            - text: polvo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I fell and broke my arm.
+          before: 'Me '
+          after: ' y me rompí el brazo.'
+          accept:
+            - text: caí
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This vehicle is a danger.
+          answer:
+            text: Este vehículo es un peligro.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: vehículo
+                base: vehículo
+                reading: vehículo
+                item: es:word:vehículo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: peligro
+                base: peligro
+                reading: peligro
+                item: es:word:peligro
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My neighbor had an accident last night. (a man)
+          answer:
+            text: Mi vecino tuvo un accidente anoche.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: vecino
+                base: vecino
+                reading: vecino
+                item: es:word:vecino
+              - surface: tuvo
+                base: tener
+                reading: tuvo
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: accidente
+                base: accidente
+                reading: accidente
+                item: es:word:accidente
+              - surface: anoche
+                base: anoche
+                reading: anoche
+                item: es:word:anoche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 5
+              - 2
+              - 3
+              - 4
+            - - 5
+              - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: manzana
+              match: apple
+              item: es:word:manzana
+            - term: plátano
+              match: banana
+              item: es:word:plátano
+            - term: uva
+              match: grape
+              item: es:word:uva
+            - term: piña
+              match: pineapple
+              item: es:word:piña
+            - term: papaya
+              match: papaya
+              item: es:word:papaya
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: limón
+              match: lemon
+              item: es:word:limón
+            - term: aguacate
+              match: avocado
+              item: es:word:aguacate
+            - term: lima
+              match: lime
+              item: es:word:lima
+            - term: lechuga
+              match: lettuce
+              item: es:word:lechuga
+            - term: cebolla
+              match: onion
+              item: es:word:cebolla
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: zanahoria
+              match: carrot
+              item: es:word:zanahoria
+            - term: pimiento
+              match: pepper
+              item: es:word:pimiento
+            - term: maíz
+              match: corn
+              item: es:word:maíz
+            - term: legumbre
+              match: legume
+              item: es:word:legumbre
+            - term: yerba
+              match: yerba mate
+              item: es:word:yerba
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: frijol
+              match: bean
+              item: es:word:frijol
+            - term: cesta
+              match: basket
+              item: es:word:cesta
+            - term: caja
+              match: box
+              item: es:word:caja
+            - term: panadería
+              match: bakery
+              item: es:word:panadería
+            - term: carnicería
+              match: butcher shop
+              item: es:word:carnicería
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gastar
+              match: to spend
+              item: es:word:gastar
+            - term: gasto
+              match: expense
+              item: es:word:gasto
+            - term: coco
+              match: coconut
+              item: es:word:coco
+            - term: cuaderno
+              match: notebook
+              item: es:word:cuaderno
+            - term: lápiz
+              match: pencil
+              item: es:word:lápiz

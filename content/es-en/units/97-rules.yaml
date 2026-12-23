@@ -1,0 +1,1365 @@
+# A2 unit 97. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:rules
+section: es-en:a2-3
+title: Rules and signs
+status: published
+lessons:
+  - key: es-en:a2:rules:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:obligar
+      - es:word:obligatorio
+      - es:word:respetar
+      - es:word:ley
+      - es:word:autoridad
+      - es:word:suficiente
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cocer
+              match: to boil
+              item: es:word:cocer
+            - term: batir
+              match: to beat
+              item: es:word:batir
+            - term: cortar
+              match: to cut
+              item: es:word:cortar
+            - term: pelar
+              match: to peel
+              item: es:word:pelar
+            - term: trozo
+              match: piece
+              item: es:word:trozo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: churro
+              match: churro
+              item: es:word:churro
+            - term: chorizo
+              match: chorizo
+              item: es:word:chorizo
+            - term: embutido
+              match: cured meat
+              item: es:word:embutido
+            - term: cocer
+              match: to boil
+              item: es:word:cocer
+            - term: batir
+              match: to beat
+              item: es:word:batir
+  - key: es-en:a2:rules:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:reciclaje
+      - es:word:contaminar
+      - es:word:envase
+      - es:word:condición
+      - es:word:válido
+      - es:word:norma
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hervir
+              match: to boil
+              item: es:word:hervir
+            - term: sartén
+              match: frying pan
+              item: es:word:sartén
+            - term: taza
+              match: cup
+              item: es:word:taza
+            - term: cucharada
+              match: spoonful
+              item: es:word:cucharada
+            - term: vinagre
+              match: vinegar
+              item: es:word:vinagre
+  - key: es-en:a2:rules:signs-infinitive
+    type: grammar
+    title: 'No fumar, prohibido pasar: words on signs'
+    status: published
+    items:
+      - es:grammar:signs-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “No smoking. (on a sign)”?
+          options:
+            - text: No fumar.
+            - text: No fumando.
+            - text: No fumas.
+            - text: Nada fumar.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “No entry. (on a sign)”?
+          options:
+            - text: Prohibido entrando.
+            - text: Prohibido entrar.
+            - text: Prohibido entra.
+            - text: Prohibir entrado.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not touch the paintings. (on a sign)”?
+          options:
+            - text: No tocando los cuadros.
+            - text: No tocar los cuadros.
+            - text: No tocas los cuadros.
+            - text: No tocó los cuadros.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Beware of the dog. (on a sign)”?
+          options:
+            - text: Cuidado del perro.
+            - text: Cuidado al perro.
+            - text: Cuidado con el perro.
+            - text: Cuidar con el perro.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Prohibido nadar en el lago.” mean?
+          options:
+            - text: Swimming lessons in the lake.
+            - text: No swimming in the lake.
+            - text: You may swim in the lake.
+            - text: Nobody swims well in the lake.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se prohíbe usar el celular.” mean?
+          options:
+            - text: Cell phones must be used.
+            - text: Cell phones are sold here.
+            - text: Someone lost a cell phone.
+            - text: Cell phones may not be used.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Lavar con agua fría.” mean?
+          options:
+            - text: Drink cold water.
+            - text: Do not wash in cold water.
+            - text: Wash in cold water.
+            - text: The water is cold.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You see “Empujar” on a door. What do you do?
+          options:
+            - text: push it
+            - text: pull it
+            - text: close it
+            - text: paint it
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You see “Entrada gratuita” on a museum door. What does it mean?
+          options:
+            - text: You cannot go in.
+            - text: You have to push.
+            - text: You have to go in by another door.
+            - text: You do not have to pay.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You tell a friend not to smoke in your car. What do you say?
+          options:
+            - text: No fumar en mi carro.
+            - text: No fumes en mi carro.
+            - text: Prohibido fumando en mi carro.
+            - text: No fumo en mi carro.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: No running. (on a sign, use correr)
+          before: 'Prohibido '
+          after: .
+          accept:
+            - text: correr
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not open this door. (on a sign, use an infinitive)
+          before: 'No '
+          after: ' esta puerta.'
+          accept:
+            - text: abrir
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Be careful with the step. (on a sign)
+          before: ''
+          after: ' con el escalón.'
+          accept:
+            - text: Cuidado
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is forbidden to take photos. (on a sign)
+          before: 'Se '
+          after: ' sacar fotos.'
+          accept:
+            - text: prohíbe
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: No eating in the library. (on a sign)
+          before: ''
+          after: ' comer en la biblioteca.'
+          accept:
+            - text: Prohibido
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Keep in the refrigerator. (on a container, use an infinitive)
+          before: ''
+          after: ' en el refrigerador.'
+          accept:
+            - text: Conservar
+            - text: Guardar
+            - text: Mantener
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: No talking to the driver. (on a sign)
+          answer:
+            text: Prohibido hablar con el conductor.
+            tiles:
+              - surface: prohibido
+                base: prohibir
+                reading: prohibido
+                item: es:word:prohibir
+              - surface: hablar
+                base: hablar
+                reading: hablar
+                item: es:word:hablar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: conductor
+                base: conductor
+                reading: conductor
+                item: es:word:conductor
+          distractors:
+            - surface: hablando
+              base: hablar
+              reading: hablando
+              item: es:word:hablar
+            - surface: habla
+              base: hablar
+              reading: habla
+              item: es:word:hablar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Turn off cell phones before entering. (on a sign)
+          answer:
+            text: Apagar los celulares antes de entrar.
+            tiles:
+              - surface: apagar
+                base: apagar
+                reading: apagar
+                item: es:word:apagar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: celulares
+                base: celular
+                reading: celulares
+                item: es:word:celular
+              - surface: antes
+                base: ante
+                reading: antes
+                item: es:word:ante
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: entrar
+                base: entrar
+                reading: entrar
+                item: es:word:entrar
+          distractors:
+            - surface: apagando
+              base: apagar
+              reading: apagando
+              item: es:word:apagar
+            - surface: entrando
+              base: entrar
+              reading: entrando
+              item: es:word:entrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do not leave trash on the beach. (on a sign)
+          answer:
+            text: No dejar basura en la playa.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dejar
+                base: dejar
+                reading: dejar
+                item: es:word:dejar
+              - surface: basura
+                base: basura
+                reading: basura
+                item: es:word:basura
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+          distractors:
+            - surface: dejando
+              base: dejar
+              reading: dejando
+              item: es:word:dejar
+            - surface: deja
+              base: dejar
+              reading: deja
+              item: es:word:dejar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Do not feed the animals. (on a sign)
+          answer:
+            text: No alimentar a los animales.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: alimentar
+                base: alimentar
+                reading: alimentar
+                item: es:word:alimentar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: animales
+                base: animal
+                reading: animales
+                item: es:word:animal
+          distractors:
+            - surface: alimentando
+              base: alimentar
+              reading: alimentando
+              item: es:word:alimentar
+            - surface: nada
+              base: nada
+              reading: nada
+              item: es:word:nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: No swimming after eight. (on a sign)
+          answer:
+            text: Prohibido nadar después de las ocho.
+            tiles:
+              - surface: prohibido
+                base: prohibir
+                reading: prohibido
+                item: es:word:prohibir
+              - surface: nadar
+                base: nadar
+                reading: nadar
+                item: es:word:nadar
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Wash your hands before cooking. (on a sign)
+          answer:
+            text: Lavarse las manos antes de cocinar.
+            tiles:
+              - surface: lavarse
+                base: lavar
+                reading: lavarse
+                item: es:word:lavar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: manos
+                base: mano
+                reading: manos
+                item: es:word:mano
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cocinar
+                base: cocinar
+                reading: cocinar
+                item: es:word:cocinar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Do not use the elevator if there is a fire. (on a sign)
+          answer:
+            text: No usar el ascensor si hay un incendio.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: usar
+                base: usar
+                reading: usar
+                item: es:word:usar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ascensor
+                base: ascensor
+                reading: ascensor
+                item: es:word:ascensor
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: incendio
+                base: incendio
+                reading: incendio
+                item: es:word:incendio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:rules:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:acceso
+      - es:word:clave
+      - es:word:avisar
+      - es:word:aviso
+      - es:word:término
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: canela
+              match: cinnamon
+              item: es:word:canela
+            - term: relleno
+              match: filling
+              item: es:word:relleno
+            - term: rellenar
+              match: to fill in
+              item: es:word:rellenar
+            - term: pasta
+              match: pasta
+              item: es:word:pasta
+            - term: tamal
+              match: tamale
+              item: es:word:tamal
+  - key: es-en:a2:rules:deber-de
+    type: grammar
+    title: 'Debe de ser tarde: it must be'
+    status: published
+    items:
+      - es:grammar:deber-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “She must be asleep: she is not answering.”?'
+          options:
+            - text: 'Debe de está durmiendo: no contesta.'
+            - text: 'Debe que estar durmiendo: no contesta.'
+            - text: 'Debo de estar durmiendo: no contesta.'
+            - text: 'Debe de estar durmiendo: no contesta.'
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They must be tired.”?
+          options:
+            - text: Deben de están cansados.
+            - text: Debe de estar cansados.
+            - text: Deben de estar cansados.
+            - text: Deben de ser cansados.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You must respect the law. (to a friend)”?
+          options:
+            - text: Debes respetas la ley.
+            - text: Debes que respetar la ley.
+            - text: Debes respetar la ley.
+            - text: Debe respetas la ley.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “That car must be very expensive.”?
+          options:
+            - text: Ese carro debe de ser muy caro.
+            - text: Ese carro debe de es muy caro.
+            - text: Ese carro debe de estar muy cara.
+            - text: Ese carro debo de ser muy caro.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Debe de haber otra salida.” mean?
+          options:
+            - text: There was another exit.
+            - text: You have to use another exit.
+            - text: There should not be another exit.
+            - text: There must be another exit.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Debes de tener hambre.” mean?
+          options:
+            - text: You owe me lunch.
+            - text: You must be hungry.
+            - text: You should not be hungry.
+            - text: You were hungry.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No debe de ser fácil.” mean?
+          options:
+            - text: It must be easy.
+            - text: It can't be easy.
+            - text: It was not easy.
+            - text: It should be easier.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence is a guess?
+          options:
+            - text: Debe pagar la factura hoy.
+            - text: Hay que pagar la factura.
+            - text: Debe de vivir cerca.
+            - text: Tiene que vivir en España por su trabajo.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means nearly the same as “Debe de ser médica”?
+          options:
+            - text: Tiene que estudiar medicina.
+            - text: Fue médica.
+            - text: Será médica.
+            - text: Quiere ser médica.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Hay mucha gente en la calle. ___ una fiesta.” Which one fits?
+          options:
+            - text: Deben de haber
+            - text: Debe de tener que
+            - text: Debo de haber
+            - text: Debe de haber
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'It must be late: the stores are closed.'
+          before: 'Debe de '
+          after: ' tarde: las tiendas están cerradas.'
+          accept:
+            - text: ser
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My keys must be in the car.
+          before: 'Mis llaves '
+          after: ' estar en el carro.'
+          accept:
+            - text: deben de
+            - text: deben
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Pablo must have a lot of money. (a guess)
+          before: 'Pablo '
+          after: ' tener mucho dinero.'
+          accept:
+            - text: debe de
+            - text: debe
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You must be Lucía. (to a friend, a guess)
+          before: 'Tú '
+          after: ' ser Lucía.'
+          accept:
+            - text: debes de
+            - text: debes
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There must be a mistake in this bill.
+          before: 'Debe de '
+          after: ' un error en esta factura.'
+          accept:
+            - text: haber
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They must know the rules. (a guess, use conocer)
+          before: 'Deben de '
+          after: ' las normas.'
+          accept:
+            - text: conocer
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It must be about three o'clock.
+          answer:
+            text: Deben de ser las tres.
+            tiles:
+              - surface: deben
+                base: deber
+                reading: deben
+                item: es:word:deber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: estar
+              base: estar
+              reading: estar
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: That man must be the owner.
+          answer:
+            text: Ese hombre debe de ser el dueño.
+            tiles:
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dueño
+                base: dueño
+                reading: dueño
+                item: es:word:dueño
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: estar
+              base: estar
+              reading: estar
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Your parents must be very proud. (to a friend)
+          answer:
+            text: Tus padres deben de estar muy orgullosos.
+            tiles:
+              - surface: tus
+                base: tu
+                reading: tus
+                item: es:word:tu
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: deben
+                base: deber
+                reading: deben
+                item: es:word:deber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: estar
+                base: estar
+                reading: estar
+                item: es:word:estar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: orgullosos
+                base: orgulloso
+                reading: orgullosos
+                item: es:word:orgulloso
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: debe
+              base: deber
+              reading: debe
+              item: es:word:deber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: They must live near here.
+          answer:
+            text: Deben de vivir cerca de aquí.
+            tiles:
+              - surface: deben
+                base: deber
+                reading: deben
+                item: es:word:deber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: vivir
+                base: vivir
+                reading: vivir
+                item: es:word:vivir
+              - surface: cerca de
+                base: cerca de
+                reading: cerca de
+                item: es:word:cerca_de
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: viven
+              base: vivir
+              reading: viven
+              item: es:word:vivir
+            - surface: debe
+              base: deber
+              reading: debe
+              item: es:word:deber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There must be another solution.
+          answer:
+            text: Debe de haber otra solución.
+            tiles:
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: haber
+                base: haber
+                reading: haber
+                item: es:word:haber
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: solución
+                base: solución
+                reading: solución
+                item: es:word:solución
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The access code must be wrong. (use clave)
+          answer:
+            text: La clave de acceso debe de estar mal.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: clave
+                base: clave
+                reading: clave
+                item: es:word:clave
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: acceso
+                base: acceso
+                reading: acceso
+                item: es:word:acceso
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: estar
+                base: estar
+                reading: estar
+                item: es:word:estar
+              - surface: mal
+                base: mal
+                reading: mal
+                item: es:word:mal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 2
+              - 6
+              - 7
+              - 0
+              - 1
+              - 5
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It must be very cold in the mountains.
+          answer:
+            text: Debe de hacer mucho frío en la montaña.
+            tiles:
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: montaña
+                base: montaña
+                reading: montaña
+                item: es:word:montaña
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:rules:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:rules:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The ticket is not valid.”?
+          options:
+            - text: El boleto no es obligatorio.
+            - text: El boleto no es válido.
+            - text: El boleto no es suficiente.
+            - text: El boleto no es gratis.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Avísame si hay algún problema.” mean?
+          options:
+            - text: Help me if there is any problem.
+            - text: I will let you know if there is any problem.
+            - text: Let me know if there is any problem.
+            - text: Tell me what the problem was.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you call the use of old bottles to make new ones?
+          options:
+            - text: condición
+            - text: acceso
+            - text: reciclaje
+            - text: autoridad
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“El casco es ___: hay que usarlo siempre.” Which word fits?'
+          options:
+            - text: válido
+            - text: obligatorio
+            - text: suficiente
+            - text: prohibido
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which word means nearly the same as “regla”?
+          options:
+            - text: envase
+            - text: aviso
+            - text: clave
+            - text: norma
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We do not have enough money. (use suficiente)
+          before: 'No tenemos '
+          after: ' dinero.'
+          accept:
+            - text: suficiente
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: No swimming here. (on a sign)
+          before: ''
+          after: ' nadar aquí.'
+          accept:
+            - text: Prohibido
+            - text: No
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It must be difficult to work at night. (a guess)
+          before: 'Debe de '
+          after: ' difícil trabajar de noche.'
+          accept:
+            - text: ser
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Cars pollute the air.
+          answer:
+            text: Los carros contaminan el aire.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: carros
+                base: carro
+                reading: carros
+                item: es:word:carro
+              - surface: contaminan
+                base: contaminar
+                reading: contaminan
+                item: es:word:contaminar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: aire
+                base: aire
+                reading: aire
+                item: es:word:aire
+          distractors:
+            - surface: contamina
+              base: contaminar
+              reading: contamina
+              item: es:word:contaminar
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not go in without permission. (to a friend)
+          answer:
+            text: No entres sin permiso.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: entres
+                base: entrar
+                reading: entres
+                item: es:word:entrar
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: permiso
+                base: permiso
+                reading: permiso
+                item: es:word:permiso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: doctor
+              match: doctor
+              item: es:word:doctor
+            - term: dentista
+              match: dentist
+              item: es:word:dentista
+            - term: consulta
+              match: consultation
+              item: es:word:consulta
+            - term: fiebre
+              match: fever
+              item: es:word:fiebre
+            - term: tos
+              match: cough
+              item: es:word:tos
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resfriado
+              match: cold
+              item: es:word:resfriado
+            - term: garganta
+              match: throat
+              item: es:word:garganta
+            - term: muela
+              match: molar
+              item: es:word:muela
+            - term: diente
+              match: tooth
+              item: es:word:diente
+            - term: medicamento
+              match: medicine
+              item: es:word:medicamento
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aspirina
+              match: aspirin
+              item: es:word:aspirina
+            - term: vitamina
+              match: vitamin
+              item: es:word:vitamina
+            - term: remedio
+              match: remedy
+              item: es:word:remedio
+            - term: infusión
+              match: herbal tea
+              item: es:word:infusión
+            - term: tratamiento
+              match: treatment
+              item: es:word:tratamiento
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: terapia
+              match: therapy
+              item: es:word:terapia
+            - term: curar
+              match: to cure
+              item: es:word:curar
+            - term: enfermo
+              match: sick
+              item: es:word:enfermo
+            - term: enfermedad
+              match: illness
+              item: es:word:enfermedad
+            - term: cáncer
+              match: cancer
+              item: es:word:cáncer
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: síntoma
+              match: symptom
+              item: es:word:síntoma
+            - term: sanidad
+              match: public health
+              item: es:word:sanidad
+            - term: sanitario
+              match: health
+              item: es:word:sanitario
+            - term: paciente
+              match: patient
+              item: es:word:paciente
+            - term: padecer
+              match: to suffer
+              item: es:word:padecer

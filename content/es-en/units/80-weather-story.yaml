@@ -1,0 +1,1392 @@
+# A2 unit 80. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:weather-story
+section: es-en:a2-2
+title: Storms and seasons
+status: published
+lessons:
+  - key: es-en:a2:weather-story:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:nube
+      - es:word:lluvioso
+      - es:word:nevar
+      - es:word:nevada
+      - es:word:hielo
+      - es:word:húmedo
+      - es:word:vapor
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nacimiento
+              match: birth
+              item: es:word:nacimiento
+            - term: boda
+              match: wedding
+              item: es:word:boda
+            - term: matrimonio
+              match: marriage
+              item: es:word:matrimonio
+            - term: divorciar
+              match: to divorce
+              item: es:word:divorciar
+            - term: esposo
+              match: husband
+              item: es:word:esposo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: emigración
+              match: emigration
+              item: es:word:emigración
+            - term: inmigración
+              match: immigration
+              item: es:word:inmigración
+            - term: ama
+              match: owner
+              item: es:word:ama
+            - term: crecer
+              match: to grow
+              item: es:word:crecer
+            - term: enterrar
+              match: to bury
+              item: es:word:enterrar
+  - key: es-en:a2:weather-story:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:luminoso
+      - es:word:brillar
+      - es:word:calentar
+      - es:word:congelar
+      - es:word:temblar
+      - es:word:barro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: viudo
+              match: widower
+              item: es:word:viudo
+            - term: gemelo
+              match: twin
+              item: es:word:gemelo
+            - term: antepasado
+              match: ancestor
+              item: es:word:antepasado
+            - term: descendiente
+              match: descendant
+              item: es:word:descendiente
+            - term: heredero
+              match: heir
+              item: es:word:heredero
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cementerio
+              match: cemetery
+              item: es:word:cementerio
+            - term: nacimiento
+              match: birth
+              item: es:word:nacimiento
+            - term: boda
+              match: wedding
+              item: es:word:boda
+            - term: matrimonio
+              match: marriage
+              item: es:word:matrimonio
+            - term: divorciar
+              match: to divorce
+              item: es:word:divorciar
+  - key: es-en:a2:weather-story:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:caloría
+      - es:word:abrigo
+      - es:word:gorra
+      - es:word:guante
+      - es:word:calcetín
+      - es:word:impermeable
+      - es:word:tapar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: generación
+              match: generation
+              item: es:word:generación
+            - term: anciano
+              match: elderly
+              item: es:word:anciano
+            - term: juventud
+              match: youth
+              item: es:word:juventud
+            - term: adolescente
+              match: teenager
+              item: es:word:adolescente
+            - term: emigrar
+              match: to emigrate
+              item: es:word:emigrar
+  - key: es-en:a2:weather-story:weather-past
+    type: grammar
+    title: 'Hacía frío, llovió: weather in the past'
+    status: published
+    items:
+      - es:grammar:weather-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It was cold when I left home.”?
+          options:
+            - text: Hizo frío cuando salía de casa.
+            - text: Hacía frío cuando salí de casa.
+            - text: Era frío cuando salí de casa.
+            - text: Hace frío cuando salí de casa.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It rained for three hours.”?
+          options:
+            - text: Llovía tres horas.
+            - text: Llovió tres horas.
+            - text: Llueve tres horas.
+            - text: Hizo lluvia tres horas.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It used to snow a lot here every winter.”?
+          options:
+            - text: Aquí nevó mucho todos los inviernos.
+            - text: Aquí nevaba mucho todos los inviernos.
+            - text: Aquí nieva mucho todos los inviernos.
+            - text: Aquí nevaban mucho todos los inviernos.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The sky was cloudy when we arrived.”?
+          options:
+            - text: El cielo estaba nublado cuando llegamos.
+            - text: El cielo era nublado cuando llegamos.
+            - text: El cielo hacía nublado cuando llegamos.
+            - text: El cielo está nublado cuando llegamos.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Hacía tanto frío que los niños temblaban.” mean?
+          options:
+            - text: It is so cold that the children are shivering.
+            - text: It was cold, but the children did not shiver.
+            - text: It was so cold that the children were shivering.
+            - text: It was so cold that the children stayed home.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Anoche nevó en las montañas.” mean?
+          options:
+            - text: It snows in the mountains every night.
+            - text: It was cold in the mountains last night.
+            - text: It is going to snow in the mountains tonight.
+            - text: It snowed in the mountains last night.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hubo una nevada muy fuerte en enero.” mean?
+          options:
+            - text: It snows a lot in January.
+            - text: There was a lot of ice in January.
+            - text: There was very little snow in January.
+            - text: There was a very heavy snowfall in January.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ayer ___ todo el día.” (llover) Which form is right?
+          options:
+            - text: llovía
+            - text: llueve
+            - text: llovió
+            - text: llovieron
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ mucho viento cuando llegamos a la playa.” Which word fits?
+          options:
+            - text: Era
+            - text: Hacía
+            - text: Estaba
+            - text: Tenía
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Nos quedamos en casa porque ___.” (it was raining) Which form fits?
+          options:
+            - text: llovía
+            - text: llueve
+            - text: llovían
+            - text: llover
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It was sunny when we left the hotel.
+          before: ''
+          after: ' sol cuando salimos del hotel.'
+          accept:
+            - text: Hacía
+            - text: Había
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It snowed for two days.
+          before: ''
+          after: ' dos días.'
+          accept:
+            - text: Nevó
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It was raining when the bus arrived. (one word)
+          before: ''
+          after: ' cuando llegó el autobús.'
+          accept:
+            - text: Llovía
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When I was a child, it used to rain every afternoon. (a man)
+          before: 'Cuando era niño, '
+          after: ' todas las tardes.'
+          accept:
+            - text: llovía
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It rained last night, and now there is mud on the street.
+          before: 'Anoche '
+          after: ' y ahora hay barro en la calle.'
+          accept:
+            - text: llovió
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was very hot yesterday.
+          before: 'Ayer '
+          after: ' mucho calor.'
+          accept:
+            - text: hizo
+            - text: hacía
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It was cloudy, and there was no wind.
+          before: ''
+          after: ' nublado y no había viento.'
+          accept:
+            - text: Estaba
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It was cold, and I put on my gloves.
+          answer:
+            text: Hacía frío y me puse los guantes.
+            tiles:
+              - surface: hacía
+                base: hacer
+                reading: hacía
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: puse
+                base: poner
+                reading: puse
+                item: es:word:poner
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: guantes
+                base: guante
+                reading: guantes
+                item: es:word:guante
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: ponía
+              base: poner
+              reading: ponía
+              item: es:word:poner
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It rained all night, and the river rose. (use subir)
+          answer:
+            text: Llovió toda la noche y el río subió.
+            tiles:
+              - surface: llovió
+                base: llover
+                reading: llovió
+                item: es:word:llover
+              - surface: toda
+                base: todo
+                reading: toda
+                item: es:word:todo
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: río
+                base: río
+                reading: río
+                item: es:word:río
+              - surface: subió
+                base: subir
+                reading: subió
+                item: es:word:subir
+          distractors:
+            - surface: llovía
+              base: llover
+              reading: llovía
+              item: es:word:llover
+            - surface: subía
+              base: subir
+              reading: subía
+              item: es:word:subir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 7
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The sun was shining when we woke up.
+          answer:
+            text: El sol brillaba cuando nos despertamos.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+              - surface: brillaba
+                base: brillar
+                reading: brillaba
+                item: es:word:brillar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: despertamos
+                base: despertar
+                reading: despertamos
+                item: es:word:despertar
+          distractors:
+            - surface: brilló
+              base: brillar
+              reading: brilló
+              item: es:word:brillar
+            - surface: despertábamos
+              base: despertar
+              reading: despertábamos
+              item: es:word:despertar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There was ice on the road, and we drove carefully.
+          answer:
+            text: Había hielo en la carretera y manejamos con cuidado.
+            tiles:
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: hielo
+                base: hielo
+                reading: hielo
+                item: es:word:hielo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: carretera
+                base: carretera
+                reading: carretera
+                item: es:word:carretera
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: manejamos
+                base: manejar
+                reading: manejamos
+                item: es:word:manejar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: cuidado
+                base: cuidado
+                reading: cuidado
+                item: es:word:cuidado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It was so hot that we did not sleep.
+          answer:
+            text: Hacía tanto calor que no dormimos.
+            tiles:
+              - surface: hacía
+                base: hacer
+                reading: hacía
+                item: es:word:hacer
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: calor
+                base: calor
+                reading: calor
+                item: es:word:calor
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dormimos
+                base: dormir
+                reading: dormimos
+                item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: In my town it never used to snow.
+          answer:
+            text: En mi pueblo nunca nevaba.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: pueblo
+                base: pueblo
+                reading: pueblo
+                item: es:word:pueblo
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: nevaba
+                base: nevar
+                reading: nevaba
+                item: es:word:nevar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:weather-story:estaba-gerund
+    type: grammar
+    title: 'Estaba lloviendo: what was going on'
+    status: published
+    items:
+      - es:grammar:estaba-gerund
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It was raining when we went out.”?
+          options:
+            - text: Era lloviendo cuando salimos.
+            - text: Está lloviendo cuando salimos.
+            - text: Estaba llover cuando salimos.
+            - text: Estaba lloviendo cuando salimos.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What were you doing at eight o'clock? (to a
+            friend)”?
+          options:
+            - text: ¿Qué estás haciendo a las ocho?
+            - text: ¿Qué estabas hacer a las ocho?
+            - text: ¿Qué estabas haciendo a las ocho?
+            - text: ¿Qué eras haciendo a las ocho?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We were waiting for the bus.”?
+          options:
+            - text: Estamos esperando el autobús.
+            - text: Estábamos esperando el autobús.
+            - text: Estábamos esperar el autobús.
+            - text: Estaban esperando el autobús.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Elena was wearing a raincoat.”?
+          options:
+            - text: Elena llevaba un impermeable.
+            - text: Elena era llevando un impermeable.
+            - text: Elena lleva un impermeable.
+            - text: Elena llevaban un impermeable.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi hermana estaba duchándose cuando llamaste.” mean?
+          options:
+            - text: My sister took a shower after you called.
+            - text: My sister is taking a shower and cannot come to the phone.
+            - text: My sister called when you were taking a shower.
+            - text: My sister was taking a shower when you called.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los vecinos estaban gritando a las doce de la noche.” mean?
+          options:
+            - text: The neighbors shout every night.
+            - text: The neighbors were sleeping at midnight.
+            - text: The neighbors were shouting at midnight.
+            - text: The neighbors stopped shouting at midnight.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Con quién estabas hablando?” mean?
+          options:
+            - text: Who are you talking to?
+            - text: Who used to live with you?
+            - text: Who were you talking to?
+            - text: Who was talking about you?
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Cuando era niña, ___ aquí todos los sábados.” (a habit) Which one fits?
+          options:
+            - text: estaba comiendo
+            - text: estoy comiendo
+            - text: comiendo
+            - text: comía
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Mis padres ___ durmiendo cuando sonó el teléfono.” Which word is
+            missing?
+          options:
+            - text: eran
+            - text: están
+            - text: estaba
+            - text: estaban
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means almost the same as “Nevaba cuando llegué”?
+          options:
+            - text: Nevó cuando llegué.
+            - text: Estaba nevando cuando llegué.
+            - text: Nevaba todos los días.
+            - text: Llegué y empezó a nevar.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was putting on my gloves.
+          before: 'Me estaba '
+          after: ' los guantes.'
+          accept:
+            - text: poniendo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The sun was shining.
+          before: 'El sol '
+          after: ' brillando.'
+          accept:
+            - text: estaba
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We were heating the soup when the light went out. (use calentar)
+          before: 'Estábamos '
+          after: ' la sopa cuando se fue la luz.'
+          accept:
+            - text: calentando
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The children were playing in the mud.
+          before: 'Los niños '
+          after: ' jugando en el barro.'
+          accept:
+            - text: estaban
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What were you reading? (to a friend)
+          before: '¿Qué '
+          after: ' leyendo?'
+          accept:
+            - text: estabas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was snowing when the plane arrived. (use nevar)
+          before: 'Estaba '
+          after: ' cuando llegó el avión.'
+          accept:
+            - text: nevando
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was looking for my cap.
+          answer:
+            text: Estaba buscando mi gorra.
+            tiles:
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: buscando
+                base: buscar
+                reading: buscando
+                item: es:word:buscar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: gorra
+                base: gorra
+                reading: gorra
+                item: es:word:gorra
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: busco
+              base: buscar
+              reading: busco
+              item: es:word:buscar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Carlos was sleeping, and he did not hear anything.
+          answer:
+            text: Carlos estaba durmiendo y no oyó nada.
+            tiles:
+              - surface: Carlos
+                base: Carlos
+                reading: Carlos
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: durmiendo
+                base: dormir
+                reading: durmiendo
+                item: es:word:dormir
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: oyó
+                base: oír
+                reading: oyó
+                item: es:word:oír
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: durmió
+              base: dormir
+              reading: durmió
+              item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We were having dinner when the light went out. (use irse)
+          answer:
+            text: Estábamos cenando cuando se fue la luz.
+            tiles:
+              - surface: estábamos
+                base: estar
+                reading: estábamos
+                item: es:word:estar
+              - surface: cenando
+                base: cenar
+                reading: cenando
+                item: es:word:cenar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fue
+                base: ir
+                reading: fue
+                item: es:word:ir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+          distractors:
+            - surface: éramos
+              base: ser
+              reading: éramos
+              item: es:word:ser
+            - surface: iba
+              base: ir
+              reading: iba
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: It was not raining this morning.
+          answer:
+            text: Esta mañana no estaba lloviendo.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: lloviendo
+                base: llover
+                reading: lloviendo
+                item: es:word:llover
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The girl was shivering with cold.
+          answer:
+            text: La niña estaba temblando de frío.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: niña
+                base: niño
+                reading: niña
+                item: es:word:niño
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: temblando
+                base: temblar
+                reading: temblando
+                item: es:word:temblar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Who was singing in the shower?
+          answer:
+            text: ¿Quién estaba cantando en la ducha?
+            tiles:
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: cantando
+                base: cantar
+                reading: cantando
+                item: es:word:cantar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ducha
+                base: ducha
+                reading: ducha
+                item: es:word:ducha
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My parents were watching the news.
+          answer:
+            text: Mis padres estaban viendo las noticias.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: estaban
+                base: estar
+                reading: estaban
+                item: es:word:estar
+              - surface: viendo
+                base: ver
+                reading: viendo
+                item: es:word:ver
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: noticias
+                base: noticia
+                reading: noticias
+                item: es:word:noticia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+  - key: es-en:a2:weather-story:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:weather-story:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It rained all night.”?
+          options:
+            - text: Llovió todas las noches.
+            - text: Llueve toda la noche.
+            - text: Llovió toda la noche.
+            - text: Llovieron toda la noche.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Me puse el impermeable porque llovía.” mean?
+          options:
+            - text: I bought a raincoat because it rains a lot.
+            - text: I put on my raincoat because it was raining.
+            - text: I forgot my raincoat, and it was raining.
+            - text: I am wearing a raincoat because it is raining.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you wear on your hands when it is cold?
+          options:
+            - text: calcetines
+            - text: gorra
+            - text: barro
+            - text: guantes
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does water become when it is very cold?
+          options:
+            - text: vapor
+            - text: nube
+            - text: hielo
+            - text: barro
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There was not one cloud in the sky.
+          before: 'No había ni una '
+          after: ' en el cielo.'
+          accept:
+            - text: nube
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The lights were shining. (use brillar)
+          before: 'Las luces '
+          after: .
+          accept:
+            - text: brillaban
+            - text: estaban brillando
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was heating the milk when you called. (to a friend)
+          before: 'Estaba '
+          after: ' la leche cuando llamaste.'
+          accept:
+            - text: calentando
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The dog was trembling because it was cold.
+          answer:
+            text: El perro temblaba porque hacía frío.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: temblaba
+                base: temblar
+                reading: temblaba
+                item: es:word:temblar
+              - surface: porque
+                base: porque
+                reading: porque
+                item: es:word:porque
+              - surface: hacía
+                base: hacer
+                reading: hacía
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+          distractors:
+            - surface: tembló
+              base: temblar
+              reading: tembló
+              item: es:word:temblar
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It was a cold and damp day.
+          answer:
+            text: Era un día frío y húmedo.
+            tiles:
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: húmedo
+                base: húmedo
+                reading: húmedo
+                item: es:word:húmedo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sofá
+              match: sofa
+              item: es:word:sofá
+            - term: sillón
+              match: armchair
+              item: es:word:sillón
+            - term: armario
+              match: closet
+              item: es:word:armario
+            - term: lámpara
+              match: lamp
+              item: es:word:lámpara
+            - term: mesita
+              match: small table
+              item: es:word:mesita
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: amueblar
+              match: to furnish
+              item: es:word:amueblar
+            - term: manta
+              match: blanket
+              item: es:word:manta
+            - term: capa
+              match: layer
+              item: es:word:capa
+            - term: nevera
+              match: refrigerator
+              item: es:word:nevera
+            - term: congelador
+              match: freezer
+              item: es:word:congelador
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: frigorífico
+              match: refrigerator
+              item: es:word:frigorífico
+            - term: horno
+              match: oven
+              item: es:word:horno
+            - term: electrodoméstico
+              match: home appliance
+              item: es:word:electrodoméstico
+            - term: aparato
+              match: device
+              item: es:word:aparato
+            - term: plancha
+              match: iron
+              item: es:word:plancha
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: escoba
+              match: broom
+              item: es:word:escoba
+            - term: basura
+              match: garbage
+              item: es:word:basura
+            - term: colocar
+              match: to place
+              item: es:word:colocar
+            - term: colgar
+              match: to hang
+              item: es:word:colgar
+            - term: arreglar
+              match: to fix
+              item: es:word:arreglar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reparar
+              match: to repair
+              item: es:word:reparar
+            - term: taller
+              match: workshop
+              item: es:word:taller
+            - term: sencillo
+              match: simple
+              item: es:word:sencillo
+            - term: incómodo
+              match: uncomfortable
+              item: es:word:incómodo
+            - term: decorar
+              match: to decorate
+              item: es:word:decorar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: decoración
+              match: decoration
+              item: es:word:decoración
+            - term: dentro
+              match: inside
+              item: es:word:dentro
+            - term: afuera
+              match: outside
+              item: es:word:afuera
+            - term: arriba
+              match: up
+              item: es:word:arriba
+            - term: dormitorio
+              match: bedroom
+              item: es:word:dormitorio

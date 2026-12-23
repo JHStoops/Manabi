@@ -49,6 +49,10 @@ test.each([
   ['Nunca la uso.', 'nunca lo usar'],
   ['Siempre la casa está limpia.', 'siempre el casa estar limpio'],
   ['Llegamos cansadísimos.', 'llegar cansado'],
+  ['Corta la cebolla y pela las papas.', 'cortar el cebolla y pelar el papa'],
+  ['Venga conmigo.', 'venir conmigo'],
+  ['Fue construido por los romanos.', 'ser construir por el romano'],
+  ['La casa en la que vivía era vieja.', 'el casa en el que vivir ser viejo'],
   ['Fue un día larguísimo.', 'ser un día largo'],
 ])('%s', (text, bases) => {
   expect(

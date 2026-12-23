@@ -1,0 +1,1398 @@
+# A2 unit 88. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:holidays-plan
+section: es-en:a2-3
+title: Planning a vacation
+status: published
+lessons:
+  - key: es-en:a2:holidays-plan:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:balneario
+      - es:word:bañar
+      - es:word:sombrero
+      - es:word:coral
+      - es:word:océano
+      - es:word:hamaca
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: imperio
+              match: empire
+              item: es:word:imperio
+            - term: azteca
+              match: Aztec
+              item: es:word:azteca
+            - term: aimara
+              match: Aymara
+              item: es:word:aimara
+            - term: quechua
+              match: Quechua
+              item: es:word:quechua
+            - term: guaraní
+              match: Guaraní
+              item: es:word:guaraní
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anfiteatro
+              match: amphitheater
+              item: es:word:anfiteatro
+            - term: piedra
+              match: stone
+              item: es:word:piedra
+            - term: bronce
+              match: bronze
+              item: es:word:bronce
+            - term: cerámica
+              match: ceramics
+              item: es:word:cerámica
+            - term: artesanía
+              match: handicrafts
+              item: es:word:artesanía
+  - key: es-en:a2:holidays-plan:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:posada
+      - es:word:alojar
+      - es:word:recepción
+      - es:word:doble
+      - es:word:planificar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: antigüedad
+              match: antiquity
+              item: es:word:antigüedad
+            - term: civilización
+              match: civilization
+              item: es:word:civilización
+            - term: pirámide
+              match: pyramid
+              item: es:word:pirámide
+            - term: acueducto
+              match: aqueduct
+              item: es:word:acueducto
+            - term: conquista
+              match: conquest
+              item: es:word:conquista
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sacrificio
+              match: sacrifice
+              item: es:word:sacrificio
+            - term: sacrificar
+              match: to sacrifice
+              item: es:word:sacrificar
+            - term: ofrenda
+              match: offering
+              item: es:word:ofrenda
+            - term: tribu
+              match: tribe
+              item: es:word:tribu
+            - term: bárbaro
+              match: barbaric
+              item: es:word:bárbaro
+  - key: es-en:a2:holidays-plan:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:parque_nacional
+      - es:word:parque_natural
+      - es:word:cumbre
+      - es:word:laguna
+      - es:word:cueva
+      - es:word:cocodrilo
+      - es:word:delfín
+      - es:word:orquídea
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: conquistar
+              match: to conquer
+              item: es:word:conquistar
+            - term: invasión
+              match: invasion
+              item: es:word:invasión
+            - term: esclavo
+              match: slave
+              item: es:word:esclavo
+            - term: ejército
+              match: army
+              item: es:word:ejército
+            - term: soldado
+              match: soldier
+              item: es:word:soldado
+  - key: es-en:a2:holidays-plan:future-irregular
+    type: grammar
+    title: 'Tendré, haré, saldré: irregular futures'
+    status: published
+    items:
+      - es:grammar:future-irregular
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We will have a room with two beds.”?
+          options:
+            - text: Teneremos una habitación con dos camas.
+            - text: Tuvimos una habitación con dos camas.
+            - text: Tendremos una habitación con dos camas.
+            - text: Tendrán una habitación con dos camas.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What will you do in August? (to a friend)”?
+          options:
+            - text: ¿Qué hacerás en agosto?
+            - text: ¿Qué harás en agosto?
+            - text: ¿Qué hará en agosto?
+            - text: ¿Qué hacías en agosto?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There will be two concerts on the beach.”?
+          options:
+            - text: Habrán dos conciertos en la playa.
+            - text: Haberá dos conciertos en la playa.
+            - text: Habrá dos conciertos en la playa.
+            - text: Hubo dos conciertos en la playa.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The bus will leave at six.”?
+          options:
+            - text: El autobús salirá a las seis.
+            - text: El autobús saldré a las seis.
+            - text: El autobús saldrá a las seis.
+            - text: El autobús salía a las seis.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mis primos vendrán en julio.” mean?
+          options:
+            - text: My cousins came in July.
+            - text: My cousins will sell it in July.
+            - text: My cousins will come in July.
+            - text: My cousins used to come in July.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No podremos nadar en la laguna.” mean?
+          options:
+            - text: We will not be able to swim in the lagoon.
+            - text: We could not swim in the lagoon.
+            - text: They will not be able to swim in the lagoon.
+            - text: We do not want to swim in the lagoon.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mañana sabrás el precio.” mean?
+          options:
+            - text: You will pay the price tomorrow.
+            - text: I will know the price tomorrow.
+            - text: You will know the price tomorrow.
+            - text: You already knew the price.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Yo te ___ la verdad.” (decir) Which form is in the future?
+          options:
+            - text: deciré
+            - text: diré
+            - text: dije
+            - text: dirá
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Marta ___ su hamaca entre dos árboles.” (poner) Which form is in the
+            future?
+          options:
+            - text: ponerá
+            - text: puso
+            - text: pondrá
+            - text: pondré
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the future of “hay”?
+          options:
+            - text: había
+            - text: habrá
+            - text: hubo
+            - text: hará
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will have more time in summer. (future tense)
+          before: 'En verano '
+          after: ' más tiempo.'
+          accept:
+            - text: tendré
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It will be very hot at the beach. (future tense, use hacer)
+          before: ''
+          after: ' mucho calor en la playa.'
+          accept:
+            - text: Hará
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We will come by boat. (future tense)
+          before: ''
+          after: ' en barco.'
+          accept:
+            - text: Vendremos
+            - text: Nosotros vendremos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There will be a big party at the hotel. (future tense)
+          before: ''
+          after: ' una gran fiesta en el hotel.'
+          accept:
+            - text: Habrá
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Will you be able to help me? (to a friend, future tense)
+          before: ¿
+          after: ' ayudarme?'
+          accept:
+            - text: Podrás
+            - text: Tú podrás
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My parents will not want to sleep in a hammock. (future tense)
+          before: 'Mis padres no '
+          after: ' dormir en una hamaca.'
+          accept:
+            - text: querrán
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: salir
+          accept:
+            - text: saldré
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: hacer
+          accept:
+            - text: haremos
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ella
+          word: venir
+          accept:
+            - text: vendrá
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: poder
+          accept:
+            - text: podrán
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will put my hat in the suitcase.
+          answer:
+            text: Pondré mi sombrero en la maleta.
+            tiles:
+              - surface: pondré
+                base: poner
+                reading: pondré
+                item: es:word:poner
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: sombrero
+                base: sombrero
+                reading: sombrero
+                item: es:word:sombrero
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: maleta
+                base: maleta
+                reading: maleta
+                item: es:word:maleta
+          distractors:
+            - surface: puse
+              base: poner
+              reading: puse
+              item: es:word:poner
+            - surface: ponerá
+              base: ponerá
+              reading: ponerá
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They will tell us the price of the inn.
+          answer:
+            text: Nos dirán el precio de la posada.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: dirán
+                base: decir
+                reading: dirán
+                item: es:word:decir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: precio
+                base: precio
+                reading: precio
+                item: es:word:precio
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: posada
+                base: posada
+                reading: posada
+                item: es:word:posada
+          distractors:
+            - surface: dijeron
+              base: decir
+              reading: dijeron
+              item: es:word:decir
+            - surface: les
+              base: le
+              reading: les
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We will leave early for the national park.
+          answer:
+            text: Saldremos temprano para el parque nacional.
+            tiles:
+              - surface: saldremos
+                base: salir
+                reading: saldremos
+                item: es:word:salir
+              - surface: temprano
+                base: temprano
+                reading: temprano
+                item: es:word:temprano
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: parque nacional
+                base: parque nacional
+                reading: parque nacional
+                item: es:word:parque_nacional
+          distractors:
+            - surface: salían
+              base: salir
+              reading: salían
+              item: es:word:salir
+            - surface: salido
+              base: salir
+              reading: salido
+              item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 3
+              - 4
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What will we do if it rains?
+          answer:
+            text: ¿Qué haremos si llueve?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: haremos
+                base: hacer
+                reading: haremos
+                item: es:word:hacer
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Tomorrow there will be many people in the cave.
+          answer:
+            text: Mañana habrá mucha gente en la cueva.
+            tiles:
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: mucha
+                base: mucho
+                reading: mucha
+                item: es:word:mucho
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cueva
+                base: cueva
+                reading: cueva
+                item: es:word:cueva
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+              - 0
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:holidays-plan:si-present-future
+    type: grammar
+    title: 'Si llueve, no iremos: if this happens…'
+    status: published
+    items:
+      - es:grammar:si-present-future
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If it rains, we will not go to the beach.”?
+          options:
+            - text: Si lloverá, no iremos a la playa.
+            - text: Si llovió, no iremos a la playa.
+            - text: Si llueve, no fuimos a la playa.
+            - text: Si llueve, no iremos a la playa.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you want, I will go with you. (to a friend)”?
+          options:
+            - text: Si quieres, iré contigo.
+            - text: Si querrás, iré contigo.
+            - text: Si quieres, iré con ti.
+            - text: Si quieres, iba contigo.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We will see dolphins if we are lucky.”?
+          options:
+            - text: Veremos delfines si tenemos suerte.
+            - text: Veremos delfines si tendremos suerte.
+            - text: Vimos delfines si tenemos suerte.
+            - text: Veremos delfines si somos suerte.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “If the inn is full, we will look for a hotel.”?
+          options:
+            - text: Si la posada estará llena, buscaremos un hotel.
+            - text: Si la posada está llena, buscaremos un hotel.
+            - text: Si la posada está llena, buscamos un hotel ayer.
+            - text: Si la posada es llena, buscaremos un hotel.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Si no reservamos hoy, no habrá habitaciones.” mean?
+          options:
+            - text: If we do not book today, there will be no rooms.
+            - text: We did not book, so there were no rooms.
+            - text: If there are no rooms, we will not book today.
+            - text: We are not booking today because there are no rooms.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Iremos a la cumbre si hace buen tiempo.” mean?
+          options:
+            - text: We went to the summit because the weather was good.
+            - text: We will go to the summit when we have time.
+            - text: We will go to the summit if the weather is good.
+            - text: If we go to the summit, the weather will be good.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No sé si Pablo vendrá.” mean?
+          options:
+            - text: I do not know when Pablo will come.
+            - text: I do not know whether Pablo will come.
+            - text: I know that Pablo will not come.
+            - text: If Pablo comes, I will know it.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Si ___ dinero, compraremos dos sombreros.” Which form is right?
+          options:
+            - text: tenemos
+            - text: tendremos
+            - text: tuvimos
+            - text: tener
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Si llegas tarde, ___ el autobús.” Which form is right?
+          options:
+            - text: perdiste
+            - text: perdías
+            - text: perder
+            - text: perderás
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Si no llueve…” Which ending makes sense?
+          options:
+            - text: necesitaremos un impermeable.
+            - text: caminaremos hasta la laguna.
+            - text: caminamos ayer hasta la laguna.
+            - text: caminábamos hasta la laguna.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it is cold, we will not swim. (use hacer)
+          before: 'Si '
+          after: ' frío, no nadaremos.'
+          accept:
+            - text: hace
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If I have time, I will visit the cave. (future tense)
+          before: 'Si tengo tiempo, '
+          after: ' la cueva.'
+          accept:
+            - text: visitaré
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you do not hurry, we will leave without you. (to a friend, future
+            tense, use salir)
+          before: 'Si no te das prisa, '
+          after: ' sin ti.'
+          accept:
+            - text: saldremos
+            - text: nosotros saldremos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They will sleep in the car if they do not find an inn.
+          before: 'Dormirán en el carro si no '
+          after: ' una posada.'
+          accept:
+            - text: encuentran
+            - text: hallan
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What will you do if you miss the flight? (to a friend)
+          before: '¿Qué harás si '
+          after: ' el vuelo?'
+          accept:
+            - text: pierdes
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If Marta comes, there will be six of us at the table.
+          before: 'Si Marta '
+          after: ', seremos seis en la mesa.'
+          accept:
+            - text: viene
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you come in January, you will see the snow. (to a friend)
+          answer:
+            text: Si vienes en enero, verás la nieve.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: vienes
+                base: venir
+                reading: vienes
+                item: es:word:venir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: enero
+                base: enero
+                reading: enero
+                item: es:word:enero
+              - surface: verás
+                base: ver
+                reading: verás
+                item: es:word:ver
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: nieve
+                base: nieve
+                reading: nieve
+                item: es:word:nieve
+          distractors:
+            - surface: vendrás
+              base: venir
+              reading: vendrás
+              item: es:word:venir
+            - surface: viste
+              base: vestir
+              reading: viste
+              item: es:word:vestir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will buy the hammock if it is not expensive.
+          answer:
+            text: Compraré la hamaca si no es cara.
+            tiles:
+              - surface: compraré
+                base: comprar
+                reading: compraré
+                item: es:word:comprar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: hamaca
+                base: hamaca
+                reading: hamaca
+                item: es:word:hamaca
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cara
+                base: caro
+                reading: cara
+                item: es:word:caro
+          distractors:
+            - surface: será
+              base: ser
+              reading: será
+              item: es:word:ser
+            - surface: compré
+              base: comprar
+              reading: compré
+              item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If we leave now, we will arrive before lunch.
+          answer:
+            text: Si salimos ahora, llegaremos antes del almuerzo.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: salimos
+                base: salir
+                reading: salimos
+                item: es:word:salir
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+              - surface: llegaremos
+                base: llegar
+                reading: llegaremos
+                item: es:word:llegar
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: almuerzo
+                base: almuerzo
+                reading: almuerzo
+                item: es:word:almuerzo
+          distractors:
+            - surface: saldremos
+              base: salir
+              reading: saldremos
+              item: es:word:salir
+            - surface: llegaron
+              base: llegar
+              reading: llegaron
+              item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: If you help me, we will finish soon. (to a friend)
+          answer:
+            text: Si me ayudas, terminaremos pronto.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: ayudas
+                base: ayudar
+                reading: ayudas
+                item: es:word:ayudar
+              - surface: terminaremos
+                base: terminar
+                reading: terminaremos
+                item: es:word:terminar
+              - surface: pronto
+                base: pronto
+                reading: pronto
+                item: es:word:pronto
+          distractors:
+            - surface: ayudarás
+              base: ayudar
+              reading: ayudarás
+              item: es:word:ayudar
+            - surface: terminaron
+              base: terminar
+              reading: terminaron
+              item: es:word:terminar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If it is sunny, we will have lunch in the garden.
+          answer:
+            text: Si hace sol, almorzaremos en el jardín.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+              - surface: almorzaremos
+                base: almorzar
+                reading: almorzaremos
+                item: es:word:almorzar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jardín
+                base: jardín
+                reading: jardín
+                item: es:word:jardín
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If I win a million, I will travel around the world.
+          answer:
+            text: Si gano un millón, viajaré por el mundo.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: gano
+                base: ganar
+                reading: gano
+                item: es:word:ganar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: millón
+                base: millón
+                reading: millón
+                item: es:word:millón
+              - surface: viajaré
+                base: viajar
+                reading: viajaré
+                item: es:word:viajar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mundo
+                base: mundo
+                reading: mundo
+                item: es:word:mundo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We will not go if there are crocodiles.
+          answer:
+            text: No iremos si hay cocodrilos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: iremos
+                base: ir
+                reading: iremos
+                item: es:word:ir
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: cocodrilos
+                base: cocodrilo
+                reading: cocodrilos
+                item: es:word:cocodrilo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:a2:holidays-plan:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:holidays-plan:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We will stay at an inn near the ocean.”?
+          options:
+            - text: Nos alojamos en una posada cerca del océano el año pasado.
+            - text: Se alojarán en una posada cerca del océano.
+            - text: Nos alojaremos en una posada cerca del océano.
+            - text: Nos alojaremos en una posada lejos del océano.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Quiero una habitación doble, por favor.” mean?
+          options:
+            - text: I want a double room, please.
+            - text: I want two rooms, please.
+            - text: I want a room with a view, please.
+            - text: I want a bigger room, please.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do you ask for the key to your hotel room?
+          options:
+            - text: en la cumbre
+            - text: en la laguna
+            - text: en el océano
+            - text: en la recepción
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which animal lives in the ocean and is not dangerous?
+          options:
+            - text: el cocodrilo
+            - text: la vaca
+            - text: el conejo
+            - text: el delfín
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What do you wear on your head when it is sunny?
+          options:
+            - text: el sombrero
+            - text: la hamaca
+            - text: el guante
+            - text: el coral
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it is hot, I will sleep in the hammock. (future tense)
+          before: 'Si hace calor, '
+          after: ' en la hamaca.'
+          accept:
+            - text: dormiré
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There will be many flowers in the park. (future tense)
+          before: ''
+          after: ' muchas flores en el parque.'
+          accept:
+            - text: Habrá
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When I was a boy, we used to go to that beach every summer.
+          before: 'De niño, '
+          after: ' a esa playa todos los veranos.'
+          accept:
+            - text: íbamos
+            - text: nosotros íbamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We have to plan the trip well.
+          answer:
+            text: Tenemos que planificar bien el viaje.
+            tiles:
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: planificar
+                base: planificar
+                reading: planificar
+                item: es:word:planificar
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: planificaremos
+              base: planificar
+              reading: planificaremos
+              item: es:word:planificar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The children bathed in the lagoon.
+          answer:
+            text: Los niños se bañaron en la laguna.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: bañaron
+                base: bañar
+                reading: bañaron
+                item: es:word:bañar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: laguna
+                base: laguna
+                reading: laguna
+                item: es:word:laguna
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: futuro
+              match: future
+              item: es:word:futuro
+            - term: horóscopo
+              match: horoscope
+              item: es:word:horóscopo
+            - term: adivinar
+              match: to guess
+              item: es:word:adivinar
+            - term: signo
+              match: sign
+              item: es:word:signo
+            - term: capricornio
+              match: Capricorn
+              item: es:word:capricornio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: porvenir
+              match: future
+              item: es:word:porvenir
+            - term: virgo
+              match: Virgo
+              item: es:word:virgo
+            - term: probablemente
+              match: probably
+              item: es:word:probablemente
+            - term: fortuna
+              match: fortune
+              item: es:word:fortuna
+            - term: millonario
+              match: millionaire
+              item: es:word:millonario
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: multimillonario
+              match: multimillionaire
+              item: es:word:multimillonario
+            - term: millón
+              match: million
+              item: es:word:millón
+            - term: fracaso
+              match: failure
+              item: es:word:fracaso
+            - term: esperanza
+              match: hope
+              item: es:word:esperanza
+            - term: deseo
+              match: wish
+              item: es:word:deseo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: destinar
+              match: to assign
+              item: es:word:destinar
+            - term: determinar
+              match: to determine
+              item: es:word:determinar
+            - term: transformar
+              match: to transform
+              item: es:word:transformar
+            - term: avanzar
+              match: to advance
+              item: es:word:avanzar
+            - term: inventar
+              match: to invent
+              item: es:word:inventar

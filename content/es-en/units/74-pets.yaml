@@ -1,0 +1,1335 @@
+# A2 unit 74. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:pets
+section: es-en:a2-1
+title: Pets and farm animals
+status: published
+lessons:
+  - key: es-en:a2:pets:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:gato
+      - es:word:conejo
+      - es:word:pez
+      - es:word:pato
+      - es:word:paloma
+      - es:word:toro
+      - es:word:vaca
+      - es:word:cerdo
+      - es:word:cordero
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: accidente
+              match: accident
+              item: es:word:accidente
+            - term: romper
+              match: to break
+              item: es:word:romper
+            - term: moto
+              match: motorcycle
+              item: es:word:moto
+            - term: motor
+              match: engine
+              item: es:word:motor
+            - term: rueda
+              match: wheel
+              item: es:word:rueda
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: manejar
+              match: to drive
+              item: es:word:manejar
+            - term: chofer
+              match: driver
+              item: es:word:chofer
+            - term: vehículo
+              match: vehicle
+              item: es:word:vehículo
+            - term: peligro
+              match: danger
+              item: es:word:peligro
+            - term: grave
+              match: serious
+              item: es:word:grave
+  - key: es-en:a2:pets:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:pata
+      - es:word:pluma
+      - es:word:huella
+      - es:word:criar
+      - es:word:alimentar
+      - es:word:jardinero
+      - es:word:regar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: polvo
+              match: dust
+              item: es:word:polvo
+            - term: urgencia
+              match: emergency
+              item: es:word:urgencia
+            - term: urgente
+              match: urgent
+              item: es:word:urgente
+            - term: enfermero
+              match: nurse
+              item: es:word:enfermero
+            - term: enfermería
+              match: infirmary
+              item: es:word:enfermería
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resultar
+              match: to turn out
+              item: es:word:resultar
+            - term: accidente
+              match: accident
+              item: es:word:accidente
+            - term: romper
+              match: to break
+              item: es:word:romper
+            - term: moto
+              match: motorcycle
+              item: es:word:moto
+            - term: motor
+              match: engine
+              item: es:word:motor
+  - key: es-en:a2:pets:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:fiel
+      - es:word:tonto
+      - es:word:desaparecer
+      - es:word:aparecer
+      - es:word:hallar
+      - es:word:devolver
+      - es:word:cuidado
+      - es:word:asustar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: emergencia
+              match: emergency
+              item: es:word:emergencia
+            - term: pierna
+              match: leg
+              item: es:word:pierna
+            - term: rodilla
+              match: knee
+              item: es:word:rodilla
+            - term: conductor
+              match: driver
+              item: es:word:conductor
+            - term: conducir
+              match: to drive
+              item: es:word:conducir
+  - key: es-en:a2:pets:preterite-review
+    type: grammar
+    title: All the simple past together
+    status: published
+    items:
+      - es:grammar:preterite-review
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My cat disappeared last night.”?
+          options:
+            - text: Mi gato desapareció anoche.
+            - text: Mi gato desaparezó anoche.
+            - text: Mi gato apareció anoche.
+            - text: Mi gato desaparece anoche.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We fed the pigs this morning.”?
+          options:
+            - text: Alimentaron a los cerdos esta mañana.
+            - text: Alimentamos a los cerdos esta mañana.
+            - text: Alimentimos a los cerdos esta mañana.
+            - text: Alimentamos a los corderos esta mañana.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog did not want to come in.”?
+          options:
+            - text: El perro no quiso entrar.
+            - text: El perro no querió entrar.
+            - text: El perro no quise entrar.
+            - text: El perro no quiere entrar.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I brought the fish home in a bag.”?
+          options:
+            - text: Traí el pez a casa en una bolsa.
+            - text: Traje el pez a casa en una bolsa.
+            - text: Trajo el pez a casa en una bolsa.
+            - text: Traigo el pez a casa en una bolsa.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El pato durmió en el jardín.” mean?
+          options:
+            - text: The duck died in the garden.
+            - text: The duck slept in the garden.
+            - text: The duck sleeps in the garden.
+            - text: The duck got lost in the garden.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Devolví el conejo a la tienda.” mean?
+          options:
+            - text: I bought the rabbit at the store.
+            - text: I returned the rabbit to the store.
+            - text: He returned the rabbit to the store.
+            - text: I forgot the rabbit at the store.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Quién le dio agua al caballo?” mean?
+          options:
+            - text: Who saw the horse in the water?
+            - text: Who gave the horse water?
+            - text: Who gives the horse water?
+            - text: Who took the horse to the water?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ayer las palomas ___ al parque.” (venir) Which form is right?
+          options:
+            - text: vinieron
+            - text: venieron
+            - text: vino
+            - text: vienen
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is not in the past?
+          options:
+            - text: trajo
+            - text: fue
+            - text: trae
+            - text: pidió
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Elena estuvo aquí.” Which verb is “estuvo”?
+          options:
+            - text: estar
+            - text: ser
+            - text: tener
+            - text: estudiar
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I looked for the cat all afternoon.
+          before: ''
+          after: ' al gato toda la tarde.'
+          accept:
+            - text: Busqué
+            - text: Yo busqué
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We had to call the neighbors.
+          before: ''
+          after: ' que llamar a los vecinos.'
+          accept:
+            - text: Tuvimos
+            - text: Nosotros tuvimos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Elena asked for help. (use pedir)
+          before: 'Elena '
+          after: ' ayuda.'
+          accept:
+            - text: pidió
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The dog went out and did not come back.
+          before: 'El perro salió y no '
+          after: .
+          accept:
+            - text: volvió
+            - text: regresó
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My grandparents raised cows for thirty years.
+          before: 'Mis abuelos '
+          after: ' vacas durante treinta años.'
+          accept:
+            - text: criaron
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Where did you put the cat's food? (to a friend)
+          before: '¿Dónde '
+          after: ' la comida del gato?'
+          accept:
+            - text: pusiste
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: regar
+          accept:
+            - text: regué
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: decir
+          accept:
+            - text: dijeron
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: estar
+          accept:
+            - text: estuvimos
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: yo
+          word: hacer
+          accept:
+            - text: hice
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cat scared the pigeons.
+          answer:
+            text: El gato asustó a las palomas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gato
+                base: gato
+                reading: gato
+                item: es:word:gato
+              - surface: asustó
+                base: asustar
+                reading: asustó
+                item: es:word:asustar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: palomas
+                base: paloma
+                reading: palomas
+                item: es:word:paloma
+          distractors:
+            - surface: asusté
+              base: asustar
+              reading: asusté
+              item: es:word:asustar
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The gardener watered the flowers and left.
+          answer:
+            text: El jardinero regó las flores y salió.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jardinero
+                base: jardinero
+                reading: jardinero
+                item: es:word:jardinero
+              - surface: regó
+                base: regar
+                reading: regó
+                item: es:word:regar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: flores
+                base: flor
+                reading: flores
+                item: es:word:flor
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: salió
+                base: salir
+                reading: salió
+                item: es:word:salir
+          distractors:
+            - surface: regué
+              base: regar
+              reading: regué
+              item: es:word:regar
+            - surface: salí
+              base: salir
+              reading: salí
+              item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We found the footprints of a big animal.
+          answer:
+            text: Encontramos las huellas de un animal grande.
+            tiles:
+              - surface: encontramos
+                base: encontrar
+                reading: encontramos
+                item: es:word:encontrar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: huellas
+                base: huella
+                reading: huellas
+                item: es:word:huella
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: animal
+                base: animal
+                reading: animal
+                item: es:word:animal
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+          distractors:
+            - surface: encontraron
+              base: encontrar
+              reading: encontraron
+              item: es:word:encontrar
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The horse fell and broke a leg.
+          answer:
+            text: El caballo se cayó y se rompió una pata.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: caballo
+                base: caballo
+                reading: caballo
+                item: es:word:caballo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: cayó
+                base: caer
+                reading: cayó
+                item: es:word:caer
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: rompió
+                base: romper
+                reading: rompió
+                item: es:word:romper
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: pata
+                base: pata
+                reading: pata
+                item: es:word:pata
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I saw the ducks and took a photo.
+          answer:
+            text: Vi los patos y saqué una foto.
+            tiles:
+              - surface: vi
+                base: ver
+                reading: vi
+                item: es:word:ver
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: patos
+                base: pato
+                reading: patos
+                item: es:word:pato
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: saqué
+                base: sacar
+                reading: saqué
+                item: es:word:sacar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: foto
+                base: foto
+                reading: foto
+                item: es:word:foto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a2:pets:nadie-nada-past
+    type: grammar
+    title: 'No vi a nadie: nobody and nothing in the past'
+    status: published
+    items:
+      - es:grammar:nadie-nada-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I did not see anyone.”?
+          options:
+            - text: No vi a alguien.
+            - text: Vi a nadie.
+            - text: Nadie me vio.
+            - text: No vi a nadie.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Nobody called.”?
+          options:
+            - text: Nadie llamó.
+            - text: Nadie no llamó.
+            - text: A nadie llamó.
+            - text: Nadie llamaron.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The cat ate nothing.”?
+          options:
+            - text: El gato comió nada.
+            - text: El gato no comió algo.
+            - text: El gato nada no comió.
+            - text: El gato no comió nada.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “They never returned the money.”?
+          options:
+            - text: Nunca no devolvieron el dinero.
+            - text: Nunca devolvieron el dinero.
+            - text: Nadie devolvieron el dinero.
+            - text: No nunca devolvieron el dinero.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No encontramos ninguna huella.” mean?
+          options:
+            - text: We did not find any footprints.
+            - text: We found some footprints.
+            - text: We did not look for footprints.
+            - text: We only found one footprint.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Nadie me dijo nada.” mean?
+          options:
+            - text: I did not tell anyone anything.
+            - text: Nobody told me anything.
+            - text: Somebody told me something.
+            - text: They told me everything.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Marta no vino, y Pablo tampoco.” mean?
+          options:
+            - text: Marta did not come, and Pablo did not either.
+            - text: Marta did not come, but Pablo did.
+            - text: Marta came, but Pablo did not.
+            - text: Marta and Pablo both came.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Quién te ayudó?” Which answer fits?
+          options:
+            - text: Nada.
+            - text: Nunca.
+            - text: Nadie.
+            - text: Tampoco.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No le di la llave ___ nadie.” Which word is missing?
+          options:
+            - text: de
+            - text: por
+            - text: a
+            - text: en
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means the same as “Nadie llamó”?
+          options:
+            - text: No llamó nadie.
+            - text: No llamó a nadie.
+            - text: Llamó nadie.
+            - text: No llamaste nunca.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I did not say anything.
+          before: 'No dije '
+          after: .
+          accept:
+            - text: nada
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Nobody fed the fish.
+          before: ''
+          after: ' alimentó a los peces.'
+          accept:
+            - text: Nadie
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The gardener did not talk to anyone.
+          before: 'El jardinero no habló con '
+          after: .
+          accept:
+            - text: nadie
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I never had a cat.
+          before: ''
+          after: ' tuve un gato.'
+          accept:
+            - text: Nunca
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I did not see any cows.
+          before: 'No vi '
+          after: ' vaca.'
+          accept:
+            - text: ninguna
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The dog did not eat, and it did not drink either.
+          before: 'El perro no comió y '
+          after: ' bebió.'
+          accept:
+            - text: tampoco
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We did not buy anything at the market.
+          answer:
+            text: No compramos nada en el mercado.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: compramos
+                base: comprar
+                reading: compramos
+                item: es:word:comprar
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mercado
+                base: mercado
+                reading: mercado
+                item: es:word:mercado
+          distractors:
+            - surface: nadie
+              base: nadie
+              reading: nadie
+              item: es:word:nadie
+            - surface: algo
+              base: algo
+              reading: algo
+              item: es:word:algo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Nobody saw the accident.
+          answer:
+            text: Nadie vio el accidente.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: vio
+                base: ver
+                reading: vio
+                item: es:word:ver
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: accidente
+                base: accidente
+                reading: accidente
+                item: es:word:accidente
+          distractors:
+            - surface: no
+              base: no
+              reading: no
+              item: es:word:no
+            - surface: vieron
+              base: ver
+              reading: vieron
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I did not call anyone.
+          answer:
+            text: No llamé a nadie.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: llamé
+                base: llamar
+                reading: llamé
+                item: es:word:llamar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+          distractors:
+            - surface: nada
+              base: nada
+              reading: nada
+              item: es:word:nada
+            - surface: llamó
+              base: llamar
+              reading: llamó
+              item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Lucía never forgot her first dog.
+          answer:
+            text: Lucía nunca olvidó a su primer perro.
+            tiles:
+              - surface: Lucía
+                base: Lucía
+                reading: Lucía
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: olvidó
+                base: olvidar
+                reading: olvidó
+                item: es:word:olvidar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: primer
+                base: primero
+                reading: primer
+                item: es:word:primero
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+          distractors:
+            - surface: nadie
+              base: nadie
+              reading: nadie
+              item: es:word:nadie
+            - surface: no
+              base: no
+              reading: no
+              item: es:word:no
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Nobody told us the truth.
+          answer:
+            text: Nadie nos dijo la verdad.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: dijo
+                base: decir
+                reading: dijo
+                item: es:word:decir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I did not bring anything for the cat.
+          answer:
+            text: No traje nada para el gato.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: traje
+                base: traer
+                reading: traje
+                item: es:word:traer
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gato
+                base: gato
+                reading: gato
+                item: es:word:gato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Nobody wanted to help me.
+          answer:
+            text: Nadie quiso ayudarme.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: quiso
+                base: querer
+                reading: quiso
+                item: es:word:querer
+              - surface: ayudarme
+                base: ayudar
+                reading: ayudarme
+                item: es:word:ayudar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:a2:pets:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:pets:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The bird lost a feather.”?
+          options:
+            - text: El pájaro perdió una pluma.
+            - text: El pájaro perdió una pata.
+            - text: El pájaro pierde una pluma.
+            - text: El pájaro perdí una pluma.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Mi perro es muy fiel.” mean?
+          options:
+            - text: My dog is very faithful.
+            - text: My dog is very silly.
+            - text: My dog is very old.
+            - text: My dog is very happy.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “aparecer”?
+          options:
+            - text: desaparecer
+            - text: hallar
+            - text: asustar
+            - text: devolver
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “¡___! El toro está muy cerca.” Which word fits?
+          options:
+            - text: Pluma
+            - text: Bienvenido
+            - text: Cuidado
+            - text: Huella
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Sofía watered the plants yesterday.
+          before: 'Sofía '
+          after: ' las plantas ayer.'
+          accept:
+            - text: regó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did not see anyone in the garden.
+          before: 'No vi a '
+          after: ' en el jardín.'
+          accept:
+            - text: nadie
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He returned the dog to its owner. (use devolver)
+          before: ''
+          after: ' el perro a su dueño.'
+          accept:
+            - text: Devolvió
+            - text: Él devolvió
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: That dog is not silly.
+          answer:
+            text: Ese perro no es tonto.
+            tiles:
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: tonto
+                base: tonto
+                reading: tonto
+                item: es:word:tonto
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: tonta
+              base: tonto
+              reading: tonta
+              item: es:word:tonto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We gave water to the pigs and the cows.
+          answer:
+            text: Les dimos agua a los cerdos y a las vacas.
+            tiles:
+              - surface: les
+                base: le
+                reading: les
+                item: es:word:le
+              - surface: dimos
+                base: dar
+                reading: dimos
+                item: es:word:dar
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: cerdos
+                base: cerdo
+                reading: cerdos
+                item: es:word:cerdo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: vacas
+                base: vaca
+                reading: vacas
+                item: es:word:vaca
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: campeonato
+              match: championship
+              item: es:word:campeonato
+            - term: jugador
+              match: player
+              item: es:word:jugador
+            - term: ganador
+              match: winner
+              item: es:word:ganador
+            - term: derrotar
+              match: to defeat
+              item: es:word:derrotar
+            - term: victoria
+              match: victory
+              item: es:word:victoria
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vencer
+              match: to defeat
+              item: es:word:vencer
+            - term: lograr
+              match: to achieve
+              item: es:word:lograr
+            - term: baloncesto
+              match: basketball
+              item: es:word:baloncesto
+            - term: béisbol
+              match: baseball
+              item: es:word:béisbol
+            - term: golf
+              match: golf
+              item: es:word:golf
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atlético
+              match: athletic
+              item: es:word:atlético
+            - term: pista
+              match: court
+              item: es:word:pista
+            - term: salto
+              match: jump
+              item: es:word:salto
+            - term: estrellar
+              match: to crash
+              item: es:word:estrellar
+            - term: aficionado
+              match: fan
+              item: es:word:aficionado
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afición
+              match: hobby
+              item: es:word:afición
+            - term: espectador
+              match: spectator
+              item: es:word:espectador
+            - term: aplaudir
+              match: to applaud
+              item: es:word:aplaudir
+            - term: emocionante
+              match: exciting
+              item: es:word:emocionante
+            - term: emocionar
+              match: to move
+              item: es:word:emocionar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: triunfar
+              match: to win
+              item: es:word:triunfar
+            - term: récord
+              match: record
+              item: es:word:récord
+            - term: quinto
+              match: fifth
+              item: es:word:quinto
+            - term: sexto
+              match: sixth
+              item: es:word:sexto
+            - term: séptimo
+              match: seventh
+              item: es:word:séptimo
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: octavo
+              match: eighth
+              item: es:word:octavo
+            - term: noveno
+              match: ninth
+              item: es:word:noveno
+            - term: décimo
+              match: tenth
+              item: es:word:décimo
+            - term: postre
+              match: dessert
+              item: es:word:postre
+            - term: pastel
+              match: cake
+              item: es:word:pastel
