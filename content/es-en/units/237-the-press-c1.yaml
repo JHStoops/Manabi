@@ -1,0 +1,1299 @@
+# C1 unit 237. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:the-press-c1
+section: es-en:c1-2
+title: Reading between the lines
+status: published
+lessons:
+  - key: es-en:c1:the-press-c1:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:mediático
+      - es:word:polémica
+      - es:word:controvertir
+      - es:word:incidente
+      - es:word:incidir
+      - es:word:repercutir
+      - es:word:propagar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acusación
+              match: accusation
+              item: es:word:acusación
+            - term: condena
+              match: sentence
+              item: es:word:condena
+            - term: coartada
+              match: alibi
+              item: es:word:coartada
+            - term: culpabilidad
+              match: guilt
+              item: es:word:culpabilidad
+            - term: culpabilizar
+              match: to blame
+              item: es:word:culpabilizar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sanción
+              match: sanction
+              item: es:word:sanción
+            - term: indicio
+              match: sign
+              item: es:word:indicio
+            - term: corroborar
+              match: to corroborate
+              item: es:word:corroborar
+            - term: verificar
+              match: to verify
+              item: es:word:verificar
+            - term: revisión
+              match: review
+              item: es:word:revisión
+  - key: es-en:c1:the-press-c1:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:crucial
+      - es:word:relevancia
+      - es:word:impactante
+      - es:word:impactar
+      - es:word:insólito
+      - es:word:imaginable
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sentencia
+              match: sentence
+              item: es:word:sentencia
+            - term: homicidio
+              match: homicide
+              item: es:word:homicidio
+            - term: forense
+              match: forensic
+              item: es:word:forense
+            - term: preso
+              match: prisoner
+              item: es:word:preso
+            - term: custodia
+              match: custody
+              item: es:word:custodia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: agresor
+              match: attacker
+              item: es:word:agresor
+            - term: agredir
+              match: to attack
+              item: es:word:agredir
+            - term: malvado
+              match: evil
+              item: es:word:malvado
+            - term: inducir
+              match: to induce
+              item: es:word:inducir
+            - term: incitar
+              match: to incite
+              item: es:word:incitar
+  - key: es-en:c1:the-press-c1:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:parcial
+      - es:word:ambiguo
+      - es:word:contradictorio
+      - es:word:contrastar
+      - es:word:enfoque
+      - es:word:enfatizar
+      - es:word:perspectiva
+      - es:word:antecedente
+      - es:word:contribución
+      - es:word:encuestar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prisionero
+              match: prisoner
+              item: es:word:prisionero
+            - term: árbitro
+              match: referee
+              item: es:word:árbitro
+            - term: judicial
+              match: judicial
+              item: es:word:judicial
+            - term: tribunal
+              match: court
+              item: es:word:tribunal
+            - term: imputar
+              match: to attribute
+              item: es:word:imputar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inspección
+              match: inspection
+              item: es:word:inspección
+            - term: acusación
+              match: accusation
+              item: es:word:acusación
+            - term: condena
+              match: sentence
+              item: es:word:condena
+            - term: coartada
+              match: alibi
+              item: es:word:coartada
+            - term: culpabilidad
+              match: guilt
+              item: es:word:culpabilidad
+  - key: es-en:c1:the-press-c1:hedging
+    type: grammar
+    title: 'Al parecer, por lo visto, dicen que: without vouching for it'
+    status: published
+    items:
+      - es:grammar:hedging
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Apparently, nobody knew it. (use visto)”?
+          options:
+            - text: Por el visto, nadie lo sabía.
+            - text: Por lo visto, nadie lo sabía.
+            - text: Por lo vista, nadie lo sabía.
+            - text: Para lo visto, nadie lo sabía.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I understand that the judge is biased.”?
+          options:
+            - text: Tengo entender que el juez es parcial.
+            - text: Tengo entendido de que el juez sea parcial.
+            - text: He entendiendo que el juez es parcial.
+            - text: Tengo entendido que el juez es parcial.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “In a way, she's right.”?
+          options:
+            - text: En un cierto de modo, tiene razón.
+            - text: En cierto modo, tiene razón.
+            - text: De cierta moda, tiene razón.
+            - text: En modo cierto que, tiene razón.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He gives the impression that he does not care.”?
+          options:
+            - text: Da la impresión que de no le importa.
+            - text: Da la impresión de que no le importa.
+            - text: Hace la impresión de que no le importe.
+            - text: Da impresión de no le importa.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Seguramente lloverá.” mean?
+          options:
+            - text: It will certainly rain.
+            - text: It will probably rain.
+            - text: It is safe to go out in the rain.
+            - text: It rained for sure.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Si mal no recuerdo, fue en abril.” mean?
+          options:
+            - text: I have bad memories of April.
+            - text: I do not remember what was wrong in April.
+            - text: If I remember rightly, it was in April.
+            - text: If I do not remember it, it was not in April.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Estoy de acuerdo hasta cierto punto.” mean?
+          options:
+            - text: I agree until a certain date.
+            - text: I agree with every point.
+            - text: I certainly agree with that point.
+            - text: I agree up to a point.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one tells you that the writer only heard it?
+          options:
+            - text: dicen que
+            - text: sin duda
+            - text: está claro que
+            - text: he visto que
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Parece ser que ___ un malentendido.” Which form fits?
+          options:
+            - text: hubo
+            - text: hubiera
+            - text: haya de
+            - text: haber
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___, el alcalde y el juez son primos.” (as far as people say) Which one
+            fits?
+          options:
+            - text: Sin embargo
+            - text: Al parecer
+            - text: A cambio
+            - text: En conclusión
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Apparently, there was an incident. (use parecer)
+          before: 'Al '
+          after: ', hubo un incidente.'
+          accept:
+            - text: parecer
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Unless I am mistaken, today is Tuesday. (use equivocarse)
+          before: 'Si no me '
+          after: ', hoy es martes.'
+          accept:
+            - text: equivoco
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I understand that you are leaving. (polite; use entendido)
+          before: 'Tengo '
+          after: ' que se va.'
+          accept:
+            - text: entendido
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Up to a point, the article is true. (use cierto)
+          before: 'Hasta '
+          after: ' punto, el artículo es verdad.'
+          accept:
+            - text: cierto
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Apparently, the journalist received money. (use visto)
+          before: 'Por lo '
+          after: ', el periodista recibió dinero.'
+          accept:
+            - text: visto
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He probably does not know it. (use seguramente)
+          before: ''
+          after: ' no lo sabe.'
+          accept:
+            - text: Seguramente
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It seems that the controversy continues. (use parece ser, la polémica,
+            seguir)
+          answer:
+            text: Parece ser que la polémica sigue.
+            tiles:
+              - surface: parece
+                base: parecer
+                reading: parece
+                item: es:word:parecer
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: polémica
+                base: polémica
+                reading: polémica
+                item: es:word:polémica
+              - surface: sigue
+                base: seguir
+                reading: sigue
+                item: es:word:seguir
+          distractors:
+            - surface: siga
+              base: seguir
+              reading: siga
+              item: es:word:seguir
+            - surface: estar
+              base: estar
+              reading: estar
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It gives the impression that nobody reads. (use dar, leer)
+          answer:
+            text: Da la impresión de que nadie lee.
+            tiles:
+              - surface: da
+                base: dar
+                reading: da
+                item: es:word:dar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: impresión
+                base: impresión
+                reading: impresión
+                item: es:word:impresión
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: lee
+                base: leer
+                reading: lee
+                item: es:word:leer
+          distractors:
+            - surface: lea
+              base: leer
+              reading: lea
+              item: es:word:leer
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Apparently, the news was false. (use por lo visto, ser falso: era)'
+          answer:
+            text: Por lo visto, la noticia era falsa.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: visto
+                base: vestir
+                reading: visto
+                item: es:word:vestir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noticia
+                base: noticia
+                reading: noticia
+                item: es:word:noticia
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: falsa
+                base: falso
+                reading: falsa
+                item: es:word:falso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In a way, I understand him. (use en cierto modo, comprender)
+          answer:
+            text: En cierto modo, lo comprendo.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cierto
+                base: cierto
+                reading: cierto
+                item: es:word:cierto
+              - surface: modo
+                base: modo
+                reading: modo
+                item: es:word:modo
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: comprendo
+                base: comprender
+                reading: comprendo
+                item: es:word:comprender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I understand that they are divorced. (use tener entendido, estar)
+          answer:
+            text: Tengo entendido que están divorciados.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: entendido
+                base: entender
+                reading: entendido
+                item: es:word:entender
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: divorciados
+                base: divorciado
+                reading: divorciados
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: They will probably come by car. (use seguramente, en coche)
+          answer:
+            text: Seguramente vendrán en coche.
+            tiles:
+              - surface: seguramente
+                base: seguramente
+                reading: seguramente
+              - surface: vendrán
+                base: venir
+                reading: vendrán
+                item: es:word:venir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: They say that he is very rich. (use decir)
+          answer:
+            text: Dicen que es muy rico.
+            tiles:
+              - surface: dicen
+                base: decir
+                reading: dicen
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: rico
+                base: rico
+                reading: rico
+                item: es:word:rico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c1:the-press-c1:textual-reference
+    type: grammar
+    title: 'Dicho, el citado, este último: pointing back in a text'
+    status: published
+    items:
+      - es:grammar:textual-reference
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the said article”?
+          options:
+            - text: dicho artículo
+            - text: el dicho artículo de
+            - text: lo dicho artículo
+            - text: artículo dicho el
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Luis and Pablo argued. The latter left.”?
+          options:
+            - text: Luis y Pablo discutieron. Aquel primero se fue último.
+            - text: Luis y Pablo discutieron. El tarde se fue.
+            - text: Luis y Pablo discutieron. Ello se fue.
+            - text: Luis y Pablo discutieron. Este último se fue.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Prices rose. Because of this, there were protests.
+            (formal)”?
+          options:
+            - text: Subieron los precios. Por él, hubo protestas.
+            - text: Subieron los precios. Por el que, hubo protestas.
+            - text: Subieron los precios. Por ello, hubo protestas.
+            - text: Subieron los precios. Para ello que, hubo protestas.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Nobody expected such a reaction.”?
+          options:
+            - text: Nadie esperaba tan reacción.
+            - text: Nadie esperaba una tal que reacción.
+            - text: Nadie esperaba tala reacción.
+            - text: Nadie esperaba tal reacción.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “A continuación, el citado periodista tomó la palabra.” mean?
+          options:
+            - text: Next, the journalist mentioned above took the floor.
+            - text: The journalist went on with the same word.
+            - text: The journalist quoted what came next.
+            - text: The word of the journalist was continued.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Todo ello repercute en la población.” mean?
+          options:
+            - text: Everybody affects the population.
+            - text: All this affects the population.
+            - text: He affects the whole population.
+            - text: The population repeats all this.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Como se dijo más arriba, no hay pruebas.” mean?
+          options:
+            - text: As they said upstairs, there is no evidence.
+            - text: There is more evidence above.
+            - text: As was said above, there is no evidence.
+            - text: Nobody said that there was evidence.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “La ley salió en 2010. ___ ley cambió el país.” Which word fits?
+          options:
+            - text: Dicho
+            - text: La dicha de
+            - text: Dichosa
+            - text: Dicha
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“Ana y Elena son abogadas: ___ de empresas, esta de familias.” Which
+            word fits?'
+          options:
+            - text: esa última
+            - text: ella
+            - text: aquella
+            - text: ello
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Estoy en contra de ___.” (of all that) Which one is formal and neuter?
+          options:
+            - text: ello
+            - text: él
+            - text: este
+            - text: aquel
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The incident was serious. The said incident changed everything.
+          before: 'El incidente fue grave. '
+          after: ' incidente lo cambió todo.'
+          accept:
+            - text: Dicho
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The answers are given below. (use continuación)
+          before: 'Las respuestas se dan a '
+          after: .
+          accept:
+            - text: continuación
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not understand such a decision. (use tal)
+          before: 'No entiendo '
+          after: ' decisión.'
+          accept:
+            - text: tal
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They lied to us. In spite of this, we trust them. (formal, neuter)
+          before: 'Nos mintieron. A pesar de '
+          after: ', confiamos en ellos.'
+          accept:
+            - text: ello
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I speak of Carlos and Diego; the latter is my cousin.
+          before: 'Hablo de Carlos y Diego; este '
+          after: ' es mi primo.'
+          accept:
+            - text: último
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: From the foregoing one deduces that he lied. (use anterior)
+          before: 'De lo '
+          after: ' se deduce que mintió.'
+          accept:
+            - text: anterior
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The above-mentioned law is ambiguous. (use citado, ambiguo)
+          answer:
+            text: La citada ley es ambigua.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: citada
+                base: citado
+                reading: citada
+              - surface: ley
+                base: ley
+                reading: ley
+                item: es:word:ley
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: ambigua
+                base: ambiguo
+                reading: ambigua
+                item: es:word:ambiguo
+          distractors:
+            - surface: dicho
+              base: decir
+              reading: dicho
+              item: es:word:decir
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Because of all this, we ask for your support. (polite; formal; use por,
+            pedir, su apoyo)
+          answer:
+            text: Por todo ello, pedimos su apoyo.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: ello
+                base: ello
+                reading: ello
+                item: es:word:ello
+              - surface: pedimos
+                base: pedir
+                reading: pedimos
+                item: es:word:pedir
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: apoyo
+                base: apoyo
+                reading: apoyo
+                item: es:word:apoyo
+          distractors:
+            - surface: esta
+              base: este
+              reading: esta
+              item: es:word:este
+            - surface: él
+              base: él
+              reading: él
+              item: es:word:él
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Below you will find the results. (polite; use a continuación, encontrar)
+          answer:
+            text: A continuación encontrará los resultados.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: continuación
+                base: continuación
+                reading: continuación
+                item: es:word:continuación
+              - surface: encontrará
+                base: encontrar
+                reading: encontrará
+                item: es:word:encontrar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: resultados
+                base: resultado
+                reading: resultados
+                item: es:word:resultado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I had never seen such a crowd. (use ver, tal, multitud)
+          answer:
+            text: Nunca había visto tal multitud.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: visto
+                base: ver
+                reading: visto
+                item: es:word:ver
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: multitud
+                base: multitud
+                reading: multitud
+                item: es:word:multitud
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The first is cheap; the second is better. (use el primero, el segundo)
+          answer:
+            text: El primero es barato; el segundo es mejor.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: barato
+                base: barato
+                reading: barato
+                item: es:word:barato
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: segundo
+                base: segundo
+                reading: segundo
+                item: es:word:segundo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Nobody talked about this. (formal; use ello)
+          answer:
+            text: Nadie habló de ello.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: habló
+                base: hablar
+                reading: habló
+                item: es:word:hablar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ello
+                base: ello
+                reading: ello
+                item: es:word:ello
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The said contract is not valid. (use dicho, válido)
+          answer:
+            text: Dicho contrato no es válido.
+            tiles:
+              - surface: dicho
+                base: decir
+                reading: dicho
+                item: es:word:decir
+              - surface: contrato
+                base: contrato
+                reading: contrato
+                item: es:word:contrato
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: válido
+                base: válido
+                reading: válido
+                item: es:word:válido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:c1:the-press-c1:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:the-press-c1:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A text that you can understand in two ways is…”?
+          options:
+            - text: ambiguo
+            - text: insólito
+            - text: crucial
+            - text: imaginable
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Al parecer, dicho incidente repercutió en la opinión
+            pública.” mean?
+          options:
+            - text: Apparently the said incident affected public opinion.
+            - text: Public opinion caused an incident.
+            - text: They say that the incident was public.
+            - text: It appears that nobody had an opinion about the incident.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A judge who favors one side is…
+          options:
+            - text: parcial
+            - text: crucial
+            - text: mediático
+            - text: insólito
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To ask many people the same questions is to… them.
+          options:
+            - text: propagar
+            - text: encuestar
+            - text: contrastar
+            - text: impactar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Apparently, the controversy is spreading. (use visto)
+          before: 'Por lo '
+          after: ', la polémica se propaga.'
+          accept:
+            - text: visto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: From this perspective, the data are contradictory. (use contradictorio)
+          before: 'Desde esta perspectiva, los datos son '
+          after: .
+          accept:
+            - text: contradictorios
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The latter is the most relevant.
+          before: 'Este '
+          after: ' es el más relevante.'
+          accept:
+            - text: último
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The report has a new approach. (use el informe, un enfoque)
+          answer:
+            text: El informe tiene un enfoque nuevo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: informe
+                base: informe
+                reading: informe
+                item: es:word:informe
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: enfoque
+                base: enfoque
+                reading: enfoque
+                item: es:word:enfoque
+              - surface: nuevo
+                base: nuevo
+                reading: nuevo
+                item: es:word:nuevo
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: nueva
+              base: nuevo
+              reading: nueva
+              item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is an unheard-of event. (use hecho, insólito)
+          answer:
+            text: Es un hecho insólito.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hecho
+                base: hecho
+                reading: hecho
+                item: es:word:hecho
+              - surface: insólito
+                base: insólito
+                reading: insólito
+                item: es:word:insólito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: supervisar
+              match: to supervise
+              item: es:word:supervisar
+            - term: competente
+              match: competent
+              item: es:word:competente
+            - term: cualificar
+              match: to qualify
+              item: es:word:cualificar
+            - term: incentivo
+              match: incentive
+              item: es:word:incentivo
+            - term: promotor
+              match: developer
+              item: es:word:promotor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: precursor
+              match: precursor
+              item: es:word:precursor
+            - term: inventor
+              match: inventor
+              item: es:word:inventor
+            - term: interprofesional
+              match: interprofessional
+              item: es:word:interprofesional
+            - term: manejo
+              match: handling
+              item: es:word:manejo
+            - term: moderar
+              match: to moderate
+              item: es:word:moderar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: protagonismo
+              match: leading role
+              item: es:word:protagonismo
+            - term: competitivo
+              match: competitive
+              item: es:word:competitivo
+            - term: dinámica
+              match: dynamics
+              item: es:word:dinámica
+            - term: dotación
+              match: endowment
+              item: es:word:dotación
+            - term: ajuste
+              match: adjustment
+              item: es:word:ajuste
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afilar
+              match: to sharpen
+              item: es:word:afilar
+            - term: planteamiento
+              match: approach
+              item: es:word:planteamiento
+            - term: prioridad
+              match: priority
+              item: es:word:prioridad
+            - term: posibilitar
+              match: to make possible
+              item: es:word:posibilitar
+            - term: persistir
+              match: to persist
+              item: es:word:persistir
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: persistencia
+              match: persistence
+              item: es:word:persistencia
+            - term: determinación
+              match: determination
+              item: es:word:determinación
+            - term: esforzar
+              match: to strain
+              item: es:word:esforzar
+            - term: viabilidad
+              match: viability
+              item: es:word:viabilidad
+            - term: inmobiliaria
+              match: real-estate agency
+              item: es:word:inmobiliaria

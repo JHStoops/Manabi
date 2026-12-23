@@ -1,0 +1,1312 @@
+# C1 unit 253. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:proverbs
+section: es-en:c1-5
+title: Proverbs
+status: published
+lessons:
+  - key: es-en:c1:proverbs:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:proseguir
+      - es:word:ausente
+      - es:word:satisfactorio
+      - es:word:generosidad
+      - es:word:enérgico
+      - es:word:severo
+      - es:word:espía
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: licenciado
+              match: graduate
+              item: es:word:licenciado
+            - term: licenciatura
+              match: bachelor's degree
+              item: es:word:licenciatura
+            - term: posgrado
+              match: postgraduate study
+              item: es:word:posgrado
+            - term: docente
+              match: teaching
+              item: es:word:docente
+            - term: alumnado
+              match: student body
+              item: es:word:alumnado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: futbolín
+              match: table football
+              item: es:word:futbolín
+            - term: entrenador
+              match: coach
+              item: es:word:entrenador
+            - term: entrenamiento
+              match: training
+              item: es:word:entrenamiento
+            - term: luchador
+              match: fighter
+              item: es:word:luchador
+            - term: rival
+              match: rival
+              item: es:word:rival
+  - key: es-en:c1:proverbs:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:idear
+      - es:word:respetable
+      - es:word:dominante
+      - es:word:escandaloso
+      - es:word:áspero
+      - es:word:plácido
+      - es:word:puñado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instructor
+              match: instructor
+              item: es:word:instructor
+            - term: acreditar
+              match: to accredit
+              item: es:word:acreditar
+            - term: institucional
+              match: institutional
+              item: es:word:institucional
+            - term: humanístico
+              match: humanistic
+              item: es:word:humanístico
+            - term: inculto
+              match: uneducated
+              item: es:word:inculto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: balance
+              match: balance
+              item: es:word:balance
+            - term: barriga
+              match: belly
+              item: es:word:barriga
+            - term: remo
+              match: oar
+              item: es:word:remo
+            - term: caza
+              match: hunting
+              item: es:word:caza
+            - term: conformidad
+              match: agreement
+              item: es:word:conformidad
+  - key: es-en:c1:proverbs:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:radicar
+      - es:word:expulsión
+      - es:word:transparencia
+      - es:word:preservar
+      - es:word:sexualidad
+      - es:word:rascar
+      - es:word:enloquecer
+      - es:word:empinar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ignorante
+              match: ignorant
+              item: es:word:ignorante
+            - term: ignorancia
+              match: ignorance
+              item: es:word:ignorancia
+            - term: consolidación
+              match: consolidation
+              item: es:word:consolidación
+            - term: integral
+              match: whole-grain
+              item: es:word:integral
+            - term: continuidad
+              match: continuity
+              item: es:word:continuidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: escolaridad
+              match: schooling
+              item: es:word:escolaridad
+            - term: licenciado
+              match: graduate
+              item: es:word:licenciado
+            - term: licenciatura
+              match: bachelor's degree
+              item: es:word:licenciatura
+            - term: posgrado
+              match: postgraduate study
+              item: es:word:posgrado
+            - term: docente
+              match: teaching
+              item: es:word:docente
+  - key: es-en:c1:proverbs:proverbs-grammar
+    type: grammar
+    title: 'Quien mal anda, mal acaba: how proverbs are built'
+    status: published
+    items:
+      - es:grammar:proverbs-grammar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Better late than never.”?
+          options:
+            - text: Más vale tarde de nunca.
+            - text: Mejor vale tarde que siempre.
+            - text: Más vale tarde que nunca.
+            - text: Más valen tarde como nunca.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He who lives badly ends badly.”?
+          options:
+            - text: Quién mal anda, mal acaba.
+            - text: Que mal anda, mal acaba.
+            - text: Quien mal anda, mal acaba.
+            - text: Quien malo anda, malo acabe.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Like father, like son.”?
+          options:
+            - text: De tal palo, tal astilla.
+            - text: De tanto palo, tanta astilla.
+            - text: De cual palo, cual astilla.
+            - text: Del tal palo, la astilla tal.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Every cloud has a silver lining.”?
+          options:
+            - text: No hay mal que por bien no viene.
+            - text: No hay mal que por bien no venga.
+            - text: No hay malo que para bueno no venga.
+            - text: No hay mal que por bien venga no.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Quien calla, otorga.” mean?
+          options:
+            - text: Quiet people are generous.
+            - text: Silence means consent.
+            - text: Who is being quiet?
+            - text: You have to be quiet to receive a prize.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Más vale pájaro en mano que ciento volando.” mean?
+          options:
+            - text: A hundred birds are more expensive than one.
+            - text: Keep what you have rather than chase after more.
+            - text: It is better to fly than to walk.
+            - text: Do not touch the birds.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “A mal tiempo, buena cara.” mean?
+          options:
+            - text: Put on a brave face.
+            - text: Bad weather is good for your face.
+            - text: Do not go out when it rains.
+            - text: Good people have bad luck.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “A buen entendedor, …” How does it go on?
+          options:
+            - text: mal acaba
+            - text: pocas palabras bastan
+            - text: buena cara
+            - text: tal astilla
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Aunque la mona se ___ de seda, mona se queda.” Which form fits?
+          options:
+            - text: viste
+            - text: vista
+            - text: vestirá
+            - text: vestir
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “quien” mean in a proverb?
+          options:
+            - text: who?
+            - text: the one here
+            - text: nobody
+            - text: he who, whoever
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He who seeks, finds. (use buscar)
+          before: 'Quien '
+          after: ', encuentra.'
+          accept:
+            - text: busca
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is better to be alone than in bad company. (use valer)
+          before: 'Más '
+          after: ' estar solo que mal acompañado.'
+          accept:
+            - text: vale
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As the proverb says, silence means consent. (use refrán)
+          before: 'Como dice el '
+          after: ', quien calla, otorga.'
+          accept:
+            - text: refrán
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Like father, like son.
+          before: 'De tal palo, '
+          after: ' astilla.'
+          accept:
+            - text: tal
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He who laughs last laughs best. (use reír)
+          before: 'Quien '
+          after: ' último, ríe mejor.'
+          accept:
+            - text: ríe
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There is no evil that lasts a hundred years. (use durar, subjunctive)
+          before: 'No hay mal que '
+          after: ' cien años.'
+          accept:
+            - text: dure
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is better to ask than to make a mistake. (use más vale, preguntar,
+            equivocarse)
+          answer:
+            text: Más vale preguntar que equivocarse.
+            tiles:
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: vale
+                base: vale
+                reading: vale
+              - surface: preguntar
+                base: preguntar
+                reading: preguntar
+                item: es:word:preguntar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: equivocarse
+                base: equivocar
+                reading: equivocarse
+                item: es:word:equivocar
+          distractors:
+            - surface: mejor
+              base: mejor
+              reading: mejor
+              item: es:word:mejor
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He who reads a lot knows a lot. (use quien, leer, saber)
+          answer:
+            text: Quien lee mucho, sabe mucho.
+            tiles:
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: lee
+                base: leer
+                reading: lee
+                item: es:word:leer
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: muchos
+              base: mucho
+              reading: muchos
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Better little than nothing. (use más vale)
+          answer:
+            text: Más vale poco que nada.
+            tiles:
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: vale
+                base: vale
+                reading: vale
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nada
+                base: nadar
+                reading: nada
+                item: es:word:nadar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He who does not work does not eat. (use quien, trabajar, comer)
+          answer:
+            text: Quien no trabaja, no come.
+            tiles:
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: As the proverb says, better late than never. (use decir, el refrán)
+          answer:
+            text: Como dice el refrán, más vale tarde que nunca.
+            tiles:
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: refrán
+                base: refrán
+                reading: refrán
+                item: es:word:refrán
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: vale
+                base: vale
+                reading: vale
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: He who asks a lot learns a lot. (use quien, preguntar, aprender)
+          answer:
+            text: Quien mucho pregunta, mucho aprende.
+            tiles:
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: pregunta
+                base: pregunta
+                reading: pregunta
+                item: es:word:pregunta
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: aprende
+                base: aprender
+                reading: aprende
+                item: es:word:aprender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 4
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: He who has friends has everything. (use quien, tener, todo)
+          answer:
+            text: Quien tiene amigos, lo tiene todo.
+            tiles:
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c1:proverbs:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:bombín
+      - es:word:franja
+      - es:word:franquista
+      - es:word:donante
+      - es:word:reproductivo
+      - es:word:fracasar
+      - es:word:alimenticio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recrear
+              match: to recreate
+              item: es:word:recrear
+            - term: recreativo
+              match: recreational
+              item: es:word:recreativo
+            - term: taichi
+              match: tai chi
+              item: es:word:taichi
+            - term: submarinismo
+              match: scuba diving
+              item: es:word:submarinismo
+            - term: polo
+              match: pole
+              item: es:word:polo
+  - key: es-en:c1:proverbs:false-friends-c1
+    type: grammar
+    title: 'Eventualmente, en absoluto, sensible: false friends'
+    status: published
+    items:
+      - es:grammar:false-friends-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He currently lives in Quito.”?
+          options:
+            - text: En realidad vive en Quito.
+            - text: Realmente vive en Quito.
+            - text: De hecho vive en Quito.
+            - text: Actualmente vive en Quito.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Actually, I don't know.”?
+          options:
+            - text: Actualmente, no lo sé.
+            - text: En realidad, no lo sé.
+            - text: En la actualidad, no lo sé.
+            - text: En absoluto, no lo sé.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She's a very sensible woman.”?
+          options:
+            - text: Es una mujer muy sensata.
+            - text: Es una mujer muy sensible.
+            - text: Es una mujer muy sensitiva.
+            - text: Es una mujer muy sentida.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “—Does it bother you? —Not at all. (polite)”?
+          options:
+            - text: —¿Le molesta? —Absolutamente.
+            - text: —¿Le molesta? —Por supuesto.
+            - text: —¿Le molesta? —Eventualmente.
+            - text: —¿Le molesta? —En absoluto.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Es un niño muy sensible.” mean?
+          options:
+            - text: He is a very sensible child.
+            - text: He is a child who makes sense.
+            - text: He is a very sensitive child.
+            - text: He is a child who feels nothing.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Sufrió una gran decepción.” mean?
+          options:
+            - text: She was deceived by somebody important.
+            - text: She deceived somebody.
+            - text: She was very disappointed.
+            - text: She received a great prize.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Pretende ganar la carrera.” mean?
+          options:
+            - text: He aims to win the race.
+            - text: He is pretending to win the race.
+            - text: He says that he won the race.
+            - text: He hopes to finish his degree.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “realize” (understand suddenly) =
+          options:
+            - text: realizar
+            - text: darse cuenta
+            - text: asistir
+            - text: lograr
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “un hombre culto” is a man who…
+          options:
+            - text: belongs to a sect
+            - text: is very polite
+            - text: hides something
+            - text: has read a lot
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “success” =
+          options:
+            - text: éxito
+            - text: suceso
+            - text: salida
+            - text: acceso
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In the end he told the truth. (“eventually”; use final)
+          before: 'Al '
+          after: ' dijo la verdad.'
+          accept:
+            - text: final
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They attended the wedding. (use asistir)
+          before: ''
+          after: ' a la boda.'
+          accept:
+            - text: Asistieron
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'He pretended to be asleep. (use fingir: preterite)'
+          before: ''
+          after: ' estar dormido.'
+          accept:
+            - text: Fingió
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I have been sleeping badly lately. (use últimamente)
+          before: ''
+          after: ' duermo mal.'
+          accept:
+            - text: Últimamente
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I realized my mistake. (use cuenta)
+          before: 'Me di '
+          after: ' de mi error.'
+          accept:
+            - text: cuenta
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is a very polite boy. (use educado)
+          before: 'Es un chico muy '
+          after: .
+          accept:
+            - text: educado
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My parents argued about money. (use discutir)
+          answer:
+            text: Mis padres discutieron por dinero.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: discutieron
+                base: discutir
+                reading: discutieron
+                item: es:word:discutir
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+          distractors:
+            - surface: hablaron
+              base: hablar
+              reading: hablaron
+              item: es:word:hablar
+            - surface: con
+              base: con
+              reading: con
+              item: es:word:con
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I borrowed this book from the library. (use sacar, de)
+          answer:
+            text: Saqué este libro de la biblioteca.
+            tiles:
+              - surface: saqué
+                base: sacar
+                reading: saqué
+                item: es:word:sacar
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: biblioteca
+                base: biblioteca
+                reading: biblioteca
+                item: es:word:biblioteca
+          distractors:
+            - surface: librería
+              base: librería
+              reading: librería
+              item: es:word:librería
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Currently there are no vacancies. (use actualmente, haber, vacante)
+          answer:
+            text: Actualmente no hay vacantes.
+            tiles:
+              - surface: actualmente
+                base: actualmente
+                reading: actualmente
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: vacantes
+                base: vacante
+                reading: vacantes
+                item: es:word:vacante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Actually, she is not my sister. (use en realidad)
+          answer:
+            text: En realidad, no es mi hermana.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: realidad
+                base: realidad
+                reading: realidad
+                item: es:word:realidad
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'The play was a success. (use la obra, ser: preterite)'
+          answer:
+            text: La obra fue un éxito.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: obra
+                base: obra
+                reading: obra
+                item: es:word:obra
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: éxito
+                base: éxito
+                reading: éxito
+                item: es:word:éxito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: What a great disappointment! (use gran)
+          answer:
+            text: ¡Qué gran decepción!
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: gran
+                base: gran
+                reading: gran
+                item: es:word:gran
+              - surface: decepción
+                base: decepción
+                reading: decepción
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The child has a cold. (a boy; as in Spain; use estar constipado)
+          answer:
+            text: El niño está constipado.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: constipado
+                base: constipado
+                reading: constipado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:c1:proverbs:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:proverbs:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A handful of sand is a…”?
+          options:
+            - text: puñado
+            - text: bombín
+            - text: franja
+            - text: espía
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Más vale fracasar que no intentarlo.” mean?
+          options:
+            - text: It is better not to try than to fail.
+            - text: Failing is worth nothing if you do not try.
+            - text: It is better to fail than not to try.
+            - text: It is more expensive to fail than to try.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A person who gives blood is a…
+          options:
+            - text: espía
+            - text: franquista
+            - text: dominante
+            - text: donante
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A stone that is not smooth is…
+          options:
+            - text: plácida
+            - text: áspera
+            - text: enérgica
+            - text: ausente
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He who does not scratch does not enjoy it. (use rascar)
+          before: 'Quien no '
+          after: ', no disfruta.'
+          accept:
+            - text: rasca
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The problem actually lies in the lack of transparency. (use radicar)
+          before: 'El problema, en realidad, '
+          after: ' en la falta de transparencia.'
+          accept:
+            - text: radica
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He attended the meeting, but he was absent-minded. (use asistir)
+          before: ''
+          after: ' a la reunión, pero tenía la mente ausente.'
+          accept:
+            - text: Asistió
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Generosity is worth more than money. (use la generosidad, valer)
+          answer:
+            text: La generosidad vale más que el dinero.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: generosidad
+                base: generosidad
+                reading: generosidad
+                item: es:word:generosidad
+              - surface: vale
+                base: valer
+                reading: vale
+                item: es:word:valer
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: mejor
+              base: mejor
+              reading: mejor
+              item: es:word:mejor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The teacher was severe but fair. (a man; use el maestro, severo, justo)
+          answer:
+            text: El maestro era severo pero justo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: maestro
+                base: maestro
+                reading: maestro
+                item: es:word:maestro
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: severo
+                base: severo
+                reading: severo
+                item: es:word:severo
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: justo
+                base: justo
+                reading: justo
+                item: es:word:justo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: queja
+              match: complaint
+              item: es:word:queja
+            - term: burla
+              match: mockery
+              item: es:word:burla
+            - term: arrebatar
+              match: to snatch
+              item: es:word:arrebatar
+            - term: entrante
+              match: appetizer
+              item: es:word:entrante
+            - term: sonrojar
+              match: to blush
+              item: es:word:sonrojar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: excusar
+              match: to excuse
+              item: es:word:excusar
+            - term: distracción
+              match: distraction
+              item: es:word:distracción
+            - term: sugerencia
+              match: suggestion
+              item: es:word:sugerencia
+            - term: sugerente
+              match: suggestive
+              item: es:word:sugerente
+            - term: acarrear
+              match: to cause
+              item: es:word:acarrear
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mandato
+              match: mandate
+              item: es:word:mandato
+            - term: manipulación
+              match: manipulation
+              item: es:word:manipulación
+            - term: sujetar
+              match: to hold
+              item: es:word:sujetar
+            - term: retener
+              match: to retain
+              item: es:word:retener
+            - term: restringir
+              match: to restrict
+              item: es:word:restringir
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cal
+              match: lime
+              item: es:word:cal
+            - term: utilidad
+              match: usefulness
+              item: es:word:utilidad
+            - term: mecanismo
+              match: mechanism
+              item: es:word:mecanismo
+            - term: detonante
+              match: trigger
+              item: es:word:detonante
+            - term: euforia
+              match: euphoria
+              item: es:word:euforia
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instinto
+              match: instinct
+              item: es:word:instinto
+            - term: contraer
+              match: to contract
+              item: es:word:contraer
+            - term: predilección
+              match: predilection
+              item: es:word:predilección
+            - term: mentalidad
+              match: mentality
+              item: es:word:mentalidad
+            - term: suplir
+              match: to replace
+              item: es:word:suplir
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rienda
+              match: rein
+              item: es:word:rienda
+            - term: rol
+              match: role
+              item: es:word:rol
+            - term: pop
+              match: pop
+              item: es:word:pop
+            - term: ingerir
+              match: to ingest
+              item: es:word:ingerir
+            - term: selectivo
+              match: selective
+              item: es:word:selectivo

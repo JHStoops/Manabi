@@ -1,0 +1,1348 @@
+# C1 unit 231. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:parliament
+section: es-en:c1-2
+title: Parliament
+status: published
+lessons:
+  - key: es-en:c1:parliament:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:parlamento
+      - es:word:presidencial
+      - es:word:vicepresidente
+      - es:word:gobernador
+      - es:word:concejal
+      - es:word:legislativo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: engaño
+              match: deception
+              item: es:word:engaño
+            - term: infidelidad
+              match: infidelity
+              item: es:word:infidelidad
+            - term: fidelidad
+              match: loyalty
+              item: es:word:fidelidad
+            - term: hipocresía
+              match: hypocrisy
+              item: es:word:hipocresía
+            - term: mentiroso
+              match: liar
+              item: es:word:mentiroso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sosegar
+              match: to calm down
+              item: es:word:sosegar
+            - term: engaño
+              match: deception
+              item: es:word:engaño
+            - term: infidelidad
+              match: infidelity
+              item: es:word:infidelidad
+            - term: fidelidad
+              match: loyalty
+              item: es:word:fidelidad
+            - term: hipocresía
+              match: hypocrisy
+              item: es:word:hipocresía
+  - key: es-en:c1:parliament:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:constitucional
+      - es:word:real_decreto
+      - es:word:estatuto
+      - es:word:decreto
+      - es:word:referéndum
+      - es:word:sufragio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lealtad
+              match: loyalty
+              item: es:word:lealtad
+            - term: desconfiado
+              match: distrustful
+              item: es:word:desconfiado
+            - term: desprecio
+              match: contempt
+              item: es:word:desprecio
+            - term: repudiar
+              match: to repudiate
+              item: es:word:repudiar
+            - term: desheredar
+              match: to disinherit
+              item: es:word:desheredar
+  - key: es-en:c1:parliament:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:ciudadanía
+      - es:word:democratización
+      - es:word:asamblea
+      - es:word:federación
+      - es:word:distrito_federal
+      - es:word:vigente
+      - es:word:admisión
+      - es:word:papeleta
+      - es:word:censo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retribución
+              match: payment
+              item: es:word:retribución
+            - term: llanto
+              match: crying
+              item: es:word:llanto
+            - term: ternura
+              match: tenderness
+              item: es:word:ternura
+            - term: agrado
+              match: pleasure
+              item: es:word:agrado
+            - term: ansia
+              match: longing
+              item: es:word:ansia
+  - key: es-en:c1:parliament:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:corrupto
+      - es:word:legitimidad
+      - es:word:división
+      - es:word:concesión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afán
+              match: eagerness
+              item: es:word:afán
+            - term: ira
+              match: anger
+              item: es:word:ira
+            - term: perturbar
+              match: to disturb
+              item: es:word:perturbar
+            - term: atormentar
+              match: to torment
+              item: es:word:atormentar
+            - term: humillar
+              match: to humiliate
+              item: es:word:humillar
+  - key: es-en:c1:parliament:conditional-press
+    type: grammar
+    title: 'Habría dicho, estaría dispuesto: news that is not confirmed'
+    status: published
+    items:
+      - es:grammar:conditional-press
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The governor is said to have received money.
+            (press style)”?
+          options:
+            - text: El gobernador haya recibido dinero.
+            - text: El gobernador hubo recibir dinero.
+            - text: El gobernador recibiera dinero.
+            - text: El gobernador habría recibido dinero.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The president is reportedly ill. (press style)”?
+          options:
+            - text: El presidente estuviera enfermo.
+            - text: El presidente estaría enfermo.
+            - text: El presidente esté enfermo.
+            - text: El presidente estar enfermo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the alleged thief”?
+          options:
+            - text: el ladrón presumido
+            - text: el presumiendo ladrón
+            - text: el presunto ladrón
+            - text: el ladrón de presunto
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “according to official sources”?
+          options:
+            - text: según fuentes oficiales
+            - text: según de fuentes oficiales
+            - text: conforme fuentes a oficiales
+            - text: según fuentes de oficiales
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Dos concejales habrían votado en contra.” mean?
+          options:
+            - text: Two councilors would vote against it.
+            - text: Two councilors must vote against it.
+            - text: Two councilors are said to have voted against.
+            - text: Two councilors had to vote against it.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se cree que hubo corrupción.” mean?
+          options:
+            - text: Nobody believes that there was corruption.
+            - text: They believe in the corrupt.
+            - text: There will be corruption, people say.
+            - text: It is believed that there was corruption.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “La reunión tendría lugar mañana, según la prensa.” mean?
+          options:
+            - text: The press had to have a meeting tomorrow.
+            - text: The press will meet tomorrow.
+            - text: The meeting will take place tomorrow, the press reports.
+            - text: The meeting took place, the press said.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Why does a paper write “habría robado”?
+          options:
+            - text: It is sure of it.
+            - text: It is a wish.
+            - text: It cannot confirm it.
+            - text: It depends on an “if”.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Si lo hubieran llamado, ___ venido.” Which sense has “habría” here?
+          options:
+            - text: “is said to have”
+            - text: “has”
+            - text: '“would have”: there is an “if”'
+            - text: “had”
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which version would a style guide prefer?
+          options:
+            - text: Al parecer, dimitió.
+            - text: Habría dimitido.
+            - text: Dimitiría ayer.
+            - text: Dimitiera.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The two leaders are said to have met in secret. (press; use reunirse)
+          before: 'Los dos líderes se '
+          after: ' reunido en secreto.'
+          accept:
+            - text: habrían
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The minister is reportedly in Rome. (press; use estar)
+          before: 'El ministro '
+          after: ' en Roma.'
+          accept:
+            - text: estaría
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The alleged murderer denies everything. (use presunto)
+          before: 'El '
+          after: ' asesino lo niega todo.'
+          accept:
+            - text: presunto
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: According to sources in parliament, there will be a referendum. (use
+            fuente)
+          before: 'Según '
+          after: ' del parlamento, habrá un referéndum.'
+          accept:
+            - text: fuentes
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Apparently they have reached an agreement. (use parecer)
+          before: 'Al '
+          after: ', han llegado a un acuerdo.'
+          accept:
+            - text: parecer
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The company is said to have paid the councilor. (press; use haber)
+          before: 'La empresa '
+          after: ' pagado al concejal.'
+          accept:
+            - text: habría
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The vice president is said to have known about it. (press; use
+            vicepresidente, saberlo)
+          answer:
+            text: El vicepresidente lo habría sabido.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vicepresidente
+                base: vicepresidente
+                reading: vicepresidente
+                item: es:word:vicepresidente
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: habría
+                base: haber
+                reading: habría
+                item: es:word:haber
+              - surface: sabido
+                base: saber
+                reading: sabido
+                item: es:word:saber
+          distractors:
+            - surface: hubo
+              base: haber
+              reading: hubo
+              item: es:word:haber
+            - surface: sepa
+              base: saber
+              reading: sepa
+              item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is believed that the attack was planned. (use se cree, el ataque,
+            planear)
+          answer:
+            text: Se cree que el ataque fue planeado.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: cree
+                base: creer
+                reading: cree
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ataque
+                base: ataque
+                reading: ataque
+                item: es:word:ataque
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: planeado
+                base: planeado
+                reading: planeado
+          distractors:
+            - surface: habría
+              base: haber
+              reading: habría
+              item: es:word:haber
+            - surface: creen
+              base: creer
+              reading: creen
+              item: es:word:creer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The government is reportedly thinking about new elections. (press; use
+            pensar en)
+          answer:
+            text: El gobierno estaría pensando en nuevas elecciones.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gobierno
+                base: gobierno
+                reading: gobierno
+                item: es:word:gobierno
+              - surface: estaría
+                base: estar
+                reading: estaría
+                item: es:word:estar
+              - surface: pensando
+                base: pensar
+                reading: pensando
+                item: es:word:pensar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: nuevas
+                base: nuevo
+                reading: nuevas
+                item: es:word:nuevo
+              - surface: elecciones
+                base: elección
+                reading: elecciones
+                item: es:word:elección
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Apparently, nobody saw anything. (use al parecer)
+          answer:
+            text: Al parecer, nadie vio nada.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: parecer
+                base: parecer
+                reading: parecer
+                item: es:word:parecer
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: vio
+                base: ver
+                reading: vio
+                item: es:word:ver
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The alleged thieves escaped. (use presunto, escapar)
+          answer:
+            text: Los presuntos ladrones escaparon.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: presuntos
+                base: presunto
+                reading: presuntos
+              - surface: ladrones
+                base: ladrón
+                reading: ladrones
+                item: es:word:ladrón
+              - surface: escaparon
+                base: escapar
+                reading: escaparon
+                item: es:word:escapar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: According to official sources, the danger has passed. (use fuente,
+            oficial, pasar)
+          answer:
+            text: Según fuentes oficiales, el peligro ha pasado.
+            tiles:
+              - surface: según
+                base: según
+                reading: según
+                item: es:word:según
+              - surface: fuentes
+                base: fuente
+                reading: fuentes
+                item: es:word:fuente
+              - surface: oficiales
+                base: oficial
+                reading: oficiales
+                item: es:word:oficial
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: peligro
+                base: peligro
+                reading: peligro
+                item: es:word:peligro
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: pasado
+                base: pasar
+                reading: pasado
+                item: es:word:pasar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Three people are said to have died. (press; use morir)
+          answer:
+            text: Habrían muerto tres personas.
+            tiles:
+              - surface: habrían
+                base: haber
+                reading: habrían
+                item: es:word:haber
+              - surface: muerto
+                base: morir
+                reading: muerto
+                item: es:word:morir
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:c1:parliament:haber-de
+    type: grammar
+    title: 'Ha de saber, hubo de dimitir: haber de'
+    status: published
+    items:
+      - es:grammar:haber-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “All citizens must respect the law. (use haber
+            de)”?
+          options:
+            - text: Todos los ciudadanos han respetar la ley.
+            - text: Todos los ciudadanos hay de respetar la ley.
+            - text: Todos los ciudadanos han de respetar la ley.
+            - text: Todos los ciudadanos han que respetar la ley.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The minister was forced to resign. (use hubo)”?
+          options:
+            - text: El ministro hubo que dimitir.
+            - text: El ministro hubo dimitido de.
+            - text: El ministro hubo a dimitir.
+            - text: El ministro hubo de dimitir.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Why should I believe you? (to a friend)”?
+          options:
+            - text: ¿Por qué he que creerte?
+            - text: ¿Por qué he de creerte?
+            - text: ¿Por qué hay de creerte yo?
+            - text: ¿Por qué he de creyéndote?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You should know that… (to a friend)”?
+          options:
+            - text: Haya de saber que…
+            - text: Has de saber que…
+            - text: Hay de saber que…
+            - text: Has que saber que…
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Aquella niña había de ser presidenta.” mean?
+          options:
+            - text: That little girl had been president.
+            - text: The president had that little girl.
+            - text: That little girl must not be president.
+            - text: That little girl was to become president.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ha de estar cansado. (en México)” mean?
+          options:
+            - text: He has been tired.
+            - text: He has to be made tired.
+            - text: He should not be tired.
+            - text: He must be tired.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hemos de aceptar el resultado.” mean?
+          options:
+            - text: We must accept the result.
+            - text: We have accepted the result.
+            - text: We should not accept the result.
+            - text: We accepted part of the result.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “En este país ___ votar a los dieciocho.” (no person) Which one fits?
+          options:
+            - text: ha de
+            - text: hubo de
+            - text: hay que
+            - text: han de que
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El rey ___ abandonar el país, y nunca volvió.” Which one fits best?
+          options:
+            - text: hay que
+            - text: había que de
+            - text: hubo de
+            - text: habría
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where do people say “ha de ser tarde” in everyday talk?
+          options:
+            - text: in Argentina
+            - text: in Spain
+            - text: in Mexico
+            - text: nowhere
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The law must be the same for everyone. (use haber de)
+          before: 'La ley '
+          after: ' de ser igual para todos.'
+          accept:
+            - text: ha
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I must admit that you are right. (to a friend; use haber de)
+          before: ''
+          after: ' de admitir que tienes razón.'
+          accept:
+            - text: He
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They were to meet again years later. (use había de)
+          before: ''
+          after: ' de encontrarse años después.'
+          accept:
+            - text: Habían
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Why should we be silent? (use haber de)
+          before: '¿Por qué '
+          after: ' de callar?'
+          accept:
+            - text: hemos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The governor had to leave the city, and did. (use hubo de)
+          before: 'El gobernador '
+          after: ' de salir de la ciudad.'
+          accept:
+            - text: hubo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Every vote must be counted. (use haber de)
+          before: 'Cada voto ha '
+          after: ' ser contado.'
+          accept:
+            - text: de
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The assembly must decide. (use la asamblea, haber de)
+          answer:
+            text: La asamblea ha de decidir.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: asamblea
+                base: asamblea
+                reading: asamblea
+                item: es:word:asamblea
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: decidir
+                base: decidir
+                reading: decidir
+                item: es:word:decidir
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You should know that I was a poor man too. (to a friend; use haber de,
+            ser pobre)
+          answer:
+            text: Has de saber que yo también fui pobre.
+            tiles:
+              - surface: has
+                base: haber
+                reading: has
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: saber
+                base: saber
+                reading: saber
+                item: es:word:saber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: también
+                base: también
+                reading: también
+                item: es:word:también
+              - surface: fui
+                base: ser
+                reading: fui
+                item: es:word:ser
+              - surface: pobre
+                base: pobre
+                reading: pobre
+                item: es:word:pobre
+          distractors:
+            - surface: hayas
+              base: haber
+              reading: hayas
+              item: es:word:haber
+            - surface: he
+              base: haber
+              reading: he
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That decision was to change our lives. (use aquella, había de, cambiar)
+          answer:
+            text: Aquella decisión había de cambiar nuestras vidas.
+            tiles:
+              - surface: aquella
+                base: aquel
+                reading: aquella
+                item: es:word:aquel
+              - surface: decisión
+                base: decisión
+                reading: decisión
+                item: es:word:decisión
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cambiar
+                base: cambiar
+                reading: cambiar
+                item: es:word:cambiar
+              - surface: nuestras
+                base: nuestro
+                reading: nuestras
+                item: es:word:nuestro
+              - surface: vidas
+                base: vida
+                reading: vidas
+                item: es:word:vida
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The decree must be signed by the president. (use el decreto, haber de,
+            firmar, por)
+          answer:
+            text: El decreto ha de ser firmado por el presidente.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: decreto
+                base: decreto
+                reading: decreto
+                item: es:word:decreto
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: firmado
+                base: firmar
+                reading: firmado
+                item: es:word:firmar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: presidente
+                base: presidente
+                reading: presidente
+                item: es:word:presidente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It must be the wind. (as in Mexico; use haber de, el viento)
+          answer:
+            text: Ha de ser el viento.
+            tiles:
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viento
+                base: viento
+                reading: viento
+                item: es:word:viento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Why should I be afraid? (use haber de, tener)
+          answer:
+            text: ¿Por qué he de tener miedo?
+            tiles:
+              - surface: por qué
+                base: por qué
+                reading: por qué
+                item: es:word:por_qué
+              - surface: he
+                base: haber
+                reading: he
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: tener
+                base: tener
+                reading: tener
+                item: es:word:tener
+              - surface: miedo
+                base: miedo
+                reading: miedo
+                item: es:word:miedo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The king had to accept the constitution. (and did; use hubo de, la
+            constitución)
+          answer:
+            text: El rey hubo de aceptar la constitución.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: rey
+                base: rey
+                reading: rey
+                item: es:word:rey
+              - surface: hubo
+                base: haber
+                reading: hubo
+                item: es:word:haber
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: aceptar
+                base: aceptar
+                reading: aceptar
+                item: es:word:aceptar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: constitución
+                base: constitución
+                reading: constitución
+                item: es:word:constitución
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:c1:parliament:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:parliament:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The people vote “yes” or “no” on one question. It
+            is a…”?
+          options:
+            - text: referéndum
+            - text: censo
+            - text: estatuto
+            - text: concejal
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El vicepresidente habría dimitido, según fuentes del
+            parlamento.” mean?
+          options:
+            - text: The vice president has reportedly resigned, sources in parliament say.
+            - text: The vice president would resign if parliament asked.
+            - text: The vice president denies that he will resign.
+            - text: Parliament asked the vice president to resign.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A law that is still in force is…
+          options:
+            - text: corrupta
+            - text: vigente
+            - text: presidencial
+            - text: legislativa
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where do you put your ballot paper (papeleta)?
+          options:
+            - text: on a stamp
+            - text: in your wallet
+            - text: in a box
+            - text: on the wall
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The decree must be approved by the assembly. (use haber de)
+          before: 'El decreto '
+          after: ' de ser aprobado por la asamblea.'
+          accept:
+            - text: ha
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Women won the right to vote. (use sufragio)
+          before: 'Las mujeres ganaron el derecho al '
+          after: .
+          accept:
+            - text: sufragio
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The corrupt councilor had to resign, and did. (use haber de)
+          before: 'El concejal corrupto '
+          after: ' de dimitir.'
+          accept:
+            - text: hubo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The democratization of the country was slow. (use la democratización)
+          answer:
+            text: La democratización del país fue lenta.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: democratización
+                base: democratización
+                reading: democratización
+                item: es:word:democratización
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: lenta
+                base: lento
+                reading: lenta
+                item: es:word:lento
+          distractors:
+            - surface: lento
+              base: lento
+              reading: lento
+              item: es:word:lento
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The governor lost legitimacy. (use el gobernador, legitimidad)
+          answer:
+            text: El gobernador perdió legitimidad.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gobernador
+                base: gobernador
+                reading: gobernador
+                item: es:word:gobernador
+              - surface: perdió
+                base: perder
+                reading: perdió
+                item: es:word:perder
+              - surface: legitimidad
+                base: legitimidad
+                reading: legitimidad
+                item: es:word:legitimidad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anticucho
+              match: anticucho
+              item: es:word:anticucho
+            - term: chirimoya
+              match: cherimoya
+              item: es:word:chirimoya
+            - term: maracuyá
+              match: passion fruit
+              item: es:word:maracuyá
+            - term: guindilla
+              match: chili pepper
+              item: es:word:guindilla
+            - term: taquería
+              match: taqueria
+              item: es:word:taquería
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hamburguesería
+              match: burger restaurant
+              item: es:word:hamburguesería
+            - term: tasca
+              match: tavern
+              item: es:word:tasca
+            - term: habano
+              match: Havana cigar
+              item: es:word:habano
+            - term: rebozo
+              match: rebozo
+              item: es:word:rebozo
+            - term: milonga
+              match: milonga
+              item: es:word:milonga
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rayuela
+              match: hopscotch
+              item: es:word:rayuela
+            - term: lamer
+              match: to lick
+              item: es:word:lamer
+            - term: triturar
+              match: to grind
+              item: es:word:triturar
+            - term: hartar
+              match: to annoy
+              item: es:word:hartar
+            - term: refrescar
+              match: to refresh
+              item: es:word:refrescar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pillar
+              match: to catch
+              item: es:word:pillar
+            - term: platicar
+              match: to chat
+              item: es:word:platicar
+            - term: cotillear
+              match: to gossip
+              item: es:word:cotillear
+            - term: canasto
+              match: basket
+              item: es:word:canasto
+            - term: selecto
+              match: select
+              item: es:word:selecto
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cazo
+              match: saucepan
+              item: es:word:cazo
+            - term: platillo
+              match: dish
+              item: es:word:platillo
+            - term: vago
+              match: lazy
+              item: es:word:vago
+            - term: molino
+              match: mill
+              item: es:word:molino
+            - term: quique
+              match: grison
+              item: es:word:quique
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ardiente
+              match: burning
+              item: es:word:ardiente
+            - term: almeja
+              match: clam
+              item: es:word:almeja
+            - term: salmón
+              match: salmon
+              item: es:word:salmón
+            - term: cangrejo
+              match: crab
+              item: es:word:cangrejo
+            - term: caviar
+              match: caviar
+              item: es:word:caviar

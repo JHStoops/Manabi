@@ -1,0 +1,1395 @@
+# C1 unit 233. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:protests-c1
+section: es-en:c1-2
+title: Taking to the streets
+status: published
+lessons:
+  - key: es-en:c1:protests-c1:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:activista
+      - es:word:movilizar
+      - es:word:reivindicar
+      - es:word:rebelión
+      - es:word:revuelta
+      - es:word:sindicato
+      - es:word:enfrentamiento
+      - es:word:desalojar
+      - es:word:evacuar
+      - es:word:cobarde
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apuro
+              match: difficulty
+              item: es:word:apuro
+            - term: azotea
+              match: roof terrace
+              item: es:word:azotea
+            - term: despegar
+              match: to take off
+              item: es:word:despegar
+            - term: anegar
+              match: to flood
+              item: es:word:anegar
+            - term: deshacer
+              match: to undo
+              item: es:word:deshacer
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: torcer
+              match: to twist
+              item: es:word:torcer
+            - term: lentitud
+              match: slowness
+              item: es:word:lentitud
+            - term: fogón
+              match: stove
+              item: es:word:fogón
+            - term: quema
+              match: burning
+              item: es:word:quema
+            - term: trasplante
+              match: transplant
+              item: es:word:trasplante
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sacudir
+              match: to shake
+              item: es:word:sacudir
+            - term: fulminar
+              match: to strike down
+              item: es:word:fulminar
+            - term: cosquillas
+              match: tickling
+              item: es:word:cosquillas
+            - term: oxidar
+              match: to rust
+              item: es:word:oxidar
+            - term: diminuto
+              match: tiny
+              item: es:word:diminuto
+  - key: es-en:c1:protests-c1:connectors-counter
+    type: grammar
+    title: 'Ahora bien, con todo, eso sí: however, that said'
+    status: published
+    items:
+      - es:grammar:connectors-counter
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They have a right to protest. However, not to
+            smash everything.”?
+          options:
+            - text: Tienen derecho a protestar. Ahora bueno, no a romperlo todo.
+            - text: Tienen derecho a protestar. Ahora bien, no a romperlo todo.
+            - text: Tienen derecho a protestar. Bien ahora, no a romperlo todo.
+            - text: Tienen derecho a protestar. Todo bien, no a romperlo todo.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I'll help you, but mind you, only till five. (to a
+            friend)”?
+          options:
+            - text: Te ayudo; sí eso, solo hasta las cinco.
+            - text: Te ayudo; esto es, solo hasta las cinco.
+            - text: Te ayudo; eso sí, solo hasta las cinco.
+            - text: Te ayudo; sí que, solo hasta las cinco.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He asks for nothing in return.”?
+          options:
+            - text: No pide nada en cambio.
+            - text: No pide nada al cambio de.
+            - text: No pide nada a cambio.
+            - text: No pide nada por el cambio.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I would go, only I have no money.”?
+          options:
+            - text: Iría, solo que no tengo dinero.
+            - text: Iría, solamente no que tengo dinero.
+            - text: Iría, que solo no tengo dinero.
+            - text: Iría, solo no tengo de dinero.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “—¿Se rindieron? —Ni mucho menos.” mean?
+          options:
+            - text: Much less than before.
+            - text: More or less.
+            - text: Yes, but not much.
+            - text: Far from it.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “La policía los desalojó. Con todo, volvieron.” mean?
+          options:
+            - text: The police removed them with all their things.
+            - text: The police removed them. Even so, they came back.
+            - text: They came back with all the police.
+            - text: The police came back and removed everybody.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No es cobarde; todo lo contrario.” mean?
+          options:
+            - text: He is a coward, like all the others.
+            - text: He is not a coward; quite the opposite.
+            - text: He is not a coward, but he is against everything.
+            - text: He is less of a coward than his enemy.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is for talk rather than for an essay?
+          options:
+            - text: ahora bien
+            - text: eso sí
+            - text: con todo
+            - text: en contraste con
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ella quería negociar, ___ él quería luchar.” Which one fits?
+          options:
+            - text: ahora bien de
+            - text: eso sí que
+            - text: a cambio
+            - text: mientras que
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “—¿Te molesta? —___, me encanta.” Which one fits?
+          options:
+            - text: A cambio
+            - text: Solo que
+            - text: Ahora bien
+            - text: Todo lo contrario
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You can come in; but mind, no shouting. (to a friend)
+          before: 'Puedes entrar; eso '
+          after: ', sin gritar.'
+          accept:
+            - text: sí
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The activists were few. For all that, they won. (use todo)
+          before: 'Los activistas eran pocos. Con '
+          after: ', ganaron.'
+          accept:
+            - text: todo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a good law. However, nobody applies it. (use ahora)
+          before: 'Es una buena ley. Ahora '
+          after: ', nadie la aplica.'
+          accept:
+            - text: bien
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In return for his silence, they paid him. (use cambio)
+          before: 'A '
+          after: ' de su silencio, le pagaron.'
+          accept:
+            - text: cambio
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I understand you, only I do not agree. (to a friend; use solo)
+          before: 'Te entiendo, '
+          after: ' que no estoy de acuerdo.'
+          accept:
+            - text: solo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She was not indifferent; quite the opposite. (use contrario)
+          before: 'No era indiferente; '
+          after: ' lo contrario.'
+          accept:
+            - text: todo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They won. However, the struggle continues. (use ahora bien, la lucha,
+            seguir)
+          answer:
+            text: Ganaron. Ahora bien, la lucha sigue.
+            tiles:
+              - surface: ganaron
+                base: ganar
+                reading: ganaron
+                item: es:word:ganar
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: lucha
+                base: lucha
+                reading: lucha
+                item: es:word:lucha
+              - surface: sigue
+                base: seguir
+                reading: sigue
+                item: es:word:seguir
+          distractors:
+            - surface: cambio
+              base: cambio
+              reading: cambio
+              item: es:word:cambio
+            - surface: todo
+              base: todo
+              reading: todo
+              item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The union is large, whereas the party is small. (use el sindicato, el
+            partido)
+          answer:
+            text: El sindicato es grande, mientras que el partido es pequeño.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sindicato
+                base: sindicato
+                reading: sindicato
+                item: es:word:sindicato
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: partido
+                base: partido
+                reading: partido
+                item: es:word:partido
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: pequeño
+                base: pequeño
+                reading: pequeño
+                item: es:word:pequeño
+          distractors:
+            - surface: pequeña
+              base: pequeño
+              reading: pequeña
+              item: es:word:pequeño
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: cambio
+              base: cambio
+              reading: cambio
+              item: es:word:cambio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I will lend it to you; but mind, take care of it. (to a friend; use
+            prestar, lo: te lo; eso sí, cuidar)'
+          answer:
+            text: Te lo presto; eso sí, cuídalo.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: presto
+                base: prestar
+                reading: presto
+                item: es:word:prestar
+              - surface: eso
+                base: eso
+                reading: eso
+                item: es:word:eso
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+              - surface: cuídalo
+                base: cuidar
+                reading: cuídalo
+                item: es:word:cuidar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It rained a lot. Even so, thousands of people came. (use llover, con
+            todo, miles)
+          answer:
+            text: Llovió mucho. Con todo, vinieron miles de personas.
+            tiles:
+              - surface: llovió
+                base: llover
+                reading: llovió
+                item: es:word:llover
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: vinieron
+                base: venir
+                reading: vinieron
+                item: es:word:venir
+              - surface: miles
+                base: mil
+                reading: miles
+                item: es:word:mil
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Did they win? Far from it. (use ganar, ni mucho menos)
+          answer:
+            text: ¿Ganaron? Ni mucho menos.
+            tiles:
+              - surface: ganaron
+                base: ganar
+                reading: ganaron
+                item: es:word:ganar
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'I would tell you, only it is a secret. (to a friend; use decir: te lo
+            diría, solo que, un secreto)'
+          answer:
+            text: Te lo diría, solo que es un secreto.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: diría
+                base: decir
+                reading: diría
+                item: es:word:decir
+              - surface: solo
+                base: solo
+                reading: solo
+                item: es:word:solo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: secreto
+                base: secreto
+                reading: secreto
+                item: es:word:secreto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: She gave everything in return for nothing. (use dar, lo… todo, a cambio
+            de)
+          answer:
+            text: Lo dio todo a cambio de nada.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cambio
+                base: cambio
+                reading: cambio
+                item: es:word:cambio
+              - surface: de nada
+                base: de nada
+                reading: de nada
+                item: es:word:de_nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:c1:protests-c1:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:abuso
+      - es:word:discriminación
+      - es:word:exclusión
+      - es:word:esclavitud
+      - es:word:equitativo
+      - es:word:tolerancia
+      - es:word:igualar
+      - es:word:emancipar
+      - es:word:cooperación
+      - es:word:incomprensión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desembocar
+              match: to flow into
+              item: es:word:desembocar
+            - term: travesura
+              match: prank
+              item: es:word:travesura
+            - term: trampa
+              match: trap
+              item: es:word:trampa
+            - term: atropellar
+              match: to run over
+              item: es:word:atropellar
+            - term: lesión
+              match: injury
+              item: es:word:lesión
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pica
+              match: pike
+              item: es:word:pica
+            - term: púa
+              match: spike
+              item: es:word:púa
+            - term: pulga
+              match: flea
+              item: es:word:pulga
+            - term: asqueroso
+              match: disgusting
+              item: es:word:asqueroso
+            - term: pudrir
+              match: to rot
+              item: es:word:pudrir
+  - key: es-en:c1:protests-c1:sino-que-c1
+    type: grammar
+    title: 'Lejos de, en vez de, antes bien: rejecting one idea for another'
+    status: published
+    items:
+      - es:grammar:sino-que-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They don't ask; they demand.”?
+          options:
+            - text: No piden, sino exigen que.
+            - text: No piden, sino que exigen.
+            - text: No piden, pero que exigen.
+            - text: No piden, si no que exigen.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Far from calming the protest, the speech set it
+            alight.”?
+          options:
+            - text: Lejos calmando la protesta, el discurso la encendió.
+            - text: Lejos que calmar la protesta, el discurso la encendió.
+            - text: Lejos de calmar la protesta, el discurso la encendió.
+            - text: Lejos a calmar la protesta, el discurso la encendió.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He's not shy; he's cautious, rather.”?
+          options:
+            - text: No es tímido; es mejor bien prudente.
+            - text: No es tímido; es más bueno prudente.
+            - text: No es tímido; es más bien prudente.
+            - text: No es tímido; es antes prudente que.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Instead of talking, they called the police.”?
+          options:
+            - text: En vez de hablar, llamaron a la policía.
+            - text: En vez hablando, llamaron a la policía.
+            - text: En la vez de hablar, llamaron a la policía.
+            - text: A la vez de hablar, llamaron a la policía.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No solo cerraron la fábrica, sino que además no pagaron.”
+            mean?
+          options:
+            - text: They closed only the factory that did not pay.
+            - text: They did not close the factory, but they did not pay.
+            - text: They not only closed the factory; they also did not pay.
+            - text: They only closed because nobody paid.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No lo odia; antes bien, lo admira.” mean?
+          options:
+            - text: She does not hate him; rather, she admires him.
+            - text: She admired him before she hated him.
+            - text: She hates him because he is admired.
+            - text: She does not hate or admire him.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No tengo tiempo, y menos aún hoy.” mean?
+          options:
+            - text: I have less time than today.
+            - text: I still have some time today.
+            - text: I do not have time today, but tomorrow I will.
+            - text: I do not have time, and today even less.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No fue un error, ___ una trampa.” Which word fits?
+          options:
+            - text: sino que
+            - text: pero
+            - text: sino
+            - text: si no
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No solo llegó tarde, ___ se fue pronto.” Which one fits?
+          options:
+            - text: sino
+            - text: pero
+            - text: si no que
+            - text: sino que además
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ rendirse, se movilizaron.” (the opposite happened) Which one fits?
+          options:
+            - text: A fin de
+            - text: Antes que de
+            - text: Más bien
+            - text: Lejos de
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Instead of helping, he criticized. (use lugar)
+          before: 'En '
+          after: ' de ayudar, criticó.'
+          accept:
+            - text: lugar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is not a party but a protest.
+          before: 'No es una fiesta, '
+          after: ' una protesta.'
+          accept:
+            - text: sino
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She does not speak; rather, she shouts.
+          before: 'No habla, sino '
+          after: ' grita.'
+          accept:
+            - text: que
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Far from apologizing, he laughed. (use pedir perdón)
+          before: ''
+          after: ' de pedir perdón, se rio.'
+          accept:
+            - text: Lejos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is not cold; it is cool, rather. (use fresco)
+          before: 'No hace frío; está más '
+          after: ' fresco.'
+          accept:
+            - text: bien
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Instead of me, they chose a coward. (use vez)
+          before: 'En '
+          after: ' de a mí, eligieron a un cobarde.'
+          accept:
+            - text: vez
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He not only lied to us; he also hit a policeman. (use mentir, además,
+            pegar)
+          answer:
+            text: No solo nos mintió, sino que además pegó a un policía.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: solo
+                base: solo
+                reading: solo
+                item: es:word:solo
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: mintió
+                base: mentir
+                reading: mintió
+                item: es:word:mentir
+              - surface: sino
+                base: sino
+                reading: sino
+                item: es:word:sino
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: además
+                base: además
+                reading: además
+                item: es:word:además
+              - surface: pegó
+                base: pegar
+                reading: pegó
+                item: es:word:pegar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: policía
+                base: policía
+                reading: policía
+                item: es:word:policía
+          distractors:
+            - surface: pero
+              base: pero
+              reading: pero
+              item: es:word:pero
+            - surface: también
+              base: también
+              reading: también
+              item: es:word:también
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Instead of complaining, do something. (to a friend; use quejarse, algo)
+          answer:
+            text: En vez de quejarte, haz algo.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: quejarte
+                base: quejar
+                reading: quejarte
+                item: es:word:quejar
+              - surface: haz
+                base: hacer
+                reading: haz
+                item: es:word:hacer
+              - surface: algo
+                base: algo
+                reading: algo
+                item: es:word:algo
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: quejar
+              base: quejar
+              reading: quejar
+              item: es:word:quejar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Far from giving up, they came back with more people. (use lejos de,
+            rendirse, volver, gente)
+          answer:
+            text: Lejos de rendirse, volvieron con más gente.
+            tiles:
+              - surface: lejos
+                base: lejos
+                reading: lejos
+                item: es:word:lejos
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: rendirse
+                base: rendir
+                reading: rendirse
+                item: es:word:rendir
+              - surface: volvieron
+                base: volver
+                reading: volvieron
+                item: es:word:volver
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is not a right but a favor. (use un derecho, un favor)
+          answer:
+            text: No es un derecho, sino un favor.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: derecho
+                base: derecho
+                reading: derecho
+                item: es:word:derecho
+              - surface: sino
+                base: sino
+                reading: sino
+                item: es:word:sino
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: favor
+                base: favor
+                reading: favor
+                item: es:word:favor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They do not want money; they want respect. (use sino, querer once)
+          answer:
+            text: No quieren dinero, sino respeto.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: sino
+                base: sino
+                reading: sino
+                item: es:word:sino
+              - surface: respeto
+                base: respeto
+                reading: respeto
+                item: es:word:respeto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Not only is it unfair; it is also illegal. (use ser, injusto, sino que
+            además, ilegal)
+          answer:
+            text: No solo es injusto, sino que además es ilegal.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: solo
+                base: solo
+                reading: solo
+                item: es:word:solo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: injusto
+                base: injusto
+                reading: injusto
+                item: es:word:injusto
+              - surface: sino
+                base: sino
+                reading: sino
+                item: es:word:sino
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: además
+                base: además
+                reading: además
+                item: es:word:además
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: ilegal
+                base: ilegal
+                reading: ilegal
+                item: es:word:ilegal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Take the bus instead of the car. (to a friend; use tomar, en vez de)
+          answer:
+            text: Toma el autobús en vez del coche.
+            tiles:
+              - surface: toma
+                base: tomar
+                reading: toma
+                item: es:word:tomar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+  - key: es-en:c1:protests-c1:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:protests-c1:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Giving everybody the same rights is…”?
+          options:
+            - text: cobarde
+            - text: abuso
+            - text: exclusión
+            - text: equitativo
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Lejos de desalojar la plaza, los activistas llamaron al
+            sindicato.” mean?
+          options:
+            - text: The union removed the activists from the square.
+            - text: The activists left the square and called the union.
+            - text: Far from leaving the square, the activists called the union.
+            - text: The square is far from the union.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Working together with others is…
+          options:
+            - text: esclavitud
+            - text: cooperación
+            - text: incomprensión
+            - text: rebelión
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Treating people worse because of their race is…
+          options:
+            - text: tolerancia
+            - text: discriminación
+            - text: revuelta
+            - text: movilizar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They were not afraid; quite the opposite. (use contrario)
+          before: 'No tenían miedo; todo lo '
+          after: .
+          accept:
+            - text: contrario
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are demanding equal pay. (use reivindicar)
+          before: ''
+          after: ' la igualdad de sueldos.'
+          accept:
+            - text: Reivindican
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Because of the fire, they evacuated the building. (use evacuar)
+          before: 'Por el incendio, '
+          after: ' el edificio.'
+          accept:
+            - text: evacuaron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There were clashes with the police. (use haber, enfrentamiento)
+          answer:
+            text: Hubo enfrentamientos con la policía.
+            tiles:
+              - surface: hubo
+                base: haber
+                reading: hubo
+                item: es:word:haber
+              - surface: enfrentamientos
+                base: enfrentamiento
+                reading: enfrentamientos
+                item: es:word:enfrentamiento
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: policía
+                base: policía
+                reading: policía
+                item: es:word:policía
+          distractors:
+            - surface: hubieron
+              base: haber
+              reading: hubieron
+              item: es:word:haber
+            - surface: enfrentar
+              base: enfrentar
+              reading: enfrentar
+              item: es:word:enfrentar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They do not ask for tolerance but for respect. (use pedir, sino)
+          answer:
+            text: No piden tolerancia, sino respeto.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: piden
+                base: pedir
+                reading: piden
+                item: es:word:pedir
+              - surface: tolerancia
+                base: tolerancia
+                reading: tolerancia
+                item: es:word:tolerancia
+              - surface: sino
+                base: sino
+                reading: sino
+                item: es:word:sino
+              - surface: respeto
+                base: respeto
+                reading: respeto
+                item: es:word:respeto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acusación
+              match: accusation
+              item: es:word:acusación
+            - term: condena
+              match: sentence
+              item: es:word:condena
+            - term: coartada
+              match: alibi
+              item: es:word:coartada
+            - term: culpabilidad
+              match: guilt
+              item: es:word:culpabilidad
+            - term: culpabilizar
+              match: to blame
+              item: es:word:culpabilizar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sentencia
+              match: sentence
+              item: es:word:sentencia
+            - term: homicidio
+              match: homicide
+              item: es:word:homicidio
+            - term: forense
+              match: forensic
+              item: es:word:forense
+            - term: preso
+              match: prisoner
+              item: es:word:preso
+            - term: custodia
+              match: custody
+              item: es:word:custodia
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prisionero
+              match: prisoner
+              item: es:word:prisionero
+            - term: árbitro
+              match: referee
+              item: es:word:árbitro
+            - term: judicial
+              match: judicial
+              item: es:word:judicial
+            - term: tribunal
+              match: court
+              item: es:word:tribunal
+            - term: imputar
+              match: to attribute
+              item: es:word:imputar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sanción
+              match: sanction
+              item: es:word:sanción
+            - term: indicio
+              match: sign
+              item: es:word:indicio
+            - term: corroborar
+              match: to corroborate
+              item: es:word:corroborar
+            - term: verificar
+              match: to verify
+              item: es:word:verificar
+            - term: revisión
+              match: review
+              item: es:word:revisión
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: agresor
+              match: attacker
+              item: es:word:agresor
+            - term: agredir
+              match: to attack
+              item: es:word:agredir
+            - term: malvado
+              match: evil
+              item: es:word:malvado
+            - term: inducir
+              match: to induce
+              item: es:word:inducir
+            - term: incitar
+              match: to incite
+              item: es:word:incitar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inspección
+              match: inspection
+              item: es:word:inspección
+            - term: parlamento
+              match: parliament
+              item: es:word:parlamento
+            - term: presidencial
+              match: presidential
+              item: es:word:presidencial
+            - term: vicepresidente
+              match: vice president
+              item: es:word:vicepresidente
+            - term: gobernador
+              match: governor
+              item: es:word:gobernador

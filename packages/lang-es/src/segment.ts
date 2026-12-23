@@ -96,7 +96,10 @@ function fit(reading: Reading, place: Place): number {
   // La mía, las tuyas: the possessive, not a noun of its own.
   if (tag === 'noun' && /^(?:mí|tuy|suy)as?$/.test(surface)) score -= 12;
   // El tiempo pasa, pienso viajar: hardly ever a raisin or animal feed.
-  if (/^(?:pasa|pienso|leo|haz|hayas?|dejo|deje|llegues?|verme)$/.test(surface) && tag === 'noun')
+  if (
+    /^(?:pasa|pienso|leo|haz|fumas?|hayas?|dejo|deje|llegues?|verme)$/.test(surface) &&
+    tag === 'noun'
+  )
     score -= 6;
   // A lo mejor miente: tells lies, not a mind or a form of mentar.
   // Date prisa: dar, not to date.

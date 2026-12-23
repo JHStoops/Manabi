@@ -1,0 +1,1181 @@
+# C1 unit 247. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:how-we-write
+section: es-en:c1-4
+title: How we write
+status: published
+lessons:
+  - key: es-en:c1:how-we-write:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:alfabeto
+      - es:word:idiomático
+      - es:word:retórico
+      - es:word:voseo
+      - es:word:jerga
+      - es:word:abreviar
+      - es:word:enumerar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sequía
+              match: drought
+              item: es:word:sequía
+            - term: diluvio
+              match: deluge
+              item: es:word:diluvio
+            - term: inundación
+              match: flood
+              item: es:word:inundación
+            - term: huracán
+              match: hurricane
+              item: es:word:huracán
+            - term: tsunami
+              match: tsunami
+              item: es:word:tsunami
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reconstrucción
+              match: reconstruction
+              item: es:word:reconstrucción
+            - term: prematuro
+              match: premature
+              item: es:word:prematuro
+            - term: magnitud
+              match: magnitude
+              item: es:word:magnitud
+            - term: minucioso
+              match: thorough
+              item: es:word:minucioso
+            - term: precipitar
+              match: to rush
+              item: es:word:precipitar
+  - key: es-en:c1:how-we-write:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:denotar
+      - es:word:articular
+      - es:word:noción
+      - es:word:definición
+      - es:word:síntesis
+      - es:word:comprensión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: precipitación
+              match: precipitation
+              item: es:word:precipitación
+            - term: tránsito
+              match: traffic
+              item: es:word:tránsito
+            - term: insostenible
+              match: unsustainable
+              item: es:word:insostenible
+            - term: nocivo
+              match: harmful
+              item: es:word:nocivo
+            - term: desastroso
+              match: disastrous
+              item: es:word:desastroso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: depurar
+              match: to purify
+              item: es:word:depurar
+            - term: fundir
+              match: to melt
+              item: es:word:fundir
+            - term: sequía
+              match: drought
+              item: es:word:sequía
+            - term: diluvio
+              match: deluge
+              item: es:word:diluvio
+            - term: inundación
+              match: flood
+              item: es:word:inundación
+  - key: es-en:c1:how-we-write:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:acorde
+      - es:word:argumentar
+      - es:word:licencia
+      - es:word:archivar
+      - es:word:cabecera
+      - es:word:recortar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: irrupción
+              match: sudden appearance
+              item: es:word:irrupción
+            - term: cemento
+              match: cement
+              item: es:word:cemento
+            - term: hidráulico
+              match: hydraulic
+              item: es:word:hidráulico
+            - term: alambre
+              match: wire
+              item: es:word:alambre
+            - term: ladrillo
+              match: brick
+              item: es:word:ladrillo
+  - key: es-en:c1:how-we-write:punctuation-c1
+    type: grammar
+    title: 'Coma, punto y coma: punctuation that changes the meaning'
+    status: published
+    items:
+      - es:grammar:punctuation-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “No, wait. (polite)”?
+          options:
+            - text: No, espere.
+            - text: No espere.
+            - text: No espere, no.
+            - text: No que espere.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's eat, children.”?
+          options:
+            - text: Vamos a comer niños.
+            - text: Vamos a comer, niños.
+            - text: Vamos, a comer niños.
+            - text: Vamos a, comer niños.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Whoever comes late does not get in.”?
+          options:
+            - text: El que llegue tarde no entra.
+            - text: El que llegue tarde, no entra.
+            - text: El que, llegue tarde no entra.
+            - text: El que llegue; tarde no entra.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “If it rains, what do we do?”?
+          options:
+            - text: Si llueve, ¿qué hacemos?
+            - text: ¿Si llueve?, qué hacemos.
+            - text: Si llueve ¿qué, hacemos?
+            - text: Si, llueve ¿qué hacemos?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Los autores, que son jóvenes, ganaron.” mean?
+          options:
+            - text: Only the young authors won.
+            - text: The authors won because they looked young.
+            - text: The authors won; they are all young.
+            - text: Some of the authors are young.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los libros que son caros no se venden.” mean?
+          options:
+            - text: All the books are expensive, and none sells.
+            - text: The books are not sold because all are expensive.
+            - text: Only the expensive books do not sell.
+            - text: They do not sell books that are cheap.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Yo escribo novelas; mi hermana, poemas.” mean?
+          options:
+            - text: I write novels and poems for my sister.
+            - text: My sister reads my novels and my poems.
+            - text: I write novels about my sister's poems.
+            - text: I write novels, and my sister writes poems.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which mark goes before “sin embargo” between two sentences?
+          options:
+            - text: ;
+            - text: ', only'
+            - text: —
+            - text: «
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: In print, where does the full stop go?
+          options:
+            - text: «Pasa».
+            - text: «Pasa.»
+            - text: .«Pasa»
+            - text: «.Pasa»
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one has a mistake?
+          options:
+            - text: Mi tío, Luis, vive aquí.
+            - text: Luis, mi tío, vive aquí.
+            - text: Mi tío Luis, vive aquí.
+            - text: Luis vive aquí.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He read the text, but he did not understand it.
+          before: 'Leyó el texto, '
+          after: ' no lo entendió.'
+          accept:
+            - text: pero
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He studied a lot; however, he did not pass. (use embargo)
+          before: 'Estudió mucho; sin '
+          after: ', no aprobó.'
+          accept:
+            - text: embargo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I speak Spanish; she, Portuguese. (use ella)
+          before: 'Yo hablo español; '
+          after: ', portugués.'
+          accept:
+            - text: ella
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: “Come in,” he said. (to a friend; use pasar)
+          before: —
+          after: ' —dijo.'
+          accept:
+            - text: Pasa
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Those who read learn. (use leer)
+          before: 'Los que '
+          after: ' aprenden.'
+          accept:
+            - text: leen
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Ana, my cousin, is a writer.
+          before: 'Ana, mi '
+          after: ', es escritora.'
+          accept:
+            - text: prima
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My parents, who live in Lima, are coming tomorrow. (use que, venir)
+          answer:
+            text: Mis padres, que viven en Lima, vienen mañana.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: viven
+                base: vivir
+                reading: viven
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: Lima
+                base: Lima
+                reading: Lima
+              - surface: vienen
+                base: venir
+                reading: vienen
+                item: es:word:venir
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          distractors:
+            - surface: cual
+              base: cual
+              reading: cual
+              item: es:word:cual
+            - surface: quien
+              base: quien
+              reading: quien
+              item: es:word:quien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 7
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The friends that I have in Lima are teachers. (use los amigos, profesor)
+          answer:
+            text: Los amigos que tengo en Lima son profesores.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: Lima
+                base: Lima
+                reading: Lima
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: profesores
+                base: profesor
+                reading: profesores
+                item: es:word:profesor
+          distractors:
+            - surface: cuales
+              base: cual
+              reading: cuales
+              item: es:word:cual
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is not a novel but a poem. (use una novela, un poema)
+          answer:
+            text: No es una novela, sino un poema.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: novela
+                base: novela
+                reading: novela
+                item: es:word:novela
+              - surface: sino
+                base: sino
+                reading: sino
+                item: es:word:sino
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: poema
+                base: poema
+                reading: poema
+                item: es:word:poema
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is late; however, nobody is sleepy. (use ser, sin embargo, sueño)
+          answer:
+            text: Es tarde; sin embargo, nadie tiene sueño.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+              - surface: sin embargo
+                base: sin embargo
+                reading: sin embargo
+                item: es:word:sin_embargo
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: sueño
+                base: sueño
+                reading: sueño
+                item: es:word:sueño
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: No, I do not want to. (use querer)
+          answer:
+            text: No, no quiero.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Carlos, are you listening to me? (to a friend; use escuchar)
+          answer:
+            text: Carlos, ¿me escuchas?
+            tiles:
+              - surface: Carlos
+                base: Carlos
+                reading: Carlos
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: escuchas
+                base: escuchar
+                reading: escuchas
+                item: es:word:escuchar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: I bought the bread; he, the wine. (use comprar, él)
+          answer:
+            text: Yo compré el pan; él, el vino.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: compré
+                base: comprar
+                reading: compré
+                item: es:word:comprar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vino
+                base: vino
+                reading: vino
+                item: es:word:vino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:c1:how-we-write:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:revés
+      - es:word:recuento
+      - es:word:refuerzo
+      - es:word:indicador
+      - es:word:uau
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bloquear
+              match: to block
+              item: es:word:bloquear
+            - term: canalizar
+              match: to channel
+              item: es:word:canalizar
+            - term: terrestre
+              match: land
+              item: es:word:terrestre
+            - term: externo
+              match: external
+              item: es:word:externo
+            - term: eliminación
+              match: elimination
+              item: es:word:eliminación
+  - key: es-en:c1:how-we-write:accents-c1
+    type: grammar
+    title: 'Aún, porqué, si no: accents that change a word'
+    status: published
+    items:
+      - es:grammar:accents-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He has not arrived yet. (use aún / aun)”?
+          options:
+            - text: Aun no ha llegado.
+            - text: Aún no ha llegado sino.
+            - text: Aún no ha llegado.
+            - text: Aun así no llega.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even the experts make mistakes. (use aún / aun)”?
+          options:
+            - text: Aún los expertos se equivocan.
+            - text: Aúnque los expertos se equivocan.
+            - text: Aun que los expertos se equivocan.
+            - text: Aun los expertos se equivocan.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't understand the reason. (use porqué)”?
+          options:
+            - text: No entiendo el porqué.
+            - text: No entiendo el por qué que.
+            - text: No entiendo el porque.
+            - text: No entiendo el por que.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “If you don't read, you don't learn. (to a
+            friend)”?
+          options:
+            - text: Sino lees, no aprendes.
+            - text: Sí no lees, no aprendes.
+            - text: Sinó lees, no aprendes.
+            - text: Si no lees, no aprendes.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Aun así, no me gusta.” mean?
+          options:
+            - text: I still do not like it that way.
+            - text: Even so, I do not like it.
+            - text: I have not liked it yet.
+            - text: I like it even more.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Conque eres tú el escritor.” mean?
+          options:
+            - text: So you are the writer.
+            - text: With you the writer is somebody.
+            - text: You are with the writer.
+            - text: What does the writer have with him?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No sé qué quieres.” mean?
+          options:
+            - text: I do not know what you want.
+            - text: I do not know that you want it.
+            - text: You do not know what I want.
+            - text: I know that you do not want it.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es para ___.” (you) Which one is right?
+          options:
+            - text: tí
+            - text: ti
+            - text: tú
+            - text: tu
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ no contestas?” Which one is right?
+          options:
+            - text: ¿Porque
+            - text: ¿Porqué
+            - text: ¿Por que
+            - text: ¿Por qué
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Today the Academy recommends…
+          options:
+            - text: sólo
+            - text: solo
+            - text: soló
+            - text: sòlo
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I still remember it. (use aún / aun)
+          before: ''
+          after: ' lo recuerdo.'
+          accept:
+            - text: Aún
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did it because I wanted to.
+          before: 'Lo hice '
+          after: ' quise.'
+          accept:
+            - text: porque
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is a reason for everything. (use el porqué)
+          before: 'Hay un '
+          after: ' para todo.'
+          accept:
+            - text: porqué
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is not a definition but a summary.
+          before: 'No es una definición, '
+          after: ' un resumen.'
+          accept:
+            - text: sino
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want him to give me the book. (use dar)
+          before: 'Quiero que me '
+          after: ' el libro.'
+          accept:
+            - text: dé
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even when he sleeps, he talks. (use aún / aun)
+          before: ''
+          after: ' cuando duerme, habla.'
+          accept:
+            - text: Aun
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: you (to a friend), subject
+          word: tu
+          accept:
+            - text: tú
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: yes, or himself
+          word: si
+          accept:
+            - text: sí
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: tea
+          word: te
+          accept:
+            - text: té
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: but (in old books)
+          word: más
+          accept:
+            - text: mas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not know why she left. (use saber, irse)
+          answer:
+            text: No sé por qué se fue.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: por qué
+                base: por qué
+                reading: por qué
+                item: es:word:por_qué
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fue
+                base: ir
+                reading: fue
+                item: es:word:ir
+          distractors:
+            - surface: porque
+              base: porque
+              reading: porque
+              item: es:word:porque
+            - surface: si
+              base: si
+              reading: si
+              item: es:word:si
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: So you already knew it. (to a friend; use conque, saber, lo)
+          answer:
+            text: Conque ya lo sabías.
+            tiles:
+              - surface: conque
+                base: conque
+                reading: conque
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: sabías
+                base: saber
+                reading: sabías
+                item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even so, I will try. (use aun así, intentar, lo)
+          answer:
+            text: Aun así, lo intentaré.
+            tiles:
+              - surface: aun
+                base: aun
+                reading: aun
+                item: es:word:aun
+              - surface: así
+                base: así
+                reading: así
+                item: es:word:así
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: intentaré
+                base: intentar
+                reading: intentaré
+                item: es:word:intentar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c1:how-we-write:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:how-we-write:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A word that is special to one group of people
+            is…”?
+          options:
+            - text: alfabeto
+            - text: síntesis
+            - text: cabecera
+            - text: jerga
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Aún no hay definición de esa noción.” mean?
+          options:
+            - text: There is not even a definition of that notion.
+            - text: That notion has no need of a definition.
+            - text: There is no definition of that notion yet.
+            - text: Even the definition is only a notion.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: To write “Dr.” for “doctor” is to…
+          options:
+            - text: enumerar
+            - text: archivar
+            - text: denotar
+            - text: abreviar
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A question that needs no answer is…
+          options:
+            - text: retórica
+            - text: idiomática
+            - text: acorde
+            - text: revés
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He can argue, but he does not know how to listen. (use argumentar)
+          before: 'Sabe '
+          after: ', pero no sabe escuchar.'
+          accept:
+            - text: argumentar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you know the reason for the voseo? (to a friend; use el porqué)
+          before: '¿Sabes el '
+          after: ' del voseo?'
+          accept:
+            - text: porqué
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you do not cut the text, it will not fit. (to a friend)
+          before: ''
+          after: ' no recortas el texto, no cabrá.'
+          accept:
+            - text: Si
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Comprehension improves with practice. (use la comprensión, la práctica)
+          answer:
+            text: La comprensión mejora con la práctica.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: comprensión
+                base: comprensión
+                reading: comprensión
+                item: es:word:comprensión
+              - surface: mejora
+                base: mejorar
+                reading: mejora
+                item: es:word:mejorar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: práctica
+                base: práctica
+                reading: práctica
+                item: es:word:práctica
+          distractors:
+            - surface: mejor
+              base: mejor
+              reading: mejor
+              item: es:word:mejor
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 0
+              - 5
+              - 2
+              - 4
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The letters of the alphabet are easy. (use la letra, alfabeto)
+          answer:
+            text: Las letras del alfabeto son fáciles.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: letras
+                base: letra
+                reading: letras
+                item: es:word:letra
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: alfabeto
+                base: alfabeto
+                reading: alfabeto
+                item: es:word:alfabeto
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: fáciles
+                base: fácil
+                reading: fáciles
+                item: es:word:fácil
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: teatral
+              match: theatrical
+              item: es:word:teatral
+            - term: escenificar
+              match: to stage
+              item: es:word:escenificar
+            - term: monólogo
+              match: monologue
+              item: es:word:monólogo
+            - term: improvisación
+              match: improvisation
+              item: es:word:improvisación
+            - term: exhibición
+              match: exhibition
+              item: es:word:exhibición
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: conservatorio
+              match: conservatory
+              item: es:word:conservatorio
+            - term: musa
+              match: muse
+              item: es:word:musa
+            - term: aplauso
+              match: applause
+              item: es:word:aplauso
+            - term: narración
+              match: narration
+              item: es:word:narración
+            - term: expresividad
+              match: expressiveness
+              item: es:word:expresividad
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retratar
+              match: to portray
+              item: es:word:retratar
+            - term: danzar
+              match: to dance
+              item: es:word:danzar
+            - term: mármol
+              match: marble
+              item: es:word:mármol
+            - term: tapiz
+              match: tapestry
+              item: es:word:tapiz
+            - term: pincel
+              match: paintbrush
+              item: es:word:pincel
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: plasmar
+              match: to express
+              item: es:word:plasmar
+            - term: cubista
+              match: cubist
+              item: es:word:cubista
+            - term: figurativo
+              match: figurative
+              item: es:word:figurativo
+            - term: matizar
+              match: to clarify
+              item: es:word:matizar
+            - term: corredor
+              match: runner
+              item: es:word:corredor
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: temática
+              match: theme
+              item: es:word:temática
+            - term: tópico
+              match: cliché
+              item: es:word:tópico
+            - term: estándar
+              match: standard
+              item: es:word:estándar
+            - term: distintivo
+              match: distinctive
+              item: es:word:distintivo
+            - term: tejedor
+              match: weaver
+              item: es:word:tejedor
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: joyería
+              match: jewelry store
+              item: es:word:joyería
+            - term: biblia
+              match: Bible
+              item: es:word:biblia
+            - term: cristianismo
+              match: Christianity
+              item: es:word:cristianismo
+            - term: capilla
+              match: chapel
+              item: es:word:capilla
+            - term: comunión
+              match: communion
+              item: es:word:comunión

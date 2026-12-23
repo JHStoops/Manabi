@@ -39,6 +39,7 @@ detection:
   - - surface: coautor
 related:
   - es:grammar:prefixes-des-in
+  - es:grammar:adverbs-manner
 ---
 
 In A2 you met **in-, des-, re-**. A few more prefixes will open hundreds of words that you have never studied.

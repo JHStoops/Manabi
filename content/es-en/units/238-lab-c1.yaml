@@ -1,0 +1,1321 @@
+# C1 unit 238. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:lab-c1
+section: es-en:c1-3
+title: Under the microscope
+status: published
+lessons:
+  - key: es-en:c1:lab-c1:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:bacteria
+      - es:word:célula
+      - es:word:embrión
+      - es:word:núcleo
+      - es:word:componente
+      - es:word:sustancia
+      - es:word:sustancial
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: activista
+              match: activist
+              item: es:word:activista
+            - term: movilizar
+              match: to mobilize
+              item: es:word:movilizar
+            - term: reivindicar
+              match: to demand
+              item: es:word:reivindicar
+            - term: rebelión
+              match: rebellion
+              item: es:word:rebelión
+            - term: revuelta
+              match: revolt
+              item: es:word:revuelta
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tolerancia
+              match: tolerance
+              item: es:word:tolerancia
+            - term: igualar
+              match: to make equal
+              item: es:word:igualar
+            - term: emancipar
+              match: to emancipate
+              item: es:word:emancipar
+            - term: cooperación
+              match: cooperation
+              item: es:word:cooperación
+            - term: incomprensión
+              match: incomprehension
+              item: es:word:incomprensión
+  - key: es-en:c1:lab-c1:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:nutriente
+      - es:word:flujo
+      - es:word:fluir
+      - es:word:fluidez
+      - es:word:evaporar
+      - es:word:disolver
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sindicato
+              match: labor union
+              item: es:word:sindicato
+            - term: enfrentamiento
+              match: confrontation
+              item: es:word:enfrentamiento
+            - term: desalojar
+              match: to evict
+              item: es:word:desalojar
+            - term: evacuar
+              match: to evacuate
+              item: es:word:evacuar
+            - term: cobarde
+              match: coward
+              item: es:word:cobarde
+  - key: es-en:c1:lab-c1:lo-participle
+    type: grammar
+    title: 'Lo ocurrido, los allí presentes: participles as nouns'
+    status: published
+    items:
+      - es:grammar:lo-participle
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What happened is a mystery. (use ocurrir)”?
+          options:
+            - text: El ocurrido es un misterio.
+            - text: La ocurrida es un misterio.
+            - text: Lo ocurrido es un misterio.
+            - text: Lo que ocurrido es un misterio.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't regret what I said. (use lo +
+            participle)”?
+          options:
+            - text: No me arrepiento de el dicho.
+            - text: No me arrepiento lo que dicho.
+            - text: No me arrepiento de lo decir.
+            - text: No me arrepiento de lo dicho.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The newcomers do not know the rules.”?
+          options:
+            - text: Los reciente llegados no conocen las normas.
+            - text: Lo recién llegado no conocen las normas.
+            - text: Los recién llegando no conocen las normas.
+            - text: Los recién llegados no conocen las normas.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “those present”?
+          options:
+            - text: los presentes de allí que
+            - text: lo allí presente
+            - text: los presentando allí
+            - text: los allí presentes
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Dicho y hecho.” mean?
+          options:
+            - text: It was said, but it was not done.
+            - text: What was said is a fact.
+            - text: Say it and do it again.
+            - text: No sooner said than done.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lo prometido es deuda.” mean?
+          options:
+            - text: Debts are never paid.
+            - text: He promised to pay the debt.
+            - text: I owe you what you promised.
+            - text: A promise is a promise.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Lo escrito por ella vale mucho.” mean?
+          options:
+            - text: What she wrote is worth a lot.
+            - text: She has written about money.
+            - text: She writes well about value.
+            - text: The book that she wrote was expensive.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ heridos fueron al hospital.” Which word fits?
+          options:
+            - text: Lo
+            - text: Los
+            - text: El
+            - text: Unas
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Tiene miedo a ___ desconocido.” (the unknown in general) Which word
+            fits?
+          options:
+            - text: el
+            - text: lo
+            - text: un
+            - text: los
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Lo ___ no coincide con la hipótesis.” (observed) Which form fits?
+          options:
+            - text: observar
+            - text: observando
+            - text: observó
+            - text: observado
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What was found surprised the scientists. (use encontrar)
+          before: 'Lo '
+          after: ' sorprendió a los científicos.'
+          accept:
+            - text: encontrado
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The accused woman said nothing. (use acusar)
+          before: 'La '
+          after: ' no dijo nada.'
+          accept:
+            - text: acusada
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will never forget what we lived through. (use vivir)
+          before: 'Nunca olvidaré lo '
+          after: .
+          accept:
+            - text: vivido
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They all applauded, those gathered there. (use reunir)
+          before: 'Aplaudieron todos los allí '
+          after: .
+          accept:
+            - text: reunidos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'As I said: see you on Monday. (use decir)'
+          before: 'Lo '
+          after: ': nos vemos el lunes.'
+          accept:
+            - text: dicho
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The dead were buried here. (use morir)
+          before: 'Los '
+          after: ' fueron enterrados aquí.'
+          accept:
+            - text: muertos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What was agreed must be respected. (use acordar, hay que respetar)
+          answer:
+            text: Hay que respetar lo acordado.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: respetar
+                base: respetar
+                reading: respetar
+                item: es:word:respetar
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: acordado
+                base: acordado
+                reading: acordado
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: acuerda
+              base: acordar
+              reading: acuerda
+              item: es:word:acordar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'The missing people have not appeared. (use desaparecer: the noun,
+            aparecer)'
+          answer:
+            text: Los desaparecidos no han aparecido.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: desaparecidos
+                base: desaparecido
+                reading: desaparecidos
+                item: es:word:desaparecido
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: han
+                base: haber
+                reading: han
+                item: es:word:haber
+              - surface: aparecido
+                base: aparecer
+                reading: aparecido
+                item: es:word:aparecer
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: desapareció
+              base: desaparecer
+              reading: desapareció
+              item: es:word:desaparecer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What was said in this room is secret. (use decir, sala)
+          answer:
+            text: Lo dicho en esta sala es secreto.
+            tiles:
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: dicho
+                base: dicho
+                reading: dicho
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: sala
+                base: sala
+                reading: sala
+                item: es:word:sala
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: secreto
+                base: secreto
+                reading: secreto
+                item: es:word:secreto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The result confirms what was expected. (use confirmar, esperar)
+          answer:
+            text: El resultado confirma lo esperado.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: resultado
+                base: resultado
+                reading: resultado
+                item: es:word:resultado
+              - surface: confirma
+                base: confirmar
+                reading: confirma
+                item: es:word:confirmar
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: esperado
+                base: esperado
+                reading: esperado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I opened the door to a stranger. (use le abrí la puerta, desconocido)
+          answer:
+            text: Le abrí la puerta a un desconocido.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: abrí
+                base: abrir
+                reading: abrí
+                item: es:word:abrir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: desconocido
+                base: desconocido
+                reading: desconocido
+                item: es:word:desconocido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: After what happened, nobody trusts him. (use ocurrir, confiar)
+          answer:
+            text: Después de lo ocurrido, nadie confía en él.
+            tiles:
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: ocurrido
+                base: ocurrido
+                reading: ocurrido
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: confía
+                base: confiar
+                reading: confía
+                item: es:word:confiar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'The wounded woman is out of danger. (use herir: the noun, fuera de
+            peligro)'
+          answer:
+            text: La herida está fuera de peligro.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: herida
+                base: herida
+                reading: herida
+                item: es:word:herida
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: fuera
+                base: fuera
+                reading: fuera
+                item: es:word:fuera
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: peligro
+                base: peligro
+                reading: peligro
+                item: es:word:peligro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+  - key: es-en:c1:lab-c1:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:experimentación
+      - es:word:hallazgo
+      - es:word:parámetro
+      - es:word:variante
+      - es:word:incalculable
+      - es:word:exhibir
+      - es:word:emisor
+      - es:word:consecutivo
+      - es:word:simultáneo
+      - es:word:simétrico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abuso
+              match: abuse
+              item: es:word:abuso
+            - term: discriminación
+              match: discrimination
+              item: es:word:discriminación
+            - term: exclusión
+              match: exclusion
+              item: es:word:exclusión
+            - term: esclavitud
+              match: slavery
+              item: es:word:esclavitud
+            - term: equitativo
+              match: fair
+              item: es:word:equitativo
+  - key: es-en:c1:lab-c1:mientras-moods
+    type: grammar
+    title: 'Mientras dure, mientras dura: as long as, while'
+    status: published
+    items:
+      - es:grammar:mientras-moods
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As long as I live, you'll want for nothing. (to a
+            friend)”?
+          options:
+            - text: Mientras yo vivo, no te faltará nada que.
+            - text: Mientras yo viviré, no te faltará nada.
+            - text: Mientras que yo viviera, no te faltará nada.
+            - text: Mientras yo viva, no te faltará nada.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “While the substance is dissolving, we measure the
+            flow.”?
+          options:
+            - text: Mientras la sustancia se disuelve, medimos el flujo.
+            - text: Mientras la sustancia se disuelva, medimos el flujo ahora.
+            - text: Mientras tanto la sustancia se disuelve, medimos el flujo.
+            - text: Mientras la sustancia disolver, medimos el flujo.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “One grows, whereas the other doesn't.”?
+          options:
+            - text: Una crece, mientras tanto la otra no.
+            - text: Una crece, mientras de la otra no.
+            - text: Una crece, mientras que la otra no.
+            - text: Una crece, mientras que la otra no crezca.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The more I know, the less I understand. (Latin
+            America; use mientras)”?
+          options:
+            - text: Mientras que más sé, menos entiendo.
+            - text: Mientras más sepa, el menos entiendo.
+            - text: Mientras sé más, entiendo menos que.
+            - text: Mientras más sé, menos entiendo.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mientras no llueva, seguiremos trabajando.” mean?
+          options:
+            - text: While it was not raining, we went on working.
+            - text: We will work until it rains no more.
+            - text: It is not raining, so we are working.
+            - text: As long as it does not rain, we will go on working.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mientras tanto, los demás esperaban.” mean?
+          options:
+            - text: Meanwhile, the others were waiting.
+            - text: The others were waiting so long.
+            - text: While they waited, the others left.
+            - text: The others waited for as long as possible.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Puedes quedarte mientras no molestes.” mean?
+          options:
+            - text: You can stay while they are bothering you.
+            - text: You stayed, and you did not bother anybody.
+            - text: You may bother them while you stay.
+            - text: You can stay as long as you do not bother anybody.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mientras ___ esperanza, lucharemos.” (as long as there is) Which form
+            fits?
+          options:
+            - text: hay
+            - text: habrá
+            - text: hubo
+            - text: haya
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ayer, mientras ___, sonó la alarma.” Which form fits?
+          options:
+            - text: comamos
+            - text: comiéramos
+            - text: comíamos
+            - text: comeremos
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Haré silencio mientras tú ___.” (limit in the future) Which form fits?
+          options:
+            - text: duermes a
+            - text: dormirás
+            - text: duermas
+            - text: dormías
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As long as you are with me, I am not afraid. (to a friend; use estar)
+          before: 'Mientras '
+          after: ' conmigo, no tengo miedo.'
+          accept:
+            - text: estés
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: While I was reading, it snowed. (use leer)
+          before: 'Mientras '
+          after: ', nevaba.'
+          accept:
+            - text: leía
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Enjoy it while it lasts. (to a friend; use durar)
+          before: 'Disfrútalo mientras '
+          after: .
+          accept:
+            - text: dure
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The bacteria were growing; meanwhile, nobody noticed. (use tanto)
+          before: 'Las bacterias crecían; mientras '
+          after: ', nadie se dio cuenta.'
+          accept:
+            - text: tanto
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: As long as they do not find evidence, he is innocent. (use encontrar)
+          before: 'Mientras no '
+          after: ' pruebas, es inocente.'
+          accept:
+            - text: encuentren
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My sister studies, whereas I work.
+          before: 'Mi hermana estudia, mientras '
+          after: ' yo trabajo.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As long as I can walk, I will not use a car. (use poder caminar)
+          answer:
+            text: Mientras pueda caminar, no usaré el coche.
+            tiles:
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: pueda
+                base: poder
+                reading: pueda
+                item: es:word:poder
+              - surface: caminar
+                base: caminar
+                reading: caminar
+                item: es:word:caminar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: usaré
+                base: usar
+                reading: usaré
+                item: es:word:usar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+          distractors:
+            - surface: puedo
+              base: poder
+              reading: puedo
+              item: es:word:poder
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'While you cook, I will set the table. (at the same time, now; to a
+            friend; use poner: pongo)'
+          answer:
+            text: Mientras cocinas, yo pongo la mesa.
+            tiles:
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: cocinas
+                base: cocinar
+                reading: cocinas
+                item: es:word:cocinar
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: pongo
+                base: poner
+                reading: pongo
+                item: es:word:poner
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          distractors:
+            - surface: cocinarás
+              base: cocinar
+              reading: cocinarás
+              item: es:word:cocinar
+            - surface: tanto
+              base: tanto
+              reading: tanto
+              item: es:word:tanto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As long as there is life, there is hope. (use haber, vida, esperanza)
+          answer:
+            text: Mientras haya vida, hay esperanza.
+            tiles:
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: vida
+                base: vida
+                reading: vida
+                item: es:word:vida
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: esperanza
+                base: esperanza
+                reading: esperanza
+                item: es:word:esperanza
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The more you eat, the more you want. (Latin America; to a friend; use
+            mientras, querer)
+          answer:
+            text: Mientras más comes, más quieres.
+            tiles:
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: comes
+                base: comer
+                reading: comes
+                item: es:word:comer
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They were talking while the teacher was explaining. (use hablar,
+            explicar)
+          answer:
+            text: Hablaban mientras el profesor explicaba.
+            tiles:
+              - surface: hablaban
+                base: hablar
+                reading: hablaban
+                item: es:word:hablar
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+              - surface: explicaba
+                base: explicar
+                reading: explicaba
+                item: es:word:explicar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I will love you as long as I live. (to a friend; use querer, vivir)
+          answer:
+            text: Te querré mientras viva.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: querré
+                base: querer
+                reading: querré
+                item: es:word:querer
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: viva
+                base: vivir
+                reading: viva
+                item: es:word:vivir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Nothing will change as long as he is the boss. (use cambiar, ser)
+          answer:
+            text: Nada cambiará mientras él sea el jefe.
+            tiles:
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: cambiará
+                base: cambiar
+                reading: cambiará
+                item: es:word:cambiar
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+  - key: es-en:c1:lab-c1:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:lab-c1:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A tiny living thing that can make you ill is a…”?
+          options:
+            - text: núcleo
+            - text: parámetro
+            - text: bacteria
+            - text: variante
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Mientras la célula reciba nutrientes, vivirá.” mean?
+          options:
+            - text: While the cell got nutrients, it lived.
+            - text: The cell will get nutrients if it lives.
+            - text: The cell lived without nutrients.
+            - text: As long as the cell gets nutrients, it will live.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Two things that happen at the same time are…
+          options:
+            - text: simétricas
+            - text: simultáneas
+            - text: consecutivas
+            - text: incalculables
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The center of a cell is its…
+          options:
+            - text: flujo
+            - text: embrión
+            - text: emisor
+            - text: núcleo
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What was found in the lab is of great value. (use hallar)
+          before: 'Lo '
+          after: ' en el laboratorio es de gran valor.'
+          accept:
+            - text: hallado
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As long as the water does not evaporate, we can measure it. (use
+            evaporarse)
+          before: 'Mientras el agua no se '
+          after: ', podemos medirla.'
+          accept:
+            - text: evapore
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Sugar dissolves in water. (use disolverse)
+          before: 'El azúcar se '
+          after: ' en el agua.'
+          accept:
+            - text: disuelve
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What was observed is an important finding. (use observar, hallazgo)
+          answer:
+            text: Lo observado es un hallazgo importante.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: observado
+                base: observar
+                reading: observado
+                item: es:word:observar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hallazgo
+                base: hallazgo
+                reading: hallazgo
+                item: es:word:hallazgo
+              - surface: importante
+                base: importante
+                reading: importante
+                item: es:word:importante
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: observa
+              base: observar
+              reading: observa
+              item: es:word:observar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The experimentation lasted three consecutive years. (use la
+            experimentación, durar, consecutivo)
+          answer:
+            text: La experimentación duró tres años consecutivos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: experimentación
+                base: experimentación
+                reading: experimentación
+                item: es:word:experimentación
+              - surface: duró
+                base: durar
+                reading: duró
+                item: es:word:durar
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+              - surface: consecutivos
+                base: consecutivo
+                reading: consecutivos
+                item: es:word:consecutivo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mediático
+              match: media
+              item: es:word:mediático
+            - term: polémica
+              match: controversy
+              item: es:word:polémica
+            - term: controvertir
+              match: to dispute
+              item: es:word:controvertir
+            - term: incidente
+              match: incident
+              item: es:word:incidente
+            - term: incidir
+              match: to influence
+              item: es:word:incidir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: repercutir
+              match: to affect
+              item: es:word:repercutir
+            - term: propagar
+              match: to spread
+              item: es:word:propagar
+            - term: crucial
+              match: crucial
+              item: es:word:crucial
+            - term: relevancia
+              match: relevance
+              item: es:word:relevancia
+            - term: impactante
+              match: shocking
+              item: es:word:impactante
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: impactar
+              match: to impact
+              item: es:word:impactar
+            - term: insólito
+              match: unusual
+              item: es:word:insólito
+            - term: imaginable
+              match: imaginable
+              item: es:word:imaginable
+            - term: parcial
+              match: partial
+              item: es:word:parcial
+            - term: ambiguo
+              match: ambiguous
+              item: es:word:ambiguo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: contradictorio
+              match: contradictory
+              item: es:word:contradictorio
+            - term: contrastar
+              match: to contrast
+              item: es:word:contrastar
+            - term: enfoque
+              match: approach
+              item: es:word:enfoque
+            - term: enfatizar
+              match: to emphasize
+              item: es:word:enfatizar
+            - term: perspectiva
+              match: perspective
+              item: es:word:perspectiva
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: antecedente
+              match: precedent
+              item: es:word:antecedente
+            - term: contribución
+              match: contribution
+              item: es:word:contribución
+            - term: encuestar
+              match: to survey
+              item: es:word:encuestar
+            - term: supervisar
+              match: to supervise
+              item: es:word:supervisar
+            - term: competente
+              match: competent
+              item: es:word:competente

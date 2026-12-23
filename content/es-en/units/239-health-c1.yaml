@@ -1,0 +1,1255 @@
+# C1 unit 239. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:health-c1
+section: es-en:c1-3
+title: In good hands
+status: published
+lessons:
+  - key: es-en:c1:health-c1:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:farmacéutico
+      - es:word:fármaco
+      - es:word:dosis
+      - es:word:antibiótico
+      - es:word:terapéutico
+      - es:word:rehabilitación
+      - es:word:socorrista
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: refugiar
+              match: to shelter
+              item: es:word:refugiar
+            - term: asilo
+              match: asylum
+              item: es:word:asilo
+            - term: balsero
+              match: rafter
+              item: es:word:balsero
+            - term: mudanza
+              match: move
+              item: es:word:mudanza
+            - term: permanencia
+              match: stay
+              item: es:word:permanencia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: multilingüe
+              match: multilingual
+              item: es:word:multilingüe
+            - term: monolingüe
+              match: monolingual
+              item: es:word:monolingüe
+            - term: alfabetización
+              match: literacy
+              item: es:word:alfabetización
+            - term: coreano
+              match: Korean
+              item: es:word:coreano
+            - term: emir
+              match: emir
+              item: es:word:emir
+  - key: es-en:c1:health-c1:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:diagnóstico
+      - es:word:diabetes
+      - es:word:infarto
+      - es:word:arterial
+      - es:word:respiratorio
+      - es:word:psíquico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pertenencia
+              match: belonging
+              item: es:word:pertenencia
+            - term: perteneciente
+              match: belonging to
+              item: es:word:perteneciente
+            - term: abandono
+              match: abandonment
+              item: es:word:abandono
+            - term: incomunicación
+              match: isolation
+              item: es:word:incomunicación
+            - term: desenvolver
+              match: to unwrap
+              item: es:word:desenvolver
+  - key: es-en:c1:health-c1:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:maligno
+      - es:word:mortal
+      - es:word:mortalidad
+      - es:word:vulnerable
+      - es:word:sangrar
+      - es:word:vena
+      - es:word:latente
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: poblador
+              match: settler
+              item: es:word:poblador
+            - term: paraguayo
+              match: Paraguayan
+              item: es:word:paraguayo
+            - term: nipón
+              match: Japanese
+              item: es:word:nipón
+            - term: hebreo
+              match: Hebrew
+              item: es:word:hebreo
+            - term: islam
+              match: Islam
+              item: es:word:islam
+  - key: es-en:c1:health-c1:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:agotamiento
+      - es:word:tartamudear
+      - es:word:desequilibrio
+      - es:word:recobrar
+      - es:word:recaer
+      - es:word:centro_de_salud
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: islámico
+              match: Islamic
+              item: es:word:islámico
+            - term: germánico
+              match: Germanic
+              item: es:word:germánico
+            - term: cordobés
+              match: from Córdoba
+              item: es:word:cordobés
+            - term: morisco
+              match: Morisco
+              item: es:word:morisco
+            - term: meridional
+              match: southern
+              item: es:word:meridional
+  - key: es-en:c1:health-c1:quedar-resultar
+    type: grammar
+    title: 'Quedó herido, resultó ser: ending up, turning out'
+    status: published
+    items:
+      - es:grammar:quedar-resultar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He was left blind after the accident.”?
+          options:
+            - text: Resultó de ciego después del accidente.
+            - text: Quedó en ciego después del accidente.
+            - text: Quedó ciego después del accidente.
+            - text: Salió a ciego después del accidente.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The tumor turned out to be benign.”?
+          options:
+            - text: El tumor resultó de ser benigno.
+            - text: El tumor quedó de ser benigno.
+            - text: El tumor resultó ser benigno.
+            - text: El tumor resultó que ser benigno.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I find it odd. (use resultar)”?
+          options:
+            - text: Me resulto raro.
+            - text: Lo resulta raro a mí.
+            - text: Me resulta raro.
+            - text: Resulta de raro a mí.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There are three patients still to see.”?
+          options:
+            - text: Quedan tres pacientes por ver.
+            - text: Quedan tres pacientes a por ver.
+            - text: Queda tres pacientes sin que ver.
+            - text: Resultan tres pacientes por ver.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Dos personas resultaron heridas.” mean?
+          options:
+            - text: Two people were injured.
+            - text: Two people injured the others.
+            - text: It turned out that nobody was injured.
+            - text: Two people looked after the injured.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Me quedé sin voz.” mean?
+          options:
+            - text: I stayed and kept silent.
+            - text: Nobody heard my voice.
+            - text: I lost my voice.
+            - text: My voice stayed the same.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Resulta que la enfermera es mi vecina.” mean?
+          options:
+            - text: The nurse does not want to be my neighbor.
+            - text: It turns out that the nurse is my neighbor.
+            - text: My neighbor has become a nurse.
+            - text: The nurse found my neighbor.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Los mineros ___ atrapados.” Which one fits best?
+          options:
+            - text: resultaron ser
+            - text: quedaron
+            - text: hicieron
+            - text: volvieron
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “La operación ___ un éxito.” Which one fits best?
+          options:
+            - text: quedó de
+            - text: salió de
+            - text: resultó
+            - text: se quedó
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Queda mucho ___ hacer.” Which word fits?
+          options:
+            - text: por
+            - text: para que
+            - text: de
+            - text: en
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She was left alone. (use quedarse)
+          before: 'Se '
+          after: ' sola.'
+          accept:
+            - text: quedó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The medicine turned out to be useless. (use inútil)
+          before: 'El medicamento '
+          after: ' ser inútil.'
+          accept:
+            - text: resultó
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I find it impossible to sleep here. (use resultar)
+          before: 'Me '
+          after: ' imposible dormir aquí.'
+          accept:
+            - text: resulta
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is one question still to answer. (use quedar)
+          before: ''
+          after: ' una pregunta por contestar.'
+          accept:
+            - text: Queda
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They came out of the hospital as good as new. (use salir)
+          before: ''
+          after: ' del hospital como nuevos.'
+          accept:
+            - text: Salieron
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We were left without electricity. (use quedarse)
+          before: 'Nos '
+          after: ' sin luz.'
+          accept:
+            - text: quedamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The diagnosis turned out to be wrong. (use el diagnóstico, equivocado)
+          answer:
+            text: El diagnóstico resultó ser equivocado.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: diagnóstico
+                base: diagnóstico
+                reading: diagnóstico
+                item: es:word:diagnóstico
+              - surface: resultó
+                base: resultar
+                reading: resultó
+                item: es:word:resultar
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: equivocado
+                base: equivocado
+                reading: equivocado
+          distractors:
+            - surface: quedó
+              base: quedar
+              reading: quedó
+              item: es:word:quedar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: After the heart attack he was left very weak. (use el infarto, quedar,
+            débil)
+          answer:
+            text: Después del infarto quedó muy débil.
+            tiles:
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: infarto
+                base: infarto
+                reading: infarto
+                item: es:word:infarto
+              - surface: quedó
+                base: quedar
+                reading: quedó
+                item: es:word:quedar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: débil
+                base: débil
+                reading: débil
+                item: es:word:débil
+          distractors:
+            - surface: resulto
+              base: resultar
+              reading: resulto
+              item: es:word:resultar
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Nobody was injured. (news style; use resultar)
+          answer:
+            text: Nadie resultó herido.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: resultó
+                base: resultar
+                reading: resultó
+                item: es:word:resultar
+              - surface: herido
+                base: herido
+                reading: herido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I find it easy to talk to her. (use resultar, hablar)
+          answer:
+            text: Me resulta fácil hablar con ella.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: resulta
+                base: resultar
+                reading: resulta
+                item: es:word:resultar
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+              - surface: hablar
+                base: hablar
+                reading: hablar
+                item: es:word:hablar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It turned out to be a lie. (use una mentira)
+          answer:
+            text: Resultó ser una mentira.
+            tiles:
+              - surface: resultó
+                base: resultar
+                reading: resultó
+                item: es:word:resultar
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: mentira
+                base: mentira
+                reading: mentira
+                item: es:word:mentira
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: There is still a lot to learn. (use quedar, aprender)
+          answer:
+            text: Queda mucho por aprender.
+            tiles:
+              - surface: queda
+                base: quedar
+                reading: queda
+                item: es:word:quedar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: aprender
+                base: aprender
+                reading: aprender
+                item: es:word:aprender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: We were left with our mouths open. (use quedarse, con)
+          answer:
+            text: Nos quedamos con la boca abierta.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: quedamos
+                base: quedar
+                reading: quedamos
+                item: es:word:quedar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: boca
+                base: boca
+                reading: boca
+                item: es:word:boca
+              - surface: abierta
+                base: abierto
+                reading: abierta
+                item: es:word:abierto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c1:health-c1:emphatic-order
+    type: grammar
+    title: 'Cansado no estoy: moving what matters to the front'
+    status: published
+    items:
+      - es:grammar:emphatic-order
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Tired I'm not. (a man)”?
+          options:
+            - text: Cansado no estoy.
+            - text: Cansado estoy no lo.
+            - text: No cansado estoy yo lo.
+            - text: Cansado no soy de.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I AM listening to you! (to a friend)”?
+          options:
+            - text: ¡Sí que te escucho!
+            - text: ¡Sí te que escucho!
+            - text: ¡Que sí escucho te!
+            - text: ¡Sí de escucharte!
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “And he was so healthy! (use con lo)”?
+          options:
+            - text: ¡Con lo sano que era!
+            - text: ¡Con el sano que era!
+            - text: ¡Con lo sano como era!
+            - text: ¡Con qué sano que era!
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He does work, all right, but he earns little.”?
+          options:
+            - text: Trabaja, trabajar, pero cobra poco.
+            - text: Trabajando, trabajo, pero cobra poco.
+            - text: Trabajar, trabaja, pero cobra poco.
+            - text: Trabajar lo trabaja a, pero cobra poco.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Poco puedo hacer yo.” mean?
+          options:
+            - text: I can do a little of it.
+            - text: I am too small to do it.
+            - text: There is little that I can do.
+            - text: I can do it little by little.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Eso lo dice mi médico.” mean?
+          options:
+            - text: I say that to my doctor.
+            - text: It is my doctor who says that.
+            - text: My doctor does not say that.
+            - text: He says that he is my doctor.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¡Con lo que me gustaba!” mean?
+          options:
+            - text: I like what I have.
+            - text: I liked the one that came with it.
+            - text: I did not like it at all!
+            - text: And I liked it so much!
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “—No sabes nadar. —¡___ sé!” Which one fits?
+          options:
+            - text: Que sí de
+            - text: Sí que
+            - text: Lo sí
+            - text: Sí lo que
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¡Con lo ___ que canta!” (well) Which word fits?
+          options:
+            - text: bueno
+            - text: buen
+            - text: bien
+            - text: mejor de
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “La medicina ___ tomo por la noche.” (it is the topic) Which word fits?
+          options:
+            - text: lo
+            - text: le
+            - text: la
+            - text: se
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Handsome he is not, but he is kind. (use guapo)
+          before: ''
+          after: ' no es, pero es amable.'
+          accept:
+            - text: Guapo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She does sleep, all right, but badly. (use dormir)
+          before: ''
+          after: ', duerme, pero mal.'
+          accept:
+            - text: Dormir
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: YOU do understand me. (to a friend)
+          before: 'Tú '
+          after: ' que me entiendes.'
+          accept:
+            - text: sí
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: And it was so expensive! (a car; use con lo)
+          before: '¡Con '
+          after: ' caro que era!'
+          accept:
+            - text: lo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Much has been said about this. (use mucho first)
+          before: ''
+          after: ' se ha hablado de esto.'
+          accept:
+            - text: Mucho
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: And I am so afraid of blood! (use con lo que)
+          before: '¡Con lo '
+          after: ' me asusta la sangre!'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Hungry I am not, but thirsty I am. (use tener hambre, sed, sí)
+          answer:
+            text: Hambre no tengo, pero sed sí.
+            tiles:
+              - surface: hambre
+                base: hambre
+                reading: hambre
+                item: es:word:hambre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: sed
+                base: ser
+                reading: sed
+                item: es:word:ser
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+          distractors:
+            - surface: hambriento
+              base: hambriento
+              reading: hambriento
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: And it is so late! (use con lo tarde)
+          answer:
+            text: ¡Con lo tarde que es!
+            tiles:
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: tarde
+                base: tardar
+                reading: tarde
+                item: es:word:tardar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+          distractors:
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I DO know the answer. (use yo, sí que, saber)
+          answer:
+            text: Yo sí que sé la respuesta.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: respuesta
+                base: respuesta
+                reading: respuesta
+                item: es:word:respuesta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He eats, all right, but he does not get fat. (use comer, engordar)
+          answer:
+            text: Comer, come, pero no engorda.
+            tiles:
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: engorda
+                base: engordar
+                reading: engorda
+                item: es:word:engordar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: And we were so happy! (use con lo feliz)
+          answer:
+            text: ¡Con lo felices que éramos!
+            tiles:
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: felices
+                base: feliz
+                reading: felices
+                item: es:word:feliz
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: éramos
+                base: ser
+                reading: éramos
+                item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I have little to say. (use poco first, tener que)
+          answer:
+            text: Poco tengo que decir.
+            tiles:
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: decir
+                base: decir
+                reading: decir
+                item: es:word:decir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The pills I left at home. (use pastilla, dejar)
+          answer:
+            text: Las pastillas las dejé en casa.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: pastillas
+                base: pastilla
+                reading: pastillas
+                item: es:word:pastilla
+              - surface: las
+                base: lo
+                reading: las
+                item: es:word:lo
+              - surface: dejé
+                base: dejar
+                reading: dejé
+                item: es:word:dejar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c1:health-c1:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:health-c1:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A person who saves people at the beach is a…”?
+          options:
+            - text: farmacéutico
+            - text: dosis
+            - text: infarto
+            - text: socorrista
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El fármaco resultó ser mortal.” mean?
+          options:
+            - text: The drug saved him from death.
+            - text: The dead man had taken no drugs.
+            - text: The pharmacist turned out to be dead.
+            - text: The drug turned out to be deadly.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: An illness of the blood sugar is…
+          options:
+            - text: infarto
+            - text: agotamiento
+            - text: diabetes
+            - text: rehabilitación
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A tumor that kills is…
+          options:
+            - text: maligno
+            - text: latente
+            - text: psíquico
+            - text: terapéutico
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Vulnerable he is not. (use vulnerable first)
+          before: ''
+          after: ' no es.'
+          accept:
+            - text: Vulnerable
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The wound was still bleeding. (use sangrar)
+          before: 'La herida todavía '
+          after: .
+          accept:
+            - text: sangraba
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He was left without strength from exhaustion. (use quedarse)
+          before: 'Se '
+          after: ' sin fuerzas por el agotamiento.'
+          accept:
+            - text: quedó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The doctor changed the dose of the antibiotic. (a man; use el médico)
+          answer:
+            text: El médico cambió la dosis del antibiótico.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+              - surface: cambió
+                base: cambiar
+                reading: cambió
+                item: es:word:cambiar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: dosis
+                base: dosis
+                reading: dosis
+                item: es:word:dosis
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: antibiótico
+                base: antibiótico
+                reading: antibiótico
+                item: es:word:antibiótico
+          distractors:
+            - surface: dose
+              base: dose
+              reading: dose
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She recovered her health after the rehabilitation. (use recobrar la
+            salud)
+          answer:
+            text: Recobró la salud después de la rehabilitación.
+            tiles:
+              - surface: recobró
+                base: recobrar
+                reading: recobró
+                item: es:word:recobrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: salud
+                base: salud
+                reading: salud
+                item: es:word:salud
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: rehabilitación
+                base: rehabilitación
+                reading: rehabilitación
+                item: es:word:rehabilitación
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 1
+              - 6
+              - 0
+              - 5
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bacteria
+              match: bacteria
+              item: es:word:bacteria
+            - term: célula
+              match: cell
+              item: es:word:célula
+            - term: embrión
+              match: embryo
+              item: es:word:embrión
+            - term: núcleo
+              match: nucleus
+              item: es:word:núcleo
+            - term: componente
+              match: component
+              item: es:word:componente
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sustancia
+              match: substance
+              item: es:word:sustancia
+            - term: sustancial
+              match: substantial
+              item: es:word:sustancial
+            - term: nutriente
+              match: nutrient
+              item: es:word:nutriente
+            - term: flujo
+              match: flow
+              item: es:word:flujo
+            - term: fluir
+              match: to flow
+              item: es:word:fluir
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fluidez
+              match: fluency
+              item: es:word:fluidez
+            - term: evaporar
+              match: to evaporate
+              item: es:word:evaporar
+            - term: disolver
+              match: to dissolve
+              item: es:word:disolver
+            - term: experimentación
+              match: experimentation
+              item: es:word:experimentación
+            - term: hallazgo
+              match: discovery
+              item: es:word:hallazgo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: parámetro
+              match: parameter
+              item: es:word:parámetro
+            - term: variante
+              match: variant
+              item: es:word:variante
+            - term: incalculable
+              match: incalculable
+              item: es:word:incalculable
+            - term: exhibir
+              match: to exhibit
+              item: es:word:exhibir
+            - term: emisor
+              match: sender
+              item: es:word:emisor
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: consecutivo
+              match: consecutive
+              item: es:word:consecutivo
+            - term: simultáneo
+              match: simultaneous
+              item: es:word:simultáneo
+            - term: simétrico
+              match: symmetrical
+              item: es:word:simétrico
+            - term: mediático
+              match: media
+              item: es:word:mediático
+            - term: polémica
+              match: controversy
+              item: es:word:polémica

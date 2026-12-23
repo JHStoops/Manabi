@@ -1,0 +1,1377 @@
+# C1 unit 226. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:betrayal
+section: es-en:c1-1
+title: A betrayal
+status: published
+lessons:
+  - key: es-en:c1:betrayal:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:engaño
+      - es:word:infidelidad
+      - es:word:fidelidad
+      - es:word:lealtad
+      - es:word:hipocresía
+      - es:word:mentiroso
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: budista
+              match: Buddhist
+              item: es:word:budista
+            - term: santero
+              match: santero
+              item: es:word:santero
+            - term: espiritual
+              match: spiritual
+              item: es:word:espiritual
+            - term: meditar
+              match: to meditate
+              item: es:word:meditar
+            - term: arrodillar
+              match: to kneel down
+              item: es:word:arrodillar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: creyente
+              match: believer
+              item: es:word:creyente
+            - term: paradoja
+              match: paradox
+              item: es:word:paradoja
+            - term: rechazo
+              match: rejection
+              item: es:word:rechazo
+            - term: presumir
+              match: to show off
+              item: es:word:presumir
+            - term: remoto
+              match: remote
+              item: es:word:remoto
+  - key: es-en:c1:betrayal:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:desconfiado
+      - es:word:desprecio
+      - es:word:repudiar
+      - es:word:desheredar
+      - es:word:retribución
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afortunado
+              match: lucky
+              item: es:word:afortunado
+            - term: azahar
+              match: orange blossom
+              item: es:word:azahar
+            - term: granada
+              match: pomegranate
+              item: es:word:granada
+            - term: afrodisíaco
+              match: aphrodisiac
+              item: es:word:afrodisíaco
+            - term: rutinario
+              match: routine
+              item: es:word:rutinario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apoderar
+              match: to authorize
+              item: es:word:apoderar
+            - term: lúdico
+              match: playful
+              item: es:word:lúdico
+            - term: ansioso
+              match: anxious
+              item: es:word:ansioso
+            - term: velar
+              match: to watch over
+              item: es:word:velar
+            - term: convicción
+              match: conviction
+              item: es:word:convicción
+  - key: es-en:c1:betrayal:si-variants
+    type: grammar
+    title: 'Si lo sé, no vengo: the present for an unreal past'
+    status: published
+    items:
+      - es:grammar:si-variants
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If I'd known, I wouldn't have come. (in talk)”?
+          options:
+            - text: Si lo sabría, no vengo.
+            - text: Si lo sé, no vengo.
+            - text: Si lo sepa, no vengo.
+            - text: Si lo sé, no venga.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you'd told the truth, I'd trust you now. (to a
+            friend)”?
+          options:
+            - text: Si habrías dicho la verdad, ahora confiaría en ti.
+            - text: Si hubieras dicho la verdad, ahora confiaría en ti.
+            - text: Si hubieras dicho la verdad, ahora confiara a ti.
+            - text: Si decías la verdad, ahora confío habría en ti.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If he weren't so jealous, I wouldn't have left
+            him.”?
+          options:
+            - text: Si no fuera tan celoso, no lo habría dejado.
+            - text: Si no sería tan celoso, no lo habría dejado.
+            - text: Si no es tan celoso, no lo haya dejado.
+            - text: Si no fuera tan celoso, no lo había dejar.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “If you hadn't warned me, I'd have fallen. (in
+            talk, to a friend)”?
+          options:
+            - text: Si no me avisarías, me caigo.
+            - text: Si no me avises, me caía que.
+            - text: Si no me avisas, me caiga.
+            - text: Si no me avisas, me caigo.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Si no freno, lo mato.” mean?
+          options:
+            - text: If I had not braked, I would have killed him.
+            - text: If I do not brake, somebody will kill me.
+            - text: I killed him because I did not brake.
+            - text: I will brake so as not to kill him.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Si te llego a ver, te saludo.” mean?
+          options:
+            - text: If I had seen you, I would have said hello.
+            - text: When I arrive, I will say hello.
+            - text: If you see me, say hello.
+            - text: I came to see you and said hello.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Si no me hubiera mentido, seguiríamos juntos.” mean?
+          options:
+            - text: We are together because he did not lie to me.
+            - text: If he does not lie to me, we will go on together.
+            - text: He lied to me so that we would be together.
+            - text: If he had not lied to me, we would still be together.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Si ___ sabido que mentía, no me habría casado.” Which form fits in
+            writing?
+          options:
+            - text: habría
+            - text: había
+            - text: haya
+            - text: hubiera
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Llegué tarde. Si salgo antes, no ___ el tren.” Which form fits in talk?
+          options:
+            - text: pierdo
+            - text: pierda
+            - text: perdiera
+            - text: perdí a
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is NOT accepted?
+          options:
+            - text: Si hubiera podido, hubiera ido.
+            - text: Si hubiera podido, habría ido.
+            - text: De haber podido, habría ido.
+            - text: Si habría podido, habría ido.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If she had not found out, they would still be married. (use enterarse)
+          before: 'Si no se '
+          after: ' enterado, seguirían casados.'
+          accept:
+            - text: hubiera
+            - text: hubiese
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If I had stayed, now I would be rich. (use ser)
+          before: 'Si me hubiera quedado, ahora '
+          after: ' rico.'
+          accept:
+            - text: sería
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If I had known, I would not have told you. (in talk, to a friend; use
+            saber)
+          before: 'Si lo '
+          after: ', no te lo digo.'
+          accept:
+            - text: sé
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If he had not run, they would have killed him. (in talk; use matar)
+          before: 'Si no corre, lo '
+          after: .
+          accept:
+            - text: matan
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If they had loved each other, they would have forgiven each other. (use
+            perdonarse)
+          before: 'Si se hubieran querido, se '
+          after: ' perdonado.'
+          accept:
+            - text: habrían
+            - text: hubieran
+            - text: hubiesen
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If you were not so mistrustful, you would have believed me. (to a man, a
+            friend; use ser)
+          before: 'Si no '
+          after: ' tan desconfiado, me habrías creído.'
+          accept:
+            - text: fueras
+            - text: fueses
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If I had known it, I would have stayed at home. (in talk; use saber,
+            quedarse)
+          answer:
+            text: Si lo sé, me quedo en casa.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: quedo
+                base: quedar
+                reading: quedo
+                item: es:word:quedar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          distractors:
+            - surface: sabía
+              base: saber
+              reading: sabía
+              item: es:word:saber
+            - surface: quedaré
+              base: quedar
+              reading: quedaré
+              item: es:word:quedar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you had listened to me, you would not be alone now. (to a woman, a
+            friend; use escuchar, estar solo)
+          answer:
+            text: Si me hubieras escuchado, ahora no estarías sola.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: hubieras
+                base: haber
+                reading: hubieras
+                item: es:word:haber
+              - surface: escuchado
+                base: escuchar
+                reading: escuchado
+                item: es:word:escuchar
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estarías
+                base: estar
+                reading: estarías
+                item: es:word:estar
+              - surface: sola
+                base: solo
+                reading: sola
+                item: es:word:solo
+          distractors:
+            - surface: habrías
+              base: haber
+              reading: habrías
+              item: es:word:haber
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 7
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Had I known, I would have called you. (to a friend; use de haberlo
+            sabido, llamar: habría)'
+          answer:
+            text: De haberlo sabido, te habría llamado.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: haberlo
+                base: haber
+                reading: haberlo
+                item: es:word:haber
+              - surface: sabido
+                base: saber
+                reading: sabido
+                item: es:word:saber
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: habría
+                base: haber
+                reading: habría
+                item: es:word:haber
+              - surface: llamado
+                base: llamar
+                reading: llamado
+                item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If she had been faithful, he would not be so sad. (use ser fiel,
+            hubiera, estar)
+          answer:
+            text: Si ella hubiera sido fiel, él no estaría tan triste.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: sido
+                base: ser
+                reading: sido
+                item: es:word:ser
+              - surface: fiel
+                base: fiel
+                reading: fiel
+                item: es:word:fiel
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estaría
+                base: estar
+                reading: estaría
+                item: es:word:estar
+              - surface: tan
+                base: tan
+                reading: tan
+                item: es:word:tan
+              - surface: triste
+                base: triste
+                reading: triste
+                item: es:word:triste
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: If you had not helped me, I would have drowned. (in talk, to a friend;
+            use ayudar, ahogarse)
+          answer:
+            text: Si no me ayudas, me ahogo.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: ayudas
+                base: ayudar
+                reading: ayudas
+                item: es:word:ayudar
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: ahogo
+                base: ahogar
+                reading: ahogo
+                item: es:word:ahogar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 5
+              - 0
+              - 1
+              - 4
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: If it had not rained, we would have gone out. (use hubiera, habríamos,
+            salir)
+          answer:
+            text: Si no hubiera llovido, habríamos salido.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: llovido
+                base: llover
+                reading: llovido
+                item: es:word:llover
+              - surface: habríamos
+                base: haber
+                reading: habríamos
+                item: es:word:haber
+              - surface: salido
+                base: salir
+                reading: salido
+                item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: If I were less proud, I would have apologized. (a man; use orgulloso,
+            pedir perdón, habría)
+          answer:
+            text: Si fuera menos orgulloso, habría pedido perdón.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: fuera
+                base: ser
+                reading: fuera
+                item: es:word:ser
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: orgulloso
+                base: orgulloso
+                reading: orgulloso
+                item: es:word:orgulloso
+              - surface: habría
+                base: haber
+                reading: habría
+                item: es:word:haber
+              - surface: pedido
+                base: pedir
+                reading: pedido
+                item: es:word:pedir
+              - surface: perdón
+                base: perdón
+                reading: perdón
+                item: es:word:perdón
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c1:betrayal:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:llanto
+      - es:word:ternura
+      - es:word:agrado
+      - es:word:ansia
+      - es:word:afán
+      - es:word:ira
+      - es:word:perturbar
+      - es:word:atormentar
+      - es:word:humillar
+      - es:word:sosegar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instintivo
+              match: instinctive
+              item: es:word:instintivo
+            - term: intuitivo
+              match: intuitive
+              item: es:word:intuitivo
+            - term: aparición
+              match: appearance
+              item: es:word:aparición
+            - term: timar
+              match: to con
+              item: es:word:timar
+            - term: pintada
+              match: graffiti
+              item: es:word:pintada
+  - key: es-en:c1:betrayal:no-hacer-mas-que
+    type: grammar
+    title: 'No hace más que llorar: doing nothing but'
+    status: published
+    items:
+      - es:grammar:no-hacer-mas-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She does nothing but cry.”?
+          options:
+            - text: No hace más de llorar.
+            - text: Hace no más que llorando.
+            - text: No hace que llorar más.
+            - text: No hace más que llorar.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have only a hundred pesos. (exactly)”?
+          options:
+            - text: No tengo más de cien pesos.
+            - text: No tengo más que cien pesos.
+            - text: Tengo no más cien que pesos.
+            - text: No tengo sino que cien pesos.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I couldn't help admiring her loyalty.”?
+          options:
+            - text: No pude menos admirar que su lealtad.
+            - text: No podía ayudar admirar su lealtad.
+            - text: No pude más que menos admirar su lealtad.
+            - text: No pude menos que admirar su lealtad.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Be sure to visit her. (to a friend)”?
+          options:
+            - text: No dejes visitarla de.
+            - text: No dejas a visitarla.
+            - text: Deja de visitarla.
+            - text: No dejes de visitarla.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No hizo sino complicar las cosas.” mean?
+          options:
+            - text: He only made things more complicated.
+            - text: He did not make things complicated.
+            - text: He did it, but things were complicated.
+            - text: He did everything except the complicated things.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No lo quiere nadie más que su perro.” mean?
+          options:
+            - text: Nobody loves him but his dog.
+            - text: His dog loves nobody but him.
+            - text: He loves his dog more than anybody.
+            - text: Nobody loves his dog more than he does.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No para de presumir.” mean?
+          options:
+            - text: He never stops showing off.
+            - text: He does not show off when he stops.
+            - text: He stopped to show off.
+            - text: He does not want anything to show off.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No tardaré más ___ diez minutos.” (ten at most) Which word fits?
+          options:
+            - text: que
+            - text: de
+            - text: sino
+            - text: a
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No bebe más ___ agua.” (only water) Which word fits?
+          options:
+            - text: de
+            - text: sino
+            - text: a
+            - text: que
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “No hace sino ___.” Which form fits?
+          options:
+            - text: quejarse
+            - text: quejándose
+            - text: se queja
+            - text: quejado
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He does nothing but lie. (use mentir)
+          before: 'No hace más que '
+          after: .
+          accept:
+            - text: mentir
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I trust nobody but you. (to a friend)
+          before: 'No confío en nadie más '
+          after: ' en ti.'
+          accept:
+            - text: que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They never stop arguing. (use parar)
+          before: 'No '
+          after: ' de discutir.'
+          accept:
+            - text: paran
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I could not help crying. (use menos)
+          before: 'No pude '
+          after: ' que llorar.'
+          accept:
+            - text: menos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There were no more than twenty guests. (at most)
+          before: 'No había más '
+          after: ' veinte invitados.'
+          accept:
+            - text: de
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She only wanted a little tenderness. (use querer)
+          before: 'No '
+          after: ' más que un poco de ternura.'
+          accept:
+            - text: quería
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You do nothing but hurt me. (to a friend; use hacer, hacer daño)
+          answer:
+            text: No haces más que hacerme daño.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: haces
+                base: hacer
+                reading: haces
+                item: es:word:hacer
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hacerme
+                base: hacer
+                reading: hacerme
+                item: es:word:hacer
+              - surface: daño
+                base: daño
+                reading: daño
+                item: es:word:daño
+          distractors:
+            - surface: dañas
+              base: dañar
+              reading: dañas
+              item: es:word:dañar
+            - surface: sino
+              base: sino
+              reading: sino
+              item: es:word:sino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have nothing but good memories of her. (use tener, recuerdo)
+          answer:
+            text: No tengo más que buenos recuerdos de ella.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: buenos
+                base: bueno
+                reading: buenos
+                item: es:word:bueno
+              - surface: recuerdos
+                base: recuerdo
+                reading: recuerdos
+                item: es:word:recuerdo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+          distractors:
+            - surface: solo
+              base: solo
+              reading: solo
+              item: es:word:solo
+            - surface: sino
+              base: sino
+              reading: sino
+              item: es:word:sino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Only you understand me. (to a friend; use nadie más que, entender)
+          answer:
+            text: Nadie más que tú me entiende.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: entiende
+                base: entender
+                reading: entiende
+                item: es:word:entender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Be sure to call me. (to a friend; use no dejar de, llamar)
+          answer:
+            text: No dejes de llamarme.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dejes
+                base: dejar
+                reading: dejes
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: llamarme
+                base: llamar
+                reading: llamarme
+                item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: He did nothing but look at the clock. (all evening; use hacía, mirar)
+          answer:
+            text: No hacía más que mirar el reloj.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hacía
+                base: hacer
+                reading: hacía
+                item: es:word:hacer
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: mirar
+                base: mirar
+                reading: mirar
+                item: es:word:mirar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: reloj
+                base: reloj
+                reading: reloj
+                item: es:word:reloj
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: There is only one bed. (use haber, más que)
+          answer:
+            text: No hay más que una cama.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cama
+                base: cama
+                reading: cama
+                item: es:word:cama
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: I could not help laughing. (use poder menos que, reírse)
+          answer:
+            text: No pude menos que reírme.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: pude
+                base: poder
+                reading: pude
+                item: es:word:poder
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: reírme
+                base: reír
+                reading: reírme
+                item: es:word:reír
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c1:betrayal:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:betrayal:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He says one thing and does another. That is…”?
+          options:
+            - text: hipocresía
+            - text: lealtad
+            - text: ternura
+            - text: agrado
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Si llego a saber que era un mentiroso, no me caso.” mean?
+          options:
+            - text: I arrived and learned that he was a liar.
+            - text: If I had known that he was a liar, I would not have got married.
+            - text: If he is a liar, I will not get married.
+            - text: I knew that he was a liar when we got married.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The opposite of “fidelidad” is…
+          options:
+            - text: lealtad
+            - text: llanto
+            - text: infidelidad
+            - text: afán
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To make somebody feel small in front of others is to… them.
+          options:
+            - text: humillar
+            - text: sosegar
+            - text: agradar
+            - text: heredar
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Her crying never stopped. (use llanto)
+          before: 'Su '
+          after: ' no paraba.'
+          accept:
+            - text: llanto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They disinherited their son. (use desheredar)
+          before: ''
+          after: ' a su hijo.'
+          accept:
+            - text: Desheredaron
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He did nothing but torment himself. (use atormentarse)
+          before: 'No hacía más que '
+          after: .
+          accept:
+            - text: atormentarse
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She looked at him with contempt. (use desprecio)
+          answer:
+            text: Lo miró con desprecio.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: miró
+                base: mirar
+                reading: miró
+                item: es:word:mirar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: desprecio
+                base: desprecio
+                reading: desprecio
+                item: es:word:desprecio
+          distractors:
+            - surface: despreciar
+              base: despreciar
+              reading: despreciar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If he had been faithful, she would forgive him now. (use hubiera sido
+            fiel, perdonar, ahora)
+          answer:
+            text: Si hubiera sido fiel, ella lo perdonaría ahora.
+            tiles:
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: sido
+                base: ser
+                reading: sido
+                item: es:word:ser
+              - surface: fiel
+                base: fiel
+                reading: fiel
+                item: es:word:fiel
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: perdonaría
+                base: perdonar
+                reading: perdonaría
+                item: es:word:perdonar
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 7
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mama
+              match: breast
+              item: es:word:mama
+            - term: madrina
+              match: godmother
+              item: es:word:madrina
+            - term: progenitor
+              match: parent
+              item: es:word:progenitor
+            - term: cónyuge
+              match: spouse
+              item: es:word:cónyuge
+            - term: nupcial
+              match: wedding
+              item: es:word:nupcial
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: maternidad
+              match: motherhood
+              item: es:word:maternidad
+            - term: infante
+              match: prince
+              item: es:word:infante
+            - term: cuna
+              match: crib
+              item: es:word:cuna
+            - term: amamantar
+              match: to breastfeed
+              item: es:word:amamantar
+            - term: criado
+              match: servant
+              item: es:word:criado
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: envejecer
+              match: to age
+              item: es:word:envejecer
+            - term: envejecimiento
+              match: aging
+              item: es:word:envejecimiento
+            - term: vejez
+              match: old age
+              item: es:word:vejez
+            - term: madurez
+              match: maturity
+              item: es:word:madurez
+            - term: inmadurez
+              match: immaturity
+              item: es:word:inmadurez
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pubertad
+              match: puberty
+              item: es:word:pubertad
+            - term: rejuvenecer
+              match: to rejuvenate
+              item: es:word:rejuvenecer
+            - term: estatura
+              match: height
+              item: es:word:estatura
+            - term: melena
+              match: long hair
+              item: es:word:melena
+            - term: vello
+              match: body hair
+              item: es:word:vello
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: velo
+              match: veil
+              item: es:word:velo
+            - term: cabellera
+              match: head of hair
+              item: es:word:cabellera
+            - term: parto
+              match: childbirth
+              item: es:word:parto
+            - term: gestar
+              match: to gestate
+              item: es:word:gestar
+            - term: autoestima
+              match: self-esteem
+              item: es:word:autoestima

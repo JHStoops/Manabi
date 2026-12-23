@@ -1,0 +1,1336 @@
+# C1 unit 248. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:campus-c1
+section: es-en:c1-4
+title: Higher learning
+status: published
+lessons:
+  - key: es-en:c1:campus-c1:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:licenciado
+      - es:word:licenciatura
+      - es:word:posgrado
+      - es:word:docente
+      - es:word:alumnado
+      - es:word:instructor
+      - es:word:acreditar
+      - es:word:institucional
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: astronomía
+              match: astronomy
+              item: es:word:astronomía
+            - term: astronómico
+              match: astronomic
+              item: es:word:astronómico
+            - term: aterrizaje
+              match: landing
+              item: es:word:aterrizaje
+            - term: envergadura
+              match: scope
+              item: es:word:envergadura
+            - term: oleada
+              match: wave
+              item: es:word:oleada
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: existente
+              match: existing
+              item: es:word:existente
+            - term: imposibilidad
+              match: impossibility
+              item: es:word:imposibilidad
+            - term: incansable
+              match: tireless
+              item: es:word:incansable
+            - term: prescindir
+              match: to do without
+              item: es:word:prescindir
+            - term: astronomía
+              match: astronomy
+              item: es:word:astronomía
+  - key: es-en:c1:campus-c1:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:humanístico
+      - es:word:inculto
+      - es:word:ignorante
+      - es:word:ignorancia
+      - es:word:consolidación
+      - es:word:integral
+      - es:word:continuidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instantáneo
+              match: instantaneous
+              item: es:word:instantáneo
+            - term: precisión
+              match: precision
+              item: es:word:precisión
+            - term: vertiginoso
+              match: dizzying
+              item: es:word:vertiginoso
+            - term: impulso
+              match: impulse
+              item: es:word:impulso
+            - term: inclinación
+              match: inclination
+              item: es:word:inclinación
+  - key: es-en:c1:campus-c1:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:recrear
+      - es:word:recreativo
+      - es:word:taichi
+      - es:word:submarinismo
+      - es:word:polo
+      - es:word:futbolín
+      - es:word:entrenador
+      - es:word:entrenamiento
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: soportal
+              match: arcade
+              item: es:word:soportal
+            - term: iris
+              match: iris
+              item: es:word:iris
+            - term: nítido
+              match: clear
+              item: es:word:nítido
+            - term: sincronizar
+              match: to synchronize
+              item: es:word:sincronizar
+            - term: hipnotizador
+              match: hypnotist
+              item: es:word:hipnotizador
+  - key: es-en:c1:campus-c1:dequeismo
+    type: grammar
+    title: 'Pienso que, me alegro de que: when que needs de'
+    status: published
+    items:
+      - es:grammar:dequeismo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I think that it is late.”?
+          options:
+            - text: Pienso que es tarde.
+            - text: Pienso de que es tarde.
+            - text: Pienso en que es tarde de.
+            - text: Pienso eso que es tarde.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm sure that she will come. (edited writing; a
+            man)”?
+          options:
+            - text: Estoy seguro que de vendrá.
+            - text: Estoy seguro a que vendrá.
+            - text: Estoy seguro de vendrá.
+            - text: Estoy seguro de que vendrá.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He insists that we go.”?
+          options:
+            - text: Insiste que en vayamos.
+            - text: Insiste de que vayamos.
+            - text: Insiste a que vayamos en.
+            - text: Insiste en que vayamos.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm glad that you're coming. (to a friend; use
+            alegrarse)”?
+          options:
+            - text: Me alegro que de vengas.
+            - text: Me alegra de que vengas.
+            - text: Me alegro con que vengas.
+            - text: Me alegro de que vengas.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El hecho de que sea joven no importa.” mean?
+          options:
+            - text: It does not matter who is young.
+            - text: He is young, but he does important things.
+            - text: It is a fact that the young do not matter.
+            - text: The fact that he is young does not matter.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Me di cuenta de que llovía.” mean?
+          options:
+            - text: I counted how often it rained.
+            - text: The rain gave me an account.
+            - text: I realized that it was raining.
+            - text: I noticed that it had to rain.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Tengo la esperanza de que nos ayuden.” mean?
+          options:
+            - text: They wait for us to help them.
+            - text: I have the hope that they will help us.
+            - text: I hope to help them.
+            - text: They helped us to have hope.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Recuerdo ___ llovía.” Which one is right?
+          options:
+            - text: de que
+            - text: que
+            - text: en que
+            - text: a que
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Es posible ___ llueva.” Which one is right?
+          options:
+            - text: de que
+            - text: en que
+            - text: que
+            - text: a que
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Confío ___ aprobarás.” Which one is right?
+          options:
+            - text: de que
+            - text: que en
+            - text: a que
+            - text: en que
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She told me that she was tired.
+          before: 'Me dijo '
+          after: ' estaba cansada.'
+          accept:
+            - text: que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I remember that you were there. (to a friend; use acordarse)
+          before: 'Me acuerdo '
+          after: ' que estabas allí.'
+          accept:
+            - text: de
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was afraid that they would see me. (use miedo)
+          before: 'Tenía miedo '
+          after: ' que me vieran.'
+          accept:
+            - text: de
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am fed up with them lying to me. (a man; use harto)
+          before: 'Estoy harto de '
+          after: ' me mientan.'
+          accept:
+            - text: que
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In spite of the fact that it is expensive, I will buy it.
+          before: 'A pesar '
+          after: ' que es caro, lo compraré.'
+          accept:
+            - text: de
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It seems to me that he is wrong. (use parecer)
+          before: 'Me parece '
+          after: ' se equivoca.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am convinced that the exam was easy. (a man; use convencido, el
+            examen)
+          answer:
+            text: Estoy convencido de que el examen fue fácil.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: convencido
+                base: convencido
+                reading: convencido
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: examen
+                base: examen
+                reading: examen
+                item: es:word:examen
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not believe that the teacher knows. (use creer, el profesor, saber,
+            lo)
+          answer:
+            text: No creo que el profesor lo sepa.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: creo
+                base: creer
+                reading: creo
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: sepa
+                base: saber
+                reading: sepa
+                item: es:word:saber
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: sabe
+              base: saber
+              reading: sabe
+              item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I like it that you ask. (to a friend; use gustar, preguntar)
+          answer:
+            text: Me gusta que preguntes.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: preguntes
+                base: preguntar
+                reading: preguntes
+                item: es:word:preguntar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I have the impression that nobody studies. (use la impresión, estudiar)
+          answer:
+            text: Tengo la impresión de que nadie estudia.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: impresión
+                base: impresión
+                reading: impresión
+                item: es:word:impresión
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: estudia
+                base: estudiar
+                reading: estudia
+                item: es:word:estudiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Wait until I finish. (to a friend; use esperar, hasta que, terminar)
+          answer:
+            text: Espera hasta que termine.
+            tiles:
+              - surface: espera
+                base: esperar
+                reading: espera
+                item: es:word:esperar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: termine
+                base: terminar
+                reading: termine
+                item: es:word:terminar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Are you sure that it is today? (to a woman; to a friend; use seguro)
+          answer:
+            text: ¿Estás segura de que es hoy?
+            tiles:
+              - surface: estás
+                base: estar
+                reading: estás
+                item: es:word:estar
+              - surface: segura
+                base: seguro
+                reading: segura
+                item: es:word:seguro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The idea that you should pay is absurd. (to a friend; use la idea,
+            pagar, absurdo)
+          answer:
+            text: La idea de que pagues es absurda.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: idea
+                base: idea
+                reading: idea
+                item: es:word:idea
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: pagues
+                base: pagar
+                reading: pagues
+                item: es:word:pagar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: absurda
+                base: absurdo
+                reading: absurda
+                item: es:word:absurdo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c1:campus-c1:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:luchador
+      - es:word:rival
+      - es:word:balance
+      - es:word:barriga
+      - es:word:remo
+      - es:word:caza
+      - es:word:conformidad
+      - es:word:escolaridad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: predestinar
+              match: to predestine
+              item: es:word:predestinar
+            - term: profecía
+              match: prophecy
+              item: es:word:profecía
+            - term: vaticinar
+              match: to predict
+              item: es:word:vaticinar
+            - term: preferible
+              match: preferable
+              item: es:word:preferible
+            - term: deseable
+              match: desirable
+              item: es:word:deseable
+  - key: es-en:c1:campus-c1:infinitive-c1
+    type: grammar
+    title: 'De no ser por, a decir verdad: the infinitive at work'
+    status: published
+    items:
+      - es:grammar:infinitive-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If it hadn't been for the coach, we would have
+            lost.”?
+          options:
+            - text: De no ser para el entrenador, habríamos perdido.
+            - text: De no fuera por el entrenador, habríamos perdido.
+            - text: De ser no por el entrenador, habríamos perdido.
+            - text: De no ser por el entrenador, habríamos perdido.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “to tell the truth”?
+          options:
+            - text: a decir verdad
+            - text: a decir la de verdad
+            - text: al decir de verdad
+            - text: por decir a verdad
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “judging by his face”?
+          options:
+            - text: a juzgar por su cara
+            - text: al juzgar de su cara
+            - text: a juzgando por su cara
+            - text: a juzgar para su cara
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He had nowhere to sleep.”?
+          options:
+            - text: No tenía dónde duerma.
+            - text: No tenía a dormir donde.
+            - text: No tenía dónde dormir.
+            - text: No tenía donde que dormir.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Lo echaron por haber copiado.” mean?
+          options:
+            - text: He was expelled so that he would copy.
+            - text: They copied what he had thrown away.
+            - text: He copied because they expelled him.
+            - text: He was expelled for having copied.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El saber no ocupa lugar.” mean?
+          options:
+            - text: Nobody knows where the place is.
+            - text: He knows that there is no room.
+            - text: You can never know too much.
+            - text: Knowing the place is no use.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Al salir yo, entraron ellos.” mean?
+          options:
+            - text: I went out so that they could come in.
+            - text: When I went out, they came in.
+            - text: They and I went out and came in.
+            - text: When they came in, I had to go out.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No tengo nada ___ decir.” Which word fits?
+          options:
+            - text: de
+            - text: que
+            - text: qué
+            - text: a lo
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ empezar, no hay dinero.” (for a start) Which word fits?
+          options:
+            - text: De
+            - text: Al que
+            - text: Por
+            - text: Para
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “De haberlo sabido, no ___.” Which form fits?
+          options:
+            - text: habré venido
+            - text: he venido
+            - text: haya venido
+            - text: habría venido
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it were not for you, I would not study. (to a friend)
+          before: 'De no '
+          after: ' por ti, no estudiaría.'
+          accept:
+            - text: ser
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: To tell the truth, I am bored. (a man)
+          before: 'A '
+          after: ' verdad, me aburro.'
+          accept:
+            - text: decir
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They punished him for having lied. (use mentir)
+          before: 'Lo castigaron por haber '
+          after: .
+          accept:
+            - text: mentido
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is nobody to talk to. (use quién)
+          before: 'No hay con '
+          after: ' hablar.'
+          accept:
+            - text: quién
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Judging by the results, he is ignorant. (use juzgar)
+          before: 'A '
+          after: ' por los resultados, es un ignorante.'
+          accept:
+            - text: juzgar
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have a lot to learn.
+          before: 'Tengo mucho '
+          after: ' aprender.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When the rival arrived, everybody kept silent. (use al, el rival,
+            callarse)
+          answer:
+            text: Al llegar el rival, todos se callaron.
+            tiles:
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: rival
+                base: rival
+                reading: rival
+                item: es:word:rival
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: callaron
+                base: callar
+                reading: callaron
+                item: es:word:callar
+          distractors:
+            - surface: llegando
+              base: llegar
+              reading: llegando
+              item: es:word:llegar
+            - surface: cuando
+              base: cuando
+              reading: cuando
+              item: es:word:cuando
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Thank you for having come. (polite; use venir)
+          answer:
+            text: Gracias por haber venido.
+            tiles:
+              - surface: gracias
+                base: gracias
+                reading: gracias
+                item: es:word:gracias
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: haber
+                base: haber
+                reading: haber
+                item: es:word:haber
+              - surface: venido
+                base: venir
+                reading: venido
+                item: es:word:venir
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: viniendo
+              base: venir
+              reading: viniendo
+              item: es:word:venir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We have nothing to lose. (use perder)
+          answer:
+            text: No tenemos nada que perder.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: perder
+                base: perder
+                reading: perder
+                item: es:word:perder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If it were not for the rain, we would play outside. (use de no ser,
+            jugar, afuera)
+          answer:
+            text: De no ser por la lluvia, jugaríamos afuera.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: lluvia
+                base: lluvia
+                reading: lluvia
+                item: es:word:lluvia
+              - surface: jugaríamos
+                base: jugar
+                reading: jugaríamos
+                item: es:word:jugar
+              - surface: afuera
+                base: afuera
+                reading: afuera
+                item: es:word:afuera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: For a start, you are not my boss. (to a friend; use para empezar)
+          answer:
+            text: Para empezar, no eres mi jefe.
+            tiles:
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: empezar
+                base: empezar
+                reading: empezar
+                item: es:word:empezar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I do not know where to begin. (use saber, por dónde)
+          answer:
+            text: No sé por dónde empezar.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: empezar
+                base: empezar
+                reading: empezar
+                item: es:word:empezar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: He was happy to have won. (use estar contento de)
+          answer:
+            text: Estaba contento de haber ganado.
+            tiles:
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: contento
+                base: contento
+                reading: contento
+                item: es:word:contento
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: haber
+                base: haber
+                reading: haber
+                item: es:word:haber
+              - surface: ganado
+                base: ganar
+                reading: ganado
+                item: es:word:ganar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c1:campus-c1:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:campus-c1:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A person who trains a team is an…”?
+          options:
+            - text: entrenador
+            - text: instructor de vuelo
+            - text: rival
+            - text: alumnado
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “A juzgar por las notas, el alumnado aprendió mucho.” mean?
+          options:
+            - text: The students are judged by their marks.
+            - text: Judging by the marks, the students learned a lot.
+            - text: The teachers gave the students many notes.
+            - text: The students judged what they had learned.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A person who has read nothing and knows nothing is…
+          options:
+            - text: integral
+            - text: inculto
+            - text: docente
+            - text: recreativo
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Diving under the sea is…
+          options:
+            - text: remo
+            - text: taichi
+            - text: submarinismo
+            - text: futbolín
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I realized that he was a teacher. (use cuenta)
+          before: 'Me di cuenta '
+          after: ' que era docente.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If it were not for the training, he would have a belly. (use ser)
+          before: 'De no '
+          after: ' por el entrenamiento, tendría barriga.'
+          accept:
+            - text: ser
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She thinks that the degree is useful. (use la licenciatura)
+          before: 'Piensa '
+          after: ' la licenciatura es útil.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The institution must accredit the teachers. (use la universidad, deber,
+            acreditar a, docente)
+          answer:
+            text: La universidad debe acreditar a los docentes.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: universidad
+                base: universidad
+                reading: universidad
+                item: es:word:universidad
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: acreditar
+                base: acreditar
+                reading: acreditar
+                item: es:word:acreditar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: docentes
+                base: docente
+                reading: docentes
+                item: es:word:docente
+          distractors:
+            - surface: deben
+              base: deber
+              reading: deben
+              item: es:word:deber
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Ignorance is worse than error. (use la ignorancia, el error)
+          answer:
+            text: La ignorancia es peor que el error.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ignorancia
+                base: ignorancia
+                reading: ignorancia
+                item: es:word:ignorancia
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: peor
+                base: peor
+                reading: peor
+                item: es:word:peor
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: error
+                base: error
+                reading: error
+                item: es:word:error
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alfabeto
+              match: alphabet
+              item: es:word:alfabeto
+            - term: idiomático
+              match: idiomatic
+              item: es:word:idiomático
+            - term: retórico
+              match: rhetorical
+              item: es:word:retórico
+            - term: voseo
+              match: use of vos
+              item: es:word:voseo
+            - term: jerga
+              match: slang
+              item: es:word:jerga
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abreviar
+              match: to shorten
+              item: es:word:abreviar
+            - term: enumerar
+              match: to enumerate
+              item: es:word:enumerar
+            - term: denotar
+              match: to show
+              item: es:word:denotar
+            - term: articular
+              match: to articulate
+              item: es:word:articular
+            - term: noción
+              match: notion
+              item: es:word:noción
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: definición
+              match: definition
+              item: es:word:definición
+            - term: síntesis
+              match: summary
+              item: es:word:síntesis
+            - term: comprensión
+              match: understanding
+              item: es:word:comprensión
+            - term: acorde
+              match: chord
+              item: es:word:acorde
+            - term: argumentar
+              match: to argue
+              item: es:word:argumentar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: licencia
+              match: license
+              item: es:word:licencia
+            - term: archivar
+              match: to file
+              item: es:word:archivar
+            - term: cabecera
+              match: headboard
+              item: es:word:cabecera
+            - term: recortar
+              match: to cut out
+              item: es:word:recortar
+            - term: revés
+              match: back
+              item: es:word:revés
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recuento
+              match: count
+              item: es:word:recuento
+            - term: refuerzo
+              match: reinforcement
+              item: es:word:refuerzo
+            - term: indicador
+              match: indicator
+              item: es:word:indicador
+            - term: uau
+              match: wow
+              item: es:word:uau
+            - term: teatral
+              match: theatrical
+              item: es:word:teatral
