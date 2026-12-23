@@ -1,0 +1,1050 @@
+# A1 unit 30. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:done
+section: ru-en:a1-3
+title: Is it done?
+status: published
+lessons:
+  - key: ru-en:a1:done:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:сделать
+      - ru:word:написать
+      - ru:word:прочитать
+      - ru:word:посмотреть
+      - ru:word:купить
+      - ru:word:приготовить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: без
+              match: without
+              item: ru:word:без
+            - term: мно́го
+              match: a lot
+              item: ru:word:много
+            - term: ма́ло
+              match: little
+              item: ru:word:мало
+            - term: бо́льше
+              match: more
+              item: ru:word:больше
+            - term: оши́бка
+              match: mistake
+              item: ru:word:ошибка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: полкило́
+              match: half a kilo
+              item: ru:word:полкило
+            - term: килогра́мм
+              match: kilogram
+              item: ru:word:килограмм
+            - term: грамм
+              match: gram
+              item: ru:word:грамм
+            - term: литр
+              match: liter
+              item: ru:word:литр
+            - term: буты́лка
+              match: bottle
+              item: ru:word:бутылка
+  - key: ru-en:a1:done:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:взять
+      - ru:word:забыть
+      - ru:word:сказать
+      - ru:word:понять
+      - ru:word:увидеть
+      - ru:word:начать
+      - ru:word:получить
+      - ru:word:выучить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: свет
+              match: light
+              item: ru:word:свет
+            - term: электри́чество
+              match: electricity
+              item: ru:word:электричество
+            - term: мы́ло
+              match: soap
+              item: ru:word:мыло
+            - term: шампу́нь
+              match: shampoo
+              item: ru:word:шампунь
+            - term: полоте́нце
+              match: towel
+              item: ru:word:полотенце
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: смета́на
+              match: sour cream
+              item: ru:word:сметана
+            - term: сли́вки
+              match: cream
+              item: ru:word:сливки
+            - term: оре́х
+              match: nut
+              item: ru:word:орех
+            - term: пиро́г
+              match: pie
+              item: ru:word:пирог
+            - term: пирожо́к
+              match: small filled pie
+              item: ru:word:пирожок
+  - key: ru-en:a1:done:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:домашнее_задание
+      - ru:word:задание
+      - ru:word:поесть
+      - ru:word:выпить
+      - ru:word:послушать
+      - ru:word:рассказать
+      - ru:word:спросить
+      - ru:word:ответить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: гель
+              match: gel
+              item: ru:word:гель
+            - term: бума́га
+              match: paper
+              item: ru:word:бумага
+            - term: мука́
+              match: flour
+              item: ru:word:мука
+            - term: расти́тельный
+              match: vegetable
+              item: ru:word:растительный
+            - term: кило́
+              match: kilogram
+              item: ru:word:кило
+  - key: ru-en:a1:done:aspect-pairs
+    type: grammar
+    title: 'Two verbs for one: де́лать and сде́лать'
+    status: published
+    items:
+      - ru:grammar:aspect-pairs
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to buy a car.”?
+          options:
+            - text: Я хочу́ купи́ть маши́ну.
+            - text: Я хочу́ покупа́ю маши́ну.
+            - text: Я хочу́ купи́л маши́ну.
+            - text: Я хочу́ маши́ну поку́пка.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am reading a book now.”?
+          options:
+            - text: Сейча́с я прочита́ть кни́гу.
+            - text: Сейча́с я прочита́л кни́гу.
+            - text: Сейча́с я чита́ю кни́гу.
+            - text: Сейча́с я кни́га чита́ть.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We want to see the city.”?
+          options:
+            - text: Мы хоти́м ви́дим го́род.
+            - text: Мы хоти́м уви́деть го́род.
+            - text: Мы хоти́м уви́дели го́род.
+            - text: Мы хоти́м го́род вид.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She is writing a letter.”?
+          options:
+            - text: Она́ пи́шет письмо́.
+            - text: Она́ написа́ть письмо́.
+            - text: Она́ писа́ть письмо́.
+            - text: Она́ написа́ла пи́сьма.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Я хочу́ прочита́ть э́ту кни́гу.” mean?
+          options:
+            - text: I want to buy this book.
+            - text: I am reading this book.
+            - text: I have read this book.
+            - text: I want to read this book through.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он не хо́чет отвеча́ть.” mean?
+          options:
+            - text: He doesn't want to ask.
+            - text: He can't answer.
+            - text: He doesn't want to answer.
+            - text: He hasn't answered.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the partner of “де́лать”?
+          options:
+            - text: ду́мать
+            - text: пригото́вить
+            - text: сде́лать
+            - text: нача́ть
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the partner of “говори́ть”?
+          options:
+            - text: сказа́ть
+            - text: спроси́ть
+            - text: рассказа́ть
+            - text: отве́тить
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verb has a present?
+          options:
+            - text: написа́ть
+            - text: писа́ть
+            - text: купи́ть
+            - text: взять
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does the perfective show?
+          options:
+            - text: an action going on
+            - text: the whole action with its end
+            - text: a habit
+            - text: who did it
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want to write a letter. (one, to the end)
+          before: 'Я хочу́ '
+          after: ' письмо́.'
+          accept:
+            - text: написа́ть
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He wants to buy a present.
+          before: 'Он хо́чет '
+          after: ' пода́рок.'
+          accept:
+            - text: купи́ть
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I read every day.
+          before: 'Я '
+          after: ' ка́ждый день.'
+          accept:
+            - text: чита́ю
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We want to watch this movie. (once)
+          before: 'Мы хоти́м '
+          after: ' э́тот фильм.'
+          accept:
+            - text: посмотре́ть
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Mom is cooking dinner now.
+          before: 'Ма́ма сейча́с '
+          after: ' у́жин.'
+          accept:
+            - text: гото́вит
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want to say one word.
+          before: 'Я хочу́ '
+          after: ' одно́ сло́во.'
+          accept:
+            - text: сказа́ть
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (its partner)
+          word: писа́ть
+          accept:
+            - text: написа́ть
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (its partner)
+          word: учи́ть
+          accept:
+            - text: вы́учить
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (its partner)
+          word: спра́шивать
+          accept:
+            - text: спроси́ть
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The children want to do their homework.
+          answer:
+            text: Дети хотят сделать домашнее задание.
+            tiles:
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: хотят
+                base: хотеть
+                reading: хотя́т
+                item: ru:word:хотеть
+              - surface: сделать
+                base: сделать
+                reading: сде́лать
+                item: ru:word:сделать
+              - surface: домашнее задание
+                base: домашнее задание
+                reading: дома́шнее зада́ние
+                item: ru:word:домашнее_задание
+          distractors:
+            - surface: делают
+              base: делать
+              reading: де́лают
+              item: ru:word:делать
+            - surface: хочет
+              base: хотеть
+              reading: хо́чет
+              item: ru:word:хотеть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I want to cook fish. (one time)
+          answer:
+            text: Я хочу приготовить рыбу.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: приготовить
+                base: приготовить
+                reading: пригото́вить
+                item: ru:word:приготовить
+              - surface: рыбу
+                base: рыба
+                reading: ры́бу
+                item: ru:word:рыба
+          distractors:
+            - surface: готовлю
+              base: готовить
+              reading: гото́влю
+              item: ru:word:готовить
+            - surface: рыба
+              base: рыба
+              reading: ры́ба
+              item: ru:word:рыба
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She wants to learn these words. (to the end)
+          answer:
+            text: Она хочет выучить эти слова.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: хочет
+                base: хотеть
+                reading: хо́чет
+                item: ru:word:хотеть
+              - surface: выучить
+                base: выучить
+                reading: вы́учить
+                item: ru:word:выучить
+              - surface: эти
+                base: этот
+                reading: э́ти
+                item: ru:word:этот
+              - surface: слова
+                base: слово
+                reading: слова́
+                item: ru:word:слово
+          distractors:
+            - surface: учит
+              base: учить
+              reading: у́чит
+              item: ru:word:учить
+            - surface: слово
+              base: слово
+              reading: сло́во
+              item: ru:word:слово
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to ask the doctor.
+          answer:
+            text: Я хочу спросить врача.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: спросить
+                base: спросить
+                reading: спроси́ть
+                item: ru:word:спросить
+              - surface: врача
+                base: врач
+                reading: врача́
+                item: ru:word:врач
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:done:aspect-past
+    type: grammar
+    title: Was doing, or got it done
+    status: published
+    items:
+      - ru:grammar:aspect-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ivan read the book to the end.”?
+          options:
+            - text: Ива́н чита́л кни́гу.
+            - text: Ива́н чита́ет кни́гу.
+            - text: Ива́н прочита́л кни́гу.
+            - text: Ива́н прочита́ли кни́гу.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Every day she wrote letters.”?
+          options:
+            - text: Ка́ждый день она́ написа́ла пи́сьма.
+            - text: Ка́ждый день она́ писа́л письма́.
+            - text: Ка́ждый день она́ написа́ть пи́сьма.
+            - text: Ка́ждый день она́ писа́ла пи́сьма.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He was doing his homework for a long time.”?
+          options:
+            - text: Он до́лго сде́лал дома́шнее зада́ние.
+            - text: Он до́лго де́лала дома́шнее зада́ние.
+            - text: Он до́лго де́лал дома́шнее зада́ние.
+            - text: Он до́лго сде́лать дома́шнее зада́ние.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She took the bag and said “bye”.”?
+          options:
+            - text: Она́ взяла́ су́мку и сказа́ла «пока́».
+            - text: Она́ брать су́мку и сказа́ть «пока́».
+            - text: Она́ взял су́мку и сказа́л «пока́».
+            - text: Она́ берёт су́мку и сказа́ла «пока́».
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Я уже́ сде́лала дома́шнее зада́ние.” mean?
+          options:
+            - text: I have already done my homework.
+            - text: I am already doing my homework.
+            - text: I was doing my homework.
+            - text: I want to do my homework.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он на́чал учи́ть ру́сский язы́к в январе́.” mean?
+          options:
+            - text: He learned Russian until January.
+            - text: He learns Russian every January.
+            - text: He finished his Russian lessons in January.
+            - text: He began to learn Russian in January.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Я три часа́ ___ фильм.” Which word fits?
+          options:
+            - text: посмотре́л
+            - text: посмотре́ть
+            - text: уви́дел
+            - text: смотре́л
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Она́ начала́ ___.” Which word fits?
+          options:
+            - text: пригото́вить
+            - text: гото́вила
+            - text: пригото́вила
+            - text: гото́вить
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence says the letter is finished?
+          options:
+            - text: Он написа́л письмо́.
+            - text: Он писа́л письмо́.
+            - text: Он пи́шет письмо́.
+            - text: Он хо́чет писа́ть письмо́.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Мы ча́сто ___ хлеб в э́том магази́не.” Which word fits?
+          options:
+            - text: купи́ли
+            - text: покупа́ли
+            - text: купи́ть
+            - text: купи́л
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I forgot your name. (a man, polite)
+          before: 'Я '
+          after: ' ва́ше и́мя.'
+          accept:
+            - text: забы́л
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Mom has cooked dinner already.
+          before: 'Ма́ма уже́ '
+          after: ' у́жин.'
+          accept:
+            - text: пригото́вила
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Yesterday I got a letter. (a woman)
+          before: 'Вчера́ я '
+          after: ' письмо́.'
+          accept:
+            - text: получи́ла
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We have bought a ticket.
+          before: 'Мы '
+          after: ' биле́т.'
+          accept:
+            - text: купи́ли
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He was reading for a long time.
+          before: 'Он до́лго '
+          after: .
+          accept:
+            - text: чита́л
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They understood the question.
+          before: 'Они́ '
+          after: ' вопро́с.'
+          accept:
+            - text: по́няли
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: он
+          word: сказа́ть
+          accept:
+            - text: сказа́л
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: она́
+          word: взять
+          accept:
+            - text: взяла́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: они́
+          word: уви́деть
+          accept:
+            - text: уви́дели
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Anna has already read this text. (to the end)
+          answer:
+            text: Анна уже прочитала этот текст.
+            tiles:
+              - surface: Анна
+                base: Анна
+                reading: А́нна
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: прочитала
+                base: прочитать
+                reading: прочита́ла
+                item: ru:word:прочитать
+              - surface: этот
+                base: этот
+                reading: э́тот
+                item: ru:word:этот
+              - surface: текст
+                base: текст
+                reading: текст
+                item: ru:word:текст
+          distractors:
+            - surface: читал
+              base: читать
+              reading: чита́л
+              item: ru:word:читать
+            - surface: прочитал
+              base: прочитать
+              reading: прочита́л
+              item: ru:word:прочитать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The teacher asked, and the student answered.
+          answer:
+            text: Учитель спросил, а студент ответил.
+            tiles:
+              - surface: учитель
+                base: учитель
+                reading: учи́тель
+                item: ru:word:учитель
+              - surface: спросил
+                base: спросить
+                reading: спроси́л
+                item: ru:word:спросить
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: студент
+                base: студент
+                reading: студе́нт
+                item: ru:word:студент
+              - surface: ответил
+                base: ответить
+                reading: отве́тил
+                item: ru:word:ответить
+          distractors:
+            - surface: отвечать
+              base: отвечать
+              reading: отвеча́ть
+              item: ru:word:отвечать
+            - surface: спросила
+              base: спросить
+              reading: спроси́ла
+              item: ru:word:спросить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The dog took the sausage.
+          answer:
+            text: Собака взяла колбасу.
+            tiles:
+              - surface: собака
+                base: собака
+                reading: соба́ка
+                item: ru:word:собака
+              - surface: взяла
+                base: взять
+                reading: взяла́
+                item: ru:word:взять
+              - surface: колбасу
+                base: колбаса
+                reading: колбасу́
+                item: ru:word:колбаса
+          distractors:
+            - surface: взял
+              base: взять
+              reading: взял
+              item: ru:word:взять
+            - surface: брать
+              base: брать
+              reading: брать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In the evening I watched a movie. (to the end, a man)
+          answer:
+            text: Вечером я посмотрел фильм.
+            tiles:
+              - surface: вечером
+                base: вечером
+                reading: ве́чером
+                item: ru:word:вечером
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: посмотрел
+                base: посмотреть
+                reading: посмотре́л
+                item: ru:word:посмотреть
+              - surface: фильм
+                base: фильм
+                reading: фильм
+                item: ru:word:фильм
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+            - - 1
+              - 0
+              - 2
+              - 3
+  - key: ru-en:a1:done:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:done:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Did you buy milk? (to a man, a friend)”?
+          options:
+            - text: Ты купи́ть молоко́?
+            - text: Ты купи́л молоко́?
+            - text: Ты купи́ла молоко́?
+            - text: Ты покупа́ешь купи́л молоко́?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I did not understand this exercise. (a woman)”?
+          options:
+            - text: Я не по́нял э́то зада́ние.
+            - text: Я не поня́ть э́то зада́ние.
+            - text: Я не поняла́ э́то зада́ние.
+            - text: Я не понима́ю э́того зада́нию.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is the partner of “пить”?
+          options:
+            - text: вы́пить
+            - text: пое́сть
+            - text: купи́ть
+            - text: взять
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which verb means “to forget”?
+          options:
+            - text: забы́ть
+            - text: получи́ть
+            - text: нача́ть
+            - text: вы́учить
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Де́ти пое́ли и вы́пили сок.” mean?
+          options:
+            - text: The children are eating and drinking juice.
+            - text: The children want to eat and drink juice.
+            - text: The child ate and drank juice.
+            - text: The children ate and drank their juice.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I learned ten words today. (a man, to the end)
+          before: 'Сего́дня я '
+          after: ' де́сять слов.'
+          accept:
+            - text: вы́учил
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'She listened to the song and asked: “Who is it?”'
+          before: 'Она́ послу́шала пе́сню и '
+          after: ': «Кто э́то?»'
+          accept:
+            - text: спроси́ла
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He got a present.
+          before: 'Он '
+          after: ' пода́рок.'
+          accept:
+            - text: получи́л
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Ivan saw his friend.
+          answer:
+            text: Иван увидел друга.
+            tiles:
+              - surface: Иван
+                base: Иван
+                reading: Ива́н
+              - surface: увидел
+                base: увидеть
+                reading: уви́дел
+                item: ru:word:увидеть
+              - surface: друга
+                base: друг
+                reading: дру́га
+                item: ru:word:друг
+          distractors:
+            - surface: увидела
+              base: увидеть
+              reading: уви́дела
+              item: ru:word:увидеть
+            - surface: друг
+              base: друг
+              reading: друг
+              item: ru:word:друг
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have already asked you. (a woman speaking, polite)
+          answer:
+            text: Я вас уже спросила.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: спросила
+                base: спросить
+                reading: спроси́ла
+                item: ru:word:спросить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: де́лать
+              match: to do
+              item: ru:word:делать
+            - term: ду́мать
+              match: to think
+              item: ru:word:думать
+            - term: про́шлый
+              match: last
+              item: ru:word:прошлый
+            - term: стоя́ть
+              match: to stand
+              item: ru:word:стоять
+            - term: сиде́ть
+              match: to sit
+              item: ru:word:сидеть
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: лежа́ть
+              match: to lie
+              item: ru:word:лежать
+            - term: ко́нчиться
+              match: to end
+              item: ru:word:кончиться
+            - term: гость
+              match: guest
+              item: ru:word:гость
+            - term: пра́здник
+              match: holiday
+              item: ru:word:праздник
+            - term: вме́сте
+              match: together
+              item: ru:word:вместе
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: то́лько
+              match: only
+              item: ru:word:только
+            - term: моби́льник
+              match: cell phone
+              item: ru:word:мобильник
+            - term: день рожде́ния
+              match: birthday
+              item: ru:word:день_рождения
+            - term: Но́вый год
+              match: New Year
+              item: ru:word:Новый_год
+            - term: весёлый
+              match: cheerful
+              item: ru:word:весёлый
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: петь
+              match: to sing
+              item: ru:word:петь
+            - term: танцева́ть
+              match: to dance
+              item: ru:word:танцевать
+            - term: торт
+              match: cake
+              item: ru:word:торт
+            - term: вино́
+              match: wine
+              item: ru:word:вино
+            - term: пи́во
+              match: beer
+              item: ru:word:пиво
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: во́дка
+              match: vodka
+              item: ru:word:водка
+            - term: конья́к
+              match: cognac
+              item: ru:word:коньяк
+            - term: пого́да
+              match: weather
+              item: ru:word:погода
+            - term: дождь
+              match: rain
+              item: ru:word:дождь
+            - term: снег
+              match: snow
+              item: ru:word:снег

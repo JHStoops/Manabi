@@ -1,0 +1,1149 @@
+# A1 unit 35. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:plans
+section: ru-en:a1-3
+title: Plans
+status: published
+lessons:
+  - key: ru-en:a1:plans:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:следующий
+      - ru:word:приглашать
+      - ru:word:пригласить
+      - ru:word:просить
+      - ru:word:попросить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сде́лать
+              match: to do
+              item: ru:word:сделать
+            - term: написа́ть
+              match: to write
+              item: ru:word:написать
+            - term: прочита́ть
+              match: to read
+              item: ru:word:прочитать
+            - term: посмотре́ть
+              match: to watch
+              item: ru:word:посмотреть
+            - term: купи́ть
+              match: to buy
+              item: ru:word:купить
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: зада́ние
+              match: task
+              item: ru:word:задание
+            - term: пое́сть
+              match: to eat
+              item: ru:word:поесть
+            - term: вы́пить
+              match: to drink
+              item: ru:word:выпить
+            - term: послу́шать
+              match: to listen to
+              item: ru:word:послушать
+            - term: рассказа́ть
+              match: to tell
+              item: ru:word:рассказать
+  - key: ru-en:a1:plans:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:пойти
+      - ru:word:поехать
+      - ru:word:начаться
+      - ru:word:отдохнуть
+      - ru:word:погулять
+      - ru:word:поспать
+      - ru:word:посидеть
+      - ru:word:поработать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пригото́вить
+              match: to cook
+              item: ru:word:приготовить
+            - term: взять
+              match: to take
+              item: ru:word:взять
+            - term: забы́ть
+              match: to forget
+              item: ru:word:забыть
+            - term: сказа́ть
+              match: to say
+              item: ru:word:сказать
+            - term: поня́ть
+              match: to understand
+              item: ru:word:понять
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: спроси́ть
+              match: to ask
+              item: ru:word:спросить
+            - term: отве́тить
+              match: to answer
+              item: ru:word:ответить
+            - term: сде́лать
+              match: to do
+              item: ru:word:сделать
+            - term: написа́ть
+              match: to write
+              item: ru:word:написать
+            - term: прочита́ть
+              match: to read
+              item: ru:word:прочитать
+  - key: ru-en:a1:plans:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:после
+      - ru:word:до
+      - ru:word:через
+      - ru:word:пожить
+      - ru:word:спеть
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уви́деть
+              match: to see
+              item: ru:word:увидеть
+            - term: нача́ть
+              match: to begin
+              item: ru:word:начать
+            - term: получи́ть
+              match: to receive
+              item: ru:word:получить
+            - term: вы́учить
+              match: to learn
+              item: ru:word:выучить
+            - term: дома́шнее зада́ние
+              match: homework
+              item: ru:word:домашнее_задание
+  - key: ru-en:a1:plans:future-budu
+    type: grammar
+    title: 'I will be reading: the future with бу́ду'
+    status: published
+    items:
+      - ru:grammar:future-budu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Tomorrow I will be at home.”?
+          options:
+            - text: За́втра я бу́дет до́ма.
+            - text: За́втра я был до́ма.
+            - text: За́втра я бу́ду до́ма.
+            - text: За́втра я быть до́ма.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We will watch a movie.”?
+          options:
+            - text: Мы бу́дем смотре́ть фильм.
+            - text: Мы бу́дем посмотре́ть фильм.
+            - text: Мы бу́дем смо́трим фильм.
+            - text: Мы бу́дут смотре́ть фильм.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What will you drink? (polite)”?
+          options:
+            - text: Что вы бу́дете вы́пить?
+            - text: Что вы бу́дет пить?
+            - text: Что вы бу́дете пьёте?
+            - text: Что вы бу́дете пить?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It will be warm tomorrow.”?
+          options:
+            - text: За́втра бу́дет тепло́.
+            - text: За́втра бу́дет тёплый.
+            - text: За́втра бы́ло тепло́.
+            - text: За́втра бу́дут тепло́.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Де́ти бу́дут спать до девяти́.” mean?
+          options:
+            - text: The children slept until nine.
+            - text: The children will sleep after nine.
+            - text: Nine children will sleep.
+            - text: The children will sleep until nine.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “У них бу́дет большо́й пра́здник.” mean?
+          options:
+            - text: They will have a big holiday.
+            - text: They had a big holiday.
+            - text: They have a big holiday.
+            - text: We will have a big holiday.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which verb can stand after “бу́ду”?
+          options:
+            - text: прочита́ть
+            - text: чита́ть
+            - text: купи́ть
+            - text: взять
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ле́том они́ ___ отдыха́ть.” Which form fits?
+          options:
+            - text: бу́дет
+            - text: бу́дем
+            - text: бу́дут
+            - text: бы́ли
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'A waiter asks what you want to drink. You say:'
+          options:
+            - text: Я бу́ду ко́фе.
+            - text: Я бу́ду ко́фем.
+            - text: Я есть ко́фе.
+            - text: Я был ко́фе.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “За́втра не бу́дет ___.” Which form fits?
+          options:
+            - text: дождь
+            - text: дождя́
+            - text: дождю́
+            - text: дожди́
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will work tomorrow.
+          before: 'За́втра я '
+          after: ' рабо́тать.'
+          accept:
+            - text: бу́ду
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Will you play soccer? (to a friend)
+          before: 'Ты '
+          after: ' игра́ть в футбо́л?'
+          accept:
+            - text: бу́дешь
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Olga will cook fish.
+          before: 'О́льга '
+          after: ' гото́вить ры́бу.'
+          accept:
+            - text: бу́дет
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We will wait for you. (polite)
+          before: 'Мы '
+          after: ' вас ждать.'
+          accept:
+            - text: бу́дем
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: On Friday it will be cold.
+          before: 'В пя́тницу '
+          after: ' хо́лодно.'
+          accept:
+            - text: бу́дет
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They will learn Japanese.
+          before: 'Они́ бу́дут '
+          after: ' япо́нский язы́к.'
+          accept:
+            - text: учи́ть
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: вы
+          word: быть
+          accept:
+            - text: бу́дете
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: они́
+          word: быть
+          accept:
+            - text: бу́дут
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: я
+          word: быть
+          accept:
+            - text: бу́ду
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Next year I will live in Moscow.
+          answer:
+            text: В следующем году я буду жить в Москве.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: следующем
+                base: следующий
+                reading: сле́дующем
+                item: ru:word:следующий
+              - surface: году
+                base: год
+                reading: году́
+                item: ru:word:год
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: буду
+                base: быть
+                reading: бу́ду
+                item: ru:word:быть
+              - surface: жить
+                base: жить
+                reading: жить
+                item: ru:word:жить
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: Москве
+                base: Москва
+                reading: Москве́
+          distractors:
+            - surface: живу
+              base: жить
+              reading: живу́
+              item: ru:word:жить
+            - surface: будет
+              base: быть
+              reading: бу́дет
+              item: ru:word:быть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 7
+              - 6
+              - 1
+              - 2
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What are you going to do tomorrow? (to a friend)
+          answer:
+            text: Что ты будешь делать завтра?
+            tiles:
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: будешь
+                base: быть
+                reading: бу́дешь
+                item: ru:word:быть
+              - surface: делать
+                base: делать
+                reading: де́лать
+                item: ru:word:делать
+              - surface: завтра
+                base: завтра
+                reading: за́втра
+                item: ru:word:завтра
+          distractors:
+            - surface: сделать
+              base: сделать
+              reading: сде́лать
+              item: ru:word:сделать
+            - surface: будет
+              base: быть
+              reading: бу́дет
+              item: ru:word:быть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I will have an exam.
+          answer:
+            text: У меня будет экзамен.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: экзамен
+                base: экзамен
+                reading: экза́мен
+                item: ru:word:экзамен
+          distractors:
+            - surface: я
+              base: я
+              reading: я
+              item: ru:word:я
+            - surface: буду
+              base: быть
+              reading: бу́ду
+              item: ru:word:быть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In the evening he will be resting.
+          answer:
+            text: Вечером он будет отдыхать.
+            tiles:
+              - surface: вечером
+                base: вечером
+                reading: ве́чером
+                item: ru:word:вечером
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: отдыхать
+                base: отдыхать
+                reading: отдыха́ть
+                item: ru:word:отдыхать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: ru-en:a1:plans:cherez-posle
+    type: grammar
+    title: In an hour, after the lesson
+    status: published
+    items:
+      - ru:grammar:cherez-posle
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “in an hour”?
+          options:
+            - text: че́рез ча́са
+            - text: по́сле час
+            - text: че́рез час
+            - text: в час
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “after work”?
+          options:
+            - text: по́сле рабо́та
+            - text: по́сле рабо́ты
+            - text: по́сле рабо́ту
+            - text: че́рез рабо́ту
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “in a week”?
+          options:
+            - text: че́рез неде́ля
+            - text: че́рез неде́лю
+            - text: че́рез неде́ли
+            - text: по́сле неде́лю
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “See you tomorrow!”?
+          options:
+            - text: По́сле за́втра!
+            - text: Че́рез за́втра!
+            - text: До за́втра!
+            - text: В за́втра!
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “По́сле у́жина мы бу́дем танцева́ть.” mean?
+          options:
+            - text: Before dinner we will dance.
+            - text: After dinner we will dance.
+            - text: After lunch we danced.
+            - text: We will dance until dinner.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Уро́к ко́нчится че́рез пять мину́т.” mean?
+          options:
+            - text: The lesson will end in five minutes.
+            - text: The lesson ended five minutes ago.
+            - text: The lesson ends at five.
+            - text: The lesson is five minutes long.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“че́рез ___”: which form fits?'
+          options:
+            - text: мину́та
+            - text: мину́ты
+            - text: мину́ту
+            - text: мину́те
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“до ___”: which form fits?'
+          options:
+            - text: обе́д
+            - text: обе́да
+            - text: обе́ду
+            - text: обе́де
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: It is Monday. “Че́рез два дня” is…
+          options:
+            - text: вто́рник
+            - text: среда́
+            - text: четве́рг
+            - text: суббо́та
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “to sleep for a while”?
+          options:
+            - text: спать
+            - text: поспа́ть
+            - text: засыпа́ть
+            - text: посиде́ть
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In half a year I will be in London.
+          before: 'Че́рез '
+          after: ' я бу́ду в Ло́ндоне.'
+          accept:
+            - text: полго́да
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: After school the children play.
+          before: 'По́сле '
+          after: ' де́ти игра́ют.'
+          accept:
+            - text: шко́лы
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He will be here in two hours.
+          before: 'Он бу́дет здесь '
+          after: ' два часа́.'
+          accept:
+            - text: че́рез
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I want to rest after the exam.
+          before: 'Я хочу́ отдохну́ть '
+          after: ' экза́мена.'
+          accept:
+            - text: по́сле
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We will work until the evening.
+          before: 'Мы бу́дем рабо́тать '
+          after: ' ве́чера.'
+          accept:
+            - text: до
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want to go for a little walk.
+          before: 'Я хочу́ '
+          after: .
+          accept:
+            - text: погуля́ть
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (по́сле …)
+          word: уро́к
+          accept:
+            - text: уро́ка
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (че́рез …)
+          word: суббо́та
+          accept:
+            - text: суббо́ту
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (до …)
+          word: пра́здник
+          accept:
+            - text: пра́здника
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In a month we will have a new house.
+          answer:
+            text: Через месяц у нас будет новый дом.
+            tiles:
+              - surface: через
+                base: через
+                reading: че́рез
+                item: ru:word:через
+              - surface: месяц
+                base: месяц
+                reading: ме́сяц
+                item: ru:word:месяц
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: нас
+                base: мы
+                reading: нас
+                item: ru:word:мы
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: новый
+                base: новый
+                reading: но́вый
+                item: ru:word:новый
+              - surface: дом
+                base: дом
+                reading: дом
+                item: ru:word:дом
+          distractors:
+            - surface: месяца
+              base: месяц
+              reading: ме́сяца
+              item: ru:word:месяц
+            - surface: после
+              base: после
+              reading: по́сле
+              item: ru:word:после
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: After breakfast I want to work a little.
+          answer:
+            text: После завтрака я хочу поработать.
+            tiles:
+              - surface: после
+                base: после
+                reading: по́сле
+                item: ru:word:после
+              - surface: завтрака
+                base: завтрак
+                reading: за́втрака
+                item: ru:word:завтрак
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: поработать
+                base: поработать
+                reading: порабо́тать
+                item: ru:word:поработать
+          distractors:
+            - surface: завтрак
+              base: завтрак
+              reading: за́втрак
+              item: ru:word:завтрак
+            - surface: через
+              base: через
+              reading: че́рез
+              item: ru:word:через
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The bus will be here in a minute.
+          answer:
+            text: Автобус будет через минуту.
+            tiles:
+              - surface: автобус
+                base: автобус
+                reading: авто́бус
+                item: ru:word:автобус
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: через
+                base: через
+                reading: че́рез
+                item: ru:word:через
+              - surface: минуту
+                base: минута
+                reading: мину́ту
+                item: ru:word:минута
+          distractors:
+            - surface: минута
+              base: минута
+              reading: мину́та
+              item: ru:word:минута
+            - surface: до
+              base: до
+              reading: до
+              item: ru:word:до
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What will you do after the lesson? (to a friend)
+          answer:
+            text: Что ты будешь делать после урока?
+            tiles:
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: будешь
+                base: быть
+                reading: бу́дешь
+                item: ru:word:быть
+              - surface: делать
+                base: делать
+                reading: де́лать
+                item: ru:word:делать
+              - surface: после
+                base: после
+                reading: по́сле
+                item: ru:word:после
+              - surface: урока
+                base: урок
+                reading: уро́ка
+                item: ru:word:урок
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: ru-en:a1:plans:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:plans:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We want to invite Maksim. (one time)”?
+          options:
+            - text: Мы хоти́м пригласи́ть Макси́му.
+            - text: Мы хоти́м пригласи́м Макси́ма.
+            - text: Мы хоти́м пригласи́ть Макси́ма.
+            - text: Мы хоти́м приглаша́ем Макси́м.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Tomorrow they will play tennis.”?
+          options:
+            - text: За́втра они́ бу́дут игра́ть в те́ннис.
+            - text: За́втра они́ бу́дут сыгра́ть в те́ннис.
+            - text: За́втра они́ бу́дет игра́ть в те́ннис.
+            - text: За́втра они́ игра́ли в те́ннис.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: “Я хочу́ ___ вас спеть пе́сню.” (ask, one time) Which word fits?
+          options:
+            - text: пригласи́ли
+            - text: спроси́л
+            - text: сказа́ть
+            - text: попроси́ть
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Today is Tuesday. Which day is “сле́дующий”?
+          options:
+            - text: понеде́льник
+            - text: вто́рник
+            - text: среда́
+            - text: воскресе́нье
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Че́рез год наш сын начнёт ходи́ть в шко́лу.” mean?
+          options:
+            - text: In a year our son will start going to school.
+            - text: A year ago our son started going to school.
+            - text: Our son will go to school for a year.
+            - text: Our son starts school after the New Year.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: After dinner Grandpa likes to sit for a while.
+          before: ''
+          after: ' у́жина де́душка лю́бит посиде́ть.'
+          accept:
+            - text: По́сле
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will be waiting for you. (polite)
+          before: 'Я '
+          after: ' вас ждать.'
+          accept:
+            - text: бу́ду
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They invited us.
+          before: 'Они́ '
+          after: ' нас.'
+          accept:
+            - text: пригласи́ли
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He is asking for water.
+          answer:
+            text: Он просит воды.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: просит
+                base: просить
+                reading: про́сит
+                item: ru:word:просить
+              - surface: воды
+                base: вода
+                reading: во́ды
+                item: ru:word:вода
+          distractors:
+            - surface: просить
+              base: просить
+              reading: проси́ть
+              item: ru:word:просить
+            - surface: вода
+              base: вода
+              reading: вода́
+              item: ru:word:вода
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: On Sunday we will rest.
+          answer:
+            text: В воскресенье мы будем отдыхать.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: воскресенье
+                base: воскресенье
+                reading: воскресе́нье
+                item: ru:word:воскресенье
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: будем
+                base: быть
+                reading: бу́дем
+                item: ru:word:быть
+              - surface: отдыхать
+                base: отдыхать
+                reading: отдыха́ть
+                item: ru:word:отдыхать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ну́жно
+              match: it is necessary
+              item: ru:word:нужно
+            - term: до́лжен
+              match: must
+              item: ru:word:должен
+            - term: ва́жно
+              match: it is important
+              item: ru:word:важно
+            - term: мыть
+              match: to wash
+              item: ru:word:мыть
+            - term: занима́ться
+              match: to do
+              item: ru:word:заниматься
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: на́до
+              match: it is necessary
+              item: ru:word:надо
+            - term: заче́м
+              match: why
+              item: ru:word:зачем
+            - term: заполня́ть
+              match: to fill in
+              item: ru:word:заполнять
+            - term: по́дпись
+              match: signature
+              item: ru:word:подпись
+            - term: подписа́ть
+              match: to sign
+              item: ru:word:подписать
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: запо́лнить
+              match: to fill in
+              item: ru:word:заполнить
+            - term: подпи́сывать
+              match: to sign
+              item: ru:word:подписывать
+            - term: регистра́ция
+              match: registration
+              item: ru:word:регистрация
+            - term: экза́мен
+              match: exam
+              item: ru:word:экзамен
+            - term: тест
+              match: test
+              item: ru:word:тест
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: перево́д
+              match: translation
+              item: ru:word:перевод
+            - term: перевести́
+              match: to translate
+              item: ru:word:перевести
+            - term: пра́вильный
+              match: right
+              item: ru:word:правильный
+            - term: непра́вильный
+              match: wrong
+              item: ru:word:неправильный
+            - term: пра́вильно
+              match: correctly
+              item: ru:word:правильно
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: переводи́ть
+              match: to translate
+              item: ru:word:переводить
+            - term: мочь
+              match: can
+              item: ru:word:мочь
+            - term: уме́ть
+              match: to know how to
+              item: ru:word:уметь
+            - term: мо́жно
+              match: it is possible
+              item: ru:word:можно
+            - term: нельзя́
+              match: it is not allowed
+              item: ru:word:нельзя

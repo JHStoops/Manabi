@@ -1,0 +1,1024 @@
+# A1 unit 32. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:likes
+section: ru-en:a1-3
+title: What do you like?
+status: published
+lessons:
+  - key: ru-en:a1:likes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:нравиться
+      - ru:word:понравиться
+      - ru:word:балет
+      - ru:word:чтение
+      - ru:word:рисунок
+      - ru:word:фотография
+      - ru:word:музыкальный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ме́сяц
+              match: month
+              item: ru:word:месяц
+            - term: янва́рь
+              match: January
+              item: ru:word:январь
+            - term: февра́ль
+              match: February
+              item: ru:word:февраль
+            - term: март
+              match: March
+              item: ru:word:март
+            - term: апре́ль
+              match: April
+              item: ru:word:апрель
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: весна́
+              match: spring
+              item: ru:word:весна
+            - term: ле́то
+              match: summer
+              item: ru:word:лето
+            - term: о́сень
+              match: fall
+              item: ru:word:осень
+            - term: зима́
+              match: winter
+              item: ru:word:зима
+            - term: весно́й
+              match: in spring
+              item: ru:word:весной
+  - key: ru-en:a1:likes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:спортивный
+      - ru:word:группа
+      - ru:word:самый
+      - ru:word:команда
+      - ru:word:чемпион
+      - ru:word:победа
+      - ru:word:сыграть
+      - ru:word:выбирать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: май
+              match: May
+              item: ru:word:май
+            - term: ию́нь
+              match: June
+              item: ru:word:июнь
+            - term: ию́ль
+              match: July
+              item: ru:word:июль
+            - term: а́вгуст
+              match: August
+              item: ru:word:август
+            - term: сентя́брь
+              match: September
+              item: ru:word:сентябрь
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ле́том
+              match: in summer
+              item: ru:word:летом
+            - term: о́сенью
+              match: in the fall
+              item: ru:word:осенью
+            - term: зимо́й
+              match: in winter
+              item: ru:word:зимой
+            - term: полго́да
+              match: half a year
+              item: ru:word:полгода
+            - term: ме́сяц
+              match: month
+              item: ru:word:месяц
+  - key: ru-en:a1:likes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:возраст
+      - ru:word:пожилой
+      - ru:word:вкусно
+      - ru:word:красиво
+      - ru:word:интересно
+      - ru:word:прекрасно
+      - ru:word:виски
+      - ru:word:молодец
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: октя́брь
+              match: October
+              item: ru:word:октябрь
+            - term: ноя́брь
+              match: November
+              item: ru:word:ноябрь
+            - term: дека́брь
+              match: December
+              item: ru:word:декабрь
+            - term: год
+              match: year
+              item: ru:word:год
+            - term: вре́мя го́да
+              match: season
+              item: ru:word:время_года
+  - key: ru-en:a1:likes:nravitsya
+    type: grammar
+    title: 'I like it: нра́виться'
+    status: published
+    items:
+      - ru:grammar:nravitsya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like this city.”?
+          options:
+            - text: Я нра́вится э́тот го́род.
+            - text: Мне нра́влюсь э́тот го́род.
+            - text: Мне нра́вится э́тот го́род.
+            - text: Я нра́влюсь э́тот го́род.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you like these pictures? (polite)”?
+          options:
+            - text: Вы нра́витесь э́ти рису́нки?
+            - text: Вам нра́вятся э́ти рису́нки?
+            - text: Вам нра́вится э́ти рису́нки?
+            - text: Вас нра́вятся э́ти рису́нки?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He likes to read.”?
+          options:
+            - text: Ему́ нра́вится чита́ть.
+            - text: Он нра́вится чита́ть.
+            - text: Ему́ нра́вится чита́ет.
+            - text: Его́ нра́вится чита́ть.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I liked the ballet.”?
+          options:
+            - text: Я понра́вился бале́т.
+            - text: Мне понра́вилась бале́т.
+            - text: Мне понра́вился бале́т.
+            - text: Мне понра́вился бале́ту.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мое́й ма́ме нра́вится э́та фотогра́фия.” mean?
+          options:
+            - text: I like this photo of my mom.
+            - text: My mom took this photo.
+            - text: My mom likes this photo.
+            - text: This photo shows my mom.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Нам не понра́вилась э́та гости́ница.” mean?
+          options:
+            - text: This hotel did not like us.
+            - text: We did not like this hotel.
+            - text: We did not see this hotel.
+            - text: We don't live in this hotel.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Мне ___ твои́ ту́фли.” Which form fits?
+          options:
+            - text: нра́вится
+            - text: нра́вятся
+            - text: нра́влюсь
+            - text: нра́виться
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ нра́вится э́та гру́ппа.” (Ivan) Which form fits?
+          options:
+            - text: Ива́н
+            - text: Ива́ну
+            - text: Ива́на
+            - text: Ива́не
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You leave the cinema. What do you ask a friend?
+          options:
+            - text: Тебе́ понра́вился фильм?
+            - text: Ты лю́бишь фильм?
+            - text: Тебя́ нра́вится фильм?
+            - text: Ты понра́вился фильм?
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In “Мне нра́вится чай”, what is чай?
+          options:
+            - text: the object
+            - text: the subject
+            - text: the dative
+            - text: the owner
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like this team.
+          before: ''
+          after: ' нра́вится э́та кома́нда.'
+          accept:
+            - text: Мне
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you like Russian food? (to a friend)
+          before: 'Тебе́ '
+          after: ' ру́сская еда́?'
+          accept:
+            - text: нра́вится
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She likes musical films.
+          before: 'Ей '
+          after: ' музыка́льные фи́льмы.'
+          accept:
+            - text: нра́вятся
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We liked Moscow.
+          before: 'Нам '
+          after: ' Москва́.'
+          accept:
+            - text: понра́вилась
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My brother likes to dance.
+          before: 'Моему́ бра́ту нра́вится '
+          after: .
+          accept:
+            - text: танцева́ть
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Do they like the present?
+          before: ''
+          after: ' нра́вится пода́рок?'
+          accept:
+            - text: Им
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (Мне … э́та кни́га)
+          word: нра́виться
+          accept:
+            - text: нра́вится
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (Мне … э́ти кни́ги)
+          word: нра́виться
+          accept:
+            - text: нра́вятся
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (Мне … фильм)
+          word: понра́виться
+          accept:
+            - text: понра́вился
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The children liked the ice cream.
+          answer:
+            text: Детям понравилось мороженое.
+            tiles:
+              - surface: детям
+                base: дети
+                reading: де́тям
+                item: ru:word:дети
+              - surface: понравилось
+                base: понравиться
+                reading: понра́вилось
+                item: ru:word:понравиться
+              - surface: мороженое
+                base: мороженое
+                reading: моро́женое
+                item: ru:word:мороженое
+          distractors:
+            - surface: дети
+              base: дети
+              reading: де́ти
+              item: ru:word:дети
+            - surface: понравился
+              base: понравиться
+              reading: понра́вился
+              item: ru:word:понравиться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 1
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I like your new coat. (to a friend)
+          answer:
+            text: Мне нравится твоё новое пальто.
+            tiles:
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: нравится
+                base: нравиться
+                reading: нра́вится
+                item: ru:word:нравиться
+              - surface: твоё
+                base: твой
+                reading: твоё
+                item: ru:word:твой
+              - surface: новое
+                base: новый
+                reading: но́вое
+                item: ru:word:новый
+              - surface: пальто
+                base: пальто
+                reading: пальто́
+                item: ru:word:пальто
+          distractors:
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+            - surface: новый
+              base: новый
+              reading: но́вый
+              item: ru:word:новый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Does your sister like reading? (to a friend)
+          answer:
+            text: Твоей сестре нравится чтение?
+            tiles:
+              - surface: твоей
+                base: твой
+                reading: твое́й
+                item: ru:word:твой
+              - surface: сестре
+                base: сестра
+                reading: сестре́
+                item: ru:word:сестра
+              - surface: нравится
+                base: нравиться
+                reading: нра́вится
+                item: ru:word:нравиться
+              - surface: чтение
+                base: чтение
+                reading: чте́ние
+                item: ru:word:чтение
+          distractors:
+            - surface: сестра
+              base: сестра
+              reading: сестра́
+              item: ru:word:сестра
+            - surface: нравятся
+              base: нравиться
+              reading: нра́вятся
+              item: ru:word:нравиться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you like whiskey? (polite)
+          answer:
+            text: Вам нравится виски?
+            tiles:
+              - surface: вам
+                base: вы
+                reading: вам
+                item: ru:word:вы
+              - surface: нравится
+                base: нравиться
+                reading: нра́вится
+                item: ru:word:нравиться
+              - surface: виски
+                base: виски
+                reading: ви́ски
+                item: ru:word:виски
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+  - key: ru-en:a1:likes:age
+    type: grammar
+    title: How old are you?
+    status: published
+    items:
+      - ru:grammar:age
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How old are you? (to a friend)”?
+          options:
+            - text: Ско́лько ты лет?
+            - text: Ско́лько тебе́ лет?
+            - text: Как ты ста́рый?
+            - text: Ско́лько тебя́ лет?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am twenty years old.”?
+          options:
+            - text: Я два́дцать лет.
+            - text: Мне два́дцать лет.
+            - text: Мне два́дцать года́.
+            - text: У меня́ два́дцать лет.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My son is three.”?
+          options:
+            - text: Мой сын три года́.
+            - text: Моему́ сы́ну три лет.
+            - text: Моего́ сы́на три года́.
+            - text: Моему́ сы́ну три года́.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She is twenty-one.”?
+          options:
+            - text: Ей два́дцать оди́н год.
+            - text: Она́ два́дцать оди́н год.
+            - text: Ей два́дцать оди́н лет.
+            - text: Её два́дцать одна́ год.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мое́й ба́бушке се́мьдесят лет.” mean?
+          options:
+            - text: My grandma is seventeen.
+            - text: My grandma is sixty.
+            - text: My grandma was seventy.
+            - text: My grandma is seventy.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ско́лько лет ва́шей соба́ке?” mean?
+          options:
+            - text: How many dogs do you have?
+            - text: How old is your dog?
+            - text: How long have you had your dog?
+            - text: Where is your old dog?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Ей три́дцать два ___.” Which form fits?
+          options:
+            - text: год
+            - text: лет
+            - text: го́ды
+            - text: года́
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ему́ со́рок ___.” Which form fits?
+          options:
+            - text: года́
+            - text: лет
+            - text: год
+            - text: ле́то
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ пятна́дцать лет.” (Olga) Which form fits?
+          options:
+            - text: О́льга
+            - text: О́льге
+            - text: О́льгу
+            - text: О́льги
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is a polite way to say that a man is old?
+          options:
+            - text: Он пожило́й челове́к.
+            - text: Он ста́рый челове́к.
+            - text: Он са́мый ста́рый.
+            - text: Он не молодо́й, а ста́рый.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am thirty years old.
+          before: ''
+          after: ' три́дцать лет.'
+          accept:
+            - text: Мне
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He is forty-four.
+          before: 'Ему́ со́рок четы́ре '
+          after: .
+          accept:
+            - text: года́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How old is Anton?
+          before: 'Ско́лько '
+          after: ' Анто́ну?'
+          accept:
+            - text: лет
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: How old are you? (polite)
+          before: 'Ско́лько '
+          after: ' лет?'
+          accept:
+            - text: вам
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Our teacher is fifty. (учи́тель)
+          before: 'На́шему '
+          after: ' пятьдеся́т лет.'
+          accept:
+            - text: учи́телю
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I was six years old.
+          before: 'Мне '
+          after: ' шесть лет.'
+          accept:
+            - text: бы́ло
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 1 …
+          word: год
+          accept:
+            - text: год
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 21 …
+          word: год
+          accept:
+            - text: год
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: 35 …
+          word: год
+          accept:
+            - text: лет
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My brother is eighteen.
+          answer:
+            text: Моему брату восемнадцать лет.
+            tiles:
+              - surface: моему
+                base: мой
+                reading: моему́
+                item: ru:word:мой
+              - surface: брату
+                base: брат
+                reading: бра́ту
+                item: ru:word:брат
+              - surface: восемнадцать
+                base: восемнадцать
+                reading: восемна́дцать
+                item: ru:word:восемнадцать
+              - surface: лет
+                base: год
+                reading: лет
+                item: ru:word:год
+          distractors:
+            - surface: мой
+              base: мой
+              reading: мой
+              item: ru:word:мой
+            - surface: года
+              base: год
+              reading: года́
+              item: ru:word:год
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The champion is only sixteen.
+          answer:
+            text: Чемпиону только шестнадцать лет.
+            tiles:
+              - surface: чемпиону
+                base: чемпион
+                reading: чемпио́ну
+                item: ru:word:чемпион
+              - surface: только
+                base: только
+                reading: то́лько
+                item: ru:word:только
+              - surface: шестнадцать
+                base: шестнадцать
+                reading: шестна́дцать
+                item: ru:word:шестнадцать
+              - surface: лет
+                base: год
+                reading: лет
+                item: ru:word:год
+          distractors:
+            - surface: чемпион
+              base: чемпион
+              reading: чемпио́н
+              item: ru:word:чемпион
+            - surface: год
+              base: год
+              reading: год
+              item: ru:word:год
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: How old is this tree?
+          answer:
+            text: Сколько лет этому дереву?
+            tiles:
+              - surface: сколько
+                base: сколько
+                reading: ско́лько
+                item: ru:word:сколько
+              - surface: лет
+                base: год
+                reading: лет
+                item: ru:word:год
+              - surface: этому
+                base: этот
+                reading: э́тому
+                item: ru:word:этот
+              - surface: дереву
+                base: дерево
+                reading: де́реву
+                item: ru:word:дерево
+          distractors:
+            - surface: это
+              base: это
+              reading: э́то
+              item: ru:word:это
+            - surface: года
+              base: год
+              reading: года́
+              item: ru:word:год
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: His wife is twenty-nine.
+          answer:
+            text: Его жене двадцать девять лет.
+            tiles:
+              - surface: его
+                base: его
+                reading: его́
+                item: ru:word:его
+              - surface: жене
+                base: жена
+                reading: жене́
+                item: ru:word:жена
+              - surface: двадцать
+                base: двадцать
+                reading: два́дцать
+                item: ru:word:двадцать
+              - surface: девять
+                base: девять
+                reading: де́вять
+                item: ru:word:девять
+              - surface: лет
+                base: год
+                reading: лет
+                item: ru:word:год
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: ru-en:a1:likes:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:likes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How old is she?”?
+          options:
+            - text: Ско́лько она́ лет?
+            - text: Ско́лько её лет?
+            - text: Как ей лет?
+            - text: Ско́лько ей лет?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you like this group? (to a friend)”?
+          options:
+            - text: Ты нра́вится э́та гру́ппа?
+            - text: Тебе́ нра́вятся э́та гру́ппа?
+            - text: Тебя́ нра́вится э́ту гру́ппу?
+            - text: Тебе́ нра́вится э́та гру́ппа?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You eat a very good pie. What do you say?
+          options:
+            - text: О́чень вку́сно!
+            - text: О́чень краси́во!
+            - text: О́чень интере́сно!
+            - text: О́чень гро́мко!
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A child sang beautifully. What do you say?
+          options:
+            - text: Извини́те!
+            - text: Молоде́ц!
+            - text: Пожа́луйста!
+            - text: До свида́ния!
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “На́ша кома́нда сыгра́ла прекра́сно.” mean?
+          options:
+            - text: Our team is playing wonderfully.
+            - text: Our team played wonderfully.
+            - text: Our team won a wonderful prize.
+            - text: Our team didn't play well.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is the most interesting book.
+          before: 'Э́то '
+          after: ' интере́сная кни́га.'
+          accept:
+            - text: са́мая
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am twenty-three.
+          before: 'Мне два́дцать три '
+          after: .
+          accept:
+            - text: года́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They liked the victory.
+          before: 'Им '
+          after: ' побе́да.'
+          accept:
+            - text: понра́вилась
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My father likes athletic games.
+          answer:
+            text: Моему отцу нравятся спортивные игры.
+            tiles:
+              - surface: моему
+                base: мой
+                reading: моему́
+                item: ru:word:мой
+              - surface: отцу
+                base: отец
+                reading: отцу́
+                item: ru:word:отец
+              - surface: нравятся
+                base: нравиться
+                reading: нра́вятся
+                item: ru:word:нравиться
+              - surface: спортивные
+                base: спортивный
+                reading: спорти́вные
+                item: ru:word:спортивный
+              - surface: игры
+                base: игра
+                reading: и́гры
+                item: ru:word:игра
+          distractors:
+            - surface: мой
+              base: мой
+              reading: мой
+              item: ru:word:мой
+            - surface: нравится
+              base: нравиться
+              reading: нра́вится
+              item: ru:word:нравиться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The group sang beautifully.
+          answer:
+            text: Группа красиво пела.
+            tiles:
+              - surface: группа
+                base: группа
+                reading: гру́ппа
+                item: ru:word:группа
+              - surface: красиво
+                base: красиво
+                reading: краси́во
+                item: ru:word:красиво
+              - surface: пела
+                base: петь
+                reading: пе́ла
+                item: ru:word:петь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дать
+              match: to give
+              item: ru:word:дать
+            - term: помога́ть
+              match: to help
+              item: ru:word:помогать
+            - term: откры́тка
+              match: postcard
+              item: ru:word:открытка
+            - term: конфе́та
+              match: candy
+              item: ru:word:конфета
+            - term: пи́цца
+              match: pizza
+              item: ru:word:пицца
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дава́ть
+              match: to give
+              item: ru:word:давать
+            - term: помо́чь
+              match: to help
+              item: ru:word:помочь
+            - term: пиро́жное
+              match: pastry
+              item: ru:word:пирожное
+            - term: моро́женое
+              match: ice cream
+              item: ru:word:мороженое
+            - term: звони́ть
+              match: to phone
+              item: ru:word:звонить
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дари́ть
+              match: to give
+              item: ru:word:дарить
+            - term: позвони́ть
+              match: to phone
+              item: ru:word:позвонить
+            - term: ребя́та
+              match: guys
+              item: ru:word:ребята
+            - term: поздравля́ть
+              match: to congratulate
+              item: ru:word:поздравлять
+            - term: кни́жный
+              match: book
+              item: ru:word:книжный
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: подари́ть
+              match: to give
+              item: ru:word:подарить
+            - term: поздра́вить
+              match: to congratulate
+              item: ru:word:поздравить
+            - term: кни́жный магази́н
+              match: bookstore
+              item: ru:word:книжный_магазин
+            - term: получа́ть
+              match: to receive
+              item: ru:word:получать
+            - term: брать
+              match: to take
+              item: ru:word:брать

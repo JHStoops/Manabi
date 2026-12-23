@@ -140,6 +140,8 @@ interface Place {
 /** Readings that hardly any sentence means, by the form with its stress. */
 const RARE: ReadonlySet<string> = new Set([
   'а pronoun',
+  'виски́ noun',
+  'вра́чу noun',
   'мо́жет adverb',
   'о́на adjective',
   'по́мочь noun',

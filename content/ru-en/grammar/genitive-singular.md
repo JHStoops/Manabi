@@ -20,7 +20,7 @@ formation:
     form: -и
     example: дере́вня, дере́вни; дочь, до́чери
   - wordType: adjective
-    form: -ого, -его́; -ой, -ей
+    form: -ого, -его; -ой, -ей
     example: большо́го го́рода, но́вой шко́лы
 detection:
   - - base: из

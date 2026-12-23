@@ -31,7 +31,7 @@ detection:
         - present
 ---
 
-The second group of verbs has **и** in its endings: **-ю, -ишь, -ит, -им, -и́те, -ят**. Most verbs in **-ить** belong to it.
+The second group of verbs has **и** in its endings: **-ю, -ишь, -ит, -им, -ите, -ят**. Most verbs in **-ить** belong to it.
 
 - Я говорю́ по-ру́сски. I speak Russian.
 - Вы говори́те по-англи́йски? Do you speak English?
