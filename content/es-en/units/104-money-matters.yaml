@@ -1,0 +1,1499 @@
+# A2 unit 104. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:money-matters
+section: es-en:a2-4
+title: Money
+status: published
+lessons:
+  - key: es-en:a2:money-matters:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:ahorrar
+      - es:word:ahorro
+      - es:word:prestar
+      - es:word:cajón
+      - es:word:pago
+      - es:word:garantía
+      - es:word:lujoso
+      - es:word:tercio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bigote
+              match: mustache
+              item: es:word:bigote
+            - term: rizar
+              match: to curl
+              item: es:word:rizar
+            - term: liso
+              match: smooth
+              item: es:word:liso
+            - term: trenza
+              match: braid
+              item: es:word:trenza
+            - term: nariz
+              match: nose
+              item: es:word:nariz
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jeans
+              match: jeans
+              item: es:word:jeans
+            - term: mediano
+              match: medium
+              item: es:word:mediano
+            - term: grueso
+              match: thick
+              item: es:word:grueso
+            - term: bigote
+              match: mustache
+              item: es:word:bigote
+            - term: rizar
+              match: to curl
+              item: es:word:rizar
+  - key: es-en:a2:money-matters:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:riqueza
+      - es:word:pobreza
+      - es:word:plata
+      - es:word:euro
+      - es:word:cifra
+      - es:word:sumar
+      - es:word:porcentaje
+      - es:word:valioso
+      - es:word:valorar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: belleza
+              match: beauty
+              item: es:word:belleza
+            - term: feo
+              match: ugly
+              item: es:word:feo
+            - term: cosmético
+              match: cosmetic
+              item: es:word:cosmético
+            - term: perfume
+              match: perfume
+              item: es:word:perfume
+            - term: afeitar
+              match: to shave
+              item: es:word:afeitar
+  - key: es-en:a2:money-matters:more-than-number
+    type: grammar
+    title: 'Más de cien: more than, with numbers'
+    status: published
+    items:
+      - es:grammar:more-than-number
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have more than a hundred dollars.”?
+          options:
+            - text: Tengo más de cien dólares.
+            - text: Tengo más que cien dólares.
+            - text: Tengo más cien dólares.
+            - text: Tengo más del cien dólares.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana earns more than I do.”?
+          options:
+            - text: Ana gana más de yo.
+            - text: Ana gana más que yo.
+            - text: Ana gana más que mí.
+            - text: Ana gana más como yo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The trip takes less than an hour. (use durar)”?
+          options:
+            - text: El viaje dura menos de una hora.
+            - text: El viaje dura menos que una hora.
+            - text: El viaje dura menos una hora.
+            - text: El viaje dura más de una hora.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I only have ten pesos.”?
+          options:
+            - text: No tengo más que diez pesos.
+            - text: No tengo más como diez pesos.
+            - text: No tengo menos que diez pesos.
+            - text: No tengo que más diez pesos.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Más de la mitad de los empleados ahorra dinero.” mean?
+          options:
+            - text: Half of the employees save more money.
+            - text: More than half of the employees save money.
+            - text: The employees save half of their money.
+            - text: Less than half of the employees save money.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Había unas cincuenta personas en la reunión.” mean?
+          options:
+            - text: There were exactly fifty people at the meeting.
+            - text: There were about fifty people at the meeting.
+            - text: There were more than fifty people at the meeting.
+            - text: Some people at the meeting were fifty.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hay que ahorrar al menos cien dólares al mes.” mean?
+          options:
+            - text: You have to save at least a hundred dollars a month.
+            - text: You can save up to a hundred dollars a month.
+            - text: You have to pay less than a hundred dollars a month.
+            - text: He saved a hundred dollars last month.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mi abuela tiene más ___ ochenta años.” Which word is missing?
+          options:
+            - text: de
+            - text: que
+            - text: como
+            - text: del
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Tú trabajas más ___ tu jefe.” (to a friend) Which word is missing?
+          options:
+            - text: de
+            - text: del
+            - text: como
+            - text: que
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The jacket costs 48 dollars. Which sentence is true?
+          options:
+            - text: Cuesta más de cincuenta dólares.
+            - text: Cuesta más que cincuenta dólares.
+            - text: No cuesta menos de cincuenta dólares.
+            - text: Cuesta menos de cincuenta dólares.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There are more than twenty banks in this city.
+          before: 'Hay más '
+          after: ' veinte bancos en esta ciudad.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I spend less than my sister.
+          before: 'Gasto menos '
+          after: ' mi hermana.'
+          accept:
+            - text: que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The guarantee lasts more than two years.
+          before: 'La garantía dura más '
+          after: ' dos años.'
+          accept:
+            - text: de
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I slept less than five hours.
+          before: 'Dormí '
+          after: ' de cinco horas.'
+          accept:
+            - text: menos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We saved about three hundred euros. (use unos)
+          before: 'Ahorramos '
+          after: ' trescientos euros.'
+          accept:
+            - text: unos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This ring cost more than that one.
+          before: 'Este anillo costó más '
+          after: ' ese.'
+          accept:
+            - text: que
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have been working here for more than ten years. (use llevar)
+          answer:
+            text: Llevo más de diez años trabajando aquí.
+            tiles:
+              - surface: llevo
+                base: llevar
+                reading: llevo
+                item: es:word:llevar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: años
+                base: año
+                reading: años
+                item: es:word:año
+              - surface: trabajando
+                base: trabajar
+                reading: trabajando
+                item: es:word:trabajar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My brother lent me more than a thousand pesos.
+          answer:
+            text: Mi hermano me prestó más de mil pesos.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: prestó
+                base: prestar
+                reading: prestó
+                item: es:word:prestar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mil
+                base: mil
+                reading: mil
+                item: es:word:mil
+              - surface: pesos
+                base: peso
+                reading: pesos
+                item: es:word:peso
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: prestado
+              base: prestar
+              reading: prestado
+              item: es:word:prestar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This hotel is more luxurious than the other one.
+          answer:
+            text: Este hotel es más lujoso que el otro.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: lujoso
+                base: lujoso
+                reading: lujoso
+                item: es:word:lujoso
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: otro
+                base: otro
+                reading: otro
+                item: es:word:otro
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+              - 7
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I only have one euro. (use más que)
+          answer:
+            text: No tengo más que un euro.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: euro
+                base: euro
+                reading: euro
+                item: es:word:euro
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: menos
+              base: menos
+              reading: menos
+              item: es:word:menos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Fewer than ten people came to the meeting.
+          answer:
+            text: A la reunión vinieron menos de diez personas.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: reunión
+                base: reunión
+                reading: reunión
+                item: es:word:reunión
+              - surface: vinieron
+                base: venir
+                reading: vinieron
+                item: es:word:venir
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I need at least fifty dollars.
+          answer:
+            text: Necesito al menos cincuenta dólares.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: cincuenta
+                base: cincuenta
+                reading: cincuenta
+                item: es:word:cincuenta
+              - surface: dólares
+                base: dólar
+                reading: dólares
+                item: es:word:dólar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She has more money than time.
+          answer:
+            text: Tiene más dinero que tiempo.
+            tiles:
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tiempo
+                base: tiempo
+                reading: tiempo
+                item: es:word:tiempo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:money-matters:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:presupuesto
+      - es:word:aumentar
+      - es:word:reducir
+      - es:word:financiero
+      - es:word:economía
+      - es:word:lujo
+      - es:word:ingreso
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: collar
+              match: necklace
+              item: es:word:collar
+            - term: joya
+              match: jewel
+              item: es:word:joya
+            - term: tatuaje
+              match: tattoo
+              item: es:word:tatuaje
+            - term: tacón
+              match: heel
+              item: es:word:tacón
+            - term: vaquero
+              match: jeans
+              item: es:word:vaquero
+  - key: es-en:a2:money-matters:fractions-percent
+    type: grammar
+    title: 'La mitad, un tercio, el diez por ciento: parts of a whole'
+    status: published
+    items:
+      - es:grammar:fractions-percent
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I spend half of my salary on rent.”?
+          options:
+            - text: Gasto medio de mi sueldo en el alquiler.
+            - text: Gasto la media mi sueldo en el alquiler.
+            - text: Gasto un tercio de mi sueldo en el alquiler.
+            - text: Gasto la mitad de mi sueldo en el alquiler.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “ten percent of the customers”?
+          options:
+            - text: diez porcientos de los clientes
+            - text: el diez para ciento de los clientes
+            - text: el diez por cien los clientes
+            - text: el diez por ciento de los clientes
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I bought half a kilo of rice.”?
+          options:
+            - text: Compré la mitad kilo de arroz.
+            - text: Compré un medio kilo del arroz.
+            - text: Compré medio kilo de arroz.
+            - text: Compré media kilo de arroz.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “A third of the money is mine.”?
+          options:
+            - text: Un tercero del dinero es mío.
+            - text: Tres del dinero es mío.
+            - text: El tercio dinero es mío.
+            - text: Un tercio del dinero es mío.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El precio subió un cinco por ciento.” mean?
+          options:
+            - text: The price went up to five.
+            - text: The price went up five times.
+            - text: The price went up by five percent.
+            - text: The price went down by five percent.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Tres cuartos de los alumnos aprobaron.” mean?
+          options:
+            - text: Three out of ten students passed.
+            - text: Three rooms of students passed.
+            - text: A quarter of the students passed.
+            - text: Three quarters of the students passed.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ya he leído la mitad del libro.” mean?
+          options:
+            - text: I have already read the whole book.
+            - text: I have read half of the books.
+            - text: I have half an hour to read the book.
+            - text: I have already read half of the book.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You have 100 pesos, and you spend 50. What did you spend?
+          options:
+            - text: un tercio
+            - text: un cuarto
+            - text: el diez por ciento
+            - text: la mitad
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is 25 %?
+          options:
+            - text: la mitad
+            - text: un tercio
+            - text: un cuarto
+            - text: dos tercios
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Esperé ___ hora.” Which word is missing?
+          options:
+            - text: la mitad
+            - text: medio
+            - text: media
+            - text: la media de
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Half of the class is sick.
+          before: 'La '
+          after: ' de la clase está enferma.'
+          accept:
+            - text: mitad
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Twenty percent of the people do not have a bank account.
+          before: 'El veinte por '
+          after: ' de la gente no tiene cuenta en el banco.'
+          accept:
+            - text: ciento
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I ate a quarter of the pizza.
+          before: 'Me comí un '
+          after: ' de la pizza.'
+          accept:
+            - text: cuarto
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We need half a kilo of flour.
+          before: 'Necesitamos '
+          after: ' kilo de harina.'
+          accept:
+            - text: medio
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A third of the budget is for food.
+          before: 'Un '
+          after: ' del presupuesto es para comida.'
+          accept:
+            - text: tercio
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They gave me a discount of fifteen percent.
+          before: 'Me hicieron un descuento del quince '
+          after: ' ciento.'
+          accept:
+            - text: por
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I save ten percent of my salary.
+          answer:
+            text: Ahorro el diez por ciento de mi sueldo.
+            tiles:
+              - surface: ahorro
+                base: ahorrar
+                reading: ahorro
+                item: es:word:ahorrar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: ciento
+                base: ciento
+                reading: ciento
+                item: es:word:ciento
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: sueldo
+                base: sueldo
+                reading: sueldo
+                item: es:word:sueldo
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: tercio
+              base: tercio
+              reading: tercio
+              item: es:word:tercio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Half of my friends live in another country.
+          answer:
+            text: La mitad de mis amigos vive en otro país.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mitad
+                base: mitad
+                reading: mitad
+                item: es:word:mitad
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: otro
+                base: otro
+                reading: otro
+                item: es:word:otro
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+          distractors:
+            - surface: medio
+              base: medio
+              reading: medio
+              item: es:word:medio
+            - surface: viven
+              base: vivir
+              reading: viven
+              item: es:word:vivir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 6
+              - 7
+              - 8
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We have already spent half of the money.
+          answer:
+            text: Ya hemos gastado la mitad del dinero.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: hemos
+                base: haber
+                reading: hemos
+                item: es:word:haber
+              - surface: gastado
+                base: gastar
+                reading: gastado
+                item: es:word:gastar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mitad
+                base: mitad
+                reading: mitad
+                item: es:word:mitad
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+          distractors:
+            - surface: medio
+              base: medio
+              reading: medio
+              item: es:word:medio
+            - surface: gastada
+              base: gastar
+              reading: gastada
+              item: es:word:gastar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Two thirds of the city have electricity.
+          answer:
+            text: Dos tercios de la ciudad tienen luz.
+            tiles:
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: tercios
+                base: tercio
+                reading: tercios
+                item: es:word:tercio
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The price of gold went down by three percent.
+          answer:
+            text: El precio del oro bajó un tres por ciento.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: precio
+                base: precio
+                reading: precio
+                item: es:word:precio
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: oro
+                base: oro
+                reading: oro
+                item: es:word:oro
+              - surface: bajó
+                base: bajar
+                reading: bajó
+                item: es:word:bajar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: ciento
+                base: ciento
+                reading: ciento
+                item: es:word:ciento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I will be ready in a quarter of an hour. (a man)
+          answer:
+            text: Estaré listo en un cuarto de hora.
+            tiles:
+              - surface: estaré
+                base: estar
+                reading: estaré
+                item: es:word:estar
+              - surface: listo
+                base: listo
+                reading: listo
+                item: es:word:listo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: cuarto
+                base: cuarto
+                reading: cuarto
+                item: es:word:cuarto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Fifty percent is half.
+          answer:
+            text: El cincuenta por ciento es la mitad.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cincuenta
+                base: cincuenta
+                reading: cincuenta
+                item: es:word:cincuenta
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: ciento
+                base: ciento
+                reading: ciento
+                item: es:word:ciento
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mitad
+                base: mitad
+                reading: mitad
+                item: es:word:mitad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:money-matters:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:money-matters:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We have to reduce our expenses.”?
+          options:
+            - text: Tenemos que aumentar los gastos.
+            - text: Tenemos que sumar los gastos.
+            - text: Tenemos que valorar los gastos.
+            - text: Tenemos que reducir los gastos.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “¿Me puedes prestar cien euros?” mean?
+          options:
+            - text: Can you lend me a hundred euros?
+            - text: Can you give me back a hundred euros?
+            - text: Can I lend you a hundred euros?
+            - text: Do you have more than a hundred euros?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: In Latin America, “plata” often means…
+          options:
+            - text: plate
+            - text: money
+            - text: payment
+            - text: poverty
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “riqueza”?
+          options:
+            - text: lujo
+            - text: ahorro
+            - text: pobreza
+            - text: garantía
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Dos y dos son cuatro.” What did you do?
+          options:
+            - text: ahorrar
+            - text: sumar
+            - text: prestar
+            - text: reducir
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I would like to save more. (use ahorrar)
+          before: 'Me gustaría '
+          after: ' más.'
+          accept:
+            - text: ahorrar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: More than half of the employees use the metro.
+          before: 'Más '
+          after: ' la mitad de los empleados usa el metro.'
+          accept:
+            - text: de
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The computer has a two-year guarantee.
+          before: 'La computadora tiene dos años de '
+          after: .
+          accept:
+            - text: garantía
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The economy of the country has improved.
+          answer:
+            text: La economía del país ha mejorado.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: economía
+                base: economía
+                reading: economía
+                item: es:word:economía
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: mejorado
+                base: mejorar
+                reading: mejorado
+                item: es:word:mejorar
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: mejorada
+              base: mejorar
+              reading: mejorada
+              item: es:word:mejorar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I put the money in the bottom drawer.
+          answer:
+            text: Puse el dinero en el cajón de abajo.
+            tiles:
+              - surface: puse
+                base: poner
+                reading: puse
+                item: es:word:poner
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cajón
+                base: cajón
+                reading: cajón
+                item: es:word:cajón
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: abajo
+                base: abajo
+                reading: abajo
+                item: es:word:abajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 1
+              - 5
+              - 6
+              - 7
+              - 0
+              - 4
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prenda
+              match: garment
+              item: es:word:prenda
+            - term: calzado
+              match: footwear
+              item: es:word:calzado
+            - term: manga
+              match: sleeve
+              item: es:word:manga
+            - term: botón
+              match: button
+              item: es:word:botón
+            - term: cinta
+              match: ribbon
+              item: es:word:cinta
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuero
+              match: leather
+              item: es:word:cuero
+            - term: seda
+              match: silk
+              item: es:word:seda
+            - term: algodón
+              match: cotton
+              item: es:word:algodón
+            - term: tela
+              match: cloth
+              item: es:word:tela
+            - term: gorro
+              match: hat
+              item: es:word:gorro
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pijama
+              match: pajamas
+              item: es:word:pijama
+            - term: chompa
+              match: sweater
+              item: es:word:chompa
+            - term: poncho
+              match: poncho
+              item: es:word:poncho
+            - term: pañuelo
+              match: scarf
+              item: es:word:pañuelo
+            - term: vestido
+              match: dress
+              item: es:word:vestido
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: media
+              match: stocking
+              item: es:word:media
+            - term: aquel
+              match: that
+              item: es:word:aquel
+            - term: amarillo
+              match: yellow
+              item: es:word:amarillo
+            - term: marrón
+              match: brown
+              item: es:word:marrón
+            - term: rosado
+              match: pink
+              item: es:word:rosado
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: beige
+              match: beige
+              item: es:word:beige
+            - term: blando
+              match: soft
+              item: es:word:blando
+            - term: seleccionar
+              match: to select
+              item: es:word:seleccionar
+            - term: estreno
+              match: premiere
+              item: es:word:estreno
+            - term: apretar
+              match: to press
+              item: es:word:apretar

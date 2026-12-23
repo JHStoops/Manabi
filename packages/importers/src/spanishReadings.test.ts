@@ -53,6 +53,8 @@ test.each([
   ['Venga conmigo.', 'venir conmigo'],
   ['Fue construido por los romanos.', 'ser construir por el romano'],
   ['La casa en la que vivía era vieja.', 'el casa en el que vivir ser viejo'],
+  ['Estimada señora López.', 'estimado señor López'],
+  ['Cualquiera puede hacerlo.', 'cualquiera poder hacer'],
   ['Fue un día larguísimo.', 'ser un día largo'],
 ])('%s', (text, bases) => {
   expect(

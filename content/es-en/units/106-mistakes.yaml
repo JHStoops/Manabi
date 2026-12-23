@@ -1,0 +1,1462 @@
+# A2 unit 106. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:mistakes
+section: es-en:a2-4
+title: Mistakes
+status: published
+lessons:
+  - key: es-en:a2:mistakes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:equivocar
+      - es:word:quemar
+      - es:word:tropezar
+      - es:word:sospechoso
+      - es:word:guardia
+      - es:word:confesar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aventurero
+              match: adventurous
+              item: es:word:aventurero
+            - term: exótico
+              match: exotic
+              item: es:word:exótico
+            - term: camello
+              match: camel
+              item: es:word:camello
+            - term: elefante
+              match: elephant
+              item: es:word:elefante
+            - term: cierto
+              match: 'true'
+              item: es:word:cierto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: espectacular
+              match: spectacular
+              item: es:word:espectacular
+            - term: excepcional
+              match: exceptional
+              item: es:word:excepcional
+            - term: nave
+              match: ship
+              item: es:word:nave
+            - term: aventurero
+              match: adventurous
+              item: es:word:aventurero
+            - term: exótico
+              match: exotic
+              item: es:word:exótico
+  - key: es-en:a2:mistakes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:ladrón
+      - es:word:robo
+      - es:word:inseguro
+      - es:word:inspector
+      - es:word:disimular
+      - es:word:falta
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recomendación
+              match: recommendation
+              item: es:word:recomendación
+            - term: extraterrestre
+              match: alien
+              item: es:word:extraterrestre
+            - term: raro
+              match: strange
+              item: es:word:raro
+            - term: ocasión
+              match: occasion
+              item: es:word:ocasión
+            - term: novedad
+              match: novelty
+              item: es:word:novedad
+  - key: es-en:a2:mistakes:accidental-se
+    type: grammar
+    title: 'Se me cayó, se me olvidó: it happened to me'
+    status: published
+    items:
+      - es:grammar:accidental-se
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I dropped the glass. (by accident)”?
+          options:
+            - text: Me se cayó el vaso.
+            - text: Se me caí el vaso.
+            - text: Se me cayó el vaso.
+            - text: Se cayó me el vaso.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We burned the rice. (by accident)”?
+          options:
+            - text: Nos se quemó el arroz.
+            - text: Se nos quemó el arroz.
+            - text: Se nos quemamos el arroz.
+            - text: Se los quemó el arroz.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Luis lost his keys. (by accident)”?
+          options:
+            - text: A Luis se le perdieron las llaves.
+            - text: Luis se le perdió las llaves.
+            - text: A Luis se le perdió las llaves.
+            - text: A Luis le se perdieron las llaves.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I forgot your name. (to a friend)”?
+          options:
+            - text: Se me olvidó tu nombre.
+            - text: Se me olvidé tu nombre.
+            - text: Me olvidó tu nombre se.
+            - text: Se te olvidó mi nombre.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se nos acabó el café.” mean?
+          options:
+            - text: We finished our coffee and left.
+            - text: We ran out of coffee.
+            - text: They took our coffee.
+            - text: We are going to have a coffee.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Se te rompió la pantalla?” mean?
+          options:
+            - text: Did you buy a new screen?
+            - text: Did your screen break?
+            - text: Did I break your screen?
+            - text: Is the screen broken for everybody?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “A mi abuela se le olvidan las fechas.” mean?
+          options:
+            - text: My grandmother forgot one date.
+            - text: I forget my grandmother's dates.
+            - text: My grandmother never forgets a date.
+            - text: My grandmother forgets dates.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Se me ___ los platos.” (caer) Which form is right?
+          options:
+            - text: cayó
+            - text: cayeron
+            - text: caí
+            - text: caen de
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “A Marta se ___ rompió el celular.” Which word is missing?
+          options:
+            - text: la
+            - text: lo
+            - text: le
+            - text: me
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one sounds like an accident?
+          options:
+            - text: Se me rompió la ventana.
+            - text: Rompí la ventana.
+            - text: Quiero romper la ventana.
+            - text: Voy a romper la ventana.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I dropped my phone. (by accident, use caer)
+          before: 'Se me '
+          after: ' el teléfono.'
+          accept:
+            - text: cayó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Did you forget the card? (to a friend)
+          before: '¿Se '
+          after: ' olvidó la tarjeta?'
+          accept:
+            - text: te
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We ran out of money. (use acabar)
+          before: 'Se nos '
+          after: ' el dinero.'
+          accept:
+            - text: acabó
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My sister lost her glasses. (by accident)
+          before: 'A mi hermana se '
+          after: ' perdieron los lentes.'
+          accept:
+            - text: le
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I burned the potatoes. (by accident, use quemar)
+          before: 'Se me '
+          after: ' las papas.'
+          accept:
+            - text: quemaron
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They forgot to call. (by accident)
+          before: 'Se '
+          after: ' olvidó llamar.'
+          accept:
+            - text: les
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I forgot to buy bread.
+          answer:
+            text: Se me olvidó comprar pan.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: olvidó
+                base: olvidar
+                reading: olvidó
+                item: es:word:olvidar
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+          distractors:
+            - surface: olvidé
+              base: olvidar
+              reading: olvidé
+              item: es:word:olvidar
+            - surface: compré
+              base: comprar
+              reading: compré
+              item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Diego dropped the eggs. (by accident)
+          answer:
+            text: A Diego se le cayeron los huevos.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: Diego
+                base: Diego
+                reading: Diego
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: cayeron
+                base: caer
+                reading: cayeron
+                item: es:word:caer
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: huevos
+                base: huevo
+                reading: huevos
+                item: es:word:huevo
+          distractors:
+            - surface: cayó
+              base: caer
+              reading: cayó
+              item: es:word:caer
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+            - - 5
+              - 6
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We broke the lamp. (by accident)
+          answer:
+            text: Se nos rompió la lámpara.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: rompió
+                base: romper
+                reading: rompió
+                item: es:word:romper
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: lámpara
+                base: lámpara
+                reading: lámpara
+                item: es:word:lámpara
+          distractors:
+            - surface: rompimos
+              base: romper
+              reading: rompimos
+              item: es:word:romper
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I forgot your birthday. (to a friend)
+          answer:
+            text: Se me olvidó tu cumpleaños.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: olvidó
+                base: olvidar
+                reading: olvidó
+                item: es:word:olvidar
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: cumpleaños
+                base: cumpleaños
+                reading: cumpleaños
+                item: es:word:cumpleaños
+          distractors:
+            - surface: te
+              base: te
+              reading: te
+              item: es:word:te
+            - surface: olvidé
+              base: olvidar
+              reading: olvidé
+              item: es:word:olvidar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Did you drop something? (to a friend)
+          answer:
+            text: ¿Se te cayó algo?
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: cayó
+                base: caer
+                reading: cayó
+                item: es:word:caer
+              - surface: algo
+                base: algo
+                reading: algo
+                item: es:word:algo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My parents missed the train. (by accident, use escapar)
+          answer:
+            text: A mis padres se les escapó el tren.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: les
+                base: le
+                reading: les
+                item: es:word:le
+              - surface: escapó
+                base: escapar
+                reading: escapó
+                item: es:word:escapar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+            - - 6
+              - 7
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 6
+              - 7
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The soup burned while I was talking on the phone. (by accident)
+          answer:
+            text: Se me quemó la sopa mientras hablaba por teléfono.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: quemó
+                base: quemar
+                reading: quemó
+                item: es:word:quemar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sopa
+                base: sopa
+                reading: sopa
+                item: es:word:sopa
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: hablaba
+                base: hablar
+                reading: hablaba
+                item: es:word:hablar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:mistakes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:excusa
+      - es:word:inconveniente
+      - es:word:lío
+      - es:word:apurar
+      - es:word:despierto
+      - es:word:uf
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: exquisito
+              match: delicious
+              item: es:word:exquisito
+            - term: acción
+              match: action
+              item: es:word:acción
+            - term: fabuloso
+              match: fabulous
+              item: es:word:fabuloso
+            - term: fenomenal
+              match: phenomenal
+              item: es:word:fenomenal
+            - term: magnífico
+              match: magnificent
+              item: es:word:magnífico
+  - key: es-en:a2:mistakes:haber-que-tener-que-past
+    type: grammar
+    title: 'Tuve que, había que: had to'
+    status: published
+    items:
+      - es:grammar:haber-que-tener-que-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I had to call the police. (and I did)”?
+          options:
+            - text: Tenía que llamar a la policía, pero no llamé.
+            - text: Tuve llamar a la policía.
+            - text: Tuve que llamé a la policía.
+            - text: Tuve que llamar a la policía.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As a child I had to get up at six.”?
+          options:
+            - text: De niño tuve levantarme a las seis.
+            - text: De niño tengo que levantarme a las seis.
+            - text: De niño tenía levantarme a las seis.
+            - text: De niño tenía que levantarme a las seis.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You had to stand in line for hours. (everybody)”?
+          options:
+            - text: Habían que hacer cola durante horas.
+            - text: Hay que hacer cola durante horas.
+            - text: Había que hacer cola durante horas.
+            - text: Había hacer cola durante horas.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We did not have to pay.”?
+          options:
+            - text: No tuvimos pagar.
+            - text: Tuvimos que no pagar.
+            - text: No tenemos que pagar.
+            - text: No tuvimos que pagar.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Tenía que comprar leche, pero se me olvidó.” mean?
+          options:
+            - text: I bought milk, but I forgot it at the store.
+            - text: I did not have to buy milk.
+            - text: I had milk, but I forgot to drink it.
+            - text: I was supposed to buy milk, but I forgot.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Hubo que cerrar la fábrica.” mean?
+          options:
+            - text: The factory closes every night.
+            - text: They had to close the factory.
+            - text: They did not want to close the factory.
+            - text: The factory has to open again.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Tuve que confesar mi error.” mean?
+          options:
+            - text: I had to confess my mistake.
+            - text: I did not have to confess my mistake.
+            - text: They confessed my mistake.
+            - text: I have to confess my mistakes.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No había taxis, y nosotros ___ que ir a pie.” (and we did) Which form
+            fits?
+          options:
+            - text: teníamos siempre
+            - text: tenemos
+            - text: hubo
+            - text: tuvimos
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Yo ___ que estar allí a las ocho, pero llegué a las nueve.” Which form
+            fits?
+          options:
+            - text: tuve
+            - text: tenía
+            - text: tengo
+            - text: había
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence says that nobody in particular had to wait?
+          options:
+            - text: Había que esperar.
+            - text: Tenía que esperar.
+            - text: Teníamos que esperar.
+            - text: Tuve que esperar.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The inspector had to come back the next day. (he did, use tener)
+          before: 'El inspector '
+          after: ' que volver al día siguiente.'
+          accept:
+            - text: tuvo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We had to work every Saturday. (for years)
+          before: ''
+          after: ' que trabajar todos los sábados.'
+          accept:
+            - text: Teníamos
+            - text: Nosotros teníamos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In that school you had to wear a uniform. (everybody)
+          before: 'En aquella escuela '
+          after: ' que llevar uniforme.'
+          accept:
+            - text: había
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The thief had to confess. (he did)
+          before: 'El ladrón tuvo '
+          after: ' confesar.'
+          accept:
+            - text: que
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I had to explain everything to the guard. (and I did)
+          before: ''
+          after: ' que explicarle todo al guardia.'
+          accept:
+            - text: Tuve
+            - text: Yo tuve
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They did not have to give any excuse. (they gave none)
+          before: 'No '
+          after: ' que dar ninguna excusa.'
+          accept:
+            - text: tuvieron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We had to buy another ticket. (and we did)
+          answer:
+            text: Tuvimos que comprar otro boleto.
+            tiles:
+              - surface: tuvimos
+                base: tener
+                reading: tuvimos
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: otro
+                base: otro
+                reading: otro
+                item: es:word:otro
+              - surface: boleto
+                base: boleto
+                reading: boleto
+                item: es:word:boleto
+          distractors:
+            - surface: tenemos
+              base: tener
+              reading: tenemos
+              item: es:word:tener
+            - surface: compramos
+              base: comprar
+              reading: compramos
+              item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I had to be at the airport at five, but I overslept. (a man)
+          answer:
+            text: Tenía que estar en el aeropuerto a las cinco, pero me quedé dormido.
+            tiles:
+              - surface: tenía
+                base: tener
+                reading: tenía
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: estar
+                base: estar
+                reading: estar
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: aeropuerto
+                base: aeropuerto
+                reading: aeropuerto
+                item: es:word:aeropuerto
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: quedé
+                base: quedar
+                reading: quedé
+                item: es:word:quedar
+              - surface: dormido
+                base: dormir
+                reading: dormido
+                item: es:word:dormir
+          distractors:
+            - surface: tuve
+              base: tener
+              reading: tuve
+              item: es:word:tener
+            - surface: estuve
+              base: estar
+              reading: estuve
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+              - 11
+              - 12
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Before, you had to write letters by hand. (everybody)
+          answer:
+            text: Antes había que escribir las cartas a mano.
+            tiles:
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: escribir
+                base: escribir
+                reading: escribir
+                item: es:word:escribir
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cartas
+                base: carta
+                reading: cartas
+                item: es:word:carta
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mano
+                base: mano
+                reading: mano
+                item: es:word:mano
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: hubieron
+              base: haber
+              reading: hubieron
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What did you have to do yesterday? (to a friend)
+          answer:
+            text: ¿Qué tuviste que hacer ayer?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: tuviste
+                base: tener
+                reading: tuviste
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: ayer
+                base: ayer
+                reading: ayer
+                item: es:word:ayer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My father had to sell the house. (and he did)
+          answer:
+            text: Mi padre tuvo que vender la casa.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: tuvo
+                base: tener
+                reading: tuvo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: vender
+                base: vender
+                reading: vender
+                item: es:word:vender
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They had to wait for two hours. (and they did)
+          answer:
+            text: Tuvieron que esperar dos horas.
+            tiles:
+              - surface: tuvieron
+                base: tener
+                reading: tuvieron
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: esperar
+                base: esperar
+                reading: esperar
+                item: es:word:esperar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: horas
+                base: hora
+                reading: horas
+                item: es:word:hora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The police had to use force. (they did)
+          answer:
+            text: La policía tuvo que usar la fuerza.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: policía
+                base: policía
+                reading: policía
+                item: es:word:policía
+              - surface: tuvo
+                base: tener
+                reading: tuvo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: usar
+                base: usar
+                reading: usar
+                item: es:word:usar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fuerza
+                base: fuerza
+                reading: fuerza
+                item: es:word:fuerza
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 6
+              - 5
+              - 1
+  - key: es-en:a2:mistakes:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:mistakes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I was wrong.”?
+          options:
+            - text: Me equivoqué.
+            - text: Me quemé.
+            - text: Me tropecé.
+            - text: Me apuré.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Me quemé la mano con el horno.” mean?
+          options:
+            - text: I hurt my hand opening the oven.
+            - text: I burned my hand on the oven.
+            - text: The oven burned the bread.
+            - text: I washed my hands near the oven.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who takes things that are not theirs?
+          options:
+            - text: el guardia
+            - text: el inspector
+            - text: el cajón
+            - text: el ladrón
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “¡Qué ___! No entiendo nada.” (what a mess) Which word fits?
+          options:
+            - text: robo
+            - text: lío
+            - text: ladrón
+            - text: despierto
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “dormido”?
+          options:
+            - text: inseguro
+            - text: despierto
+            - text: sospechoso
+            - text: fatal
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I dropped the key in the water. (by accident)
+          before: 'Se '
+          after: ' cayó la llave al agua.'
+          accept:
+            - text: me
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That man is very suspicious.
+          before: 'Ese hombre es muy '
+          after: .
+          accept:
+            - text: sospechoso
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We had to leave early. (and we did; use salir)
+          before: ''
+          after: ' que salir temprano.'
+          accept:
+            - text: Tuvimos
+            - text: Nosotros tuvimos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I tripped on the stairs, but nothing happened to me.
+          answer:
+            text: Tropecé en la escalera, pero no me pasó nada.
+            tiles:
+              - surface: tropecé
+                base: tropezar
+                reading: tropecé
+                item: es:word:tropezar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escalera
+                base: escalera
+                reading: escalera
+                item: es:word:escalera
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: pasó
+                base: pasar
+                reading: pasó
+                item: es:word:pasar
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          distractors:
+            - surface: mi
+              base: mi
+              reading: mi
+              item: es:word:mi
+            - surface: algo
+              base: algo
+              reading: algo
+              item: es:word:algo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Hurry up, it is very late! (to a friend)
+          answer:
+            text: ¡Apúrate, es muy tarde!
+            tiles:
+              - surface: apúrate
+                base: apurar
+                reading: apúrate
+                item: es:word:apurar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mandar
+              match: to send
+              item: es:word:mandar
+            - term: sms
+              match: text message
+              item: es:word:sms
+            - term: recado
+              match: message
+              item: es:word:recado
+            - term: pulsar
+              match: to press
+              item: es:word:pulsar
+            - term: tecla
+              match: key
+              item: es:word:tecla
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pantalla
+              match: screen
+              item: es:word:pantalla
+            - term: contenido
+              match: content
+              item: es:word:contenido
+            - term: atentamente
+              match: sincerely
+              item: es:word:atentamente
+            - term: postal
+              match: postcard
+              item: es:word:postal
+            - term: paquete
+              match: package
+              item: es:word:paquete
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: telefónico
+              match: telephone
+              item: es:word:telefónico
+            - term: telecomunicación
+              match: telecommunication
+              item: es:word:telecomunicación
+            - term: conexión
+              match: connection
+              item: es:word:conexión
+            - term: antena
+              match: antenna
+              item: es:word:antena
+            - term: clic
+              match: click
+              item: es:word:clic
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cortés
+              match: polite
+              item: es:word:cortés
+            - term: despedida
+              match: farewell
+              item: es:word:despedida
+            - term: informal
+              match: informal
+              item: es:word:informal
+            - term: formal
+              match: formal
+              item: es:word:formal
+            - term: coloquial
+              match: colloquial
+              item: es:word:coloquial
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: confirmar
+              match: to confirm
+              item: es:word:confirmar
+            - term: estimado
+              match: dear
+              item: es:word:estimado
+            - term: ahorrar
+              match: to save
+              item: es:word:ahorrar
+            - term: ahorro
+              match: saving
+              item: es:word:ahorro
+            - term: prestar
+              match: to lend
+              item: es:word:prestar

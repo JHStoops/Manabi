@@ -13,7 +13,7 @@ const SUBJECTS = words(
 );
 /** Pronouns that only a verb follows. La, lo, los and las are also articles. */
 const CLITICS = words('me te se nos os le les');
-const BEFORE_VERB = words('no quien quién ya nunca siempre también tampoco');
+const BEFORE_VERB = words('no quien quién ya nunca siempre también tampoco cualquiera');
 /** Words that start a clause, which has a verb of its own. */
 const CLAUSE = words(
   'que si porque cuando donde dónde cuándo cómo aunque mientras pero y e o ni qué',
@@ -94,6 +94,8 @@ function fit(reading: Reading, place: Place): number {
   // Mi segunda casa: not the second of a minute, nor a quarter.
   if (ORDINALS.has(surface) && can(after, ({ pos }) => pos[0] === 'noun'))
     score += tag === 'adjective' ? 8 : 0;
+  // Estimada señora: dear, not a form of estimar.
+  if (/^estimad[oa]s?$/.test(surface) && tag === 'adjective' && isWord(after)) score += 6;
   // ¡Qué frío hace!: hardly ever “I fry”.
   if (surface === 'frío' && finite) score -= 12;
   // Las cuatro y media.

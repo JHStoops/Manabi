@@ -36,25 +36,6 @@ lessons:
             - term: chiquito
               match: tiny
               item: es:word:chiquito
-      - key: earlier-words-2
-        type: match_pairs
-        payload:
-          pairs:
-            - term: abrazar
-              match: to hug
-              item: es:word:abrazar
-            - term: cariño
-              match: affection
-              item: es:word:cariño
-            - term: cariñoso
-              match: affectionate
-              item: es:word:cariñoso
-            - term: infancia
-              match: childhood
-              item: es:word:infancia
-            - term: muñeca
-              match: doll
-              item: es:word:muñeca
   - key: es-en:a2:scary-night:words-2
     type: vocabulary
     title: Words 2
@@ -99,12 +80,6 @@ lessons:
       - es:word:huir
       - es:word:escapar
       - es:word:atrás
-      - es:word:detrás
-      - es:word:respirar
-      - es:word:corazón
-      - es:word:pálido
-      - es:word:desesperar
-      - es:word:pesadilla
     exercises:
       - key: earlier-words
         type: match_pairs
@@ -671,6 +646,37 @@ lessons:
               - 6
               - 4
               - 5
+  - key: es-en:a2:scary-night:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:detrás
+      - es:word:respirar
+      - es:word:corazón
+      - es:word:pálido
+      - es:word:desesperar
+      - es:word:pesadilla
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abrazar
+              match: to hug
+              item: es:word:abrazar
+            - term: cariño
+              match: affection
+              item: es:word:cariño
+            - term: cariñoso
+              match: affectionate
+              item: es:word:cariñoso
+            - term: infancia
+              match: childhood
+              item: es:word:infancia
+            - term: muñeca
+              match: doll
+              item: es:word:muñeca
   - key: es-en:a2:scary-night:prepositions-place
     type: grammar
     title: 'Detrás de, delante de, encima de: behind, in front, on top'
