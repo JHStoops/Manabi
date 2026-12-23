@@ -77,6 +77,10 @@ function fit(reading: Reading, place: Place): number {
   let score = small && (tag === 'noun' || tag === 'verb') ? -8 : 0;
   // Estas son mis llaves: the music called son is rare.
   if (surface === 'son' && tag === 'noun') score -= 12;
+  // El tiempo pasa: hardly ever a raisin.
+  if (surface === 'pasa' && tag === 'noun') score -= 6;
+  // ¡Qué concierto tan largo!: a noun, not “I agree on”.
+  if (tag === 'noun' && word === 'qué' && /^(?:tan|más)$/.test(lower(after))) score += 6;
   // Más comida: food, not eaten.
   if (surface === 'comida' && tag === 'noun') score += 4;
   if (starts && isWord(after)) {

@@ -1,0 +1,1315 @@
+# A2 unit 123. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:meetings
+section: es-en:a2-6
+title: Meetings
+status: published
+lessons:
+  - key: es-en:a2:meetings:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:conferencia
+      - es:word:sesión
+      - es:word:programación
+      - es:word:previo
+      - es:word:comienzo
+      - es:word:objetivo
+      - es:word:resumen
+      - es:word:resumir
+      - es:word:opinión
+      - es:word:complemento
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: peluquería
+              match: hair salon
+              item: es:word:peluquería
+            - term: quiosco
+              match: kiosk
+              item: es:word:quiosco
+            - term: sede
+              match: headquarters
+              item: es:word:sede
+            - term: almacén
+              match: warehouse
+              item: es:word:almacén
+            - term: hamburguesa
+              match: hamburger
+              item: es:word:hamburguesa
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: infraestructura
+              match: infrastructure
+              item: es:word:infraestructura
+            - term: construcción
+              match: construction
+              item: es:word:construcción
+            - term: local
+              match: local
+              item: es:word:local
+            - term: emblemático
+              match: emblematic
+              item: es:word:emblemático
+            - term: renacimiento
+              match: rebirth
+              item: es:word:renacimiento
+  - key: es-en:a2:meetings:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:consultar
+      - es:word:convencer
+      - es:word:considerar
+      - es:word:criticar
+      - es:word:crítica
+      - es:word:crítico
+      - es:word:aportar
+      - es:word:aprovechar
+      - es:word:relacionar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: columna
+              match: column
+              item: es:word:columna
+            - term: sinagoga
+              match: synagogue
+              item: es:word:sinagoga
+            - term: claustro
+              match: cloister
+              item: es:word:claustro
+            - term: pilar
+              match: pillar
+              item: es:word:pilar
+            - term: bloque
+              match: block
+              item: es:word:bloque
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barroco
+              match: Baroque
+              item: es:word:barroco
+            - term: rascacielos
+              match: skyscraper
+              item: es:word:rascacielos
+            - term: inmenso
+              match: immense
+              item: es:word:inmenso
+            - term: reformar
+              match: to reform
+              item: es:word:reformar
+            - term: fundar
+              match: to found
+              item: es:word:fundar
+  - key: es-en:a2:meetings:reported-present
+    type: grammar
+    title: 'Dice que, pregunta si: passing on what people say'
+    status: published
+    items:
+      - es:grammar:reported-present
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Marta says that she agrees.”?
+          options:
+            - text: Marta dice está de acuerdo.
+            - text: Marta dice que estoy de acuerdo.
+            - text: Marta dice que está de acuerdo.
+            - text: Marta dice si está de acuerdo.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He is asking if you are coming. (to a friend)”?
+          options:
+            - text: Pregunta que vienes.
+            - text: Pregunta vienes si.
+            - text: Pregunta sí vienes.
+            - text: Pregunta si vienes.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is asking where the talk is. (use
+            conferencia)”?
+          options:
+            - text: Pregunta donde la conferencia es que.
+            - text: Pregunta dónde es la conferencia.
+            - text: Pregunta que es la conferencia.
+            - text: Pregunta si dónde es la conferencia.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means ““No tengo tiempo.” What does he say?”?
+          options:
+            - text: Dice que no tengo tiempo.
+            - text: Dice que no tiene tiempo.
+            - text: Dice que no tienes tiempo.
+            - text: Dice no tiene tiempo.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Pregunta cuánto cuesta el complemento.” mean?
+          options:
+            - text: He is asking if the accessory is expensive.
+            - text: He is asking how much the accessory costs.
+            - text: He knows how much the accessory costs.
+            - text: He is asking who bought the accessory.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi hija dice que quiere ser bióloga.” mean?
+          options:
+            - text: My daughter says that I should be a biologist.
+            - text: My daughter spoke to a biologist.
+            - text: The biologist says that he wants to meet my daughter.
+            - text: My daughter says that she wants to be a biologist.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No dice por qué se va.” mean?
+          options:
+            - text: She says that she is not leaving.
+            - text: She does not know why she left.
+            - text: She is not leaving because she said so.
+            - text: She does not say why she is leaving.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “—¿Tienes hambre? —¿Qué dice? —___.” Which one fits?
+          options:
+            - text: Pregunta que tienes hambre
+            - text: Pregunta si tienes hambre
+            - text: Dice que tienes hambre
+            - text: Pregunta qué tienes hambre
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Mi casa es grande.” Ana says it. What does Ana say?
+          options:
+            - text: Dice que mi casa es grande.
+            - text: Dice que tu casa es grande.
+            - text: Dice que su casa es grande.
+            - text: Dice si su casa es grande.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Preguntan ___ empieza la sesión.” Which word fits?
+          options:
+            - text: que
+            - text: cuándo
+            - text: cuando que
+            - text: si cuándo
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The boss says that the meeting is at ten.
+          before: 'El jefe dice '
+          after: ' la reunión es a las diez.'
+          accept:
+            - text: que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are asking if there is coffee.
+          before: 'Preguntan '
+          after: ' hay café.'
+          accept:
+            - text: si
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She is asking what you want. (to a friend)
+          before: 'Pregunta '
+          after: ' quieres.'
+          accept:
+            - text: qué
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: “I am tired.” Luis says that he is tired.
+          before: 'Luis dice que '
+          after: ' cansado.'
+          accept:
+            - text: está
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: “We live in Quito.” They say that they live in Quito.
+          before: 'Dicen que '
+          after: ' en Quito.'
+          accept:
+            - text: viven
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is asking who wrote the summary.
+          before: 'Pregunta '
+          after: ' escribió el resumen.'
+          accept:
+            - text: quién
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My brother says that he cannot come.
+          answer:
+            text: Mi hermano dice que no puede venir.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: venir
+                base: venir
+                reading: venir
+                item: es:word:venir
+          distractors:
+            - surface: si
+              base: si
+              reading: si
+              item: es:word:si
+            - surface: puedo
+              base: poder
+              reading: puedo
+              item: es:word:poder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She is asking if we want to eat.
+          answer:
+            text: Pregunta si queremos comer.
+            tiles:
+              - surface: pregunta
+                base: pregunta
+                reading: pregunta
+                item: es:word:pregunta
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: queremos
+                base: querer
+                reading: queremos
+                item: es:word:querer
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: quieren
+              base: querer
+              reading: quieren
+              item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The doctor says that it is not serious. (a man; use grave)
+          answer:
+            text: El médico dice que no es grave.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: médico
+                base: médico
+                reading: médico
+                item: es:word:médico
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: grave
+                base: grave
+                reading: grave
+                item: es:word:grave
+          distractors:
+            - surface: si
+              base: si
+              reading: si
+              item: es:word:si
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Ana says that you are very nice. (to a man, a friend)
+          answer:
+            text: Ana dice que eres muy simpático.
+            tiles:
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: eres
+                base: ser
+                reading: eres
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: simpático
+                base: simpático
+                reading: simpático
+                item: es:word:simpático
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They are asking when we are arriving. (use llegar)
+          answer:
+            text: Preguntan cuándo llegamos.
+            tiles:
+              - surface: preguntan
+                base: preguntar
+                reading: preguntan
+                item: es:word:preguntar
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: llegamos
+                base: llegar
+                reading: llegamos
+                item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I do not know what she is saying.
+          answer:
+            text: No sé qué dice.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The boy says that he did not do it.
+          answer:
+            text: El niño dice que no lo hizo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: hizo
+                base: hacer
+                reading: hizo
+                item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a2:meetings:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:adelantar
+      - es:word:coincidir
+      - es:word:conversar
+      - es:word:intervenir
+      - es:word:hablante
+      - es:word:negativo
+      - es:word:positivo
+      - es:word:afirmar
+      - es:word:afirmación
+      - es:word:afirmativo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bloqueo
+              match: blockade
+              item: es:word:bloqueo
+            - term: circuito
+              match: circuit
+              item: es:word:circuito
+            - term: ferrocarril
+              match: railroad
+              item: es:word:ferrocarril
+            - term: ambulante
+              match: traveling
+              item: es:word:ambulante
+            - term: entorno
+              match: environment
+              item: es:word:entorno
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: puesta
+              match: setting
+              item: es:word:puesta
+            - term: peluquería
+              match: hair salon
+              item: es:word:peluquería
+            - term: quiosco
+              match: kiosk
+              item: es:word:quiosco
+            - term: sede
+              match: headquarters
+              item: es:word:sede
+            - term: almacén
+              match: warehouse
+              item: es:word:almacén
+  - key: es-en:a2:meetings:opinion-phrases
+    type: grammar
+    title: 'En mi opinión, estoy de acuerdo: giving your opinion'
+    status: published
+    items:
+      - es:grammar:opinion-phrases
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I agree with you. (to a friend)”?
+          options:
+            - text: Soy de acuerdo contigo.
+            - text: Estoy de acuerdo contigo.
+            - text: Estoy de acuerdo con ti.
+            - text: Acuerdo contigo.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You are right. (to a friend)”?
+          options:
+            - text: Eres razón.
+            - text: Tienes razón.
+            - text: Estás correcto.
+            - text: Tienes la derecha.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you think of the plan? (to a friend)”?
+          options:
+            - text: ¿Qué te pareces el plan?
+            - text: ¿Cómo piensas el plan?
+            - text: ¿Qué parece te el plan?
+            - text: ¿Qué te parece el plan?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “In my opinion, it is a mistake.”?
+          options:
+            - text: A mi opinión, es un error.
+            - text: En mi opinión, es un error.
+            - text: En mío opinión, es un error.
+            - text: Mi opinión, es de un error.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Me parece una crítica muy positiva.” mean?
+          options:
+            - text: I look like a very positive person.
+            - text: The criticism does not look positive to me.
+            - text: It seems like very positive criticism to me.
+            - text: They criticized me in a positive way.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Entiendo lo que dices, pero no estoy de acuerdo.” mean?
+          options:
+            - text: I do not understand what you are saying, but I agree.
+            - text: I understand what you are saying, but I do not agree.
+            - text: You understand me, but you do not agree.
+            - text: I agree because I understand what you say.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los precios me parecen muy altos.” mean?
+          options:
+            - text: The prices look like mine.
+            - text: The prices seem very high to me.
+            - text: I like high prices.
+            - text: The prices were higher before.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ de acuerdo con la propuesta.” Which form is right?
+          options:
+            - text: Somos
+            - text: Estamos
+            - text: Tenemos
+            - text: Hacemos
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Los resultados me ___ negativos.” Which form is right?
+          options:
+            - text: parece
+            - text: parezco
+            - text: parecen
+            - text: pareces
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone says “¿Tú qué piensas?” What do they want?
+          options:
+            - text: your name
+            - text: your help
+            - text: your opinion
+            - text: your money
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In my opinion, the talk was too long. (use conferencia)
+          before: 'En mi '
+          after: ', la conferencia fue demasiado larga.'
+          accept:
+            - text: opinión
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I do not agree with my boss.
+          before: 'No estoy de '
+          after: ' con mi jefe.'
+          accept:
+            - text: acuerdo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'You are right: it is late. (to a friend)'
+          before: ''
+          after: ' razón: es tarde.'
+          accept:
+            - text: Tienes
+            - text: Tú tienes
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It seems like a good beginning to me.
+          before: 'Me '
+          after: ' un buen comienzo.'
+          accept:
+            - text: parece
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What do you think of the program? (to several people)
+          before: '¿Qué les '
+          after: ' la programación?'
+          accept:
+            - text: parece
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We think that it is possible. (use creer)
+          before: ''
+          after: ' que es posible.'
+          accept:
+            - text: Creemos
+            - text: Nosotros creemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I agree with everything.
+          answer:
+            text: Estoy de acuerdo con todo.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: de acuerdo
+                base: de acuerdo
+                reading: de acuerdo
+                item: es:word:de_acuerdo
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+          distractors:
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+            - surface: contigo
+              base: contigo
+              reading: contigo
+              item: es:word:contigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In my opinion, it is not a good moment.
+          answer:
+            text: En mi opinión, no es un buen momento.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: opinión
+                base: opinión
+                reading: opinión
+                item: es:word:opinión
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: buen
+                base: bueno
+                reading: buen
+                item: es:word:bueno
+              - surface: momento
+                base: momento
+                reading: momento
+                item: es:word:momento
+          distractors:
+            - surface: mí
+              base: mí
+              reading: mí
+              item: es:word:mí
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This idea seems very interesting to me.
+          answer:
+            text: Esta idea me parece muy interesante.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: idea
+                base: idea
+                reading: idea
+                item: es:word:idea
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: parece
+                base: parecer
+                reading: parece
+                item: es:word:parecer
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: interesante
+                base: interesante
+                reading: interesante
+                item: es:word:interesante
+          distractors:
+            - surface: parezco
+              base: parecer
+              reading: parezco
+              item: es:word:parecer
+            - surface: mí
+              base: mí
+              reading: mí
+              item: es:word:mí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You are both right. (to two friends, use los dos)
+          answer:
+            text: Los dos tienen razón.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: razón
+                base: razón
+                reading: razón
+                item: es:word:razón
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You are right, but it is not easy. (to a friend)
+          answer:
+            text: Tienes razón, pero no es fácil.
+            tiles:
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: razón
+                base: razón
+                reading: razón
+                item: es:word:razón
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: fácil
+                base: fácil
+                reading: fácil
+                item: es:word:fácil
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They do not agree with us. (men)
+          answer:
+            text: Ellos no están de acuerdo con nosotros.
+            tiles:
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: de acuerdo
+                base: de acuerdo
+                reading: de acuerdo
+                item: es:word:de_acuerdo
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: What do you think of my dress? (to a friend)
+          answer:
+            text: ¿Qué te parece mi vestido?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: parece
+                base: parecer
+                reading: parece
+                item: es:word:parecer
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: vestido
+                base: vestido
+                reading: vestido
+                item: es:word:vestido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:meetings:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:meetings:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We have to bring the meeting forward.”?
+          options:
+            - text: Tenemos que adelantar la reunión.
+            - text: Tenemos que coincidir la reunión.
+            - text: Tenemos que convencer la reunión.
+            - text: Tenemos que afirmar la reunión.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Consulté a un experto antes de comprarlo.” mean?
+          options:
+            - text: I consulted an expert before buying it.
+            - text: The expert bought it for me.
+            - text: I bought it from an expert.
+            - text: I consulted an expert after buying it.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A short text with the most important points is a…
+          options:
+            - text: comienzo
+            - text: hablante
+            - text: resumen
+            - text: complemento
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “positivo”?
+          options:
+            - text: previo
+            - text: afirmativo
+            - text: negativo
+            - text: crítico
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Hay que ___ el buen tiempo.” (make the most of it) Which one fits?
+          options:
+            - text: intervenir
+            - text: relacionar
+            - text: criticar
+            - text: aprovechar
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I agree with the objective.
+          before: 'Estoy de '
+          after: ' con el objetivo.'
+          accept:
+            - text: acuerdo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She is asking if there is a break. (use descanso)
+          before: 'Pregunta '
+          after: ' hay un descanso.'
+          accept:
+            - text: si
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You did not convince me. (to a friend)
+          before: 'No me '
+          after: .
+          accept:
+            - text: convenciste
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They talked for hours. (use conversar)
+          answer:
+            text: Conversaron durante horas.
+            tiles:
+              - surface: conversaron
+                base: conversar
+                reading: conversaron
+                item: es:word:conversar
+              - surface: durante
+                base: durante
+                reading: durante
+                item: es:word:durante
+              - surface: horas
+                base: hora
+                reading: horas
+                item: es:word:hora
+          distractors:
+            - surface: conversan
+              base: conversar
+              reading: conversan
+              item: es:word:conversar
+            - surface: desde
+              base: desde
+              reading: desde
+              item: es:word:desde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: departamento
+              match: department
+              item: es:word:departamento
+            - term: sector
+              match: sector
+              item: es:word:sector
+            - term: industria
+              match: industry
+              item: es:word:industria
+            - term: industrial
+              match: industrial
+              item: es:word:industrial
+            - term: multinacional
+              match: multinational
+              item: es:word:multinacional
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comerciante
+              match: trader
+              item: es:word:comerciante
+            - term: campaña
+              match: campaign
+              item: es:word:campaña
+            - term: publicidad
+              match: advertising
+              item: es:word:publicidad
+            - term: promoción
+              match: promotion
+              item: es:word:promoción
+            - term: administrar
+              match: to administer
+              item: es:word:administrar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: publicitario
+              match: advertising
+              item: es:word:publicitario
+            - term: encuesta
+              match: survey
+              item: es:word:encuesta
+            - term: estadística
+              match: statistics
+              item: es:word:estadística
+            - term: factor
+              match: factor
+              item: es:word:factor
+            - term: crisis
+              match: crisis
+              item: es:word:crisis
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: crecimiento
+              match: growth
+              item: es:word:crecimiento
+            - term: desarrollo
+              match: development
+              item: es:word:desarrollo
+            - term: desarrollar
+              match: to develop
+              item: es:word:desarrollar
+            - term: facilidad
+              match: ease
+              item: es:word:facilidad
+            - term: complicar
+              match: to complicate
+              item: es:word:complicar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: disponer
+              match: to have available
+              item: es:word:disponer
+            - term: disposición
+              match: arrangement
+              item: es:word:disposición
+            - term: selección
+              match: selection
+              item: es:word:selección
+            - term: especializar
+              match: to specialize
+              item: es:word:especializar
+            - term: equipar
+              match: to equip
+              item: es:word:equipar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: monitor
+              match: instructor
+              item: es:word:monitor
+            - term: diseñador
+              match: designer
+              item: es:word:diseñador
+            - term: diseñar
+              match: to design
+              item: es:word:diseñar
+            - term: agente
+              match: agent
+              item: es:word:agente
+            - term: manifestación
+              match: demonstration
+              item: es:word:manifestación
