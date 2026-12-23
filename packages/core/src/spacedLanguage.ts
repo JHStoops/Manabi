@@ -101,6 +101,8 @@ export interface SpacedLanguage {
   card(item: Item, context: Pick<GeneratorContext, 'sectionLevel'>): WordCard | undefined;
   /** Two words with the same key sound the same, so audio does not tell them apart. */
   soundKey(term: string): string;
+  /** A term as texts write it (Russian: without its stress mark). Absent: as it is. */
+  written?(term: string): string;
 }
 
 const itemClip = (item: Item) => ({ type: 'item' as const, id: item.id });
@@ -205,7 +207,7 @@ function blanks(sentence: { text: string }, tiles: readonly Tile[], pick: (tile:
 }
 
 /** The exercise generators and the clips of their answers, for a language's `card`. */
-export function wordExercises({ card, soundKey }: SpacedLanguage): {
+export function wordExercises({ card, soundKey, written = (term) => term }: SpacedLanguage): {
   generators: Record<string, ExerciseGenerator>;
   answerClip: NonNullable<LanguagePlugin['answerClip']>;
 } {
@@ -341,7 +343,7 @@ export function wordExercises({ card, soundKey }: SpacedLanguage): {
           itemId: item.id,
         };
         // A term with an article, or another form, is not what the word's clip says.
-        const said = same && c.term === c.base;
+        const said = same && written(c.term) === c.base;
         return [{ type: FILL_BLANK_TYPE, payload, ...(said && { answerClip: itemClip(item) }) }];
       })
       .slice(0, 1);
@@ -488,7 +490,7 @@ export function wordExercises({ card, soundKey }: SpacedLanguage): {
       case FILL_BLANK_TYPE: {
         const data = fillBlankPayloadSchema.safeParse(payload).data;
         const c = cardFor(data?.itemId);
-        return c && c.term === data?.accept[0]?.text ? itemClip(c.item) : undefined;
+        return c && written(c.term) === data?.accept[0]?.text ? itemClip(c.item) : undefined;
       }
       case DICTATION_TYPE: {
         const audio = dictationPayloadSchema.safeParse(payload).data?.audio;

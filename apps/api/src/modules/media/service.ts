@@ -36,6 +36,9 @@ import {
 } from './queries';
 import type { AudioOwnerRow } from './rows';
 
+/** NFR-23: the client falls back to the device voice on this code. */
+const noSpeech = () => new AppError('service_unavailable', 'Speech engine unavailable');
+
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
 /**
@@ -102,6 +105,7 @@ export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
     assets.find((a) => a.origin === 'uploaded' && a.text_hash === textHash) ??
     assets.find((a) => a.origin === 'generated' && a.voice === voice && a.text_hash === textHash);
   if (current) return clipFile(current.path, textHash);
+  if (voice === null) throw noSpeech();
 
   const path = `audio/${ownerType}/${ownerId}-${voice}.opus`;
   await generateOnce(
@@ -133,9 +137,8 @@ async function generateOnce(
   try {
     await pending;
   } catch (err) {
-    // NFR-23: the client falls back to the device voice on this code.
     log.warn({ err, path }, 'Audio generation failed');
-    throw new AppError('service_unavailable', 'Speech engine unavailable');
+    throw noSpeech();
   }
 }
 
@@ -155,6 +158,7 @@ export async function spokenClip(
   const { voice, providerLanguage: language, input, respell } = plugin.ttsVoice;
   const text = input === 'written' ? audio.text : audio.reading;
   const reading = respell ? respell(text) : text;
+  if (voice === null) throw noSpeech();
   const path = `audio/spoken/${voice}-${sha256(reading)}.opus`;
   try {
     return await readClip(req.mediaDir, path);

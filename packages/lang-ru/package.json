@@ -1,0 +1,17 @@
+{
+  "name": "@manabi/lang-ru",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Russian language plugin (#564).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest --passWithNoTests",
+    "test:coverage": "jest --coverage --passWithNoTests"
+  },
+  "dependencies": {
+    "@manabi/core": "*"
+  }
+}

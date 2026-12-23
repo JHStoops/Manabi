@@ -1,0 +1,461 @@
+import {
+  choicePayloadSchema,
+  conjugatePayloadSchema,
+  dictationPayloadSchema,
+  typedAnswerPayloadSchema,
+} from '@manabi/core';
+import type { AnalyzerToken, AnswerText, GeneratorContext, Item, PracticeMode } from '@manabi/core';
+import { GROUPS } from './alphabet';
+import { russian } from './index';
+import type { WordData } from './index';
+import { counted, readDate, readNumber, readPrice, readTime } from './numbers';
+import { READINGS } from './readings.fixture';
+import { stressed, withoutStress } from './stress';
+import { soundKey } from './words';
+
+// #564: the Russian plugin (FR-240, FR-241).
+
+let id = 0;
+const item = (type: string, data: Record<string, unknown>): Item => ({
+  id: ++id,
+  courseId: 1,
+  key: `ru:${type}:${String(data.written ?? data.pattern)}`,
+  type,
+  levelCode: 'A1',
+  data,
+  overrides: {},
+  source: null,
+  datasetVersion: null,
+  archivedAt: null,
+});
+type Sense = WordData['senses'][number];
+/** A word from its form with stress: го́род. */
+const word = (
+  form: string,
+  tag: Sense['partsOfSpeech'][number],
+  meaning: string,
+  more: Partial<WordData> & { all?: string } = {},
+) => {
+  const { all, ...rest } = more;
+  return item('word', {
+    written: withoutStress(form),
+    ...(withoutStress(form) !== form && { stressed: form }),
+    ...(all && { forms: all.split(' ').map((f) => (f === '-' ? '' : f)) }),
+    senses: [{ partsOfSpeech: [tag], meanings: [meaning] }],
+    ...rest,
+  });
+};
+
+const city = word('го́род', 'noun', 'city', {
+  gender: 'm',
+  all: 'го́род го́рода го́роду го́род го́родом го́роде города́ городо́в города́м города́ города́ми города́х',
+});
+const book = word('кни́га', 'noun', 'book', {
+  gender: 'f',
+  all: 'кни́га кни́ги кни́ге кни́гу кни́гой кни́ге кни́ги книг кни́гам кни́ги кни́гами кни́гах',
+});
+const glasses = word('очки́', 'noun', 'glasses', {
+  pluralOnly: true,
+  all: '- - - - - - очки́ очко́в очка́м очки́ очка́ми очка́х',
+});
+const receive = word('получа́ть', 'verb', 'to receive', {
+  aspect: 'imperfective',
+  partners: ['получи́ть'],
+  all: 'получа́ю получа́ешь получа́ет получа́ем получа́ете получа́ют получа́л получа́ла получа́ло получа́ли получа́й получа́йте',
+});
+const go = word('е́хать', 'verb', 'to go (by transport)', { aspect: 'imperfective' });
+const taught = [city, book, glasses, receive, go, word('дом', 'noun', 'house', { gender: 'm' })];
+const context: GeneratorContext = { sectionLevel: 'A1', taughtItems: taught, sentences: [] };
+
+test('no character study; stress marks as annotations; the alphabet as keys (FR-241)', () => {
+  expect(russian.features).toEqual({
+    characterStudy: false,
+    strokeDrawing: false,
+    readingAnnotations: true,
+    inputConversion: false,
+  });
+  expect(russian.inputKeys).toHaveLength(33);
+  expect(russian.convertInput('дом', 'target')).toBe('дом');
+});
+
+describe('stress', () => {
+  const marked = (surface: string, reading: string, mode: 'always' | 'unlearned' | 'never') => {
+    const marks = russian.annotate([{ surface: 'и', base: 'и', reading: 'и' }, { surface, base: surface, reading }], [], mode); // prettier-ignore
+    let text = `и${surface}`;
+    for (const { start, end, kind, value } of [...marks].reverse()) {
+      expect([end - start, kind]).toEqual([1, 'mark']);
+      text = text.slice(0, end) + value + text.slice(end);
+    }
+    return text.slice(1).normalize('NFC');
+  };
+  it('puts the marks of the reading on the text, and the dots of ё (FR-140)', () => {
+    expect(marked('Говорит', 'Говори́т', 'always')).toBe('Говори́т');
+    expect(marked('Все', 'Всё', 'unlearned')).toBe('Всё');
+    expect(marked('трехэтажный', 'трёхэта́жный', 'always')).toBe('трёхэта́жный');
+    expect(marked('Говорит', 'Говори́т', 'never')).toBe('Говорит');
+    expect(marked('город', 'что-то ино́е', 'always')).toBe('город');
+  });
+  it('keeps the capitals of the text', () => {
+    expect(stressed('МОСКВА', 'москва́')).toBe('МОСКВА́');
+    expect(stressed('Еще', 'ещё')).toBe('Ещё');
+    expect(stressed('дом', null)).toBe('дом');
+    expect(stressed('дом', 'до́мик')).toBe('дом');
+  });
+});
+
+describe('cards', () => {
+  const card = (i: Item) => {
+    const { term, reading, meaning, spoken } = russian.teachingCard(i, 'A1');
+    return [term, reading, meaning, spoken];
+  };
+  it('shows the stress, and what cannot be guessed from the word', () => {
+    expect(card(city)).toEqual(['го́род', 'plural: города́', 'city', 'город']);
+    expect(card(book)).toEqual(['кни́га', null, 'book', 'книга']);
+    expect(card(glasses)[1]).toBe('plural only');
+    expect(card(receive)[1]).toBe('imperfective; perfective: получи́ть; я получа́ю, ты получа́ешь');
+    expect(card(word('ночь', 'noun', 'night', { gender: 'f' }))[1]).toBe('feminine');
+    expect(card(word('па́па', 'noun', 'dad', { gender: 'm' }))[1]).toBe('masculine');
+    expect(card(word('метро́', 'noun', 'subway', { gender: 'n', indeclinable: true }))[1]).toBe(
+      'never changes',
+    );
+    const good = 'хоро́ший хоро́шая хоро́шее хоро́шие хоро́ш хороша́ хорошо́ хороши́ лу́чше';
+    expect(card(word('хоро́ший', 'adjective', 'good', { all: good }))[1]).toBe('comparative: лу́чше');
+    const rain = word('хвата́ть', 'verb', 'to be enough', { aspect: 'both', all: '- - хвата́ет' });
+    expect(card(rain)[1]).toBe('imperfective and perfective; он хвата́ет');
+  });
+  it.each([
+    ['окно́', 'n', 'о́кна', 'plural: о́кна'],
+    ['стол', 'm', 'столы́', 'plural: столы́'],
+    ['ме́сяц', 'm', 'ме́сяцы', null],
+    ['учи́лище', 'n', 'учи́лища', null],
+    ['зада́ние', 'n', 'зада́ния', null],
+    ['друг', 'm', 'друзья́', 'plural: друзья́'],
+  ] as const)('the plural of %s', (form, gender, plural, shown) => {
+    const all = `${form} - - - - - ${plural}`;
+    expect(card(word(form, 'noun', 'x', { gender, all }))[1]).toBe(shown);
+  });
+  it('shows a few meanings of each sense', () => {
+    const senses: Sense[] = [
+      { partsOfSpeech: ['noun'], meanings: ['a', 'b', 'c', 'd'] },
+      { partsOfSpeech: ['noun'], meanings: ['e', 'f', 'g'] },
+    ];
+    expect(card(item('word', { written: 'мир', senses }))[2]).toBe('a, b, c; e, f');
+  });
+  it('shows a grammar point by its pattern, and invalid data by its key', () => {
+    expect(card(item('grammar', { pattern: 'у меня есть', meaning: 'I have' }))).toEqual([
+      'у меня есть',
+      null,
+      'I have',
+      '',
+    ]);
+    expect(card(item('word', { written: 'дом' }))[0]).toBe('ru:word:дом');
+  });
+  it('gives words a clip with the stress, and grammar points none (FR-130)', () => {
+    expect(russian.itemReading(city)).toBe('го́род');
+    expect(russian.itemReading(item('grammar', { pattern: 'x' }))).toBeNull();
+    expect(russian.readingOf([{ surface: 'Я', base: 'я', reading: 'Я' }, { surface: 'иду', base: 'идти', reading: 'иду́' }])).toBe('Я иду́'); // prettier-ignore
+  });
+});
+
+describe('answers', () => {
+  const ru = (text: string): AnswerText => ({ text, tiles: [{ surface: text, base: text, reading: text }] }); // prettier-ignore
+  const en = (text: string): AnswerText => ({ text, tiles: [] });
+  const check = (given: string, ...accept: AnswerText[]) =>
+    russian.checkAnswer(given, accept, false).result;
+
+  it('ignores stress marks, case, punctuation, and е for ё', () => {
+    expect(check('Еще', ru('ещё'))).toBe('correct');
+    expect(check('говорит!', ru('говори́т'))).toBe('correct');
+    expect(check('как то', ru('ка́к-то'))).toBe('correct');
+  });
+  it('is wrong for another form, and for и in place of й', () => {
+    expect(check('книга', ru('кни́гу'))).toBe('wrong');
+    expect(check('мои', ru('мой'))).toBe('wrong');
+    expect(check('', ru('дом'))).toBe('wrong');
+  });
+  it('takes a meaning without its note, its “to” or an exact spelling', () => {
+    expect(check('to go', en('to go (by transport)'))).toBe('correct');
+    expect(check('go by transport', en('to go (by transport)'))).toBe('correct');
+    expect(check('the city', en('city'))).toBe('correct');
+    expect(check('recieve', en('to receive'))).toBe('near-miss');
+    expect(check('receve', en('to receive'))).toBe('near-miss');
+    expect(check('cat', en('car'))).toBe('wrong');
+  });
+  it('normalizes by the language the exercise accepts', () => {
+    const exercise = (accept: AnswerText[]) => ({
+      type: 'typed_answer',
+      payload: { prompt: 'x', answerLanguage: 'base', accept },
+    });
+    expect(russian.normalizeAnswer('The  City.', { exercise: exercise([en('city')]) })).toBe('city'); // prettier-ignore
+    expect(russian.normalizeAnswer('Ёлка', { exercise: exercise([ru('ёлка')]) })).toBe('елка');
+  });
+});
+
+describe('sentences', () => {
+  /** Reads a sentence as the lexicon does. */
+  const analyze = (text: string): AnalyzerToken[] =>
+    (text.match(/[\p{L}-]+|\d+|[^\s\p{L}\d]/gu) ?? []).map((surface) => {
+      const nothing = { surface, conjugationType: null, conjugationForm: null, reading: null };
+      if (/\d/.test(surface)) return { ...nothing, baseForm: null, pos: ['number'] };
+      if (!/\p{L}/u.test(surface)) return { ...nothing, baseForm: null, pos: ['punctuation'] };
+      const readings = READINGS[surface.toLowerCase()]?.split('|').map((r) => {
+        const [tags, baseForm, reading] = r.split('/');
+        return { pos: tags!.split(' '), baseForm: baseForm!, ...(reading && { reading }) };
+      });
+      if (!readings) return { ...nothing, baseForm: null, pos: [] };
+      const [first, ...others] = readings;
+      return { ...nothing, ...first!, ...(others.length > 0 && { others }) };
+    });
+  const read = (text: string) => russian.segment(analyze(text));
+
+  // The sentences without their marks (and with все for всё) have to get them back.
+  it.each([
+    'Мой за́мок ста́рый.',
+    'В двух дома́х.',
+    'Че́рез два часа́ мы е́дем домо́й.',
+    'Я уже́ до́ма.',
+    'Че́рез пять лет.',
+    'Две ста́рые кни́ги.',
+    'Он всё зна́ет.',
+    'Всё хорошо́!',
+    'Все э́то зна́ют.',
+    'Де́ти игра́ют в саду́.',
+    'Мне на́до бы́ло идти́.',
+    'Он говори́т надо мной.',
+    'Том зна́ет То́ма.',
+    'Э́то его́ кни́га.',
+    'Я зна́ю его́.',
+    'Не ходи́те в лес.',
+    'У меня́ бы́ли пробле́мы.',
+    'Челове́к стои́т на мосту́.',
+    'Ско́лько сто́ит э́тот дом?',
+    'Она́ мо́жет чита́ть.',
+    'Я хочу́ есть.',
+    'Здесь есть кни́ги.',
+    'Я не купи́ла хле́ба.',
+    'Вы лю́бите чай?',
+    'Мэ́ри рад я.',
+    'Мно́го книг на столе́.',
+    'В э́том году́ пришла́ весна́.',
+    'Э́то окно́ но́вое.',
+    'Кни́га бра́та лежа́ла там.',
+  ])('%s', (sentence) => {
+    const text = withoutStress(sentence).replace(/ё/g, 'е');
+    const [got, want] = [
+      read(text)
+        .map((t) => t.reading)
+        .join(' '),
+      sentence.replace(/[.?!]/g, ''),
+    ];
+    expect(got).toBe(want);
+  });
+
+  it.each([
+    ['Через два часа мы едем домой.', 'через два час мы ехать домой'],
+    ['Через пять лет.', 'через пять год'],
+    ['Не ходите в лес.', 'не ходить в лес'],
+    ['Человек стоит на мосту.', 'человек стоять на мост'],
+    ['Он говорит надо мной.', 'он говорить над я'],
+    ['Это его книга.', 'это его книга'],
+    ['Я хочу есть.', 'я хотеть есть'],
+    ['Здесь есть книги.', 'здесь быть книга'],
+    ['Том знает Тома.', 'Том знать Том'],
+  ])('finds the base words of %s', (text, bases) => {
+    expect(
+      read(text)
+        .map((t) => t.base)
+        .join(' '),
+    ).toBe(bases);
+  });
+
+  it('does not count names, unknown words with a capital, and digits (FR-235)', () => {
+    const tiles = read('Кен знает 12 книг, и Анна знает.');
+    expect(tiles.filter((t) => !t.counted).map((t) => t.surface)).toEqual(['Кен', '12', 'Анна']);
+  });
+
+  it('finds grammar points by the case that was chosen (FR-236)', () => {
+    const points = [
+      { key: 'from', detection: [[{ base: 'через' }, { pos: ['number', 'accusative'] }]] },
+      { key: 'in', detection: [[{ base: 'в' }, { pos: ['noun', 'locative'] }]] },
+    ];
+    expect(russian.detectGrammar(analyze('Дети играют в саду.'), points)).toEqual(['in']);
+    expect(russian.detectGrammar(analyze('Через два часа.'), points)).toEqual(['from']);
+    expect(russian.segment([])).toEqual([]);
+  });
+
+  it('takes short sentences in Cyrillic only (FR-235)', () => {
+    const { lengthOf, suits } = russian.exampleSentences!;
+    expect(lengthOf('Кто-то пришёл, да?')).toBe(4);
+    expect(suits('У меня карта VISA.', [])).toBe(false);
+    expect(suits('Дети играют.', [])).toBe(true);
+  });
+});
+
+describe('looking up', () => {
+  const tile = (surface: string, base: string) => ({ surface, base, reading: surface });
+  it('keys a word by itself and a phrase without its spaces (DR-02, FR-093)', () => {
+    expect(russian.wordKey({ written: 'потому что', reading: '' })).toBe('ru:word:потому_что');
+    expect(russian.lookupKeys([tile('Книгу', 'книга')])).toEqual([
+      'ru:word:книга',
+      'ru:word:книгу',
+    ]);
+    expect(russian.lookupKeys([tile('имел', 'иметь'), tile('место', 'место')])).toContain(
+      'ru:word:иметь_место',
+    );
+    expect(russian.lookupKeys([tile('12', '12')])).toEqual([]);
+  });
+  it('finds a word by any form, with or without marks (FR-075)', () => {
+    const { terms } = russian.libraryFields(receive);
+    for (const text of ['получает', 'Получа́ла', 'получить', 'to receive'])
+      expect(terms).toContain(russian.searchKey(text));
+    expect(russian.libraryFields(item('grammar', { pattern: 'ещё', meaning: 'still' })).terms).toEqual(['еще', 'still']); // prettier-ignore
+    expect(russian.libraryFields({ type: 'word', data: {} }).terms).toEqual([]);
+  });
+  it('matches a listed word by its other spellings (FR-235)', () => {
+    const zero = word('ноль', 'number', 'zero', { spellings: ['нуль'] });
+    expect(russian.wantedForms!({ written: 'ноль', reading: '' }, zero.data)).toEqual(['ноль', 'нуль']); // prettier-ignore
+  });
+  it('refuses another word as its stressed form, and a meaning accepted twice', () => {
+    const { data } = city;
+    const schema = russian.itemSchemas.word!;
+    expect(schema.safeParse(data).success).toBe(true);
+    expect(schema.safeParse({ ...data, stressed: 'го́рода' }).success).toBe(false);
+    expect(schema.safeParse({ ...data, alsoAccepted: { meaning: ['The city'] } }).success).toBe(false); // prettier-ignore
+  });
+});
+
+test('exercises show the stress and accept the other verb of a pair', () => {
+  const prompts = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    const [exercise] = russian.generators.typed_answer!(receive, context);
+    const { prompt, accept } = typedAnswerPayloadSchema.parse(exercise!.payload);
+    prompts.add(prompt);
+    if (accept[0]!.tiles.length > 0)
+      expect(accept.map((a) => a.text)).toEqual(['получа́ть', 'получи́ть']);
+  }
+  expect([...prompts].sort()).toEqual([
+    'What does получа́ть mean?',
+    'Which word means “to receive”?',
+  ]);
+});
+
+test('a blank for the word as texts write it has the clip of the word (FR-130)', () => {
+  const tiles = [
+    { surface: 'Это', base: 'это', reading: 'Э́то' },
+    { surface: 'книга', base: 'книга', reading: 'кни́га', itemId: book.id },
+  ];
+  const sentence = { id: 5, text: 'Это книга.', tokens: tiles, translation: 'It is a book.', grammar: [] }; // prettier-ignore
+  const [blank] = russian.generators.fill_blank!(book, { ...context, sentences: [sentence] });
+  expect(blank).toMatchObject({
+    payload: { accept: [{ text: 'книга' }], prompt: 'It is a book.' },
+    answerClip: { type: 'item', id: book.id },
+  });
+  expect(russian.answerClip!({ ...blank! }, context)).toEqual({ type: 'item', id: book.id });
+});
+
+test('words that sound the same', () => {
+  expect(soundKey('код')).toBe(soundKey('кот'));
+  expect(soundKey('учи́ться')).toBe(soundKey('учи́тся'));
+  expect(soundKey('компа́ния')).toBe(soundKey('кампа́ния'));
+  expect(soundKey('кот')).not.toBe(soundKey('кит'));
+  expect(soundKey('за́мок')).not.toBe(soundKey('замо́к'));
+});
+
+describe('numbers (FR-246)', () => {
+  it('says numbers', () => {
+    expect(
+      [0, 1, 12, 21, 40, 100, 219, 1000, 2002, 21_005, 115_000].map((n) => readNumber(n)),
+    ).toEqual([
+      'ноль',
+      'оди́н',
+      'двена́дцать',
+      'два́дцать оди́н',
+      'со́рок',
+      'сто',
+      'две́сти девятна́дцать',
+      'ты́сяча',
+      'две ты́сячи два',
+      'два́дцать одна́ ты́сяча пять',
+      'сто пятна́дцать ты́сяч', // prettier-ignore
+    ]);
+    expect([1, 2, 5, 11, 21, 24, 112].map((n) => counted(n, ['a', 'b', 'c'])).join('')).toBe('abccabc'); // prettier-ignore
+  });
+  it('says prices, times and dates', () => {
+    expect(readPrice(33)).toBe('три́дцать три рубля́');
+    expect(readTime(1, 0)[0]).toBe('час');
+    expect(readTime(3, 21)[0]).toBe('три часа́ два́дцать одна́ мину́та');
+    expect(readTime(12, 30)).toContain('полови́на пе́рвого');
+    expect(readTime(2, 30)).toContain('полтре́тьего');
+    expect(readTime(5, 45)).toContain('без че́тверти шесть');
+    expect(readDate(5, 9)).toBe('девя́тое ма́я');
+    expect(readDate(1, 31)).toBe('три́дцать пе́рвое января́');
+    expect(readDate(6, 30)).toBe('тридца́тое ию́ня');
+  });
+  it('makes a session of valid questions whose answers are accepted', () => {
+    const mode = russian.practiceModes!.find((m) => m.id === 'numbers-time')!;
+    for (let round = 0; round < 20; round++) {
+      const { exercises, cards } = mode.generate(10);
+      expect(exercises).toHaveLength(10);
+      expect(cards.length).toBeLessThanOrEqual(3);
+      for (const { type, payload } of exercises) {
+        const schema = type === 'dictation' ? dictationPayloadSchema : typedAnswerPayloadSchema;
+        const { accept } = schema.parse(payload);
+        for (const a of accept)
+          expect(russian.checkAnswer(a.text, accept, false).result).toBe('correct');
+      }
+    }
+  });
+});
+
+test('the alphabet mode covers all 33 letters with one right option each', () => {
+  expect(GROUPS.flatMap((g) => g.letters)).toHaveLength(33);
+  const mode = russian.practiceModes!.find((m) => m.id === 'alphabet')!;
+  for (let round = 0; round < 20; round++) {
+    const { exercises, cards } = mode.generate(10);
+    expect(cards).toHaveLength(4);
+    for (const { payload } of exercises) {
+      const { options } = choicePayloadSchema.parse(payload);
+      expect(new Set(options.map((o) => o.text)).size).toBe(4);
+    }
+  }
+});
+
+describe('forms practice (FR-249)', () => {
+  const modeOf = (name: string): PracticeMode => russian.practiceModes!.find((m) => m.id === name)!;
+  const session = (mode: PracticeMode, ids: string[], items: Item[], learned = true) => {
+    const { exercises, cards } = mode.generate(10, {
+      options: ids.map((option) => ({ id: option, learned })),
+      items: items.map((i) => ({ item: i, learned: true })),
+    });
+    return { cards, asked: exercises.map((e) => conjugatePayloadSchema.parse(e.payload)) };
+  };
+  it('asks the picked cases of words that have them, with the learner’s words in it', () => {
+    const { asked, cards } = session(modeOf('cases'), ['genitive'], [city, glasses, go], false);
+    expect(cards.map((c) => c.term)).toEqual(['Genitive singular']);
+    expect(asked.every((a) => a.prompt === 'Genitive singular')).toBe(true);
+    expect(asked.map((a) => a.word)).not.toContain('очки́');
+    const own = asked.find((a) => a.word === 'го́род');
+    if (own) {
+      expect(own).toMatchObject({ rule: '-д → -да', accept: [{ text: 'го́рода' }] });
+      expect(own.meaning).toBeUndefined();
+    }
+  });
+  it('gives perfective verbs a future and no present, and takes the pronoun too', () => {
+    const present = session(modeOf('conjugation'), ['present'], [receive]).asked;
+    expect(present.map((a) => a.word)).not.toContain('позвони́ть');
+    expect(present.every((a) => /^Present: /.test(a.prompt) && a.accept.length > 1)).toBe(true);
+    const future = session(modeOf('conjugation'), ['future'], [receive]).asked;
+    expect(future.map((a) => a.word)).not.toContain('получа́ть');
+  });
+  it('can ask every form there is, and shows no table for a learned one', () => {
+    for (const mode of [modeOf('cases'), modeOf('conjugation')]) {
+      for (const { id: option } of mode.options!) {
+        const { asked, cards } = session(mode, [option], []);
+        expect(asked).toHaveLength(10);
+        expect(cards).toEqual([]);
+        expect(asked.every((a) => a.meaning && a.accept[0]!.text)).toBe(true);
+      }
+      expect(mode.generate(5).cards).toHaveLength(mode.options!.length);
+    }
+  });
+});

@@ -80,7 +80,7 @@ again if its lessons link the new words.
   ones when the word has a general sense; the dictionary has them all, with their labels. Run it
   after the level lists; the summary is like JMdict's. The Russian dictionary (`data/wiktionary-ru/`,
   56,850 words) is made and read in the same way; its items also have the stress, aspect and
-  inflected forms. It gets its course with the Russian plugin (#564).
+  inflected forms.
 - KanjiVG (CC BY-SA 3.0, Ulrich Apel and contributors): `npm run manabi -- import kanjivg ja-en packages/importers/datasets/kanjivg/kanjivg-20260714.xml`,
   or the `import-kanjivg` worker job with `{ courseKey, file }`. Creates the course's kana items
   (`ja:kana:<char>`, the 71 hiragana and 71 katakana in `@manabi/lang-ja`) if missing, then stores

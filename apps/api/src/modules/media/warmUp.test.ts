@@ -5,7 +5,10 @@ import { warmUpTts } from './warmUp';
 
 // FR-139 (#454).
 describe('warmUpTts', () => {
-  const voices = languagePlugins.codes().map((code) => languagePlugins.get(code).ttsVoice.voice);
+  const voices = languagePlugins
+    .codes()
+    .map((code) => languagePlugins.get(code).ttsVoice.voice)
+    .filter((voice) => voice !== null);
   const log = { info: jest.fn(), warn: jest.fn() };
   const logger = log as unknown as FastifyBaseLogger;
   beforeEach(() => jest.resetAllMocks());

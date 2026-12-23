@@ -1,0 +1,397 @@
+import type { AnalyzerToken, SegmentedTile } from '@manabi/core';
+import { stressed } from './stress';
+
+// FR-238, #564: from the lexicon's tokens to tiles. The lexicon gives every reading of a word;
+// here the words around it choose between them, for the whole sentence at once: each reading has a
+// score of its own and one beside each reading of the word before (the Viterbi algorithm).
+// shortcut: hand-made rules, which read the common sentence shapes and miss some rare ones. A
+// wrong tile is fixed in the sentence editor (FR-238); use a trained tagger if there are too many.
+
+type Reading = NonNullable<AnalyzerToken['others']>[number];
+
+const words = (list: string) => new Set(list.split(' '));
+const each = (list: string, cases: string): [string, readonly string[]][] =>
+  list.split(' ').map((word) => [word, cases.split(' ')]);
+
+/** The cases each preposition takes. */
+const GOVERNS: ReadonlyMap<string, readonly string[]> = new Map([
+  ...each('без для до из от у около после кроме вместо вокруг среди против ради из-за из-под возле мимо насчёт напротив вдоль внутри помимо относительно ввиду вследствие изнутри накануне посреди путём свыше', 'genitive'), // prettier-ignore
+  ...each('к благодаря согласно вопреки навстречу', 'dative'),
+  ...each('про через сквозь спустя', 'accusative'),
+  ...each('над перед', 'instrumental'),
+  ...each('между', 'instrumental genitive'),
+  ...each('при', 'prepositional'),
+  ...each('в на о', 'prepositional accusative'),
+  ...each('по', 'dative prepositional accusative'),
+  ...each('с', 'instrumental genitive accusative'),
+  ...each('за под', 'instrumental accusative'),
+]);
+const CASES = words('nominative genitive dative accusative instrumental prepositional');
+const EXTRA_CASES: Readonly<Record<string, string>> = {
+  partitive: 'genitive',
+  locative: 'prepositional',
+  // The form after 2, 3 and 4 of a few nouns: два часа́.
+  paucal: 'genitive',
+};
+/** Words that a noun in the genitive follows. */
+const AMOUNTS = words(
+  'много мало немного немало сколько столько несколько больше меньше достаточно нет не́ было',
+);
+/** Said of everything: всё хорошо, всё ещё; but все люди. */
+const AFTER_IT_ALL = words(
+  'хорошо нормально ещё равно же так понятно ясно готово отлично правильно время просто верно возможно что лучше больше прекрасно плохо меньше',
+);
+
+const isWord = (token: AnalyzerToken | undefined): token is AnalyzerToken =>
+  token !== undefined && token.pos[0] !== 'punctuation';
+const readingsOf = (token: AnalyzerToken): Reading[] => {
+  const { pos, baseForm, reading, others = [] } = token;
+  return [{ pos, baseForm, ...(reading && { reading }) }, ...others];
+};
+const lower = (token: AnalyzerToken | undefined) =>
+  isWord(token) ? token.surface.toLowerCase() : '';
+
+const caseOf = ({ pos }: Reading): string | undefined => {
+  const tag = pos.find((t) => CASES.has(t) || t in EXTRA_CASES);
+  return tag && (EXTRA_CASES[tag] ?? tag);
+};
+const isNoun = ({ pos }: Reading) => pos[0] === 'noun';
+/** A word that takes the case, gender and number of its noun. */
+const isDescribing = (r: Reading) =>
+  (r.pos[0] === 'adjective' ||
+    r.pos[0] === 'determiner' ||
+    r.pos[1] === 'participle' ||
+    r.baseForm === 'который') &&
+  caseOf(r) !== undefined;
+const SMALL = words('preposition conjunction pronoun particle determiner number');
+/** First of all a small word: как is “how”, not a form of кака. Раз is as often a noun. */
+const isSmall = (token: AnalyzerToken) =>
+  SMALL.has(token.pos[0] ?? '') && !/^(?:раз|том)$/.test(lower(token));
+/** Whether a noun, with or without a word that describes it, may start here. */
+const nounAt = (token: AnalyzerToken | undefined, test: (r: Reading) => boolean = () => true) =>
+  isWord(token) &&
+  readingsOf(token).some((r) => (isDescribing(r) || (isNoun(r) && !isSmall(token))) && test(r));
+const isFinite = ({ pos }: Reading) =>
+  pos[0] === 'verb' && !['infinitive', 'gerund', 'participle'].includes(pos[1] ?? '');
+
+const FORMS = ['m', 'f', 'n', 'p'] as const;
+/** The gender an adjective beside it takes, or p: книга f, книги p. */
+const formOf = ({ pos }: Reading): string | undefined =>
+  isNoun({ pos } as Reading) && pos.includes('p')
+    ? 'p'
+    : pos.includes('mf')
+      ? undefined
+      : FORMS.find((f) => pos.includes(f));
+
+const agree = (a: Reading, b: Reading) => {
+  const [first, second] = [formOf(a), formOf(b)];
+  return caseOf(a) === caseOf(b) && (!first || !second || first === second);
+};
+
+const PERSONS: Readonly<Record<string, string>> = {
+  я: '1s',
+  ты: '2s',
+  он: '3s',
+  она: '3s',
+  оно: '3s',
+  мы: '1p',
+  вы: '2p',
+  они: '3p',
+};
+const PAST: Readonly<Record<string, string>> = { он: 'm', она: 'f', оно: 'n', мы: 'p', вы: 'p', они: 'p' }; // prettier-ignore
+
+/** Whether a verb form can have this subject: он идёт, книга лежала. */
+function fitsSubject(subject: Reading, { pos, baseForm }: Reading): boolean {
+  if (baseForm === 'быть' && pos[1] === 'present') return true;
+  const plural = subject.pos.includes('p');
+  const person = isNoun(subject)
+    ? plural
+      ? '3p'
+      : '3s'
+    : (PERSONS[subject.baseForm ?? ''] ?? (plural ? '3p' : '3s'));
+  if (pos[1] !== 'past') return pos[1] !== 'imperative' && pos.includes(person);
+  const form = isNoun(subject) ? formOf(subject) : PAST[subject.baseForm ?? ''];
+  return form === undefined || pos.includes(form);
+}
+
+/** What the words before decide about a word: the preposition and the amount it depends on. */
+interface Place {
+  small: boolean;
+  surface: string;
+  before: string;
+  after: AnalyzerToken | undefined;
+  /** The next two words. */
+  ahead: readonly AnalyzerToken[];
+  starts: boolean;
+  /** The cases of the preposition whose noun this is or describes. */
+  governed: readonly string[] | undefined;
+  /** After an amount: много книг, пять книг; `two` after 2, 3 and 4: две книги. */
+  amount: 'many' | 'two' | undefined;
+  /** A verb behind in the clause. */
+  hasVerb: boolean;
+  /** The clause has a не before its verb. */
+  negated: boolean;
+  /** The sentence is a question. */
+  asks: boolean;
+}
+
+/** Readings that hardly any sentence means, by the form with its stress. */
+const RARE: ReadonlySet<string> = new Set([
+  'а pronoun',
+  'мо́жет adverb',
+  'о́на adjective',
+  'по́мочь noun',
+  'рад noun',
+  'хлеба́ noun',
+]);
+
+/** Words that share a form with a common one: дел, лет, готов, чай. */
+const RARE_BASES = words('деть чаять гот лёт ежели вона го кой часа оный');
+
+const TWO = words('два две три четыре полтора полторы');
+
+/** How well a reading fits its place, before its neighbours' readings are known. */
+function fit(reading: Reading, place: Place): number {
+  const { small, surface, before, after, ahead, starts, governed, amount, hasVerb, negated, asks } =
+    place;
+  const [tag] = reading.pos;
+  const is = caseOf(reading);
+  let score = small && (tag === 'noun' || tag === 'verb') ? -10 : 0;
+  // The names of letters: а, в, о.
+  if (tag === 'noun' && surface.length === 1) score -= 10;
+  if (RARE.has(`${reading.reading ?? surface} ${tag}`) || RARE_BASES.has(reading.baseForm ?? ''))
+    score -= 8;
+  // Я уже́ до́ма: at home; houses have a word that says so.
+  if (reading.reading === 'дома́') score -= 3;
+  // Стои́т на мосту́, but сто́ит до́рого.
+  if (/^сто(?:ит|ят|ишь|им|ю)$/.test(surface)) {
+    const somewhere = /^(?:[вкуо]|во|на|под|за|перед|около|там|тут|здесь|рядом|где)$/;
+    const stands = somewhere.test(lower(after)) || somewhere.test(before);
+    score += (reading.baseForm === 'стоять') === stands ? 4 : 0;
+  }
+  // Надо идти; but надо мной.
+  if (surface === 'надо' && tag === 'preposition' && lower(after) !== 'мной') score -= 12;
+  if (governed) {
+    if (is) {
+      // Че́рез де́сять лет: the number decides, though the preposition takes the accusative.
+      const rank = amount && is === 'genitive' ? 0 : governed.indexOf(is);
+      score += rank < 0 ? -6 : 6 - rank / 2;
+      // На па́ру дней: a pair, not steam. В лесу́ has no other reading.
+      if (reading.pos.includes('locative')) score -= 1;
+    } else if (tag === 'verb' && isFinite(reading)) score -= 6;
+  } else {
+    // Only a preposition gives this case.
+    if (is === 'prepositional') score -= 6;
+    if (amount && is === 'genitive') {
+      const singular = isNoun(reading) && reading.pos.includes('s');
+      score += (amount === 'two') === singular || !isNoun(reading) ? 5 : 1;
+    }
+    if (is === 'nominative' && !hasVerb) score += 1;
+    if (is === 'accusative' && hasVerb) score += 2;
+    if (is === 'genitive' && hasVerb && negated) score += 2.5;
+  }
+  // Были проблемы: a clause needs its verb.
+  if (isFinite(reading) && !hasVerb) score += 2;
+  // Люби́мый, но́вый: the adjective, unless nothing else is written so.
+  if (reading.pos[1] === 'participle') score -= 2;
+  // Он зол, not “of ashes”. Обычно and the like stay adverbs.
+  if (reading.pos[1] === 'short' && reading.pos[2] !== 'n' && !hasVerb && !small) score += 2;
+  if (reading.pos[1] === 'paucal') score += amount === 'two' ? 2 : -6;
+  // Мой дом, not “wash!”; пять, not “back away!”.
+  if (reading.pos[1] === 'imperative') score += !starts ? -4 : asks ? -1 : 1;
+  // Есть is mostly “there is”; to eat after a verb: хочу есть.
+  if (surface === 'есть') {
+    const eat = reading.baseForm === 'есть';
+    const wants = /^(?:хо[чт]|буд|мо[гж]|люб|пора|нечего|дай|можно|нельзя|надо|нужно|начал|стал)/;
+    score += eat === wants.test(before) ? 3 : 0;
+  }
+  // Все пришли, все люди; but всё готово, всё время.
+  if (surface === 'все') {
+    const all = reading.reading === 'всё';
+    // Все э́то зна́ют: the verb tells, and it may come a word later.
+    const next = ahead.map((t) => readingsOf(t)[0]!).find(isFinite);
+    const one = next
+      ? !next.pos.some((t) => /^(?:p|[123]p)$/.test(t))
+      : /^(?:это|хорошо)$/.test(lower(after));
+    score += all === (one || AFTER_IT_ALL.has(lower(after))) ? 5 : -5;
+    if (tag === 'adjective' || tag === 'interjection') score -= 8;
+  }
+  // Лет is years after a number, not flight.
+  if (surface === 'лет' && reading.baseForm === 'год') score += 6;
+  // Его, её, их beside a noun is whose: его книга.
+  if (/^(?:его|её|ее|их)$/.test(surface) && reading.pos[1] === 'possessive') {
+    score += nounAt(after) && !isSmall(after!) ? 7 : -4;
+  }
+  if (/^(?:его|её|ее|их)$/.test(surface) && tag === 'pronoun' && !is) score -= 8;
+  // Это книга: “this is”; but это слово, это окно: this one.
+  if (/^(?:э́то|это|всё|то)$/.test(reading.reading ?? surface)) {
+    if (tag === 'determiner') {
+      const neuter =
+        nounAt(after, (r) => formOf(r) === 'n') && (surface === 'это' || !isSmall(after!));
+      score += neuter ? (starts && surface === 'это' ? 0.5 : 4) : -6;
+    }
+  }
+  return score;
+}
+
+/** How well two readings follow each other. */
+function join(a: Reading, b: Reading, { amount }: Place): number {
+  let score = 0;
+  if (isDescribing(a) || (a.pos[0] === 'number' && caseOf(a))) {
+    const nominal = isNoun(b) || isDescribing(b);
+    // Две старые девы: after 2, 3 and 4 the adjective is plural and the noun is not.
+    const few = amount === 'two' && a.pos.includes('p') && isNoun(b) && caseOf(b) === 'genitive';
+    if (nominal && (few || agree(a, b))) score += 4;
+    else if (nominal && isDescribing(a)) score -= 2;
+    // Новой живёт: an adjective has its noun.
+    else if (isDescribing(a) && isFinite(b)) score -= 0.5;
+  }
+  // Книга брата.
+  if (isNoun(a) && isNoun(b) && caseOf(b) === 'genitive') score += 1.5;
+  const subject = caseOf(a) === 'nominative' && !isDescribing(a) && a.pos[0] !== 'number';
+  if (subject && isFinite(b)) score += fitsSubject(a, b) ? 4 : -3;
+  // Пришла весна: the verb first.
+  if (isFinite(a) && caseOf(b) === 'nominative' && isNoun(b)) score += fitsSubject(b, a) ? 0.5 : -2;
+  // Хочу читать, люблю петь.
+  if (isFinite(a) && b.pos[1] === 'infinitive') score += 2;
+  return score;
+}
+
+const startsSentence = (before: AnalyzerToken | undefined) =>
+  !before || /^[.!?…:"«“—–-]/.test(before.surface);
+/** Words that may stand between a preposition or an amount and its noun. */
+const isInside = (token: AnalyzerToken) =>
+  readingsOf(token).some((r) => isDescribing(r) || r.pos[0] === 'number' || r.pos[0] === 'adverb');
+
+/** What stands before each word and decides its case. */
+function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
+  let governed: readonly string[] | undefined;
+  let amount: Place['amount'];
+  for (let k = i - 1; k >= 0 && isWord(tokens[k]); k--) {
+    const token = tokens[k]!;
+    const { pos, baseForm } = token;
+    if (pos[0] === 'preposition') {
+      governed = GOVERNS.get(baseForm ?? '');
+      break;
+    }
+    const number = pos[0] === 'number' && !/^оди?н/.test(baseForm ?? '');
+    if (!amount && (number || AMOUNTS.has(lower(token)))) {
+      const digits = /^\d+$/.test(token.surface) ? token.surface : '';
+      const few = digits ? /(?:^|[^1])[234]$/.test(digits) : TWO.has(lower(token));
+      if (!/(?:^|[^1])1$/.test(digits)) amount = few ? 'two' : 'many';
+    }
+    if (!isInside(token)) break;
+  }
+  let hasVerb = false;
+  let negated = false;
+  for (let k = i - 1; k >= 0 && isWord(tokens[k]); k--) {
+    if (tokens[k]!.pos[0] === 'verb') hasVerb = true;
+    if (lower(tokens[k]) === 'не') negated = true;
+  }
+  return {
+    small: isSmall(tokens[i]!),
+    surface: lower(tokens[i]),
+    before: lower(tokens[i - 1]),
+    after: tokens[i + 1],
+    ahead: tokens.slice(i + 1, i + 3).filter(isWord),
+    // Не ходи́те: an order too.
+    starts: !isWord(tokens[lower(tokens[i - 1]) === 'не' ? i - 2 : i - 1]),
+    // Два стола, but о двух столах: the preposition decides.
+    governed,
+    amount: governed && !['accusative'].some((c) => governed.includes(c)) ? undefined : amount,
+    hasVerb,
+    negated,
+    asks: tokens.some((t) => t.surface.includes('?')),
+  };
+}
+
+/** Tom, whom the example sentences are full of (and Mary); the lexicon knows том as a volume. */
+const TOM: Readonly<Record<string, string>> = {
+  Том: 'nominative',
+  Тома: 'genitive',
+  Тому: 'dative',
+  Томом: 'instrumental',
+  Томе: 'prepositional',
+};
+const asName = (token: AnalyzerToken, before: AnalyzerToken | undefined): AnalyzerToken => {
+  const { surface } = token;
+  if (surface === 'Мэри') return { ...token, reading: 'мэ\u0301ри' };
+  const is = TOM[surface];
+  // Тому назад, Тома открывает: at the start of a sentence only the plain form is surely him.
+  if (!is || (surface === 'Тому' && !isWord(before))) return token;
+  const as = (c: string) => ({
+    baseForm: 'Том',
+    pos: ['noun', c, 's', 'm', 'animate', 'proper'],
+    ...(surface !== 'Том' && { reading: surface.replace('о', 'о\u0301').toLowerCase() }),
+  });
+  return { ...token, ...as(is), others: is === 'genitive' ? [as('accusative')] : undefined };
+};
+
+/** The tokens with the reading that fits each one's place first, and the rest in `others`. */
+export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
+  const tokens = read.map((token, i) => asName(token, read[i - 1]));
+  // For each reading of each word: the best total up to it, and the reading before that gave it.
+  const best: { score: number; from: number }[][] = [];
+  const all = tokens.map(readingsOf);
+  tokens.forEach((token, i) => {
+    const place = isWord(token) ? placeOf(tokens, i) : undefined;
+    const linked = isWord(tokens[i - 1]) ? place : undefined;
+    best.push(
+      all[i]!.map((reading, order) => {
+        // The lexicon's order, most likely first, decides between close ones.
+        const own = place ? fit(reading, place) - Math.min(order, 8) * 0.4 : 0;
+        const before = best[i - 1];
+        if (!before) return { score: own, from: -1 };
+        const totals = before.map(
+          (b, k) => b.score + (linked ? join(all[i - 1]![k]!, reading, linked) : 0),
+        );
+        const from = totals.indexOf(Math.max(...totals));
+        return { score: own + totals[from]!, from };
+      }),
+    );
+  });
+  const chosen: AnalyzerToken[] = [];
+  const last = best.at(-1);
+  let at = last ? last.reduce((top, b, k) => (b.score > last[top]!.score ? k : top), 0) : -1;
+  for (let i = tokens.length - 1; i >= 0; i--) {
+    const { pos, baseForm, reading = null } = all[i]![at]!;
+    const others = all[i]!.filter((_, k) => k !== at);
+    chosen.unshift({
+      ...tokens[i]!,
+      pos,
+      baseForm,
+      reading,
+      ...(others.length > 0 && { others }),
+    });
+    at = best[i]![at]!.from;
+  }
+  return chosen;
+}
+
+/** Words the lexicon and a learner sort differently, by surface or base form and part of speech. */
+const LEARNED_AS: Readonly<Record<string, string>> = {};
+
+/**
+ * FR-238: one tile per word, its reading with the stress. FR-235: names (a capital inside the
+ * sentence, or a word the lexicon lacks with a capital at its start) and numbers in digits do not
+ * count toward the level.
+ */
+export function segment(tokens: readonly AnalyzerToken[]): SegmentedTile[] {
+  return disambiguate(tokens).flatMap((token, i, all) => {
+    if (!isWord(token)) return [];
+    const { surface, baseForm, pos } = token;
+    const capital = /^\p{Lu}/u.test(surface);
+    const proper = baseForm === null || pos.includes('proper');
+    const name = capital && (proper || !startsSentence(all[i - 1]));
+    const digits = pos[0] === 'number' && /^\d/.test(surface);
+    const base = LEARNED_AS[`${baseForm} ${pos[0]}`] ?? baseForm ?? surface;
+    return [
+      {
+        surface,
+        base,
+        reading: stressed(surface, token.reading),
+        counted: !name && !digits,
+      },
+    ];
+  });
+}

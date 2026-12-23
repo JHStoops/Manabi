@@ -4,6 +4,7 @@ import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
 import type { DefineResult, Item, LearnerSettings, Tile, User } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
+import { russian } from '@manabi/lang-ru';
 import { ApiContext, SessionProvider } from '../../state/session';
 import { ThemeProvider } from '@emotion/react';
 import { sakuraLight } from '../../theme';
@@ -28,21 +29,21 @@ const learned = [
   } as unknown as Item,
 ];
 
-async function mount(settings: Partial<LearnerSettings>, plugin = japanese) {
+async function mount(settings: Partial<LearnerSettings>, plugin = japanese, shown = tiles) {
   const user = { id: 1, settings: learnerSettingsSchema.parse(settings) } as User;
   const api = { GET: () => Promise.resolve(user) } as unknown as ApiClient;
   const { container } = render(
     <ApiContext.Provider value={api}>
       <ThemeProvider theme={sakuraLight}>
         <SessionProvider>
-          <AnnotatedText plugin={plugin} tiles={tiles} learnedItems={learned} />
+          <AnnotatedText plugin={plugin} tiles={shown} learnedItems={learned} />
         </SessionProvider>
       </ThemeProvider>
     </ApiContext.Provider>,
   );
   // Let GET /me resolve so the learner's settings apply.
   await act(() => Promise.resolve());
-  return container.querySelector('[lang="ja"]')!;
+  return container.querySelector(`[lang="${plugin.code}"]`)!;
 }
 
 const rubies = (el: Element) => [...el.querySelectorAll('ruby')].map((r) => r.innerHTML);
@@ -71,6 +72,18 @@ describe('AnnotatedText', () => {
       { ...japanese, features: { ...japanese.features, readingAnnotations: false } },
     );
     expect(el.querySelector('ruby')).toBeNull();
+  });
+
+  it('draws a mark on its letter, as text and not above it (#564)', async () => {
+    const el = await mount({}, russian, [
+      { surface: 'Все', base: 'всё', reading: 'Всё' },
+      { surface: 'города', base: 'город', reading: 'города́' },
+    ]);
+    expect(el.querySelector('ruby')).toBeNull();
+    expect([...el.querySelectorAll('[role="button"]')].map((w) => w.textContent)).toEqual([
+      'Всё',
+      'города́',
+    ]);
   });
 
   it('applies the large text size', async () => {

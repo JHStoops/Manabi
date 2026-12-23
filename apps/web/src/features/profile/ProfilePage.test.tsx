@@ -5,6 +5,7 @@ import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
 import type { LanguagePlugin, User } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
+import { russian } from '@manabi/lang-ru';
 import '../../i18n';
 import { ActivePluginContext } from '../../state/plugins';
 import { ApiContext, SessionProvider } from '../../state/session';
@@ -112,6 +113,14 @@ describe('ProfilePage', () => {
     expect(screen.queryByLabelText('Furigana')).toBeNull();
     expect(screen.queryByLabelText('Japanese text size')).toBeNull();
     screen.getByLabelText('Theme');
+  });
+
+  it('takes the name of the marks from the plugin, and offers them always or never (#564)', async () => {
+    mount(jest.fn(), russian);
+    const marks = await screen.findByLabelText<HTMLSelectElement>('Stress marks');
+    expect(marks.value).toBe('always');
+    expect([...marks.options].map((o) => o.textContent)).toEqual(['Always', 'Never']);
+    screen.getByLabelText('Russian text size');
   });
 
   it('sends only the changed fields through PATCH /me', async () => {
