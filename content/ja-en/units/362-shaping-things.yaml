@@ -1,0 +1,778 @@
+# N1 unit 110 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:shaping-things
+section: ja-en:n1-6
+title: Hold on tight
+status: published
+lessons:
+  - key: ja-en:n1:shaping-things:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:きちっと:きちっと
+      - ja:word:きっかり:きっかり
+      - ja:word:きっちり:きっちり
+      - ja:word:がっしり:がっしり
+      - ja:word:がっちり:がっちり
+      - ja:word:すんなり:すんなり
+      - ja:word:ずらっと:ずらっと
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気質
+              match: character (of a trade)
+              item: ja:word:気質:かたぎ
+            - term: 個性
+              match: individuality
+              item: ja:word:個性:こせい
+            - term: 自我
+              match: self, ego
+              item: ja:word:自我:じが
+            - term: 自己
+              match: oneself
+              item: ja:word:自己:じこ
+            - term: 自尊心
+              match: self-respect
+              item: ja:word:自尊心:じそんしん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 持ち
+              match: having, wear
+              item: ja:word:持ち:もち
+            - term: 下心
+              match: hidden motive
+              item: ja:word:下心:したごころ
+            - term: 野心
+              match: ambition
+              item: ja:word:野心:やしん
+            - term: 念
+              match: sense, desire
+              item: ja:word:念:ねん
+            - term: 心掛け
+              match: attitude, care
+              item: ja:word:心掛け:こころがけ
+  - key: ja-en:n1:shaping-things:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ずるずる:ずるずる
+      - ja:word:混同:こんどう
+      - ja:word:混む:こむ
+      - ja:word:かさばる:かさばる
+      - ja:word:かさむ:かさむ
+      - ja:word:もろに:もろに
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 自信
+              match: self-confidence
+              item: ja:word:自信:じしん
+            - term: 自覚
+              match: self-awareness
+              item: ja:word:自覚:じかく
+            - term: 先天的
+              match: inborn
+              item: ja:word:先天的:せんてんてき
+            - term: 固有
+              match: characteristic, native
+              item: ja:word:固有:こゆう
+            - term: 特技
+              match: special skill
+              item: ja:word:特技:とくぎ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 心掛ける
+              match: to keep in mind
+              item: ja:word:心掛ける:こころがける
+            - term: 依然
+              match: still, as before
+              item: ja:word:依然:いぜん
+            - term: 終始
+              match: from beginning to end
+              item: ja:word:終始:しゅうし
+            - term: 平常
+              match: ordinary, usual
+              item: ja:word:平常:へいじょう
+            - term: 正常
+              match: normal
+              item: ja:word:正常:せいじょう
+  - key: ja-en:n1:shaping-things:kanji-1
+    type: kanji
+    title: Kanji 漏 隊 浦 覇 随
+    status: published
+    items:
+      - ja:kanji:漏
+      - ja:kanji:隊
+      - ja:kanji:浦
+      - ja:kanji:覇
+      - ja:kanji:随
+  - key: ja-en:n1:shaping-things:yoshinba
+    type: grammar
+    title: 'Let us suppose so, and still: よしんば'
+    status: published
+    items:
+      - ja:grammar:yoshinba
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even supposing I fail, I will not regret it.”?
+          options:
+            - text: よしんば失敗しても、後悔しない。
+            - text: よしんば失敗すれば、後悔しない。
+            - text: よしんば失敗したから、後悔しない。
+            - text: よしんば失敗して、後悔しない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even supposing that is true, I cannot forgive it.”?
+          options:
+            - text: よしんばそれが本当なので、許せない。
+            - text: よしんばそれが本当なら、許せない。
+            - text: よしんばそれが本当だとしても、許せない。
+            - text: よしんばそれが本当で、許せない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: よしんば雨が降っても、行く。
+            - text: よしんば雨が降ったので、行く。
+            - text: よしんば雨が降って、行った。
+            - text: よしんば雨が降りながら、行く。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「よしんば勝てなくても、最後まで戦う。」mean?
+          options:
+            - text: We fight because we can win.
+            - text: If we cannot win, we will not fight.
+            - text: Even supposing we cannot win, we will fight to the end.
+            - text: We could not win, so we stopped.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「よしんば彼が来ても、会わない。」mean?
+          options:
+            - text: Even supposing they come, I will not meet them.
+            - text: If they come, I will meet them.
+            - text: They came, but I was out.
+            - text: They will not come to meet me.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「よしんばお金があったとしても、買わない。」suggest?
+          options:
+            - text: The speaker has a lot of money.
+            - text: The speaker has already bought it.
+            - text: The speaker wants to buy it now.
+            - text: The speaker does not have the money.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday word?
+          options:
+            - text: たとえ
+            - text: もちろん
+            - text: たぶん
+            - text: やっと
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What follows later in the sentence?
+          options:
+            - text: から or ので
+            - text: ても or としても
+            - text: ながら or つつ
+            - text: まで or までに
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: old and literary
+            - text: childish
+            - text: rude
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does the speaker see the case?
+          options:
+            - text: as unlikely or unwelcome
+            - text: as certain
+            - text: as a happy event
+            - text: as already over
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even supposing they apologize, I will not forgive them. (use 謝る)
+          before: よしんば彼が
+          after: も、許さない。
+          accept:
+            - text: 謝って
+            - text: あやまって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even supposing it is a dream, I am happy. (use 夢)
+          before: よしんば
+          after: であっても、幸せだ。
+          accept:
+            - text: 夢
+            - text: ゆめ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even supposing it is expensive, I want it.
+          before: ''
+          after: 高くても、欲しい。
+          accept:
+            - text: よしんば
+            - text: たとえ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even supposing nobody helps, I will do it. (use 手伝う)
+          before: よしんば誰も
+          after: ても、私はやる。
+          accept:
+            - text: 手伝わなく
+            - text: てつだわなく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even supposing that is a lie, I will believe it. (use 嘘)
+          before: よしんばそれが
+          after: だとしても、信じる。
+          accept:
+            - text: 嘘
+            - text: うそ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even supposing I die, I will tell nobody. (use 死ぬ)
+          before: よしんば
+          after: も、誰にも話さない。
+          accept:
+            - text: 死んで
+            - text: しんで
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even supposing it is possible, it will take ten years.
+          before: よしんば可能だ
+          after: 、十年はかかる。
+          accept:
+            - text: としても
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even supposing we lose, it will be a good experience. (use 負ける)
+          before: よしんば
+          after: も、いい経験になる。
+          accept:
+            - text: 負けて
+            - text: まけて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even supposing it snows, the train will run.
+          answer:
+            text: よしんば雪が降っても電車は走る。
+            tiles:
+              - surface: よしんば
+                base: よしんば
+                reading: よしんば
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降って
+                base: 降る
+                reading: ふって
+                item: ja:word:降る:ふる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even supposing they are wrong, I will help them.
+          answer:
+            text: よしんば彼が間違っていても助ける。
+            tiles:
+              - surface: よしんば
+                base: よしんば
+                reading: よしんば
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 間違っていて
+                base: 間違う
+                reading: まちがっていて
+                item: ja:word:間違う:まちがう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 助ける
+                base: 助ける
+                reading: たすける
+                item: ja:word:助ける:たすける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even supposing I am alone, I will go.
+          answer:
+            text: よしんば一人でも行く。
+            tiles:
+              - surface: よしんば
+                base: よしんば
+                reading: よしんば
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: でも
+                base: でも
+                reading: でも
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even supposing they refuse, I will ask.
+          answer:
+            text: よしんば断られても頼む。
+            tiles:
+              - surface: よしんば
+                base: よしんば
+                reading: よしんば
+              - surface: 断られて
+                base: 断る
+                reading: ことわられて
+                item: ja:word:断る:ことわる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 頼む
+                base: 頼む
+                reading: たのむ
+                item: ja:word:頼む:たのむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even supposing it is late, I will wait.
+          answer:
+            text: よしんば遅くなっても待つ。
+            tiles:
+              - surface: よしんば
+                base: よしんば
+                reading: よしんば
+              - surface: 遅く
+                base: 遅い
+                reading: おそく
+                item: ja:word:遅い:おそい
+              - surface: なって
+                base: なる
+                reading: なって
+                item: ja:word:なる:なる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 待つ
+                base: 待つ
+                reading: まつ
+                item: ja:word:待つ:まつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:shaping-things:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:こもる:こもる
+      - ja:word:込める:こめる
+      - ja:word:おおい:おおい
+      - ja:word:留める:とどめる
+      - ja:word:滞る:とどこおる
+      - ja:word:停滞:ていたい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 独自
+              match: original, one's own
+              item: ja:word:独自:どくじ
+            - term: 気まぐれ
+              match: whim
+              item: ja:word:気まぐれ:きまぐれ
+            - term: 非
+              match: fault, wrong
+              item: ja:word:非:ひ
+            - term: 世
+              match: world, age
+              item: ja:word:世:よ
+            - term: 良心
+              match: conscience
+              item: ja:word:良心:りょうしん
+  - key: ja-en:n1:shaping-things:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:整える:ととのえる
+      - ja:word:収まる:おさまる
+      - ja:word:治まる:おさまる
+      - ja:word:漏れる:もれる
+      - ja:word:漏る:もる
+      - ja:word:漏らす:もらす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 良識
+              match: good sense
+              item: ja:word:良識:りょうしき
+            - term: 善し悪し
+              match: right or wrong
+              item: ja:word:善し悪し:よしあし
+            - term: 正義
+              match: justice
+              item: ja:word:正義:せいぎ
+            - term: 悪
+              match: evil
+              item: ja:word:悪:あく
+            - term: 嗜好
+              match: taste, liking
+              item: ja:word:嗜好:しこう
+  - key: ja-en:n1:shaping-things:kanji-2
+    type: kanji
+    title: Kanji 琴 朱 逓 芹 玖
+    status: published
+    items:
+      - ja:kanji:琴
+      - ja:kanji:朱
+      - ja:kanji:逓
+      - ja:kanji:芹
+      - ja:kanji:玖
+  - key: ja-en:n1:shaping-things:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:shaping-things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き起こす
+              match: to cause
+              item: ja:word:引き起こす:ひきおこす
+            - term: もたらす
+              match: to bring about
+              item: ja:word:もたらす:もたらす
+            - term: 導く
+              match: to guide
+              item: ja:word:導く:みちびく
+            - term: 養う
+              match: to support, to raise
+              item: ja:word:養う:やしなう
+            - term: 築く
+              match: to build up
+              item: ja:word:築く:きずく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「荷物がかさばる」mean?
+          options:
+            - text: The luggage is light.
+            - text: The luggage is bulky.
+            - text: The luggage is lost.
+            - text: The luggage is wet.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「部屋にこもる」mean?
+          options:
+            - text: to shut oneself in a room
+            - text: to clean a room
+            - text: to leave a room
+            - text: to rent a room
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 鍛える
+              match: to train
+              item: ja:word:鍛える:きたえる
+            - term: 添える
+              match: to attach, to add
+              item: ja:word:添える:そえる
+            - term: 据える
+              match: to place, to install
+              item: ja:word:据える:すえる
+            - term: はまる
+              match: to fit into, to be hooked on
+              item: ja:word:はまる:はまる
+            - term: 弾む
+              match: to bounce
+              item: ja:word:弾む:はずむ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「秘密を漏らす」mean?
+          options:
+            - text: to keep a secret
+            - text: to let out a secret
+            - text: to have a secret
+            - text: to look for a secret
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even supposing I fail, I will not regret it.
+          before: ''
+          after: 失敗しても、後悔しない。
+          accept:
+            - text: よしんば
+            - text: たとえ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 長々
+              match: at great length
+              item: ja:word:長々:ながなが
+            - term: そらす
+              match: to turn away
+              item: ja:word:そらす:そらす
+            - term: 反り
+              match: curve, warp
+              item: ja:word:反り:そり
+            - term: ずれ
+              match: gap, lag
+              item: ja:word:ずれ:ずれ
+            - term: 屈折
+              match: bending, refraction
+              item: ja:word:屈折:くっせつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The train is crowded in the morning. (use 混む)
+          before: 朝は電車が
+          after: いる。
+          accept:
+            - text: 混んで
+            - text: こんで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Water is leaking from the pipe. (use 漏れる)
+          before: 管から水が
+          after: いる。
+          accept:
+            - text: 漏れて
+            - text: もれて
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たるみ
+              match: slack
+              item: ja:word:たるみ:たるみ
+            - term: たるむ
+              match: to slacken
+              item: ja:word:たるむ:たるむ
+            - term: がる
+              match: to show signs of, to feel
+              item: ja:word:がる:がる
+            - term: 結びつく
+              match: to be connected
+              item: ja:word:結びつく:むすびつく
+            - term: 結びつける
+              match: to connect, to tie
+              item: ja:word:結びつける:むすびつける
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The meeting began at exactly ten. (use きっかり)
+          before: 会議は十時
+          after: に始まった。
+          accept:
+            - text: きっかり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not mix up the two.
+          answer:
+            text: 二つを混同するな。
+            tiles:
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 混同する
+                base: 混同する
+                reading: こんどうする
+                item: ja:word:混同:こんどう
+              - surface: な
+                base: な
+                reading: な
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 結び
+              match: knot, ending
+              item: ja:word:結び:むすび
+            - term: 結び付き
+              match: connection, tie
+              item: ja:word:結び付き:むすびつき
+            - term: たやすい
+              match: easy, simple
+              item: ja:word:たやすい:たやすい
+            - term: 易い
+              match: easy
+              item: ja:word:易い:やすい
+            - term: 手軽
+              match: handy, light
+              item: ja:word:手軽:てがる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They put their feelings into the letter.
+          answer:
+            text: 手紙に気持ちを込めた。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 気持ち
+                base: 気持ち
+                reading: きもち
+                item: ja:word:気持ち:きもち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 込めた
+                base: 込める
+                reading: こめた
+                item: ja:word:込める:こめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “in a long row”, as of shops?
+          answerLanguage: target
+          accept:
+            - text: ずらっと
+            - text: ずらりと

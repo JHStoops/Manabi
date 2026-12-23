@@ -21,7 +21,7 @@ A course is a path of sections, units and lessons built from reusable learning i
 | Level | What it is | Japanese example |
 | --- | --- | --- |
 | Course | One target language taught from one base language | Japanese for English speakers |
-| Section | A stage of the course with its own color band on the path | Kana, N5 parts 1 to 3, N4 parts 1 to 3, N3 parts 1 to 5: a level can span several sections (N2 and N1 follow as more sections) |
+| Section | A stage of the course with its own color band on the path | Kana, N5 parts 1 to 3, N4 parts 1 to 3, N3 parts 1 to 5, N2 parts 1 to 5, N1 parts 1 to 6: a level can span several sections |
 | Unit | A themed group of 4 to 8 lessons ending in a unit review | "Food and ordering" |
 | Lesson | One sitting of 10 to 15 exercises, 3 to 7 minutes | "Counting dishes" |
 | Item | The thing being learned; shared across lessons, reviews and reference pages | A kana, a kanji, a word, a grammar point |
@@ -426,7 +426,7 @@ A new language is a content pack plus a small language plugin; the learner exper
 
 | Part | What it provides | Japanese | A language like Spanish |
 | --- | --- | --- | --- |
-| Content pack | Course tree, items, sentences, grammar points | Kana, N5 to N3 | Its own units and items |
+| Content pack | Course tree, items, sentences, grammar points | Kana, N5 to N1 | Its own units and items |
 | Scripts | Which writing systems exist and how to show readings | Hiragana, katakana, kanji, furigana | Latin only, no readings |
 | Character study | Whether character pages, stroke animation and drawing are on | On | Off |
 | Input help | How typed answers are assisted | Romaji-to-kana | Accent-key helper |
@@ -434,6 +434,6 @@ A new language is a content pack plus a small language plugin; the learner exper
 | Word breaking | How a sentence splits into tappable words and tiles | Tiles stored with each sentence and authored exercise answer: seeded at import or on save by a morphological analyzer, corrected by authors | Spaces |
 | Item fields | Extra facts an item carries | On and kun readings, pitch (later) | Gender, plural |
 | Voice | Which text-to-speech voice to use | Japanese voice | Spanish voice |
-| Levels | The level framework for sections | JLPT N5 to N3 | CEFR A1 to B1 |
+| Levels | The level framework for sections | JLPT N5 to N1 | CEFR A1 to B1 |
 
 A learner can enroll in more than one course and switches between them from the Learn tab. The streak and daily goal are shared across courses. XP totals, level, reviews and progress are per course, so a learner can be level 40 in Japanese and level 75 in Spanish. The weekly leaderboard counts XP from all courses.

@@ -337,7 +337,7 @@ Each requirement is verified by the cheapest method that gives confidence.
 
 - [ ] Fresh deployment on the home server from the published images succeeds with only the environment file edited.
 - [ ] An invited learner on a phone completes the first kana lesson within 5 minutes of opening the invite link.
-- [ ] The kana section and all N5, N4 and N3 units are published, with stroke data for every character and audio for every item (uploaded, cached or generated on first play).
+- [ ] The kana section and all N5, N4, N3, N2 and N1 units are published, with stroke data for every character and audio for every item (uploaded, cached or generated on first play).
 - [ ] A learner can complete a vocabulary, kanji, grammar and listening lesson and a unit review.
 - [ ] Items from completed lessons come due and move through stages as specified.
 - [ ] Drawing a kanji from memory works with finger and mouse.

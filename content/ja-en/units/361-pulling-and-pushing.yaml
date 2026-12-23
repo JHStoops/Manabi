@@ -1,0 +1,788 @@
+# N1 unit 109 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:pulling-and-pushing
+section: ja-en:n1-6
+title: Push and pull
+status: published
+lessons:
+  - key: ja-en:n1:pulling-and-pushing:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:引き起こす:ひきおこす
+      - ja:word:もたらす:もたらす
+      - ja:word:導く:みちびく
+      - ja:word:養う:やしなう
+      - ja:word:築く:きずく
+      - ja:word:鍛える:きたえる
+      - ja:word:添える:そえる
+      - ja:word:据える:すえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 依然
+              match: still, as before
+              item: ja:word:依然:いぜん
+            - term: 終始
+              match: from beginning to end
+              item: ja:word:終始:しゅうし
+            - term: 平常
+              match: ordinary, usual
+              item: ja:word:平常:へいじょう
+            - term: 正常
+              match: normal
+              item: ja:word:正常:せいじょう
+            - term: 始末
+              match: dealing with, outcome
+              item: ja:word:始末:しまつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 決算
+              match: settling accounts
+              item: ja:word:決算:けっさん
+            - term: 何もかも
+              match: everything
+              item: ja:word:何もかも:なにもかも
+            - term: 一連
+              match: series
+              item: ja:word:一連:いちれん
+            - term: 一心
+              match: with one's whole heart
+              item: ja:word:一心:いっしん
+            - term: 一筋
+              match: one line, devoted
+              item: ja:word:一筋:ひとすじ
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 整列
+              match: lining up
+              item: ja:word:整列:せいれつ
+            - term: ないし
+              match: from ... to, or
+              item: ja:word:ないし:ないし
+            - term: もしくは
+              match: or
+              item: ja:word:もしくは:もしくは
+            - term: 並びに
+              match: and also
+              item: ja:word:並びに:ならびに
+            - term: かつ
+              match: moreover, and
+              item: ja:word:かつ:かつ
+  - key: ja-en:n1:pulling-and-pushing:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:はまる:はまる
+      - ja:word:弾む:はずむ
+      - ja:word:長々:ながなが
+      - ja:word:そらす:そらす
+      - ja:word:反り:そり
+      - ja:word:ずれ:ずれ
+      - ja:word:屈折:くっせつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一様
+              match: uniform, even
+              item: ja:word:一様:いちよう
+            - term: 無言
+              match: silence, without a word
+              item: ja:word:無言:むごん
+            - term: 何事
+              match: what, anything
+              item: ja:word:何事:なにごと
+            - term: あんまり
+              match: not very, too much
+              item: ja:word:あんまり:あんまり
+            - term: 一律
+              match: equally, across the board
+              item: ja:word:一律:いちりつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ひたすら
+              match: nothing but, earnestly
+              item: ja:word:ひたすら:ひたすら
+            - term: もっぱら
+              match: wholly, mainly
+              item: ja:word:もっぱら:もっぱら
+            - term: 単独
+              match: alone, single
+              item: ja:word:単独:たんどく
+            - term: 個別
+              match: individual (case by case)
+              item: ja:word:個別:こべつ
+            - term: 個々
+              match: each one
+              item: ja:word:個々:ここ
+  - key: ja-en:n1:pulling-and-pushing:kanji-1
+    type: kanji
+    title: Kanji 鍛 郎 郡 較 銘
+    status: published
+    items:
+      - ja:kanji:鍛
+      - ja:kanji:郎
+      - ja:kanji:郡
+      - ja:kanji:較
+      - ja:kanji:銘
+  - key: ja-en:n1:pulling-and-pushing:tsukusu
+    type: grammar
+    title: 'Until nothing is left: 尽くす'
+    status: published
+    items:
+      - ja:grammar:tsukusu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They ate up all the food.”?
+          options:
+            - text: 彼らは食べ物を全部食べる尽くした。
+            - text: 彼らは食べ物を全部食べて尽くした。
+            - text: 彼らは食べ物を全部食べた尽くした。
+            - text: 彼らは食べ物を全部食べ尽くした。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They know everything about this town.”?
+          options:
+            - text: 彼はこの町を知るには及ばない。
+            - text: 彼はこの町を知らずともいい。
+            - text: 彼はこの町を知ってはばからない。
+            - text: 彼はこの町を知り尽くしている。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 太陽は空を昇り尽くした。
+            - text: 電車は駅に着き尽くした。
+            - text: 猫はいすに座り尽くした。
+            - text: 火は森を焼き尽くした。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お金を使い尽くす」mean?
+          options:
+            - text: to spend all the money
+            - text: to save some money
+            - text: to spend money wisely
+            - text: to count the money
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「言い尽くせないほど感謝している。」mean?
+          options:
+            - text: I have said thank you enough.
+            - text: I am more grateful than words can say.
+            - text: I forgot to say thank you.
+            - text: I cannot say that I am grateful.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「雪が町を覆い尽くした。」mean?
+          options:
+            - text: Snow began to fall on the town.
+            - text: Snow covered the whole town.
+            - text: The snow in the town melted.
+            - text: A little snow fell on the town.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What form goes before 尽くす?
+          options:
+            - text: the verb stem
+            - text: the て-form
+            - text: the dictionary form
+            - text: the た-form
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it add?
+          options:
+            - text: that all of it is gone or covered
+            - text: that it has just begun
+            - text: that it is easy
+            - text: that it was a mistake
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verbs often go with it?
+          options:
+            - text: いる, ある
+            - text: 起きる, 寝る
+            - text: 食べる, 使う, 知る
+            - text: 入る, 出る
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does 尽くす mean by itself in 人のために尽くす?
+          options:
+            - text: to use up others
+            - text: to follow others
+            - text: to do all one can
+            - text: to forget others
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They read all the books in the library. (use 読む)
+          before: 図書館の本を
+          after: 尽くした。
+          accept:
+            - text: 読み
+            - text: よみ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The tickets are all sold out; they sold every one. (use 売る)
+          before: 切符を
+          after: 尽くした。
+          accept:
+            - text: 売り
+            - text: うり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They used up all the water. (use 使う)
+          before: 彼らは水を
+          after: 尽くした。
+          accept:
+            - text: 使い
+            - text: つかい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The enemy took everything. (use 奪う)
+          before: 敵はすべてを
+          after: 尽くした。
+          accept:
+            - text: 奪い
+            - text: うばい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They talked until there was nothing left to say. (use 話す)
+          before: 二人は
+          after: 尽くした。
+          accept:
+            - text: 話し
+            - text: はなし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They know everything about the sea.
+          before: 彼は海を知り
+          after: いる。
+          accept:
+            - text: 尽くして
+            - text: つくして
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The insects ate up the rice. (use 食べる)
+          before: 虫が米を
+          after: 尽くした。
+          accept:
+            - text: 食べ
+            - text: たべ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Flowers cover the whole mountain.
+          before: 花が山を覆い
+          after: いる。
+          accept:
+            - text: 尽くして
+            - text: つくして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They searched every corner of the house.
+          answer:
+            text: 家の中を探し尽くした。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 中
+                base: 中
+                reading: なか
+                item: ja:word:中:なか
+              - surface: を
+                base: を
+                reading: を
+              - surface: 探し尽くした
+                base: 探す
+                reading: さがしつくした
+                item: ja:word:探す:さがす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They used up all their strength.
+          answer:
+            text: 力を使い尽くした。
+            tiles:
+              - surface: 力
+                base: 力
+                reading: ちから
+                item: ja:word:力:ちから
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使い尽くした
+                base: 使う
+                reading: つかいつくした
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They know everything about wine.
+          answer:
+            text: 彼はワインを知り尽くしている。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ワイン
+                base: ワイン
+                reading: わいん
+                item: ja:word:ワイン:ワイン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 知り尽くしている
+                base: 知る
+                reading: しりつくしている
+                item: ja:word:知る:しる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The fire burned everything.
+          answer:
+            text: 火がすべてを焼き尽くした。
+            tiles:
+              - surface: 火
+                base: 火
+                reading: ひ
+                item: ja:word:火:ひ
+              - surface: が
+                base: が
+                reading: が
+              - surface: すべて
+                base: すべて
+                reading: すべて
+                item: ja:word:全て:すべて
+              - surface: を
+                base: を
+                reading: を
+              - surface: 焼き尽くした
+                base: 焼く
+                reading: やきつくした
+                item: ja:word:焼く:やく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The children ate up the cake.
+          answer:
+            text: 子供たちはケーキを食べ尽くした。
+            tiles:
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: ケーキ
+                base: ケーキ
+                reading: けーき
+                item: ja:word:ケーキ:ケーキ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べ尽くした
+                base: 食べる
+                reading: たべつくした
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:pulling-and-pushing:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:たるみ:たるみ
+      - ja:word:たるむ:たるむ
+      - ja:word:がる:がる
+      - ja:word:結びつく:むすびつく
+      - ja:word:結びつける:むすびつける
+      - ja:word:結び:むすび
+      - ja:word:結び付き:むすびつき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 整然
+              match: orderly
+              item: ja:word:整然:せいぜん
+            - term: 正当
+              match: just, legitimate
+              item: ja:word:正当:せいとう
+            - term: 単調
+              match: monotonous
+              item: ja:word:単調:たんちょう
+            - term: 月並み
+              match: commonplace
+              item: ja:word:月並み:つきなみ
+            - term: 一面
+              match: one side, whole surface
+              item: ja:word:一面:いちめん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 各種
+              match: all kinds
+              item: ja:word:各種:かくしゅ
+            - term: 交互
+              match: alternating
+              item: ja:word:交互:こうご
+            - term: 代わる代わる
+              match: taking turns
+              item: ja:word:代わる代わる:かわるがわる
+            - term: 並列
+              match: parallel arrangement
+              item: ja:word:並列:へいれつ
+            - term: 配列
+              match: arrangement, layout
+              item: ja:word:配列:はいれつ
+  - key: ja-en:n1:pulling-and-pushing:kanji-2
+    type: kanji
+    title: Kanji 巣 狩 酢 勅 眸
+    status: published
+    items:
+      - ja:kanji:巣
+      - ja:kanji:狩
+      - ja:kanji:酢
+      - ja:kanji:勅
+      - ja:kanji:眸
+  - key: ja-en:n1:pulling-and-pushing:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:pulling-and-pushing:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たやすい
+              match: easy, simple
+              item: ja:word:たやすい:たやすい
+            - term: 易い
+              match: easy
+              item: ja:word:易い:やすい
+            - term: 手軽
+              match: handy, light
+              item: ja:word:手軽:てがる
+            - term: 簡易
+              match: simple, easy
+              item: ja:word:簡易:かんい
+            - term: 簡潔
+              match: concise
+              item: ja:word:簡潔:かんけつ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「戦争を引き起こす」mean?
+          options:
+            - text: to stop a war
+            - text: to cause a war
+            - text: to lose a war
+            - text: to remember a war
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「ボールが弾む」mean?
+          options:
+            - text: The ball is lost.
+            - text: The ball is flat.
+            - text: The ball is round.
+            - text: The ball bounces.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軽快
+              match: light, nimble
+              item: ja:word:軽快:けいかい
+            - term: 身近
+              match: close to one
+              item: ja:word:身近:みぢか
+            - term: 難い
+              match: difficult
+              item: ja:word:難い:かたい
+            - term: ややこしい
+              match: complicated
+              item: ja:word:ややこしい:ややこしい
+            - term: 煩わしい
+              match: troublesome
+              item: ja:word:煩わしい:わずらわしい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「目をそらす」mean?
+          options:
+            - text: to look away
+            - text: to open one's eyes
+            - text: to close one's eyes
+            - text: to look closely
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「体を鍛える」mean?
+          options:
+            - text: to wash one's body
+            - text: to rest one's body
+            - text: to train one's body
+            - text: to hurt one's body
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 窮屈
+              match: cramped
+              item: ja:word:窮屈:きゅうくつ
+            - term: ショック
+              match: shock
+              item: ja:word:ショック:ショック
+            - term: お手上げ
+              match: all over, giving up
+              item: ja:word:お手上げ:おてあげ
+            - term: かろうじて
+              match: barely
+              item: ja:word:かろうじて:かろうじて
+            - term: 凌ぐ
+              match: to endure, to surpass
+              item: ja:word:凌ぐ:しのぐ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They ate up all the food.
+          before: 食べ物を食べ
+          after: 。
+          accept:
+            - text: 尽くした
+            - text: つくした
+            - text: 尽くしました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The teacher guides the students. (use 導く)
+          before: 先生は学生を
+          after: 。
+          accept:
+            - text: 導く
+            - text: みちびく
+            - text: 導きます
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まごつく
+              match: to be flustered
+              item: ja:word:まごつく:まごつく
+            - term: しくじる
+              match: to blunder
+              item: ja:word:しくじる:しくじる
+            - term: もくろみ
+              match: scheme, plan
+              item: ja:word:もくろみ:もくろみ
+            - term: 手近
+              match: close at hand
+              item: ja:word:手近:てぢか
+            - term: 手遅れ
+              match: too late
+              item: ja:word:手遅れ:ておくれ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The rope has gone slack. (use たるむ)
+          before: 綱が
+          after: いる。
+          accept:
+            - text: たるんで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They work to support their family.
+          answer:
+            text: 家族を養うために働いている。
+            tiles:
+              - surface: 家族
+                base: 家族
+                reading: かぞく
+                item: ja:word:家族:かぞく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 養う
+                base: 養う
+                reading: やしなう
+                item: ja:word:養う:やしなう
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: に
+                base: に
+                reading: に
+              - surface: 働いている
+                base: 働く
+                reading: はたらいている
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無難
+              match: safe, acceptable
+              item: ja:word:無難:ぶなん
+            - term: 勘弁
+              match: forgiveness
+              item: ja:word:勘弁:かんべん
+            - term: 無能
+              match: incompetent
+              item: ja:word:無能:むのう
+            - term: 無知
+              match: ignorance
+              item: ja:word:無知:むち
+            - term: 無茶
+              match: absurd, reckless
+              item: ja:word:無茶:むちゃ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They built up a fortune.
+          answer:
+            text: 彼は財産を築いた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 財産
+                base: 財産
+                reading: ざいさん
+                item: ja:word:財産:ざいさん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 築いた
+                base: 築く
+                reading: きずいた
+                item: ja:word:築く:きずく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “connection”, a tie between two things?
+          answerLanguage: target
+          accept:
+            - text: 結び付き
+            - text: むすびつき
+            - text: 結びつき

@@ -1,0 +1,832 @@
+# N1 unit 112 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:more-actions
+section: ja-en:n1-6
+title: Taking part
+status: published
+lessons:
+  - key: ja-en:n1:more-actions:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:携わる:たずさわる
+      - ja:word:従事:じゅうじ
+      - ja:word:営む:いとなむ
+      - ja:word:決意:けつい
+      - ja:word:行為:こうい
+      - ja:word:獲得:かくとく
+      - ja:word:自主:じしゅ
+      - ja:word:誇る:ほこる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無能
+              match: incompetent
+              item: ja:word:無能:むのう
+            - term: 無知
+              match: ignorance
+              item: ja:word:無知:むち
+            - term: 無茶
+              match: absurd, reckless
+              item: ja:word:無茶:むちゃ
+            - term: むちゃくちゃ
+              match: a complete mess
+              item: ja:word:むちゃくちゃ:むちゃくちゃ
+            - term: 駄作
+              match: poor piece of work
+              item: ja:word:駄作:ださく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: でかい
+              match: huge
+              item: ja:word:でかい:でかい
+            - term: おっかない
+              match: scary
+              item: ja:word:おっかない:おっかない
+            - term: 見せびらかす
+              match: to show off
+              item: ja:word:見せびらかす:みせびらかす
+            - term: 無用
+              match: useless, unnecessary
+              item: ja:word:無用:むよう
+            - term: 真心
+              match: sincerity
+              item: ja:word:真心:まごころ
+  - key: ja-en:n1:more-actions:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:察する:さっする
+      - ja:word:澄ます:すます
+      - ja:word:果てる:はてる
+      - ja:word:設ける:もうける
+      - ja:word:施す:ほどこす
+      - ja:word:帯びる:おびる
+      - ja:word:徹する:てっする
+      - ja:word:努めて:つとめて
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おろそか
+              match: neglectful
+              item: ja:word:おろそか:おろそか
+            - term: 鈍る
+              match: to become dull
+              item: ja:word:鈍る:にぶる
+            - term: 未熟
+              match: unripe, inexperienced
+              item: ja:word:未熟:みじゅく
+            - term: 不当
+              match: unfair
+              item: ja:word:不当:ふとう
+            - term: 不評
+              match: bad reputation
+              item: ja:word:不評:ふひょう
+  - key: ja-en:n1:more-actions:kanji-1
+    type: kanji
+    title: Kanji 諮 為 徹 澄 稿
+    status: published
+    items:
+      - ja:kanji:諮
+      - ja:kanji:為
+      - ja:kanji:徹
+      - ja:kanji:澄
+      - ja:kanji:稿
+  - key: ja-en:n1:more-actions:kyou-kono-goro
+    type: grammar
+    title: 'In days like these: 今日この頃'
+    status: published
+    items:
+      - ja:grammar:kyou-kono-goro
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How are you these days, now that it is getting cold?”?
+          options:
+            - text: 寒くなってきた今日この頃、お元気ですか。
+            - text: 寒くなってきた今日その頃、お元気ですか。
+            - text: 寒くなってきた今日あの頃、お元気ですか。
+            - text: 寒くなってきた今日どの頃、お元気ですか。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am busy every day these days.”?
+          options:
+            - text: 毎日忙しいに今日この頃です。
+            - text: 毎日忙しくて今日この頃です。
+            - text: 毎日忙しい今日この頃です。
+            - text: 毎日忙しければ今日この頃です。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 花がきれいだ今日この頃です。
+            - text: 花がきれいな今日この頃です。
+            - text: 花がきれいに今日この頃です。
+            - text: 花がきれいで今日この頃です。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「朝も夜も涼しくなった今日この頃」mean?
+          options:
+            - text: these days, when mornings and evenings have become cool
+            - text: today, when it was cool all day
+            - text: one cool morning long ago
+            - text: tomorrow, when it will be cool
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「昔がなつかしい今日この頃です。」mean?
+          options:
+            - text: I forgot the past today.
+            - text: These days I find myself missing the past.
+            - text: The past was better than today at this hour.
+            - text: I will remember today someday.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「物価が上がる今日この頃、生活が苦しい。」mean?
+          options:
+            - text: Prices rose only today.
+            - text: Life was hard, but prices fell.
+            - text: With prices rising these days, life is hard.
+            - text: Prices will rise one day.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where is it often used?
+          options:
+            - text: in letters and speeches
+            - text: in timetables
+            - text: on street signs
+            - text: in recipes
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the everyday word?
+          options:
+            - text: 昔
+            - text: 明日
+            - text: 最近
+            - text: いつか
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes before it?
+          options:
+            - text: a person's name only
+            - text: a price
+            - text: words about what the days are like
+            - text: an order
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is it read?
+          options:
+            - text: こんにちこのとき
+            - text: きょうこのとき
+            - text: きょうこのごろ
+            - text: いまこのごろ
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: These days, when it is getting warm, I walk a lot.
+          before: 暖かくなってきた今日
+          after: 、よく散歩します。
+          accept:
+            - text: この頃
+            - text: このごろ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: These days rainy days continue. (use 雨)
+          before: ''
+          after: の日が続く今日この頃です。
+          accept:
+            - text: 雨
+            - text: あめ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: These days I feel that time is short. (use 時間)
+          before: ''
+          after: が足りないと感じる今日この頃です。
+          accept:
+            - text: 時間
+            - text: じかん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: How are you these days, when the leaves are turning red? (use 葉)
+          before: ''
+          after: が赤くなってきた今日この頃、いかがですか。
+          accept:
+            - text: 葉
+            - text: は
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: These days I only work and sleep.
+          before: 働いて寝るだけの
+          after: です。
+          accept:
+            - text: 今日この頃
+            - text: きょうこのごろ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: These days it feels like spring.
+          before: 春めいてきた
+          after: 、お元気ですか。
+          accept:
+            - text: 今日この頃
+            - text: きょうこのごろ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: These days the nights are long. (use 夜)
+          before: ''
+          after: が長い今日この頃です。
+          accept:
+            - text: 夜
+            - text: よる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: These days I have learned the joy of cooking. (use 料理)
+          before: ''
+          after: の楽しさを知った今日この頃です。
+          accept:
+            - text: 料理
+            - text: りょうり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: These days it is hot every day.
+          answer:
+            text: 毎日暑い今日この頃です。
+            tiles:
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 頃
+                base: 頃
+                reading: ころ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: These days I want to travel.
+          answer:
+            text: 旅に出たい今日この頃です。
+            tiles:
+              - surface: 旅
+                base: 旅
+                reading: たび
+                item: ja:word:旅:たび
+              - surface: に
+                base: に
+                reading: に
+              - surface: 出たい
+                base: 出る
+                reading: でたい
+                item: ja:word:出る:でる
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 頃
+                base: 頃
+                reading: ころ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: These days I feel my age.
+          answer:
+            text: 年を感じる今日この頃です。
+            tiles:
+              - surface: 年
+                base: 年
+                reading: とし
+                item: ja:word:年:とし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 感じる
+                base: 感じる
+                reading: かんじる
+                item: ja:word:感じる:かんじる
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 頃
+                base: 頃
+                reading: ころ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: These days the wind is cold.
+          answer:
+            text: 風が冷たい今日この頃です。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 冷たい
+                base: 冷たい
+                reading: つめたい
+                item: ja:word:冷たい:つめたい
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 頃
+                base: 頃
+                reading: ころ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: These days I miss my mother.
+          answer:
+            text: 母が恋しい今日この頃です。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: が
+                base: が
+                reading: が
+              - surface: 恋しい
+                base: 恋しい
+                reading: こいしい
+                item: ja:word:恋しい:こいしい
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 頃
+                base: 頃
+                reading: ころ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:more-actions:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:入手:にゅうしゅ
+      - ja:word:慣らす:ならす
+      - ja:word:問う:とう
+      - ja:word:借り:かり
+      - ja:word:再発:さいはつ
+      - ja:word:継ぐ:つぐ
+      - ja:word:負う:おう
+      - ja:word:負担:ふたん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不服
+              match: dissatisfaction
+              item: ja:word:不服:ふふく
+            - term: 不調
+              match: bad condition
+              item: ja:word:不調:ふちょう
+            - term: 不在
+              match: absence
+              item: ja:word:不在:ふざい
+            - term: 非難
+              match: blame
+              item: ja:word:非難:ひなん
+            - term: 偏見
+              match: prejudice
+              item: ja:word:偏見:へんけん
+  - key: ja-en:n1:more-actions:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:諮る:はかる
+      - ja:word:図る:はかる
+      - ja:word:自在:じざい
+      - ja:word:慣れ:なれ
+      - ja:word:堂々:どうどう
+      - ja:word:キャッチ:キャッチ
+      - ja:word:知的:ちてき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 指摘
+              match: pointing out
+              item: ja:word:指摘:してき
+            - term: そっけない
+              match: cold, curt
+              item: ja:word:そっけない:そっけない
+            - term: そっぽ
+              match: looking the other way
+              item: ja:word:そっぽ:そっぽ
+            - term: 閉口
+              match: being at a loss
+              item: ja:word:閉口:へいこう
+            - term: 不吉
+              match: unlucky
+              item: ja:word:不吉:ふきつ
+  - key: ja-en:n1:more-actions:kanji-2
+    type: kanji
+    title: Kanji 宰 刀 喬 棺 錘
+    status: published
+    items:
+      - ja:kanji:宰
+      - ja:kanji:刀
+      - ja:kanji:喬
+      - ja:kanji:棺
+      - ja:kanji:錘
+  - key: ja-en:n1:more-actions:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:more-actions:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かする
+              match: to graze
+              item: ja:word:かする:かする
+            - term: こぐ
+              match: to row, to pedal
+              item: ja:word:こぐ:こぐ
+            - term: きしむ
+              match: to creak
+              item: ja:word:きしむ:きしむ
+            - term: 凝る
+              match: to grow stiff, to be absorbed in
+              item: ja:word:凝る:こる
+            - term: 懲りる
+              match: to learn one's lesson
+              item: ja:word:懲りる:こりる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「農業に従事する」mean?
+          options:
+            - text: to study farming
+            - text: to give up farming
+            - text: to work in farming
+            - text: to pay for farming
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「赤みを帯びる」mean?
+          options:
+            - text: to lose its red color
+            - text: to be tinged with red
+            - text: to wear a red belt
+            - text: to hate red
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こだわる
+              match: to be particular about
+              item: ja:word:こだわる:こだわる
+            - term: 弱める
+              match: to weaken (something)
+              item: ja:word:弱める:よわめる
+            - term: 無意味
+              match: meaningless
+              item: ja:word:無意味:むいみ
+            - term: 未開
+              match: undeveloped
+              item: ja:word:未開:みかい
+            - term: 違える
+              match: to change, to get wrong
+              item: ja:word:違える:ちがえる
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「病気が再発した」mean?
+          options:
+            - text: The illness came back.
+            - text: The illness was cured.
+            - text: The illness was new.
+            - text: The illness was light.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: These days it is getting cold. How are you?
+          before: 寒くなってきた
+          after: 、お元気ですか。
+          accept:
+            - text: 今日この頃
+            - text: きょうこのごろ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 執着
+              match: attachment
+              item: ja:word:執着:しゅうちゃく
+            - term: 固定
+              match: fixing in place
+              item: ja:word:固定:こてい
+            - term: 頼み
+              match: request
+              item: ja:word:頼み:たのみ
+            - term: 依存
+              match: dependence
+              item: ja:word:依存:いぞん
+            - term: 強いる
+              match: to force
+              item: ja:word:強いる:しいる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They took over their father's shop. (use 継ぐ)
+          before: 彼は父の店を
+          after: 。
+          accept:
+            - text: 継いだ
+            - text: ついだ
+            - text: 継ぎました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are proud of their town. (use 誇る)
+          before: 彼らは自分の町を
+          after: いる。
+          accept:
+            - text: 誇って
+            - text: ほこって
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 強いて
+              match: by force, if one must
+              item: ja:word:強いて:しいて
+            - term: むやみに
+              match: recklessly
+              item: ja:word:むやみに:むやみに
+            - term: 物足りない
+              match: not quite satisfying
+              item: ja:word:物足りない:ものたりない
+            - term: よそ見
+              match: looking away
+              item: ja:word:よそ見:よそみ
+            - term: 孤立
+              match: isolation
+              item: ja:word:孤立:こりつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is a big burden for the family.
+          answer:
+            text: それは家族には大きな負担だ。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 家族
+                base: 家族
+                reading: かぞく
+                item: ja:word:家族:かぞく
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きな
+                base: 大きな
+                reading: おおきな
+                item: ja:word:大きな:おおきな
+              - surface: 負担
+                base: 負担
+                reading: ふたん
+                item: ja:word:負担:ふたん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 拒否
+              match: refusal, veto
+              item: ja:word:拒否:きょひ
+            - term: 拒絶
+              match: rejection
+              item: ja:word:拒絶:きょぜつ
+            - term: 辞退
+              match: declining (an offer)
+              item: ja:word:辞退:じたい
+            - term: 抜かす
+              match: to leave out
+              item: ja:word:抜かす:ぬかす
+            - term: 乱す
+              match: to disturb
+              item: ja:word:乱す:みだす
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I sensed their feelings.
+          answer:
+            text: 彼の気持ちを察した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 気持ち
+                base: 気持ち
+                reading: きもち
+                item: ja:word:気持ち:きもち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 察した
+                base: 察す
+                reading: さっした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: とかく
+              match: apt to
+              item: ja:word:とかく:とかく
+            - term: つじつま
+              match: consistency
+              item: ja:word:つじつま:つじつま
+            - term: 目方
+              match: weight
+              item: ja:word:目方:めかた
+            - term: まちまち
+              match: varied, divided
+              item: ja:word:まちまち:まちまち
+            - term: きちっと
+              match: exactly, properly
+              item: ja:word:きちっと:きちっと
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “determination”?
+          answerLanguage: target
+          accept:
+            - text: 決意
+            - text: けつい
+            - text: 決心
+            - text: けっしん

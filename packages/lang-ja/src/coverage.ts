@@ -60,6 +60,9 @@ const KANJI_ONLY = new Set([
   // #495: きり (end, limit) not 桐, お (oh) not 尾, さよう(なら) not 作用, やみ (stopping) not 闇, ふう (way, manner)
   // not 封, and とく (to comb) not 説く.
   ...['桐', '尾', '作用', '闇', '封', '説く'],
+  // #495: やきもち (jealousy) not 持ち, まこと (truth) not 誠に, こっ(から) not 凝る, さい (dice) not 差異, へる (to get
+  // hungry) not 経る, and そり (sled) not 反り.
+  ...['持ち', '誠に', '凝る', '差異', '経る', '反り'],
 ]);
 
 /**

@@ -1,0 +1,738 @@
+# N1 unit 101 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:how-surely
+section: ja-en:n1-6
+title: No doubt about it
+status: published
+lessons:
+  - key: ja-en:n1:how-surely:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:案の定:あんのじょう
+      - ja:word:てっきり:てっきり
+      - ja:word:まさしく:まさしく
+      - ja:word:無論:むろん
+      - ja:word:必然:ひつぜん
+      - ja:word:明瞭:めいりょう
+      - ja:word:断然:だんぜん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 形成
+              match: formation
+              item: ja:word:形成:けいせい
+            - term: 形態
+              match: form, shape
+              item: ja:word:形態:けいたい
+            - term: 様式
+              match: style
+              item: ja:word:様式:ようしき
+            - term: 一部
+              match: part
+              item: ja:word:一部:いちぶ
+            - term: 一部分
+              match: one part
+              item: ja:word:一部分:いちぶぶん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 交わる
+              match: to cross, to mix with
+              item: ja:word:交わる:まじわる
+            - term: 区切り
+              match: pause, end
+              item: ja:word:区切り:くぎり
+            - term: 内部
+              match: inside
+              item: ja:word:内部:ないぶ
+            - term: 外観
+              match: outward appearance
+              item: ja:word:外観:がいかん
+            - term: 内訳
+              match: breakdown (of costs)
+              item: ja:word:内訳:うちわけ
+  - key: ja-en:n1:how-surely:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:断言:だんげん
+      - ja:word:確信:かくしん
+      - ja:word:確定:かくてい
+      - ja:word:確保:かくほ
+      - ja:word:きっぱり:きっぱり
+      - ja:word:くっきり:くっきり
+      - ja:word:ずばり:ずばり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ダブる
+              match: to overlap
+              item: ja:word:ダブる:ダブる
+            - term: 雑
+              match: rough, sloppy
+              item: ja:word:雑:ざつ
+            - term: 核
+              match: nucleus, core
+              item: ja:word:核:かく
+            - term: 主催
+              match: sponsorship, organizing
+              item: ja:word:主催:しゅさい
+            - term: 側面
+              match: side, aspect
+              item: ja:word:側面:そくめん
+  - key: ja-en:n1:how-surely:kanji-1
+    type: kanji
+    title: Kanji 瞭 漠 需 仙 暖
+    status: published
+    items:
+      - ja:kanji:瞭
+      - ja:kanji:漠
+      - ja:kanji:需
+      - ja:kanji:仙
+      - ja:kanji:暖
+  - key: ja-en:n1:how-surely:dewa-aru-mai-shi
+    type: grammar
+    title: 'You are not one, after all: ではあるまいし'
+    status: published
+    items:
+      - ja:grammar:dewa-aru-mai-shi
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You are not a child, so do not cry.”?
+          options:
+            - text: 子供であるまいし、泣くな。
+            - text: 子供ではないまいし、泣くな。
+            - text: 子供ではあるまいし、泣くな。
+            - text: 子供ではあるまいに、泣いた。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is not summer, so you will be cold in those clothes.”?
+          options:
+            - text: 夏めいて、そんな服では寒いよ。
+            - text: 夏であれ、そんな服では寒いよ。
+            - text: 夏なりとも、そんな服では寒いよ。
+            - text: 夏じゃあるまいし、そんな服では寒いよ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 朝ではあるまいし、おはようございます。
+            - text: 神様ではあるまいし、分からないよ。
+            - text: 雨ではあるまいし、雨が降っている。
+            - text: 学生ではあるまいし、私は学生だ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「初めてではあるまいし、分かるだろう。」mean?
+          options:
+            - text: It is not your first time, so you should know.
+            - text: It is your first time, so you cannot know.
+            - text: I do not know if it is your first time.
+            - text: I understood it the first time.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お金持ちじゃあるまいし、そんな車は買えない。」mean?
+          options:
+            - text: Rich people do not buy such cars.
+            - text: I am rich, so I bought such a car.
+            - text: They are rich but have no car.
+            - text: I am not rich, so I cannot buy such a car.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「機械ではあるまいし、休みなく働けない。」say?
+          options:
+            - text: Machines cannot work without rest.
+            - text: People are not machines, so they cannot work without rest.
+            - text: The machine is resting.
+            - text: People work better than machines.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What often follows?
+          options:
+            - text: thanks
+            - text: a greeting
+            - text: advice, an order or criticism
+            - text: a date
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the spoken form?
+          options:
+            - text: じゃあるまいし
+            - text: ならあるまいし
+            - text: でもあるまいし
+            - text: はあるまいし
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: very polite
+            - text: like a prayer
+            - text: like a letter
+            - text: not polite
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What goes before it?
+          options:
+            - text: an adverb
+            - text: the て-form
+            - text: a noun
+            - text: the ない-form
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You are not a baby; eat by yourself. (use 赤ん坊)
+          before: ''
+          after: ではあるまいし、一人で食べなさい。
+          accept:
+            - text: 赤ん坊
+            - text: あかんぼう
+            - text: 赤ちゃん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is not a dream, so such a thing cannot happen. (use 夢)
+          before: ''
+          after: ではあるまいし、そんなことは起こらない。
+          accept:
+            - text: 夢
+            - text: ゆめ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am not a teacher, so I cannot explain it.
+          before: 先生では
+          after: 、説明できない。
+          accept:
+            - text: あるまいし
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is not the end of the world, so cheer up. (use 世界)
+          before: ''
+          after: の終わりではあるまいし、元気を出せ。
+          accept:
+            - text: 世界
+            - text: せかい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am not a bird, so I cannot fly. (use 鳥)
+          before: ''
+          after: じゃあるまいし、飛べないよ。
+          accept:
+            - text: 鳥
+            - text: とり
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You are not a foreigner, so you can read it. (use 外国人)
+          before: ''
+          after: ではあるまいし、読めるだろう。
+          accept:
+            - text: 外国人
+            - text: がいこくじん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is not a game, so do it seriously. (use 遊び)
+          before: ''
+          after: ではあるまいし、真面目にやれ。
+          accept:
+            - text: 遊び
+            - text: あそび
+            - text: ゲーム
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am not a doctor, so I do not know.
+          before: 医者じゃ
+          after: 、分かりません。
+          accept:
+            - text: あるまいし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You are not a child, so stop it.
+          answer:
+            text: 子供ではあるまいしやめろ。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: ではあるまい
+                base: だ
+                reading: ではあるまい
+              - surface: し
+                base: し
+                reading: し
+              - surface: やめろ
+                base: やめる
+                reading: やめろ
+                item: ja:word:止める:やめる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is not a film, so it will not go well.
+          answer:
+            text: 映画ではあるまいしうまくいかない。
+            tiles:
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: ではあるまい
+                base: だ
+                reading: ではあるまい
+              - surface: し
+                base: し
+                reading: し
+              - surface: うまく
+                base: うまい
+                reading: うまく
+                item: ja:word:うまい:うまい
+              - surface: いかない
+                base: いく
+                reading: いかない
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am not a cat, so I cannot see at night.
+          answer:
+            text: 猫ではあるまいし夜は見えない。
+            tiles:
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: ではあるまい
+                base: だ
+                reading: ではあるまい
+              - surface: し
+                base: し
+                reading: し
+              - surface: 夜
+                base: 夜
+                reading: よる
+                item: ja:word:夜:よる
+              - surface: は
+                base: は
+                reading: は
+              - surface: 見えない
+                base: 見える
+                reading: みえない
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You are not a student, so work.
+          answer:
+            text: 学生ではあるまいし働け。
+            tiles:
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: ではあるまい
+                base: だ
+                reading: ではあるまい
+              - surface: し
+                base: し
+                reading: し
+              - surface: 働け
+                base: 働く
+                reading: はたらけ
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am not a god, so I cannot do it.
+          answer:
+            text: 神様ではあるまいしできない。
+            tiles:
+              - surface: 神様
+                base: 神様
+                reading: かみさま
+                item: ja:word:神様:かみさま
+              - surface: ではあるまい
+                base: だ
+                reading: ではあるまい
+              - surface: し
+                base: し
+                reading: し
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:how-surely:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:もしかして:もしかして
+      - ja:word:ことによると:ことによると
+      - ja:word:あやふや:あやふや
+      - ja:word:漠然:ばくぜん
+      - ja:word:紛らわしい:まぎらわしい
+      - ja:word:ぼやける:ぼやける
+      - ja:word:疑惑:ぎわく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真ん丸い
+              match: perfectly round
+              item: ja:word:真ん丸い:まんまるい
+            - term: 丸々
+              match: plump, whole
+              item: ja:word:丸々:まるまる
+            - term: まるごと
+              match: whole, in its entirety
+              item: ja:word:まるごと:まるごと
+            - term: 重複
+              match: duplication
+              item: ja:word:重複:じゅうふく
+            - term: 粉々
+              match: in tiny pieces
+              item: ja:word:粉々:こなごな
+  - key: ja-en:n1:how-surely:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:不審:ふしん
+      - ja:word:不明:ふめい
+      - ja:word:危ぶむ:あやぶむ
+      - ja:word:さぞ:さぞ
+      - ja:word:とうてい:とうてい
+      - ja:word:どうやら:どうやら
+      - ja:word:いかにも:いかにも
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真っ二つ
+              match: exactly in two
+              item: ja:word:真っ二つ:まっぷたつ
+            - term: 方式
+              match: method, system
+              item: ja:word:方式:ほうしき
+            - term: 合わす
+              match: to put together
+              item: ja:word:合わす:あわす
+            - term: 付け加える
+              match: to add
+              item: ja:word:付け加える:つけくわえる
+            - term: 交える
+              match: to mix in, to exchange
+              item: ja:word:交える:まじえる
+  - key: ja-en:n1:how-surely:kanji-2
+    type: kanji
+    title: Kanji 疾 轄 篤 尭 酉
+    status: published
+    items:
+      - ja:kanji:疾
+      - ja:kanji:轄
+      - ja:kanji:篤
+      - ja:kanji:尭
+      - ja:kanji:酉
+  - key: ja-en:n1:how-surely:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:how-surely:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 突如
+              match: suddenly
+              item: ja:word:突如:とつじょ
+            - term: とっさ
+              match: instant, split second
+              item: ja:word:とっさ:とっさ
+            - term: 不意
+              match: unexpected
+              item: ja:word:不意:ふい
+            - term: 即座に
+              match: on the spot
+              item: ja:word:即座に:そくざに
+            - term: さっと
+              match: quickly, in a flash
+              item: ja:word:さっと:さっと
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「きっぱり断る」mean?
+          options:
+            - text: to refuse with a smile
+            - text: to refuse after a while
+            - text: to forget to refuse
+            - text: to refuse flatly
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「あやふやな返事」mean?
+          options:
+            - text: a vague answer
+            - text: a quick answer
+            - text: a loud answer
+            - text: a clear answer
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一気
+              match: in one go
+              item: ja:word:一気:いっき
+            - term: 一挙に
+              match: at one stroke
+              item: ja:word:一挙に:いっきょに
+            - term: 早急
+              match: urgent, without delay
+              item: ja:word:早急:さっきゅう
+            - term: 迅速
+              match: prompt
+              item: ja:word:迅速:じんそく
+            - term: 素早い
+              match: quick, nimble
+              item: ja:word:素早い:すばやい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「案の定、雨が降った」mean?
+          options:
+            - text: To my surprise, it rained.
+            - text: Luckily, it did not rain.
+            - text: It stopped raining.
+            - text: Just as I thought, it rained.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「紛らわしい名前」mean?
+          options:
+            - text: a beautiful name
+            - text: a famous name
+            - text: a name easily mistaken for another
+            - text: a long name
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: すばしこい
+              match: agile
+              item: ja:word:すばしこい:すばしこい
+            - term: じっくり
+              match: carefully, taking one's time
+              item: ja:word:じっくり:じっくり
+            - term: ぼつぼつ
+              match: little by little
+              item: ja:word:ぼつぼつ:ぼつぼつ
+            - term: タイム
+              match: time
+              item: ja:word:タイム:タイム
+            - term: タイミング
+              match: timing
+              item: ja:word:タイミング:タイミング
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You are not a child, so do not cry.
+          before: 子供では
+          after: 、泣くな。
+          accept:
+            - text: あるまいし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The cause is unknown. (use 不明)
+          before: 原因は
+          after: だ。
+          accept:
+            - text: 不明
+            - text: ふめい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: タイムリー
+              match: timely
+              item: ja:word:タイムリー:タイムリー
+            - term: アワー
+              match: hour
+              item: ja:word:アワー:アワー
+            - term: 遅らす
+              match: to delay (something)
+              item: ja:word:遅らす:おくらす
+            - term: 遅れ
+              match: delay
+              item: ja:word:遅れ:おくれ
+            - term: 遅くとも
+              match: at the latest
+              item: ja:word:遅くとも:おそくとも
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It seems that they are not coming. (use どうやら)
+          before: ''
+          after: 彼は来ないようだ。
+          accept:
+            - text: どうやら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They settled the date.
+          answer:
+            text: 日を確定した。
+            tiles:
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 確定した
+                base: 確定する
+                reading: かくていした
+                item: ja:word:確定:かくてい
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合間
+              match: interval, free moment
+              item: ja:word:合間:あいま
+            - term: 短縮
+              match: shortening
+              item: ja:word:短縮:たんしゅく
+            - term: スピード
+              match: speed
+              item: ja:word:スピード:スピード
+            - term: あくる
+              match: next, following
+              item: ja:word:あくる:あくる
+            - term: 番目
+              match: (ordinal) -th
+              item: ja:word:番目:ばんめ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Mount Fuji can be seen clearly.
+          answer:
+            text: 富士山がくっきり見える。
+            tiles:
+              - surface: 富士山
+                base: 富士山
+                reading: ふじさん
+                item: ja:word:富士山:ふじさん
+              - surface: が
+                base: が
+                reading: が
+              - surface: くっきり
+                base: くっきり
+                reading: くっきり
+                item: ja:word:くっきり:くっきり
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “of course”, in a stiff way?
+          answerLanguage: target
+          accept:
+            - text: 無論
+            - text: むろん

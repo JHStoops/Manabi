@@ -1,0 +1,781 @@
+# N1 unit 108 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:hard-and-easy
+section: ja-en:n1-6
+title: Easier said than done
+status: published
+lessons:
+  - key: ja-en:n1:hard-and-easy:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:たやすい:たやすい
+      - ja:word:易い:やすい
+      - ja:word:手軽:てがる
+      - ja:word:簡易:かんい
+      - ja:word:簡潔:かんけつ
+      - ja:word:軽快:けいかい
+      - ja:word:身近:みぢか
+      - ja:word:難い:かたい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ないし
+              match: from ... to, or
+              item: ja:word:ないし:ないし
+            - term: もしくは
+              match: or
+              item: ja:word:もしくは:もしくは
+            - term: 並びに
+              match: and also
+              item: ja:word:並びに:ならびに
+            - term: かつ
+              match: moreover, and
+              item: ja:word:かつ:かつ
+            - term: それゆえ
+              match: therefore
+              item: ja:word:それゆえ:それゆえ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: なんか
+              match: things like, something
+              item: ja:word:なんか:なんか
+            - term: なんだか
+              match: somehow
+              item: ja:word:なんだか:なんだか
+            - term: なんだかんだ
+              match: one thing or another
+              item: ja:word:なんだかんだ:なんだかんだ
+            - term: いっそ
+              match: rather, sooner
+              item: ja:word:いっそ:いっそ
+            - term: いざ
+              match: now (is the time)
+              item: ja:word:いざ:いざ
+  - key: ja-en:n1:hard-and-easy:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ややこしい:ややこしい
+      - ja:word:煩わしい:わずらわしい
+      - ja:word:窮屈:きゅうくつ
+      - ja:word:ショック:ショック
+      - ja:word:お手上げ:おてあげ
+      - ja:word:かろうじて:かろうじて
+      - ja:word:凌ぐ:しのぐ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: よって
+              match: consequently
+              item: ja:word:よって:よって
+            - term: あら
+              match: oh!
+              item: ja:word:あら:あら
+            - term: そこら
+              match: around there
+              item: ja:word:そこら:そこら
+            - term: ひいては
+              match: and by extension
+              item: ja:word:ひいては:ひいては
+            - term: しかしながら
+              match: however
+              item: ja:word:しかしながら:しかしながら
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さも
+              match: as if, truly
+              item: ja:word:さも:さも
+            - term: さほど
+              match: (not) so much
+              item: ja:word:さほど:さほど
+            - term: てんで
+              match: (not) at all
+              item: ja:word:てんで:てんで
+            - term: ろくに
+              match: (not) properly
+              item: ja:word:ろくに:ろくに
+            - term: いかに
+              match: how
+              item: ja:word:いかに:いかに
+  - key: ja-en:n1:hard-and-easy:kanji-1
+    type: kanji
+    title: Kanji 凌 勘 潔 煩 靖
+    status: published
+    items:
+      - ja:kanji:凌
+      - ja:kanji:勘
+      - ja:kanji:潔
+      - ja:kanji:煩
+      - ja:kanji:靖
+  - key: ja-en:n1:hard-and-easy:toki-ni
+    type: grammar
+    title: 'Now and then: 時に・折に触れて'
+    status: published
+    items:
+      - ja:grammar:toki-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “People sometimes make mistakes.”?
+          options:
+            - text: 人は時を間違える。
+            - text: 人は時と間違える。
+            - text: 人は時へ間違える。
+            - text: 人は時に間違える。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “From time to time I remember my hometown.”?
+          options:
+            - text: 折を触れて、故郷を思い出す。
+            - text: 折に触れて、故郷を思い出す。
+            - text: 折が触れて、故郷を思い出す。
+            - text: 折で触れて、故郷を思い出す。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 先生は折に触れて昨日の三時に来た。
+            - text: 先生は折に触れて生まれた。
+            - text: 先生は折に触れて背が高い。
+            - text: 先生は折に触れてその話をした。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「親は時に厳しくなければならない。」mean?
+          options:
+            - text: Parents must always be strict.
+            - text: Parents must never be strict.
+            - text: Parents must sometimes be strict.
+            - text: Parents were strict once.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「折に触れて手紙を書く」mean?
+          options:
+            - text: to write one letter in a hurry
+            - text: to fold a letter
+            - text: to write a letter every day at nine
+            - text: to write letters whenever there is a chance
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「時に、お母さんはお元気ですか。」do at the start?
+          options:
+            - text: It asks for the time.
+            - text: It says that time is short.
+            - text: 'It changes the subject: “by the way”.'
+            - text: It gives an order.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday word for 時に?
+          options:
+            - text: ときどき
+            - text: いつも
+            - text: すぐに
+            - text: まだ
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does 折 mean in 折に触れて?
+          options:
+            - text: a piece of paper
+            - text: an occasion
+            - text: a broken bone
+            - text: a box
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How do they sound?
+          options:
+            - text: written
+            - text: casual
+            - text: childish
+            - text: rude
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does 触れる mean by itself?
+          options:
+            - text: to touch
+            - text: to fold
+            - text: to forget
+            - text: to fall
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even a good doctor sometimes fails.
+          before: いい医者も
+          after: 失敗する。
+          accept:
+            - text: 時に
+            - text: ときに
+            - text: 時には
+            - text: ときには
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: From time to time I read this book. (use 本)
+          before: 折に触れてこの
+          after: を読む。
+          accept:
+            - text: 本
+            - text: ほん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They visit the temple from time to time.
+          before: 彼は折に
+          after: 寺を訪れる。
+          accept:
+            - text: 触れて
+            - text: ふれて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Words sometimes hurt people. (use 言葉)
+          before: ''
+          after: は時に人を傷つける。
+          accept:
+            - text: 言葉
+            - text: ことば
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My mother told that story from time to time.
+          before: 母は
+          after: 触れてその話をした。
+          accept:
+            - text: 折に
+            - text: おりに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Love is sometimes painful. (use 愛)
+          before: ''
+          after: は時につらいものだ。
+          accept:
+            - text: 愛
+            - text: あい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Nature is sometimes frightening. (use 自然)
+          before: ''
+          after: は時に恐ろしい。
+          accept:
+            - text: 自然
+            - text: しぜん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We meet from time to time and talk. (use 会う)
+          before: 折に触れて
+          after: 、話をする。
+          accept:
+            - text: 会って
+            - text: あって
+            - text: 会い
+            - text: あい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A lie is sometimes necessary.
+          answer:
+            text: 嘘も時に必要だ。
+            tiles:
+              - surface: 嘘
+                base: 嘘
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 時に
+                base: 時に
+                reading: ときに
+                item: ja:word:時:とき
+              - surface: 必要
+                base: 必要
+                reading: ひつよう
+                item: ja:word:必要:ひつよう
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They sometimes work all night.
+          answer:
+            text: 彼は時に朝まで働く。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 時に
+                base: 時に
+                reading: ときに
+                item: ja:word:時:とき
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They helped us from time to time.
+          answer:
+            text: 彼は折に触れて助けてくれた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 折
+                base: 折
+                reading: おり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 触れて
+                base: 触れる
+                reading: ふれて
+                item: ja:word:触れる:ふれる
+              - surface: 助けてくれた
+                base: 助ける
+                reading: たすけてくれた
+                item: ja:word:助ける:たすける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The sea is sometimes dangerous.
+          answer:
+            text: 海は時に危険だ。
+            tiles:
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 時に
+                base: 時に
+                reading: ときに
+                item: ja:word:時:とき
+              - surface: 危険
+                base: 危険
+                reading: きけん
+                item: ja:word:危険:きけん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I think of them from time to time.
+          answer:
+            text: 折に触れて彼を思い出す。
+            tiles:
+              - surface: 折
+                base: 折
+                reading: おり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 触れて
+                base: 触れる
+                reading: ふれて
+                item: ja:word:触れる:ふれる
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 思い出す
+                base: 思い出す
+                reading: おもいだす
+                item: ja:word:思い出す:おもいだす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:hard-and-easy:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:まごつく:まごつく
+      - ja:word:しくじる:しくじる
+      - ja:word:もくろみ:もくろみ
+      - ja:word:手近:てぢか
+      - ja:word:手遅れ:ておくれ
+      - ja:word:無難:ぶなん
+      - ja:word:勘弁:かんべん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まして
+              match: still more, still less
+              item: ja:word:まして:まして
+            - term: なおさら
+              match: all the more
+              item: ja:word:なおさら:なおさら
+            - term: 殊に
+              match: especially
+              item: ja:word:殊に:ことに
+            - term: とりわけ
+              match: above all
+              item: ja:word:とりわけ:とりわけ
+            - term: 何と
+              match: what, how
+              item: ja:word:何と:なんと
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さん
+              match: Mr., Ms.
+              item: ja:word:さん:さん
+            - term: 傍ら
+              match: beside, while
+              item: ja:word:傍ら:かたわら
+            - term: かねて
+              match: previously
+              item: ja:word:かねて:かねて
+            - term: おびただしい
+              match: immense (number)
+              item: ja:word:おびただしい:おびただしい
+            - term: ふんだん
+              match: plentiful
+              item: ja:word:ふんだん:ふんだん
+  - key: ja-en:n1:hard-and-easy:kanji-2
+    type: kanji
+    title: Kanji 鎌 桃 叙 硝 紗
+    status: published
+    items:
+      - ja:kanji:鎌
+      - ja:kanji:桃
+      - ja:kanji:叙
+      - ja:kanji:硝
+      - ja:kanji:紗
+  - key: ja-en:n1:hard-and-easy:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:hard-and-easy:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無能
+              match: incompetent
+              item: ja:word:無能:むのう
+            - term: 無知
+              match: ignorance
+              item: ja:word:無知:むち
+            - term: 無茶
+              match: absurd, reckless
+              item: ja:word:無茶:むちゃ
+            - term: むちゃくちゃ
+              match: a complete mess
+              item: ja:word:むちゃくちゃ:むちゃくちゃ
+            - term: 駄作
+              match: poor piece of work
+              item: ja:word:駄作:ださく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「煩わしい手続き」mean?
+          options:
+            - text: simple formalities
+            - text: free formalities
+            - text: troublesome formalities
+            - text: secret formalities
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「もうお手上げだ」mean?
+          options:
+            - text: I will raise my hand.
+            - text: There is nothing more I can do.
+            - text: I know the answer.
+            - text: I will help you.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おろそか
+              match: neglectful
+              item: ja:word:おろそか:おろそか
+            - term: 鈍る
+              match: to become dull
+              item: ja:word:鈍る:にぶる
+            - term: 未熟
+              match: unripe, inexperienced
+              item: ja:word:未熟:みじゅく
+            - term: 不当
+              match: unfair
+              item: ja:word:不当:ふとう
+            - term: 不評
+              match: bad reputation
+              item: ja:word:不評:ふひょう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「手遅れになる」mean?
+          options:
+            - text: to be quick
+            - text: to hurt one's hand
+            - text: to be given help
+            - text: to become too late
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「試験でしくじる」mean?
+          options:
+            - text: to pass a test
+            - text: to write a test
+            - text: to cheat in a test
+            - text: to do badly in a test
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不服
+              match: dissatisfaction
+              item: ja:word:不服:ふふく
+            - term: 不調
+              match: bad condition
+              item: ja:word:不調:ふちょう
+            - term: 不在
+              match: absence
+              item: ja:word:不在:ふざい
+            - term: 非難
+              match: blame
+              item: ja:word:非難:ひなん
+            - term: 偏見
+              match: prejudice
+              item: ja:word:偏見:へんけん
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: People sometimes make mistakes.
+          before: 人は
+          after: 間違える。
+          accept:
+            - text: 時に
+            - text: ときに
+            - text: 時には
+            - text: ときには
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: These shoes are tight. (use 窮屈)
+          before: この靴は
+          after: だ。
+          accept:
+            - text: 窮屈
+            - text: きゅうくつ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 指摘
+              match: pointing out
+              item: ja:word:指摘:してき
+            - term: そっけない
+              match: cold, curt
+              item: ja:word:そっけない:そっけない
+            - term: そっぽ
+              match: looking the other way
+              item: ja:word:そっぽ:そっぽ
+            - term: 閉口
+              match: being at a loss
+              item: ja:word:閉口:へいこう
+            - term: 不吉
+              match: unlucky
+              item: ja:word:不吉:ふきつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The news was a shock. (use ショック)
+          before: そのニュースは
+          after: だった。
+          accept:
+            - text: ショック
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I barely caught the train.
+          answer:
+            text: かろうじて電車に間に合った。
+            tiles:
+              - surface: かろうじて
+                base: かろうじて
+                reading: かろうじて
+                item: ja:word:かろうじて:かろうじて
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 間に合った
+                base: 間に合う
+                reading: まにあった
+                item: ja:word:間に合う:まにあう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: でかい
+              match: huge
+              item: ja:word:でかい:でかい
+            - term: おっかない
+              match: scary
+              item: ja:word:おっかない:おっかない
+            - term: 見せびらかす
+              match: to show off
+              item: ja:word:見せびらかす:みせびらかす
+            - term: 無用
+              match: useless, unnecessary
+              item: ja:word:無用:むよう
+            - term: 真心
+              match: sincerity
+              item: ja:word:真心:まごころ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This problem is complicated.
+          answer:
+            text: この問題はややこしい。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: ややこしい
+                base: ややこしい
+                reading: ややこしい
+                item: ja:word:ややこしい:ややこしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “concise”?
+          answerLanguage: target
+          accept:
+            - text: 簡潔
+            - text: かんけつ

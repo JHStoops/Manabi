@@ -1,0 +1,799 @@
+# N1 unit 111 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:going-too-far
+section: ja-en:n1-6
+title: Wear and tear
+status: published
+lessons:
+  - key: ja-en:n1:going-too-far:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:かする:かする
+      - ja:word:こぐ:こぐ
+      - ja:word:きしむ:きしむ
+      - ja:word:凝る:こる
+      - ja:word:懲りる:こりる
+      - ja:word:こだわる:こだわる
+      - ja:word:弱める:よわめる
+      - ja:word:無意味:むいみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真心
+              match: sincerity
+              item: ja:word:真心:まごころ
+            - term: 誠に
+              match: truly
+              item: ja:word:誠に:まことに
+            - term: 切実
+              match: pressing, earnest
+              item: ja:word:切実:せつじつ
+            - term: 痛切
+              match: keen, acute
+              item: ja:word:痛切:つうせつ
+            - term: 共感
+              match: sympathy (shared feeling)
+              item: ja:word:共感:きょうかん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 愚か
+              match: foolish
+              item: ja:word:愚か:おろか
+            - term: 落ち着き
+              match: calmness
+              item: ja:word:落ち着き:おちつき
+            - term: 落ち込む
+              match: to feel down
+              item: ja:word:落ち込む:おちこむ
+            - term: がっくり
+              match: dejected, limp
+              item: ja:word:がっくり:がっくり
+            - term: 尊い
+              match: precious, noble
+              item: ja:word:尊い:とうとい
+  - key: ja-en:n1:going-too-far:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:未開:みかい
+      - ja:word:違える:ちがえる
+      - ja:word:執着:しゅうちゃく
+      - ja:word:固定:こてい
+      - ja:word:頼み:たのみ
+      - ja:word:依存:いぞん
+      - ja:word:強いる:しいる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 共鳴
+              match: resonance
+              item: ja:word:共鳴:きょうめい
+            - term: 同感
+              match: same opinion
+              item: ja:word:同感:どうかん
+            - term: 同情
+              match: pity, sympathy
+              item: ja:word:同情:どうじょう
+            - term: 情け
+              match: mercy, compassion
+              item: ja:word:情け:なさけ
+            - term: 沈黙
+              match: silence
+              item: ja:word:沈黙:ちんもく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 尊ぶ
+              match: to value, to revere
+              item: ja:word:尊ぶ:たっとぶ
+            - term: はかない
+              match: fleeting
+              item: ja:word:はかない:はかない
+            - term: 無念
+              match: regret, chagrin
+              item: ja:word:無念:むねん
+            - term: 気質
+              match: character (of a trade)
+              item: ja:word:気質:かたぎ
+            - term: 個性
+              match: individuality
+              item: ja:word:個性:こせい
+  - key: ja-en:n1:going-too-far:kanji-1
+    type: kanji
+    title: Kanji 拒 懲 凝 執 尋
+    status: published
+    items:
+      - ja:kanji:拒
+      - ja:kanji:懲
+      - ja:kanji:凝
+      - ja:kanji:執
+      - ja:kanji:尋
+  - key: ja-en:n1:going-too-far:tote
+    type: grammar
+    title: 'Even such a one: とて'
+    status: published
+    items:
+      - ja:grammar:tote
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even a king is human.”?
+          options:
+            - text: 王だて人間だ。
+            - text: 王とで人間だ。
+            - text: 王ってて人間だ。
+            - text: 王とて人間だ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even a child cannot be forgiven for this.”?
+          options:
+            - text: 子供とて許すわけにはいかない。
+            - text: 子供ぐるみ許すわけにはいかない。
+            - text: 子供めいて許すわけにはいかない。
+            - text: 子供並み許すわけにはいかない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 机とて四角い形だ。
+            - text: 三時とて時間だ。
+            - text: 水とて飲んだ。
+            - text: 私とて同じ気持ちだ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼とて悪いと思っているだろう。」mean?
+          options:
+            - text: They think that everyone else is bad.
+            - text: I think that they are bad.
+            - text: They never feel that they are wrong.
+            - text: They too probably feel that they are in the wrong.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「泣いたとて、何も変わらない。」mean?
+          options:
+            - text: You cried, so everything changed.
+            - text: Even if you cry, nothing changes.
+            - text: Nothing makes me cry.
+            - text: If you cry, things will change.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生とて知らないことはある。」mean?
+          options:
+            - text: Teachers know everything.
+            - text: Teachers know nothing.
+            - text: There are things that even teachers do not know.
+            - text: Only teachers know it.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: から or ので
+            - text: も or でも
+            - text: まで or までに
+            - text: より or ほど
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: childish
+            - text: rude
+            - text: old and literary
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does 日曜日のこととて give?
+          options:
+            - text: a reason
+            - text: a wish
+            - text: an order
+            - text: a question
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What goes before とて in たとて?
+          options:
+            - text: the ます-form
+            - text: the た-form
+            - text: a noun and の
+            - text: a number
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I too want to go home. (use 私)
+          before: ''
+          after: とて家に帰りたい。
+          accept:
+            - text: 私
+            - text: わたし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even a doctor cannot cure everything. (use 医者)
+          before: ''
+          after: とて何でも治せるわけではない。
+          accept:
+            - text: 医者
+            - text: いしゃ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even the strong cry sometimes.
+          before: 強い人
+          after: 泣くことがある。
+          accept:
+            - text: とて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even if you run now, you will not be in time. (use 走る)
+          before: 今から
+          after: とて、間に合わない。
+          accept:
+            - text: 走った
+            - text: はしった
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even a friend does not know this. (use 友達)
+          before: ''
+          after: とてこのことは知らない。
+          accept:
+            - text: 友達
+            - text: ともだち
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even parents make mistakes. (use 親)
+          before: ''
+          after: とて間違えることはある。
+          accept:
+            - text: 親
+            - text: おや
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even winter is warm in this town.
+          before: この町では、冬
+          after: 暖かい。
+          accept:
+            - text: とて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even the president must keep the rules. (use 社長)
+          before: ''
+          after: とて規則は守らなければならない。
+          accept:
+            - text: 社長
+            - text: しゃちょう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even a bird has feelings.
+          answer:
+            text: 鳥とて気持ちがある。
+            tiles:
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 気持ち
+                base: 気持ち
+                reading: きもち
+                item: ja:word:気持ち:きもち
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They too are only human.
+          answer:
+            text: 彼とてただの人間だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: ただ
+                base: ただ
+                reading: ただ
+                item: ja:word:ただ:ただ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人間
+                base: 人間
+                reading: にんげん
+                item: ja:word:人間:にんげん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I too was once young.
+          answer:
+            text: 私とて若い時があった。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 若い
+                base: 若い
+                reading: わかい
+                item: ja:word:若い:わかい
+              - surface: 時
+                base: 時
+                reading: とき
+                item: ja:word:時:とき
+              - surface: が
+                base: が
+                reading: が
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even a teacher gets angry.
+          answer:
+            text: 先生とて怒ることがある。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 怒る
+                base: 怒る
+                reading: おこる
+                item: ja:word:怒る:おこる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I too am afraid.
+          answer:
+            text: 私とて怖い。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: と
+                base: と
+                reading: と
+              - surface: て
+                base: て
+                reading: て
+              - surface: 怖い
+                base: 怖い
+                reading: こわい
+                item: ja:word:怖い:こわい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:going-too-far:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:強いて:しいて
+      - ja:word:むやみに:むやみに
+      - ja:word:物足りない:ものたりない
+      - ja:word:よそ見:よそみ
+      - ja:word:孤立:こりつ
+      - ja:word:拒否:きょひ
+      - ja:word:拒絶:きょぜつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 決まり悪い
+              match: embarrassed
+              item: ja:word:決まり悪い:きまりわるい
+            - term: 面目
+              match: honor, face
+              item: ja:word:面目:めんぼく
+            - term: 配慮
+              match: consideration
+              item: ja:word:配慮:はいりょ
+            - term: 気兼ね
+              match: hesitation, constraint
+              item: ja:word:気兼ね:きがね
+            - term: 心地
+              match: feeling, sensation
+              item: ja:word:心地:ここち
+  - key: ja-en:n1:going-too-far:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:辞退:じたい
+      - ja:word:抜かす:ぬかす
+      - ja:word:乱す:みだす
+      - ja:word:とかく:とかく
+      - ja:word:つじつま:つじつま
+      - ja:word:目方:めかた
+      - ja:word:まちまち:まちまち
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 心得
+              match: knowledge, rules
+              item: ja:word:心得:こころえ
+            - term: 案じる
+              match: to worry about
+              item: ja:word:案じる:あんじる
+            - term: 顧みる
+              match: to look back on
+              item: ja:word:顧みる:かえりみる
+            - term: 省みる
+              match: to reflect on oneself
+              item: ja:word:省みる:かえりみる
+            - term: 惜しむ
+              match: to regret, to spare
+              item: ja:word:惜しむ:おしむ
+  - key: ja-en:n1:going-too-far:kanji-2
+    type: kanji
+    title: Kanji 棚 碑 嶺 杏 弐
+    status: published
+    items:
+      - ja:kanji:棚
+      - ja:kanji:碑
+      - ja:kanji:嶺
+      - ja:kanji:杏
+      - ja:kanji:弐
+  - key: ja-en:n1:going-too-far:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:going-too-far:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: きちっと
+              match: exactly, properly
+              item: ja:word:きちっと:きちっと
+            - term: きっかり
+              match: exactly (on time)
+              item: ja:word:きっかり:きっかり
+            - term: きっちり
+              match: tightly, precisely
+              item: ja:word:きっちり:きっちり
+            - term: がっしり
+              match: solidly built
+              item: ja:word:がっしり:がっしり
+            - term: がっちり
+              match: firmly, shrewd
+              item: ja:word:がっちり:がっちり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「肩が凝る」mean?
+          options:
+            - text: to have wide shoulders
+            - text: to have stiff shoulders
+            - text: to break a shoulder
+            - text: to raise one's shoulders
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「物にこだわる」mean?
+          options:
+            - text: to be particular about things
+            - text: to throw things away
+            - text: to lose things
+            - text: to share things
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: すんなり
+              match: smoothly, slender
+              item: ja:word:すんなり:すんなり
+            - term: ずらっと
+              match: in a long row
+              item: ja:word:ずらっと:ずらっと
+            - term: ずるずる
+              match: dragging
+              item: ja:word:ずるずる:ずるずる
+            - term: 混同
+              match: mixing up
+              item: ja:word:混同:こんどう
+            - term: 混む
+              match: to be crowded
+              item: ja:word:混む:こむ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「意見がまちまちだ」mean?
+          options:
+            - text: Everyone agrees.
+            - text: Nobody has an opinion.
+            - text: The opinion is wrong.
+            - text: Opinions differ.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「つじつまが合わない」mean?
+          options:
+            - text: The story does not add up.
+            - text: The shoes do not fit.
+            - text: The time does not suit us.
+            - text: The two do not get along.
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かさばる
+              match: to be bulky
+              item: ja:word:かさばる:かさばる
+            - term: かさむ
+              match: to pile up
+              item: ja:word:かさむ:かさむ
+            - term: もろに
+              match: full on, directly
+              item: ja:word:もろに:もろに
+            - term: こもる
+              match: to shut oneself in
+              item: ja:word:こもる:こもる
+            - term: 込める
+              match: to put into
+              item: ja:word:込める:こめる
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even a king is human.
+          before: 王
+          after: 人間だ。
+          accept:
+            - text: とて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not look away while driving. (use よそ見)
+          before: 運転中に
+          after: をするな。
+          accept:
+            - text: よそ見
+            - text: よそみ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おおい
+              match: hey!
+              item: ja:word:おおい:おおい
+            - term: 留める
+              match: to stop, to keep in place
+              item: ja:word:留める:とどめる
+            - term: 滞る
+              match: to be held up
+              item: ja:word:滞る:とどこおる
+            - term: 停滞
+              match: standstill
+              item: ja:word:停滞:ていたい
+            - term: 整える
+              match: to put in order
+              item: ja:word:整える:ととのえる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They declined the prize. (use 辞退)
+          before: 彼は賞を
+          after: した。
+          accept:
+            - text: 辞退
+            - text: じたい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The island was isolated by the storm.
+          answer:
+            text: 島は嵐で孤立した。
+            tiles:
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 嵐
+                base: 嵐
+                reading: あらし
+                item: ja:word:嵐:あらし
+              - surface: で
+                base: で
+                reading: で
+              - surface: 孤立した
+                base: 孤立する
+                reading: こりつした
+                item: ja:word:孤立:こりつ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 収まる
+              match: to fit in, to settle
+              item: ja:word:収まる:おさまる
+            - term: 治まる
+              match: to calm down
+              item: ja:word:治まる:おさまる
+            - term: 漏れる
+              match: to leak out
+              item: ja:word:漏れる:もれる
+            - term: 漏る
+              match: to leak
+              item: ja:word:漏る:もる
+            - term: 漏らす
+              match: to let out
+              item: ja:word:漏らす:もらす
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I learned my lesson from the failure.
+          answer:
+            text: 失敗に懲りた。
+            tiles:
+              - surface: 失敗
+                base: 失敗
+                reading: しっぱい
+                item: ja:word:失敗:しっぱい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 懲りた
+                base: 懲りる
+                reading: こりた
+                item: ja:word:懲りる:こりる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “refusal”?
+          answerLanguage: target
+          accept:
+            - text: 拒否
+            - text: きょひ
+            - text: 拒絶
+            - text: きょぜつ
