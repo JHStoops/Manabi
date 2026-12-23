@@ -1,0 +1,1393 @@
+# A2 unit 98. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:personality-more
+section: es-en:a2-4
+title: Character
+status: published
+lessons:
+  - key: es-en:a2:personality-more:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:ambicioso
+      - es:word:generoso
+      - es:word:sociable
+      - es:word:rebelde
+      - es:word:loco
+      - es:word:dinámico
+      - es:word:eficaz
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: girar
+              match: to turn
+              item: es:word:girar
+            - term: doblar
+              match: to fold
+              item: es:word:doblar
+            - term: cruce
+              match: crossing
+              item: es:word:cruce
+            - term: cartel
+              match: poster
+              item: es:word:cartel
+            - term: rumbo
+              match: direction
+              item: es:word:rumbo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: camión
+              match: truck
+              item: es:word:camión
+            - term: callejero
+              match: street
+              item: es:word:callejero
+            - term: exterior
+              match: outer
+              item: es:word:exterior
+            - term: girar
+              match: to turn
+              item: es:word:girar
+            - term: doblar
+              match: to fold
+              item: es:word:doblar
+  - key: es-en:a2:personality-more:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:práctico
+      - es:word:sentimental
+      - es:word:creativo
+      - es:word:autoritario
+      - es:word:discreto
+      - es:word:digno
+      - es:word:bohemio
+      - es:word:cosmopolita
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recto
+              match: straight
+              item: es:word:recto
+            - term: anterior
+              match: previous
+              item: es:word:anterior
+            - term: borde
+              match: edge
+              item: es:word:borde
+            - term: todoterreno
+              match: off-road vehicle
+              item: es:word:todoterreno
+            - term: superior
+              match: upper
+              item: es:word:superior
+  - key: es-en:a2:personality-more:comparatives-review
+    type: grammar
+    title: 'Más ambicioso, mejor, mayor: comparing people'
+    status: published
+    items:
+      - es:grammar:comparatives-review
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana is more sociable than her sister.”?
+          options:
+            - text: Ana es más sociable que su hermana.
+            - text: Ana es más sociable de su hermana.
+            - text: Ana es tan sociable que su hermana.
+            - text: Ana es más sociable como su hermana.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Carlos is much more generous than his boss.”?
+          options:
+            - text: Carlos es mucho más generoso que su jefe.
+            - text: Carlos es muy más generoso que su jefe.
+            - text: Carlos es mucho generoso que su jefe.
+            - text: Carlos es muchos más generoso que su jefe.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My brother cooks better than I do.”?
+          options:
+            - text: Mi hermano cocina más bien que yo.
+            - text: Mi hermano cocina mejor que mí.
+            - text: Mi hermano cocina más mejor que yo.
+            - text: Mi hermano cocina mejor que yo.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Lucía is five years younger than her husband.”?
+          options:
+            - text: Lucía es cinco años menos que su esposo.
+            - text: Lucía es cinco años mayor que su esposo.
+            - text: Lucía es cinco años menor que su esposo.
+            - text: Lucía tiene cinco años menor que su esposo.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “De joven, mi padre era mucho más rebelde que yo.” mean?
+          options:
+            - text: When I was young, I was much more rebellious than my father.
+            - text: My father is as rebellious as I am.
+            - text: When he was young, my father was much more rebellious than I am.
+            - text: My father was less rebellious when he was young.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi nueva jefa es menos autoritaria que la anterior.” mean?
+          options:
+            - text: My new boss is more authoritarian than the last one.
+            - text: My last boss was less authoritarian than the new one.
+            - text: My new boss is less authoritarian than the last one.
+            - text: My new boss is not authoritarian at all.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ese día canté peor que nunca.” mean?
+          options:
+            - text: That day I sang worse than ever.
+            - text: I never sang worse than you.
+            - text: That day I did not sing.
+            - text: I never sing well.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mis hermanas ___ ya viven solas.” (the older ones) Which word fits?
+          options:
+            - text: mayor
+            - text: más viejas que
+            - text: mejores
+            - text: mayores
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Tú eres más práctico que ___.” Which word is missing?
+          options:
+            - text: mí
+            - text: me
+            - text: yo
+            - text: mi
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Marta is 30 and Luis is 28. Which sentence is true?
+          options:
+            - text: Luis es mayor que Marta.
+            - text: Marta es menor que Luis.
+            - text: Marta es mejor que Luis.
+            - text: Marta es mayor que Luis.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Sofía is more ambitious than her brothers.
+          before: 'Sofía es más ambiciosa '
+          after: ' sus hermanos.'
+          accept:
+            - text: que
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My grandfather is much more creative than I am.
+          before: 'Mi abuelo es '
+          after: ' más creativo que yo.'
+          accept:
+            - text: mucho
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Pablo is less discreet than Ana.
+          before: 'Pablo es '
+          after: ' discreto que Ana.'
+          accept:
+            - text: menos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Your Spanish is better than my English. (to a friend)
+          before: 'Tu español es '
+          after: ' que mi inglés.'
+          accept:
+            - text: mejor
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am two years older than my sister.
+          before: 'Soy dos años '
+          after: ' que mi hermana.'
+          accept:
+            - text: mayor
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This singer is worse than the other one. (a man)
+          before: 'Este cantante es '
+          after: ' que el otro.'
+          accept:
+            - text: peor
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My daughter is more practical than her father.
+          answer:
+            text: Mi hija es más práctica que su padre.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hija
+                base: hijo
+                reading: hija
+                item: es:word:hijo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: práctica
+                base: práctico
+                reading: práctica
+                item: es:word:práctico
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+          distractors:
+            - surface: práctico
+              base: práctico
+              reading: práctico
+              item: es:word:práctico
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am much less shy than before. (a woman)
+          answer:
+            text: Soy mucho menos tímida que antes.
+            tiles:
+              - surface: soy
+                base: ser
+                reading: soy
+                item: es:word:ser
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: tímida
+                base: tímido
+                reading: tímida
+                item: es:word:tímido
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+          distractors:
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: His younger brother is very sentimental.
+          answer:
+            text: Su hermano menor es muy sentimental.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: menor
+                base: menor
+                reading: menor
+                item: es:word:menor
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: sentimental
+                base: sentimental
+                reading: sentimental
+                item: es:word:sentimental
+          distractors:
+            - surface: menos
+              base: menos
+              reading: menos
+              item: es:word:menos
+            - surface: joven
+              base: joven
+              reading: joven
+              item: es:word:joven
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Nobody works better than Elena.
+          answer:
+            text: Nadie trabaja mejor que Elena.
+            tiles:
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: Elena
+                base: Elena
+                reading: Elena
+          distractors:
+            - surface: bien
+              base: bien
+              reading: bien
+              item: es:word:bien
+            - surface: más
+              base: más
+              reading: más
+              item: es:word:más
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Our new secretary is more efficient than the previous one. (a woman)
+          answer:
+            text: Nuestra nueva secretaria es más eficaz que la anterior.
+            tiles:
+              - surface: nuestra
+                base: nuestro
+                reading: nuestra
+                item: es:word:nuestro
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+              - surface: secretaria
+                base: secretario
+                reading: secretaria
+                item: es:word:secretario
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: eficaz
+                base: eficaz
+                reading: eficaz
+                item: es:word:eficaz
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: anterior
+                base: anterior
+                reading: anterior
+                item: es:word:anterior
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My aunt is older than my mother.
+          answer:
+            text: Mi tía es mayor que mi madre.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: tía
+                base: tío
+                reading: tía
+                item: es:word:tío
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mayor
+                base: mayor
+                reading: mayor
+                item: es:word:mayor
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 6
+              - 5
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The city is more cosmopolitan than it was before.
+          answer:
+            text: La ciudad es más cosmopolita que antes.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: cosmopolita
+                base: cosmopolita
+                reading: cosmopolita
+                item: es:word:cosmopolita
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+  - key: es-en:a2:personality-more:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:defecto
+      - es:word:cualidad
+      - es:word:comportamiento
+      - es:word:honor
+      - es:word:machista
+      - es:word:estúpido
+      - es:word:guay
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: localizar
+              match: to locate
+              item: es:word:localizar
+            - term: línea
+              match: line
+              item: es:word:línea
+            - term: céntrico
+              match: central
+              item: es:word:céntrico
+            - term: enfrente
+              match: opposite
+              item: es:word:enfrente
+            - term: fondo
+              match: bottom
+              item: es:word:fondo
+  - key: es-en:a2:personality-more:tanto-como
+    type: grammar
+    title: 'Tanto dinero como: as much, as many'
+    status: published
+    items:
+      - es:grammar:tanto-como
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not have as much money as my boss.”?
+          options:
+            - text: No tengo tan dinero como mi jefe.
+            - text: No tengo tanto dinero que mi jefe.
+            - text: No tengo tanta dinero como mi jefe.
+            - text: No tengo tanto dinero como mi jefe.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana has as much patience as her mother.”?
+          options:
+            - text: Ana tiene tanto paciencia como su madre.
+            - text: Ana tiene tanta paciencia como su madre.
+            - text: Ana tiene tan paciencia como su madre.
+            - text: Ana tiene tanta paciencia que su madre.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My sisters study as much as I do.”?
+          options:
+            - text: Mis hermanas estudian tantas como yo.
+            - text: Mis hermanas estudian tan como yo.
+            - text: Mis hermanas estudian tanto que yo.
+            - text: Mis hermanas estudian tanto como yo.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There were as many men as women.”?
+          options:
+            - text: Había tantas hombres como mujeres.
+            - text: Había tan hombres como mujeres.
+            - text: Había tantos hombres como mujeres.
+            - text: Había más hombres que mujeres.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No hablo tanto como mi hermano.” mean?
+          options:
+            - text: I do not talk as much as my brother.
+            - text: I do not talk to my brother much.
+            - text: My brother does not talk as much as I do.
+            - text: I talk more than my brother.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Este edificio tiene tantas ventanas como el otro.” mean?
+          options:
+            - text: This building has more windows than the other one.
+            - text: This building has fewer windows than the other one.
+            - text: This building has as many windows as the other one.
+            - text: Neither of the buildings has windows.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hacía tanto frío como hoy.” mean?
+          options:
+            - text: It was colder than today.
+            - text: It was as cold as today.
+            - text: It is so cold today.
+            - text: It was not as cold as today.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mi hijo es ___ rebelde como yo a su edad.” Which word is missing?
+          options:
+            - text: tanto
+            - text: tan
+            - text: tanta
+            - text: más
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Elena tiene ___ libros como la biblioteca.” Which word is missing?
+          options:
+            - text: tan
+            - text: tantas
+            - text: tantos
+            - text: tanto
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Carlos works 40 hours a week and Ana works 40 hours. Which sentence is
+            true?
+          options:
+            - text: Ana trabaja más que Carlos.
+            - text: Ana no trabaja tanto como Carlos.
+            - text: Ana trabaja tanto como Carlos.
+            - text: Carlos trabaja menos que Ana.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not have as much time as you. (to a friend)
+          before: 'No tengo '
+          after: ' tiempo como tú.'
+          accept:
+            - text: tanto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My brother has as many faults as I do.
+          before: 'Mi hermano tiene '
+          after: ' defectos como yo.'
+          accept:
+            - text: tantos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We do not travel as much as before.
+          before: 'No viajamos '
+          after: ' como antes.'
+          accept:
+            - text: tanto
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She has as many good qualities as her sister.
+          before: 'Tiene '
+          after: ' buenas cualidades como su hermana.'
+          accept:
+            - text: tantas
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Nobody has as much luck as Luis.
+          before: 'Nadie tiene tanta suerte '
+          after: ' Luis.'
+          accept:
+            - text: como
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This job is as important as yours. (to a friend)
+          before: 'Este trabajo es '
+          after: ' importante como el tuyo.'
+          accept:
+            - text: tan
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not have as many friends as my sister.
+          answer:
+            text: No tengo tantos amigos como mi hermana.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: tantos
+                base: tanto
+                reading: tantos
+                item: es:word:tanto
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          distractors:
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Today there are not as many people as yesterday.
+          answer:
+            text: Hoy no hay tanta gente como ayer.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: tanta
+                base: tanto
+                reading: tanta
+                item: es:word:tanto
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: ayer
+                base: ayer
+                reading: ayer
+                item: es:word:ayer
+          distractors:
+            - surface: tantas
+              base: tanto
+              reading: tantas
+              item: es:word:tanto
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Pablo sleeps as much as a baby.
+          answer:
+            text: Pablo duerme tanto como un bebé.
+            tiles:
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+              - surface: duerme
+                base: dormir
+                reading: duerme
+                item: es:word:dormir
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+          distractors:
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I read as many books as you do. (to a friend)
+          answer:
+            text: Leo tantos libros como tú.
+            tiles:
+              - surface: leo
+                base: leer
+                reading: leo
+                item: es:word:leer
+              - surface: tantos
+                base: tanto
+                reading: tantos
+                item: es:word:tanto
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+          distractors:
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My father does not smoke as much as before.
+          answer:
+            text: Mi padre no fuma tanto como antes.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: fuma
+                base: fumar
+                reading: fuma
+                item: es:word:fumar
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We drink as much coffee as you do. (to several people)
+          answer:
+            text: Tomamos tanto café como ustedes.
+            tiles:
+              - surface: tomamos
+                base: tomar
+                reading: tomamos
+                item: es:word:tomar
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: ustedes
+                base: usted
+                reading: ustedes
+                item: es:word:usted
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: This house does not have as much light as the other one.
+          answer:
+            text: Esta casa no tiene tanta luz como la otra.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: tanta
+                base: tanto
+                reading: tanta
+                item: es:word:tanto
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+              - 7
+              - 8
+  - key: es-en:a2:personality-more:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:personality-more:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “His behavior was very strange.”?
+          options:
+            - text: Su honor fue muy extraño.
+            - text: Su cualidad fue muy extraña.
+            - text: Su comportamiento fue muy extraño.
+            - text: Su defecto fue muy extraño.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Es un hombre muy ambicioso, pero poco generoso.” mean?
+          options:
+            - text: He is a very generous man, but not very ambitious.
+            - text: He is a little ambitious and very generous.
+            - text: He is neither ambitious nor generous.
+            - text: He is a very ambitious man, but not very generous.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A person who can keep a secret is…
+          options:
+            - text: loca
+            - text: autoritaria
+            - text: rebelde
+            - text: discreta
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A man who thinks that women should not work is…
+          options:
+            - text: bohemio
+            - text: cosmopolita
+            - text: creativo
+            - text: machista
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “defecto”?
+          options:
+            - text: cualidad
+            - text: honor
+            - text: comportamiento
+            - text: peligro
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My brother is not as sociable as I am.
+          before: 'Mi hermano no es '
+          after: ' sociable como yo.'
+          accept:
+            - text: tan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Drink water and rest, please. (to several people)
+          before: 'Beban agua y '
+          after: ', por favor.'
+          accept:
+            - text: descansen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This doctor is better than the last one. (a man)
+          before: 'Este médico es '
+          after: ' que el anterior.'
+          accept:
+            - text: mejor
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have as much work as you. (to a friend)
+          answer:
+            text: Tengo tanto trabajo como tú.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+          distractors:
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When he was young, my grandfather was a little crazy.
+          answer:
+            text: De joven, mi abuelo era un poco loco.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: joven
+                base: joven
+                reading: joven
+                item: es:word:joven
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: loco
+                base: loco
+                reading: loco
+                item: es:word:loco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: obligar
+              match: to force
+              item: es:word:obligar
+            - term: obligatorio
+              match: compulsory
+              item: es:word:obligatorio
+            - term: respetar
+              match: to respect
+              item: es:word:respetar
+            - term: ley
+              match: law
+              item: es:word:ley
+            - term: autoridad
+              match: authority
+              item: es:word:autoridad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: suficiente
+              match: enough
+              item: es:word:suficiente
+            - term: reciclaje
+              match: recycling
+              item: es:word:reciclaje
+            - term: contaminar
+              match: to pollute
+              item: es:word:contaminar
+            - term: envase
+              match: container
+              item: es:word:envase
+            - term: condición
+              match: condition
+              item: es:word:condición
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: válido
+              match: valid
+              item: es:word:válido
+            - term: norma
+              match: rule
+              item: es:word:norma
+            - term: acceso
+              match: access
+              item: es:word:acceso
+            - term: clave
+              match: key
+              item: es:word:clave
+            - term: avisar
+              match: to let know
+              item: es:word:avisar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aviso
+              match: notice
+              item: es:word:aviso
+            - term: término
+              match: term
+              item: es:word:término
+            - term: doctor
+              match: doctor
+              item: es:word:doctor
+            - term: dentista
+              match: dentist
+              item: es:word:dentista
+            - term: consulta
+              match: consultation
+              item: es:word:consulta

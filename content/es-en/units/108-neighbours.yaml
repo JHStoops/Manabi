@@ -1,0 +1,1326 @@
+# A2 unit 108. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:neighbours
+section: es-en:a2-4
+title: Neighbors
+status: published
+lessons:
+  - key: es-en:a2:neighbours:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:barriada
+      - es:word:comunitario
+      - es:word:molesto
+      - es:word:cuidador
+      - es:word:tranquilidad
+      - es:word:solidaridad
+      - es:word:voluntario
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: prenda
+              match: garment
+              item: es:word:prenda
+            - term: calzado
+              match: footwear
+              item: es:word:calzado
+            - term: manga
+              match: sleeve
+              item: es:word:manga
+            - term: botón
+              match: button
+              item: es:word:botón
+            - term: cinta
+              match: ribbon
+              item: es:word:cinta
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: media
+              match: stocking
+              item: es:word:media
+            - term: aquel
+              match: that
+              item: es:word:aquel
+            - term: amarillo
+              match: yellow
+              item: es:word:amarillo
+            - term: marrón
+              match: brown
+              item: es:word:marrón
+            - term: rosado
+              match: pink
+              item: es:word:rosado
+  - key: es-en:a2:neighbours:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:agradecer
+      - es:word:anfitrión
+      - es:word:acogida
+      - es:word:vigilar
+      - es:word:vigilante
+      - es:word:caridad
+      - es:word:comodidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuero
+              match: leather
+              item: es:word:cuero
+            - term: seda
+              match: silk
+              item: es:word:seda
+            - term: algodón
+              match: cotton
+              item: es:word:algodón
+            - term: tela
+              match: cloth
+              item: es:word:tela
+            - term: gorro
+              match: hat
+              item: es:word:gorro
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: beige
+              match: beige
+              item: es:word:beige
+            - term: blando
+              match: soft
+              item: es:word:blando
+            - term: seleccionar
+              match: to select
+              item: es:word:seleccionar
+            - term: estreno
+              match: premiere
+              item: es:word:estreno
+            - term: apretar
+              match: to press
+              item: es:word:apretar
+  - key: es-en:a2:neighbours:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:ambos
+      - es:word:cualquier
+      - es:word:propiedad
+      - es:word:gas
+      - es:word:guardería
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pijama
+              match: pajamas
+              item: es:word:pijama
+            - term: chompa
+              match: sweater
+              item: es:word:chompa
+            - term: poncho
+              match: poncho
+              item: es:word:poncho
+            - term: pañuelo
+              match: scarf
+              item: es:word:pañuelo
+            - term: vestido
+              match: dress
+              item: es:word:vestido
+  - key: es-en:a2:neighbours:ambos-cada-todos
+    type: grammar
+    title: 'Ambos, cada uno, todos: both, each, all'
+    status: published
+    items:
+      - es:grammar:ambos-cada-todos
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Both sisters live here.”?
+          options:
+            - text: Ambas hermanas viven aquí.
+            - text: Las ambas hermanas viven aquí.
+            - text: Ambos hermanas viven aquí.
+            - text: Ambas hermana vive aquí.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Each neighbor brought something.”?
+          options:
+            - text: Cada vecinos trajeron algo.
+            - text: Cada vecino trajo algo.
+            - text: Cadas vecinos trajeron algo.
+            - text: Todo vecino trajeron algo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Everybody is here.”?
+          options:
+            - text: Todos están aquí.
+            - text: Todos está aquí.
+            - text: Cada están aquí.
+            - text: Todo están aquí.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “They both work at the daycare. (two women)”?
+          options:
+            - text: Dos trabajan en la guardería.
+            - text: Los dos trabajan en la guardería.
+            - text: Las dos trabajan en la guardería.
+            - text: Cada dos trabajan en la guardería.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Cada uno pagó su comida.” mean?
+          options:
+            - text: One person paid for all the food.
+            - text: Nobody paid for the food.
+            - text: They paid for one meal.
+            - text: Each one paid for their own food.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Todos los apartamentos tienen gas.” mean?
+          options:
+            - text: Some of the apartments have gas.
+            - text: Both apartments have gas.
+            - text: Each gas station has apartments.
+            - text: All the apartments have gas.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Me gustan ambos.” mean?
+          options:
+            - text: I like neither of them.
+            - text: I like both.
+            - text: I like all of them.
+            - text: They both like me.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ana y Marta son voluntarias. ___ ayudan en el barrio.” Which one fits?
+          options:
+            - text: Ambas
+            - text: Ambos
+            - text: Cada
+            - text: Todo
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ piso tiene cuatro apartamentos.” Which word fits?
+          options:
+            - text: Todos
+            - text: Cada
+            - text: Ambos
+            - text: Todos los
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Hay tres llaves, una para ___.” (three brothers) Which one fits?
+          options:
+            - text: cada
+            - text: ambos
+            - text: cada unos
+            - text: cada uno
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Both properties are for sale.
+          before: ''
+          after: ' propiedades están en venta.'
+          accept:
+            - text: Ambas
+            - text: Las dos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Each house has a garden.
+          before: ''
+          after: ' casa tiene jardín.'
+          accept:
+            - text: Cada
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: All the neighbors know each other.
+          before: ''
+          after: ' los vecinos se conocen.'
+          accept:
+            - text: Todos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I like the two dresses. I am going to buy both.
+          before: 'Me gustan los dos vestidos. Voy a comprar '
+          after: .
+          accept:
+            - text: ambos
+            - text: los dos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Each of my sisters has a car.
+          before: 'Cada '
+          after: ' de mis hermanas tiene carro.'
+          accept:
+            - text: una
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Everybody wants peace and quiet.
+          before: 'Todos '
+          after: ' tranquilidad.'
+          accept:
+            - text: quieren
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Each volunteer works two hours.
+          answer:
+            text: Cada voluntario trabaja dos horas.
+            tiles:
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: voluntario
+                base: voluntario
+                reading: voluntario
+                item: es:word:voluntario
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: horas
+                base: hora
+                reading: horas
+                item: es:word:hora
+          distractors:
+            - surface: todos
+              base: todo
+              reading: todos
+              item: es:word:todo
+            - surface: trabajan
+              base: trabajar
+              reading: trabajan
+              item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Both buildings have a guard.
+          answer:
+            text: Ambos edificios tienen vigilante.
+            tiles:
+              - surface: ambos
+                base: ambos
+                reading: ambos
+                item: es:word:ambos
+              - surface: edificios
+                base: edificio
+                reading: edificios
+                item: es:word:edificio
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: vigilante
+                base: vigilante
+                reading: vigilante
+                item: es:word:vigilante
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: ambas
+              base: ambos
+              reading: ambas
+              item: es:word:ambos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I gave a gift to each child.
+          answer:
+            text: Le di un regalo a cada niño.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: di
+                base: dar
+                reading: di
+                item: es:word:dar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: regalo
+                base: regalo
+                reading: regalo
+                item: es:word:regalo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: todos
+              base: todo
+              reading: todos
+              item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Not all the neighbors are annoying.
+          answer:
+            text: No todos los vecinos son molestos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: vecinos
+                base: vecino
+                reading: vecinos
+                item: es:word:vecino
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: molestos
+                base: molesto
+                reading: molestos
+                item: es:word:molesto
+          distractors:
+            - surface: cada
+              base: cada
+              reading: cada
+              item: es:word:cada
+            - surface: nadie
+              base: nadie
+              reading: nadie
+              item: es:word:nadie
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Each one has his own key.
+          answer:
+            text: Cada uno tiene su propia llave.
+            tiles:
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: uno
+                base: uno
+                reading: uno
+                item: es:word:uno
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: propia
+                base: propio
+                reading: propia
+                item: es:word:propio
+              - surface: llave
+                base: llave
+                reading: llave
+                item: es:word:llave
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Both were grateful for the dinner. (two women)
+          answer:
+            text: Ambas agradecieron la cena.
+            tiles:
+              - surface: ambas
+                base: ambos
+                reading: ambas
+                item: es:word:ambos
+              - surface: agradecieron
+                base: agradecer
+                reading: agradecieron
+                item: es:word:agradecer
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cena
+                base: cena
+                reading: cena
+                item: es:word:cena
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Both are right. (two men)
+          answer:
+            text: Ambos tienen razón.
+            tiles:
+              - surface: ambos
+                base: ambos
+                reading: ambos
+                item: es:word:ambos
+              - surface: tienen
+                base: tener
+                reading: tienen
+                item: es:word:tener
+              - surface: razón
+                base: razón
+                reading: razón
+                item: es:word:razón
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+  - key: es-en:a2:neighbours:indefinite-cualquier
+    type: grammar
+    title: 'Cualquier día, cualquiera: any at all'
+    status: published
+    items:
+      - es:grammar:indefinite-cualquier
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You can come any day. (to a friend)”?
+          options:
+            - text: Puedes venir cualquiera día.
+            - text: Puedes venir algún días.
+            - text: Puedes venir cualquier día.
+            - text: Puedes venir cualquier de día.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Anyone can do it.”?
+          options:
+            - text: Cualquier puede hacerlo.
+            - text: Cualquiera puede hacerlo.
+            - text: Alguno puede hacerlo todo.
+            - text: Cualquiera pueden hacerlo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I did not see anyone.”?
+          options:
+            - text: No vi a cualquiera.
+            - text: No vi a nadie.
+            - text: No vi cualquier.
+            - text: No vi a alguien.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You can choose any of the two. (to a friend)”?
+          options:
+            - text: Puedes escoger cualquier de los dos.
+            - text: Puedes escoger cualquiera de los dos.
+            - text: Puedes escoger ambos de los dos.
+            - text: Puedes escoger cualquieras de los dos.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi perro come cualquier cosa.” mean?
+          options:
+            - text: My dog does not eat anything.
+            - text: My dog eats anything.
+            - text: My dog eats something every day.
+            - text: My dog ate everything.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Llámame a cualquier hora.” mean?
+          options:
+            - text: Call me at any time.
+            - text: Call me in an hour.
+            - text: Tell me what time to call.
+            - text: Call me every hour.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Era un martes cualquiera.” mean?
+          options:
+            - text: It was an ordinary Tuesday.
+            - text: It was a very special Tuesday.
+            - text: It could be on any Tuesday.
+            - text: It was every Tuesday.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “—¿Qué quieres comer? —___, tengo mucha hambre.” Which one fits?
+          options:
+            - text: Ninguna cosa
+            - text: Cualquiera cosa
+            - text: Nadie
+            - text: Cualquier cosa
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Tienes ___ pregunta?” Which word fits?
+          options:
+            - text: alguna
+            - text: cualquiera
+            - text: cualquier de
+            - text: ninguna vez
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “No tengo ___ problema.” Which word fits?
+          options:
+            - text: cualquier
+            - text: algún
+            - text: cualquiera
+            - text: ningún
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You can ask at any store. (to a friend)
+          before: 'Puedes preguntar en '
+          after: ' tienda.'
+          accept:
+            - text: cualquier
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Which one do you want? Any one.
+          before: '¿Cuál quieres? '
+          after: .
+          accept:
+            - text: Cualquiera
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Any teacher knows that.
+          before: ''
+          after: ' profesor sabe eso.'
+          accept:
+            - text: Cualquier
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not have any excuse.
+          before: 'No tengo '
+          after: ' excusa.'
+          accept:
+            - text: ninguna
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Anyone can make a mistake. (use equivocarse)
+          before: ''
+          after: ' se puede equivocar.'
+          accept:
+            - text: Cualquiera
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: At any time of the year it is hot here.
+          before: 'Aquí hace calor en '
+          after: ' época del año.'
+          accept:
+            - text: cualquier
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I can work on any day of the week.
+          answer:
+            text: Puedo trabajar cualquier día de la semana.
+            tiles:
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+              - surface: cualquier
+                base: cualquier
+                reading: cualquier
+                item: es:word:cualquier
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: semana
+                base: semana
+                reading: semana
+                item: es:word:semana
+          distractors:
+            - surface: cualquiera
+              base: cualquiera
+              reading: cualquiera
+              item: es:word:cualquiera
+            - surface: días
+              base: día
+              reading: días
+              item: es:word:día
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Any of my friends would help me.
+          answer:
+            text: Cualquiera de mis amigos me ayudaría.
+            tiles:
+              - surface: cualquiera
+                base: cualquiera
+                reading: cualquiera
+                item: es:word:cualquiera
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: ayudaría
+                base: ayudar
+                reading: ayudaría
+                item: es:word:ayudar
+          distractors:
+            - surface: cualquier
+              base: cualquier
+              reading: cualquier
+              item: es:word:cualquier
+            - surface: ayudarían
+              base: ayudar
+              reading: ayudarían
+              item: es:word:ayudar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Take any chair. (to a friend)
+          answer:
+            text: Toma cualquier silla.
+            tiles:
+              - surface: toma
+                base: tomar
+                reading: toma
+                item: es:word:tomar
+              - surface: cualquier
+                base: cualquier
+                reading: cualquier
+                item: es:word:cualquier
+              - surface: silla
+                base: silla
+                reading: silla
+                item: es:word:silla
+          distractors:
+            - surface: cualquiera
+              base: cualquiera
+              reading: cualquiera
+              item: es:word:cualquiera
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Ask any neighbor. (to a friend)
+          answer:
+            text: Pregúntale a cualquier vecino.
+            tiles:
+              - surface: pregúntale
+                base: preguntar
+                reading: pregúntale
+                item: es:word:preguntar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cualquier
+                base: cualquier
+                reading: cualquier
+                item: es:word:cualquier
+              - surface: vecino
+                base: vecino
+                reading: vecino
+                item: es:word:vecino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: For any question, call this number. (polite)
+          answer:
+            text: Para cualquier pregunta, llame a este número.
+            tiles:
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: cualquier
+                base: cualquier
+                reading: cualquier
+                item: es:word:cualquier
+              - surface: pregunta
+                base: pregunta
+                reading: pregunta
+                item: es:word:pregunta
+              - surface: llame
+                base: llamar
+                reading: llame
+                item: es:word:llamar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: número
+                base: número
+                reading: número
+                item: es:word:número
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: He can arrive at any moment.
+          answer:
+            text: Puede llegar en cualquier momento.
+            tiles:
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cualquier
+                base: cualquier
+                reading: cualquier
+                item: es:word:cualquier
+              - surface: momento
+                base: momento
+                reading: momento
+                item: es:word:momento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: This is not just any coffee.
+          answer:
+            text: Este no es un café cualquiera.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+              - surface: cualquiera
+                base: cualquiera
+                reading: cualquiera
+                item: es:word:cualquiera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+  - key: es-en:a2:neighbours:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:neighbours:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Thank you for your kind welcome.”?
+          options:
+            - text: Gracias por su triste acogida.
+            - text: Gracias para su amable acogida.
+            - text: Gracias por su amable acogida.
+            - text: Gracias por su amable guardería.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El vigilante trabaja de noche.” mean?
+          options:
+            - text: The guard works at night.
+            - text: The guard watches TV at night.
+            - text: The neighbor works at night.
+            - text: The guard is afraid of the night.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do parents take their little children while they work?
+          options:
+            - text: a la guardería
+            - text: a la barriada
+            - text: al gas
+            - text: a la comodidad
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Who invites people to their house?
+          options:
+            - text: el anfitrión
+            - text: el vigilante
+            - text: el voluntario
+            - text: el cuidador
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Someone who works for free to help is…
+          options:
+            - text: molesto
+            - text: vigilante
+            - text: ambicioso
+            - text: voluntario
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I thank you for your help. (to a friend, use agradecer)
+          before: 'Te '
+          after: ' tu ayuda.'
+          accept:
+            - text: agradezco
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You can call me at any time. (to a friend)
+          before: 'Me puedes llamar a '
+          after: ' hora.'
+          accept:
+            - text: cualquier
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Each neighbor has a key.
+          before: ''
+          after: ' vecino tiene una llave.'
+          accept:
+            - text: Cada
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I forgot to turn off the gas. (by accident)
+          answer:
+            text: Se me olvidó apagar el gas.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: olvidó
+                base: olvidar
+                reading: olvidó
+                item: es:word:olvidar
+              - surface: apagar
+                base: apagar
+                reading: apagar
+                item: es:word:apagar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gas
+                base: gas
+                reading: gas
+                item: es:word:gas
+          distractors:
+            - surface: olvidé
+              base: olvidar
+              reading: olvidé
+              item: es:word:olvidar
+            - surface: apagué
+              base: apagar
+              reading: apagué
+              item: es:word:apagar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Both families live on the same floor.
+          answer:
+            text: Ambas familias viven en el mismo piso.
+            tiles:
+              - surface: ambas
+                base: ambos
+                reading: ambas
+                item: es:word:ambos
+              - surface: familias
+                base: familia
+                reading: familias
+                item: es:word:familia
+              - surface: viven
+                base: vivir
+                reading: viven
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mismo
+                base: mismo
+                reading: mismo
+                item: es:word:mismo
+              - surface: piso
+                base: piso
+                reading: piso
+                item: es:word:piso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: amoroso
+              match: loving
+              item: es:word:amoroso
+            - term: besar
+              match: to kiss
+              item: es:word:besar
+            - term: compromiso
+              match: commitment
+              item: es:word:compromiso
+            - term: prometido
+              match: fiancé
+              item: es:word:prometido
+            - term: luna
+              match: moon
+              item: es:word:luna
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desconfiar
+              match: to distrust
+              item: es:word:desconfiar
+            - term: acostumbrar
+              match: to get used to
+              item: es:word:acostumbrar
+            - term: separación
+              match: separation
+              item: es:word:separación
+            - term: confidente
+              match: confidant
+              item: es:word:confidente
+            - term: soltar
+              match: to let go
+              item: es:word:soltar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afectivo
+              match: emotional
+              item: es:word:afectivo
+            - term: placer
+              match: pleasure
+              item: es:word:placer
+            - term: alma
+              match: soul
+              item: es:word:alma
+            - term: corresponder
+              match: to correspond
+              item: es:word:corresponder
+            - term: afectar
+              match: to affect
+              item: es:word:afectar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ramo
+              match: bouquet
+              item: es:word:ramo
+            - term: bombón
+              match: chocolate
+              item: es:word:bombón
+            - term: poema
+              match: poem
+              item: es:word:poema
+            - term: verso
+              match: line
+              item: es:word:verso
+            - term: ligar
+              match: to flirt
+              item: es:word:ligar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: atraer
+              match: to attract
+              item: es:word:atraer
+            - term: equivocar
+              match: to mistake
+              item: es:word:equivocar
+            - term: quemar
+              match: to burn
+              item: es:word:quemar
+            - term: tropezar
+              match: to trip
+              item: es:word:tropezar
+            - term: sospechoso
+              match: suspicious
+              item: es:word:sospechoso

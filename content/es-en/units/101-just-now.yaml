@@ -1,0 +1,1190 @@
+# A2 unit 101. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:just-now
+section: es-en:a2-4
+title: Have you ever…?
+status: published
+lessons:
+  - key: es-en:a2:just-now:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:aventurero
+      - es:word:exótico
+      - es:word:camello
+      - es:word:elefante
+      - es:word:cierto
+      - es:word:recomendación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: doctor
+              match: doctor
+              item: es:word:doctor
+            - term: dentista
+              match: dentist
+              item: es:word:dentista
+            - term: consulta
+              match: consultation
+              item: es:word:consulta
+            - term: fiebre
+              match: fever
+              item: es:word:fiebre
+            - term: tos
+              match: cough
+              item: es:word:tos
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: terapia
+              match: therapy
+              item: es:word:terapia
+            - term: curar
+              match: to cure
+              item: es:word:curar
+            - term: enfermo
+              match: sick
+              item: es:word:enfermo
+            - term: enfermedad
+              match: illness
+              item: es:word:enfermedad
+            - term: cáncer
+              match: cancer
+              item: es:word:cáncer
+  - key: es-en:a2:just-now:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:extraterrestre
+      - es:word:raro
+      - es:word:ocasión
+      - es:word:novedad
+      - es:word:exquisito
+      - es:word:acción
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resfriado
+              match: cold
+              item: es:word:resfriado
+            - term: garganta
+              match: throat
+              item: es:word:garganta
+            - term: muela
+              match: molar
+              item: es:word:muela
+            - term: diente
+              match: tooth
+              item: es:word:diente
+            - term: medicamento
+              match: medicine
+              item: es:word:medicamento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: síntoma
+              match: symptom
+              item: es:word:síntoma
+            - term: sanidad
+              match: public health
+              item: es:word:sanidad
+            - term: sanitario
+              match: health
+              item: es:word:sanitario
+            - term: paciente
+              match: patient
+              item: es:word:paciente
+            - term: padecer
+              match: to suffer
+              item: es:word:padecer
+  - key: es-en:a2:just-now:participles
+    type: grammar
+    title: 'Hablado, comido, vivido: done, eaten, lived'
+    status: published
+    items:
+      - es:grammar:participles
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “a lost suitcase”?
+          options:
+            - text: una maleta perdido
+            - text: una maleta perdiendo
+            - text: una maleta perdida
+            - text: una maleta perder
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “a very well-known actor”?
+          options:
+            - text: un actor muy conocido
+            - text: un actor muy conociendo
+            - text: un actor muy conocer
+            - text: un actor muy conozco
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The door is closed.”?
+          options:
+            - text: La puerta está cerrada.
+            - text: La puerta está cerrado.
+            - text: La puerta está cerrando.
+            - text: La puerta está cierrada.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “un elefante dormido” mean?
+          options:
+            - text: an elephant to sleep
+            - text: a dream about an elephant
+            - text: the elephant slept
+            - text: a sleeping elephant
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Es un libro muy leído.” mean?
+          options:
+            - text: He reads a lot of books.
+            - text: It is a book about reading.
+            - text: A lot of people read this book.
+            - text: I read the book very fast.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What is the participle of “viajar”?
+          options:
+            - text: viajido
+            - text: viajando
+            - text: viajado
+            - text: viajó
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the participle of “vivir”?
+          options:
+            - text: vivido
+            - text: vivado
+            - text: viviendo
+            - text: vivió
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is written correctly?
+          options:
+            - text: leido
+            - text: leído
+            - text: leado
+            - text: leyido
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the participle of “poder”?
+          options:
+            - text: puedido
+            - text: pudido
+            - text: podido
+            - text: podado
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Sido” is the participle of…
+          options:
+            - text: sentar
+            - text: saber
+            - text: sentir
+            - text: ser
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My ring is lost. (use perder)
+          before: 'Mi anillo está '
+          after: .
+          accept:
+            - text: perdido
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The children are asleep. (use dormir)
+          before: 'Los niños están '
+          after: .
+          accept:
+            - text: dormidos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The museum is closed on Mondays. (use cerrar)
+          before: 'El museo está '
+          after: ' los lunes.'
+          accept:
+            - text: cerrado
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are married and have two children. (use casar)
+          before: 'Están '
+          after: ' y tienen dos hijos.'
+          accept:
+            - text: casados
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The roasted chicken was exquisite. (use asar)
+          before: 'El pollo '
+          after: ' estaba exquisito.'
+          accept:
+            - text: asado
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: participle
+          word: tener
+          accept:
+            - text: tenido
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: participle
+          word: hablar
+          accept:
+            - text: hablado
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: participle
+          word: oír
+          accept:
+            - text: oído
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: participle
+          word: ir
+          accept:
+            - text: ido
+      - key: form-5
+        type: conjugate
+        payload:
+          prompt: participle
+          word: conocer
+          accept:
+            - text: conocido
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We found a lost camel.
+          answer:
+            text: Encontramos un camello perdido.
+            tiles:
+              - surface: encontramos
+                base: encontrar
+                reading: encontramos
+                item: es:word:encontrar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: camello
+                base: camello
+                reading: camello
+                item: es:word:camello
+              - surface: perdido
+                base: perdido
+                reading: perdido
+          distractors:
+            - surface: perder
+              base: perder
+              reading: perder
+              item: es:word:perder
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is an exotic and little-known country.
+          answer:
+            text: Es un país exótico y poco conocido.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: exótico
+                base: exótico
+                reading: exótico
+                item: es:word:exótico
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: conocido
+                base: conocer
+                reading: conocido
+                item: es:word:conocer
+          distractors:
+            - surface: conocer
+              base: conocer
+              reading: conocer
+              item: es:word:conocer
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The windows are closed.
+          answer:
+            text: Las ventanas están cerradas.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ventanas
+                base: ventana
+                reading: ventanas
+                item: es:word:ventana
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: cerradas
+                base: cerrado
+                reading: cerradas
+                item: es:word:cerrado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I like roasted fish with lemon.
+          answer:
+            text: Me gusta el pescado asado con limón.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pescado
+                base: pescado
+                reading: pescado
+                item: es:word:pescado
+              - surface: asado
+                base: asado
+                reading: asado
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: limón
+                base: limón
+                reading: limón
+                item: es:word:limón
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+  - key: es-en:a2:just-now:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:fabuloso
+      - es:word:fenomenal
+      - es:word:magnífico
+      - es:word:espectacular
+      - es:word:excepcional
+      - es:word:nave
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aspirina
+              match: aspirin
+              item: es:word:aspirina
+            - term: vitamina
+              match: vitamin
+              item: es:word:vitamina
+            - term: remedio
+              match: remedy
+              item: es:word:remedio
+            - term: infusión
+              match: herbal tea
+              item: es:word:infusión
+            - term: tratamiento
+              match: treatment
+              item: es:word:tratamiento
+  - key: es-en:a2:just-now:present-perfect
+    type: grammar
+    title: 'He viajado, has comido: what you have done'
+    status: published
+    items:
+      - es:grammar:present-perfect
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have traveled a lot.”?
+          options:
+            - text: Tengo viajado mucho.
+            - text: He viajando mucho.
+            - text: Ha viajado mucho.
+            - text: He viajado mucho.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Have you ever eaten squid? (to a friend)”?
+          options:
+            - text: ¿Has comido calamar alguna vez?
+            - text: ¿Has comiendo calamar alguna vez?
+            - text: ¿Tienes comido calamar alguna vez?
+            - text: ¿Ha comido calamar alguna vez?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My sisters have never lived alone.”?
+          options:
+            - text: Mis hermanas han nunca vivido solas.
+            - text: Mis hermanas nunca han vividas solas.
+            - text: Mis hermanas nunca ha vivido solas.
+            - text: Mis hermanas nunca han vivido solas.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I have not read it. (the message)”?
+          options:
+            - text: No he lo leído.
+            - text: He no lo leído.
+            - text: No lo he leyendo.
+            - text: No lo he leído.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Nunca he montado en camello.” mean?
+          options:
+            - text: I never want to ride a camel.
+            - text: I rode a camel only once.
+            - text: I have never seen a camel.
+            - text: I have never ridden a camel.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Ha llegado el jefe?” mean?
+          options:
+            - text: Has the boss arrived?
+            - text: Is the boss going to arrive?
+            - text: Does the boss arrive early?
+            - text: When did the boss arrive?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hemos ganado tres veces.” mean?
+          options:
+            - text: They have won three times.
+            - text: We are going to win three times.
+            - text: We used to win every time.
+            - text: We have won three times.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Alguna vez ___ en un camping?” (to a friend) Which one fits?
+          options:
+            - text: has dormido
+            - text: has dormida
+            - text: dormido has
+            - text: tienes dormido
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El año pasado ___ a Brasil.” Which one fits best?
+          options:
+            - text: he viajado
+            - text: viajado
+            - text: viajo
+            - text: viajé
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “alguna vez” mean in “¿Has cocinado alguna vez?”
+          options:
+            - text: never
+            - text: already
+            - text: ever
+            - text: again
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have never tried this cheese.
+          before: 'Nunca '
+          after: ' probado este queso.'
+          accept:
+            - text: he
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Have you ever been to Cuba? (to a friend, use estar)
+          before: '¿Has '
+          after: ' en Cuba alguna vez?'
+          accept:
+            - text: estado
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My parents have traveled to many countries.
+          before: 'Mis padres '
+          after: ' viajado a muchos países.'
+          accept:
+            - text: han
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We have learned a lot this year.
+          before: 'Este año hemos '
+          after: ' mucho.'
+          accept:
+            - text: aprendido
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Marta has had many jobs.
+          before: 'Marta ha '
+          after: ' muchos trabajos.'
+          accept:
+            - text: tenido
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She has never forgotten her first trip.
+          before: 'Nunca '
+          after: ' olvidado su primer viaje.'
+          accept:
+            - text: ha
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: comer
+          accept:
+            - text: he comido
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: salir
+          accept:
+            - text: hemos salido
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: ser
+          accept:
+            - text: han sido
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have never lost my passport.
+          answer:
+            text: Nunca he perdido mi pasaporte.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: he
+                base: haber
+                reading: he
+                item: es:word:haber
+              - surface: perdido
+                base: perder
+                reading: perdido
+                item: es:word:perder
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: pasaporte
+                base: pasaporte
+                reading: pasaporte
+                item: es:word:pasaporte
+          distractors:
+            - surface: tengo
+              base: tener
+              reading: tengo
+              item: es:word:tener
+            - surface: perder
+              base: perder
+              reading: perder
+              item: es:word:perder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Have you ever worked in a restaurant? (to a friend)
+          answer:
+            text: ¿Has trabajado alguna vez en un restaurante?
+            tiles:
+              - surface: has
+                base: haber
+                reading: has
+                item: es:word:haber
+              - surface: trabajado
+                base: trabajar
+                reading: trabajado
+                item: es:word:trabajar
+              - surface: alguna
+                base: alguno
+                reading: alguna
+                item: es:word:alguno
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: restaurante
+                base: restaurante
+                reading: restaurante
+                item: es:word:restaurante
+          distractors:
+            - surface: tienes
+              base: tener
+              reading: tienes
+              item: es:word:tener
+            - surface: ha
+              base: haber
+              reading: ha
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It has been an exceptional trip.
+          answer:
+            text: Ha sido un viaje excepcional.
+            tiles:
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: sido
+                base: ser
+                reading: sido
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+              - surface: excepcional
+                base: excepcional
+                reading: excepcional
+                item: es:word:excepcional
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: estado
+              base: estado
+              reading: estado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandmother has never used a computer.
+          answer:
+            text: Mi abuela nunca ha usado una computadora.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: usado
+                base: usar
+                reading: usado
+                item: es:word:usar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: computadora
+                base: computadora
+                reading: computadora
+                item: es:word:computadora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We have met many interesting people.
+          answer:
+            text: Hemos conocido a mucha gente interesante.
+            tiles:
+              - surface: hemos
+                base: haber
+                reading: hemos
+                item: es:word:haber
+              - surface: conocido
+                base: conocer
+                reading: conocido
+                item: es:word:conocer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mucha
+                base: mucho
+                reading: mucha
+                item: es:word:mucho
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: interesante
+                base: interesante
+                reading: interesante
+                item: es:word:interesante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a2:just-now:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:just-now:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We have seldom eaten anything so exquisite.”?
+          options:
+            - text: Pocas veces hemos comido algo tan extraterrestre.
+            - text: Pocas veces hemos comido algo tan exquisito.
+            - text: Pocas veces han comido algo tan exquisito.
+            - text: Pocas veces hemos comiendo algo tan exquisito.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Es una ocasión excepcional.” mean?
+          options:
+            - text: It is a strange occasion.
+            - text: It is a very normal day.
+            - text: It is an exceptional occasion.
+            - text: It is a fabulous recommendation.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which animal can go many days without water?
+          options:
+            - text: el elefante
+            - text: el conejo
+            - text: el camello
+            - text: la vaca
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A person who likes risks and new places is…
+          options:
+            - text: rara
+            - text: aventurera
+            - text: tímida
+            - text: cierta
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Someone from another planet is…
+          options:
+            - text: un extraterrestre
+            - text: un inmigrante
+            - text: un extranjero
+            - text: un aventurero
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Have you ever seen the sea from a plane? (to a friend, use mirar)
+          before: '¿Has '
+          after: ' alguna vez el mar desde un avión?'
+          accept:
+            - text: mirado
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She got nervous before the flight. (use ponerse)
+          before: 'Se '
+          after: ' nerviosa antes del vuelo.'
+          accept:
+            - text: puso
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is the strangest animal in the world. (use raro)
+          before: 'Es el animal más '
+          after: ' del mundo.'
+          accept:
+            - text: raro
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The view of the volcano was spectacular.
+          answer:
+            text: La vista del volcán fue espectacular.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: vista
+                base: vista
+                reading: vista
+                item: es:word:vista
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: volcán
+                base: volcán
+                reading: volcán
+                item: es:word:volcán
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: espectacular
+                base: espectacular
+                reading: espectacular
+                item: es:word:espectacular
+          distractors:
+            - surface: estuvo
+              base: estar
+              reading: estuvo
+              item: es:word:estar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you have any recommendation for dinner? (polite)
+          answer:
+            text: ¿Tiene alguna recomendación para la cena?
+            tiles:
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: alguna
+                base: alguno
+                reading: alguna
+                item: es:word:alguno
+              - surface: recomendación
+                base: recomendación
+                reading: recomendación
+                item: es:word:recomendación
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cena
+                base: cena
+                reading: cena
+                item: es:word:cena
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alegría
+              match: joy
+              item: es:word:alegría
+            - term: alegrar
+              match: to make happy
+              item: es:word:alegrar
+            - term: encantado
+              match: delighted
+              item: es:word:encantado
+            - term: admirar
+              match: to admire
+              item: es:word:admirar
+            - term: admiración
+              match: admiration
+              item: es:word:admiración
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vergüenza
+              match: shame
+              item: es:word:vergüenza
+            - term: odiar
+              match: to hate
+              item: es:word:odiar
+            - term: adorar
+              match: to adore
+              item: es:word:adorar
+            - term: apreciar
+              match: to appreciate
+              item: es:word:apreciar
+            - term: asombrar
+              match: to amaze
+              item: es:word:asombrar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sorprendente
+              match: surprising
+              item: es:word:sorprendente
+            - term: reaccionar
+              match: to react
+              item: es:word:reaccionar
+            - term: expresar
+              match: to express
+              item: es:word:expresar
+            - term: exclamar
+              match: to exclaim
+              item: es:word:exclamar
+            - term: gesto
+              match: gesture
+              item: es:word:gesto
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mirada
+              match: look
+              item: es:word:mirada
+            - term: tensión
+              match: tension
+              item: es:word:tensión
+            - term: satisfacción
+              match: satisfaction
+              item: es:word:satisfacción
+            - term: fatal
+              match: terrible
+              item: es:word:fatal
+            - term: desgracia
+              match: misfortune
+              item: es:word:desgracia
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pena
+              match: pity
+              item: es:word:pena
+            - term: sensación
+              match: sensation
+              item: es:word:sensación
+            - term: contentar
+              match: to please
+              item: es:word:contentar
+            - term: bigote
+              match: mustache
+              item: es:word:bigote
+            - term: rizar
+              match: to curl
+              item: es:word:rizar
