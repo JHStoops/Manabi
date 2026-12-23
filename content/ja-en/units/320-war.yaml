@@ -1,0 +1,824 @@
+# N1 unit 68 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:war
+section: ja-en:n1-4
+title: The pity of war
+status: published
+lessons:
+  - key: ja-en:n1:war:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:軍事:ぐんじ
+      - ja:word:軍備:ぐんび
+      - ja:word:軍艦:ぐんかん
+      - ja:word:兵器:へいき
+      - ja:word:兵士:へいし
+      - ja:word:武力:ぶりょく
+      - ja:word:武装:ぶそう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立法
+              match: lawmaking
+              item: ja:word:立法:りっぽう
+            - term: 司法
+              match: administration of justice
+              item: ja:word:司法:しほう
+            - term: 法案
+              match: bill (in parliament)
+              item: ja:word:法案:ほうあん
+            - term: 規制
+              match: regulation
+              item: ja:word:規制:きせい
+            - term: 規範
+              match: norm
+              item: ja:word:規範:きはん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しきたり
+              match: tradition (way of doing things)
+              item: ja:word:しきたり:しきたり
+            - term: 禁じる
+              match: to forbid
+              item: ja:word:禁じる:きんじる
+            - term: 禁ずる
+              match: to forbid (older form)
+              item: ja:word:禁ずる:きんずる
+            - term: 禁物
+              match: taboo, a must not
+              item: ja:word:禁物:きんもつ
+            - term: 免除
+              match: exemption
+              item: ja:word:免除:めんじょ
+  - key: ja-en:n1:war:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:戦闘:せんとう
+      - ja:word:戦術:せんじゅつ
+      - ja:word:戦力:せんりょく
+      - ja:word:作戦:さくせん
+      - ja:word:出動:しゅつどう
+      - ja:word:動員:どういん
+      - ja:word:反撃:はんげき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 規約
+              match: agreement, bylaws
+              item: ja:word:規約:きやく
+            - term: 制定
+              match: enacting (a law)
+              item: ja:word:制定:せいてい
+            - term: 改定
+              match: revision (of rules, prices)
+              item: ja:word:改定:かいてい
+            - term: 改訂
+              match: revision (of a book)
+              item: ja:word:改訂:かいてい
+            - term: 施行
+              match: putting into effect
+              item: ja:word:施行:しこう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 特許
+              match: patent
+              item: ja:word:特許:とっきょ
+            - term: 特権
+              match: privilege
+              item: ja:word:特権:とっけん
+            - term: 政権
+              match: political power, administration
+              item: ja:word:政権:せいけん
+            - term: 内閣
+              match: cabinet
+              item: ja:word:内閣:ないかく
+            - term: 与党
+              match: ruling party
+              item: ja:word:与党:よとう
+  - key: ja-en:n1:war:kanji-1
+    type: kanji
+    title: Kanji 艦 征 伏 虜 災 滅
+    status: published
+    items:
+      - ja:kanji:艦
+      - ja:kanji:征
+      - ja:kanji:伏
+      - ja:kanji:虜
+      - ja:kanji:災
+      - ja:kanji:滅
+  - key: ja-en:n1:war:wo-yoso-ni
+    type: grammar
+    title: 'Paying no heed: をよそに'
+    status: published
+    items:
+      - ja:grammar:wo-yoso-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They go out every night, paying no heed to their parents' worry.”?
+          options:
+            - text: 親の心配によそで、彼は毎晩遊んでいる。
+            - text: 親の心配をよそに、彼は毎晩遊んでいる。
+            - text: 親の心配がよそに、彼は毎晩遊んでいる。
+            - text: 親の心配とよそに、彼は毎晩遊んでいる。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The construction began, ignoring the voices against it.”?
+          options:
+            - text: 反対の声とあって、工事が始まった。
+            - text: 反対の声なくして、工事が始まった。
+            - text: 反対の声をよそに、工事が始まった。
+            - text: 反対の声を皮切りに、工事が始まった。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 朝ご飯をよそに、彼は学校へ行った。
+            - text: 鉛筆をよそに、彼は字を書いた。
+            - text: 周りの心配をよそに、彼は一人で旅に出た。
+            - text: 駅をよそに、彼は電車に乗った。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生の注意をよそに、話し続けた。」mean?
+          options:
+            - text: They stopped talking when the teacher warned them.
+            - text: They kept talking, ignoring the teacher's warning.
+            - text: They talked about the teacher's warning.
+            - text: They warned the teacher.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「不況をよそに、店は客でいっぱいだ。」mean?
+          options:
+            - text: 'The recession does not seem to touch the shop: it is full of customers.'
+            - text: The shop is empty because of the recession.
+            - text: The shop closed before the recession.
+            - text: The customers talk about the recession.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「みんなの期待をよそに、彼は試合をやめた。」mean?
+          options:
+            - text: They won the match as everyone hoped.
+            - text: Everyone hoped that they would quit.
+            - text: They quit the match, ignoring everyone's hopes.
+            - text: They watched the match with everyone.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of noun often goes before it?
+          options:
+            - text: a tool
+            - text: a time of day
+            - text: a drink
+            - text: others' feelings, such as 心配
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it often carry?
+          options:
+            - text: thanks
+            - text: an order
+            - text: a request
+            - text: blame
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is をものともせず different?
+          options:
+            - text: It blames more.
+            - text: It is a question.
+            - text: It is about the future.
+            - text: It praises courage.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The town is noisy, but one cat sleeps on. What do you say?
+          options:
+            - text: 騒ぎなくして、猫は寝ている。
+            - text: 騒ぎあっての、猫は寝ている。
+            - text: 騒ぎをよそに、猫は寝ている。
+            - text: 騒ぎとあれば、猫は寝ている。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They got married, ignoring their father's opposition. (use 反対)
+          before: 父の
+          after: をよそに、結婚した。
+          accept:
+            - text: 反対
+            - text: はんたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They play games, paying no heed to the exam.
+          before: 試験を
+          after: 、ゲームをしている。
+          accept:
+            - text: よそに
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They swim every day, paying no heed to the cold. (use 寒さ)
+          before: ''
+          after: をよそに、毎日泳いでいる。
+          accept:
+            - text: 寒さ
+            - text: さむさ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The child is sleeping, paying no heed to our worry. (use 心配)
+          before: 私たちの
+          after: をよそに、子供は寝ている。
+          accept:
+            - text: 心配
+            - text: しんぱい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The price went up, ignoring the people's anger.
+          before: 国民の怒り
+          after: 、物が高くなった。
+          accept:
+            - text: をよそに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They laugh, paying no heed to the eyes around them. (use 目)
+          before: 周りの
+          after: をよそに、笑っている。
+          accept:
+            - text: 目
+            - text: め
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They left, ignoring their mother's tears. (use 涙)
+          before: 母の
+          after: をよそに、出て行った。
+          accept:
+            - text: 涙
+            - text: なみだ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They keep smoking, ignoring the doctor's advice.
+          before: 医者の忠告
+          after: よそに、たばこを吸い続けている。
+          accept:
+            - text: を
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They go out, ignoring their parents' worry.
+          answer:
+            text: 親の心配をよそに出かける。
+            tiles:
+              - surface: 親
+                base: 親
+                reading: おや
+                item: ja:word:親:おや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 心配
+                base: 心配
+                reading: しんぱい
+                item: ja:word:心配:しんぱい
+              - surface: を
+                base: を
+                reading: を
+              - surface: よそ
+                base: よそ
+                reading: よそ
+                item: ja:word:よそ:よそ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 出かける
+                base: 出かける
+                reading: でかける
+                item: ja:word:出かける:でかける
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The plan goes on, ignoring the opposition.
+          answer:
+            text: 反対をよそに計画は進む。
+            tiles:
+              - surface: 反対
+                base: 反対
+                reading: はんたい
+                item: ja:word:反対:はんたい
+              - surface: を
+                base: を
+                reading: を
+              - surface: よそ
+                base: よそ
+                reading: よそ
+                item: ja:word:よそ:よそ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 進む
+                base: 進む
+                reading: すすむ
+                item: ja:word:進む:すすむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They read, paying no heed to the noise.
+          answer:
+            text: 騒ぎをよそに本を読んでいる。
+            tiles:
+              - surface: 騒ぎ
+                base: 騒ぎ
+                reading: さわぎ
+                item: ja:word:騒ぎ:さわぎ
+              - surface: を
+                base: を
+                reading: を
+              - surface: よそ
+                base: よそ
+                reading: よそ
+                item: ja:word:よそ:よそ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んでいる
+                base: 読む
+                reading: よんでいる
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They play, paying no heed to the rain.
+          answer:
+            text: 雨をよそに遊んでいる。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: を
+                base: を
+                reading: を
+              - surface: よそ
+                base: よそ
+                reading: よそ
+                item: ja:word:よそ:よそ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 遊んでいる
+                base: 遊ぶ
+                reading: あそんでいる
+                item: ja:word:遊ぶ:あそぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They quit, ignoring everyone's hopes.
+          answer:
+            text: みんなの期待をよそにやめた。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: の
+                base: の
+                reading: の
+              - surface: 期待
+                base: 期待
+                reading: きたい
+                item: ja:word:期待:きたい
+              - surface: を
+                base: を
+                reading: を
+              - surface: よそ
+                base: よそ
+                reading: よそ
+                item: ja:word:よそ:よそ
+              - surface: に
+                base: に
+                reading: に
+              - surface: やめた
+                base: やめる
+                reading: やめた
+                item: ja:word:止める:やめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:war:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:占領:せんりょう
+      - ja:word:征服:せいふく
+      - ja:word:降伏:こうふく
+      - ja:word:捕虜:ほりょ
+      - ja:word:戦災:せんさい
+      - ja:word:原爆:げんばく
+      - ja:word:爆弾:ばくだん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 制約
+              match: restriction, limitation
+              item: ja:word:制約:せいやく
+            - term: 適宜
+              match: as is suitable
+              item: ja:word:適宜:てきぎ
+            - term: 適応
+              match: adaptation
+              item: ja:word:適応:てきおう
+            - term: 正規
+              match: regular, official
+              item: ja:word:正規:せいき
+            - term: 定義
+              match: definition
+              item: ja:word:定義:ていぎ
+  - key: ja-en:n1:war:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:爆破:ばくは
+      - ja:word:休戦:きゅうせん
+      - ja:word:全滅:ぜんめつ
+      - ja:word:滅亡:めつぼう
+      - ja:word:滅びる:ほろびる
+      - ja:word:滅ぼす:ほろぼす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 原則
+              match: principle
+              item: ja:word:原則:げんそく
+            - term: 前例
+              match: precedent
+              item: ja:word:前例:ぜんれい
+            - term: 慣例
+              match: convention, usual practice
+              item: ja:word:慣例:かんれい
+            - term: 慣習
+              match: custom
+              item: ja:word:慣習:かんしゅう
+            - term: 慣行
+              match: habitual practice
+              item: ja:word:慣行:かんこう
+  - key: ja-en:n1:war:kanji-2
+    type: kanji
+    title: Kanji 跳 鉢 湧 蛮 凜
+    status: published
+    items:
+      - ja:kanji:跳
+      - ja:kanji:鉢
+      - ja:kanji:湧
+      - ja:kanji:蛮
+      - ja:kanji:凜
+  - key: ja-en:n1:war:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:war:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国連
+              match: United Nations
+              item: ja:word:国連:こくれん
+            - term: 国交
+              match: diplomatic relations
+              item: ja:word:国交:こっこう
+            - term: 連邦
+              match: federation
+              item: ja:word:連邦:れんぽう
+            - term: 領土
+              match: territory
+              item: ja:word:領土:りょうど
+            - term: 領地
+              match: domain, estate
+              item: ja:word:領地:りょうち
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What is a「捕虜」?
+          options:
+            - text: a prisoner of war
+            - text: a commander
+            - text: a bomb
+            - text: a warship
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「休戦」mean?
+          options:
+            - text: the start of a war
+            - text: a cease-fire
+            - text: a lost war
+            - text: a long war
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 域外
+              match: outside the area
+              item: ja:word:域外:いきがい
+            - term: 返還
+              match: return, restoration
+              item: ja:word:返還:へんかん
+            - term: カナダ人
+              match: Canadian (person)
+              item: ja:word:カナダ人:カナダじん
+            - term: アメリカ人
+              match: American (person)
+              item: ja:word:アメリカ人:アメリカじん
+            - term: 領海
+              match: territorial waters
+              item: ja:word:領海:りょうかい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They go out every night, paying no heed to their parents' worry.
+          before: 親の心配を
+          after: 、毎晩遊んでいる。
+          accept:
+            - text: よそに
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The soldiers rested. (use 兵士)
+          before: ''
+          after: たちは休んだ。
+          accept:
+            - text: 兵士
+            - text: へいし
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 領域
+              match: domain, field
+              item: ja:word:領域:りょういき
+            - term: 国土
+              match: land of a country
+              item: ja:word:国土:こくど
+            - term: 国有
+              match: state-owned
+              item: ja:word:国有:こくゆう
+            - term: 国定
+              match: set by the state
+              item: ja:word:国定:こくてい
+            - term: 国防
+              match: national defense
+              item: ja:word:国防:こくぼう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The country surrendered. (use 降伏)
+          before: その国は
+          after: した。
+          accept:
+            - text: 降伏
+            - text: こうふく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: A bomb was found near the station. (use 爆弾)
+          before: 駅の近くで
+          after: が見つかった。
+          accept:
+            - text: 爆弾
+            - text: ばくだん
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主権
+              match: sovereignty
+              item: ja:word:主権:しゅけん
+            - term: 元年
+              match: first year (of an era)
+              item: ja:word:元年:がんねん
+            - term: 植民地
+              match: colony
+              item: ja:word:植民地:しょくみんち
+            - term: 侵略
+              match: invasion
+              item: ja:word:侵略:しんりゃく
+            - term: 干渉
+              match: interference
+              item: ja:word:干渉:かんしょう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The army occupied the town.
+          answer:
+            text: 軍隊は町を占領した。
+            tiles:
+              - surface: 軍隊
+                base: 軍隊
+                reading: ぐんたい
+                item: ja:word:軍隊:ぐんたい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 占領した
+                base: 占領する
+                reading: せんりょうした
+                item: ja:word:占領:せんりょう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 介入
+              match: intervention
+              item: ja:word:介入:かいにゅう
+            - term: 移民
+              match: immigrant
+              item: ja:word:移民:いみん
+            - term: 混血
+              match: mixed parentage
+              item: ja:word:混血:こんけつ
+            - term: 親善
+              match: goodwill
+              item: ja:word:親善:しんぜん
+            - term: アラブ
+              match: Arab
+              item: ja:word:アラブ:アラブ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That country perished long ago.
+          answer:
+            text: その国は昔滅びた。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: は
+                base: は
+                reading: は
+              - surface: 昔
+                base: 昔
+                reading: むかし
+                item: ja:word:昔:むかし
+              - surface: 滅びた
+                base: 滅びる
+                reading: ほろびた
+                item: ja:word:滅びる:ほろびる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: インターナショナル
+              match: international
+              item: ja:word:インターナショナル:インターナショナル
+            - term: 治安
+              match: public safety
+              item: ja:word:治安:ちあん
+            - term: 秩序
+              match: order
+              item: ja:word:秩序:ちつじょ
+            - term: 取り締まり
+              match: control, crackdown
+              item: ja:word:取り締まり:とりしまり
+            - term: 取り締まる
+              match: to control, to police
+              item: ja:word:取り締まる:とりしまる
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “weapon”?
+          answerLanguage: target
+          accept:
+            - text: 兵器
+            - text: へいき

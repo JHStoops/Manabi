@@ -1,0 +1,801 @@
+# N1 unit 65 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:crime-scene
+section: ja-en:n1-4
+title: Crime scene
+status: published
+lessons:
+  - key: ja-en:n1:crime-scene:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:犯す:おかす
+      - ja:word:殺人:さつじん
+      - ja:word:暗殺:あんさつ
+      - ja:word:詐欺:さぎ
+      - ja:word:偽造:ぎぞう
+      - ja:word:脅迫:きょうはく
+      - ja:word:脅す:おどす
+      - ja:word:欺く:あざむく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 十字路
+              match: crossroads
+              item: ja:word:十字路:じゅうじろ
+            - term: 街道
+              match: highway (old road)
+              item: ja:word:街道:かいどう
+            - term: 徐行
+              match: going slowly
+              item: ja:word:徐行:じょこう
+            - term: 徒歩
+              match: on foot
+              item: ja:word:徒歩:とほ
+            - term: 遠回り
+              match: detour
+              item: ja:word:遠回り:とおまわり
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 近郊
+              match: suburbs
+              item: ja:word:近郊:きんこう
+            - term: はるか
+              match: far off
+              item: ja:word:はるか:はるか
+            - term: 途上
+              match: on the way
+              item: ja:word:途上:とじょう
+            - term: 果て
+              match: the end, limit
+              item: ja:word:果て:はて
+            - term: 市街
+              match: city streets
+              item: ja:word:市街:しがい
+  - key: ja-en:n1:crime-scene:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:盗み:ぬすみ
+      - ja:word:さらう:さらう
+      - ja:word:乗っ取る:のっとる
+      - ja:word:襲撃:しゅうげき
+      - ja:word:襲う:おそう
+      - ja:word:捜査:そうさ
+      - ja:word:捜索:そうさく
+      - ja:word:手錠:てじょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立ち寄る
+              match: to stop by
+              item: ja:word:立ち寄る:たちよる
+            - term: 辿り着く
+              match: to finally reach
+              item: ja:word:辿り着く:たどりつく
+            - term: たどる
+              match: to follow (a path)
+              item: ja:word:たどる:たどる
+            - term: ガイド
+              match: guide
+              item: ja:word:ガイド:ガイド
+            - term: ガイドブック
+              match: guidebook
+              item: ja:word:ガイドブック:ガイドブック
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 街頭
+              match: on the street
+              item: ja:word:街頭:がいとう
+            - term: 丁目
+              match: block (in an address)
+              item: ja:word:丁目:ちょうめ
+            - term: 渡り鳥
+              match: migratory bird
+              item: ja:word:渡り鳥:わたりどり
+            - term: インフォメーション
+              match: information
+              item: ja:word:インフォメーション:インフォメーション
+            - term: 船舶
+              match: ships, vessels
+              item: ja:word:船舶:せんぱく
+  - key: ja-en:n1:crime-scene:kanji-1
+    type: kanji
+    title: Kanji 襲 脅 詐 欺 錠 監
+    status: published
+    items:
+      - ja:kanji:襲
+      - ja:kanji:脅
+      - ja:kanji:詐
+      - ja:kanji:欺
+      - ja:kanji:錠
+      - ja:kanji:監
+  - key: ja-en:n1:crime-scene:naku-shite
+    type: grammar
+    title: 'Nothing without it: なくして'
+    status: published
+    items:
+      - ja:grammar:naku-shite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no success without effort.”?
+          options:
+            - text: 努力なくして成功はない。
+            - text: 努力なくて成功はない。
+            - text: 努力をなくして成功はない。
+            - text: 努力ないで成功はない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It cannot be done without everyone's cooperation.”?
+          options:
+            - text: 皆さんの協力なくしてはできません。
+            - text: 皆さんの協力をよそにはできません。
+            - text: 皆さんの協力とあればできません。
+            - text: 皆さんの協力はおろかできません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 信頼なくして友情がある。
+            - text: 信頼なくして友情をください。
+            - text: 信頼なくして友情です。
+            - text: 信頼なくして友情はない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「水なくして命はない。」mean?
+          options:
+            - text: There is no water in life.
+            - text: Life is water.
+            - text: We lost the water.
+            - text: There is no life without water.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「話し合うことなくして、平和は来ない。」mean?
+          options:
+            - text: Peace does not come without talking to each other.
+            - text: Peace comes without any talk.
+            - text: We do not talk about peace.
+            - text: Peace came after they stopped talking.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生なくして今の私はない。」mean?
+          options:
+            - text: My teacher is not here now.
+            - text: I am not a teacher now.
+            - text: I would not be what I am without my teacher.
+            - text: I lost my teacher.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What usually follows?
+          options:
+            - text: a negative
+            - text: a request
+            - text: a date
+            - text: a price
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes after a verb?
+          options:
+            - text: のなくして
+            - text: ものなくして
+            - text: ことなくして
+            - text: までなくして
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What kind of noun goes before it?
+          options:
+            - text: something important or good
+            - text: something bad
+            - text: a time of day
+            - text: a number
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You give a speech about love. What do you say?
+          options:
+            - text: 愛なくして幸せはない。
+            - text: 愛はおろか幸せはない。
+            - text: 愛とあって幸せはない。
+            - text: 愛にかまけて幸せはない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is no victory without practice. (use 練習)
+          before: ''
+          after: なくして勝利はない。
+          accept:
+            - text: 練習
+            - text: れんしゅう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no freedom without responsibility.
+          before: 責任
+          after: 自由はない。
+          accept:
+            - text: なくして
+            - text: なくしては
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The plan cannot succeed without money. (use お金)
+          before: ''
+          after: なくして、計画は成功しない。
+          accept:
+            - text: お金
+            - text: おかね
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is no understanding without conversation. (use 会話)
+          before: ''
+          after: なくして理解はない。
+          accept:
+            - text: 会話
+            - text: かいわ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Without trying, one gets nothing.
+          before: 挑戦すること
+          after: 、何も得られない。
+          accept:
+            - text: なくして
+            - text: なくしては
+            - text: なしに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The house would not be what it is without my mother. (use 母)
+          before: ''
+          after: なくしてこの家はない。
+          accept:
+            - text: 母
+            - text: はは
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is no health without sleep.
+          before: 睡眠なくして健康は
+          after: 。
+          accept:
+            - text: ない
+            - text: ありません
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is no trade without peace. (use 平和)
+          before: ''
+          after: なくして貿易はできない。
+          accept:
+            - text: 平和
+            - text: へいわ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is no life without love.
+          answer:
+            text: 愛なくして人生はない。
+            tiles:
+              - surface: 愛
+                base: 愛
+                reading: あい
+                item: ja:word:愛:あい
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 人生
+                base: 人生
+                reading: じんせい
+                item: ja:word:人生:じんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This book would not exist without your help.
+          answer:
+            text: あなたの助けなくしてこの本はない。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: 助け
+                base: 助け
+                reading: たすけ
+                item: ja:word:助け:たすけ
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Nothing changes without courage.
+          answer:
+            text: 勇気なくして何も変わらない。
+            tiles:
+              - surface: 勇気
+                base: 勇気
+                reading: ゆうき
+                item: ja:word:勇気:ゆうき
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: も
+                base: も
+                reading: も
+              - surface: 変わらない
+                base: 変わる
+                reading: かわらない
+                item: ja:word:変わる:かわる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is no friendship without trust.
+          answer:
+            text: 信頼なくして友情はない。
+            tiles:
+              - surface: 信頼
+                base: 信頼
+                reading: しんらい
+                item: ja:word:信頼:しんらい
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 友情
+                base: 友情
+                reading: ゆうじょう
+                item: ja:word:友情:ゆうじょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: One cannot win without effort.
+          answer:
+            text: 努力なくして勝つことはできない。
+            tiles:
+              - surface: 努力
+                base: 努力
+                reading: どりょく
+                item: ja:word:努力:どりょく
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 勝つ
+                base: 勝つ
+                reading: かつ
+                item: ja:word:勝つ:かつ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:crime-scene:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:逃走:とうそう
+      - ja:word:逃亡:とうぼう
+      - ja:word:パトカー:パトカー
+      - ja:word:非行:ひこう
+      - ja:word:密か:ひそか
+      - ja:word:監視:かんし
+      - ja:word:取り調べる:とりしらべる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: フロント
+              match: front desk
+              item: ja:word:フロント:フロント
+            - term: 赴く
+              match: to go, to proceed to
+              item: ja:word:赴く:おもむく
+            - term: 免許証
+              match: (driver's) license
+              item: ja:word:免許証:めんきょしょう
+            - term: 左側
+              match: left side
+              item: ja:word:左側:ひだりがわ
+            - term: 遠方
+              match: distant place
+              item: ja:word:遠方:えんぽう
+  - key: ja-en:n1:crime-scene:kanji-2
+    type: kanji
+    title: Kanji 撃 迫 索 爽 叡
+    status: published
+    items:
+      - ja:kanji:撃
+      - ja:kanji:迫
+      - ja:kanji:索
+      - ja:kanji:爽
+      - ja:kanji:叡
+  - key: ja-en:n1:crime-scene:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:crime-scene:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 訴訟
+              match: lawsuit
+              item: ja:word:訴訟:そしょう
+            - term: 訴え
+              match: complaint, appeal
+              item: ja:word:訴え:うったえ
+            - term: 裁く
+              match: to judge
+              item: ja:word:裁く:さばく
+            - term: 判決
+              match: verdict
+              item: ja:word:判決:はんけつ
+            - term: 弁護
+              match: (legal) defense
+              item: ja:word:弁護:べんご
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do the police put on a thief's hands?
+          options:
+            - text: 監視
+            - text: 偽造
+            - text: 手錠
+            - text: 詐欺
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「飛行機を乗っ取る」mean?
+          options:
+            - text: to hijack a plane
+            - text: to miss a plane
+            - text: to board a plane
+            - text: to buy a plane
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 検事
+              match: public prosecutor
+              item: ja:word:検事:けんじ
+            - term: 法廷
+              match: courtroom
+              item: ja:word:法廷:ほうてい
+            - term: 刑務所
+              match: prison
+              item: ja:word:刑務所:けいむしょ
+            - term: 証言
+              match: testimony
+              item: ja:word:証言:しょうげん
+            - term: 証人
+              match: witness
+              item: ja:word:証人:しょうにん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「捜索」mean?
+          options:
+            - text: a kind of crime
+            - text: a secret meeting
+            - text: a search for someone missing
+            - text: a quick escape
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They committed a crime. (use 犯す)
+          before: 彼は罪を
+          after: 。
+          accept:
+            - text: 犯した
+            - text: おかした
+            - text: 犯しました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 証拠
+              match: evidence
+              item: ja:word:証拠:しょうこ
+            - term: 自首
+              match: turning oneself in
+              item: ja:word:自首:じしゅ
+            - term: 刑
+              match: sentence
+              item: ja:word:刑:けい
+            - term: 刑罰
+              match: punishment (by law)
+              item: ja:word:刑罰:けいばつ
+            - term: 死刑
+              match: death penalty
+              item: ja:word:死刑:しけい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no success without effort.
+          before: 努力
+          after: 成功はない。
+          accept:
+            - text: なくして
+            - text: なくしては
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A bear attacked a man. (use 襲う)
+          before: 動物が男の人を
+          after: 。
+          accept:
+            - text: 襲った
+            - text: おそった
+            - text: 襲いました
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 処罰
+              match: punishing
+              item: ja:word:処罰:しょばつ
+            - term: 罰
+              match: punishment
+              item: ja:word:罰:ばつ
+            - term: 処分
+              match: disposal, disciplining
+              item: ja:word:処分:しょぶん
+            - term: 制裁
+              match: sanctions
+              item: ja:word:制裁:せいさい
+            - term: 真相
+              match: the real facts
+              item: ja:word:真相:しんそう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The police car stopped in front of the shop. (use パトカー)
+          before: ''
+          after: が店の前に止まった。
+          accept:
+            - text: パトカー
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They threatened the clerk with a knife.
+          answer:
+            text: 店員をナイフで脅した。
+            tiles:
+              - surface: 店員
+                base: 店員
+                reading: てんいん
+                item: ja:word:店員:てんいん
+              - surface: を
+                base: を
+                reading: を
+              - surface: ナイフ
+                base: ナイフ
+                reading: ないふ
+                item: ja:word:ナイフ:ナイフ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 脅した
+                base: 脅す
+                reading: おどした
+                item: ja:word:脅す:おどす
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 追及
+              match: pressing (for an answer)
+              item: ja:word:追及:ついきゅう
+            - term: 根拠
+              match: grounds, basis
+              item: ja:word:根拠:こんきょ
+            - term: 法学
+              match: study of law
+              item: ja:word:法学:ほうがく
+            - term: 違法
+              match: illegal
+              item: ja:word:違法:いほう
+            - term: 立法
+              match: lawmaking
+              item: ja:word:立法:りっぽう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The police are investigating the case.
+          answer:
+            text: 警察は事件を捜査している。
+            tiles:
+              - surface: 警察
+                base: 警察
+                reading: けいさつ
+                item: ja:word:警察:けいさつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 事件
+                base: 事件
+                reading: じけん
+                item: ja:word:事件:じけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 捜査している
+                base: 捜査する
+                reading: そうさしている
+                item: ja:word:捜査:そうさ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “murder”?
+          answerLanguage: target
+          accept:
+            - text: 殺人
+            - text: さつじん

@@ -55,6 +55,8 @@ const KANJI_ONLY = new Set([
   // #494: げっぷ (burp) not 月賦, どうしようもない not 仕様, なまり (accent) not 鉛, メモリ (memory) not 目盛り, やだ (no!)
   // not 矢, and ゾウ (elephant) not 像.
   ...['月賦', '仕様', '鉛', '目盛り', '矢', '像'],
+  // #495: どうしようもない (it cannot be helped), not 私用.
+  ...['私用'],
 ]);
 
 /**

@@ -1,0 +1,789 @@
+# N1 unit 66 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:keeping-order
+section: ja-en:n1-4
+title: Law and order
+status: published
+lessons:
+  - key: ja-en:n1:keeping-order:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:治安:ちあん
+      - ja:word:秩序:ちつじょ
+      - ja:word:取り締まり:とりしまり
+      - ja:word:取り締まる:とりしまる
+      - ja:word:警戒:けいかい
+      - ja:word:護衛:ごえい
+      - ja:word:保障:ほしょう
+      - ja:word:防衛:ぼうえい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 小切手
+              match: (bank) check
+              item: ja:word:小切手:こぎって
+            - term: 抽選
+              match: drawing (of lots)
+              item: ja:word:抽選:ちゅうせん
+            - term: 切れ目
+              match: break, gap
+              item: ja:word:切れ目:きれめ
+            - term: 継ぎ目
+              match: joint, seam
+              item: ja:word:継ぎ目:つぎめ
+            - term: 掛け
+              match: credit (buying)
+              item: ja:word:掛け:かけ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ジャンボ
+              match: jumbo
+              item: ja:word:ジャンボ:ジャンボ
+            - term: ペア
+              match: pair
+              item: ja:word:ペア:ペア
+            - term: バット
+              match: bat
+              item: ja:word:バット:バット
+            - term: マーク
+              match: mark
+              item: ja:word:マーク:マーク
+            - term: ポーズ
+              match: pose
+              item: ja:word:ポーズ:ポーズ
+  - key: ja-en:n1:keeping-order:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:防火:ぼうか
+      - ja:word:阻止:そし
+      - ja:word:阻む:はばむ
+      - ja:word:制する:せいする
+      - ja:word:統制:とうせい
+      - ja:word:統治:とうち
+      - ja:word:強制:きょうせい
+      - ja:word:抑制:よくせい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 刃
+              match: blade
+              item: ja:word:刃:は
+            - term: 矢
+              match: arrow
+              item: ja:word:矢:や
+            - term: 鉄棒
+              match: iron bar
+              item: ja:word:鉄棒:てつぼう
+            - term: クレーン
+              match: crane (machine)
+              item: ja:word:クレーン:クレーン
+            - term: 計器
+              match: meter, gauge
+              item: ja:word:計器:けいき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 並み
+              match: ordinary, average
+              item: ja:word:並み:なみ
+            - term: 班
+              match: group, squad
+              item: ja:word:班:はん
+            - term: 像
+              match: statue, image
+              item: ja:word:像:ぞう
+            - term: 日の丸
+              match: Japanese flag
+              item: ja:word:日の丸:ひのまる
+            - term: 張り紙
+              match: notice, poster
+              item: ja:word:張り紙:はりがみ
+  - key: ja-en:n1:keeping-order:kanji-1
+    type: kanji
+    title: Kanji 抑 戒 秩 阻 遮 障
+    status: published
+    items:
+      - ja:kanji:抑
+      - ja:kanji:戒
+      - ja:kanji:秩
+      - ja:kanji:阻
+      - ja:kanji:遮
+      - ja:kanji:障
+  - key: ja-en:n1:keeping-order:to-areba
+    type: grammar
+    title: 'For such a reason, yes: とあれば'
+    status: published
+    items:
+      - ja:grammar:to-areba
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If it is for my child, I will do anything.”?
+          options:
+            - text: 子供のためとあって、何でもしました。
+            - text: 子供のためとあれば、何でもします。
+            - text: 子供のためにあれば、何でもします。
+            - text: 子供のためがあれば、何でもします。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If it is necessary, I will go at once.”?
+          options:
+            - text: 必要とあれば、すぐに行きます。
+            - text: 必要とあるは、すぐに行きます。
+            - text: 必要であっての、すぐに行きます。
+            - text: 必要なくして、すぐに行きます。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 昨日とあれば、寒かったです。
+            - text: りんごとあれば、赤いです。
+            - text: あなたの頼みとあれば、断れません。
+            - text: 雨とあれば、昨日降りました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お金のためとあれば、彼は何でもする。」mean?
+          options:
+            - text: They do nothing for money.
+            - text: They have money, so they do nothing.
+            - text: They would do anything if they had money.
+            - text: They will do anything if it is for money.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「君のためとあれば、いつでも行くよ。」mean?
+          options:
+            - text: I came because of you.
+            - text: You must come any time.
+            - text: If it is for you, I will come any time.
+            - text: I will never come for you.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「社長の命令とあれば、仕方がない。」mean?
+          options:
+            - text: The president could not give an order.
+            - text: If it is an order from the president, it cannot be helped.
+            - text: The president has no choice.
+            - text: There is no need to follow the president.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does とあれば give?
+          options:
+            - text: a special reason that makes one ready to act
+            - text: a cause in the past
+            - text: a comparison
+            - text: a place
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often goes before it?
+          options:
+            - text: のくせに
+            - text: のまま
+            - text: のほか
+            - text: のため
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is とあって different?
+          options:
+            - text: It asks a question.
+            - text: It gives an order.
+            - text: It means the same.
+            - text: It reports a fact that is so.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks for help with moving, and you gladly agree. What do you say?
+          options:
+            - text: 友達のためをよそに、喜んで手伝うよ。
+            - text: 友達のためなくして、喜んで手伝うよ。
+            - text: 友達のためはおろか、喜んで手伝うよ。
+            - text: 友達のためとあれば、喜んで手伝うよ。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it is for peace, I will do anything. (use 平和)
+          before: ''
+          after: のためとあれば、何でもします。
+          accept:
+            - text: 平和
+            - text: へいわ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If it is necessary, please call me at night too.
+          before: 必要と
+          after: 、夜でも電話してください。
+          accept:
+            - text: あれば
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If it is the doctor's advice, I must stop. (use 医者)
+          before: ''
+          after: の忠告とあれば、やめるしかない。
+          accept:
+            - text: 医者
+            - text: いしゃ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If it is for their family, they work at night too. (use 家族)
+          before: ''
+          after: のためとあれば、夜も働く。
+          accept:
+            - text: 家族
+            - text: かぞく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If it is free, everyone will come.
+          before: ただ
+          after: 、みんな来るだろう。
+          accept:
+            - text: とあれば
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If it is for the exam, I will give up games. (use 試験)
+          before: ''
+          after: のためとあれば、ゲームもやめる。
+          accept:
+            - text: 試験
+            - text: しけん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If it is your request, I will gladly do it. (use 頼み)
+          before: あなたの
+          after: とあれば、喜んでします。
+          accept:
+            - text: 頼み
+            - text: たのみ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If it is for health, I will eat vegetables.
+          before: 健康のためと
+          after: 、野菜も食べる。
+          accept:
+            - text: あれば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If it is for you, I will wait.
+          answer:
+            text: あなたのためとあれば待ちます。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: と
+                base: と
+                reading: と
+              - surface: あれば
+                base: ある
+                reading: あれば
+                item: ja:word:ある:ある
+              - surface: 待ちます
+                base: 待つ
+                reading: まちます
+                item: ja:word:待つ:まつ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If it is necessary, I will pay.
+          answer:
+            text: 必要とあればお金を払います。
+            tiles:
+              - surface: 必要
+                base: 必要
+                reading: ひつよう
+                item: ja:word:必要:ひつよう
+              - surface: と
+                base: と
+                reading: と
+              - surface: あれば
+                base: ある
+                reading: あれば
+                item: ja:word:ある:ある
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 払います
+                base: 払う
+                reading: はらいます
+                item: ja:word:払う:はらう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If it is for work, I will go anywhere.
+          answer:
+            text: 仕事のためとあればどこへでも行く。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: と
+                base: と
+                reading: と
+              - surface: あれば
+                base: ある
+                reading: あれば
+                item: ja:word:ある:ある
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: でも
+                base: でも
+                reading: でも
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If it is for the children, I will do it.
+          answer:
+            text: 子供たちのためとあればやります。
+            tiles:
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: と
+                base: と
+                reading: と
+              - surface: あればやります
+                base: ある
+                reading: あればやります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If it is an order, I must go.
+          answer:
+            text: 命令とあれば行かなければならない。
+            tiles:
+              - surface: 命令
+                base: 命令
+                reading: めいれい
+                item: ja:word:命令:めいれい
+              - surface: と
+                base: と
+                reading: と
+              - surface: あれば行かなければならない
+                base: ある
+                reading: あればいかなければならない
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n1:keeping-order:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:抑圧:よくあつ
+      - ja:word:解除:かいじょ
+      - ja:word:封鎖:ふうさ
+      - ja:word:閉鎖:へいさ
+      - ja:word:遮る:さえぎる
+      - ja:word:区画:くかく
+      - ja:word:柵:さく
+      - ja:word:檻:おり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: シート
+              match: seat, sheet
+              item: ja:word:シート:シート
+            - term: 取っ手
+              match: handle, knob
+              item: ja:word:取っ手:とって
+            - term: 模型
+              match: model (small copy)
+              item: ja:word:模型:もけい
+            - term: 冊
+              match: counter for books
+              item: ja:word:冊:さつ
+            - term: コーナー
+              match: corner, section
+              item: ja:word:コーナー:コーナー
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 橋渡し
+              match: go-between, bridging
+              item: ja:word:橋渡し:はしわたし
+            - term: 十字路
+              match: crossroads
+              item: ja:word:十字路:じゅうじろ
+            - term: 街道
+              match: highway (old road)
+              item: ja:word:街道:かいどう
+            - term: 徐行
+              match: going slowly
+              item: ja:word:徐行:じょこう
+            - term: 徒歩
+              match: on foot
+              item: ja:word:徒歩:とほ
+  - key: ja-en:n1:keeping-order:kanji-2
+    type: kanji
+    title: Kanji 序 鎖 謹 黎 紬
+    status: published
+    items:
+      - ja:kanji:序
+      - ja:kanji:鎖
+      - ja:kanji:謹
+      - ja:kanji:黎
+      - ja:kanji:紬
+  - key: ja-en:n1:keeping-order:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:keeping-order:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 犯す
+              match: to commit (a crime)
+              item: ja:word:犯す:おかす
+            - term: 殺人
+              match: murder
+              item: ja:word:殺人:さつじん
+            - term: 暗殺
+              match: assassination
+              item: ja:word:暗殺:あんさつ
+            - term: 詐欺
+              match: fraud
+              item: ja:word:詐欺:さぎ
+            - term: 偽造
+              match: forgery
+              item: ja:word:偽造:ぎぞう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where is a dangerous animal kept in a zoo?
+          options:
+            - text: 秩序
+            - text: 檻
+            - text: 区画
+            - text: 治安
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「学校が閉鎖される」mean?
+          options:
+            - text: The school is opened.
+            - text: The school is cleaned.
+            - text: The school is closed down.
+            - text: The school is guarded.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 脅迫
+              match: threat, blackmail
+              item: ja:word:脅迫:きょうはく
+            - term: 脅す
+              match: to threaten
+              item: ja:word:脅す:おどす
+            - term: 欺く
+              match: to deceive
+              item: ja:word:欺く:あざむく
+            - term: 盗み
+              match: theft
+              item: ja:word:盗み:ぬすみ
+            - term: さらう
+              match: to carry off, to kidnap
+              item: ja:word:さらう:さらう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「日光を遮る」mean?
+          options:
+            - text: to block the sunlight
+            - text: to enjoy the sunlight
+            - text: to draw the sun
+            - text: to wait for the sun
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This town is very safe. (use 治安)
+          before: この町は
+          after: がいい。
+          accept:
+            - text: 治安
+            - text: ちあん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 乗っ取る
+              match: to take over, to hijack
+              item: ja:word:乗っ取る:のっとる
+            - term: 襲撃
+              match: raid
+              item: ja:word:襲撃:しゅうげき
+            - term: 襲う
+              match: to attack
+              item: ja:word:襲う:おそう
+            - term: 捜査
+              match: (police) investigation
+              item: ja:word:捜査:そうさ
+            - term: 捜索
+              match: search (for a missing person)
+              item: ja:word:捜索:そうさく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If it is for my child, I will do anything.
+          before: 子供のため
+          after: 、何でもします。
+          accept:
+            - text: とあれば
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is a fence around the garden. (use 柵)
+          before: 庭の周りに
+          after: がある。
+          accept:
+            - text: 柵
+            - text: さく
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手錠
+              match: handcuffs
+              item: ja:word:手錠:てじょう
+            - term: 逃走
+              match: escape
+              item: ja:word:逃走:とうそう
+            - term: 逃亡
+              match: flight (from justice)
+              item: ja:word:逃亡:とうぼう
+            - term: パトカー
+              match: police car
+              item: ja:word:パトカー:パトカー
+            - term: 非行
+              match: delinquency
+              item: ja:word:非行:ひこう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The police are on the lookout. (use 警戒)
+          before: 警察は
+          after: している。
+          accept:
+            - text: 警戒
+            - text: けいかい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They were forced to work.
+          answer:
+            text: 彼は働くことを強制された。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 強制された
+                base: 強制する
+                reading: きょうせいされた
+                item: ja:word:強制:きょうせい
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 密か
+              match: secret
+              item: ja:word:密か:ひそか
+            - term: 監視
+              match: surveillance
+              item: ja:word:監視:かんし
+            - term: 取り調べる
+              match: to question (a suspect)
+              item: ja:word:取り調べる:とりしらべる
+            - term: 訴訟
+              match: lawsuit
+              item: ja:word:訴訟:そしょう
+            - term: 訴え
+              match: complaint, appeal
+              item: ja:word:訴え:うったえ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The warning was lifted this morning.
+          answer:
+            text: 今朝注意が解除された。
+            tiles:
+              - surface: 今朝
+                base: 今朝
+                reading: けさ
+                item: ja:word:今朝:けさ
+              - surface: 注意
+                base: 注意
+                reading: ちゅうい
+                item: ja:word:注意:ちゅうい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 解除された
+                base: 解除する
+                reading: かいじょされた
+                item: ja:word:解除:かいじょ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “order”, as in law and order?
+          answerLanguage: target
+          accept:
+            - text: 秩序
+            - text: ちつじょ

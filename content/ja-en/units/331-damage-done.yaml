@@ -1,0 +1,789 @@
+# N1 unit 79 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:damage-done
+section: ja-en:n1-4
+title: Loss and damage
+status: published
+lessons:
+  - key: ja-en:n1:damage-done:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:損失:そんしつ
+      - ja:word:損なう:そこなう
+      - ja:word:害する:がいする
+      - ja:word:危害:きがい
+      - ja:word:破壊:はかい
+      - ja:word:破裂:はれつ
+      - ja:word:破棄:はき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 要請
+              match: (formal) request
+              item: ja:word:要請:ようせい
+            - term: 要望
+              match: demand, wish
+              item: ja:word:要望:ようぼう
+            - term: 要する
+              match: to require
+              item: ja:word:要する:ようする
+            - term: 勧告
+              match: recommendation, advice
+              item: ja:word:勧告:かんこく
+            - term: 勧誘
+              match: invitation (to join)
+              item: ja:word:勧誘:かんゆう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 排除
+              match: elimination
+              item: ja:word:排除:はいじょ
+            - term: 除外
+              match: exclusion, exception
+              item: ja:word:除外:じょがい
+            - term: 中断
+              match: interruption
+              item: ja:word:中断:ちゅうだん
+            - term: 着工
+              match: start of construction
+              item: ja:word:着工:ちゃっこう
+            - term: 土木
+              match: civil engineering
+              item: ja:word:土木:どぼく
+  - key: ja-en:n1:damage-done:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:悪化:あっか
+      - ja:word:改悪:かいあく
+      - ja:word:荒廃:こうはい
+      - ja:word:荒らす:あらす
+      - ja:word:腐敗:ふはい
+      - ja:word:朽ちる:くちる
+      - ja:word:廃棄:はいき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勧め
+              match: encouragement, advice
+              item: ja:word:勧め:すすめ
+            - term: 促す
+              match: to urge
+              item: ja:word:促す:うながす
+            - term: デモンストレーション
+              match: demonstration
+              item: ja:word:デモンストレーション:デモンストレーション
+            - term: ボイコット
+              match: boycott
+              item: ja:word:ボイコット:ボイコット
+            - term: ストライキ
+              match: (labor) strike
+              item: ja:word:ストライキ:ストライキ
+  - key: ja-en:n1:damage-done:kanji-1
+    type: kanji
+    title: Kanji 朽 奪 腐 噴 遭 顕
+    status: published
+    items:
+      - ja:kanji:朽
+      - ja:kanji:奪
+      - ja:kanji:腐
+      - ja:kanji:噴
+      - ja:kanji:遭
+      - ja:kanji:顕
+  - key: ja-en:n1:damage-done:n-ga-tame
+    type: grammar
+    title: 'At any cost: んがため'
+    status: published
+    items:
+      - ja:grammar:n-ga-tame
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They practiced every day for the sake of winning.”?
+          options:
+            - text: 彼は勝たんがため、毎日練習した。
+            - text: 彼は勝ちんがため、毎日練習した。
+            - text: 彼は勝つんがため、毎日練習した。
+            - text: 彼は勝てんがため、毎日練習した。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They did anything in order to live.”?
+          options:
+            - text: 生きんがために、何でもした。
+            - text: 生きるんがために、何でもした。
+            - text: 生きてんがために、何でもした。
+            - text: 生きないがために、何でもした。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 夢をかなえんがため、手伝ってください。
+            - text: 夢をかなえんがため、行きましょうか。
+            - text: 夢をかなえんがため、寒いです。
+            - text: 夢をかなえんがため、国を出た。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お金を得んがための嘘」mean?
+          options:
+            - text: a lie about losing money
+            - text: money that is not real
+            - text: the truth about money
+            - text: a lie told to get money
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「子供を救わんがため、火の中に入った。」mean?
+          options:
+            - text: They could not save the child from the fire.
+            - text: The child went into the fire.
+            - text: They saved the child before the fire.
+            - text: They went into the fire to save the child.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「真実を知らんがため、彼は旅に出た。」mean?
+          options:
+            - text: They did not know the truth about the journey.
+            - text: They hid the truth and left.
+            - text: They learned the truth and came home.
+            - text: They set out on a journey to learn the truth.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the form of する?
+          options:
+            - text: しんがため
+            - text: せんがため
+            - text: すんがため
+            - text: さんがため
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the form before a noun?
+          options:
+            - text: んがための
+            - text: んがためな
+            - text: んがためで
+            - text: んがため
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: childish
+            - text: old, literary and strong
+            - text: like a menu
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: のに
+            - text: ために
+            - text: までに
+            - text: ながら
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They work at night to pass the exam. (use 受かる)
+          before: 試験に
+          after: んがため、夜も勉強している。
+          accept:
+            - text: 受から
+            - text: うから
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They lied to protect their friend. (use 守る)
+          before: 友を
+          after: んがため、嘘をついた。
+          accept:
+            - text: 守ら
+            - text: まもら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They crossed the sea to see her. (use 会う)
+          before: 彼女に
+          after: んがため、海を渡った。
+          accept:
+            - text: 会わ
+            - text: あわ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It was a fight for freedom. (use 得る)
+          before: 自由を
+          after: んがための戦いだった。
+          accept:
+            - text: 得
+            - text: え
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They sold the house to go to university. (use 行く)
+          before: 大学に
+          after: んがため、家を売った。
+          accept:
+            - text: 行か
+            - text: いか
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They did everything to succeed.
+          before: 成功せ
+          after: 、何でもした。
+          accept:
+            - text: んがため
+            - text: んがために
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They stole bread to feed their child. (use 食べさせる)
+          before: 子供に
+          after: んがため、パンを盗んだ。
+          accept:
+            - text: 食べさせ
+            - text: たべさせ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is a law made to win the election. (use 勝つ)
+          before: 選挙に
+          after: んがための法律だ。
+          accept:
+            - text: 勝た
+            - text: かた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They fought to protect the country.
+          answer:
+            text: 国を守らんがため戦った。
+            tiles:
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: を
+                base: を
+                reading: を
+              - surface: 守らん
+                base: 守る
+                reading: まもらん
+                item: ja:word:守る:まもる
+              - surface: が
+                base: が
+                reading: が
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: 戦った
+                base: 戦う
+                reading: たたかった
+                item: ja:word:戦う:たたかう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They ran to catch the train.
+          answer:
+            text: 電車に乗らんがため走った。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗らん
+                base: 乗る
+                reading: のらん
+                item: ja:word:乗る:のる
+              - surface: が
+                base: が
+                reading: が
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: 走った
+                base: 走る
+                reading: はしった
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They worked to build a house.
+          answer:
+            text: 家を建てんがため働いた。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 建てん
+                base: 建てる
+                reading: たてん
+                item: ja:word:建てる:たてる
+              - surface: が
+                base: が
+                reading: が
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: 働いた
+                base: 働く
+                reading: はたらいた
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They practice in order to win.
+          answer:
+            text: 勝たんがため練習する。
+            tiles:
+              - surface: 勝たん
+                base: 勝つ
+                reading: かたん
+                item: ja:word:勝つ:かつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: 練習する
+                base: 練習する
+                reading: れんしゅうする
+                item: ja:word:練習:れんしゅう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They did it in order to live.
+          answer:
+            text: 生きんがためにやった。
+            tiles:
+              - surface: 生きん
+                base: 生きる
+                reading: いきん
+                item: ja:word:生きる:いきる
+              - surface: が
+                base: が
+                reading: が
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: に
+                base: に
+                reading: に
+              - surface: やった
+                base: やる
+                reading: やった
+                item: ja:word:やる:やる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:damage-done:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:紛失:ふんしつ
+      - ja:word:没収:ぼっしゅう
+      - ja:word:略奪:りゃくだつ
+      - ja:word:迫害:はくがい
+      - ja:word:打撃:だげき
+      - ja:word:障る:さわる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 標語
+              match: slogan
+              item: ja:word:標語:ひょうご
+            - term: 誘導
+              match: guidance, leading
+              item: ja:word:誘導:ゆうどう
+            - term: 動向
+              match: trend
+              item: ja:word:動向:どうこう
+            - term: 開催
+              match: holding (an event)
+              item: ja:word:開催:かいさい
+            - term: 募る
+              match: to recruit, to raise (money)
+              item: ja:word:募る:つのる
+  - key: ja-en:n1:damage-done:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:痛める:いためる
+      - ja:word:傷付く:きずつく
+      - ja:word:裂ける:さける
+      - ja:word:苦しめる:くるしめる
+      - ja:word:欠乏:けつぼう
+      - ja:word:不良:ふりょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 掲げる
+              match: to put up, to hoist
+              item: ja:word:掲げる:かかげる
+            - term: 放棄
+              match: giving up, abandonment
+              item: ja:word:放棄:ほうき
+            - term: 棄権
+              match: not voting, dropping out
+              item: ja:word:棄権:きけん
+            - term: 廃止
+              match: abolition
+              item: ja:word:廃止:はいし
+            - term: 追放
+              match: banishment
+              item: ja:word:追放:ついほう
+  - key: ja-en:n1:damage-done:kanji-2
+    type: kanji
+    title: Kanji 溝 挿 租 弧 椰
+    status: published
+    items:
+      - ja:kanji:溝
+      - ja:kanji:挿
+      - ja:kanji:租
+      - ja:kanji:弧
+      - ja:kanji:椰
+  - key: ja-en:n1:damage-done:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:damage-done:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 災害
+              match: disaster
+              item: ja:word:災害:さいがい
+            - term: 天災
+              match: natural disaster
+              item: ja:word:天災:てんさい
+            - term: 津波
+              match: tsunami
+              item: ja:word:津波:つなみ
+            - term: 洪水
+              match: flood
+              item: ja:word:洪水:こうずい
+            - term: 氾濫
+              match: overflowing
+              item: ja:word:氾濫:はんらん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「書類を紛失する」mean?
+          options:
+            - text: to write papers
+            - text: to lose papers
+            - text: to copy papers
+            - text: to send papers
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「体に障る」mean?
+          options:
+            - text: to touch the body
+            - text: to be good for one's health
+            - text: to be bad for one's health
+            - text: to wash the body
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 雪崩
+              match: avalanche
+              item: ja:word:雪崩:なだれ
+            - term: 暴風
+              match: violent wind
+              item: ja:word:暴風:ぼうふう
+            - term: 噴出
+              match: gushing out
+              item: ja:word:噴出:ふんしゅつ
+            - term: 遭難
+              match: meeting with disaster
+              item: ja:word:遭難:そうなん
+            - term: 避難
+              match: taking shelter
+              item: ja:word:避難:ひなん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「木が朽ちる」mean?
+          options:
+            - text: The tree grows.
+            - text: The tree is cut.
+            - text: The tree rots.
+            - text: The tree blooms.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「腰を痛める」mean?
+          options:
+            - text: to rub one's back
+            - text: to sit down
+            - text: to hurt one's back
+            - text: to stand up
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 埋まる
+              match: to be buried
+              item: ja:word:埋まる:うずまる
+            - term: 崩壊
+              match: collapse
+              item: ja:word:崩壊:ほうかい
+            - term: 危機
+              match: crisis
+              item: ja:word:危機:きき
+            - term: 緊急
+              match: urgent
+              item: ja:word:緊急:きんきゅう
+            - term: 悲鳴
+              match: scream
+              item: ja:word:悲鳴:ひめい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They practiced every day for the sake of winning.
+          before: 彼は勝た
+          after: 、毎日練習した。
+          accept:
+            - text: んがため
+            - text: んがために
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The storm destroyed the harbor. (use 破壊)
+          before: 嵐は港を
+          after: した。
+          accept:
+            - text: 破壊
+            - text: はかい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 悲惨
+              match: miserable, tragic
+              item: ja:word:悲惨:ひさん
+            - term: 犠牲
+              match: sacrifice, victim
+              item: ja:word:犠牲:ぎせい
+            - term: 出血
+              match: bleeding
+              item: ja:word:出血:しゅっけつ
+            - term: 沈没
+              match: sinking
+              item: ja:word:沈没:ちんぼつ
+            - term: 墜落
+              match: crash (of a plane)
+              item: ja:word:墜落:ついらく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The situation is getting worse. (use 悪化)
+          before: 状況は
+          after: している。
+          accept:
+            - text: 悪化
+            - text: あっか
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was hurt by those words.
+          answer:
+            text: 私はその言葉に傷付いた。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: に
+                base: に
+                reading: に
+              - surface: 傷
+                base: 傷
+                reading: きず
+                item: ja:word:傷:きず
+              - surface: 付いた
+                base: 付く
+                reading: ついた
+                item: ja:word:付く:つく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 転落
+              match: falling (off)
+              item: ja:word:転落:てんらく
+            - term: 脱出
+              match: escape, getting out
+              item: ja:word:脱出:だっしゅつ
+            - term: 大水
+              match: high water
+              item: ja:word:大水:おおみず
+            - term: 叫び
+              match: shout, cry
+              item: ja:word:叫び:さけび
+            - term: 進出
+              match: moving into (a market)
+              item: ja:word:進出:しんしゅつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The company suffered a big loss.
+          answer:
+            text: 会社は大きな損失を受けた。
+            tiles:
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きな
+                base: 大きな
+                reading: おおきな
+                item: ja:word:大きな:おおきな
+              - surface: 損失
+                base: 損失
+                reading: そんしつ
+                item: ja:word:損失:そんしつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 受けた
+                base: 受ける
+                reading: うけた
+                item: ja:word:受ける:うける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “to tear” or “to split” (by itself)?
+          answerLanguage: target
+          accept:
+            - text: 裂ける
+            - text: さける

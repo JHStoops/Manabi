@@ -1,0 +1,793 @@
+# N1 unit 80 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:rules-of-the-road
+section: ja-en:n1-4
+title: Limits and permits
+status: published
+lessons:
+  - key: ja-en:n1:rules-of-the-road:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:規定:きてい
+      - ja:word:限定:げんてい
+      - ja:word:許容:きょよう
+      - ja:word:是正:ぜせい
+      - ja:word:所定:しょてい
+      - ja:word:所持:しょじ
+      - ja:word:所属:しょぞく
+      - ja:word:所在:しょざい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 風俗
+              match: manners and customs
+              item: ja:word:風俗:ふうぞく
+            - term: 風習
+              match: (local) custom
+              item: ja:word:風習:ふうしゅう
+            - term: 風土
+              match: climate and land
+              item: ja:word:風土:ふうど
+            - term: 気風
+              match: character, spirit
+              item: ja:word:気風:きふう
+            - term: 民族
+              match: ethnic group
+              item: ja:word:民族:みんぞく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 社交
+              match: social life
+              item: ja:word:社交:しゃこう
+            - term: 式場
+              match: ceremony hall
+              item: ja:word:式場:しきじょう
+            - term: 日向
+              match: sunny place
+              item: ja:word:日向:ひなた
+            - term: 盛大
+              match: grand
+              item: ja:word:盛大:せいだい
+            - term: 元来
+              match: originally
+              item: ja:word:元来:がんらい
+  - key: ja-en:n1:rules-of-the-road:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:私有:しゆう
+      - ja:word:私物:しぶつ
+      - ja:word:私用:しよう
+      - ja:word:無断:むだん
+      - ja:word:専用:せんよう
+      - ja:word:兼用:けんよう
+      - ja:word:代用:だいよう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 民俗
+              match: folk customs
+              item: ja:word:民俗:みんぞく
+            - term: 伝来
+              match: introduction (from abroad)
+              item: ja:word:伝来:でんらい
+            - term: 古代
+              match: ancient times
+              item: ja:word:古代:こだい
+            - term: 起源
+              match: origin
+              item: ja:word:起源:きげん
+            - term: 年号
+              match: name of an era
+              item: ja:word:年号:ねんごう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 従来
+              match: up to now
+              item: ja:word:従来:じゅうらい
+            - term: 要請
+              match: (formal) request
+              item: ja:word:要請:ようせい
+            - term: 要望
+              match: demand, wish
+              item: ja:word:要望:ようぼう
+            - term: 要する
+              match: to require
+              item: ja:word:要する:ようする
+            - term: 勧告
+              match: recommendation, advice
+              item: ja:word:勧告:かんこく
+  - key: ja-en:n1:rules-of-the-road:kanji-1
+    type: kanji
+    title: Kanji 属 是 塚 暫 憶 矛
+    status: published
+    items:
+      - ja:kanji:属
+      - ja:kanji:是
+      - ja:kanji:塚
+      - ja:kanji:暫
+      - ja:kanji:憶
+      - ja:kanji:矛
+  - key: ja-en:n1:rules-of-the-road:koto-nashi-ni
+    type: grammar
+    title: 'Not without that: ことなしに'
+    status: published
+    items:
+      - ja:grammar:koto-nashi-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “One cannot succeed without making an effort.”?
+          options:
+            - text: 努力することなしに、成功はできない。
+            - text: 努力したことなしに、成功はできない。
+            - text: 努力してことなしに、成功はできない。
+            - text: 努力のことなしに、成功はできない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You must not decide without talking it over.”?
+          options:
+            - text: 話し合うことあって決めてはいけない。
+            - text: 話し合うことの極みに決めてはいけない。
+            - text: 話し合うことなしに決めてはいけない。
+            - text: 話し合うことぐるみに決めてはいけない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 練習することなしに、上手になってください。
+            - text: 練習することなしに、上手にはなれない。
+            - text: 練習することなしに、上手でした。
+            - text: 練習することなしに、上手な人です。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「誰も傷つけることなしに生きることは難しい。」mean?
+          options:
+            - text: It is hard to hurt someone.
+            - text: Nobody lives without being hurt.
+            - text: Everyone is hurt by something hard.
+            - text: It is hard to live without hurting anyone.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「見ることなしに買ってはいけない。」mean?
+          options:
+            - text: You must not look at it when you buy it.
+            - text: You must buy it without looking.
+            - text: You must not see it.
+            - text: You must not buy it without seeing it.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「休むことなしに働いた。」mean?
+          options:
+            - text: They rested without working.
+            - text: They could not rest or work.
+            - text: They worked without resting.
+            - text: They stopped working to rest.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes before it?
+          options:
+            - text: the た-form
+            - text: the dictionary form
+            - text: the て-form
+            - text: the verb stem
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it say in 努力することなしに?
+          options:
+            - text: that effort is of no use
+            - text: that nobody makes an effort
+            - text: that effort is needed
+            - text: that effort is over
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: てから
+            - text: ながら
+            - text: ので
+            - text: ないで
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: stiff
+            - text: casual
+            - text: childish
+            - text: rude
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: One cannot learn a language without speaking it. (use 話す)
+          before: ''
+          after: ことなしに、言葉は覚えられない。
+          accept:
+            - text: 話す
+            - text: はなす
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: One cannot win without fighting. (use 戦う)
+          before: ''
+          after: ことなしに、勝つことはできない。
+          accept:
+            - text: 戦う
+            - text: たたかう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do not judge people without knowing them. (use 知る)
+          before: 相手を
+          after: ことなしに、裁いてはいけない。
+          accept:
+            - text: 知る
+            - text: しる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They left without saying a word. (use 言う)
+          before: 一言も
+          after: ことなしに、出て行った。
+          accept:
+            - text: 言う
+            - text: いう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We cannot live without eating. (use 食べる)
+          before: 人は
+          after: ことなしに生きられない。
+          accept:
+            - text: 食べる
+            - text: たべる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: One gains nothing without losing something.
+          before: 何かを失う
+          after: 、何も得られない。
+          accept:
+            - text: ことなしに
+            - text: ことなしには
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You cannot understand without reading the book. (use 読む)
+          before: 本を
+          after: ことなしに、理解できない。
+          accept:
+            - text: 読む
+            - text: よむ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They climbed without stopping. (use 止まる)
+          before: ''
+          after: ことなしに、登り続けた。
+          accept:
+            - text: 止まる
+            - text: とまる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: One cannot live without working.
+          answer:
+            text: 働くことなしに生きられない。
+            tiles:
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: 生きられない
+                base: 生きる
+                reading: いきられない
+                item: ja:word:生きる:いきる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You cannot enter without paying.
+          answer:
+            text: お金を払うことなしに入れない。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 払う
+                base: 払う
+                reading: はらう
+                item: ja:word:払う:はらう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入れない
+                base: 入れる
+                reading: いれない
+                item: ja:word:入れる:いれる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They answered without thinking.
+          answer:
+            text: 考えることなしに答えた。
+            tiles:
+              - surface: 考える
+                base: 考える
+                reading: かんがえる
+                item: ja:word:考える:かんがえる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: 答えた
+                base: 答える
+                reading: こたえた
+                item: ja:word:答える:こたえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You cannot know without trying.
+          answer:
+            text: やってみることなしには分からない。
+            tiles:
+              - surface: やってみる
+                base: やる
+                reading: やってみる
+                item: ja:word:やる:やる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 分からない
+                base: 分かる
+                reading: わからない
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They left without saying goodbye.
+          answer:
+            text: 別れを言うことなしに去った。
+            tiles:
+              - surface: 別れ
+                base: 別れ
+                reading: わかれ
+                item: ja:word:別れ:わかれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言う
+                base: 言う
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: 去った
+                base: 去る
+                reading: さった
+                item: ja:word:去る:さる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:rules-of-the-road:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:乱用:らんよう
+      - ja:word:転換:てんかん
+      - ja:word:移行:いこう
+      - ja:word:訂正:ていせい
+      - ja:word:無効:むこう
+      - ja:word:無線:むせん
+      - ja:word:廃れる:すたれる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暦
+              match: calendar, almanac
+              item: ja:word:暦:こよみ
+            - term: 上がり
+              match: rise, end product
+              item: ja:word:上がり:あがり
+            - term: 義理
+              match: social duty
+              item: ja:word:義理:ぎり
+            - term: 建前
+              match: public stance
+              item: ja:word:建前:たてまえ
+            - term: 本音
+              match: real feelings
+              item: ja:word:本音:ほんね
+  - key: ja-en:n1:rules-of-the-road:kanji-2
+    type: kanji
+    title: Kanji 恭 嵐 稜 遥 絃
+    status: published
+    items:
+      - ja:kanji:恭
+      - ja:kanji:嵐
+      - ja:kanji:稜
+      - ja:kanji:遥
+      - ja:kanji:絃
+  - key: ja-en:n1:rules-of-the-road:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:rules-of-the-road:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 損失
+              match: loss
+              item: ja:word:損失:そんしつ
+            - term: 損なう
+              match: to harm, to spoil
+              item: ja:word:損なう:そこなう
+            - term: 害する
+              match: to injure, to hurt
+              item: ja:word:害する:がいする
+            - term: 危害
+              match: harm (to a person)
+              item: ja:word:危害:きがい
+            - term: 破壊
+              match: destruction
+              item: ja:word:破壊:はかい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「無断で休む」mean?
+          options:
+            - text: to rest for a long time
+            - text: to ask for a day off
+            - text: to be absent without permission
+            - text: never to rest
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この切符は無効だ」mean?
+          options:
+            - text: This ticket is free.
+            - text: This ticket is not valid.
+            - text: This ticket is expensive.
+            - text: This ticket is for one person.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 破裂
+              match: bursting
+              item: ja:word:破裂:はれつ
+            - term: 破棄
+              match: scrapping, breaking (a contract)
+              item: ja:word:破棄:はき
+            - term: 悪化
+              match: getting worse
+              item: ja:word:悪化:あっか
+            - term: 改悪
+              match: change for the worse
+              item: ja:word:改悪:かいあく
+            - term: 荒廃
+              match: ruin, devastation
+              item: ja:word:荒廃:こうはい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: One cannot succeed without making an effort.
+          before: 努力する
+          after: 、成功はできない。
+          accept:
+            - text: ことなしに
+            - text: ことなしには
+            - text: ことなく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This door is for staff only. (use 専用)
+          before: この入口は職員
+          after: です。
+          accept:
+            - text: 専用
+            - text: せんよう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 荒らす
+              match: to lay waste, to mess up
+              item: ja:word:荒らす:あらす
+            - term: 腐敗
+              match: decay, corruption
+              item: ja:word:腐敗:ふはい
+            - term: 朽ちる
+              match: to rot
+              item: ja:word:朽ちる:くちる
+            - term: 廃棄
+              match: disposal, scrapping
+              item: ja:word:廃棄:はいき
+            - term: 紛失
+              match: losing (something)
+              item: ja:word:紛失:ふんしつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please correct this mistake. (use 訂正)
+          before: この間違いを
+          after: してください。
+          accept:
+            - text: 訂正
+            - text: ていせい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Which club do you belong to? (use 所属)
+          before: どのクラブに
+          after: していますか。
+          accept:
+            - text: 所属
+            - text: しょぞく
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 没収
+              match: confiscation
+              item: ja:word:没収:ぼっしゅう
+            - term: 略奪
+              match: plunder
+              item: ja:word:略奪:りゃくだつ
+            - term: 迫害
+              match: persecution
+              item: ja:word:迫害:はくがい
+            - term: 打撃
+              match: blow, damage
+              item: ja:word:打撃:だげき
+            - term: 障る
+              match: to be bad for
+              item: ja:word:障る:さわる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The number of guests is limited to ten.
+          answer:
+            text: 客の数は十人に限定されている。
+            tiles:
+              - surface: 客
+                base: 客
+                reading: きゃく
+                item: ja:word:客:きゃく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 数
+                base: 数
+                reading: かず
+                item: ja:word:数:かず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 十人
+                base: 十人
+                reading: じゅうにん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限定されている
+                base: 限定する
+                reading: げんていされている
+                item: ja:word:限定:げんてい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 痛める
+              match: to hurt (a part of the body)
+              item: ja:word:痛める:いためる
+            - term: 傷付く
+              match: to be hurt
+              item: ja:word:傷付く:きずつく
+            - term: 裂ける
+              match: to tear, to split
+              item: ja:word:裂ける:さける
+            - term: 苦しめる
+              match: to torment
+              item: ja:word:苦しめる:くるしめる
+            - term: 欠乏
+              match: shortage
+              item: ja:word:欠乏:けつぼう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That custom has gone out of use.
+          answer:
+            text: その習慣は廃れた。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 習慣
+                base: 習慣
+                reading: しゅうかん
+                item: ja:word:習慣:しゅうかん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 廃れた
+                base: 廃れる
+                reading: すたれた
+                item: ja:word:廃れる:すたれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不良
+              match: bad, delinquent
+              item: ja:word:不良:ふりょう
+            - term: 災害
+              match: disaster
+              item: ja:word:災害:さいがい
+            - term: 天災
+              match: natural disaster
+              item: ja:word:天災:てんさい
+            - term: 津波
+              match: tsunami
+              item: ja:word:津波:つなみ
+            - term: 洪水
+              match: flood
+              item: ja:word:洪水:こうずい
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “wireless”?
+          answerLanguage: target
+          accept:
+            - text: 無線
+            - text: むせん
