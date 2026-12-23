@@ -53,10 +53,13 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
     expect(lists.licence).toBe('CC BY-NC-SA 4.0');
     expect(lists.kanji).toEqual([]);
     const count = (level: string) => lists.words.filter((w) => w.level === level).length;
-    expect(lists.levels.map(count)).toEqual([1256, 1643, 1371, 907, 769, 1513]);
+    expect(lists.levels.map(count)).toEqual([1265, 1662, 1365, 906, 763, 1500]);
     expect(lists.words).toContainEqual({ level: 'A1', written: 'perro', reading: 'perro' });
+    // Wiktionary has these only as forms of other words, so a filter once dropped them.
+    const a1 = lists.words.filter((w) => w.level === 'A1').map((w) => w.written);
+    expect(a1).toEqual(expect.arrayContaining(['muy', 'tu', 'ti', 'ellos', 'eso', 'gran', 'nos']));
     expect(lists.words).toContainEqual({
-      level: 'C1',
+      level: 'B1',
       written: 'a través de',
       reading: 'a través de',
     });

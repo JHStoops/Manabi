@@ -128,7 +128,7 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
        VALUES ('es-en', 'es', 'en', 'es', 'Spanish', 'published')`,
     );
     const summary = await importLevelLists(pool(), { courseKey: 'es-en', ceiling: 'N1,A1' });
-    expect(summary).toMatchObject({ licence: 'CC BY-NC-SA 4.0', levels: ['A1'], added: 1256 });
+    expect(summary).toMatchObject({ licence: 'CC BY-NC-SA 4.0', levels: ['A1'], added: 1265 });
     expect(await words()).toContainEqual({ level_code: 'A1', written: 'perro', reading: 'perro' });
     // FR-230, NFR-62: the About page credits both languages' lists, not only the last import.
     await seedCourse(pool());
