@@ -1,0 +1,935 @@
+# B1 unit 166. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:agreements
+section: es-en:b1-4
+title: Making a deal
+status: published
+lessons:
+  - key: es-en:b1:agreements:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:ceder
+      - es:word:comprometer
+      - es:word:mediar
+      - es:word:rechazar
+      - es:word:reconocimiento
+      - es:word:embajador
+      - es:word:franco
+      - es:word:conceder
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: narrar
+              match: to narrate
+              item: es:word:narrar
+            - term: relato
+              match: story
+              item: es:word:relato
+            - term: relatar
+              match: to tell
+              item: es:word:relatar
+            - term: moral
+              match: moral
+              item: es:word:moral
+            - term: lección
+              match: lesson
+              item: es:word:lección
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trama
+              match: plot
+              item: es:word:trama
+            - term: era
+              match: era
+              item: es:word:era
+            - term: tertulia
+              match: social gathering
+              item: es:word:tertulia
+            - term: revivir
+              match: to revive
+              item: es:word:revivir
+            - term: evocar
+              match: to evoke
+              item: es:word:evocar
+  - key: es-en:b1:agreements:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:favorecer
+      - es:word:influir
+      - es:word:impulsar
+      - es:word:cometer
+      - es:word:apropiar
+      - es:word:seña
+      - es:word:señal
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: títere
+              match: puppet
+              item: es:word:títere
+            - term: laberinto
+              match: labyrinth
+              item: es:word:laberinto
+            - term: castillo
+              match: castle
+              item: es:word:castillo
+            - term: espada
+              match: sword
+              item: es:word:espada
+            - term: palo
+              match: stick
+              item: es:word:palo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: memorizar
+              match: to memorize
+              item: es:word:memorizar
+            - term: repasar
+              match: to review
+              item: es:word:repasar
+            - term: desnudo
+              match: naked
+              item: es:word:desnudo
+            - term: soplar
+              match: to blow
+              item: es:word:soplar
+            - term: silbar
+              match: to whistle
+              item: es:word:silbar
+  - key: es-en:b1:agreements:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:pedido
+      - es:word:adicional
+      - es:word:alternativo
+      - es:word:todo_lo_contrario
+      - es:word:reparto
+      - es:word:embajada
+      - es:word:pacto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aldea
+              match: village
+              item: es:word:aldea
+            - term: caballero
+              match: knight
+              item: es:word:caballero
+            - term: muñeco
+              match: doll
+              item: es:word:muñeco
+            - term: bicho
+              match: bug
+              item: es:word:bicho
+            - term: leve
+              match: slight
+              item: es:word:leve
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: breve
+              match: brief
+              item: es:word:breve
+            - term: narrar
+              match: to narrate
+              item: es:word:narrar
+            - term: relato
+              match: story
+              item: es:word:relato
+            - term: relatar
+              match: to tell
+              item: es:word:relatar
+            - term: moral
+              match: moral
+              item: es:word:moral
+  - key: es-en:b1:agreements:negar-que
+    type: grammar
+    title: 'Niega que sea verdad: denying'
+    status: published
+    items:
+      - es:grammar:negar-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The company denies that there is a pact.”?
+          options:
+            - text: La empresa niega que hay un pacto.
+            - text: La empresa niega haber un pacto que.
+            - text: La empresa niega que haya un pacto.
+            - text: La empresa niega que habrá un pacto.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It's not that I don't like it; it's that it's
+            expensive.”?
+          options:
+            - text: No es que no me gusta, es que sea caro.
+            - text: No es que no me guste, es que sea caro.
+            - text: No es no me gusta que, es caro.
+            - text: No es que no me guste, es que es caro.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He refused to sign.”?
+          options:
+            - text: Negó a firmar.
+            - text: Se negó de firmar.
+            - text: Se negó a firmar.
+            - text: Se negó que firmara él.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She denies having lied.”?
+          options:
+            - text: Niega que haber mentido.
+            - text: Niega haber mentido.
+            - text: Niega de mentir haber.
+            - text: Se niega a haber mentido.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Negó que la maleta fuera suya.” mean?
+          options:
+            - text: He did not have his suitcase.
+            - text: He denied that the suitcase was his.
+            - text: He refused to give back the suitcase.
+            - text: He said that the suitcase was his.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No es cierto que hayan rechazado el trato.” mean?
+          options:
+            - text: It is not true that they have rejected the deal.
+            - text: It is certain that they will not accept the deal.
+            - text: They are not sure that it is a good deal.
+            - text: They have not rejected what is true.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los obreros se niegan a ceder.” mean?
+          options:
+            - text: The workers deny that they gave in.
+            - text: The workers cannot give in.
+            - text: The workers refuse to give in.
+            - text: Nobody gives in to the workers.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No es que ___ pereza, es que estoy enfermo.” Which form fits?
+          options:
+            - text: tengo
+            - text: tener
+            - text: tendré
+            - text: tenga
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El ministro ___ que el pacto exista.” (he says it is not true) Which
+            form fits?
+          options:
+            - text: se niega a
+            - text: cree
+            - text: sabe
+            - text: niega
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Somebody says “No es que esté enojada, es que tengo sueño.” What is the
+            problem?
+          options:
+            - text: She is sleepy.
+            - text: She is angry.
+            - text: She is ill.
+            - text: She is sad.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They deny that the machine is dangerous. (use ser)
+          before: 'Niegan que la máquina '
+          after: ' peligrosa.'
+          accept:
+            - text: sea
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I refuse to pay for this.
+          before: 'Me niego '
+          after: ' pagar por esto.'
+          accept:
+            - text: a
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is not that I do not want to, it is that I cannot. (use querer)
+          before: 'No es que no '
+          after: ', es que no puedo.'
+          accept:
+            - text: quiera
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She denied that they had committed a mistake. (use haber)
+          before: 'Negó que '
+          after: ' cometido un error.'
+          accept:
+            - text: hubieran
+            - text: hubiesen
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is not true that he influences his boss. (use influir)
+          before: 'No es verdad que '
+          after: ' en su jefe.'
+          accept:
+            - text: influya
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He denies knowing the ambassador. (use conocer)
+          before: 'Niega '
+          after: ' al embajador.'
+          accept:
+            - text: conocer
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The company denies that the product is bad. (use malo)
+          answer:
+            text: La empresa niega que el producto sea malo.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: empresa
+                base: empresa
+                reading: empresa
+                item: es:word:empresa
+              - surface: niega
+                base: negar
+                reading: niega
+                item: es:word:negar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: producto
+                base: producto
+                reading: producto
+                item: es:word:producto
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: malo
+                base: malo
+                reading: malo
+                item: es:word:malo
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: mal
+              base: mal
+              reading: mal
+              item: es:word:mal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They refused to give us a discount. (use negarse, darnos)
+          answer:
+            text: Se negaron a darnos un descuento.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: negaron
+                base: negar
+                reading: negaron
+                item: es:word:negar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: darnos
+                base: dar
+                reading: darnos
+                item: es:word:dar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: descuento
+                base: descuento
+                reading: descuento
+                item: es:word:descuento
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: den
+              base: dar
+              reading: den
+              item: es:word:dar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is not that he is bad, it is that he does not sleep. (use ser malo)
+          answer:
+            text: No es que sea malo, es que no duerme.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: malo
+                base: malo
+                reading: malo
+                item: es:word:malo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: duerme
+                base: dormir
+                reading: duerme
+                item: es:word:dormir
+          distractors:
+            - surface: duerma
+              base: dormir
+              reading: duerma
+              item: es:word:dormir
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not deny that I was afraid. (use tener miedo)
+          answer:
+            text: No niego que tenía miedo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: niego
+                base: negar
+                reading: niego
+                item: es:word:negar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tenía
+                base: tener
+                reading: tenía
+                item: es:word:tener
+              - surface: miedo
+                base: miedo
+                reading: miedo
+                item: es:word:miedo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She refuses to speak to him. (use con)
+          answer:
+            text: Se niega a hablar con él.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: niega
+                base: negar
+                reading: niega
+                item: es:word:negar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: hablar
+                base: hablar
+                reading: hablar
+                item: es:word:hablar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It is not that it is difficult, it is that it is boring. (use ser)
+          answer:
+            text: No es que sea difícil, es que es aburrido.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: difícil
+                base: difícil
+                reading: difícil
+                item: es:word:difícil
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: aburrido
+                base: aburrido
+                reading: aburrido
+                item: es:word:aburrido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: They denied that there was a problem. (use haber un)
+          answer:
+            text: Negaron que hubiera un problema.
+            tiles:
+              - surface: negaron
+                base: negar
+                reading: negaron
+                item: es:word:negar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: problema
+                base: problema
+                reading: problema
+                item: es:word:problema
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b1:agreements:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:agreements:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They reached an agreement after many hours. (use
+            llegar a)”?
+          options:
+            - text: Llegaron a una seña después de muchas horas.
+            - text: Llegaron a un pacto después de muchas horas.
+            - text: Llegaron a una embajada después de muchas horas.
+            - text: Llegaron a un reparto después de muchas horas.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Rechazaron nuestra oferta, pero no hemos perdido el pedido.”
+            mean?
+          options:
+            - text: They rejected our offer, but we have not lost the order.
+            - text: They accepted our offer, but not our order.
+            - text: We rejected their offer and lost the order.
+            - text: They have lost the order that we sent.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where does the ambassador work?
+          options:
+            - text: en el reparto
+            - text: en el pedido
+            - text: en la embajada
+            - text: en la seña
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They deny that they have influenced the president. (use haber)
+          before: 'Niegan que '
+          after: ' influido en el presidente.'
+          accept:
+            - text: hayan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Neither of them wants to give in. (use ceder)
+          before: 'Ninguno de los dos quiere '
+          after: .
+          accept:
+            - text: ceder
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We commit ourselves to pay. (use comprometerse a)
+          before: 'Nos '
+          after: ' a pagar.'
+          accept:
+            - text: comprometemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He made a serious mistake. (use cometer, grave)
+          answer:
+            text: Cometió un error grave.
+            tiles:
+              - surface: cometió
+                base: cometer
+                reading: cometió
+                item: es:word:cometer
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: error
+                base: error
+                reading: error
+                item: es:word:error
+              - surface: grave
+                base: grave
+                reading: grave
+                item: es:word:grave
+          distractors:
+            - surface: hizo
+              base: hacer
+              reading: hizo
+              item: es:word:hacer
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The agreement favors both countries. (use pacto, favorecer, los dos)
+          answer:
+            text: El pacto favorece a los dos países.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pacto
+                base: pacto
+                reading: pacto
+                item: es:word:pacto
+              - surface: favorece
+                base: favorecer
+                reading: favorece
+                item: es:word:favorecer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: países
+                base: país
+                reading: países
+                item: es:word:país
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inversión
+              match: investment
+              item: es:word:inversión
+            - term: inversor
+              match: investor
+              item: es:word:inversor
+            - term: fabricante
+              match: manufacturer
+              item: es:word:fabricante
+            - term: exportación
+              match: export
+              item: es:word:exportación
+            - term: exportador
+              match: exporter
+              item: es:word:exportador
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: importación
+              match: import
+              item: es:word:importación
+            - term: comercializar
+              match: to market
+              item: es:word:comercializar
+            - term: marketing
+              match: marketing
+              item: es:word:marketing
+            - term: mercancía
+              match: goods
+              item: es:word:mercancía
+            - term: beneficio
+              match: benefit
+              item: es:word:beneficio
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: beneficiar
+              match: to benefit
+              item: es:word:beneficiar
+            - term: cooperativa
+              match: cooperative
+              item: es:word:cooperativa
+            - term: establecimiento
+              match: establishment
+              item: es:word:establecimiento
+            - term: hostelería
+              match: hospitality industry
+              item: es:word:hostelería
+            - term: catering
+              match: catering
+              item: es:word:catering
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: eficiente
+              match: efficient
+              item: es:word:eficiente
+            - term: estrategia
+              match: strategy
+              item: es:word:estrategia
+            - term: estratégico
+              match: strategic
+              item: es:word:estratégico
+            - term: aumento
+              match: increase
+              item: es:word:aumento
+            - term: disminuir
+              match: to decrease
+              item: es:word:disminuir
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recaudar
+              match: to collect
+              item: es:word:recaudar
+            - term: porción
+              match: portion
+              item: es:word:porción
+            - term: proporción
+              match: proportion
+              item: es:word:proporción
+            - term: promedio
+              match: average
+              item: es:word:promedio
+            - term: multiplicar
+              match: to multiply
+              item: es:word:multiplicar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gestionar
+              match: to manage
+              item: es:word:gestionar
+            - term: boom
+              match: boom
+              item: es:word:boom
+            - term: eslogan
+              match: slogan
+              item: es:word:eslogan
+            - term: global
+              match: global
+              item: es:word:global
+            - term: colaborador
+              match: collaborator
+              item: es:word:colaborador
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fusión
+              match: fusion
+              item: es:word:fusión
+            - term: fusionar
+              match: to merge
+              item: es:word:fusionar
+            - term: oficio
+              match: trade
+              item: es:word:oficio
+            - term: obrero
+              match: worker
+              item: es:word:obrero
+            - term: minero
+              match: miner
+              item: es:word:minero

@@ -45,6 +45,7 @@ related:
   - es:grammar:polite-conditional
   - es:grammar:querer-que
   - es:grammar:imperfect-subjunctive
+  - es:grammar:conditional-polite-past
 ---
 
 **Quiero que vengas** is clear, but a little strong. Wrap it in the conditional:

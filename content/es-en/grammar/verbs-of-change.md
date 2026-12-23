@@ -46,6 +46,7 @@ detection:
 related:
   - es:grammar:verbs-of-change-intro
   - es:grammar:ponerse-adjective
+  - es:grammar:verbs-of-change-more
 ---
 
 In A2 you learned to recognize them. Now choose them yourself. Ask two questions: **How long does it last?** and **Did the person want it?**

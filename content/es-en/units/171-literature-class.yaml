@@ -1,0 +1,1396 @@
+# B1 unit 171. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:literature-class
+section: es-en:b1-4
+title: Reading a novel
+status: published
+lessons:
+  - key: es-en:b1:literature-class:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:novelista
+      - es:word:relativo
+      - es:word:literal
+      - es:word:fragmento
+      - es:word:romaní
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ceder
+              match: to give up
+              item: es:word:ceder
+            - term: comprometer
+              match: to commit
+              item: es:word:comprometer
+            - term: mediar
+              match: to mediate
+              item: es:word:mediar
+            - term: rechazar
+              match: to reject
+              item: es:word:rechazar
+            - term: reconocimiento
+              match: recognition
+              item: es:word:reconocimiento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: embajada
+              match: embassy
+              item: es:word:embajada
+            - term: pacto
+              match: pact
+              item: es:word:pacto
+            - term: ceder
+              match: to give up
+              item: es:word:ceder
+            - term: comprometer
+              match: to commit
+              item: es:word:comprometer
+            - term: mediar
+              match: to mediate
+              item: es:word:mediar
+  - key: es-en:b1:literature-class:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:comparación
+      - es:word:simbólico
+      - es:word:significativo
+      - es:word:mito
+      - es:word:mitología
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: embajador
+              match: ambassador
+              item: es:word:embajador
+            - term: franco
+              match: frank
+              item: es:word:franco
+            - term: conceder
+              match: to grant
+              item: es:word:conceder
+            - term: favorecer
+              match: to favor
+              item: es:word:favorecer
+            - term: influir
+              match: to influence
+              item: es:word:influir
+  - key: es-en:b1:literature-class:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:testamento
+      - es:word:testimonio
+      - es:word:subtítulo
+      - es:word:traductor
+      - es:word:vocabulario
+      - es:word:copla
+      - es:word:transcripción
+      - es:word:reproducción
+      - es:word:reproducir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: impulsar
+              match: to drive
+              item: es:word:impulsar
+            - term: cometer
+              match: to commit
+              item: es:word:cometer
+            - term: apropiar
+              match: to appropriate
+              item: es:word:apropiar
+            - term: seña
+              match: sign
+              item: es:word:seña
+            - term: señal
+              match: signal
+              item: es:word:señal
+  - key: es-en:b1:literature-class:por-vs-para-advanced
+    type: grammar
+    title: 'Por mí, para mí; por poco, para siempre: more pairs'
+    status: published
+    items:
+      - es:grammar:por-vs-para-advanced
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In my opinion, it's her best novel.”?
+          options:
+            - text: Para mí, es su mejor novela.
+            - text: Por mí, es su mejor novela.
+            - text: Para yo, es su mejor novela.
+            - text: De mí, es su mejor novela.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Take an umbrella, just in case. (to a friend)”?
+          options:
+            - text: Lleva un paraguas, por si acaso.
+            - text: Lleva un paraguas, para si acaso.
+            - text: Lleva un paraguas, por poco.
+            - text: Lleva un paraguas, para siempre.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I almost fell.”?
+          options:
+            - text: Por poco me caigo.
+            - text: Para poco me caigo.
+            - text: Por poco me caeré.
+            - text: Por un poco me caía que.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She reads very well for her age.”?
+          options:
+            - text: Lee muy bien por su edad.
+            - text: Lee muy bien de su edad.
+            - text: Lee muy bien para su edad.
+            - text: Lee muy bien a su edad para.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Por mí, puedes quedártelo.” mean?
+          options:
+            - text: You can keep it for me.
+            - text: You should stay with me.
+            - text: As far as I am concerned, you can keep it.
+            - text: In my opinion, you should keep it.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lo hizo por su hermano.” mean?
+          options:
+            - text: She did it for her brother's sake.
+            - text: She made it to give it to her brother.
+            - text: Her brother did it for her.
+            - text: She did it through her brother's window.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se fue para siempre.” mean?
+          options:
+            - text: He always leaves.
+            - text: He left as always.
+            - text: He left for a long trip and came back.
+            - text: He left forever.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “La traducción es ___ el lunes.” (it has to be ready then) Which word
+            fits?
+          options:
+            - text: por
+            - text: desde
+            - text: para
+            - text: en
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Perdió las llaves y, ___, empezó a llover.” Which one fits?
+          options:
+            - text: por si acaso
+            - text: por suerte
+            - text: para colmo
+            - text: para siempre
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Quedan dos capítulos ___ leer.” Which word fits?
+          options:
+            - text: para
+            - text: a
+            - text: por
+            - text: en
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It will take at least an hour. (use tardar)
+          before: 'Tardará por lo '
+          after: ' una hora.'
+          accept:
+            - text: menos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I bought this novel for you. (to a friend: a present)'
+          before: 'Compré esta novela '
+          after: ' ti.'
+          accept:
+            - text: para
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am worried about you. (to a friend; use preocupado)
+          before: 'Estoy preocupado '
+          after: ' ti.'
+          accept:
+            - text: por
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Luckily nobody was reading it.
+          before: ''
+          after: ' suerte nadie lo leía.'
+          accept:
+            - text: Por
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'For a beginner, he translates well. (a child: niño)'
+          before: ''
+          after: ' un niño, traduce bien.'
+          accept:
+            - text: Para
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will save a copy just in case. (use guardar)
+          before: 'Guardaré una copia por si '
+          after: .
+          accept:
+            - text: acaso
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In my opinion, the ending is a mistake. (use error)
+          answer:
+            text: Para mí, el final es un error.
+            tiles:
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: mí
+                base: mí
+                reading: mí
+                item: es:word:mí
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: error
+                base: error
+                reading: error
+                item: es:word:error
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: yo
+              base: yo
+              reading: yo
+              item: es:word:yo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I almost missed the train. (use por poco, perder)
+          answer:
+            text: Por poco pierdo el tren.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: pierdo
+                base: perder
+                reading: pierdo
+                item: es:word:perder
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: perdí
+              base: perder
+              reading: perdí
+              item: es:word:perder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He gave up his career for love. (use dejar, carrera)
+          answer:
+            text: Dejó su carrera por amor.
+            tiles:
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: carrera
+                base: carrera
+                reading: carrera
+                item: es:word:carrera
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: amor
+                base: amor
+                reading: amor
+                item: es:word:amor
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As far as I am concerned, we can leave now. (use por, irse, ya)
+          answer:
+            text: Por mí, podemos irnos ya.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: mí
+                base: mí
+                reading: mí
+                item: es:word:mí
+              - surface: podemos
+                base: poder
+                reading: podemos
+                item: es:word:poder
+              - surface: irnos
+                base: ir
+                reading: irnos
+                item: es:word:ir
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I need the book by Friday.
+          answer:
+            text: Necesito el libro para el viernes.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viernes
+                base: viernes
+                reading: viernes
+                item: es:word:viernes
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 1
+              - 5
+              - 0
+              - 4
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It is very cold for April. (use hacer)
+          answer:
+            text: Hace mucho frío para abril.
+            tiles:
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: abril
+                base: abril
+                reading: abril
+                item: es:word:abril
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I will love you forever. (to a friend; use querer)
+          answer:
+            text: Te querré para siempre.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: querré
+                base: querer
+                reading: querré
+                item: es:word:querer
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:b1:literature-class:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:modernista
+      - es:word:vanguardia
+      - es:word:surrealismo
+      - es:word:estereotipo
+      - es:word:prejuicio
+      - es:word:reflejar
+      - es:word:reflejo
+      - es:word:célebre
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pedido
+              match: order
+              item: es:word:pedido
+            - term: adicional
+              match: additional
+              item: es:word:adicional
+            - term: alternativo
+              match: alternative
+              item: es:word:alternativo
+            - term: todo lo contrario
+              match: just the opposite
+              item: es:word:todo_lo_contrario
+            - term: reparto
+              match: delivery
+              item: es:word:reparto
+  - key: es-en:b1:literature-class:quien-relative
+    type: grammar
+    title: 'Con quien, el que, la que: the one who, with whom'
+    status: published
+    items:
+      - es:grammar:quien-relative
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the novelist I talked to (a woman)”?
+          options:
+            - text: la novelista que hablé con
+            - text: la novelista quien hablé con
+            - text: la novelista con que quien hablé
+            - text: la novelista con quien hablé
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “—Which book? —The one that is on the table.”?
+          options:
+            - text: —¿Qué libro? —Quien está en la mesa.
+            - text: —¿Qué libro? —El que está en la mesa.
+            - text: —¿Qué libro? —Lo que está en la mesa.
+            - text: —¿Qué libro? —Uno está en la mesa.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It was my sister who wrote it.”?
+          options:
+            - text: Fue mi hermana lo escribió.
+            - text: Fue mi hermana cual lo escribió.
+            - text: Fue mi hermana quien lo escribió.
+            - text: Fue mi hermana cuyo lo escribió.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the friends I live with (men and women)”?
+          options:
+            - text: los amigos con quienes vivo
+            - text: los amigos con quien vivo
+            - text: los amigos quienes vivo con
+            - text: los amigos con cuales vivo
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Quien busca, encuentra.” mean?
+          options:
+            - text: Who is looking for you?
+            - text: He who seeks, finds.
+            - text: I found the person I was looking for.
+            - text: Nobody finds what they look for.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los que llegaron tarde no entraron.” mean?
+          options:
+            - text: They arrived late, but they went in.
+            - text: Those who arrived late did not go in.
+            - text: They did not go in because of those people.
+            - text: What arrived late was not theirs.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Es el profesor a quien le debo todo.” mean?
+          options:
+            - text: He is the teacher who owes me everything.
+            - text: The teacher has to do everything.
+            - text: I owe the teacher some money.
+            - text: He is the teacher to whom I owe everything.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es la escritora ___ te hablé.” Which one fits?
+          options:
+            - text: que de
+            - text: de la que
+            - text: quien de
+            - text: de lo que
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El bolígrafo con ___ escribo es de mi abuelo.” Which one fits?
+          options:
+            - text: quien
+            - text: cual
+            - text: el que
+            - text: lo que
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ quieran una foto, que esperen aquí.” Which one fits?
+          options:
+            - text: Los que
+            - text: Quien
+            - text: El que
+            - text: Lo que
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The man I work with is a translator.
+          before: 'El hombre con '
+          after: ' trabajo es traductor.'
+          accept:
+            - text: quien
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is not the one that I ordered. (a book; use pedir)
+          before: 'Este no es '
+          after: ' que pedí.'
+          accept:
+            - text: el
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It was Luis who broke it.
+          before: 'Fue Luis '
+          after: ' lo rompió.'
+          accept:
+            - text: quien
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The people for whom I cook are very kind. (use personas)
+          before: 'Las personas para '
+          after: ' cocino son muy amables.'
+          accept:
+            - text: quienes
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Whoever finds the dog will receive a gift. (use one word)
+          before: ''
+          after: ' encuentre al perro recibirá un regalo.'
+          accept:
+            - text: Quien
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'The girls that you see there are my cousins: the one who is laughing is
+            Ana.'
+          before: 'Las chicas que ves allí son mis primas: '
+          after: ' que ríe es Ana.'
+          accept:
+            - text: la
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The woman I am in love with is a novelist. (use de, quien, enamorado)
+          answer:
+            text: La mujer de quien estoy enamorado es novelista.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mujer
+                base: mujer
+                reading: mujer
+                item: es:word:mujer
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: enamorado
+                base: enamorado
+                reading: enamorado
+                item: es:word:enamorado
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: novelista
+                base: novelista
+                reading: novelista
+                item: es:word:novelista
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: cuya
+              base: cuyo
+              reading: cuya
+              item: es:word:cuyo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I prefer the one that has a happy ending. (a story: el cuento)'
+          answer:
+            text: Prefiero el que tiene un final feliz.
+            tiles:
+              - surface: prefiero
+                base: preferir
+                reading: prefiero
+                item: es:word:preferir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+              - surface: feliz
+                base: feliz
+                reading: feliz
+                item: es:word:feliz
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: quien
+              base: quien
+              reading: quien
+              item: es:word:quien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It was you who told me. (to a friend; use decírmelo, quien)
+          answer:
+            text: Fuiste tú quien me lo dijo.
+            tiles:
+              - surface: fuiste
+                base: ser
+                reading: fuiste
+                item: es:word:ser
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: dijo
+                base: decir
+                reading: dijo
+                item: es:word:decir
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not know the man you were talking to. (to a friend; use quien)
+          answer:
+            text: No conozco al hombre con quien hablabas.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: conozco
+                base: conocer
+                reading: conozco
+                item: es:word:conocer
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: hablabas
+                base: hablar
+                reading: hablabas
+                item: es:word:hablar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Those who know her love her. (use querer, los)
+          answer:
+            text: Los que la conocen la quieren.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: conocen
+                base: conocer
+                reading: conocen
+                item: es:word:conocer
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 5
+              - 0
+              - 1
+              - 4
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Is this the one that you wanted? (a novel; to a friend)
+          answer:
+            text: ¿Esta es la que querías?
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: querías
+                base: querer
+                reading: querías
+                item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The person to whom you wrote does not live here. (to a friend; use a
+            quien)
+          answer:
+            text: La persona a quien escribiste no vive aquí.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: persona
+                base: persona
+                reading: persona
+                item: es:word:persona
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: escribiste
+                base: escribir
+                reading: escribiste
+                item: es:word:escribir
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b1:literature-class:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:literature-class:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Who translates books?”?
+          options:
+            - text: el novelista
+            - text: el fragmento
+            - text: el traductor
+            - text: el subtítulo
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Por poco no reconozco el fragmento de la novela.” mean?
+          options:
+            - text: I do not know the novel at all.
+            - text: I almost did not recognize the passage from the novel.
+            - text: I recognized the novel at once.
+            - text: The passage from the novel was short.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: “Todos los franceses comen queso.” That is…
+          options:
+            - text: un mito griego
+            - text: un testamento
+            - text: un estereotipo
+            - text: un subtítulo
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: An idea about people that you have before you know them is a…
+          options:
+            - text: prejuicio
+            - text: reflejo
+            - text: testimonio
+            - text: fragmento
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The novelist I spoke to is famous. (use quien)
+          before: 'La novelista con '
+          after: ' hablé es famosa.'
+          accept:
+            - text: quien
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'In my opinion, it is only a symbol: it is symbolic.'
+          before: ''
+          after: ' mí, es simbólico.'
+          accept:
+            - text: Para
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I turn on the subtitles just in case. (use poner)
+          before: 'Pongo los subtítulos por si '
+          after: .
+          accept:
+            - text: acaso
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The poem reflects the pain of the war. (use reflejar)
+          answer:
+            text: El poema refleja el dolor de la guerra.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: poema
+                base: poema
+                reading: poema
+                item: es:word:poema
+              - surface: refleja
+                base: reflejar
+                reading: refleja
+                item: es:word:reflejar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: dolor
+                base: dolor
+                reading: dolor
+                item: es:word:dolor
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: guerra
+                base: guerra
+                reading: guerra
+                item: es:word:guerra
+          distractors:
+            - surface: reflejo
+              base: reflejar
+              reading: reflejo
+              item: es:word:reflejar
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It was a celebrated poet who wrote it. (a man; use célebre, quien)
+          answer:
+            text: Fue un poeta célebre quien lo escribió.
+            tiles:
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: poeta
+                base: poeta
+                reading: poeta
+                item: es:word:poeta
+              - surface: célebre
+                base: célebre
+                reading: célebre
+                item: es:word:célebre
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: escribió
+                base: escribir
+                reading: escribió
+                item: es:word:escribir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: editorial
+              match: publishing house
+              item: es:word:editorial
+            - term: editor
+              match: editor
+              item: es:word:editor
+            - term: redactor
+              match: writer
+              item: es:word:redactor
+            - term: ensayista
+              match: essayist
+              item: es:word:ensayista
+            - term: crónica
+              match: chronicle
+              item: es:word:crónica
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: portada
+              match: cover
+              item: es:word:portada
+            - term: folleto
+              match: brochure
+              item: es:word:folleto
+            - term: emisora
+              match: radio station
+              item: es:word:emisora
+            - term: emisión
+              match: broadcast
+              item: es:word:emisión
+            - term: radiofónico
+              match: radio
+              item: es:word:radiofónico
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: audiovisual
+              match: audiovisual
+              item: es:word:audiovisual
+            - term: mediante
+              match: by means of
+              item: es:word:mediante
+            - term: impacto
+              match: impact
+              item: es:word:impacto
+            - term: escándalo
+              match: scandal
+              item: es:word:escándalo
+            - term: entrevistar
+              match: to interview
+              item: es:word:entrevistar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: exclamación
+              match: exclamation
+              item: es:word:exclamación
+            - term: citar
+              match: to quote
+              item: es:word:citar
+            - term: asociar
+              match: to associate
+              item: es:word:asociar
+            - term: atribuir
+              match: to attribute
+              item: es:word:atribuir
+            - term: conclusión
+              match: conclusion
+              item: es:word:conclusión
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: subjetivo
+              match: subjective
+              item: es:word:subjetivo
+            - term: confirmación
+              match: confirmation
+              item: es:word:confirmación
+            - term: detallar
+              match: to detail
+              item: es:word:detallar
+            - term: fiable
+              match: reliable
+              item: es:word:fiable
+            - term: referencia
+              match: reference
+              item: es:word:referencia
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: exponer
+              match: to exhibit
+              item: es:word:exponer
+            - term: difunto
+              match: deceased
+              item: es:word:difunto
+            - term: online
+              match: online
+              item: es:word:online
+            - term: wifi
+              match: Wi-Fi
+              item: es:word:wifi
+            - term: buscador
+              match: search engine
+              item: es:word:buscador

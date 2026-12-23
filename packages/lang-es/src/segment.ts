@@ -96,9 +96,12 @@ function fit(reading: Reading, place: Place): number {
   // La mía, las tuyas: the possessive, not a noun of its own.
   if (tag === 'noun' && /^(?:mí|tuy|suy)as?$/.test(surface)) score -= 12;
   // El tiempo pasa, pienso viajar: hardly ever a raisin or animal feed.
-  if (/^(?:pasa|pienso|leo|dejo|deje|llegues?|verme)$/.test(surface) && tag === 'noun') score -= 6;
+  if (/^(?:pasa|pienso|leo|hayas?|dejo|deje|llegues?|verme)$/.test(surface) && tag === 'noun')
+    score -= 6;
   // A lo mejor miente: tells lies, not a mind or a form of mentar.
-  if (surface === 'miente' && reading.baseForm !== 'mentir') score -= 12;
+  // Date prisa: dar, not to date.
+  if (surface === 'date' && reading.baseForm === 'datar') score -= 12;
+  if (/^mienten?$/.test(surface) && reading.baseForm !== 'mentir') score -= 24;
   // Cuyo nombre he olvidado: always haber. Si la ves: see, not the name of the letter.
   if (/^(?:he|ves)$/.test(surface) && finite) score += 14;
   // Dale la bandeja: give, not the interjection. Nadie sale: hardly ever from salar.
@@ -236,7 +239,9 @@ function fit(reading: Reading, place: Place): number {
     const adjectival = can(after, (r) => r.pos[0] === 'adjective') && lower(after) !== 'leo';
     // Lo bueno, but never lo and a noun: lo compra.
     const nominal =
-      surface === 'lo' ? adjectival : one || (lower(after) !== 'ves' && can(after, isNominal));
+      surface === 'lo'
+        ? adjectival
+        : one || (!/^(?:ves|hayas?)$/.test(lower(after)) && can(after, isNominal));
     // No la cocina, él la ayuda, me lo compra.
     const object =
       CLITICS.has(word) ||
