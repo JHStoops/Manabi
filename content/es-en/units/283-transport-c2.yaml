@@ -1,0 +1,856 @@
+# C2 unit 283. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:transport-c2
+section: es-en:c2-3
+title: Goods and people on the move
+status: published
+lessons:
+  - key: es-en:c2:transport-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:aerolínea
+      - es:word:aeronave
+      - es:word:aduanero
+      - es:word:despegue
+      - es:word:transportista
+      - es:word:tractor
+      - es:word:vehicular
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sublevación
+              match: uprising
+              item: es:word:sublevación
+            - term: disturbio
+              match: disturbance
+              item: es:word:disturbio
+            - term: milicia
+              match: militia
+              item: es:word:milicia
+            - term: guerrero
+              match: warrior
+              item: es:word:guerrero
+            - term: trinchera
+              match: trench
+              item: es:word:trinchera
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: autoritarismo
+              match: authoritarianism
+              item: es:word:autoritarismo
+            - term: opresión
+              match: oppression
+              item: es:word:opresión
+            - term: represivo
+              match: repressive
+              item: es:word:represivo
+            - term: segregación
+              match: segregation
+              item: es:word:segregación
+            - term: saqueo
+              match: looting
+              item: es:word:saqueo
+  - key: es-en:c2:transport-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:conducción
+      - es:word:rotación
+      - es:word:radar
+      - es:word:rampa
+      - es:word:pasarela
+      - es:word:desembarco
+      - es:word:emplazamiento
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: batallón
+              match: battalion
+              item: es:word:batallón
+            - term: pelotón
+              match: squad
+              item: es:word:pelotón
+            - term: escopeta
+              match: shotgun
+              item: es:word:escopeta
+            - term: pólvora
+              match: gunpowder
+              item: es:word:pólvora
+            - term: balazo
+              match: gunshot
+              item: es:word:balazo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cabecilla
+              match: ringleader
+              item: es:word:cabecilla
+            - term: imposición
+              match: imposition
+              item: es:word:imposición
+            - term: sumiso
+              match: submissive
+              item: es:word:sumiso
+            - term: tortura
+              match: torture
+              item: es:word:tortura
+            - term: ultimátum
+              match: ultimatum
+              item: es:word:ultimátum
+  - key: es-en:c2:transport-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:itinerante
+      - es:word:transitar
+      - es:word:paradero
+      - es:word:viable
+      - es:word:retardo
+      - es:word:retorno
+      - es:word:circundante
+      - es:word:adyacente
+      - es:word:aledaño
+      - es:word:hinchada
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apuñalar
+              match: to stab
+              item: es:word:apuñalar
+            - term: puñal
+              match: dagger
+              item: es:word:puñal
+            - term: emboscada
+              match: ambush
+              item: es:word:emboscada
+            - term: estallido
+              match: explosion
+              item: es:word:estallido
+            - term: tirano
+              match: tyrant
+              item: es:word:tirano
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: devastar
+              match: to devastate
+              item: es:word:devastar
+            - term: asaltar
+              match: to rob
+              item: es:word:asaltar
+            - term: simpatizante
+              match: sympathizer
+              item: es:word:simpatizante
+            - term: lesionar
+              match: to injure
+              item: es:word:lesionar
+            - term: sublevación
+              match: uprising
+              item: es:word:sublevación
+  - key: es-en:c2:transport-c2:aspect-ya
+    type: grammar
+    title: 'Ya no, ya ni, ya se verá: the many uses of ya'
+    status: published
+    items:
+      - es:grammar:aspect-ya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He doesn't even call any more.”?
+          options:
+            - text: Ya ni llama.
+            - text: Ya no ni llama.
+            - text: Ni ya no llama de.
+            - text: Todavía ni llama.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We'll see. (some day)”?
+          options:
+            - text: Ya se ve.
+            - text: Ya se verá.
+            - text: Ya se vería visto.
+            - text: Todavía se verá.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “About time, too!”?
+          options:
+            - text: ¡Ya fue la hora que!
+            - text: ¡Ya era hora!
+            - text: ¡Ya está hora!
+            - text: ¡Ya era tiempo de la hora!
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It no longer flies to Lima.”?
+          options:
+            - text: Todavía no vuela a Lima.
+            - text: No vuela a Lima ya que.
+            - text: Ya ni no vuela a Lima.
+            - text: Ya no vuela a Lima.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ya podrías ayudar.” mean?
+          options:
+            - text: You might at least help.
+            - text: You could already help.
+            - text: You were able to help before.
+            - text: You can help now if you like.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¡Ya lo creo!” mean?
+          options:
+            - text: I used to believe it!
+            - text: I should think so!
+            - text: I believe it now!
+            - text: Now they believe me!
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Ya cierro yo.” mean?
+          options:
+            - text: 'Leave it: I will close.'
+            - text: I have already closed.
+            - text: I no longer close.
+            - text: I never close.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “—Te juro que no fui yo. —Ya, ya.” The answer means…
+          options:
+            - text: I don't believe you.
+            - text: Of course.
+            - text: It has happened.
+            - text: Right now.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ya es hora de que ___.” (they land) Which form fits?
+          options:
+            - text: aterrizan
+            - text: aterricen
+            - text: aterrizarán
+            - text: aterrizar
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “todavía no” is the opposite of…
+          options:
+            - text: ya no
+            - text: ya ni
+            - text: nunca
+            - text: ya
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The plane has already taken off.
+          before: 'El avión '
+          after: ' ha despegado.'
+          accept:
+            - text: ya
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He is no longer a pilot.
+          before: 'Ya '
+          after: ' es piloto.'
+          accept:
+            - text: no
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will tell you all about it some other time. (to a friend; use contar)
+          before: 'Ya te '
+          after: .
+          accept:
+            - text: contaré
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is time that the airline answered. (use responder, present
+            subjunctive)
+          before: 'Ya es hora de que la aerolínea '
+          after: .
+          accept:
+            - text: responda
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They do not even greet each other any more. (use saludarse)
+          before: 'Ya '
+          after: ' se saludan.'
+          accept:
+            - text: ni
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You will see how funny it is! (to a friend; use ver)
+          before: '¡Ya '
+          after: ' qué divertido!'
+          accept:
+            - text: verás
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The plane no longer stops here. (use el avión, parar)
+          answer:
+            text: El avión ya no para aquí.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: avión
+                base: avión
+                reading: avión
+                item: es:word:avión
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: para
+                base: parar
+                reading: para
+                item: es:word:parar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: todavía
+              base: todavía
+              reading: todavía
+              item: es:word:todavía
+            - surface: ni
+              base: ni
+              reading: ni
+              item: es:word:ni
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'You might at least say thank you. (to a friend; use poder: conditional,
+            dar las gracias)'
+          answer:
+            text: Ya podrías dar las gracias.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: podrías
+                base: poder
+                reading: podrías
+                item: es:word:poder
+              - surface: dar
+                base: dar
+                reading: dar
+                item: es:word:dar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: gracias
+                base: gracia
+                reading: gracias
+                item: es:word:gracia
+          distractors:
+            - surface: puedes
+              base: poder
+              reading: puedes
+              item: es:word:poder
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is time for you to know it. (to a friend; use ser hora de que, saber,
+            lo)
+          answer:
+            text: Ya es hora de que lo sepas.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: sepas
+                base: saber
+                reading: sepas
+                item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'I will pay for this. (reassuring; use pagar: present, esto, yo)'
+          answer:
+            text: Ya pago yo esto.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: pago
+                base: pagar
+                reading: pago
+                item: es:word:pagar
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: esto
+                base: esto
+                reading: esto
+                item: es:word:esto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'Once the trip was over, they went home. (use terminar: participle,
+            volver a casa)'
+          answer:
+            text: Ya terminado el viaje, volvieron a casa.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: terminado
+                base: terminar
+                reading: terminado
+                item: es:word:terminar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+              - surface: volvieron
+                base: volver
+                reading: volvieron
+                item: es:word:volver
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: He does not even remember my name any more. (use recordar, mi nombre)
+          answer:
+            text: Ya ni recuerda mi nombre.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: recuerda
+                base: recordar
+                reading: recuerda
+                item: es:word:recordar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: nombre
+                base: nombre
+                reading: nombre
+                item: es:word:nombre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Are you coming? I am coming! (to a friend; use venir; ya, ir)
+          answer:
+            text: ¿Vienes? ¡Ya voy!
+            tiles:
+              - surface: vienes
+                base: venir
+                reading: vienes
+                item: es:word:venir
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:c2:transport-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:transport-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The moment when a plane leaves the ground is
+            the…”?
+          options:
+            - text: despegue
+            - text: desembarco
+            - text: retorno
+            - text: paradero
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Los transportistas ya ni transitan por esa zona.” mean?
+          options:
+            - text: The hauliers are already in that area.
+            - text: The hauliers do not even pass through that area any more.
+            - text: The hauliers have not yet reached that area.
+            - text: No traffic is allowed in that area.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The officer who checks your bags at the border is an…
+          options:
+            - text: operario
+            - text: hincha
+            - text: elector
+            - text: aduanero
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'It goes from town to town: it is…'
+          options:
+            - text: adyacente
+            - text: circundante
+            - text: itinerante
+            - text: viable
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The airline no longer flies there.
+          before: 'La aerolínea '
+          after: ' no vuela allí.'
+          accept:
+            - text: ya
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The aircraft appeared on the radar. (use aeronave)
+          before: 'La '
+          after: ' apareció en el radar.'
+          accept:
+            - text: aeronave
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The neighboring streets are closed. (use aledaño)
+          before: 'Las calles '
+          after: ' están cerradas.'
+          accept:
+            - text: aledañas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: His whereabouts are unknown. (use el paradero, desconocido)
+          answer:
+            text: Su paradero es desconocido.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: paradero
+                base: paradero
+                reading: paradero
+                item: es:word:paradero
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: desconocido
+                base: desconocido
+                reading: desconocido
+                item: es:word:desconocido
+          distractors:
+            - surface: sus
+              base: su
+              reading: sus
+              item: es:word:su
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The landing of the troops lasted two days. (use el desembarco, la tropa,
+            durar)
+          answer:
+            text: El desembarco de las tropas duró dos días.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: desembarco
+                base: desembarco
+                reading: desembarco
+                item: es:word:desembarco
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: tropas
+                base: tropa
+                reading: tropas
+                item: es:word:tropa
+              - surface: duró
+                base: durar
+                reading: duró
+                item: es:word:durar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: días
+                base: día
+                reading: días
+                item: es:word:día
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: industrializar
+              match: to industrialize
+              item: es:word:industrializar
+            - term: redistribución
+              match: redistribution
+              item: es:word:redistribución
+            - term: diversificación
+              match: diversification
+              item: es:word:diversificación
+            - term: enriquecimiento
+              match: enrichment
+              item: es:word:enriquecimiento
+            - term: dinamismo
+              match: dynamism
+              item: es:word:dinamismo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: urbanismo
+              match: city planning
+              item: es:word:urbanismo
+            - term: demografía
+              match: demography
+              item: es:word:demografía
+            - term: consumismo
+              match: consumerism
+              item: es:word:consumismo
+            - term: asignación
+              match: allocation
+              item: es:word:asignación
+            - term: movilización
+              match: mobilization
+              item: es:word:movilización
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: socioeconómico
+              match: socioeconomic
+              item: es:word:socioeconómico
+            - term: mejoramiento
+              match: improvement
+              item: es:word:mejoramiento
+            - term: terciario
+              match: tertiary
+              item: es:word:terciario
+            - term: organizacional
+              match: organizational
+              item: es:word:organizacional
+            - term: cualificación
+              match: qualification
+              item: es:word:cualificación
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: perfeccionamiento
+              match: improvement
+              item: es:word:perfeccionamiento
+            - term: organizativo
+              match: organizational
+              item: es:word:organizativo
+            - term: acondicionamiento
+              match: conditioning
+              item: es:word:acondicionamiento
+            - term: jerárquico
+              match: hierarchical
+              item: es:word:jerárquico
+            - term: junta
+              match: board
+              item: es:word:junta
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: profesionalidad
+              match: professionalism
+              item: es:word:profesionalidad
+            - term: regularización
+              match: regularisation
+              item: es:word:regularización
+            - term: empuje
+              match: drive
+              item: es:word:empuje
+            - term: autosuficiente
+              match: self-sufficient
+              item: es:word:autosuficiente
+            - term: finalización
+              match: completion
+              item: es:word:finalización

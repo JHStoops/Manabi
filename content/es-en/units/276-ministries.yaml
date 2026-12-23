@@ -1,0 +1,935 @@
+# C2 unit 276. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:ministries
+section: es-en:c2-3
+title: The machinery of state
+status: published
+lessons:
+  - key: es-en:c2:ministries:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:prefectura
+      - es:word:mandatario
+      - es:word:delegado
+      - es:word:delegar
+      - es:word:diputación
+      - es:word:senador
+      - es:word:secretariado
+      - es:word:subsecretario
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: matorral
+              match: thicket
+              item: es:word:matorral
+            - term: higuera
+              match: fig tree
+              item: es:word:higuera
+            - term: laurel
+              match: laurel
+              item: es:word:laurel
+            - term: roble
+              match: oak
+              item: es:word:roble
+            - term: césped
+              match: lawn
+              item: es:word:césped
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gorila
+              match: gorilla
+              item: es:word:gorila
+            - term: chamán
+              match: shaman
+              item: es:word:chamán
+            - term: piar
+              match: to chirp
+              item: es:word:piar
+            - term: ladrar
+              match: to bark
+              item: es:word:ladrar
+            - term: jaula
+              match: cage
+              item: es:word:jaula
+  - key: es-en:c2:ministries:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:subdirector
+      - es:word:lugarteniente
+      - es:word:comarcal
+      - es:word:departamental
+      - es:word:distrital
+      - es:word:autonómico
+      - es:word:consistorio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pinar
+              match: pine grove
+              item: es:word:pinar
+            - term: lodo
+              match: mud
+              item: es:word:lodo
+            - term: arcilla
+              match: clay
+              item: es:word:arcilla
+            - term: bochornoso
+              match: embarrassing
+              item: es:word:bochornoso
+            - term: crepúsculo
+              match: twilight
+              item: es:word:crepúsculo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cobra
+              match: cobra
+              item: es:word:cobra
+            - term: matorral
+              match: thicket
+              item: es:word:matorral
+            - term: higuera
+              match: fig tree
+              item: es:word:higuera
+            - term: laurel
+              match: laurel
+              item: es:word:laurel
+            - term: roble
+              match: oak
+              item: es:word:roble
+  - key: es-en:c2:ministries:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:burócrata
+      - es:word:decretar
+      - es:word:acta
+      - es:word:acreditación
+      - es:word:certificación
+      - es:word:cédula
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: avecinar
+              match: to approach
+              item: es:word:avecinar
+            - term: avalancha
+              match: avalanche
+              item: es:word:avalancha
+            - term: aluvión
+              match: flood
+              item: es:word:aluvión
+            - term: torbellino
+              match: whirlwind
+              item: es:word:torbellino
+            - term: meteorológico
+              match: weather
+              item: es:word:meteorológico
+  - key: es-en:c2:ministries:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:folio
+      - es:word:centralización
+      - es:word:descentralizar
+      - es:word:descentralización
+      - es:word:gobernabilidad
+      - es:word:interino
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sísmico
+              match: seismic
+              item: es:word:sísmico
+            - term: epicentro
+              match: epicentre
+              item: es:word:epicentro
+            - term: seno
+              match: breast
+              item: es:word:seno
+            - term: estático
+              match: static
+              item: es:word:estático
+            - term: simio
+              match: ape
+              item: es:word:simio
+  - key: es-en:c2:ministries:administrative-style
+    type: grammar
+    title: 'Se hace constar, a los efectos oportunos: the language of offices'
+    status: published
+    items:
+      - es:grammar:administrative-style
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is to certify that…”?
+          options:
+            - text: Por el presente hace constante que…
+            - text: Por la presente se hace constar que…
+            - text: Por la presente se hace contar que…
+            - text: Para la presente consta de que…
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the undersigned (a woman)”?
+          options:
+            - text: la abajo firmante
+            - text: la firmante de abajo que
+            - text: la abajo firmada
+            - text: la bajo firmante
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “within ten days”?
+          options:
+            - text: en el plazo de diez días
+            - text: en plazo a diez días
+            - text: por el plazo diez días
+            - text: en la plaza de diez días
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “duly signed (a document)”?
+          options:
+            - text: debidamente firmado
+            - text: debido firmando
+            - text: con deber firmado
+            - text: debidamente firmar
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se expide a los efectos oportunos.” mean?
+          options:
+            - text: It has good effects.
+            - text: It was sent at the right moment.
+            - text: It is issued only in good time.
+            - text: It is issued for all due purposes.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Previo pago de las tasas, se le entregará la cédula.” mean?
+          options:
+            - text: Once you have paid the fees, you will be given the card.
+            - text: You will be paid the fees when you hand over the card.
+            - text: The card was given to you before you paid.
+            - text: You will pay the fees after you get the card.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Quien suscribe solicita una copia del acta.” mean?
+          options:
+            - text: The subscriber asks for the magazine.
+            - text: Whoever signs must make a copy.
+            - text: The undersigned requests a copy of the minutes.
+            - text: Someone wrote and copied the minutes.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In plain language, “Se procederá a la remisión del acta” is…
+          options:
+            - text: Lea el acta.
+            - text: Perdimos el acta.
+            - text: Haga usted el acta.
+            - text: Le enviaremos el acta.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “a contar ___ hoy” Which word fits?
+          options:
+            - text: hasta de
+            - text: con
+            - text: para
+            - text: desde
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In an application, after EXPONE comes…
+          options:
+            - text: what you want
+            - text: your signature
+            - text: the facts
+            - text: the date
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is stated that the citizen is a resident. (use constar)
+          before: 'Se hace '
+          after: ' que el ciudadano es residente.'
+          accept:
+            - text: constar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I enclose the certificate. (polite; use remitir)
+          before: 'Adjunto le '
+          after: ' el certificado.'
+          accept:
+            - text: remito
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The undersigned requests an appointment. (a man; use firmante)
+          before: 'El abajo '
+          after: ' solicita una cita.'
+          accept:
+            - text: firmante
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please fill in the sheet. (use rogar, rellenar)
+          before: 'Se '
+          after: ' rellenar la hoja.'
+          accept:
+            - text: ruega
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The form must be duly completed. (use debidamente)
+          before: 'El formulario debe estar '
+          after: ' completado.'
+          accept:
+            - text: debidamente
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: By this letter I inform you that I am leaving my post. (polite; use
+            presente)
+          before: 'Por la '
+          after: ' le comunico que dejo mi puesto.'
+          accept:
+            - text: presente
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We will send you the minutes within five days. (polite; use enviar,
+            acta, en el plazo de)
+          answer:
+            text: Le enviaremos el acta en el plazo de cinco días.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: enviaremos
+                base: enviar
+                reading: enviaremos
+                item: es:word:enviar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: acta
+                base: acta
+                reading: acta
+                item: es:word:acta
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: plazo
+                base: plazo
+                reading: plazo
+                item: es:word:plazo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+              - surface: días
+                base: día
+                reading: días
+                item: es:word:día
+          distractors:
+            - surface: les
+              base: le
+              reading: les
+              item: es:word:le
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 4
+              - 2
+              - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 5
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The undersigned requests that he be granted a license. (a man; use
+            solicitar, conceder, una licencia)
+          answer:
+            text: El abajo firmante solicita que se le conceda una licencia.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: abajo
+                base: abajo
+                reading: abajo
+                item: es:word:abajo
+              - surface: firmante
+                base: firmante
+                reading: firmante
+              - surface: solicita
+                base: solicitar
+                reading: solicita
+                item: es:word:solicitar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: conceda
+                base: conceder
+                reading: conceda
+                item: es:word:conceder
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: licencia
+                base: licencia
+                reading: licencia
+                item: es:word:licencia
+          distractors:
+            - surface: concede
+              base: conceder
+              reading: concede
+              item: es:word:conceder
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Payment must be made before May. (use el pago, deber, efectuarse)
+          answer:
+            text: El pago debe efectuarse antes de mayo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pago
+                base: pago
+                reading: pago
+                item: es:word:pago
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: efectuarse
+                base: efectuar
+                reading: efectuarse
+                item: es:word:efectuar
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mayo
+                base: mayo
+                reading: mayo
+                item: es:word:mayo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The office will send you a copy. (polite; plain style; use la oficina,
+            enviar)
+          answer:
+            text: La oficina le enviará una copia.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: oficina
+                base: oficina
+                reading: oficina
+                item: es:word:oficina
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: enviará
+                base: enviar
+                reading: enviará
+                item: es:word:enviar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: copia
+                base: copia
+                reading: copia
+                item: es:word:copia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Please do not smoke in the corridors. (use se ruega, el pasillo)
+          answer:
+            text: Se ruega no fumar en los pasillos.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: ruega
+                base: rogar
+                reading: ruega
+                item: es:word:rogar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: fumar
+                base: fumar
+                reading: fumar
+                item: es:word:fumar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: pasillos
+                base: pasillo
+                reading: pasillos
+                item: es:word:pasillo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: This document has no value. (use el presente documento, carecer de
+            valor)
+          answer:
+            text: El presente documento carece de valor.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: presente
+                base: presente
+                reading: presente
+                item: es:word:presente
+              - surface: documento
+                base: documento
+                reading: documento
+                item: es:word:documento
+              - surface: carece
+                base: carecer
+                reading: carece
+                item: es:word:carecer
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: valor
+                base: valor
+                reading: valor
+                item: es:word:valor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: The senator does not reply to letters. (a man; use senador, contestar)
+          answer:
+            text: El senador no contesta las cartas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: senador
+                base: senador
+                reading: senador
+                item: es:word:senador
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: contesta
+                base: contestar
+                reading: contesta
+                item: es:word:contestar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cartas
+                base: carta
+                reading: cartas
+                item: es:word:carta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c2:ministries:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:ministries:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A person who works in an office and loves forms
+            and stamps is a…”?
+          options:
+            - text: burócrata
+            - text: senador
+            - text: orador
+            - text: lugarteniente
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Se hace constar que el secretario es interino.” mean?
+          options:
+            - text: The secretary knows that he will lose his job.
+            - text: The secretary has to write that he is in the building.
+            - text: It is clear that nobody wants to be secretary.
+            - text: It is hereby stated that the secretary is temporary.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The written record of a meeting is the…
+          options:
+            - text: cédula
+            - text: comarca
+            - text: acta
+            - text: diputación
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The person just below the director is the…
+          options:
+            - text: subdirector
+            - text: mandatario
+            - text: burócrata
+            - text: senador
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'The government decreed a day of rest. (use decretar: preterite)'
+          before: 'El gobierno '
+          after: ' un día de descanso.'
+          accept:
+            - text: decretó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The minister delegates too much. (use delegar)
+          before: 'El ministro '
+          after: ' demasiado.'
+          accept:
+            - text: delega
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Bring your identity card. (polite; use cédula)
+          before: 'Traiga su '
+          after: ' de identidad.'
+          accept:
+            - text: cédula
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The senator signed the minutes of the meeting. (a woman; use firmar:
+            preterite, el acta, la reunión)'
+          answer:
+            text: La senadora firmó el acta de la reunión.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: senadora
+                base: senador
+                reading: senadora
+                item: es:word:senador
+              - surface: firmó
+                base: firmar
+                reading: firmó
+                item: es:word:firmar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: acta
+                base: acta
+                reading: acta
+                item: es:word:acta
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: reunión
+                base: reunión
+                reading: reunión
+                item: es:word:reunión
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Decentralization has advantages. (use descentralización, ventaja)
+          answer:
+            text: La descentralización tiene ventajas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: descentralización
+                base: descentralización
+                reading: descentralización
+                item: es:word:descentralización
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: ventajas
+                base: ventaja
+                reading: ventajas
+                item: es:word:ventaja
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: legislar
+              match: to legislate
+              item: es:word:legislar
+            - term: legislación
+              match: legislation
+              item: es:word:legislación
+            - term: legalización
+              match: legalization
+              item: es:word:legalización
+            - term: legitimar
+              match: to legitimize
+              item: es:word:legitimar
+            - term: parlamentario
+              match: parliamentary
+              item: es:word:parlamentario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: denegar
+              match: to refuse
+              item: es:word:denegar
+            - term: demandante
+              match: plaintiff
+              item: es:word:demandante
+            - term: ordenación
+              match: arrangement
+              item: es:word:ordenación
+            - term: multar
+              match: to fine
+              item: es:word:multar
+            - term: sancionar
+              match: to punish
+              item: es:word:sancionar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retención
+              match: retention
+              item: es:word:retención
+            - term: cancelación
+              match: cancellation
+              item: es:word:cancelación
+            - term: asegurador
+              match: insurer
+              item: es:word:asegurador
+            - term: solvencia
+              match: solvency
+              item: es:word:solvencia
+            - term: divisa
+              match: foreign currency
+              item: es:word:divisa
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: patrimonial
+              match: heritage
+              item: es:word:patrimonial
+            - term: portador
+              match: carrier
+              item: es:word:portador
+            - term: limitado
+              match: limited
+              item: es:word:limitado
+            - term: lineamiento
+              match: guideline
+              item: es:word:lineamiento
+            - term: infiltrar
+              match: to infiltrate
+              item: es:word:infiltrar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tenencia
+              match: possession
+              item: es:word:tenencia
+            - term: estipular
+              match: to stipulate
+              item: es:word:estipular
+            - term: contractual
+              match: contractual
+              item: es:word:contractual
+            - term: vinculante
+              match: binding
+              item: es:word:vinculante
+            - term: cesión
+              match: transfer
+              item: es:word:cesión

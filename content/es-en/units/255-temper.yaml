@@ -1,0 +1,831 @@
+# C2 unit 255. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:temper
+section: es-en:c2-1
+title: Fire and ice
+status: published
+lessons:
+  - key: es-en:c2:temper:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:frialdad
+      - es:word:soberbio
+      - es:word:arrogancia
+      - es:word:prepotente
+      - es:word:grosero
+      - es:word:flojo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aceptable
+              match: acceptable
+              item: es:word:aceptable
+            - term: aceptación
+              match: acceptance
+              item: es:word:aceptación
+            - term: adecuación
+              match: adaptation
+              item: es:word:adecuación
+            - term: justificar
+              match: to justify
+              item: es:word:justificar
+            - term: conforme
+              match: in agreement
+              item: es:word:conforme
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ocasionar
+              match: to cause
+              item: es:word:ocasionar
+            - term: culminar
+              match: to culminate
+              item: es:word:culminar
+            - term: cumplimiento
+              match: fulfillment
+              item: es:word:cumplimiento
+            - term: evolutivo
+              match: evolutionary
+              item: es:word:evolutivo
+            - term: progresivo
+              match: progressive
+              item: es:word:progresivo
+  - key: es-en:c2:temper:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:tenaz
+      - es:word:tenacidad
+      - es:word:sereno
+      - es:word:serenar
+      - es:word:sensato
+      - es:word:sensatez
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: predominar
+              match: to predominate
+              item: es:word:predominar
+            - term: primordial
+              match: essential
+              item: es:word:primordial
+            - term: preocupante
+              match: worrying
+              item: es:word:preocupante
+            - term: indeciso
+              match: indecisive
+              item: es:word:indeciso
+            - term: pretensión
+              match: aspiration
+              item: es:word:pretensión
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gradual
+              match: gradual
+              item: es:word:gradual
+            - term: regularizar
+              match: to regularize
+              item: es:word:regularizar
+            - term: formalizar
+              match: to formalize
+              item: es:word:formalizar
+            - term: aceptable
+              match: acceptable
+              item: es:word:aceptable
+            - term: aceptación
+              match: acceptance
+              item: es:word:aceptación
+  - key: es-en:c2:temper:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:temeroso
+      - es:word:temerario
+      - es:word:audacia
+      - es:word:valentía
+      - es:word:cobardía
+      - es:word:astuto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abarcar
+              match: to cover
+              item: es:word:abarcar
+            - term: diferir
+              match: to differ
+              item: es:word:diferir
+            - term: problemática
+              match: issues
+              item: es:word:problemática
+            - term: obstáculo
+              match: obstacle
+              item: es:word:obstáculo
+            - term: complicación
+              match: complication
+              item: es:word:complicación
+  - key: es-en:c2:temper:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:bondadoso
+      - es:word:mezquino
+      - es:word:lerdo
+      - es:word:torpe
+      - es:word:idiosincrasia
+      - es:word:cenizo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: perjuicio
+              match: harm
+              item: es:word:perjuicio
+            - term: insuficiente
+              match: insufficient
+              item: es:word:insuficiente
+            - term: mediocre
+              match: mediocre
+              item: es:word:mediocre
+            - term: superfluo
+              match: superfluous
+              item: es:word:superfluo
+            - term: suavizar
+              match: to soften
+              item: es:word:suavizar
+  - key: es-en:c2:temper:litotes
+    type: grammar
+    title: 'No es nada tonto: saying less to mean more'
+    status: published
+    items:
+      - es:grammar:litotes
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He's no fool. (he is very clever)”?
+          options:
+            - text: Es nada tonto.
+            - text: No es algo tonto.
+            - text: No es ninguno tonto.
+            - text: No es nada tonto.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There were quite a few problems. (use poco)”?
+          options:
+            - text: Hubo no pocos problemas.
+            - text: Hubo no poco problemas.
+            - text: No hubo pocos de problemas.
+            - text: Hubo pocos no problemas.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She accepted, not without fear.”?
+          options:
+            - text: Aceptó, no sin temor.
+            - text: Aceptó, sin no temor.
+            - text: Aceptó, no con sin temor.
+            - text: Aceptó, ni sin temor.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He's anything but sensible.”?
+          options:
+            - text: Es cualquiera cosa más sensato.
+            - text: Es algo cosa menos sensato.
+            - text: Es cualquier cosa menos sensato.
+            - text: Es todo cosa menos que sensato.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No está nada mal.” mean?
+          options:
+            - text: It is pretty good.
+            - text: It is not good at all.
+            - text: Nothing is wrong with nothing.
+            - text: It could not be worse.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Más de uno lo lamentará.” mean?
+          options:
+            - text: Only one person will be sorry.
+            - text: Nobody will be sorry.
+            - text: Quite a few people will be sorry.
+            - text: One person will be more sorry than the others.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No es precisamente un genio.” mean?
+          options:
+            - text: He is a real genius.
+            - text: It is not known if he is a genius.
+            - text: He is not very clever.
+            - text: He is not a precise person.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No fue nada fácil” means that it was…
+          options:
+            - text: quite easy
+            - text: nothing
+            - text: not difficult
+            - text: very difficult
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Su valentía me sorprendió ___ poco.” (a lot) Which word fits?
+          options:
+            - text: no
+            - text: nada
+            - text: sin
+            - text: un
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “No me disgusta” means…
+          options:
+            - text: I hate it.
+            - text: I do not care.
+            - text: It makes me ill.
+            - text: I rather like it.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It was not at all pleasant. (use agradable)
+          before: 'No fue '
+          after: ' agradable.'
+          accept:
+            - text: nada
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She needed no small courage. (use poco, valentía)
+          before: 'Necesitó no '
+          after: ' valentía.'
+          accept:
+            - text: poca
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He signed, not without doubts. (use duda)
+          before: 'Firmó, no '
+          after: ' dudas.'
+          accept:
+            - text: sin
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They have warned you more than once. (to a friend)
+          before: 'Te han avisado más de una '
+          after: .
+          accept:
+            - text: vez
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Quite a few times she has been wrong. (use poco)
+          before: 'No '
+          after: ' veces se ha equivocado.'
+          accept:
+            - text: pocas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My boss is no coward. (a man; use nada, cobarde)
+          before: 'Mi jefe no es '
+          after: ' cobarde.'
+          accept:
+            - text: nada
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is not a bad idea at all. (use nada, malo)
+          answer:
+            text: No es nada mala idea.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: mala
+                base: malo
+                reading: mala
+                item: es:word:malo
+              - surface: idea
+                base: idea
+                reading: idea
+                item: es:word:idea
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: ninguna
+              base: ninguno
+              reading: ninguna
+              item: es:word:ninguno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Quite a few neighbors were against it. (use no pocos, estar en contra)
+          answer:
+            text: No pocos vecinos estaban en contra.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: pocos
+                base: poco
+                reading: pocos
+                item: es:word:poco
+              - surface: vecinos
+                base: vecino
+                reading: vecinos
+                item: es:word:vecino
+              - surface: estaban
+                base: estar
+                reading: estaban
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: contra
+                base: contra
+                reading: contra
+                item: es:word:contra
+          distractors:
+            - surface: nada
+              base: nada
+              reading: nada
+              item: es:word:nada
+            - surface: eran
+              base: ser
+              reading: eran
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He is not exactly generous. (use precisamente, generoso)
+          answer:
+            text: No es precisamente generoso.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: precisamente
+                base: precisamente
+                reading: precisamente
+              - surface: generoso
+                base: generoso
+                reading: generoso
+                item: es:word:generoso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It cost him quite a lot to forgive. (use costar, no poco, perdonar)
+          answer:
+            text: Le costó no poco perdonar.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: costó
+                base: costar
+                reading: costó
+                item: es:word:costar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: perdonar
+                base: perdonar
+                reading: perdonar
+                item: es:word:perdonar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She left, not without crying. (use irse, llorar)
+          answer:
+            text: Se fue, no sin llorar.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fue
+                base: ir
+                reading: fue
+                item: es:word:ir
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: llorar
+                base: llorar
+                reading: llorar
+                item: es:word:llorar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'The food was not bad at all. (use estar: imperfect, nada, mal)'
+          answer:
+            text: La comida no estaba nada mal.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: comida
+                base: comida
+                reading: comida
+                item: es:word:comida
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estaba
+                base: estar
+                reading: estaba
+                item: es:word:estar
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: mal
+                base: mal
+                reading: mal
+                item: es:word:mal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Life is anything but simple. (use cualquier cosa, sencillo)
+          answer:
+            text: La vida es cualquier cosa menos sencilla.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: vida
+                base: vida
+                reading: vida
+                item: es:word:vida
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cualquier
+                base: cualquier
+                reading: cualquier
+                item: es:word:cualquier
+              - surface: cosa
+                base: cosa
+                reading: cosa
+                item: es:word:cosa
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: sencilla
+                base: sencillo
+                reading: sencilla
+                item: es:word:sencillo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:c2:temper:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:temper:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “He never gives up: he is…”?'
+          options:
+            - text: flojo
+            - text: tenaz
+            - text: lerdo
+            - text: mezquino
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “No es nada torpe; al contrario, es muy astuta.” mean?
+          options:
+            - text: She is not at all clumsy; on the contrary, she is very shrewd.
+            - text: She is a bit clumsy but very shrewd.
+            - text: She is neither clumsy nor shrewd.
+            - text: She is shrewd because she is clumsy.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The opposite of courage is…
+          options:
+            - text: audacia
+            - text: sensatez
+            - text: cobardía
+            - text: tenacidad
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone who thinks that he is better than everybody else is…
+          options:
+            - text: temeroso
+            - text: sereno
+            - text: bondadoso
+            - text: soberbio
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He answered with coldness. (use frialdad)
+          before: 'Respondió con '
+          after: .
+          accept:
+            - text: frialdad
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'She is no fool: she is very sensible. (use sensato)'
+          before: 'No es nada tonta: es muy '
+          after: .
+          accept:
+            - text: sensata
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It takes no small courage. (use poco)
+          before: 'Hace falta no '
+          after: ' valentía.'
+          accept:
+            - text: poca
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The waiter was rude to us. (use el camarero, ser grosero: preterite,
+            con)'
+          answer:
+            text: El camarero fue grosero con nosotros.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: camarero
+                base: camarero
+                reading: camarero
+                item: es:word:camarero
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: grosero
+                base: grosero
+                reading: grosero
+                item: es:word:grosero
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+          distractors:
+            - surface: estuvo
+              base: estar
+              reading: estuvo
+              item: es:word:estar
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Arrogance is not strength. (use la arrogancia, la fuerza)
+          answer:
+            text: La arrogancia no es fuerza.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: arrogancia
+                base: arrogancia
+                reading: arrogancia
+                item: es:word:arrogancia
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: fuerza
+                base: fuerza
+                reading: fuerza
+                item: es:word:fuerza
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: párpado
+              match: eyelid
+              item: es:word:párpado
+            - term: pupila
+              match: pupil
+              item: es:word:pupila
+            - term: tez
+              match: complexion
+              item: es:word:tez
+            - term: nuca
+              match: nape of the neck
+              item: es:word:nuca
+            - term: muslo
+              match: thigh
+              item: es:word:muslo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: glúteo
+              match: buttock
+              item: es:word:glúteo
+            - term: costado
+              match: side
+              item: es:word:costado
+            - term: costilla
+              match: rib
+              item: es:word:costilla
+            - term: moño
+              match: bun
+              item: es:word:moño
+            - term: rizo
+              match: curl
+              item: es:word:rizo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lacio
+              match: straight
+              item: es:word:lacio
+            - term: escote
+              match: neckline
+              item: es:word:escote
+            - term: cana
+              match: gray hair
+              item: es:word:cana
+            - term: chato
+              match: flat
+              item: es:word:chato
+            - term: silueta
+              match: silhouette
+              item: es:word:silueta
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: talante
+              match: disposition
+              item: es:word:talante
+            - term: talle
+              match: waist
+              item: es:word:talle
+            - term: porte
+              match: bearing
+              item: es:word:porte
+            - term: parecido
+              match: resemblance
+              item: es:word:parecido
+            - term: apuesto
+              match: handsome
+              item: es:word:apuesto

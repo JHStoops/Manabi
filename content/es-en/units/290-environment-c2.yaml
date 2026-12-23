@@ -1,0 +1,894 @@
+# C2 unit 290. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:environment-c2
+section: es-en:c2-4
+title: Scorched earth
+status: published
+lessons:
+  - key: es-en:c2:environment-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:deforestación
+      - es:word:residual
+      - es:word:desperdicio
+      - es:word:desperdiciar
+      - es:word:drenaje
+      - es:word:saneamiento
+      - es:word:hídrico
+      - es:word:inagotable
+      - es:word:exploración
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: genoma
+              match: genome
+              item: es:word:genoma
+            - term: genética
+              match: genetics
+              item: es:word:genética
+            - term: biotecnología
+              match: biotechnology
+              item: es:word:biotecnología
+            - term: microorganismo
+              match: microorganism
+              item: es:word:microorganismo
+            - term: clasificación
+              match: classification
+              item: es:word:clasificación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: equivalencia
+              match: equivalence
+              item: es:word:equivalencia
+            - term: homogéneo
+              match: homogeneous
+              item: es:word:homogéneo
+            - term: dispar
+              match: uneven
+              item: es:word:dispar
+            - term: disparidad
+              match: disparity
+              item: es:word:disparidad
+            - term: inherente
+              match: inherent
+              item: es:word:inherente
+  - key: es-en:c2:environment-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:perdurar
+      - es:word:atenuar
+      - es:word:afluencia
+      - es:word:proliferación
+      - es:word:nefasto
+      - es:word:alarmante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vertiente
+              match: slope
+              item: es:word:vertiente
+            - term: variación
+              match: variation
+              item: es:word:variación
+            - term: regeneración
+              match: regeneration
+              item: es:word:regeneración
+            - term: regenerar
+              match: to regenerate
+              item: es:word:regenerar
+            - term: plaga
+              match: plague
+              item: es:word:plaga
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: índole
+              match: nature
+              item: es:word:índole
+            - term: propenso
+              match: prone
+              item: es:word:propenso
+            - term: susceptible
+              match: sensitive
+              item: es:word:susceptible
+            - term: sucesivo
+              match: successive
+              item: es:word:sucesivo
+            - term: secuencia
+              match: sequence
+              item: es:word:secuencia
+  - key: es-en:c2:environment-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:drástico
+      - es:word:paulatino
+      - es:word:ineludible
+      - es:word:aberrante
+      - es:word:preventivo
+      - es:word:regulador
+      - es:word:plagar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: erradicar
+              match: to eradicate
+              item: es:word:erradicar
+            - term: asimilar
+              match: to assimilate
+              item: es:word:asimilar
+            - term: metamorfosis
+              match: metamorphosis
+              item: es:word:metamorfosis
+            - term: simular
+              match: to simulate
+              item: es:word:simular
+            - term: similitud
+              match: similarity
+              item: es:word:similitud
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inverso
+              match: inverse
+              item: es:word:inverso
+            - term: progresión
+              match: progression
+              item: es:word:progresión
+            - term: genoma
+              match: genome
+              item: es:word:genoma
+            - term: genética
+              match: genetics
+              item: es:word:genética
+            - term: biotecnología
+              match: biotechnology
+              item: es:word:biotecnología
+  - key: es-en:c2:environment-c2:concession-c2
+    type: grammar
+    title: 'Con ser grave, mal que nos pese: conceding in elegant prose'
+    status: published
+    items:
+      - es:grammar:concession-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Serious though it is, it can be solved. (use
+            con)”?
+          options:
+            - text: Con siendo grave, tiene remedio.
+            - text: Con es grave, tiene remedio.
+            - text: Con que ser grave, tiene remedio.
+            - text: Con ser grave, tiene remedio.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “whether we like it or not”?
+          options:
+            - text: mal que pesemos
+            - text: mal que nos pese
+            - text: malo que nos pesa
+            - text: mal nos que pese
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “however drastic the measures may be”?
+          options:
+            - text: por drástico que son las medidas
+            - text: por drásticas que son de las medidas
+            - text: para drásticas que sean las medidas
+            - text: por drásticas que sean las medidas
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The forest burned, and that although it had
+            rained.”?
+          options:
+            - text: Se quemó el bosque, y eso que hubiera llovido.
+            - text: Se quemó el bosque, y ese que había llovido.
+            - text: Se quemó el bosque, y eso que había llovido.
+            - text: Se quemó el bosque, con eso que llover.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Lo haremos pese a quien pese.” mean?
+          options:
+            - text: We will do it, whoever may object.
+            - text: We will do it for those who weigh more.
+            - text: We will do it if nobody is sorry.
+            - text: We will weigh who does it.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Bien es verdad que llovió, pero poco.” mean?
+          options:
+            - text: It is good that it rained a little.
+            - text: The truth is that it did not rain.
+            - text: It rained well, but it was not true.
+            - text: It is true that it rained, but only a little.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Quiere ganar aun a costa de mentir.” mean?
+          options:
+            - text: He wants to win although lying is expensive.
+            - text: He still wants to win on the coast.
+            - text: He even won by lying.
+            - text: He wants to win even if he has to lie.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“Y eso que ___.” (it was late: a fact) Which form fits?'
+          options:
+            - text: fuera tarde
+            - text: sea tarde
+            - text: era tarde
+            - text: ser tarde
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Por mucho que ___, no cambiará.” (they complain) Which form fits?
+          options:
+            - text: se quejarán
+            - text: quejarse
+            - text: se quejarían de
+            - text: se quejen
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mal que ___ pese, es tu hermano.” (to a friend) Which word fits?
+          options:
+            - text: tú
+            - text: tu
+            - text: te
+            - text: ti
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whether they like it or not, the law is the law. (use pesar)
+          before: 'Mal que les '
+          after: ', la ley es la ley.'
+          accept:
+            - text: pese
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: However gradual the change may be, it is a change. (use ser)
+          before: 'Por paulatino que '
+          after: ' el cambio, es un cambio.'
+          accept:
+            - text: sea
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She knew nothing, and that although I had warned her. (use eso)
+          before: 'No sabía nada, y '
+          after: ' que la avisé.'
+          accept:
+            - text: eso
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They sell more even at the expense of quality. (use costa)
+          before: 'Venden más aun a '
+          after: ' de la calidad.'
+          accept:
+            - text: costa
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Expert though he is, he makes mistakes. (use ser)
+          before: 'Con '
+          after: ' experto, comete errores.'
+          accept:
+            - text: ser
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is true that it costs a lot, but it lasts. (use bien, verdad)
+          before: ''
+          after: ' es verdad que cuesta mucho, pero dura.'
+          accept:
+            - text: Bien
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'However strange it may seem, it is true. (use raro, parecer:
+            subjunctive, ser cierto)'
+          answer:
+            text: Por raro que parezca, es cierto.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: raro
+                base: raro
+                reading: raro
+                item: es:word:raro
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: parezca
+                base: parecer
+                reading: parezca
+                item: es:word:parecer
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cierto
+                base: cierto
+                reading: cierto
+                item: es:word:cierto
+          distractors:
+            - surface: parece
+              base: parecer
+              reading: parece
+              item: es:word:parecer
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'He passed, and that although he had not studied. (use aprobar:
+            preterite, estudiar: había)'
+          answer:
+            text: Aprobó, y eso que no había estudiado.
+            tiles:
+              - surface: aprobó
+                base: aprobar
+                reading: aprobó
+                item: es:word:aprobar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: eso
+                base: eso
+                reading: eso
+                item: es:word:eso
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: estudiado
+                base: estudiar
+                reading: estudiado
+                item: es:word:estudiar
+          distractors:
+            - surface: hubiera
+              base: haber
+              reading: hubiera
+              item: es:word:haber
+            - surface: este
+              base: este
+              reading: este
+              item: es:word:este
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whether we like it or not, water runs out. (use pesar, el agua,
+            acabarse)
+          answer:
+            text: Mal que nos pese, el agua se acaba.
+            tiles:
+              - surface: mal
+                base: mal
+                reading: mal
+                item: es:word:mal
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: pese
+                base: pesar
+                reading: pese
+                item: es:word:pesar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: acaba
+                base: acabar
+                reading: acaba
+                item: es:word:acabar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: However little it may be, it helps. (use por poco que, ser, ayudar)
+          answer:
+            text: Por poco que sea, ayuda.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: ayuda
+                base: ayuda
+                reading: ayuda
+                item: es:word:ayuda
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I am cold, and that although it is August. (use tener, ser)
+          answer:
+            text: Tengo frío, y eso que es agosto.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: eso
+                base: eso
+                reading: eso
+                item: es:word:eso
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: agosto
+                base: agosto
+                reading: agosto
+                item: es:word:agosto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: We will tell the truth, whoever may object. (use decir, pesar)
+          answer:
+            text: Diremos la verdad, pese a quien pese.
+            tiles:
+              - surface: diremos
+                base: decir
+                reading: diremos
+                item: es:word:decir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+              - surface: pese
+                base: pesar
+                reading: pese
+                item: es:word:pesar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: pese
+                base: pesar
+                reading: pese
+                item: es:word:pesar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Poor though they are, they are generous. (use con ser, pobre, generoso)
+          answer:
+            text: Con ser pobres, son generosos.
+            tiles:
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: ser
+                base: ser
+                reading: ser
+                item: es:word:ser
+              - surface: pobres
+                base: pobre
+                reading: pobres
+                item: es:word:pobre
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: generosos
+                base: generoso
+                reading: generosos
+                item: es:word:generoso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:environment-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:environment-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Cutting down the trees of a forest is…”?
+          options:
+            - text: saneamiento
+            - text: deforestación
+            - text: drenaje
+            - text: exploración
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Mal que nos pese, los recursos hídricos no son inagotables.”
+            mean?
+          options:
+            - text: It is bad to use up our water resources.
+            - text: We are sorry that water is so heavy.
+            - text: Water resources are endless, whoever may object.
+            - text: Like it or not, water resources are not endless.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A change that comes little by little is…
+          options:
+            - text: drástico
+            - text: paulatino
+            - text: nefasto
+            - text: aberrante
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something that you cannot avoid is…
+          options:
+            - text: residual
+            - text: ineludible
+            - text: preventivo
+            - text: regulador
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do not waste water. (to a friend; use desperdiciar)
+          before: 'No '
+          after: ' agua.'
+          accept:
+            - text: desperdicies
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: However alarming the data may be, there is hope. (use ser)
+          before: 'Por alarmantes que '
+          after: ' los datos, hay esperanza.'
+          accept:
+            - text: sean
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The city needs better sanitation. (use saneamiento)
+          before: 'La ciudad necesita un mejor '
+          after: .
+          accept:
+            - text: saneamiento
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The effects of the drought persist. (use el efecto, la sequía, perdurar)
+          answer:
+            text: Los efectos de la sequía perduran.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: efectos
+                base: efecto
+                reading: efectos
+                item: es:word:efecto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sequía
+                base: sequía
+                reading: sequía
+                item: es:word:sequía
+              - surface: perduran
+                base: perdurar
+                reading: perduran
+                item: es:word:perdurar
+          distractors:
+            - surface: perdura
+              base: perdurar
+              reading: perdura
+              item: es:word:perdurar
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The consequences were disastrous. (use la consecuencia, nefasto, ser:
+            preterite)'
+          answer:
+            text: Las consecuencias fueron nefastas.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: consecuencias
+                base: consecuencia
+                reading: consecuencias
+                item: es:word:consecuencia
+              - surface: fueron
+                base: ser
+                reading: fueron
+                item: es:word:ser
+              - surface: nefastas
+                base: nefasto
+                reading: nefastas
+                item: es:word:nefasto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: curvo
+              match: curved
+              item: es:word:curvo
+            - term: curvatura
+              match: curvature
+              item: es:word:curvatura
+            - term: triangular
+              match: triangular
+              item: es:word:triangular
+            - term: horizontal
+              match: horizontal
+              item: es:word:horizontal
+            - term: transversal
+              match: transversal
+              item: es:word:transversal
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lateral
+              match: side
+              item: es:word:lateral
+            - term: lineal
+              match: linear
+              item: es:word:lineal
+            - term: piramidal
+              match: pyramid-shaped
+              item: es:word:piramidal
+            - term: oval
+              match: oval
+              item: es:word:oval
+            - term: ángulo
+              match: angle
+              item: es:word:ángulo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arista
+              match: edge
+              item: es:word:arista
+            - term: simetría
+              match: symmetry
+              item: es:word:simetría
+            - term: prisma
+              match: prism
+              item: es:word:prisma
+            - term: tope
+              match: limit
+              item: es:word:tope
+            - term: billón
+              match: trillion
+              item: es:word:billón
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desproporcionar
+              match: to make disproportionate
+              item: es:word:desproporcionar
+            - term: fraccionar
+              match: to divide
+              item: es:word:fraccionar
+            - term: margen
+              match: margin
+              item: es:word:margen
+            - term: perforación
+              match: perforation
+              item: es:word:perforación
+            - term: dorso
+              match: back
+              item: es:word:dorso
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sendos
+              match: one each
+              item: es:word:sendos
+            - term: astrónomo
+              match: astronomer
+              item: es:word:astrónomo
+            - term: telescopio
+              match: telescope
+              item: es:word:telescopio
+            - term: cosmos
+              match: cosmos
+              item: es:word:cosmos
+            - term: planetario
+              match: planetary
+              item: es:word:planetario

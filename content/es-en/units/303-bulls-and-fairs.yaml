@@ -1,0 +1,841 @@
+# C2 unit 303. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:bulls-and-fairs
+section: es-en:c2-6
+title: Bulls and fairs
+status: published
+lessons:
+  - key: es-en:c2:bulls-and-fairs:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:toreo
+      - es:word:faena
+      - es:word:telón
+      - es:word:temple
+      - es:word:lanza
+      - es:word:gesta
+      - es:word:grito
+      - es:word:quite
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: decencia
+              match: decency
+              item: es:word:decencia
+            - term: gratitud
+              match: gratitude
+              item: es:word:gratitud
+            - term: grato
+              match: pleasant
+              item: es:word:grato
+            - term: gratuidad
+              match: being free of charge
+              item: es:word:gratuidad
+            - term: cordialidad
+              match: cordiality
+              item: es:word:cordialidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: impecable
+              match: impeccable
+              item: es:word:impecable
+            - term: intolerable
+              match: intolerable
+              item: es:word:intolerable
+            - term: indigno
+              match: unworthy
+              item: es:word:indigno
+            - term: inhumano
+              match: inhuman
+              item: es:word:inhumano
+            - term: inculcar
+              match: to instill
+              item: es:word:inculcar
+  - key: es-en:c2:bulls-and-fairs:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:pincha
+      - es:word:pique
+      - es:word:peste
+      - es:word:panda
+      - es:word:escama
+      - es:word:topo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cívico
+              match: civic
+              item: es:word:cívico
+            - term: civilizar
+              match: to civilize
+              item: es:word:civilizar
+            - term: egoísmo
+              match: selfishness
+              item: es:word:egoísmo
+            - term: dote
+              match: dowry
+              item: es:word:dote
+            - term: obediencia
+              match: obedience
+              item: es:word:obediencia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vulgaridad
+              match: vulgarity
+              item: es:word:vulgaridad
+            - term: corromper
+              match: to corrupt
+              item: es:word:corromper
+            - term: debilidad
+              match: weakness
+              item: es:word:debilidad
+            - term: debilitar
+              match: to weaken
+              item: es:word:debilitar
+            - term: retrasado
+              match: delayed
+              item: es:word:retrasado
+  - key: es-en:c2:bulls-and-fairs:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:milanés
+      - es:word:cubierto
+      - es:word:flamante
+      - es:word:graso
+      - es:word:gruesa
+      - es:word:sake
+      - es:word:riñón
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diligencia
+              match: diligence
+              item: es:word:diligencia
+            - term: empeño
+              match: determination
+              item: es:word:empeño
+            - term: imparcial
+              match: impartial
+              item: es:word:imparcial
+            - term: obrar
+              match: to act
+              item: es:word:obrar
+            - term: privado
+              match: private
+              item: es:word:privado
+  - key: es-en:c2:bulls-and-fairs:proverbs-c2
+    type: grammar
+    title: 'A caballo regalado…: proverbs cut short'
+    status: published
+    items:
+      - es:grammar:proverbs-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You get a free, rather ugly lamp. You say:”?
+          options:
+            - text: Dios los cría…
+            - text: Del dicho al hecho…
+            - text: En casa del herrero…
+            - text: A caballo regalado…
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “A baker who never has bread at home:”?
+          options:
+            - text: A caballo regalado…
+            - text: Donde fueres…
+            - text: Mucho ruido…
+            - text: En casa del herrero…
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “A great promise, and then nothing:”?
+          options:
+            - text: A lo hecho, pecho.
+            - text: Donde fueres, haz lo que vieres.
+            - text: Mucho ruido y pocas nueces.
+            - text: A caballo regalado…
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Two liars who are great friends:”?
+          options:
+            - text: Dios los cría…
+            - text: A caballo regalado…
+            - text: Del dicho al hecho…
+            - text: Ojos que no ven…
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Donde fueres, haz lo que vieres.” mean?
+          options:
+            - text: When in Rome, do as the Romans do.
+            - text: Go and see it for yourself.
+            - text: Wherever they go, they see everything.
+            - text: Do not go where you cannot see.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “A lo hecho, pecho.” mean?
+          options:
+            - text: 'What is done is done: face it.'
+            - text: It was done with love.
+            - text: It hurts to do it.
+            - text: He did it with his chest.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Del dicho al hecho…” mean?
+          options:
+            - text: It was said and done.
+            - text: It is a long way home.
+            - text: Easier said than done.
+            - text: He says a lot of true things.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “fueres, vieres” are…
+          options:
+            - text: mistakes
+            - text: old future subjunctives
+            - text: old commands
+            - text: plurals
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ojos que no ven, ___ que no siente.” Which word fits?
+          options:
+            - text: cabeza
+            - text: corazón
+            - text: mano
+            - text: boca
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you bring a proverb in?
+          options:
+            - text: Como dice el refrán…
+            - text: Como se escribe el refrán…
+            - text: Según se dice en refranes de…
+            - text: Érase una vez…
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: "Let's start afresh! (use borrar: the noun)"
+          before: ¡
+          after: ' y cuenta nueva!'
+          accept:
+            - text: Borrón
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not look a gift horse in the mouth. (use regalar)
+          before: 'A caballo '
+          after: ', no le mires el diente.'
+          accept:
+            - text: regalado
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Much noise… and few nuts. (use poco)
+          before: 'Mucho ruido y '
+          after: ' nueces.'
+          accept:
+            - text: pocas
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Birds of a feather… (use criar)
+          before: 'Dios los '
+          after: ' y ellos se juntan.'
+          accept:
+            - text: cría
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In the blacksmith's house, a wooden knife. (use palo)
+          before: 'En casa del herrero, cuchillo de '
+          after: .
+          accept:
+            - text: palo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Easier said than done. (use hacer)
+          before: 'Del dicho al '
+          after: …
+          accept:
+            - text: hecho
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As the proverb says, what is done is done. (use como, el refrán, pecho)
+          answer:
+            text: Como dice el refrán, a lo hecho, pecho.
+            tiles:
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: refrán
+                base: refrán
+                reading: refrán
+                item: es:word:refrán
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: hecho
+                base: hecho
+                reading: hecho
+                item: es:word:hecho
+              - surface: pecho
+                base: pecho
+                reading: pecho
+                item: es:word:pecho
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Eyes that do not see, heart that does not feel.
+          answer:
+            text: Ojos que no ven, corazón que no siente.
+            tiles:
+              - surface: ojos
+                base: ojo
+                reading: ojos
+                item: es:word:ojo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: ven
+                base: ver
+                reading: ven
+                item: es:word:ver
+              - surface: corazón
+                base: corazón
+                reading: corazón
+                item: es:word:corazón
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: siente
+                base: sentar
+                reading: siente
+                item: es:word:sentar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: A lot of noise, as always. (no verb; use ruido, siempre)
+          answer:
+            text: Mucho ruido, como siempre.
+            tiles:
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: ruido
+                base: ruido
+                reading: ruido
+                item: es:word:ruido
+              - surface: como
+                base: comer
+                reading: como
+                item: es:word:comer
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The proverb already says it. (use ya lo, el refrán)
+          answer:
+            text: Ya lo dice el refrán.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: refrán
+                base: refrán
+                reading: refrán
+                item: es:word:refrán
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: When in Rome… (use fueres, vieres)
+          answer:
+            text: Donde fueres, haz lo que vieres.
+            tiles:
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: fueres
+                base: ser
+                reading: fueres
+                item: es:word:ser
+              - surface: haz
+                base: hacer
+                reading: haz
+                item: es:word:hacer
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: vieres
+                base: ver
+                reading: vieres
+                item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'One knife was made of wood. (use cuchillo, ser de: imperfect, palo)'
+          answer:
+            text: Un cuchillo era de palo.
+            tiles:
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: cuchillo
+                base: cuchillo
+                reading: cuchillo
+                item: es:word:cuchillo
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: palo
+                base: palo
+                reading: palo
+                item: es:word:palo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-6
+        type: reorder
+        payload:
+          prompt: God makes them. (use criar, los)
+          answer:
+            text: Dios los cría.
+            tiles:
+              - surface: dios
+                base: dios
+                reading: dios
+                item: es:word:dios
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: cría
+                base: cría
+                reading: cría
+                item: es:word:cría
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+  - key: es-en:c2:bulls-and-fairs:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:bulls-and-fairs:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A bullfighter works with a cape. His art is the…”?
+          options:
+            - text: telón
+            - text: topo
+            - text: toreo
+            - text: panal
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Mucho grito y poca faena, como dice mi abuelo.” mean?
+          options:
+            - text: My grandfather shouts a lot and works little.
+            - text: My grandfather says that he worked a lot.
+            - text: A lot of work and little shouting, as my grandfather says.
+            - text: A lot of shouting and little work, as my grandfather says.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: At the end of the play, down comes the…
+          options:
+            - text: telón
+            - text: temple
+            - text: riñón
+            - text: sake
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The small hard plates on a fish's skin are its…
+          options:
+            - text: escamas
+            - text: pestes
+            - text: gestas
+            - text: riñones
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A free ticket? Do not look a gift horse in the mouth… (use regalar)
+          before: '¿Una entrada gratis? A caballo '
+          after: …
+          accept:
+            - text: regalado
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'They put one more place at the table: knife, fork and spoon. (use
+            cubierto)'
+          before: 'Pusieron un '
+          after: ' más.'
+          accept:
+            - text: cubierto
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He arrived with his brand-new car. (use flamante)
+          before: 'Llegó con su '
+          after: ' coche.'
+          accept:
+            - text: flamante
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'They gave one of her kidneys to her sister. (use dar: preterite, un
+            riñón suyo, le)'
+          answer:
+            text: Le dieron un riñón suyo a su hermana.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: dieron
+                base: dar
+                reading: dieron
+                item: es:word:dar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: riñón
+                base: riñón
+                reading: riñón
+                item: es:word:riñón
+              - surface: suyo
+                base: suyo
+                reading: suyo
+                item: es:word:suyo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The knight broke his lance. (use romper: preterite, la lanza)'
+          answer:
+            text: El caballero rompió la lanza.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: caballero
+                base: caballero
+                reading: caballero
+                item: es:word:caballero
+              - surface: rompió
+                base: romper
+                reading: rompió
+                item: es:word:romper
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: lanza
+                base: lanza
+                reading: lanza
+                item: es:word:lanza
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cinematografía
+              match: cinematography
+              item: es:word:cinematografía
+            - term: rodaje
+              match: filming
+              item: es:word:rodaje
+            - term: televidente
+              match: TV viewer
+              item: es:word:televidente
+            - term: plató
+              match: film set
+              item: es:word:plató
+            - term: casting
+              match: casting
+              item: es:word:casting
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diapositiva
+              match: slide
+              item: es:word:diapositiva
+            - term: comentarista
+              match: commentator
+              item: es:word:comentarista
+            - term: certamen
+              match: contest
+              item: es:word:certamen
+            - term: promocional
+              match: promotional
+              item: es:word:promocional
+            - term: farsante
+              match: fraud
+              item: es:word:farsante
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trance
+              match: trance
+              item: es:word:trance
+            - term: ovación
+              match: ovation
+              item: es:word:ovación
+            - term: corear
+              match: to chant
+              item: es:word:corear
+            - term: cantor
+              match: singer
+              item: es:word:cantor
+            - term: soplo
+              match: puff
+              item: es:word:soplo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tempo
+              match: tempo
+              item: es:word:tempo
+            - term: conmemorativo
+              match: commemorative
+              item: es:word:conmemorativo
+            - term: entusiasta
+              match: enthusiastic
+              item: es:word:entusiasta
+            - term: floreciente
+              match: blooming
+              item: es:word:floreciente
+            - term: auge
+              match: boom
+              item: es:word:auge
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: renombre
+              match: renown
+              item: es:word:renombre
+            - term: boga
+              match: vogue
+              item: es:word:boga
+            - term: grabado
+              match: engraving
+              item: es:word:grabado
+            - term: collage
+              match: collage
+              item: es:word:collage
+            - term: busto
+              match: bust
+              item: es:word:busto

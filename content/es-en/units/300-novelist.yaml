@@ -1,0 +1,703 @@
+# C2 unit 300. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:novelist
+section: es-en:c2-6
+title: On the page
+status: published
+lessons:
+  - key: es-en:c2:novelist:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:narrativa
+      - es:word:rima
+      - es:word:retrospectiva
+      - es:word:tipografía
+      - es:word:lingüista
+      - es:word:etimología
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: persuadir
+              match: to persuade
+              item: es:word:persuadir
+            - term: persuasión
+              match: persuasion
+              item: es:word:persuasión
+            - term: convencimiento
+              match: conviction
+              item: es:word:convencimiento
+            - term: argumentación
+              match: argument
+              item: es:word:argumentación
+            - term: contrapunto
+              match: counterpoint
+              item: es:word:contrapunto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: coherencia
+              match: coherence
+              item: es:word:coherencia
+            - term: conjunción
+              match: conjunction
+              item: es:word:conjunción
+            - term: sustantivo
+              match: noun
+              item: es:word:sustantivo
+            - term: condicional
+              match: conditional
+              item: es:word:condicional
+            - term: textual
+              match: textual
+              item: es:word:textual
+  - key: es-en:c2:novelist:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:acrónimo
+      - es:word:compendio
+      - es:word:corpus
+      - es:word:réplica
+      - es:word:paréntesis
+      - es:word:prospecto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retórica
+              match: rhetoric
+              item: es:word:retórica
+            - term: metáfora
+              match: metaphor
+              item: es:word:metáfora
+            - term: sátira
+              match: satire
+              item: es:word:sátira
+            - term: aludir
+              match: to allude
+              item: es:word:aludir
+            - term: connotación
+              match: connotation
+              item: es:word:connotación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tentativa
+              match: attempt
+              item: es:word:tentativa
+            - term: plausible
+              match: plausible
+              item: es:word:plausible
+            - term: erróneo
+              match: wrong
+              item: es:word:erróneo
+            - term: falsedad
+              match: falseness
+              item: es:word:falsedad
+            - term: veracidad
+              match: veracity
+              item: es:word:veracidad
+  - key: es-en:c2:novelist:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:biográfico
+      - es:word:historieta
+      - es:word:cancionero
+      - es:word:autoría
+      - es:word:extravagante
+      - es:word:indescriptible
+      - es:word:sutileza
+      - es:word:tornar
+      - es:word:separado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recalcar
+              match: to stress
+              item: es:word:recalcar
+            - term: hincapié
+              match: emphasis
+              item: es:word:hincapié
+            - term: contradecir
+              match: to contradict
+              item: es:word:contradecir
+            - term: rotundo
+              match: categorical
+              item: es:word:rotundo
+            - term: explícito
+              match: explicit
+              item: es:word:explícito
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: imparcialidad
+              match: impartiality
+              item: es:word:imparcialidad
+            - term: persuadir
+              match: to persuade
+              item: es:word:persuadir
+            - term: persuasión
+              match: persuasion
+              item: es:word:persuasión
+            - term: convencimiento
+              match: conviction
+              item: es:word:convencimiento
+            - term: argumentación
+              match: argument
+              item: es:word:argumentación
+  - key: es-en:c2:novelist:relato-indirecto-libre
+    type: grammar
+    title: '¿Y si no volvía?: thoughts told without “she thought”'
+    status: published
+    items:
+      - es:grammar:relato-indirecto-libre
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: "Which sentence means “In free indirect style: “What if he doesn't come
+            back?””?"
+          options:
+            - text: ¿Y si no vuelva?
+            - text: Pensó que si no vuelve.
+            - text: ¿Y si no volviera que?
+            - text: ¿Y si no volvía?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: "Which sentence means “In free indirect style: “Tomorrow I'll talk to
+            him.” (Ana)”?"
+          options:
+            - text: Mañana hablará conmigo.
+            - text: Mañana hablaré con él.
+            - text: Al día siguiente hablo con él.
+            - text: Mañana hablaría con él.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “In free indirect style: “Why did he leave?””?'
+          options:
+            - text: ¿Por qué se vaya?
+            - text: Por qué se fue, se preguntó.
+            - text: ¿Por qué me iría?
+            - text: ¿Por qué se había ido?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: "Which sentence means “In free indirect style: “How silly I've been!”
+            (Ana)”?"
+          options:
+            - text: ¡Qué tonta he sido!
+            - text: ¡Qué tonta fuera!
+            - text: ¡Qué tonta había sido!
+            - text: ¡Qué tonta seré!
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Miró el reloj. ¿Dónde estaba Pablo? (a story about Marta)”
+            mean?
+          options:
+            - text: Marta wondered where Pablo was.
+            - text: The reader is asked where Pablo was.
+            - text: Pablo asked where the clock was.
+            - text: Marta asked Pablo where he had been.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No, no lloraría. Hoy no. (a story about Elena)” mean?
+          options:
+            - text: Elena did not cry that day because she was happy.
+            - text: Elena told herself that she would not cry.
+            - text: Elena was asked not to cry.
+            - text: Elena says that nobody cries today.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Sofía abrió la carta. ¡Por fin una buena noticia!” mean?
+          options:
+            - text: The narrator got good news.
+            - text: Sofía was glad of the news.
+            - text: The letter was about the end of the world.
+            - text: Sofía wrote a letter with good news.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which words disappear in this style?
+          options:
+            - text: pensó que
+            - text: mañana
+            - text: ¿por qué?
+            - text: claro
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Estoy harto” (Luis thinks) becomes…
+          options:
+            - text: Estoy harto.
+            - text: Estaría harto que.
+            - text: Esté harto.
+            - text: Estaba harto.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is free indirect style?
+          options:
+            - text: Ya no podía más. ¿Qué iba a hacer?
+            - text: Dijo que ya no podía más.
+            - text: «Ya no puedo más», dijo.
+            - text: Preguntó qué podía hacer.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Diego thinks: “I am alone.” (use estar)'
+          before: 'Diego apagó la luz. '
+          after: ' solo.'
+          accept:
+            - text: Estaba
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Diego thinks: “Tomorrow it will rain.” (use llover)'
+          before: 'Mañana '
+          after: .
+          accept:
+            - text: llovería
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Diego thinks: “Have I lost the key?” (use haber)'
+          before: ¿
+          after: ' perdido la llave?'
+          accept:
+            - text: Había
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Diego thinks: “I have to sleep.” (use tener)'
+          before: ''
+          after: ' que dormir.'
+          accept:
+            - text: Tenía
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Lucía thinks: “I will never forgive him.” (use perdonar)'
+          before: 'No lo '
+          after: ' nunca.'
+          accept:
+            - text: perdonaría
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'Lucía thinks: “Who has written this?” (use haber)'
+          before: '¿Quién '
+          after: ' escrito eso?'
+          accept:
+            - text: había
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: told as her thought
+          word: ¿Qué hago?
+          accept:
+            - text: ¿Qué hacía?
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: told as her thought
+          word: No puedo.
+          accept:
+            - text: No podía.
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: told as her thought
+          word: Volveré.
+          accept:
+            - text: Volvería.
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'Carlos thinks: “Of course they will come.” (use claro que, venir)'
+          answer:
+            text: Claro que vendrían.
+            tiles:
+              - surface: claro
+                base: claro
+                reading: claro
+                item: es:word:claro
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: vendrían
+                base: venir
+                reading: vendrían
+                item: es:word:venir
+          distractors:
+            - surface: vienen
+              base: venir
+              reading: vienen
+              item: es:word:venir
+            - surface: vengan
+              base: vengar
+              reading: vengan
+              item: es:word:vengar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Carlos thinks: “What if she has lied?” (use y si, haber mentido)'
+          answer:
+            text: ¿Y si había mentido?
+            tiles:
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: mentido
+                base: mentir
+                reading: mentido
+                item: es:word:mentir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'Carlos thinks: “Today I will not work.” (use trabajar)'
+          answer:
+            text: Hoy no trabajaría.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: trabajaría
+                base: trabajar
+                reading: trabajaría
+                item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: "Marta thinks: “Why don't they answer?” (use responder)"
+          answer:
+            text: ¿Por qué no respondían?
+            tiles:
+              - surface: por qué
+                base: por qué
+                reading: por qué
+                item: es:word:por_qué
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: respondían
+                base: responder
+                reading: respondían
+                item: es:word:responder
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:c2:novelist:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:novelist:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The history of a word is its…”?
+          options:
+            - text: rima
+            - text: réplica
+            - text: etimología
+            - text: autoría
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “La poeta miraba sus versos. ¿Dónde estaba la rima?” mean?
+          options:
+            - text: The poet asked herself where the rhyme was.
+            - text: The poet asked the reader for a rhyme.
+            - text: The poet had seen verses about a rhyme.
+            - text: A reader asked the poet where she was.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: “ONU” or “OVNI” is an…
+          options:
+            - text: paréntesis
+            - text: corpus
+            - text: acrónimo
+            - text: prospecto
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A book of songs or poems is a…
+          options:
+            - text: compendio
+            - text: cancionero
+            - text: prospecto
+            - text: corpus
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'She thinks: “Will I finish the novel?” (use terminar)'
+          before: ¿
+          after: ' la novela?'
+          accept:
+            - text: Terminaría
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The authorship of the poem is not known. (use autoría)
+          before: 'No se conoce la '
+          after: ' del poema.'
+          accept:
+            - text: autoría
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Write the date in brackets. (to a friend; use paréntesis)
+          before: 'Escribe la fecha entre '
+          after: .
+          accept:
+            - text: paréntesis
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The beauty of the text is indescribable. (use la belleza)
+          answer:
+            text: La belleza del texto es indescriptible.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: belleza
+                base: belleza
+                reading: belleza
+                item: es:word:belleza
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: texto
+                base: texto
+                reading: texto
+                item: es:word:texto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: indescriptible
+                base: indescriptible
+                reading: indescriptible
+                item: es:word:indescriptible
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The linguist analyzed the corpus. (a woman; use la lingüista, analizar:
+            preterite)'
+          answer:
+            text: La lingüista analizó el corpus.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: lingüista
+                base: lingüista
+                reading: lingüista
+                item: es:word:lingüista
+              - surface: analizó
+                base: analizar
+                reading: analizó
+                item: es:word:analizar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: corpus
+                base: corpus
+                reading: corpus
+                item: es:word:corpus
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: duende
+              match: elf
+              item: es:word:duende
+            - term: bruja
+              match: witch
+              item: es:word:bruja
+            - term: sultán
+              match: sultan
+              item: es:word:sultán
+            - term: saga
+              match: saga
+              item: es:word:saga
+            - term: fábula
+              match: fable
+              item: es:word:fábula
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apocalipsis
+              match: apocalypse
+              item: es:word:apocalipsis
+            - term: holocausto
+              match: holocaust
+              item: es:word:holocausto
+            - term: heroico
+              match: heroic
+              item: es:word:heroico
+            - term: heroísmo
+              match: heroism
+              item: es:word:heroísmo
+            - term: hazaña
+              match: feat
+              item: es:word:hazaña
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: victoriano
+              match: Victorian
+              item: es:word:victoriano
+            - term: godo
+              match: Gothic
+              item: es:word:godo
+            - term: feudal
+              match: feudal
+              item: es:word:feudal
+            - term: germano
+              match: Germanic
+              item: es:word:germano
+            - term: reconquista
+              match: reconquest
+              item: es:word:reconquista
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alcázar
+              match: fortress
+              item: es:word:alcázar
+            - term: pérsico
+              match: Persian
+              item: es:word:pérsico
+            - term: vasallo
+              match: vassal
+              item: es:word:vasallo
+            - term: súbdito
+              match: subject
+              item: es:word:súbdito
+            - term: escribano
+              match: notary
+              item: es:word:escribano
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cofre
+              match: chest
+              item: es:word:cofre
+            - term: manuscrito
+              match: manuscript
+              item: es:word:manuscrito
+            - term: zacateco
+              match: Zacateco
+              item: es:word:zacateco
+            - term: decencia
+              match: decency
+              item: es:word:decencia
+            - term: gratitud
+              match: gratitude
+              item: es:word:gratitud

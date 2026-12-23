@@ -1,0 +1,798 @@
+# C2 unit 264. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:the-old-house
+section: es-en:c2-2
+title: The old house
+status: published
+lessons:
+  - key: es-en:c2:the-old-house:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:aposento
+      - es:word:gabinete
+      - es:word:lavadero
+      - es:word:gallinero
+      - es:word:viga
+      - es:word:vidriera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: linaje
+              match: ancestry
+              item: es:word:linaje
+            - term: dinastía
+              match: dynasty
+              item: es:word:dinastía
+            - term: hidalgo
+              match: nobleman
+              item: es:word:hidalgo
+            - term: descendencia
+              match: descendants
+              item: es:word:descendencia
+            - term: antecesor
+              match: predecessor
+              item: es:word:antecesor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lactancia
+              match: breastfeeding
+              item: es:word:lactancia
+            - term: filiación
+              match: affiliation
+              item: es:word:filiación
+            - term: linaje
+              match: ancestry
+              item: es:word:linaje
+            - term: dinastía
+              match: dynasty
+              item: es:word:dinastía
+            - term: hidalgo
+              match: nobleman
+              item: es:word:hidalgo
+  - key: es-en:c2:the-old-house:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:callejón
+      - es:word:hilera
+      - es:word:puntilla
+      - es:word:cojín
+      - es:word:cochera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ancestro
+              match: ancestor
+              item: es:word:ancestro
+            - term: huérfano
+              match: orphan
+              item: es:word:huérfano
+            - term: madrastra
+              match: stepmother
+              item: es:word:madrastra
+            - term: allegado
+              match: close friend
+              item: es:word:allegado
+            - term: compatriota
+              match: compatriot
+              item: es:word:compatriota
+  - key: es-en:c2:the-old-house:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:barrote
+      - es:word:tornillo
+      - es:word:tuerca
+      - es:word:gancho
+      - es:word:estaca
+      - es:word:hacha
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tutor
+              match: tutor
+              item: es:word:tutor
+            - term: varonil
+              match: manly
+              item: es:word:varonil
+            - term: conyugal
+              match: marital
+              item: es:word:conyugal
+            - term: paternidad
+              match: paternity
+              item: es:word:paternidad
+            - term: paternal
+              match: paternal
+              item: es:word:paternal
+  - key: es-en:c2:the-old-house:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:maza
+      - es:word:basurero
+      - es:word:papelera
+      - es:word:choza
+      - es:word:caserío
+      - es:word:baúl
+      - es:word:nicho
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: maternal
+              match: maternal
+              item: es:word:maternal
+            - term: parental
+              match: parental
+              item: es:word:parental
+            - term: patriarcal
+              match: patriarchal
+              item: es:word:patriarcal
+            - term: fraternidad
+              match: brotherhood
+              item: es:word:fraternidad
+            - term: niñez
+              match: childhood
+              item: es:word:niñez
+  - key: es-en:c2:the-old-house:diminutive-lexical
+    type: grammar
+    title: 'Ventanilla, bolsillo, sillón: endings that made new words'
+    status: published
+    items:
+      - es:grammar:diminutive-lexical
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the waste-paper basket”?
+          options:
+            - text: el papelón
+            - text: la papelera
+            - text: el papelito
+            - text: la papelada
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “an alley”?
+          options:
+            - text: una callita
+            - text: un callero
+            - text: un callejón
+            - text: una callada
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the bedside table”?
+          options:
+            - text: el mesón de noche
+            - text: la mesilla de noche
+            - text: la mesera de noche
+            - text: el mesillo de noche
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The keys are in my pocket.”?
+          options:
+            - text: Las llaves están en mi bolsita.
+            - text: Las llaves están en mi bolsón.
+            - text: Las llaves están en mi bolsillo.
+            - text: Las llaves están en mi bolsero.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Pague en la ventanilla.” mean?
+          options:
+            - text: Pay for the window.
+            - text: Pay for a small window.
+            - text: Pay by the window seat.
+            - text: Pay at the counter.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lo llevaron en camilla.” mean?
+          options:
+            - text: They took him to a small bed.
+            - text: They took his little bed away.
+            - text: They took him to bed.
+            - text: They carried him on a stretcher.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Compramos palomitas en el cine.” mean?
+          options:
+            - text: We bought small doves at the cinema.
+            - text: We bought popcorn at the cinema.
+            - text: We saw doves in the film.
+            - text: We bought a small paper bag at the cinema.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is a true diminutive, just “small”?
+          options:
+            - text: mesilla
+            - text: bolsillo
+            - text: sillita
+            - text: ventanilla
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“rata” → “ratón”: the new animal is…'
+          options:
+            - text: bigger
+            - text: the same
+            - text: smaller
+            - text: not real
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where do hens live?
+          options:
+            - text: en un gallinero
+            - text: en una papelera
+            - text: en un cajón
+            - text: en una cochera
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Put your socks in the drawer. (to a friend; use cajón)
+          before: 'Mete los calcetines en el '
+          after: .
+          accept:
+            - text: cajón
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Lower the window of the car. (to a friend)
+          before: 'Baja la '
+          after: ' del coche.'
+          accept:
+            - text: ventanilla
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Grandfather sleeps in the armchair. (use sillón)
+          before: 'El abuelo duerme en el '
+          after: .
+          accept:
+            - text: sillón
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am looking for my slippers. (use zapatilla)
+          before: 'Busco mis '
+          after: .
+          accept:
+            - text: zapatillas
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'The car is in the garage. (use coche: the place for it)'
+          before: 'El coche está en la '
+          after: .
+          accept:
+            - text: cochera
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'In the garden there is a fig tree. (use higo: the tree)'
+          before: 'En el jardín hay una '
+          after: .
+          accept:
+            - text: higuera
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: small, true diminutive
+          word: ventana
+          accept:
+            - text: ventanita
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: small, true diminutive
+          word: llave
+          accept:
+            - text: llavecita
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The mouse went into the hole. (use el ratón, entrar: preterite, el
+            agujero)'
+          answer:
+            text: El ratón entró en el agujero.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ratón
+                base: ratón
+                reading: ratón
+                item: es:word:ratón
+              - surface: entró
+                base: entrar
+                reading: entró
+                item: es:word:entrar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: agujero
+                base: agujero
+                reading: agujero
+                item: es:word:agujero
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: rata
+              base: rata
+              reading: rata
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The alley leads to the square. (use llevar a, la plaza)
+          answer:
+            text: El callejón lleva a la plaza.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: callejón
+                base: callejón
+                reading: callejón
+                item: es:word:callejón
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: plaza
+                base: plaza
+                reading: plaza
+                item: es:word:plaza
+          distractors:
+            - surface: calle
+              base: calle
+              reading: calle
+              item: es:word:calle
+            - surface: da
+              base: dar
+              reading: da
+              item: es:word:dar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'She threw the letter into the waste-paper basket. (use tirar:
+            preterite)'
+          answer:
+            text: Tiró la carta a la papelera.
+            tiles:
+              - surface: tiró
+                base: tirar
+                reading: tiró
+                item: es:word:tirar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: carta
+                base: carta
+                reading: carta
+                item: es:word:carta
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: papelera
+                base: papelera
+                reading: papelera
+                item: es:word:papelera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 1
+              - 5
+              - 4
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There is nobody at the counter. (use haber, ventanilla)
+          answer:
+            text: No hay nadie en la ventanilla.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ventanilla
+                base: ventanilla
+                reading: ventanilla
+                item: es:word:ventanilla
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The hens have left the henhouse. (use la gallina, salir de)
+          answer:
+            text: Las gallinas han salido del gallinero.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: gallinas
+                base: gallina
+                reading: gallinas
+                item: es:word:gallina
+              - surface: han
+                base: haber
+                reading: han
+                item: es:word:haber
+              - surface: salido
+                base: salir
+                reading: salido
+                item: es:word:salir
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: gallinero
+                base: gallinero
+                reading: gallinero
+                item: es:word:gallinero
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+  - key: es-en:c2:the-old-house:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:the-old-house:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Colored glass in a church window is a…”?
+          options:
+            - text: vidriera
+            - text: hilera
+            - text: viga
+            - text: tuerca
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “En el gabinete había un baúl y dos cojines.” mean?
+          options:
+            - text: In the study there were a chest of drawers and two chairs.
+            - text: The cabinet had two trunks in it.
+            - text: There were two studies with cushions.
+            - text: In the study there were a trunk and two cushions.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A poor little house in the country is a…
+          options:
+            - text: choza
+            - text: cochera
+            - text: puntilla
+            - text: maza
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: You cut wood with an…
+          options:
+            - text: nicho
+            - text: hilera
+            - text: hacha
+            - text: aposento
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Hang your coat on the hook. (to a friend; use gancho)
+          before: 'Cuelga el abrigo en el '
+          after: .
+          accept:
+            - text: gancho
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The roof rests on old beams. (use viga)
+          before: 'El techo descansa sobre viejas '
+          after: .
+          accept:
+            - text: vigas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A screw is missing. (use tornillo)
+          before: 'Falta un '
+          after: .
+          accept:
+            - text: tornillo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hens sleep in the henhouse. (use la gallina, dormir)
+          answer:
+            text: Las gallinas duermen en el gallinero.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: gallinas
+                base: gallina
+                reading: gallinas
+                item: es:word:gallina
+              - surface: duermen
+                base: dormir
+                reading: duermen
+                item: es:word:dormir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: gallinero
+                base: gallinero
+                reading: gallinero
+                item: es:word:gallinero
+          distractors:
+            - surface: duerme
+              base: dormir
+              reading: duerme
+              item: es:word:dormir
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The alley is dark. (use estar, oscuro)
+          answer:
+            text: El callejón está oscuro.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: callejón
+                base: callejón
+                reading: callejón
+                item: es:word:callejón
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: oscuro
+                base: oscuro
+                reading: oscuro
+                item: es:word:oscuro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: habituar
+              match: to get used to
+              item: es:word:habituar
+            - term: abstención
+              match: abstention
+              item: es:word:abstención
+            - term: abusar
+              match: to abuse
+              item: es:word:abusar
+            - term: ayuno
+              match: fasting
+              item: es:word:ayuno
+            - term: hambriento
+              match: hungry
+              item: es:word:hambriento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hambruna
+              match: famine
+              item: es:word:hambruna
+            - term: golosina
+              match: candy
+              item: es:word:golosina
+            - term: saciar
+              match: to satisfy
+              item: es:word:saciar
+            - term: chicle
+              match: chewing gum
+              item: es:word:chicle
+            - term: jengibre
+              match: ginger
+              item: es:word:jengibre
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mostaza
+              match: mustard
+              item: es:word:mostaza
+            - term: ahumado
+              match: smoked
+              item: es:word:ahumado
+            - term: manjar
+              match: delicacy
+              item: es:word:manjar
+            - term: rancio
+              match: rancid
+              item: es:word:rancio
+            - term: tazón
+              match: bowl
+              item: es:word:tazón
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuenco
+              match: bowl
+              item: es:word:cuenco
+            - term: paleta
+              match: popsicle
+              item: es:word:paleta
+            - term: panadero
+              match: baker
+              item: es:word:panadero
+            - term: corteza
+              match: bark
+              item: es:word:corteza
+            - term: pepita
+              match: seed
+              item: es:word:pepita
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: caparazón
+              match: shell
+              item: es:word:caparazón
+            - term: ingesta
+              match: intake
+              item: es:word:ingesta
+            - term: nutrir
+              match: to nourish
+              item: es:word:nutrir
+            - term: chorro
+              match: jet
+              item: es:word:chorro
+            - term: anestesia
+              match: anesthesia
+              item: es:word:anestesia

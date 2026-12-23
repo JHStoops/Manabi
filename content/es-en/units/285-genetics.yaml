@@ -1,0 +1,925 @@
+# C2 unit 285. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:genetics
+section: es-en:c2-4
+title: The code of life
+status: published
+lessons:
+  - key: es-en:c2:genetics:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:genoma
+      - es:word:genética
+      - es:word:biotecnología
+      - es:word:microorganismo
+      - es:word:clasificación
+      - es:word:vertiente
+      - es:word:variación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: accionista
+              match: shareholder
+              item: es:word:accionista
+            - term: cotización
+              match: price
+              item: es:word:cotización
+            - term: cotizar
+              match: to be quoted
+              item: es:word:cotizar
+            - term: bancarrota
+              match: bankruptcy
+              item: es:word:bancarrota
+            - term: monetario
+              match: monetary
+              item: es:word:monetario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: facturación
+              match: check-in
+              item: es:word:facturación
+            - term: excedente
+              match: surplus
+              item: es:word:excedente
+            - term: neto
+              match: net
+              item: es:word:neto
+            - term: porcentual
+              match: percentage
+              item: es:word:porcentual
+            - term: nómina
+              match: payroll
+              item: es:word:nómina
+  - key: es-en:c2:genetics:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:regeneración
+      - es:word:regenerar
+      - es:word:plaga
+      - es:word:erradicar
+      - es:word:asimilar
+      - es:word:metamorfosis
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: monopolio
+              match: monopoly
+              item: es:word:monopolio
+            - term: recesión
+              match: recession
+              item: es:word:recesión
+            - term: devaluación
+              match: devaluation
+              item: es:word:devaluación
+            - term: fluctuación
+              match: fluctuation
+              item: es:word:fluctuación
+            - term: superávit
+              match: surplus
+              item: es:word:superávit
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: anticipo
+              match: advance
+              item: es:word:anticipo
+            - term: ofertar
+              match: to offer
+              item: es:word:ofertar
+            - term: sectorial
+              match: sector
+              item: es:word:sectorial
+            - term: accionista
+              match: shareholder
+              item: es:word:accionista
+            - term: cotización
+              match: price
+              item: es:word:cotización
+  - key: es-en:c2:genetics:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:simular
+      - es:word:similitud
+      - es:word:equivalencia
+      - es:word:homogéneo
+      - es:word:dispar
+      - es:word:disparidad
+      - es:word:inherente
+      - es:word:índole
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tesorería
+              match: treasury
+              item: es:word:tesorería
+            - term: tesorero
+              match: treasurer
+              item: es:word:tesorero
+            - term: presupuestario
+              match: budgetary
+              item: es:word:presupuestario
+            - term: trimestre
+              match: quarter
+              item: es:word:trimestre
+            - term: rentable
+              match: profitable
+              item: es:word:rentable
+  - key: es-en:c2:genetics:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:propenso
+      - es:word:susceptible
+      - es:word:sucesivo
+      - es:word:secuencia
+      - es:word:inverso
+      - es:word:progresión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rentabilidad
+              match: profitability
+              item: es:word:rentabilidad
+            - term: subsidio
+              match: subsidy
+              item: es:word:subsidio
+            - term: subvencionar
+              match: to subsidize
+              item: es:word:subvencionar
+            - term: privatizar
+              match: to privatize
+              item: es:word:privatizar
+            - term: recaudación
+              match: collection
+              item: es:word:recaudación
+  - key: es-en:c2:genetics:degree-of-certainty
+    type: grammar
+    title: 'Todo apunta a que, está por ver: grading how certain a claim is'
+    status: published
+    items:
+      - es:grammar:degree-of-certainty
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Everything suggests that it is a new variant.”?
+          options:
+            - text: Todo apunta que es una variante nueva a.
+            - text: Todo apunta a que sea una variante nueva de.
+            - text: Todo apunta a que es una variante nueva.
+            - text: Todos apuntan de una variante nueva.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It remains to be seen whether it works in
+            humans.”?
+          options:
+            - text: Está para ver que funcione en humanos.
+            - text: Es por ver si funcione en humanos.
+            - text: Está ver si funcione en humanos.
+            - text: Está por ver si funciona en humanos.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no evidence that it works.”?
+          options:
+            - text: No hay pruebas de que funciona.
+            - text: No hay pruebas de que funcione.
+            - text: No hay pruebas que funcione de.
+            - text: No hay evidencias si funcione.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There's a possibility that it's an error.”?
+          options:
+            - text: Cabe la posibilidad de que sea un error.
+            - text: Cabe la posibilidad de que es un error.
+            - text: Cabe la posibilidad que ser un error.
+            - text: Hay posible de que es un error.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se ha descartado que sea contagioso.” mean?
+          options:
+            - text: It has been proved that it is contagious.
+            - text: It has been ruled out that it is contagious.
+            - text: They threw away what was contagious.
+            - text: It may be contagious, but nobody knows.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Está por demostrar.” mean?
+          options:
+            - text: It has been proved.
+            - text: It has yet to be proved.
+            - text: It is there to be shown.
+            - text: It is easy to prove.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los datos parecen indicar que la plaga retrocede.” mean?
+          options:
+            - text: The data seem to show that the plague is receding.
+            - text: The plague seems to affect the data.
+            - text: The data do not show any plague.
+            - text: The plague shows that the data are false.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which is the strongest?
+          options:
+            - text: Es probable que…
+            - text: Los datos sugieren que…
+            - text: Está demostrado que…
+            - text: Está por ver si…
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Es poco probable que ___.” (it changes) Which form fits?
+          options:
+            - text: cambia
+            - text: cambiará
+            - text: cambió
+            - text: cambie
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Está demostrado que ___.” (it changes) Which form fits?
+          options:
+            - text: cambie
+            - text: cambiara
+            - text: cambia
+            - text: cambiar
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Everything indicates that they share an origin. (use indicar)
+          before: 'Todo '
+          after: ' que comparten un origen.'
+          accept:
+            - text: indica
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is likely that there are more variants. (use haber)
+          before: 'Es probable que '
+          after: ' más variantes.'
+          accept:
+            - text: haya
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a fact that the climate is changing. (use cambiar)
+          before: 'Es un hecho que el clima '
+          after: .
+          accept:
+            - text: cambia
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The causes are still to be explained. (use explicar)
+          before: 'Las causas están '
+          after: ' explicar.'
+          accept:
+            - text: por
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The study suggests that sleep helps. (use sugerir, ayudar)
+          before: 'El estudio '
+          after: ' que dormir ayuda.'
+          accept:
+            - text: sugiere
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It has been ruled out that the virus is new. (use ser)
+          before: 'Se ha descartado que el virus '
+          after: ' nuevo.'
+          accept:
+            - text: sea
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is not clear whether the pest will come back. (use está claro, la
+            plaga, volver)
+          answer:
+            text: No está claro si la plaga volverá.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: claro
+                base: claro
+                reading: claro
+                item: es:word:claro
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: plaga
+                base: plaga
+                reading: plaga
+                item: es:word:plaga
+              - surface: volverá
+                base: volver
+                reading: volverá
+                item: es:word:volver
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: vuelva
+              base: volver
+              reading: vuelva
+              item: es:word:volver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It has been proved that tobacco kills. (use demostrar, el tabaco)
+          answer:
+            text: Está demostrado que el tabaco mata.
+            tiles:
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: demostrado
+                base: demostrar
+                reading: demostrado
+                item: es:word:demostrar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tabaco
+                base: tabaco
+                reading: tabaco
+                item: es:word:tabaco
+              - surface: mata
+                base: matar
+                reading: mata
+                item: es:word:matar
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: mate
+              base: mate
+              reading: mate
+              item: es:word:mate
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is no evidence that he is guilty. (use haber, prueba, culpable)
+          answer:
+            text: No hay pruebas de que sea culpable.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: pruebas
+                base: prueba
+                reading: pruebas
+                item: es:word:prueba
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: culpable
+                base: culpable
+                reading: culpable
+                item: es:word:culpable
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Everything points to an error. (use apuntar, un error)
+          answer:
+            text: Todo apunta a un error.
+            tiles:
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: apunta
+                base: apuntar
+                reading: apunta
+                item: es:word:apuntar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: error
+                base: error
+                reading: error
+                item: es:word:error
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It remains to be seen who will win. (use por ver)
+          answer:
+            text: Está por ver quién ganará.
+            tiles:
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: ver
+                base: ver
+                reading: ver
+                item: es:word:ver
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: ganará
+                base: ganar
+                reading: ganará
+                item: es:word:ganar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'The possibility exists that they are related. (use cabe, estar
+            relacionado: plural)'
+          answer:
+            text: Cabe la posibilidad de que estén relacionados.
+            tiles:
+              - surface: cabe
+                base: caber
+                reading: cabe
+                item: es:word:caber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: posibilidad
+                base: posibilidad
+                reading: posibilidad
+                item: es:word:posibilidad
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: estén
+                base: estar
+                reading: estén
+                item: es:word:estar
+              - surface: relacionados
+                base: relacionado
+                reading: relacionados
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: It is debatable that it is useful. (use discutible, ser útil)
+          answer:
+            text: Es discutible que sea útil.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: discutible
+                base: discutible
+                reading: discutible
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: útil
+                base: útil
+                reading: útil
+                item: es:word:útil
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:c2:genetics:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:genetics:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A caterpillar turns into a butterfly. That is a…”?
+          options:
+            - text: secuencia
+            - text: progresión
+            - text: metamorfosis
+            - text: similitud
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Todo apunta a que la plaga ya se ha erradicado.” mean?
+          options:
+            - text: Everybody wants the pest to be wiped out.
+            - text: Everything suggests that the pest has now been wiped out.
+            - text: The pest has wiped out everything.
+            - text: They point at the pest in order to kill it.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'All its parts are of the same kind: it is…'
+          options:
+            - text: dispar
+            - text: inverso
+            - text: sucesivo
+            - text: homogéneo
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: All the genetic information of a living thing is its…
+          options:
+            - text: índole
+            - text: genoma
+            - text: plaga
+            - text: vertiente
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is likely that he is prone to illness. (use ser)
+          before: 'Es probable que '
+          after: ' propenso a las enfermedades.'
+          accept:
+            - text: sea
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The skin can regenerate itself. (use regenerarse)
+          before: 'La piel puede '
+          after: .
+          accept:
+            - text: regenerarse
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The risk is inherent in the technique. (use inherente)
+          before: 'El riesgo es '
+          after: ' a la técnica.'
+          accept:
+            - text: inherente
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The similarity between the two species is surprising. (use similitud, la
+            especie, sorprendente)
+          answer:
+            text: La similitud entre las dos especies es sorprendente.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: similitud
+                base: similitud
+                reading: similitud
+                item: es:word:similitud
+              - surface: entre
+                base: entre
+                reading: entre
+                item: es:word:entre
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: especies
+                base: especie
+                reading: especies
+                item: es:word:especie
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: sorprendente
+                base: sorprendente
+                reading: sorprendente
+                item: es:word:sorprendente
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The program simulates the growth of a tree. (use el programa, simular,
+            el crecimiento)
+          answer:
+            text: El programa simula el crecimiento de un árbol.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: programa
+                base: programa
+                reading: programa
+                item: es:word:programa
+              - surface: simula
+                base: simular
+                reading: simula
+                item: es:word:simular
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: crecimiento
+                base: crecimiento
+                reading: crecimiento
+                item: es:word:crecimiento
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: árbol
+                base: árbol
+                reading: árbol
+                item: es:word:árbol
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nitrógeno
+              match: nitrogen
+              item: es:word:nitrógeno
+            - term: nitrato
+              match: nitrate
+              item: es:word:nitrato
+            - term: carbonato
+              match: carbonate
+              item: es:word:carbonato
+            - term: sodio
+              match: sodium
+              item: es:word:sodio
+            - term: potasio
+              match: potassium
+              item: es:word:potasio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: litio
+              match: lithium
+              item: es:word:litio
+            - term: aluminio
+              match: aluminium
+              item: es:word:aluminio
+            - term: óxido
+              match: rust
+              item: es:word:óxido
+            - term: ozono
+              match: ozone
+              item: es:word:ozono
+            - term: acetato
+              match: acetate
+              item: es:word:acetato
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hidrocarburo
+              match: hydrocarbon
+              item: es:word:hidrocarburo
+            - term: gel
+              match: gel
+              item: es:word:gel
+            - term: fierro
+              match: iron
+              item: es:word:fierro
+            - term: toxina
+              match: toxin
+              item: es:word:toxina
+            - term: sedimento
+              match: sediment
+              item: es:word:sedimento
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sustrato
+              match: substratum
+              item: es:word:sustrato
+            - term: absorción
+              match: absorption
+              item: es:word:absorción
+            - term: oxigenar
+              match: to oxygenate
+              item: es:word:oxigenar
+            - term: inerte
+              match: inert
+              item: es:word:inerte
+            - term: dilatar
+              match: to dilate
+              item: es:word:dilatar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dispersar
+              match: to disperse
+              item: es:word:dispersar
+            - term: dispersión
+              match: dispersion
+              item: es:word:dispersión
+            - term: disipar
+              match: to dissipate
+              item: es:word:disipar
+            - term: térmico
+              match: thermal
+              item: es:word:térmico
+            - term: volátil
+              match: volatile
+              item: es:word:volátil
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vibración
+              match: vibration
+              item: es:word:vibración
+            - term: vibrante
+              match: vibrant
+              item: es:word:vibrante
+            - term: impureza
+              match: impurity
+              item: es:word:impureza
+            - term: aerolínea
+              match: airline
+              item: es:word:aerolínea
+            - term: aeronave
+              match: aircraft
+              item: es:word:aeronave

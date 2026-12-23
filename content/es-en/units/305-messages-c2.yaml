@@ -1,0 +1,838 @@
+# C2 unit 305. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:messages-c2
+section: es-en:c2-6
+title: Between the lines of a message
+status: published
+lessons:
+  - key: es-en:c2:messages-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:reportar
+      - es:word:remarcar
+      - es:word:post
+      - es:word:alfabético
+      - es:word:borrón
+      - es:word:barajar
+      - es:word:can
+      - es:word:acuñar
+      - es:word:cifrar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: narrativa
+              match: narrative
+              item: es:word:narrativa
+            - term: rima
+              match: rhyme
+              item: es:word:rima
+            - term: retrospectiva
+              match: retrospective
+              item: es:word:retrospectiva
+            - term: tipografía
+              match: typography
+              item: es:word:tipografía
+            - term: lingüista
+              match: linguist
+              item: es:word:lingüista
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: autoría
+              match: authorship
+              item: es:word:autoría
+            - term: extravagante
+              match: extravagant
+              item: es:word:extravagante
+            - term: indescriptible
+              match: indescribable
+              item: es:word:indescriptible
+            - term: sutileza
+              match: subtlety
+              item: es:word:sutileza
+            - term: tornar
+              match: to return
+              item: es:word:tornar
+  - key: es-en:c2:messages-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:descartar
+      - es:word:omitir
+      - es:word:instar
+      - es:word:insinuación
+      - es:word:dialogar
+      - es:word:impreso
+      - es:word:poste
+      - es:word:postor
+      - es:word:mutual
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: etimología
+              match: etymology
+              item: es:word:etimología
+            - term: acrónimo
+              match: acronym
+              item: es:word:acrónimo
+            - term: compendio
+              match: compendium
+              item: es:word:compendio
+            - term: corpus
+              match: corpus
+              item: es:word:corpus
+            - term: réplica
+              match: replica
+              item: es:word:réplica
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: separado
+              match: separated
+              item: es:word:separado
+            - term: narrativa
+              match: narrative
+              item: es:word:narrativa
+            - term: rima
+              match: rhyme
+              item: es:word:rima
+            - term: retrospectiva
+              match: retrospective
+              item: es:word:retrospectiva
+            - term: tipografía
+              match: typography
+              item: es:word:tipografía
+  - key: es-en:c2:messages-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:presencial
+      - es:word:manifestante
+      - es:word:cotidianidad
+      - es:word:conveniencia
+      - es:word:felicitación
+      - es:word:nochebuena
+      - es:word:bolita
+      - es:word:informalidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: paréntesis
+              match: parenthesis
+              item: es:word:paréntesis
+            - term: prospecto
+              match: leaflet
+              item: es:word:prospecto
+            - term: biográfico
+              match: biographic
+              item: es:word:biográfico
+            - term: historieta
+              match: comic strip
+              item: es:word:historieta
+            - term: cancionero
+              match: songbook
+              item: es:word:cancionero
+  - key: es-en:c2:messages-c2:letter-closing
+    type: grammar
+    title: 'Quedo a la espera, sin otro particular: taking leave in writing'
+    status: published
+    items:
+      - es:grammar:letter-closing
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I await your reply. (polite)”?
+          options:
+            - text: Quedo a la espera de su respuesta.
+            - text: Me quedo esperando a su responder.
+            - text: Quedo en la espera su respuesta.
+            - text: Estoy de espera a su respuesta de.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “With nothing further to add, Ana Ruiz sends you
+            her regards. (to a man)”?
+          options:
+            - text: Sin otro particular, lo saluda atentamente, Ana Ruiz.
+            - text: Sin otro particular, lo saludo atentamente, Ana Ruiz lo.
+            - text: Sin otra particular, le saludan atenta, Ana Ruiz.
+            - text: Sin particular otro, salúdelo atentamente, Ana Ruiz.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not hesitate to write to me. (polite)”?
+          options:
+            - text: No dude en escribirme.
+            - text: No duda escribirme.
+            - text: No dudes de escribirme usted.
+            - text: No dude a que me escriba.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Thank you in advance.”?
+          options:
+            - text: Gracias en avance.
+            - text: Gracias por antes.
+            - text: Gracias de anteayer.
+            - text: Gracias de antemano.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Quedo a su entera disposición.” mean?
+          options:
+            - text: I am entirely at your service.
+            - text: I stay in my own position.
+            - text: I am in a good mood.
+            - text: I have all your things.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Le adjunto el impreso.” mean?
+          options:
+            - text: I printed the form for him.
+            - text: I enclose the form.
+            - text: I join you with the form.
+            - text: The form has been joined.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Reciba un cordial saludo.” mean?
+          options:
+            - text: Please say hello to him.
+            - text: He received a greeting.
+            - text: You must receive him kindly.
+            - text: With kind regards.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which close fits a letter to a bank?
+          options:
+            - text: Atentamente
+            - text: Besos
+            - text: Un abrazo
+            - text: Cuídate
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does a letter in Spanish open?
+          options:
+            - text: Querida Ana,
+            - text: Querida Ana.
+            - text: 'Querida Ana:'
+            - text: Querida Ana;
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In “lo saluda atentamente, Luis Vega”, who greets?
+          options:
+            - text: Luis Vega
+            - text: you
+            - text: he, another man
+            - text: nobody
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: With nothing further to add… (use particular)
+          before: 'Sin otro '
+          after: …
+          accept:
+            - text: particular
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I thank you in advance for your attention. (polite)
+          before: 'Le agradezco de '
+          after: ' su atención.'
+          accept:
+            - text: antemano
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We remain at your disposal. (use quedar)
+          before: ''
+          after: ' a su disposición.'
+          accept:
+            - text: Quedamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Sincerely yours. (use atento)
+          before: ''
+          after: ', Carlos Vega.'
+          accept:
+            - text: Atentamente
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do not hesitate to call us. (polite; use dudar)
+          before: 'No '
+          after: ' en llamarnos.'
+          accept:
+            - text: dude
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: A big hug, Marta. (use fuerte)
+          before: 'Un '
+          after: ' abrazo, Marta.'
+          accept:
+            - text: fuerte
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I enclose the photos of the party. (to a friend; use adjuntar)
+          answer:
+            text: Te adjunto las fotos de la fiesta.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: adjunto
+                base: adjuntar
+                reading: adjunto
+                item: es:word:adjuntar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: fotos
+                base: foto
+                reading: fotos
+                item: es:word:foto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+          distractors:
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+            - surface: junto
+              base: junto
+              reading: junto
+              item: es:word:junto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I await your news. (polite; use quedar, la espera, sus noticias)
+          answer:
+            text: Quedo a la espera de sus noticias.
+            tiles:
+              - surface: quedo
+                base: quedar
+                reading: quedo
+                item: es:word:quedar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: espera
+                base: espera
+                reading: espera
+                item: es:word:espera
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: noticias
+                base: noticia
+                reading: noticias
+                item: es:word:noticia
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: su
+              base: su
+              reading: su
+              item: es:word:su
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A cordial greeting to the whole team. (use saludo, todo el equipo)
+          answer:
+            text: Un cordial saludo a todo el equipo.
+            tiles:
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: cordial
+                base: cordial
+                reading: cordial
+                item: es:word:cordial
+              - surface: saludo
+                base: saludo
+                reading: saludo
+                item: es:word:saludo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: equipo
+                base: equipo
+                reading: equipo
+                item: es:word:equipo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Say hello to your mother from me. (to a friend; use saludar a, de mi
+            parte)
+          answer:
+            text: Saluda a tu madre de mi parte.
+            tiles:
+              - surface: saluda
+                base: saludar
+                reading: saluda
+                item: es:word:saludar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: parte
+                base: parte
+                reading: parte
+                item: es:word:parte
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Take care and write soon. (to a friend; use cuidarse, escribir, pronto)
+          answer:
+            text: Cuídate y escribe pronto.
+            tiles:
+              - surface: cuídate
+                base: cuidar
+                reading: cuídate
+                item: es:word:cuidar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: escribe
+                base: escribir
+                reading: escribe
+                item: es:word:escribir
+              - surface: pronto
+                base: pronto
+                reading: pronto
+                item: es:word:pronto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Do not hesitate to ask. (polite; use dudar, preguntar)
+          answer:
+            text: No dude en preguntar.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dude
+                base: dudar
+                reading: dude
+                item: es:word:dudar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: preguntar
+                base: preguntar
+                reading: preguntar
+                item: es:word:preguntar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Your friend who does not forget you. (a man, to a friend; use olvidar)
+          answer:
+            text: Tu amigo que no te olvida.
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: olvida
+                base: olvidar
+                reading: olvida
+                item: es:word:olvidar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c2:messages-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:messages-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “December 24 is…”?
+          options:
+            - text: felicitación
+            - text: cotidianidad
+            - text: borrón
+            - text: Nochebuena
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Quedo a la espera de su respuesta por escrito.” mean?
+          options:
+            - text: I await your written reply.
+            - text: I wrote while I was waiting for you.
+            - text: I answered in writing, and now I wait.
+            - text: You are waiting for me to write.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'In order from A to Z: the order is…'
+          options:
+            - text: cifrado
+            - text: presencial
+            - text: mutual
+            - text: alfabético
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To say something without saying it openly is an…
+          options:
+            - text: informalidad
+            - text: insinuación
+            - text: omisión de
+            - text: conveniencia
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'The course is not online: it is in person. (use presencial)'
+          before: 'El curso no es en línea: es '
+          after: .
+          accept:
+            - text: presencial
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The unions urge the government to talk. (use dialogar)
+          before: 'Los sindicatos instan al gobierno a '
+          after: .
+          accept:
+            - text: dialogar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We rule out that option. (use descartar)
+          before: ''
+          after: ' esa opción.'
+          accept:
+            - text: Descartamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The demonstrators omitted that detail. (use el manifestante, omitir:
+            preterite, detalle)'
+          answer:
+            text: Los manifestantes omitieron ese detalle.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: manifestantes
+                base: manifestante
+                reading: manifestantes
+                item: es:word:manifestante
+              - surface: omitieron
+                base: omitir
+                reading: omitieron
+                item: es:word:omitir
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: detalle
+                base: detalle
+                reading: detalle
+                item: es:word:detalle
+          distractors:
+            - surface: omitió
+              base: omitir
+              reading: omitió
+              item: es:word:omitir
+            - surface: aquel
+              base: aquel
+              reading: aquel
+              item: es:word:aquel
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The message is encrypted. (use cifrar)
+          answer:
+            text: El mensaje está cifrado.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mensaje
+                base: mensaje
+                reading: mensaje
+                item: es:word:mensaje
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: cifrado
+                base: cifrado
+                reading: cifrado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: goleador
+              match: goalscorer
+              item: es:word:goleador
+            - term: córner
+              match: corner kick
+              item: es:word:córner
+            - term: penalti
+              match: penalty
+              item: es:word:penalti
+            - term: rematar
+              match: to finish off
+              item: es:word:rematar
+            - term: finalista
+              match: finalist
+              item: es:word:finalista
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: empate
+              match: tie
+              item: es:word:empate
+            - term: supremacía
+              match: supremacy
+              item: es:word:supremacía
+            - term: jugada
+              match: play
+              item: es:word:jugada
+            - term: banquillo
+              match: bench
+              item: es:word:banquillo
+            - term: supervisor
+              match: supervisor
+              item: es:word:supervisor
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: básquet
+              match: basketball
+              item: es:word:básquet
+            - term: jaque
+              match: check
+              item: es:word:jaque
+            - term: duelo
+              match: duel
+              item: es:word:duelo
+            - term: invencible
+              match: invincible
+              item: es:word:invencible
+            - term: defensivo
+              match: defensive
+              item: es:word:defensivo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reaparición
+              match: reappearance
+              item: es:word:reaparición
+            - term: aguante
+              match: endurance
+              item: es:word:aguante
+            - term: tanda
+              match: batch
+              item: es:word:tanda
+            - term: chispa
+              match: spark
+              item: es:word:chispa
+            - term: palmero
+              match: flamenco clapper
+              item: es:word:palmero
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: palomar
+              match: dovecot
+              item: es:word:palomar
+            - term: deportiva
+              match: sneaker
+              item: es:word:deportiva
+            - term: defendido
+              match: defendant
+              item: es:word:defendido
+            - term: racha
+              match: streak
+              item: es:word:racha
+            - term: toreo
+              match: bullfighting
+              item: es:word:toreo

@@ -1,0 +1,751 @@
+# C2 unit 261. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:body-c2
+section: es-en:c2-1
+title: Body of knowledge
+status: published
+lessons:
+  - key: es-en:c2:body-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:espinal
+      - es:word:lumbar
+      - es:word:óseo
+      - es:word:vascular
+      - es:word:sanguíneo
+      - es:word:intestinal
+      - es:word:neuronal
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dicha
+              match: happiness
+              item: es:word:dicha
+            - term: dichoso
+              match: happy
+              item: es:word:dichoso
+            - term: regocijo
+              match: joy
+              item: es:word:regocijo
+            - term: éxtasis
+              match: ecstasy
+              item: es:word:éxtasis
+            - term: deleite
+              match: delight
+              item: es:word:deleite
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ilusionar
+              match: to excite
+              item: es:word:ilusionar
+            - term: ventura
+              match: happiness
+              item: es:word:ventura
+            - term: dichoso
+              match: happy
+              item: es:word:dichoso
+            - term: regocijo
+              match: joy
+              item: es:word:regocijo
+            - term: éxtasis
+              match: ecstasy
+              item: es:word:éxtasis
+  - key: es-en:c2:body-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:ocular
+      - es:word:epidermis
+      - es:word:óvulo
+      - es:word:menstruación
+      - es:word:afeitado
+      - es:word:sequedad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gemir
+              match: to moan
+              item: es:word:gemir
+            - term: lamento
+              match: lament
+              item: es:word:lamento
+            - term: apatía
+              match: apathy
+              item: es:word:apatía
+            - term: angustiar
+              match: to distress
+              item: es:word:angustiar
+            - term: desolación
+              match: desolation
+              item: es:word:desolación
+  - key: es-en:c2:body-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:artritis
+      - es:word:asma
+      - es:word:neumonía
+      - es:word:hernia
+      - es:word:desmayo
+      - es:word:hinchazón
+      - es:word:inflamación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: entristecer
+              match: to sadden
+              item: es:word:entristecer
+            - term: infelicidad
+              match: unhappiness
+              item: es:word:infelicidad
+            - term: pésame
+              match: condolences
+              item: es:word:pésame
+            - term: alivio
+              match: relief
+              item: es:word:alivio
+            - term: desencanto
+              match: disenchantment
+              item: es:word:desencanto
+  - key: es-en:c2:body-c2:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:irritación
+      - es:word:infeccioso
+      - es:word:bacteriano
+      - es:word:benigno
+      - es:word:moco
+      - es:word:baba
+      - es:word:calentura
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desahogo
+              match: relief
+              item: es:word:desahogo
+            - term: desconcierto
+              match: bewilderment
+              item: es:word:desconcierto
+            - term: conmovedor
+              match: moving
+              item: es:word:conmovedor
+            - term: emotivo
+              match: emotional
+              item: es:word:emotivo
+            - term: anhelar
+              match: to long for
+              item: es:word:anhelar
+  - key: es-en:c2:body-c2:nouns-greek
+    type: grammar
+    title: 'El síntoma, la crisis: Greek nouns and their gender'
+    status: published
+    items:
+      - es:grammar:nouns-greek
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the first symptoms”?
+          options:
+            - text: las primeras síntomas
+            - text: los primeros síntomes
+            - text: las primeras síntomos
+            - text: los primeros síntomas
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the last crises”?
+          options:
+            - text: las últimas crisis
+            - text: los últimos crisis
+            - text: las últimas crisises
+            - text: las últimas crises
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “chronic asthma”?
+          options:
+            - text: asma crónico
+            - text: asma crónica
+            - text: asmo crónico
+            - text: asmas crónico
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The analysis is ready.”?
+          options:
+            - text: La análisis está lista.
+            - text: El análisis está lista.
+            - text: La análisis está listo.
+            - text: El análisis está listo.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Está en coma.” mean?
+          options:
+            - text: She is unconscious in hospital.
+            - text: She is eating.
+            - text: There is a comma in it.
+            - text: She has eaten.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los análisis salieron bien.” mean?
+          options:
+            - text: The tests came out well.
+            - text: The test came out well.
+            - text: The analysts left early.
+            - text: The analysis was hard to do.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “la inflamación de la epidermis” mean?
+          options:
+            - text: an inflammation of the lungs
+            - text: an inflammation of the skin
+            - text: a break in the bone
+            - text: an infection of the eye
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: A word that ends in “-itis” names…
+          options:
+            - text: an inflammation
+            - text: a pain
+            - text: a doctor
+            - text: a medicine
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “tres ___” (daily doses) Which one is right?
+          options:
+            - text: dosis diarios
+            - text: dosis diarias
+            - text: dosises diarias
+            - text: dosises diarios
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is feminine?
+          options:
+            - text: trama
+            - text: trauma
+            - text: síntoma
+            - text: diagrama
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is a serious problem. (use serio)
+          before: 'Es un problema '
+          after: .
+          accept:
+            - text: serio
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My psychiatrist is very wise. (a woman; use sabio)
+          before: 'Mi psiquiatra es muy '
+          after: .
+          accept:
+            - text: sabia
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Two doses are enough. (use dosis)
+          before: 'Dos '
+          after: ' bastan.'
+          accept:
+            - text: dosis
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The trauma was very deep.
+          before: ''
+          after: ' trauma fue muy profundo.'
+          accept:
+            - text: El
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The plot of the novel is simple. (use trama)
+          before: ''
+          after: ' trama de la novela es sencilla.'
+          accept:
+            - text: La
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The emphasis falls on health. (use énfasis)
+          before: ''
+          after: ' énfasis recae en la salud.'
+          accept:
+            - text: El
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: plural
+          word: la crisis
+          accept:
+            - text: las crisis
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: plural
+          word: el síntoma
+          accept:
+            - text: los síntomas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The prosthesis is new. (use prótesis)
+          answer:
+            text: La prótesis es nueva.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: prótesis
+                base: prótesis
+                reading: prótesis
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: nuevo
+              base: nuevo
+              reading: nuevo
+              item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The planet is ill. (use planeta)
+          answer:
+            text: El planeta está enfermo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: planeta
+                base: planeta
+                reading: planeta
+                item: es:word:planeta
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: enfermo
+                base: enfermo
+                reading: enfermo
+                item: es:word:enfermo
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: enferma
+              base: enfermo
+              reading: enferma
+              item: es:word:enfermo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Arthritis is a chronic illness. (use la artritis, crónico)
+          answer:
+            text: La artritis es una enfermedad crónica.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: artritis
+                base: artritis
+                reading: artritis
+                item: es:word:artritis
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: enfermedad
+                base: enfermedad
+                reading: enfermedad
+                item: es:word:enfermedad
+              - surface: crónica
+                base: crónico
+                reading: crónica
+                item: es:word:crónico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The analyses confirm the diagnosis. (use confirmar, el diagnóstico)
+          answer:
+            text: Los análisis confirman el diagnóstico.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: análisis
+                base: análisis
+                reading: análisis
+                item: es:word:análisis
+              - surface: confirman
+                base: confirmar
+                reading: confirman
+                item: es:word:confirmar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: diagnóstico
+                base: diagnóstico
+                reading: diagnóstico
+                item: es:word:diagnóstico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It is a bad joke. (use broma, malo before the noun)
+          answer:
+            text: Es una mala broma.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: mala
+                base: malo
+                reading: mala
+                item: es:word:malo
+              - surface: broma
+                base: broma
+                reading: broma
+                item: es:word:broma
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c2:body-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:body-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You cannot breathe well when there is pollen. You
+            have…”?
+          options:
+            - text: un óvulo
+            - text: una hernia
+            - text: asma
+            - text: mocos de bebé
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El síntoma principal es la hinchazón.” mean?
+          options:
+            - text: The swelling hides the main symptom.
+            - text: The first symptom is a cough.
+            - text: The symptom begins with pain.
+            - text: The main symptom is swelling.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The outer layer of your skin is the…
+          options:
+            - text: baba
+            - text: insulina
+            - text: hernia
+            - text: epidermis
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A tumor that will not kill you is…
+          options:
+            - text: benigno
+            - text: óseo
+            - text: infeccioso
+            - text: ocular
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Pneumonia is an infectious illness. (use infeccioso)
+          before: 'La neumonía es una enfermedad '
+          after: .
+          accept:
+            - text: infecciosa
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The crises are more and more frequent.
+          before: ''
+          after: ' crisis son cada vez más frecuentes.'
+          accept:
+            - text: Las
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She had a heart attack and then a faint. (use desmayo)
+          before: 'Tuvo un infarto y luego un '
+          after: .
+          accept:
+            - text: desmayo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The wound shows no inflammation. (use la herida, presentar, inflamación)
+          answer:
+            text: La herida no presenta inflamación.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: herida
+                base: herida
+                reading: herida
+                item: es:word:herida
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: presenta
+                base: presentar
+                reading: presenta
+                item: es:word:presentar
+              - surface: inflamación
+                base: inflamación
+                reading: inflamación
+                item: es:word:inflamación
+          distractors:
+            - surface: presente
+              base: presente
+              reading: presente
+              item: es:word:presente
+            - surface: ni
+              base: ni
+              reading: ni
+              item: es:word:ni
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The child has a high temperature. (use calentura)
+          answer:
+            text: El niño tiene calentura.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: calentura
+                base: calentura
+                reading: calentura
+                item: es:word:calentura
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cesárea
+              match: Caesarean section
+              item: es:word:cesárea
+            - term: obstetricia
+              match: obstetrics
+              item: es:word:obstetricia
+            - term: fetal
+              match: fetal
+              item: es:word:fetal
+            - term: fecundación
+              match: fertilization
+              item: es:word:fecundación
+            - term: aborto
+              match: abortion
+              item: es:word:aborto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bautismo
+              match: baptism
+              item: es:word:bautismo
+            - term: eucaristía
+              match: Eucharist
+              item: es:word:eucaristía
+            - term: sacramento
+              match: sacrament
+              item: es:word:sacramento
+            - term: ataúd
+              match: coffin
+              item: es:word:ataúd
+            - term: autopsia
+              match: autopsy
+              item: es:word:autopsia
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: purgatorio
+              match: purgatory
+              item: es:word:purgatorio
+            - term: angélica
+              match: angelica
+              item: es:word:angélica
+            - term: resucitar
+              match: to resurrect
+              item: es:word:resucitar
+            - term: evangelización
+              match: evangelization
+              item: es:word:evangelización
+            - term: clérigo
+              match: clergyman
+              item: es:word:clérigo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: clero
+              match: clergy
+              item: es:word:clero
+            - term: sacerdotal
+              match: priestly
+              item: es:word:sacerdotal
+            - term: parroquia
+              match: parish
+              item: es:word:parroquia
+            - term: ermita
+              match: hermitage
+              item: es:word:ermita
+            - term: retablo
+              match: altarpiece
+              item: es:word:retablo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: congregación
+              match: congregation
+              item: es:word:congregación
+            - term: reverendo
+              match: Reverend
+              item: es:word:reverendo
+            - term: penitencia
+              match: penance
+              item: es:word:penitencia
+            - term: pecador
+              match: sinner
+              item: es:word:pecador
+            - term: herejía
+              match: heresy
+              item: es:word:herejía

@@ -1,0 +1,793 @@
+# C2 unit 266. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:workshop
+section: es-en:c2-2
+title: Tools of the trade
+status: published
+lessons:
+  - key: es-en:c2:workshop:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:artefacto
+      - es:word:engranaje
+      - es:word:hélice
+      - es:word:válvula
+      - es:word:reactor
+      - es:word:interruptor
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: espinal
+              match: spinal
+              item: es:word:espinal
+            - term: lumbar
+              match: lumbar
+              item: es:word:lumbar
+            - term: óseo
+              match: bone
+              item: es:word:óseo
+            - term: vascular
+              match: vascular
+              item: es:word:vascular
+            - term: sanguíneo
+              match: blood
+              item: es:word:sanguíneo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: baba
+              match: drool
+              item: es:word:baba
+            - term: calentura
+              match: fever
+              item: es:word:calentura
+            - term: espinal
+              match: spinal
+              item: es:word:espinal
+            - term: lumbar
+              match: lumbar
+              item: es:word:lumbar
+            - term: óseo
+              match: bone
+              item: es:word:óseo
+  - key: es-en:c2:workshop:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:dinamita
+      - es:word:pegamento
+      - es:word:pega
+      - es:word:destapar
+      - es:word:enderezar
+      - es:word:cegar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: intestinal
+              match: intestinal
+              item: es:word:intestinal
+            - term: neuronal
+              match: neuronal
+              item: es:word:neuronal
+            - term: ocular
+              match: ocular
+              item: es:word:ocular
+            - term: epidermis
+              match: epidermis
+              item: es:word:epidermis
+            - term: óvulo
+              match: ovum
+              item: es:word:óvulo
+  - key: es-en:c2:workshop:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:afinar
+      - es:word:sellar
+      - es:word:tajo
+      - es:word:destreza
+      - es:word:hábil
+      - es:word:habilitar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: menstruación
+              match: menstruation
+              item: es:word:menstruación
+            - term: afeitado
+              match: shave
+              item: es:word:afeitado
+            - term: sequedad
+              match: dryness
+              item: es:word:sequedad
+            - term: artritis
+              match: arthritis
+              item: es:word:artritis
+            - term: asma
+              match: asthma
+              item: es:word:asma
+  - key: es-en:c2:workshop:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:gremio
+      - es:word:gremial
+      - es:word:defectuoso
+      - es:word:intermitente
+      - es:word:traba
+      - es:word:trabar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: neumonía
+              match: pneumonia
+              item: es:word:neumonía
+            - term: hernia
+              match: hernia
+              item: es:word:hernia
+            - term: desmayo
+              match: fainting
+              item: es:word:desmayo
+            - term: hinchazón
+              match: swelling
+              item: es:word:hinchazón
+            - term: inflamación
+              match: inflammation
+              item: es:word:inflamación
+  - key: es-en:c2:workshop:words-5
+    type: vocabulary
+    title: Words 5
+    status: published
+    items:
+      - es:word:serrar
+      - es:word:torno
+      - es:word:accionar
+      - es:word:articulación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: irritación
+              match: irritation
+              item: es:word:irritación
+            - term: infeccioso
+              match: infectious
+              item: es:word:infeccioso
+            - term: bacteriano
+              match: bacterial
+              item: es:word:bacteriano
+            - term: benigno
+              match: benign
+              item: es:word:benigno
+            - term: moco
+              match: mucus
+              item: es:word:moco
+  - key: es-en:c2:workshop:azo-on
+    type: grammar
+    title: 'Codazo, portazo, llorón: blows, faults and size'
+    status: published
+    items:
+      - es:grammar:azo-on
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She left, slamming the door.”?
+          options:
+            - text: Se fue dando un puertazo de.
+            - text: Se fue con una puertada.
+            - text: Se fue dando un portazo.
+            - text: Se fue dando una portona.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He gave me a jab with his elbow.”?
+          options:
+            - text: Me dio una codada de.
+            - text: Me dio un codazo.
+            - text: Me dio un codón.
+            - text: Me hizo un codito.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “a power cut”?
+          options:
+            - text: un apagazo
+            - text: una apagada de
+            - text: un apagadero
+            - text: un apagón
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “a spoonful of salt”?
+          options:
+            - text: un cucharazo de sal
+            - text: un cucharón sal
+            - text: una cucharilla sal de
+            - text: una cucharada de sal
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Tu hermana es muy mandona.” mean?
+          options:
+            - text: Your sister sends many letters.
+            - text: Your sister is a big boss.
+            - text: Your sister obeys everybody.
+            - text: Your sister is very bossy.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Le dieron una puñalada.” mean?
+          options:
+            - text: They punched him.
+            - text: They stabbed him.
+            - text: They gave him a dagger.
+            - text: They gave him a handful.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Es un cuarentón simpático.” mean?
+          options:
+            - text: He is a nice big man.
+            - text: He is one of forty nice men.
+            - text: He is a nice man in his forties.
+            - text: He has been nice for forty years.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “martillo” → a blow with it
+          options:
+            - text: martillada de
+            - text: martillazo
+            - text: martillón
+            - text: martillero
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “empujar” → a sudden push
+          options:
+            - text: empujazo
+            - text: empujón
+            - text: empujada de
+            - text: empujero
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A child who cries too much is a…
+          options:
+            - text: lloroso de
+            - text: llorón
+            - text: llorazo
+            - text: llorada
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He gave the table a punch. (use puño)
+          before: 'Dio un '
+          after: ' en la mesa.'
+          accept:
+            - text: puñetazo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My cousin is a crybaby. (a boy; use llorar)
+          before: 'Mi primo es un '
+          after: .
+          accept:
+            - text: llorón
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'They kicked the door open. (use pata: the blow)'
+          before: 'Abrieron la puerta de una '
+          after: .
+          accept:
+            - text: patada
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Yesterday there was a power cut. (use apagar)
+          before: 'Ayer hubo un '
+          after: .
+          accept:
+            - text: apagón
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Add two spoonfuls of sugar. (to a friend; use cuchara)
+          before: 'Añade dos '
+          after: ' de azúcar.'
+          accept:
+            - text: cucharadas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Somebody gave me a shove. (use empujar)
+          before: 'Alguien me dio un '
+          after: .
+          accept:
+            - text: empujón
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: the blow with it
+          word: codo
+          accept:
+            - text: codazo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: the blow with it
+          word: puerta
+          accept:
+            - text: portazo
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: someone who asks too much, a man
+          word: preguntar
+          accept:
+            - text: preguntón
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'With one hammer blow he broke the machine. (use de un, romper:
+            preterite, la máquina)'
+          answer:
+            text: De un martillazo rompió la máquina.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: martillazo
+                base: martillazo
+                reading: martillazo
+              - surface: rompió
+                base: romper
+                reading: rompió
+                item: es:word:romper
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: máquina
+                base: máquina
+                reading: máquina
+                item: es:word:máquina
+          distractors:
+            - surface: martillo
+              base: martillo
+              reading: martillo
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not slam the door. (to a friend; use dar, plural)
+          answer:
+            text: No des portazos.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: des
+                base: dar
+                reading: des
+                item: es:word:dar
+              - surface: portazos
+                base: portazo
+                reading: portazos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My aunt is very bossy. (use mandar)
+          answer:
+            text: Mi tía es muy mandona.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: tía
+                base: tío
+                reading: tía
+                item: es:word:tío
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: mandona
+                base: mandón
+                reading: mandona
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'They woke me with a shout and a shove. (use despertar: preterite, un
+            grito, un empujón)'
+          answer:
+            text: Me despertaron con un grito y un empujón.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: despertaron
+                base: despertar
+                reading: despertaron
+                item: es:word:despertar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: grito
+                base: grito
+                reading: grito
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: empujón
+                base: empujón
+                reading: empujón
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 7
+              - 5
+              - 6
+              - 4
+  - key: es-en:c2:workshop:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:workshop:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You turn the light on and off with an…”?
+          options:
+            - text: interruptor
+            - text: engranaje
+            - text: torno
+            - text: tajo
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Le dio un martillazo al engranaje defectuoso.” mean?
+          options:
+            - text: The gear was broken by a faulty hammer.
+            - text: He hit the faulty gear with a hammer.
+            - text: He gave a hammer to the mechanic.
+            - text: The faulty gear hit him.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A person who works well with their hands is…
+          options:
+            - text: defectuoso
+            - text: intermitente
+            - text: gremial
+            - text: hábil
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'It makes a boat or a plane move: the…'
+          options:
+            - text: hélice
+            - text: pega
+            - text: traba
+            - text: válvula
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You need glue to mend it. (use pegamento)
+          before: 'Hace falta '
+          after: ' para arreglarlo.'
+          accept:
+            - text: pegamento
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They saw the wood here. (use serrar)
+          before: 'Aquí '
+          after: ' la madera.'
+          accept:
+            - text: sierran
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The light is intermittent. (use intermitente)
+          before: 'La luz es '
+          after: .
+          accept:
+            - text: intermitente
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'He straightened the bar with a hammer. (use enderezar: preterite, la
+            barra, el martillo)'
+          answer:
+            text: Enderezó la barra con el martillo.
+            tiles:
+              - surface: enderezó
+                base: enderezar
+                reading: enderezó
+                item: es:word:enderezar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: barra
+                base: barra
+                reading: barra
+                item: es:word:barra
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: martillo
+                base: martillo
+                reading: martillo
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The reactor has a faulty valve. (use el reactor, defectuoso)
+          answer:
+            text: El reactor tiene una válvula defectuosa.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: reactor
+                base: reactor
+                reading: reactor
+                item: es:word:reactor
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: válvula
+                base: válvula
+                reading: válvula
+                item: es:word:válvula
+              - surface: defectuosa
+                base: defectuoso
+                reading: defectuosa
+                item: es:word:defectuoso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: albañil
+              match: bricklayer
+              item: es:word:albañil
+            - term: hormigón
+              match: concrete
+              item: es:word:hormigón
+            - term: cimiento
+              match: foundation
+              item: es:word:cimiento
+            - term: edificación
+              match: building
+              item: es:word:edificación
+            - term: edificar
+              match: to build
+              item: es:word:edificar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: carpintero
+              match: carpenter
+              item: es:word:carpintero
+            - term: carpintería
+              match: carpentry
+              item: es:word:carpintería
+            - term: plomo
+              match: lead
+              item: es:word:plomo
+            - term: latón
+              match: brass
+              item: es:word:latón
+            - term: lámina
+              match: sheet
+              item: es:word:lámina
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: molde
+              match: mold
+              item: es:word:molde
+            - term: remate
+              match: auction
+              item: es:word:remate
+            - term: derrumbar
+              match: to demolish
+              item: es:word:derrumbar
+            - term: derrumbe
+              match: collapse
+              item: es:word:derrumbe
+            - term: desplomar
+              match: to collapse
+              item: es:word:desplomar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desplome
+              match: collapse
+              item: es:word:desplome
+            - term: grieta
+              match: crack
+              item: es:word:grieta
+            - term: fisura
+              match: fissure
+              item: es:word:fisura
+            - term: rotura
+              match: breakage
+              item: es:word:rotura
+            - term: hoyo
+              match: hole
+              item: es:word:hoyo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hondo
+              match: deep
+              item: es:word:hondo
+            - term: solidez
+              match: solidity
+              item: es:word:solidez
+            - term: dureza
+              match: hardness
+              item: es:word:dureza
+            - term: grosor
+              match: thickness
+              item: es:word:grosor
+            - term: anchura
+              match: width
+              item: es:word:anchura
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diámetro
+              match: diameter
+              item: es:word:diámetro
+            - term: forrar
+              match: to line
+              item: es:word:forrar
+            - term: soltura
+              match: fluency
+              item: es:word:soltura
+            - term: aposento
+              match: room
+              item: es:word:aposento
+            - term: gabinete
+              match: cabinet
+              item: es:word:gabinete

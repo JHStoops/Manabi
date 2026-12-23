@@ -1,0 +1,901 @@
+# C2 unit 294. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:orthodoxy
+section: es-en:c2-5
+title: Faith and doubt
+status: published
+lessons:
+  - key: es-en:c2:orthodoxy:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:adepto
+      - es:word:beato
+      - es:word:bendecir
+      - es:word:predicar
+      - es:word:ortodoxia
+      - es:word:ortodoxo
+      - es:word:teológico
+      - es:word:pío
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: curvo
+              match: curved
+              item: es:word:curvo
+            - term: curvatura
+              match: curvature
+              item: es:word:curvatura
+            - term: triangular
+              match: triangular
+              item: es:word:triangular
+            - term: horizontal
+              match: horizontal
+              item: es:word:horizontal
+            - term: transversal
+              match: transversal
+              item: es:word:transversal
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desproporcionar
+              match: to make disproportionate
+              item: es:word:desproporcionar
+            - term: fraccionar
+              match: to divide
+              item: es:word:fraccionar
+            - term: margen
+              match: margin
+              item: es:word:margen
+            - term: perforación
+              match: perforation
+              item: es:word:perforación
+            - term: dorso
+              match: back
+              item: es:word:dorso
+  - key: es-en:c2:orthodoxy:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:fetiche
+      - es:word:prodigio
+      - es:word:mediocridad
+      - es:word:pasividad
+      - es:word:autenticidad
+      - es:word:autocrítica
+      - es:word:tolerar
+      - es:word:dominación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lateral
+              match: side
+              item: es:word:lateral
+            - term: lineal
+              match: linear
+              item: es:word:lineal
+            - term: piramidal
+              match: pyramid-shaped
+              item: es:word:piramidal
+            - term: oval
+              match: oval
+              item: es:word:oval
+            - term: ángulo
+              match: angle
+              item: es:word:ángulo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sendos
+              match: one each
+              item: es:word:sendos
+            - term: curvo
+              match: curved
+              item: es:word:curvo
+            - term: curvatura
+              match: curvature
+              item: es:word:curvatura
+            - term: triangular
+              match: triangular
+              item: es:word:triangular
+            - term: horizontal
+              match: horizontal
+              item: es:word:horizontal
+  - key: es-en:c2:orthodoxy:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:trasfondo
+      - es:word:impronta
+      - es:word:bagaje
+      - es:word:profundización
+      - es:word:temático
+      - es:word:neutro
+      - es:word:azotar
+      - es:word:vano
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arista
+              match: edge
+              item: es:word:arista
+            - term: simetría
+              match: symmetry
+              item: es:word:simetría
+            - term: prisma
+              match: prism
+              item: es:word:prisma
+            - term: tope
+              match: limit
+              item: es:word:tope
+            - term: billón
+              match: trillion
+              item: es:word:billón
+  - key: es-en:c2:orthodoxy:subjunctive-tenses-c2
+    type: grammar
+    title: 'Que hubiera de ser, por más que lo negase: the subjunctive in long sen'
+    status: published
+    items:
+      - es:grammar:subjunctive-tenses-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There was nobody to contradict him.”?
+          options:
+            - text: No hubo quien lo contradijo.
+            - text: No hubo quien lo contradiga ayer.
+            - text: No hubo quien lo contradijera.
+            - text: No hubo quienes lo contradirá.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He asked them to pray for it to rain.”?
+          options:
+            - text: Les pidió que rezaran para que lloviera.
+            - text: Les pidió que rezaran para que llovió.
+            - text: Les pidió que rezan para que llueve.
+            - text: Les pidió que rezaran para que llovería.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Nobody imagined that it was to change the world.
+            (use haber de)”?
+          options:
+            - text: Nadie imaginaba que hubo de cambiaría el mundo.
+            - text: Nadie imaginaba que haya que cambiar el mundo de.
+            - text: Nadie imaginaba que habrá de cambiara el mundo.
+            - text: Nadie imaginaba que hubiera de cambiar el mundo.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I doubt that they knew that he was a priest.”?
+          options:
+            - text: Dudo que supieran que fuera de cura.
+            - text: Dudo que sabían que era cura.
+            - text: Dudo que supieran que era cura.
+            - text: Dudo que supieron que sea cura.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No hay quien lo entienda.” mean?
+          options:
+            - text: There is somebody who understands it.
+            - text: He does not understand who is there.
+            - text: Nobody can understand it.
+            - text: I do not know who understands it.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Quería que creyéramos que era un santo.” mean?
+          options:
+            - text: He believed that we wanted a saint.
+            - text: He wanted us to believe that he was a saint.
+            - text: He wanted to believe that we were saints.
+            - text: We wanted him to believe that he was a saint.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “De haber sido más tolerante, lo habrían seguido.” mean?
+          options:
+            - text: He was more tolerant because they followed him.
+            - text: They followed him so that he would be more tolerant.
+            - text: If he had been more tolerant, they would have followed him.
+            - text: If he were more tolerant, they would follow him.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Temía que nadie ___ lo que había visto.” (believe) Which form fits?
+          options:
+            - text: creía
+            - text: creyera
+            - text: creyó
+            - text: crea que
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“Quería que supieran que ___ enfermo.” (he was: a fact) Which form
+            fits?'
+          options:
+            - text: estuviera de
+            - text: estaba
+            - text: esté
+            - text: hubiera estado de
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Le ordenó que ___ a que llegaran.” (wait) Which form fits?
+          options:
+            - text: espera
+            - text: esperó
+            - text: esperara
+            - text: esperaría
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There was no one who could persuade him. (use poder, -ra or -se)
+          before: 'No hubo quien '
+          after: ' convencerlo.'
+          accept:
+            - text: pudiera
+            - text: pudiese
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He insisted that they preach in the street. (use predicar, -ra or -se)
+          before: 'Insistió en que '
+          after: ' en la calle.'
+          accept:
+            - text: predicaran
+            - text: predicasen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It was impossible that they had blessed it. (use haber)
+          before: 'Era imposible que lo '
+          after: ' bendecido.'
+          accept:
+            - text: hubieran
+            - text: hubiesen
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is no one who can stand him. (use aguantar)
+          before: 'No hay quien lo '
+          after: .
+          accept:
+            - text: aguante
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They feared that the king was to die young. (use haber de, -ra or -se)
+          before: 'Temían que el rey '
+          after: ' de morir joven.'
+          accept:
+            - text: hubiera
+            - text: hubiese
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I would like you to know that I love you. (to a friend; use saber, -ra
+            or -se)
+          before: 'Quisiera que '
+          after: ' que te quiero.'
+          accept:
+            - text: supieras
+            - text: supieses
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'She did not believe that the miracle had happened. (use creer:
+            imperfect, el milagro, ocurrir)'
+          answer:
+            text: No creía que el milagro hubiera ocurrido.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: creía
+                base: creer
+                reading: creía
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: milagro
+                base: milagro
+                reading: milagro
+                item: es:word:milagro
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: ocurrido
+                base: ocurrir
+                reading: ocurrido
+                item: es:word:ocurrir
+          distractors:
+            - surface: había
+              base: haber
+              reading: había
+              item: es:word:haber
+            - surface: haya
+              base: haber
+              reading: haya
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'He wanted her to think that he was rich. (use querer, pensar, ser:
+            imperfect)'
+          answer:
+            text: Quería que ella pensara que era rico.
+            tiles:
+              - surface: quería
+                base: querer
+                reading: quería
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: pensara
+                base: pensar
+                reading: pensara
+                item: es:word:pensar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: rico
+                base: rico
+                reading: rico
+                item: es:word:rico
+          distractors:
+            - surface: sería
+              base: ser
+              reading: sería
+              item: es:word:ser
+            - surface: piensa
+              base: pensar
+              reading: piensa
+              item: es:word:pensar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'There was nobody who believed it. (use haber: preterite, quien, creer,
+            lo)'
+          answer:
+            text: No hubo quien lo creyera.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hubo
+                base: haber
+                reading: hubo
+                item: es:word:haber
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: creyera
+                base: creer
+                reading: creyera
+                item: es:word:creer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'They asked him to let them pray. (use pedir: preterite, dejar, -ra,
+            rezar, los)'
+          answer:
+            text: Le pidieron que los dejara rezar.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: pidieron
+                base: pedir
+                reading: pidieron
+                item: es:word:pedir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: los
+                base: lo
+                reading: los
+                item: es:word:lo
+              - surface: dejara
+                base: dejar
+                reading: dejara
+                item: es:word:dejar
+              - surface: rezar
+                base: rezar
+                reading: rezar
+                item: es:word:rezar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'It was a pity that he had not seen her. (use ser una pena: imperfect,
+            ver)'
+          answer:
+            text: Era una pena que no la hubiera visto.
+            tiles:
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: pena
+                base: pena
+                reading: pena
+                item: es:word:pena
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: visto
+                base: ver
+                reading: visto
+                item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I doubt that anybody wanted it to happen. (use dudar, querer, ocurrir,
+            -ra)
+          answer:
+            text: Dudo que alguien quisiera que ocurriera.
+            tiles:
+              - surface: dudo
+                base: dudar
+                reading: dudo
+                item: es:word:dudar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: alguien
+                base: alguien
+                reading: alguien
+                item: es:word:alguien
+              - surface: quisiera
+                base: querer
+                reading: quisiera
+                item: es:word:querer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: ocurriera
+                base: ocurrir
+                reading: ocurriera
+                item: es:word:ocurrir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'He denied that he had said it. (use negar: preterite, haber)'
+          answer:
+            text: Negó que lo hubiera dicho.
+            tiles:
+              - surface: negó
+                base: negar
+                reading: negó
+                item: es:word:negar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: hubiera
+                base: haber
+                reading: hubiera
+                item: es:word:haber
+              - surface: dicho
+                base: decir
+                reading: dicho
+                item: es:word:decir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:orthodoxy:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:orthodoxy:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A person who joins a movement is an…”?
+          options:
+            - text: fetiche
+            - text: adepto
+            - text: prodigio
+            - text: bagaje
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “No hubo quien tolerase su dominación.” mean?
+          options:
+            - text: Somebody had to tolerate their domination.
+            - text: Nobody tolerated their domination.
+            - text: Nobody was dominated by them.
+            - text: They did not dominate those who tolerated them.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A country that takes no side in a war is…
+          options:
+            - text: beato
+            - text: ortodoxo
+            - text: vano
+            - text: neutro
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The bishop blessed the house. (use bendecir)
+          before: 'El obispo '
+          after: ' la casa.'
+          accept:
+            - text: bendijo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They preached in vain. (use vano)
+          before: 'Predicaron en '
+          after: .
+          accept:
+            - text: vano
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They wanted the priest to bless them. (use bendecir, -ra or -se)
+          before: 'Querían que el cura los '
+          after: .
+          accept:
+            - text: bendijera
+            - text: bendijese
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The novel has a religious background. (use trasfondo)
+          answer:
+            text: La novela tiene un trasfondo religioso.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: novela
+                base: novela
+                reading: novela
+                item: es:word:novela
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: trasfondo
+                base: trasfondo
+                reading: trasfondo
+                item: es:word:trasfondo
+              - surface: religioso
+                base: religioso
+                reading: religioso
+                item: es:word:religioso
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: His work left a deep mark. (use su obra, dejar, impronta, profundo)
+          answer:
+            text: Su obra dejó una profunda impronta.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: obra
+                base: obra
+                reading: obra
+                item: es:word:obra
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: profunda
+                base: profundo
+                reading: profunda
+                item: es:word:profundo
+              - surface: impronta
+                base: impronta
+                reading: impronta
+                item: es:word:impronta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dogma
+              match: dogma
+              item: es:word:dogma
+            - term: metafísica
+              match: metaphysics
+              item: es:word:metafísica
+            - term: ego
+              match: ego
+              item: es:word:ego
+            - term: espiritualidad
+              match: spirituality
+              item: es:word:espiritualidad
+            - term: divinidad
+              match: divinity
+              item: es:word:divinidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: deidad
+              match: deity
+              item: es:word:deidad
+            - term: idealismo
+              match: idealism
+              item: es:word:idealismo
+            - term: materialismo
+              match: materialism
+              item: es:word:materialismo
+            - term: cinismo
+              match: cynicism
+              item: es:word:cinismo
+            - term: cínico
+              match: cynical
+              item: es:word:cínico
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: integridad
+              match: integrity
+              item: es:word:integridad
+            - term: íntegro
+              match: whole
+              item: es:word:íntegro
+            - term: certeza
+              match: certainty
+              item: es:word:certeza
+            - term: incertidumbre
+              match: uncertainty
+              item: es:word:incertidumbre
+            - term: dilema
+              match: dilemma
+              item: es:word:dilema
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: objetividad
+              match: objectivity
+              item: es:word:objetividad
+            - term: abstracción
+              match: abstraction
+              item: es:word:abstracción
+            - term: paradigma
+              match: paradigm
+              item: es:word:paradigma
+            - term: postulado
+              match: postulate
+              item: es:word:postulado
+            - term: suposición
+              match: assumption
+              item: es:word:suposición
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: presunción
+              match: presumption
+              item: es:word:presunción
+            - term: presuponer
+              match: to presuppose
+              item: es:word:presuponer
+            - term: refutar
+              match: to refute
+              item: es:word:refutar
+            - term: contemplación
+              match: contemplation
+              item: es:word:contemplación
+            - term: conceptual
+              match: conceptual
+              item: es:word:conceptual
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trascendencia
+              match: importance
+              item: es:word:trascendencia
+            - term: individualidad
+              match: individuality
+              item: es:word:individualidad
+            - term: inmaterial
+              match: immaterial
+              item: es:word:inmaterial
+            - term: entendimiento
+              match: understanding
+              item: es:word:entendimiento
+            - term: afín
+              match: related
+              item: es:word:afín
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arquetipo
+              match: archetype
+              item: es:word:arquetipo
+            - term: estudiantil
+              match: student
+              item: es:word:estudiantil
+            - term: colegial
+              match: schoolboy
+              item: es:word:colegial
+            - term: colegiado
+              match: referee
+              item: es:word:colegiado
+            - term: cátedra
+              match: professorship
+              item: es:word:cátedra

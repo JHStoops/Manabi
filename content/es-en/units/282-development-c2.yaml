@@ -1,0 +1,944 @@
+# C2 unit 282. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:development-c2
+section: es-en:c2-3
+title: Growth and change
+status: published
+lessons:
+  - key: es-en:c2:development-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:industrializar
+      - es:word:redistribución
+      - es:word:diversificación
+      - es:word:enriquecimiento
+      - es:word:dinamismo
+      - es:word:urbanismo
+      - es:word:demografía
+      - es:word:consumismo
+      - es:word:asignación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: elector
+              match: voter
+              item: es:word:elector
+            - term: electorado
+              match: electorate
+              item: es:word:electorado
+            - term: votación
+              match: vote
+              item: es:word:votación
+            - term: precandidato
+              match: potential candidate
+              item: es:word:precandidato
+            - term: reelegir
+              match: to reelect
+              item: es:word:reelegir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: demagogia
+              match: demagoguery
+              item: es:word:demagogia
+            - term: demócrata
+              match: democratic
+              item: es:word:demócrata
+            - term: veto
+              match: veto
+              item: es:word:veto
+            - term: consenso
+              match: consensus
+              item: es:word:consenso
+            - term: desacuerdo
+              match: disagreement
+              item: es:word:desacuerdo
+  - key: es-en:c2:development-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:movilización
+      - es:word:socioeconómico
+      - es:word:mejoramiento
+      - es:word:perfeccionamiento
+      - es:word:terciario
+      - es:word:organizacional
+      - es:word:organizativo
+      - es:word:cualificación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: escaño
+              match: seat in parliament
+              item: es:word:escaño
+            - term: mitin
+              match: rally
+              item: es:word:mitin
+            - term: pregón
+              match: proclamation
+              item: es:word:pregón
+            - term: opositor
+              match: opponent
+              item: es:word:opositor
+            - term: pluralidad
+              match: plurality
+              item: es:word:pluralidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inestabilidad
+              match: instability
+              item: es:word:inestabilidad
+            - term: credibilidad
+              match: credibility
+              item: es:word:credibilidad
+            - term: impopular
+              match: unpopular
+              item: es:word:impopular
+            - term: dimitir
+              match: to resign
+              item: es:word:dimitir
+            - term: dirigencia
+              match: leadership
+              item: es:word:dirigencia
+  - key: es-en:c2:development-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:acondicionamiento
+      - es:word:jerárquico
+      - es:word:junta
+      - es:word:profesionalidad
+      - es:word:regularización
+      - es:word:empuje
+      - es:word:autosuficiente
+      - es:word:finalización
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: unanimidad
+              match: unanimity
+              item: es:word:unanimidad
+            - term: tribuna
+              match: platform
+              item: es:word:tribuna
+            - term: orador
+              match: speaker
+              item: es:word:orador
+            - term: oratoria
+              match: oratory
+              item: es:word:oratoria
+            - term: elocuencia
+              match: eloquence
+              item: es:word:elocuencia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ideológico
+              match: ideological
+              item: es:word:ideológico
+            - term: conservadurismo
+              match: conservatism
+              item: es:word:conservadurismo
+            - term: liberalismo
+              match: liberalism
+              item: es:word:liberalismo
+            - term: comunismo
+              match: communism
+              item: es:word:comunismo
+            - term: elector
+              match: voter
+              item: es:word:elector
+  - key: es-en:c2:development-c2:correlatives
+    type: grammar
+    title: 'Bien… bien, ya… ya, tanto… como: pairs that hold a sentence together'
+    status: published
+    items:
+      - es:grammar:correlatives
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “both in the city and in the country”?
+          options:
+            - text: tanto en la ciudad y en el campo
+            - text: tanto en la ciudad cuanto que el campo
+            - text: tanto en la ciudad como en el campo
+            - text: tan en la ciudad como el campo
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “One moment he's laughing, the next he's crying.”?
+          options:
+            - text: Tan pronto ríe como llora.
+            - text: Tan pronto ríe que llora.
+            - text: Tanto pronto ríe como llora.
+            - text: Tan pronto ríe y como llora.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “either in cash or by card (use bien)”?
+          options:
+            - text: bien en efectivo, bueno con tarjeta
+            - text: bien en efectivo, y bien tarjeta
+            - text: bien en efectivo, bien con tarjeta
+            - text: buen en efectivo, buen con tarjeta
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She looked at me, half surprised, half amused.”?
+          options:
+            - text: Me miró entre sorprendida o divertida de.
+            - text: Me miró entre sorprendida y divertida.
+            - text: Me miró tanto sorprendida y divertida.
+            - text: Me miró mitad a sorprendida divertida.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ya sea por pereza o por miedo, no vino.” mean?
+          options:
+            - text: He was too lazy and afraid now.
+            - text: He did not come because he was neither lazy nor afraid.
+            - text: He had already come out of fear.
+            - text: Whether out of laziness or fear, he did not come.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se ayudan los unos a los otros.” mean?
+          options:
+            - text: Some help, and others do not.
+            - text: They help the others once.
+            - text: One helps all the others.
+            - text: They help each other.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “O bien nos adaptamos, o bien cerramos.” mean?
+          options:
+            - text: We adapt well, and we close well.
+            - text: It is good to adapt or to close.
+            - text: Either we adapt, or we close.
+            - text: We adapted well before we closed.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Tanto la madre como el hijo ___ médicos.” Which form fits?
+          options:
+            - text: es
+            - text: está
+            - text: son
+            - text: eres
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is only for poems?
+          options:
+            - text: ya… ya
+            - text: o… o
+            - text: ora… ora
+            - text: tanto… como
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Ni duerme ___ deja dormir.” Which word fits?
+          options:
+            - text: o
+            - text: y no
+            - text: sino
+            - text: ni
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Both the board and the workers agree. (use tanto)
+          before: 'Tanto la junta '
+          after: ' los trabajadores están de acuerdo.'
+          accept:
+            - text: como
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Whether today or tomorrow, it will happen. (use sea)
+          before: 'Ya '
+          after: ' hoy o mañana, sucederá.'
+          accept:
+            - text: sea
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: One moment he wants to stay, the next he wants to leave.
+          before: 'Tan '
+          after: ' quiere quedarse como quiere irse.'
+          accept:
+            - text: pronto
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Either by train or by plane. (use bien)
+          before: 'Bien en tren, '
+          after: ' en avión.'
+          accept:
+            - text: bien
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He neither works nor studies.
+          before: ''
+          after: ' trabaja ni estudia.'
+          accept:
+            - text: Ni
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They hate each other. (use uno, otro)
+          before: 'Se odian el uno '
+          after: ' otro.'
+          accept:
+            - text: al
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Both the city and the region have grown. (use tanto, la región, crecer)
+          answer:
+            text: Tanto la ciudad como la región han crecido.
+            tiles:
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: región
+                base: región
+                reading: región
+                item: es:word:región
+              - surface: han
+                base: haber
+                reading: han
+                item: es:word:haber
+              - surface: crecido
+                base: crecer
+                reading: crecido
+                item: es:word:crecer
+          distractors:
+            - surface: y
+              base: y
+              reading: y
+              item: es:word:y
+            - surface: ha
+              base: haber
+              reading: ha
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 5
+              - 3
+              - 4
+              - 2
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'Neither rich nor poor, they live well. (use ni, rico, pobre: plural)'
+          answer:
+            text: Ni ricos ni pobres, viven bien.
+            tiles:
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: ricos
+                base: rico
+                reading: ricos
+                item: es:word:rico
+              - surface: ni
+                base: ni
+                reading: ni
+                item: es:word:ni
+              - surface: pobres
+                base: pobre
+                reading: pobres
+                item: es:word:pobre
+              - surface: viven
+                base: vivir
+                reading: viven
+                item: es:word:vivir
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          distractors:
+            - surface: tan
+              base: tan
+              reading: tan
+              item: es:word:tan
+            - surface: o
+              base: o
+              reading: o
+              item: es:word:o
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 2
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: For whatever reason, nobody answered. (use sea por lo que sea,
+            contestar)
+          answer:
+            text: Sea por lo que sea, nadie contestó.
+            tiles:
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: contestó
+                base: contestar
+                reading: contestó
+                item: es:word:contestar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Now it rains, now the sun comes out. (use ya, llover, salir el sol)
+          answer:
+            text: Ya llueve, ya sale el sol.
+            tiles:
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: sale
+                base: salir
+                reading: sale
+                item: es:word:salir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 2
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It affects both men and women. (use afectar, tanto… como, plural)
+          answer:
+            text: Afecta tanto a hombres como a mujeres.
+            tiles:
+              - surface: afecta
+                base: afectar
+                reading: afecta
+                item: es:word:afectar
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: hombres
+                base: hombre
+                reading: hombres
+                item: es:word:hombre
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mujeres
+                base: mujer
+                reading: mujeres
+                item: es:word:mujer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 4
+              - 5
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: You can send it either by post or online. (polite; use poder, enviar,
+            lo, bien, por correo, por internet)
+          answer:
+            text: Puede enviarlo bien por correo, bien por internet.
+            tiles:
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: enviarlo
+                base: enviar
+                reading: enviarlo
+                item: es:word:enviar
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: correo
+                base: correo
+                reading: correo
+                item: es:word:correo
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: internet
+                base: internet
+                reading: internet
+                item: es:word:internet
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 7
+              - 5
+              - 6
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Either you come in or you go out. (to a friend; use o, entrar, salir)
+          answer:
+            text: O entras o sales.
+            tiles:
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: entras
+                base: entrar
+                reading: entras
+                item: es:word:entrar
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: sales
+                base: salir
+                reading: sales
+                item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+  - key: es-en:c2:development-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:development-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The study of populations is…”?
+          options:
+            - text: demografía
+            - text: empuje
+            - text: urbanismo
+            - text: profesionalidad
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Tanto la redistribución como la diversificación requieren
+            dinamismo.” mean?
+          options:
+            - text: Redistribution needs more dynamism than diversification.
+            - text: Both redistribution and diversification need dynamism.
+            - text: Neither redistribution nor diversification is dynamic.
+            - text: Dynamism requires redistribution.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Buying things that you do not need is…
+          options:
+            - text: autosuficiente
+            - text: cualificación
+            - text: finalización
+            - text: consumismo
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A place that needs nothing from outside is…
+          options:
+            - text: jerárquica
+            - text: autosuficiente
+            - text: terciaria
+            - text: organizativa
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Either we industrialize the region, or it will be left behind. (use
+            industrializar)
+          before: 'O bien '
+          after: ' la región, o bien se quedará atrás.'
+          accept:
+            - text: industrializamos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Both the board and the mayor attended. (use tanto)
+          before: ''
+          after: ' la junta como el alcalde asistieron.'
+          accept:
+            - text: Tanto
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The structure is very hierarchical. (use jerárquico)
+          before: 'La estructura es muy '
+          after: .
+          accept:
+            - text: jerárquica
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Illegal enrichment is a crime. (use el enriquecimiento, ilegal, delito)
+          answer:
+            text: El enriquecimiento ilegal es un delito.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: enriquecimiento
+                base: enriquecimiento
+                reading: enriquecimiento
+                item: es:word:enriquecimiento
+              - surface: ilegal
+                base: ilegal
+                reading: ilegal
+                item: es:word:ilegal
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: delito
+                base: delito
+                reading: delito
+                item: es:word:delito
+          distractors:
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The services sector is growing. (use el sector terciario, crecer)
+          answer:
+            text: El sector terciario crece.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sector
+                base: sector
+                reading: sector
+                item: es:word:sector
+              - surface: terciario
+                base: terciario
+                reading: terciario
+                item: es:word:terciario
+              - surface: crece
+                base: crecer
+                reading: crece
+                item: es:word:crecer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gerencia
+              match: management
+              item: es:word:gerencia
+            - term: directiva
+              match: board of directors
+              item: es:word:directiva
+            - term: corporativo
+              match: corporate
+              item: es:word:corporativo
+            - term: consultoría
+              match: consulting
+              item: es:word:consultoría
+            - term: conglomerado
+              match: conglomerate
+              item: es:word:conglomerado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: asesoramiento
+              match: advice
+              item: es:word:asesoramiento
+            - term: logística
+              match: logistics
+              item: es:word:logística
+            - term: logístico
+              match: logistical
+              item: es:word:logístico
+            - term: planeamiento
+              match: planning
+              item: es:word:planeamiento
+            - term: posicionamiento
+              match: positioning
+              item: es:word:posicionamiento
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: optimizar
+              match: to optimize
+              item: es:word:optimizar
+            - term: optimización
+              match: optimisation
+              item: es:word:optimización
+            - term: competitividad
+              match: competitiveness
+              item: es:word:competitividad
+            - term: competer
+              match: to be up to
+              item: es:word:competer
+            - term: sondeo
+              match: poll
+              item: es:word:sondeo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cooperativo
+              match: cooperative
+              item: es:word:cooperativo
+            - term: colaborativo
+              match: collaborative
+              item: es:word:colaborativo
+            - term: aplazar
+              match: to postpone
+              item: es:word:aplazar
+            - term: priorizar
+              match: to prioritize
+              item: es:word:priorizar
+            - term: prioritario
+              match: priority
+              item: es:word:prioritario
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: posponer
+              match: to postpone
+              item: es:word:posponer
+            - term: suministro
+              match: supply
+              item: es:word:suministro
+            - term: almacenar
+              match: to store
+              item: es:word:almacenar
+            - term: almacenamiento
+              match: storage
+              item: es:word:almacenamiento
+            - term: suscitar
+              match: to provoke
+              item: es:word:suscitar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abasto
+              match: supply
+              item: es:word:abasto
+            - term: fomento
+              match: promotion
+              item: es:word:fomento
+            - term: factoría
+              match: factory
+              item: es:word:factoría
+            - term: operario
+              match: operator
+              item: es:word:operario
+            - term: contratación
+              match: hiring
+              item: es:word:contratación

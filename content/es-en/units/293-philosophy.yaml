@@ -1,0 +1,927 @@
+# C2 unit 293. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:philosophy
+section: es-en:c2-5
+title: Big questions
+status: published
+lessons:
+  - key: es-en:c2:philosophy:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:dogma
+      - es:word:metafísica
+      - es:word:ego
+      - es:word:espiritualidad
+      - es:word:divinidad
+      - es:word:deidad
+      - es:word:idealismo
+      - es:word:materialismo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: astrónomo
+              match: astronomer
+              item: es:word:astrónomo
+            - term: telescopio
+              match: telescope
+              item: es:word:telescopio
+            - term: cosmos
+              match: cosmos
+              item: es:word:cosmos
+            - term: planetario
+              match: planetary
+              item: es:word:planetario
+            - term: cohete
+              match: rocket
+              item: es:word:cohete
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: secular
+              match: secular
+              item: es:word:secular
+            - term: sexenio
+              match: six-year period
+              item: es:word:sexenio
+            - term: décima
+              match: tenth
+              item: es:word:décima
+            - term: anteayer
+              match: the day before yesterday
+              item: es:word:anteayer
+            - term: astrónomo
+              match: astronomer
+              item: es:word:astrónomo
+  - key: es-en:c2:philosophy:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:cinismo
+      - es:word:cínico
+      - es:word:integridad
+      - es:word:íntegro
+      - es:word:certeza
+      - es:word:incertidumbre
+      - es:word:dilema
+      - es:word:objetividad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: elevación
+              match: elevation
+              item: es:word:elevación
+            - term: péndulo
+              match: pendulum
+              item: es:word:péndulo
+            - term: abismo
+              match: abyss
+              item: es:word:abismo
+            - term: magnetismo
+              match: magnetism
+              item: es:word:magnetismo
+            - term: luminosidad
+              match: brightness
+              item: es:word:luminosidad
+  - key: es-en:c2:philosophy:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:abstracción
+      - es:word:paradigma
+      - es:word:postulado
+      - es:word:suposición
+      - es:word:presunción
+      - es:word:presuponer
+      - es:word:refutar
+      - es:word:contemplación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: espectro
+              match: spectrum
+              item: es:word:espectro
+            - term: sinfín
+              match: endless number
+              item: es:word:sinfín
+            - term: finito
+              match: finite
+              item: es:word:finito
+            - term: intervalo
+              match: interval
+              item: es:word:intervalo
+            - term: transcurso
+              match: course
+              item: es:word:transcurso
+  - key: es-en:c2:philosophy:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:conceptual
+      - es:word:trascendencia
+      - es:word:individualidad
+      - es:word:inmaterial
+      - es:word:entendimiento
+      - es:word:afín
+      - es:word:arquetipo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instancia
+              match: request
+              item: es:word:instancia
+            - term: antaño
+              match: long ago
+              item: es:word:antaño
+            - term: naciente
+              match: nascent
+              item: es:word:naciente
+            - term: eventual
+              match: temporary
+              item: es:word:eventual
+            - term: cronológico
+              match: chronological
+              item: es:word:cronológico
+  - key: es-en:c2:philosophy:lo-c2
+    type: grammar
+    title: 'Lo que es saber, sabe; lo suyo es: lo in emphatic patterns'
+    status: published
+    items:
+      - es:grammar:lo-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As for knowing, he knows all right.”?
+          options:
+            - text: Lo que es sabe, saber.
+            - text: Lo que es saber, sabe.
+            - text: El que es saber, sabe.
+            - text: Lo que sabe es, saber.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He's not upright enough to be a judge.”?
+          options:
+            - text: No es el bastante íntegro para ser juez.
+            - text: No es bastante de íntegro que ser juez.
+            - text: No es lo bastante íntegro para ser juez.
+            - text: No es lo bastante íntegro que sea juez.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Metaphysics is his thing.”?
+          options:
+            - text: El suyo es la metafísica.
+            - text: Lo suyo es la metafísica.
+            - text: Lo de su es la metafísica.
+            - text: La suya es de metafísica.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “in the depths of the soul”?
+          options:
+            - text: en el más profundo del alma
+            - text: en lo más profundo del alma
+            - text: en más lo profundo del alma
+            - text: en lo muy profundamente del alma
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No es lo que se dice un santo.” mean?
+          options:
+            - text: He does not say that he is a saint.
+            - text: They say that he is a saint.
+            - text: A saint does not say that.
+            - text: He is not exactly a saint.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lo suyo sería pedir perdón.” mean?
+          options:
+            - text: She would apologize for her things.
+            - text: His things would be lost.
+            - text: The proper thing would be to apologize.
+            - text: She asked for what was hers.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “A lo lejos se oía un tren.” mean?
+          options:
+            - text: The train was too far away to be heard.
+            - text: They went far to hear a train.
+            - text: The train left far away.
+            - text: In the distance you could hear a train.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Lo de que el alma es inmortal ___ convence.” (it does not convince me)
+            Which one fits?
+          options:
+            - text: no me
+            - text: no se
+            - text: ni lo que
+            - text: no la
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Lo que es trabajar, ___.” (she does, all right) Which form fits?
+          options:
+            - text: trabajar
+            - text: trabaja
+            - text: trabajando
+            - text: trabajado
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Bebió más de lo ___.” (than he should) Which form fits?
+          options:
+            - text: deber
+            - text: debiendo
+            - text: debido
+            - text: debe de
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As for believing, I do not believe in anything. (use creer)
+          before: 'Lo que es '
+          after: ', no creo en nada.'
+          accept:
+            - text: creer
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Philosophy is not my thing.
+          before: 'La filosofía no es lo '
+          after: .
+          accept:
+            - text: mío
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Is it clear enough? (use bastante)
+          before: '¿Es '
+          after: ' bastante claro?'
+          accept:
+            - text: lo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This business about there being no truth annoys me.
+          before: 'Lo de '
+          after: ' no hay verdad me molesta.'
+          accept:
+            - text: que
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He is what you would really call a cynic. (use decir)
+          before: 'Es lo que se '
+          after: ' un cínico.'
+          accept:
+            - text: dice
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He knows more than he says. (use decir)
+          before: 'Sabe más de lo que '
+          after: .
+          accept:
+            - text: dice
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He is not old enough to understand it. (use suficientemente, mayor,
+            entender, lo)
+          answer:
+            text: No es lo suficientemente mayor para entenderlo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: suficientemente
+                base: suficientemente
+                reading: suficientemente
+              - surface: mayor
+                base: mayor
+                reading: mayor
+                item: es:word:mayor
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: entenderlo
+                base: entender
+                reading: entenderlo
+                item: es:word:entender
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'In the distance the sea could be seen. (use lo lejos, verse:
+            imperfect)'
+          answer:
+            text: A lo lejos se veía el mar.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: lejos
+                base: lejos
+                reading: lejos
+                item: es:word:lejos
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: veía
+                base: ver
+                reading: veía
+                item: es:word:ver
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mar
+                base: mar
+                reading: mar
+                item: es:word:mar
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As for studying, he studies; but he learns nothing. (use lo que es,
+            estudiar, aprender)
+          answer:
+            text: Lo que es estudiar, estudia; pero no aprende nada.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: estudiar
+                base: estudiar
+                reading: estudiar
+                item: es:word:estudiar
+              - surface: estudia
+                base: estudiar
+                reading: estudia
+                item: es:word:estudiar
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: aprende
+                base: aprender
+                reading: aprende
+                item: es:word:aprender
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Doubt is his thing. (use la duda)
+          answer:
+            text: Lo suyo es la duda.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: suyo
+                base: suyo
+                reading: suyo
+                item: es:word:suyo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: duda
+                base: duda
+                reading: duda
+                item: es:word:duda
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'I have worked more than I should. (use trabajar, deber: participle)'
+          answer:
+            text: He trabajado más de lo debido.
+            tiles:
+              - surface: he
+                base: haber
+                reading: he
+                item: es:word:haber
+              - surface: trabajado
+                base: trabajar
+                reading: trabajado
+                item: es:word:trabajar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: debido
+                base: debido
+                reading: debido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'The proper thing is for everybody to pay. (use lo suyo, pagar:
+            subjunctive)'
+          answer:
+            text: Lo suyo es que paguen todos.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: suyo
+                base: suyo
+                reading: suyo
+                item: es:word:suyo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: paguen
+                base: pagar
+                reading: paguen
+                item: es:word:pagar
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: He is tall enough to reach it. (use bastante, alto, alcanzar, lo)
+          answer:
+            text: Es lo bastante alto para alcanzarlo.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: bastante
+                base: bastante
+                reading: bastante
+                item: es:word:bastante
+              - surface: alto
+                base: alto
+                reading: alto
+                item: es:word:alto
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: alcanzarlo
+                base: alcanzar
+                reading: alcanzarlo
+                item: es:word:alcanzar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c2:philosophy:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:philosophy:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Two choices, both of them bad. You face a…”?
+          options:
+            - text: dilema
+            - text: dogma
+            - text: postulado
+            - text: paradigma
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Lo que es refutarlo, lo refutó; pero no convenció a nadie.”
+            mean?
+          options:
+            - text: He refuted it because nobody was convinced.
+            - text: He could not refute it or convince anybody.
+            - text: He did refute it, all right, but he convinced nobody.
+            - text: He convinced everybody that he had refuted it.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A person who believes that everybody acts only for themselves is a…
+          options:
+            - text: íntegro
+            - text: afín
+            - text: cínico
+            - text: conceptual
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Certainty does not exist. (use certeza)
+          before: 'La '
+          after: ' no existe.'
+          accept:
+            - text: certeza
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Ethics is her thing.
+          before: ''
+          after: ' suyo es la ética.'
+          accept:
+            - text: Lo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He is a man of great integrity. (use integridad)
+          before: 'Es un hombre de gran '
+          after: .
+          accept:
+            - text: integridad
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Every dogma admits doubts. (use todo, admitir, duda)
+          answer:
+            text: Todo dogma admite dudas.
+            tiles:
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: dogma
+                base: dogma
+                reading: dogma
+                item: es:word:dogma
+              - surface: admite
+                base: admitir
+                reading: admite
+                item: es:word:admitir
+              - surface: dudas
+                base: duda
+                reading: dudas
+                item: es:word:duda
+          distractors:
+            - surface: toda
+              base: todo
+              reading: toda
+              item: es:word:todo
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Idealism and materialism are opposed. (use oponerse: plural)'
+          answer:
+            text: El idealismo y el materialismo se oponen.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: idealismo
+                base: idealismo
+                reading: idealismo
+                item: es:word:idealismo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: materialismo
+                base: materialismo
+                reading: materialismo
+                item: es:word:materialismo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: oponen
+                base: oponer
+                reading: oponen
+                item: es:word:oponer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 2
+              - 3
+              - 1
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estudiantil
+              match: student
+              item: es:word:estudiantil
+            - term: colegial
+              match: schoolboy
+              item: es:word:colegial
+            - term: colegiado
+              match: referee
+              item: es:word:colegiado
+            - term: cátedra
+              match: professorship
+              item: es:word:cátedra
+            - term: rector
+              match: rector
+              item: es:word:rector
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: temario
+              match: syllabus
+              item: es:word:temario
+            - term: tutorial
+              match: tutorial
+              item: es:word:tutorial
+            - term: selectividad
+              match: university entrance exam
+              item: es:word:selectividad
+            - term: becario
+              match: scholarship holder
+              item: es:word:becario
+            - term: diplomado
+              match: graduate
+              item: es:word:diplomado
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: egresar
+              match: to graduate
+              item: es:word:egresar
+            - term: egreso
+              match: expenditure
+              item: es:word:egreso
+            - term: doctoral
+              match: doctoral
+              item: es:word:doctoral
+            - term: politécnico
+              match: polytechnic
+              item: es:word:politécnico
+            - term: lego
+              match: lay
+              item: es:word:lego
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: maestre
+              match: master
+              item: es:word:maestre
+            - term: analfabeto
+              match: illiterate
+              item: es:word:analfabeto
+            - term: instruir
+              match: to instruct
+              item: es:word:instruir
+            - term: repetición
+              match: repetition
+              item: es:word:repetición
+            - term: reflexivo
+              match: reflexive
+              item: es:word:reflexivo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cognitivo
+              match: cognitive
+              item: es:word:cognitivo
+            - term: intelecto
+              match: intellect
+              item: es:word:intelecto
+            - term: genialidad
+              match: brilliance
+              item: es:word:genialidad
+            - term: sabiduría
+              match: wisdom
+              item: es:word:sabiduría
+            - term: seleccionador
+              match: national team coach
+              item: es:word:seleccionador
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ponente
+              match: speaker
+              item: es:word:ponente
+            - term: laico
+              match: secular
+              item: es:word:laico
+            - term: normalización
+              match: normalization
+              item: es:word:normalización
+            - term: regularidad
+              match: regularity
+              item: es:word:regularidad
+            - term: examinando
+              match: exam candidate
+              item: es:word:examinando
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: graduado
+              match: graduate
+              item: es:word:graduado
+            - term: refrigeración
+              match: refrigeration
+              item: es:word:refrigeración
+            - term: radiador
+              match: radiator
+              item: es:word:radiador
+            - term: electrónica
+              match: electronics
+              item: es:word:electrónica
+            - term: transformador
+              match: transformer
+              item: es:word:transformador

@@ -1,0 +1,912 @@
+# C2 unit 292. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:school-c2
+section: es-en:c2-5
+title: The halls of learning
+status: published
+lessons:
+  - key: es-en:c2:school-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:estudiantil
+      - es:word:colegial
+      - es:word:colegiado
+      - es:word:cátedra
+      - es:word:rector
+      - es:word:temario
+      - es:word:tutorial
+      - es:word:selectividad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: procesador
+              match: processor
+              item: es:word:procesador
+            - term: procesado
+              match: defendant
+              item: es:word:procesado
+            - term: programador
+              match: programmer
+              item: es:word:programador
+            - term: codificar
+              match: to encode
+              item: es:word:codificar
+            - term: cibernética
+              match: cybernetics
+              item: es:word:cibernética
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cociente
+              match: quotient
+              item: es:word:cociente
+            - term: numérico
+              match: numerical
+              item: es:word:numérico
+            - term: listado
+              match: list
+              item: es:word:listado
+            - term: listón
+              match: strip of wood
+              item: es:word:listón
+            - term: recopilación
+              match: compilation
+              item: es:word:recopilación
+  - key: es-en:c2:school-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:becario
+      - es:word:diplomado
+      - es:word:egresar
+      - es:word:egreso
+      - es:word:doctoral
+      - es:word:politécnico
+      - es:word:lego
+      - es:word:maestre
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: interconexión
+              match: interconnection
+              item: es:word:interconexión
+            - term: conector
+              match: connector
+              item: es:word:conector
+            - term: desarrollador
+              match: developer
+              item: es:word:desarrollador
+            - term: píxel
+              match: pixel
+              item: es:word:píxel
+            - term: bit
+              match: bit
+              item: es:word:bit
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: actualización
+              match: update
+              item: es:word:actualización
+            - term: configuración
+              match: configuration
+              item: es:word:configuración
+            - term: compilación
+              match: compilation
+              item: es:word:compilación
+            - term: prototipo
+              match: prototype
+              item: es:word:prototipo
+            - term: accesibilidad
+              match: accessibility
+              item: es:word:accesibilidad
+  - key: es-en:c2:school-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:analfabeto
+      - es:word:instruir
+      - es:word:repetición
+      - es:word:reflexivo
+      - es:word:cognitivo
+      - es:word:intelecto
+      - es:word:genialidad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: smartphone
+              match: smartphone
+              item: es:word:smartphone
+            - term: multimedia
+              match: multimedia
+              item: es:word:multimedia
+            - term: blogger
+              match: blogger
+              item: es:word:blogger
+            - term: etiquetar
+              match: to label
+              item: es:word:etiquetar
+            - term: etiquetado
+              match: labelling
+              item: es:word:etiquetado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: confidencialidad
+              match: confidentiality
+              item: es:word:confidencialidad
+            - term: procesador
+              match: processor
+              item: es:word:procesador
+            - term: procesado
+              match: defendant
+              item: es:word:procesado
+            - term: programador
+              match: programmer
+              item: es:word:programador
+            - term: codificar
+              match: to encode
+              item: es:word:codificar
+  - key: es-en:c2:school-c2:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:sabiduría
+      - es:word:seleccionador
+      - es:word:ponente
+      - es:word:laico
+      - es:word:normalización
+      - es:word:regularidad
+      - es:word:examinando
+      - es:word:graduado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: compacto
+              match: compact
+              item: es:word:compacto
+            - term: vulnerabilidad
+              match: vulnerability
+              item: es:word:vulnerabilidad
+            - term: cuantitativo
+              match: quantitative
+              item: es:word:cuantitativo
+            - term: cualitativo
+              match: qualitative
+              item: es:word:cualitativo
+            - term: medición
+              match: measurement
+              item: es:word:medición
+  - key: es-en:c2:school-c2:academic-we
+    type: grammar
+    title: 'En este trabajo analizamos: the voice of academic writing'
+    status: published
+    items:
+      - es:grammar:academic-we
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In this paper we analyze…”?
+          options:
+            - text: En este papel analizamos…
+            - text: En este trabajo nos analizamos…
+            - text: En este periódico analizamos a…
+            - text: En este trabajo analizamos…
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The present study addresses the problem.”?
+          options:
+            - text: El estudio presente se aborda el problema.
+            - text: El actual estudiante aborda el problema.
+            - text: El presente estudio aborda del problema.
+            - text: El presente estudio aborda el problema.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “To this end, we interviewed twenty people.”?
+          options:
+            - text: Para lo, entrevistamos a veinte personas.
+            - text: Por este fin de, entrevistamos veinte personas.
+            - text: Para ello, entrevistamos a veinte personas.
+            - text: Para que ello, entrevistamos a veinte personas.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “From the above it follows that…”?
+          options:
+            - text: De lo expuesto se aprende de que…
+            - text: De lo expuesto se desprende que…
+            - text: De la expuesta desprende que…
+            - text: Del expuesto se desprenden que…
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Los resultados ponen de manifiesto una diferencia.” mean?
+          options:
+            - text: The results reveal a difference.
+            - text: The results hide a difference.
+            - text: The protest has different results.
+            - text: The results were put in a manifesto.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Como señala Ruiz, faltan datos.” mean?
+          options:
+            - text: As Ruiz points out, data are missing.
+            - text: Ruiz needs some signs.
+            - text: How does Ruiz know that data are missing?
+            - text: Ruiz lost the data, as they say.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Queda por investigar el papel de la memoria.” mean?
+          options:
+            - text: The role of memory has been studied.
+            - text: The role of memory remains to be studied.
+            - text: The paper on memory was lost.
+            - text: They studied the paper from memory.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Se ___ a veinte becarios.” (were interviewed) Which form fits?
+          options:
+            - text: entrevistó
+            - text: entrevistaron
+            - text: entrevistamos
+            - text: entrevistados
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'If you doubt what Ruiz says, you write: “Ruiz ___ que…”'
+          options:
+            - text: demuestra
+            - text: asegura
+            - text: prueba
+            - text: descubre
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“Yo creo que está mal” in a thesis:'
+          options:
+            - text: Pienso yo que fatal.
+            - text: Está mal y punto.
+            - text: Vaya error.
+            - text: Consideramos que es discutible.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We start from the hypothesis that… (use partir)
+          before: ''
+          after: ' de la hipótesis de que…'
+          accept:
+            - text: Partimos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The aim of this work is to describe the problem. (use objetivo)
+          before: 'El '
+          after: ' de este trabajo es describir el problema.'
+          accept:
+            - text: objetivo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The third chapter examines the syllabus. (use examinar)
+          before: 'El tercer capítulo '
+          after: ' el temario.'
+          accept:
+            - text: examina
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Next, we present the results. (use continuación)
+          before: 'A '
+          after: ', presentamos los resultados.'
+          accept:
+            - text: continuación
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: According to Vega (2015), repetition helps.
+          before: ''
+          after: ' Vega (2015), la repetición ayuda.'
+          accept:
+            - text: Según
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It has been observed that the students improve. (use observar)
+          before: 'Se ha '
+          after: ' que los alumnos mejoran.'
+          accept:
+            - text: observado
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This chapter addresses three questions. (use el capítulo, abordar)
+          answer:
+            text: Este capítulo aborda tres cuestiones.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: capítulo
+                base: capítulo
+                reading: capítulo
+                item: es:word:capítulo
+              - surface: aborda
+                base: abordar
+                reading: aborda
+                item: es:word:abordar
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: cuestiones
+                base: cuestión
+                reading: cuestiones
+                item: es:word:cuestión
+          distractors:
+            - surface: estas
+              base: este
+              reading: estas
+              item: es:word:este
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We propose a new definition. (use proponer, definición)
+          answer:
+            text: Proponemos una nueva definición.
+            tiles:
+              - surface: proponemos
+                base: proponer
+                reading: proponemos
+                item: es:word:proponer
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+              - surface: definición
+                base: definición
+                reading: definición
+                item: es:word:definición
+          distractors:
+            - surface: nos
+              base: nos
+              reading: nos
+              item: es:word:nos
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In the first place, we will define the terms. (use lugar, definir, el
+            término)
+          answer:
+            text: En primer lugar, definiremos los términos.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: primer
+                base: primero
+                reading: primer
+                item: es:word:primero
+              - surface: lugar
+                base: lugar
+                reading: lugar
+                item: es:word:lugar
+              - surface: definiremos
+                base: definir
+                reading: definiremos
+                item: es:word:definir
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: términos
+                base: término
+                reading: términos
+                item: es:word:término
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The author maintains the opposite. (a man; use el autor, sostener, lo
+            contrario)
+          answer:
+            text: El autor sostiene lo contrario.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autor
+                base: autor
+                reading: autor
+                item: es:word:autor
+              - surface: sostiene
+                base: sostener
+                reading: sostiene
+                item: es:word:sostener
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: contrario
+                base: contrario
+                reading: contrario
+                item: es:word:contrario
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The study has two parts. (use constar de)
+          answer:
+            text: El estudio consta de dos partes.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: estudio
+                base: estudio
+                reading: estudio
+                item: es:word:estudio
+              - surface: consta
+                base: constar
+                reading: consta
+                item: es:word:constar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: partes
+                base: parte
+                reading: partes
+                item: es:word:parte
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Lastly, we summarize the conclusions. (use por último, resumir)
+          answer:
+            text: Por último, resumimos las conclusiones.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: último
+                base: último
+                reading: último
+                item: es:word:último
+              - surface: resumimos
+                base: resumir
+                reading: resumimos
+                item: es:word:resumir
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: conclusiones
+                base: conclusión
+                reading: conclusiones
+                item: es:word:conclusión
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'Forty scholarship holders were interviewed. (use se, entrevistar a:
+            preterite, becario)'
+          answer:
+            text: Se entrevistó a cuarenta becarios.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: entrevistó
+                base: entrevistar
+                reading: entrevistó
+                item: es:word:entrevistar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cuarenta
+                base: cuarenta
+                reading: cuarenta
+                item: es:word:cuarenta
+              - surface: becarios
+                base: becario
+                reading: becarios
+                item: es:word:becario
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:c2:school-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:school-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A person who cannot read is…”?
+          options:
+            - text: ponente
+            - text: rectora
+            - text: diplomada
+            - text: analfabeta
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El presente estudio aborda el desarrollo cognitivo.” mean?
+          options:
+            - text: This student has developed quickly.
+            - text: At present, nobody studies cognitive development.
+            - text: This study deals with cognitive development.
+            - text: This study was developed by a cognitive scientist.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The person who runs a university is the…
+          options:
+            - text: becario
+            - text: examinando
+            - text: lego
+            - text: rector
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The list of topics for a course is the…
+          options:
+            - text: egreso
+            - text: intelecto
+            - text: temario
+            - text: seleccionador
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She received a doctoral grant. (use doctoral)
+          before: 'Recibió una beca '
+          after: .
+          accept:
+            - text: doctoral
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The speaker analyzed the syllabus. (a woman; use la ponente)
+          before: 'La '
+          after: ' analizó el temario.'
+          accept:
+            - text: ponente
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a lay school. (use laico)
+          before: 'Es una escuela '
+          after: .
+          accept:
+            - text: laica
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Wisdom is not learned in books. (use la sabiduría, aprenderse)
+          answer:
+            text: La sabiduría no se aprende en los libros.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sabiduría
+                base: sabiduría
+                reading: sabiduría
+                item: es:word:sabiduría
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: aprende
+                base: aprender
+                reading: aprende
+                item: es:word:aprender
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+          distractors:
+            - surface: aprenden
+              base: aprender
+              reading: aprenden
+              item: es:word:aprender
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Twenty students graduated from the polytechnic. (use egresar:
+            preterite, estudiante, politécnico)'
+          answer:
+            text: Veinte estudiantes egresaron del politécnico.
+            tiles:
+              - surface: veinte
+                base: veinte
+                reading: veinte
+                item: es:word:veinte
+              - surface: estudiantes
+                base: estudiante
+                reading: estudiantes
+                item: es:word:estudiante
+              - surface: egresaron
+                base: egresar
+                reading: egresaron
+                item: es:word:egresar
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: politécnico
+                base: politécnico
+                reading: politécnico
+                item: es:word:politécnico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: refrigeración
+              match: refrigeration
+              item: es:word:refrigeración
+            - term: radiador
+              match: radiator
+              item: es:word:radiador
+            - term: electrónica
+              match: electronics
+              item: es:word:electrónica
+            - term: transformador
+              match: transformer
+              item: es:word:transformador
+            - term: transmisor
+              match: transmitter
+              item: es:word:transmisor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: transmisión
+              match: broadcast
+              item: es:word:transmisión
+            - term: receptor
+              match: receiver
+              item: es:word:receptor
+            - term: repuesto
+              match: spare part
+              item: es:word:repuesto
+            - term: elasticidad
+              match: elasticity
+              item: es:word:elasticidad
+            - term: acústico
+              match: acoustic
+              item: es:word:acústico
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: armónico
+              match: harmonic
+              item: es:word:armónico
+            - term: armónica
+              match: harmonica
+              item: es:word:armónica
+            - term: factible
+              match: feasible
+              item: es:word:factible
+            - term: factibilidad
+              match: feasibility
+              item: es:word:factibilidad
+            - term: estructurar
+              match: to structure
+              item: es:word:estructurar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fragilidad
+              match: fragility
+              item: es:word:fragilidad
+            - term: agilidad
+              match: agility
+              item: es:word:agilidad
+            - term: celeridad
+              match: speed
+              item: es:word:celeridad
+            - term: capacitar
+              match: to train
+              item: es:word:capacitar
+            - term: capacitación
+              match: training
+              item: es:word:capacitación
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: versátil
+              match: versatile
+              item: es:word:versátil
+            - term: rotar
+              match: to rotate
+              item: es:word:rotar
+            - term: transferir
+              match: to transfer
+              item: es:word:transferir
+            - term: tensar
+              match: to tense
+              item: es:word:tensar
+            - term: tenso
+              match: tense
+              item: es:word:tenso
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tendido
+              match: power lines
+              item: es:word:tendido
+            - term: calificación
+              match: grade
+              item: es:word:calificación
+            - term: deforestación
+              match: deforestation
+              item: es:word:deforestación
+            - term: residual
+              match: residual
+              item: es:word:residual
+            - term: desperdicio
+              match: waste
+              item: es:word:desperdicio

@@ -1,0 +1,901 @@
+# C2 unit 296. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:equality
+section: es-en:c2-5
+title: Equal and different
+status: published
+lessons:
+  - key: es-en:c2:equality:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:igualitario
+      - es:word:equidad
+      - es:word:equiparar
+      - es:word:inclusión
+      - es:word:homosexual
+      - es:word:machismo
+      - es:word:discriminar
+      - es:word:minorista
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: refrigeración
+              match: refrigeration
+              item: es:word:refrigeración
+            - term: radiador
+              match: radiator
+              item: es:word:radiador
+            - term: electrónica
+              match: electronics
+              item: es:word:electrónica
+            - term: transformador
+              match: transformer
+              item: es:word:transformador
+            - term: transmisor
+              match: transmitter
+              item: es:word:transmisor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: versátil
+              match: versatile
+              item: es:word:versátil
+            - term: rotar
+              match: to rotate
+              item: es:word:rotar
+            - term: transferir
+              match: to transfer
+              item: es:word:transferir
+            - term: tensar
+              match: to tense
+              item: es:word:tensar
+            - term: tenso
+              match: tense
+              item: es:word:tenso
+  - key: es-en:c2:equality:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:desfavorable
+      - es:word:desamparar
+      - es:word:sensibilizar
+      - es:word:concienciación
+      - es:word:familiarizar
+      - es:word:afiliar
+      - es:word:afiliación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: transmisión
+              match: broadcast
+              item: es:word:transmisión
+            - term: receptor
+              match: receiver
+              item: es:word:receptor
+            - term: repuesto
+              match: spare part
+              item: es:word:repuesto
+            - term: elasticidad
+              match: elasticity
+              item: es:word:elasticidad
+            - term: acústico
+              match: acoustic
+              item: es:word:acústico
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tendido
+              match: power lines
+              item: es:word:tendido
+            - term: calificación
+              match: grade
+              item: es:word:calificación
+            - term: refrigeración
+              match: refrigeration
+              item: es:word:refrigeración
+            - term: radiador
+              match: radiator
+              item: es:word:radiador
+            - term: electrónica
+              match: electronics
+              item: es:word:electrónica
+  - key: es-en:c2:equality:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:subsahariano
+      - es:word:expatriar
+      - es:word:arraigo
+      - es:word:nacionalista
+      - es:word:patriota
+      - es:word:patrio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: armónico
+              match: harmonic
+              item: es:word:armónico
+            - term: armónica
+              match: harmonica
+              item: es:word:armónica
+            - term: factible
+              match: feasible
+              item: es:word:factible
+            - term: factibilidad
+              match: feasibility
+              item: es:word:factibilidad
+            - term: estructurar
+              match: to structure
+              item: es:word:estructurar
+  - key: es-en:c2:equality:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:oriundo
+      - es:word:extremeño
+      - es:word:sirio
+      - es:word:libanés
+      - es:word:húngaro
+      - es:word:paridad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fragilidad
+              match: fragility
+              item: es:word:fragilidad
+            - term: agilidad
+              match: agility
+              item: es:word:agilidad
+            - term: celeridad
+              match: speed
+              item: es:word:celeridad
+            - term: capacitar
+              match: to train
+              item: es:word:capacitar
+            - term: capacitación
+              match: training
+              item: es:word:capacitación
+  - key: es-en:c2:equality:gerund-c2
+    type: grammar
+    title: 'Llegando que llegó, yéndote tú: gerunds of speech and of books'
+    status: published
+    items:
+      - es:grammar:gerund-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “While I was in Syria, war broke out. (use a
+            gerund)”?
+          options:
+            - text: Yo estando en Siria de, estalló la guerra.
+            - text: Estado yo en Siria, estalló la guerra.
+            - text: Estando yo en Siria, estalló la guerra.
+            - text: En estar yo en Siria, estallando la guerra.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “even knowing it was illegal”?
+          options:
+            - text: aunque sabiendo de que era ilegal
+            - text: aún sabido que era ilegal
+            - text: aun sabiendo que era ilegal
+            - text: incluso saber que era ilegal
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Little by little he was left alone.”?
+          options:
+            - text: Se iba a quedado solo.
+            - text: Se fue quedando solo.
+            - text: Fue quedándose que solo.
+            - text: Se quedó yendo solo.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “boiling water”?
+          options:
+            - text: agua herviendo
+            - text: agua que hirviendo
+            - text: agua hirvienda
+            - text: agua hirviendo
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Habiendo firmado todos, se levantó la sesión.” mean?
+          options:
+            - text: When everybody had signed, the meeting was closed.
+            - text: Everybody must sign before the meeting.
+            - text: Everybody stood up in order to sign.
+            - text: They signed while they were getting up.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Siendo tú el jefe, decide tú.” mean?
+          options:
+            - text: You are deciding to be the boss.
+            - text: Since you are the boss, you decide.
+            - text: If you decide it, you will be the boss.
+            - text: The boss has decided for you.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “En llegando mayo, florece el campo.” mean?
+          options:
+            - text: The countryside bloomed until May.
+            - text: May is coming to the country.
+            - text: When you reach the country, it is May.
+            - text: As soon as May comes, the countryside blooms.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: Se cayó, muriendo poco después.
+            - text: Se cayó y murió poco después.
+            - text: Cayéndose, murió después de poco.
+            - text: Se cayó muriendo después que poco.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “una ley ___ el arraigo” (regulating) Which one is right?
+          options:
+            - text: que regula
+            - text: regulando
+            - text: reguladora a
+            - text: regulado
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Aun ___ rico, vive como un pobre.” Which form fits?
+          options:
+            - text: es
+            - text: siendo
+            - text: ser de
+            - text: sido
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Having spent two years there, she speaks Hungarian. (use haber)
+          before: ''
+          after: ' pasado allí dos años, habla húngaro.'
+          accept:
+            - text: Habiendo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even running, we will not arrive. (use correr)
+          before: 'Aun '
+          after: ', no llegaremos.'
+          accept:
+            - text: corriendo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Seeing that he is a patriot, he will vote yes. (use ser)
+          before: ''
+          after: ' como es patriota, votará que sí.'
+          accept:
+            - text: Siendo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'With you here, I am not afraid. (to a friend; use estar: gerund)'
+          before: ''
+          after: ' tú aquí, no tengo miedo.'
+          accept:
+            - text: Estando
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The house was burning when we arrived. (use arder)
+          before: 'La casa estaba '
+          after: ' cuando llegamos.'
+          accept:
+            - text: ardiendo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The rights were gradually disappearing. (use desaparecer)
+          before: 'Los derechos fueron '
+          after: .
+          accept:
+            - text: desapareciendo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even though I am a foreigner, I feel at home. (a man; use aun, ser,
+            extranjero, sentirse en casa)
+          answer:
+            text: Aun siendo extranjero, me siento en casa.
+            tiles:
+              - surface: aun
+                base: aun
+                reading: aun
+                item: es:word:aun
+              - surface: siendo
+                base: ser
+                reading: siendo
+                item: es:word:ser
+              - surface: extranjero
+                base: extranjero
+                reading: extranjero
+                item: es:word:extranjero
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: siento
+                base: sentar
+                reading: siento
+                item: es:word:sentar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          distractors:
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+            - surface: aunque
+              base: aunque
+              reading: aunque
+              item: es:word:aunque
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'My father being ill, we did not travel. (use estar, viajar: preterite)'
+          answer:
+            text: Estando enfermo mi padre, no viajamos.
+            tiles:
+              - surface: estando
+                base: estar
+                reading: estando
+                item: es:word:estar
+              - surface: enfermo
+                base: enfermo
+                reading: enfermo
+                item: es:word:enfermo
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: viajamos
+                base: viajar
+                reading: viajamos
+                item: es:word:viajar
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: estado
+              base: estado
+              reading: estado
+              item: es:word:estado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Little by little they got used to it. (use irse: preterite,
+            acostumbrar)'
+          answer:
+            text: Se fueron acostumbrando.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fueron
+                base: ir
+                reading: fueron
+                item: es:word:ir
+              - surface: acostumbrando
+                base: acostumbrar
+                reading: acostumbrando
+                item: es:word:acostumbrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Living together, you will understand each other. (use vivir, juntos,
+            entenderse; ustedes)
+          answer:
+            text: Viviendo juntos, se entenderán.
+            tiles:
+              - surface: viviendo
+                base: vivir
+                reading: viviendo
+                item: es:word:vivir
+              - surface: juntos
+                base: junto
+                reading: juntos
+                item: es:word:junto
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: entenderán
+                base: entender
+                reading: entenderán
+                item: es:word:entender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Having said this, he left the room. (use haber, decir, esto, salir de la
+            sala)
+          answer:
+            text: Habiendo dicho esto, salió de la sala.
+            tiles:
+              - surface: habiendo
+                base: haber
+                reading: habiendo
+                item: es:word:haber
+              - surface: dicho
+                base: decir
+                reading: dicho
+                item: es:word:decir
+              - surface: esto
+                base: esto
+                reading: esto
+                item: es:word:esto
+              - surface: salió
+                base: salir
+                reading: salió
+                item: es:word:salir
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sala
+                base: sala
+                reading: sala
+                item: es:word:sala
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'I saw her crossing the street. (use ver: preterite, cruzar)'
+          answer:
+            text: La vi cruzando la calle.
+            tiles:
+              - surface: la
+                base: lo
+                reading: la
+                item: es:word:lo
+              - surface: vi
+                base: ver
+                reading: vi
+                item: es:word:ver
+              - surface: cruzando
+                base: cruzar
+                reading: cruzando
+                item: es:word:cruzar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: It is a box that contains books. (use una caja, contener)
+          answer:
+            text: Es una caja que contiene libros.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: caja
+                base: caja
+                reading: caja
+                item: es:word:caja
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: contiene
+                base: contener
+                reading: contiene
+                item: es:word:contener
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c2:equality:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:equality:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Believing that men are worth more than women is…”?
+          options:
+            - text: machismo
+            - text: equidad
+            - text: arraigo
+            - text: inclusión
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Aun siendo oriunda de Siria, se siente mexicana.” mean?
+          options:
+            - text: She feels Syrian even in Mexico.
+            - text: Though she comes from Syria, she feels Mexican.
+            - text: She was born in Mexico, but she is Syrian.
+            - text: She still wants to go back to Syria from Mexico.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A society where all have the same rights is…
+          options:
+            - text: igualitaria
+            - text: patria
+            - text: minorista
+            - text: desfavorable
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To treat some people worse than others is to… them.
+          options:
+            - text: equiparar
+            - text: discriminar
+            - text: familiarizar
+            - text: afiliar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: "The campaign raises people's awareness: it makes them sensitive. (use
+            sensibilizar)"
+          before: 'La campaña '
+          after: ' a la gente.'
+          accept:
+            - text: sensibiliza
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Having lived in Budapest, he speaks Hungarian. (use haber)
+          before: ''
+          after: ' vivido en Budapest, habla húngaro.'
+          accept:
+            - text: Habiendo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'They joined the union: they became members. (use afiliarse: preterite)'
+          before: 'Se '
+          after: ' al sindicato.'
+          accept:
+            - text: afiliaron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The inclusion of women is a priority. (use la inclusión, la prioridad:
+            una)'
+          answer:
+            text: La inclusión de las mujeres es una prioridad.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: inclusión
+                base: inclusión
+                reading: inclusión
+                item: es:word:inclusión
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: mujeres
+                base: mujer
+                reading: mujeres
+                item: es:word:mujer
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: prioridad
+                base: prioridad
+                reading: prioridad
+                item: es:word:prioridad
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'They left the refugees without help. (use desamparar a: preterite)'
+          answer:
+            text: Desampararon a los refugiados.
+            tiles:
+              - surface: desampararon
+                base: desamparar
+                reading: desampararon
+                item: es:word:desamparar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: refugiados
+                base: refugiado
+                reading: refugiados
+                item: es:word:refugiado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: persuadir
+              match: to persuade
+              item: es:word:persuadir
+            - term: persuasión
+              match: persuasion
+              item: es:word:persuasión
+            - term: convencimiento
+              match: conviction
+              item: es:word:convencimiento
+            - term: argumentación
+              match: argument
+              item: es:word:argumentación
+            - term: contrapunto
+              match: counterpoint
+              item: es:word:contrapunto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retórica
+              match: rhetoric
+              item: es:word:retórica
+            - term: metáfora
+              match: metaphor
+              item: es:word:metáfora
+            - term: sátira
+              match: satire
+              item: es:word:sátira
+            - term: aludir
+              match: to allude
+              item: es:word:aludir
+            - term: connotación
+              match: connotation
+              item: es:word:connotación
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recalcar
+              match: to stress
+              item: es:word:recalcar
+            - term: hincapié
+              match: emphasis
+              item: es:word:hincapié
+            - term: contradecir
+              match: to contradict
+              item: es:word:contradecir
+            - term: rotundo
+              match: categorical
+              item: es:word:rotundo
+            - term: explícito
+              match: explicit
+              item: es:word:explícito
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: coherencia
+              match: coherence
+              item: es:word:coherencia
+            - term: conjunción
+              match: conjunction
+              item: es:word:conjunción
+            - term: sustantivo
+              match: noun
+              item: es:word:sustantivo
+            - term: condicional
+              match: conditional
+              item: es:word:condicional
+            - term: textual
+              match: textual
+              item: es:word:textual
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tentativa
+              match: attempt
+              item: es:word:tentativa
+            - term: plausible
+              match: plausible
+              item: es:word:plausible
+            - term: erróneo
+              match: wrong
+              item: es:word:erróneo
+            - term: falsedad
+              match: falseness
+              item: es:word:falsedad
+            - term: veracidad
+              match: veracity
+              item: es:word:veracidad
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: imparcialidad
+              match: impartiality
+              item: es:word:imparcialidad
+            - term: adepto
+              match: supporter
+              item: es:word:adepto
+            - term: beato
+              match: blessed
+              item: es:word:beato
+            - term: bendecir
+              match: to bless
+              item: es:word:bendecir
+            - term: predicar
+              match: to preach
+              item: es:word:predicar

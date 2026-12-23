@@ -1,0 +1,696 @@
+# C2 unit 308. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:slang-c2
+section: es-en:c2-6
+title: Down at the corner
+status: published
+lessons:
+  - key: es-en:c2:slang-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:chisme
+      - es:word:tirado
+      - es:word:heavy
+      - es:word:hembra
+      - es:word:maña
+      - es:word:quimera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: toreo
+              match: bullfighting
+              item: es:word:toreo
+            - term: faena
+              match: task
+              item: es:word:faena
+            - term: telón
+              match: curtain
+              item: es:word:telón
+            - term: temple
+              match: mettle
+              item: es:word:temple
+            - term: lanza
+              match: spear
+              item: es:word:lanza
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cubierto
+              match: cutlery
+              item: es:word:cubierto
+            - term: flamante
+              match: brand-new
+              item: es:word:flamante
+            - term: graso
+              match: greasy
+              item: es:word:graso
+            - term: gruesa
+              match: gross
+              item: es:word:gruesa
+            - term: sake
+              match: sake
+              item: es:word:sake
+  - key: es-en:c2:slang-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:capricho
+      - es:word:casual
+      - es:word:garrote
+      - es:word:paliza
+      - es:word:palito
+      - es:word:pito
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gesta
+              match: heroic deed
+              item: es:word:gesta
+            - term: grito
+              match: shout
+              item: es:word:grito
+            - term: quite
+              match: dodge
+              item: es:word:quite
+            - term: pincha
+              match: DJ
+              item: es:word:pincha
+            - term: pique
+              match: rivalry
+              item: es:word:pique
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: riñón
+              match: kidney
+              item: es:word:riñón
+            - term: toreo
+              match: bullfighting
+              item: es:word:toreo
+            - term: faena
+              match: task
+              item: es:word:faena
+            - term: telón
+              match: curtain
+              item: es:word:telón
+            - term: temple
+              match: mettle
+              item: es:word:temple
+  - key: es-en:c2:slang-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:flechar
+      - es:word:galón
+      - es:word:ejem
+      - es:word:uh
+      - es:word:etcétera
+      - es:word:encendido
+      - es:word:colisión
+      - es:word:quemado
+      - es:word:despejar
+      - es:word:desplegar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: peste
+              match: plague
+              item: es:word:peste
+            - term: panda
+              match: panda
+              item: es:word:panda
+            - term: escama
+              match: scale
+              item: es:word:escama
+            - term: topo
+              match: mole
+              item: es:word:topo
+            - term: milanés
+              match: Milanese
+              item: es:word:milanés
+  - key: es-en:c2:slang-c2:slang-register
+    type: grammar
+    title: 'Molar, flipar, padre: youth words, and when not to use them'
+    status: published
+    items:
+      - es:grammar:slang-register
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means ““How cool!” in Mexico”?
+          options:
+            - text: ¡Qué guay!
+            - text: ¡Qué padre!
+            - text: ¡Qué copado!
+            - text: ¡Qué bacán!
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means ““How cool!” in Spain”?
+          options:
+            - text: ¡Qué chido!
+            - text: ¡Qué bacano!
+            - text: ¡Qué copado!
+            - text: ¡Qué guay!
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means ““Great!”, understood everywhere”?
+          options:
+            - text: ¡Chido!
+            - text: ¡Mola!
+            - text: ¡Copado!
+            - text: ¡Genial!
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: "Which sentence means “I haven't got a peso: a Mexican friend says…”?"
+          options:
+            - text: No tengo curro.
+            - text: No tengo laburo.
+            - text: No tengo pana.
+            - text: No tengo lana.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¡Che, qué copado! (Argentina)” mean?
+          options:
+            - text: Hey, how tired I am!
+            - text: Hey, what a cup!
+            - text: Hey, how cool!
+            - text: Hey, it's full!
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Está buscando chamba. (Mexico)” mean?
+          options:
+            - text: She is looking for work.
+            - text: She is looking for money.
+            - text: She is looking for a friend.
+            - text: She is looking for a party.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Estoy flipando, tío. (Spain)” mean?
+          options:
+            - text: I am flying, uncle.
+            - text: I am amazed, mate.
+            - text: I am bored, mate.
+            - text: I am hungry, uncle.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In a letter to a bank, you write…
+          options:
+            - text: lana
+            - text: dinero
+            - text: pasta
+            - text: plata, tío
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “curro, chamba, laburo” all mean…
+          options:
+            - text: money
+            - text: work
+            - text: friend
+            - text: party
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Who says “güey”?
+          options:
+            - text: bankers in Spain
+            - text: teachers to parents
+            - text: friends in Mexico
+            - text: people in Argentina
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like it! in Spain (use molar)
+          before: ¡
+          after: '!'
+          accept:
+            - text: Mola
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Cool! in Venezuela and Colombia
+          before: '¡Qué '
+          after: '!'
+          accept:
+            - text: chévere
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Hey, come here! in Buenos Aires
+          before: ¡
+          after: ', vení!'
+          accept:
+            - text: Che
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'He has a lot of money: in South America… (not “dinero”)'
+          before: 'Tiene mucha '
+          after: .
+          accept:
+            - text: plata
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How cool your house is! in Mexico (use padre)
+          before: '¡Qué '
+          after: ' está tu casa!'
+          accept:
+            - text: padre
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'He has no work: in Buenos Aires… (not “trabajo”)'
+          before: 'No tiene '
+          after: .
+          accept:
+            - text: laburo
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: neutral word (Spain)
+          word: la pasta
+          accept:
+            - text: el dinero
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: neutral word (Mexico)
+          word: la chamba
+          accept:
+            - text: el trabajo
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: neutral word (Mexico)
+          word: la lana
+          accept:
+            - text: el dinero
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am looking for work, sir. (neutral; use buscar)
+          answer:
+            text: Estoy buscando trabajo, señor.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: buscando
+                base: buscar
+                reading: buscando
+                item: es:word:buscar
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+              - surface: señor
+                base: señor
+                reading: señor
+                item: es:word:señor
+          distractors:
+            - surface: chamba
+              base: chamba
+              reading: chamba
+            - surface: laburo
+              base: laburo
+              reading: laburo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Your idea is great. (to a friend; neutral; use genial)
+          answer:
+            text: Tu idea es genial.
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: idea
+                base: idea
+                reading: idea
+                item: es:word:idea
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: genial
+                base: genial
+                reading: genial
+                item: es:word:genial
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'That party was cool. (Mexico; use ser: imperfect, muy padre)'
+          answer:
+            text: Esa fiesta era muy padre.
+            tiles:
+              - surface: esa
+                base: ese
+                reading: esa
+                item: es:word:ese
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I have no money, my friend. (neutral)
+          answer:
+            text: No tengo dinero, amigo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: es-en:c2:slang-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:slang-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A story about other people's lives that may not be
+            true is a…”?
+          options:
+            - text: garrote
+            - text: galón
+            - text: palito
+            - text: chisme
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “¡Qué padre tu coche! ¿De quién fue el capricho?” mean?
+          options:
+            - text: Your father's car is very expensive.
+            - text: Whose father bought the car?
+            - text: Your car is cool! Whose whim was it?
+            - text: Your car belonged to my father.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Two cars hit each other. It is a…
+          options:
+            - text: quimera
+            - text: colisión
+            - text: hembra
+            - text: maña
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The female of an animal is the…
+          options:
+            - text: maña
+            - text: hembra
+            - text: paliza
+            - text: quimera
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Cool! in Mexico (use padre)
+          before: '¡Qué '
+          after: '!'
+          accept:
+            - text: padre
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The other team gave us a beating. (use paliza)
+          before: 'El otro equipo nos dio una '
+          after: .
+          accept:
+            - text: paliza
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The sky cleared. (use despejarse: preterite)'
+          before: 'El cielo se '
+          after: .
+          accept:
+            - text: despejó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The light is on. (use la luz, encender: participle)'
+          answer:
+            text: La luz está encendida.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: encendida
+                base: encendido
+                reading: encendida
+                item: es:word:encendido
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: encendido
+              base: encender
+              reading: encendido
+              item: es:word:encender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'He bought it on a whim. (use comprar: preterite, lo, capricho)'
+          answer:
+            text: Lo compró por capricho.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: compró
+                base: comprar
+                reading: compró
+                item: es:word:comprar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: capricho
+                base: capricho
+                reading: capricho
+                item: es:word:capricho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jabonar
+              match: to soap
+              item: es:word:jabonar
+            - term: mortero
+              match: mortar
+              item: es:word:mortero
+            - term: tripa
+              match: gut
+              item: es:word:tripa
+            - term: panza
+              match: belly
+              item: es:word:panza
+            - term: ahogado
+              match: drowned
+              item: es:word:ahogado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sofocar
+              match: to suffocate
+              item: es:word:sofocar
+            - term: horroroso
+              match: horrible
+              item: es:word:horroroso
+            - term: adecuado
+              match: suitable
+              item: es:word:adecuado
+            - term: fundido
+              match: melted
+              item: es:word:fundido
+            - term: decepcionante
+              match: disappointing
+              item: es:word:decepcionante
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: confortable
+              match: comfortable
+              item: es:word:confortable
+            - term: atraso
+              match: delay
+              item: es:word:atraso
+            - term: abrumar
+              match: to overwhelm
+              item: es:word:abrumar
+            - term: descuidar
+              match: to neglect
+              item: es:word:descuidar
+            - term: despistado
+              match: absent-minded
+              item: es:word:despistado
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: distraído
+              match: distracted
+              item: es:word:distraído
+            - term: inofensivo
+              match: harmless
+              item: es:word:inofensivo
+            - term: recorte
+              match: cutback
+              item: es:word:recorte
+            - term: amargar
+              match: to make bitter
+              item: es:word:amargar
+            - term: incompetencia
+              match: incompetence
+              item: es:word:incompetencia
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: incompetente
+              match: incompetent
+              item: es:word:incompetente
+            - term: excremento
+              match: excrement
+              item: es:word:excremento
+            - term: pienso
+              match: animal feed
+              item: es:word:pienso
+            - term: panal
+              match: honeycomb
+              item: es:word:panal
+            - term: censurar
+              match: to censor
+              item: es:word:censurar

@@ -1,0 +1,796 @@
+# C2 unit 299. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:myths
+section: es-en:c2-5
+title: Gods and monsters
+status: published
+lessons:
+  - key: es-en:c2:myths:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:duende
+      - es:word:bruja
+      - es:word:sultán
+      - es:word:saga
+      - es:word:fábula
+      - es:word:apocalipsis
+      - es:word:holocausto
+      - es:word:heroico
+      - es:word:heroísmo
+      - es:word:hazaña
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: adepto
+              match: supporter
+              item: es:word:adepto
+            - term: beato
+              match: blessed
+              item: es:word:beato
+            - term: bendecir
+              match: to bless
+              item: es:word:bendecir
+            - term: predicar
+              match: to preach
+              item: es:word:predicar
+            - term: ortodoxia
+              match: orthodoxy
+              item: es:word:ortodoxia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dominación
+              match: domination
+              item: es:word:dominación
+            - term: trasfondo
+              match: background
+              item: es:word:trasfondo
+            - term: impronta
+              match: mark
+              item: es:word:impronta
+            - term: profundización
+              match: deepening
+              item: es:word:profundización
+            - term: temático
+              match: thematic
+              item: es:word:temático
+  - key: es-en:c2:myths:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:victoriano
+      - es:word:godo
+      - es:word:feudal
+      - es:word:germano
+      - es:word:reconquista
+      - es:word:alcázar
+      - es:word:pérsico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ortodoxo
+              match: orthodox
+              item: es:word:ortodoxo
+            - term: teológico
+              match: theological
+              item: es:word:teológico
+            - term: pío
+              match: pious
+              item: es:word:pío
+            - term: fetiche
+              match: fetish
+              item: es:word:fetiche
+            - term: prodigio
+              match: prodigy
+              item: es:word:prodigio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bagaje
+              match: background
+              item: es:word:bagaje
+            - term: neutro
+              match: neutral
+              item: es:word:neutro
+            - term: azotar
+              match: to whip
+              item: es:word:azotar
+            - term: vano
+              match: vain
+              item: es:word:vano
+            - term: adepto
+              match: supporter
+              item: es:word:adepto
+  - key: es-en:c2:myths:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:vasallo
+      - es:word:súbdito
+      - es:word:escribano
+      - es:word:cofre
+      - es:word:manuscrito
+      - es:word:zacateco
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mediocridad
+              match: mediocrity
+              item: es:word:mediocridad
+            - term: pasividad
+              match: passivity
+              item: es:word:pasividad
+            - term: autenticidad
+              match: authenticity
+              item: es:word:autenticidad
+            - term: autocrítica
+              match: self-criticism
+              item: es:word:autocrítica
+            - term: tolerar
+              match: to tolerate
+              item: es:word:tolerar
+  - key: es-en:c2:myths:archaisms
+    type: grammar
+    title: 'Érase una vez, vuestra merced: old forms you will read'
+    status: published
+    items:
+      - es:grammar:archaisms
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Once upon a time there was a king.”?
+          options:
+            - text: Era se vez un rey.
+            - text: Una vez érase del un rey.
+            - text: Se era uno rey una vez.
+            - text: Érase una vez un rey.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Don Quixote said to him… (old style)”?
+          options:
+            - text: Le dijo se don Quijote…
+            - text: Dijo le don Quijote…
+            - text: Díjole don Quijote…
+            - text: Díjolo a don Quijote le…
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Where does “usted” come from?”?
+          options:
+            - text: vosotros todos
+            - text: vos estáis
+            - text: vuestra merced
+            - text: su señoría
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you wish, my lord? (old style, vos)”?
+          options:
+            - text: ¿Qué desean, señor?
+            - text: ¿Qué deseáis, señor?
+            - text: ¿Qué desees, señor?
+            - text: ¿Qué deseado, señor?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Había flores por doquier.” mean?
+          options:
+            - text: There were flowers for anybody.
+            - text: There were flowers wherever you like.
+            - text: There were flowers everywhere.
+            - text: There were flowers for the duke.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Fuese y no hubo nada. (Cervantes)” mean?
+          options:
+            - text: If he had been there, nothing would happen.
+            - text: He was nothing, and he had nothing.
+            - text: He went away, and nothing happened.
+            - text: Let him go, and nothing will happen.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Entró so pretexto de saludar al sultán.” mean?
+          options:
+            - text: He came in without greeting the sultan.
+            - text: He came in under the pretext of greeting the sultan.
+            - text: He came in so that the sultan would greet him.
+            - text: He was so late that the sultan did not greet him.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “fermosa” is today…
+          options:
+            - text: formosa
+            - text: hermosa
+            - text: famosa
+            - text: forma
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “a la sazón” means…
+          options:
+            - text: in season
+            - text: with salt
+            - text: with reason
+            - text: at that time
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Why does “usted” take a third-person verb?
+          options:
+            - text: It is short.
+            - text: It comes from “él”.
+            - text: 'It was “vuestra merced”: a thing.'
+            - text: It is plural.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Once upon a time there was a witch…
+          before: ''
+          after: ' una vez una bruja…'
+          accept:
+            - text: Érase
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The knight sought his sword everywhere. (old; one word after “por”)
+          before: 'El caballero buscó su espada por '
+          after: .
+          accept:
+            - text: doquier
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Your grace is right, sir. (old)
+          before: ''
+          after: ' merced tiene razón, señor.'
+          accept:
+            - text: Vuestra
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: "In today's Spanish: “Contome la bruja un secreto.”"
+          before: 'La bruja me '
+          after: ' un secreto.'
+          accept:
+            - text: contó
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: "In today's Spanish: “Fuese el duende.”"
+          before: 'El duende se '
+          after: .
+          accept:
+            - text: fue
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: "In today's Spanish (to one lord): “¿Tenéis hambre?”"
+          before: ¿
+          after: ' usted hambre?'
+          accept:
+            - text: Tiene
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: old style, he said to him
+          word: le dijo
+          accept:
+            - text: díjole
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: today's style
+          word: diole
+          accept:
+            - text: le dio
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: today's style
+          word: llamábase
+          accept:
+            - text: se llamaba
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Once upon a time there was a poor scribe. (use el escribano)
+          answer:
+            text: Érase una vez un pobre escribano.
+            tiles:
+              - surface: Érase
+                base: Érase
+                reading: Érase
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: pobre
+                base: pobre
+                reading: pobre
+                item: es:word:pobre
+              - surface: escribano
+                base: escribano
+                reading: escribano
+                item: es:word:escribano
+          distractors:
+            - surface: era
+              base: ser
+              reading: era
+              item: es:word:ser
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'There was danger everywhere. (use haber: imperfect, peligro, doquier)'
+          answer:
+            text: Había peligro por doquier.
+            tiles:
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: peligro
+                base: peligro
+                reading: peligro
+                item: es:word:peligro
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: doquier
+                base: doquiera
+                reading: doquier
+          distractors:
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+            - surface: cualquier
+              base: cualquier
+              reading: cualquier
+              item: es:word:cualquier
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The vassals feared the sultan. (use el vasallo, temer a: imperfect)'
+          answer:
+            text: Los vasallos temían al sultán.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: vasallos
+                base: vasallo
+                reading: vasallos
+                item: es:word:vasallo
+              - surface: temían
+                base: temer
+                reading: temían
+                item: es:word:temer
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: sultán
+                base: sultán
+                reading: sultán
+                item: es:word:sultán
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'This story is over. (use el cuento, acabarse: present perfect)'
+          answer:
+            text: Este cuento se ha acabado.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: cuento
+                base: cuento
+                reading: cuento
+                item: es:word:cuento
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: acabado
+                base: acabar
+                reading: acabado
+                item: es:word:acabar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'In that time the castle belonged to the Goths. (use a la sazón,
+            pertenecer: imperfect, godo)'
+          answer:
+            text: A la sazón el castillo pertenecía a los godos.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sazón
+                base: sazón
+                reading: sazón
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: castillo
+                base: castillo
+                reading: castillo
+                item: es:word:castillo
+              - surface: pertenecía
+                base: pertenecer
+                reading: pertenecía
+                item: es:word:pertenecer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: godos
+                base: godo
+                reading: godos
+                item: es:word:godo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 8
+  - key: es-en:c2:myths:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:myths:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A woman who flies on a broom in stories is a…”?
+          options:
+            - text: bruja
+            - text: saga
+            - text: súbdita
+            - text: hazaña
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Érase una vez un duende que guardaba un cofre.” mean?
+          options:
+            - text: A goblin once broke a chest.
+            - text: Once upon a time there was a goblin who guarded a chest.
+            - text: There was a chest with a goblin in it.
+            - text: The goblin was once a chest.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A short story with animals and a moral is a…
+          options:
+            - text: saga
+            - text: reconquista
+            - text: manuscrito
+            - text: fábula
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The end of the world is the…
+          options:
+            - text: heroísmo
+            - text: alcázar
+            - text: apocalipsis
+            - text: feudo
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The people subject to a king are his… (use súbdito)
+          before: 'Los '
+          after: ' del rey pagaban impuestos.'
+          accept:
+            - text: súbditos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There were heroes everywhere. (one word after “por”)
+          before: 'Había héroes por '
+          after: .
+          accept:
+            - text: doquier
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They found an old manuscript in the fortress. (use manuscrito)
+          before: 'Hallaron un viejo '
+          after: ' en el alcázar.'
+          accept:
+            - text: manuscrito
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The hero told his feats. (use contar: preterite, hazaña)'
+          answer:
+            text: El héroe contó sus hazañas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: héroe
+                base: héroe
+                reading: héroe
+                item: es:word:héroe
+              - surface: contó
+                base: contar
+                reading: contó
+                item: es:word:contar
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: hazañas
+                base: hazaña
+                reading: hazañas
+                item: es:word:hazaña
+          distractors:
+            - surface: su
+              base: su
+              reading: su
+              item: es:word:su
+            - surface: cuenta
+              base: contar
+              reading: cuenta
+              item: es:word:contar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Feudal society had lords and vassals. (use feudal, señor, vasallo)
+          answer:
+            text: La sociedad feudal tenía señores y vasallos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sociedad
+                base: sociedad
+                reading: sociedad
+                item: es:word:sociedad
+              - surface: feudal
+                base: feudal
+                reading: feudal
+                item: es:word:feudal
+              - surface: tenía
+                base: tener
+                reading: tenía
+                item: es:word:tener
+              - surface: señores
+                base: señor
+                reading: señores
+                item: es:word:señor
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: vasallos
+                base: vasallo
+                reading: vasallos
+                item: es:word:vasallo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: decencia
+              match: decency
+              item: es:word:decencia
+            - term: gratitud
+              match: gratitude
+              item: es:word:gratitud
+            - term: grato
+              match: pleasant
+              item: es:word:grato
+            - term: gratuidad
+              match: being free of charge
+              item: es:word:gratuidad
+            - term: cordialidad
+              match: cordiality
+              item: es:word:cordialidad
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cívico
+              match: civic
+              item: es:word:cívico
+            - term: civilizar
+              match: to civilize
+              item: es:word:civilizar
+            - term: egoísmo
+              match: selfishness
+              item: es:word:egoísmo
+            - term: dote
+              match: dowry
+              item: es:word:dote
+            - term: obediencia
+              match: obedience
+              item: es:word:obediencia
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diligencia
+              match: diligence
+              item: es:word:diligencia
+            - term: empeño
+              match: determination
+              item: es:word:empeño
+            - term: imparcial
+              match: impartial
+              item: es:word:imparcial
+            - term: obrar
+              match: to act
+              item: es:word:obrar
+            - term: privado
+              match: private
+              item: es:word:privado
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: impecable
+              match: impeccable
+              item: es:word:impecable
+            - term: intolerable
+              match: intolerable
+              item: es:word:intolerable
+            - term: indigno
+              match: unworthy
+              item: es:word:indigno
+            - term: inhumano
+              match: inhuman
+              item: es:word:inhumano
+            - term: inculcar
+              match: to instill
+              item: es:word:inculcar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vulgaridad
+              match: vulgarity
+              item: es:word:vulgaridad
+            - term: corromper
+              match: to corrupt
+              item: es:word:corromper
+            - term: debilidad
+              match: weakness
+              item: es:word:debilidad
+            - term: debilitar
+              match: to weaken
+              item: es:word:debilitar
+            - term: retrasado
+              match: delayed
+              item: es:word:retrasado

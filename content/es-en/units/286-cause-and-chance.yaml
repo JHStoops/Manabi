@@ -1,0 +1,882 @@
+# C2 unit 286. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:cause-and-chance
+section: es-en:c2-4
+title: Cause and chance
+status: published
+lessons:
+  - key: es-en:c2:cause-and-chance:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:causal
+      - es:word:causante
+      - es:word:hipotético
+      - es:word:aparente
+      - es:word:aparentar
+      - es:word:inercia
+      - es:word:infalible
+      - es:word:coincidencia
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gerencia
+              match: management
+              item: es:word:gerencia
+            - term: directiva
+              match: board of directors
+              item: es:word:directiva
+            - term: corporativo
+              match: corporate
+              item: es:word:corporativo
+            - term: consultoría
+              match: consulting
+              item: es:word:consultoría
+            - term: conglomerado
+              match: conglomerate
+              item: es:word:conglomerado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cooperativo
+              match: cooperative
+              item: es:word:cooperativo
+            - term: colaborativo
+              match: collaborative
+              item: es:word:colaborativo
+            - term: aplazar
+              match: to postpone
+              item: es:word:aplazar
+            - term: priorizar
+              match: to prioritize
+              item: es:word:priorizar
+            - term: prioritario
+              match: priority
+              item: es:word:prioritario
+  - key: es-en:c2:cause-and-chance:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:incierto
+      - es:word:consistencia
+      - es:word:complejidad
+      - es:word:intencional
+      - es:word:reconocible
+      - es:word:sistémico
+      - es:word:metodología
+      - es:word:formulación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: asesoramiento
+              match: advice
+              item: es:word:asesoramiento
+            - term: logística
+              match: logistics
+              item: es:word:logística
+            - term: logístico
+              match: logistical
+              item: es:word:logístico
+            - term: planeamiento
+              match: planning
+              item: es:word:planeamiento
+            - term: posicionamiento
+              match: positioning
+              item: es:word:posicionamiento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: posponer
+              match: to postpone
+              item: es:word:posponer
+            - term: suministro
+              match: supply
+              item: es:word:suministro
+            - term: almacenar
+              match: to store
+              item: es:word:almacenar
+            - term: almacenamiento
+              match: storage
+              item: es:word:almacenamiento
+            - term: suscitar
+              match: to provoke
+              item: es:word:suscitar
+  - key: es-en:c2:cause-and-chance:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:indirecto
+      - es:word:inclusive
+      - es:word:influjo
+      - es:word:interferir
+      - es:word:instrumental
+      - es:word:prevalecer
+      - es:word:predecesor
+      - es:word:química
+      - es:word:colateral
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: optimizar
+              match: to optimize
+              item: es:word:optimizar
+            - term: optimización
+              match: optimisation
+              item: es:word:optimización
+            - term: competitividad
+              match: competitiveness
+              item: es:word:competitividad
+            - term: competer
+              match: to be up to
+              item: es:word:competer
+            - term: sondeo
+              match: poll
+              item: es:word:sondeo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abasto
+              match: supply
+              item: es:word:abasto
+            - term: fomento
+              match: promotion
+              item: es:word:fomento
+            - term: factoría
+              match: factory
+              item: es:word:factoría
+            - term: operario
+              match: operator
+              item: es:word:operario
+            - term: contratación
+              match: hiring
+              item: es:word:contratación
+  - key: es-en:c2:cause-and-chance:cause-c2
+    type: grammar
+    title: 'De tanto llover, por haber llegado tarde: shades of cause'
+    status: published
+    items:
+      - es:grammar:cause-c2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It rained so much that the wall fell. (use
+            tanto)”?
+          options:
+            - text: De tanto lluvia, se cayó el muro.
+            - text: De tanto llover, se cayó el muro.
+            - text: Por tan llover, se cayó el muro.
+            - text: De mucho lloviendo, se cayó el muro.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She was trembling with fear.”?
+          options:
+            - text: Temblaba con el miedo de.
+            - text: Temblaba de miedo.
+            - text: Temblaba por el miedo que.
+            - text: Temblaba en miedo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He was fined for parking badly.”?
+          options:
+            - text: Lo multaron por aparcar mal.
+            - text: Lo multaron para aparcar mal.
+            - text: Lo multaron por aparcando mal.
+            - text: Lo multaron de aparcar mal.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “by dint of repeating it”?
+          options:
+            - text: por la fuerza a repetirlo
+            - text: a la fuerza repetirlo de
+            - text: a fuerza de repetirlo
+            - text: con fuerza que repetirlo
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Lo hizo por pura curiosidad.” mean?
+          options:
+            - text: She did it to a curious person.
+            - text: She did it out of sheer curiosity.
+            - text: She made herself curious.
+            - text: She wanted pure curiosity.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Con el ruido que hay, no se puede pensar.” mean?
+          options:
+            - text: They think that there is noise.
+            - text: There is noise when nobody thinks.
+            - text: With all this noise, it is impossible to think.
+            - text: You cannot think of a noise.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No dormía de lo nerviosa que estaba.” mean?
+          options:
+            - text: She was nervous about sleeping.
+            - text: She was so nervous that she could not sleep.
+            - text: She slept, but she was nervous.
+            - text: She slept because of her nerves.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “murió ___ hambre” Which word fits?
+          options:
+            - text: por
+            - text: con
+            - text: a
+            - text: de
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “De tanta ___, me dolía la barriga.” (laughter) Which one fits?
+          options:
+            - text: reír
+            - text: riendo
+            - text: risa
+            - text: reído
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “murió por la patria” gives…
+          options:
+            - text: what he died for
+            - text: the illness
+            - text: the place
+            - text: the time
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They talked so much that they lost their voices. (use hablar)
+          before: 'De tanto '
+          after: ', se quedaron sin voz.'
+          accept:
+            - text: hablar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They punished her for having lied. (use mentir)
+          before: 'La castigaron por haber '
+          after: .
+          accept:
+            - text: mentido
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We were dying of heat. (use el calor)
+          before: 'Nos moríamos '
+          after: ' calor.'
+          accept:
+            - text: de
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He learned by dint of making mistakes. (use fuerza)
+          before: 'Aprendió a '
+          after: ' de cometer errores.'
+          accept:
+            - text: fuerza
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He does it out of habit. (use la costumbre)
+          before: 'Lo hace '
+          after: ' costumbre.'
+          accept:
+            - text: por
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'He fell asleep from sheer boredom: he was so bored. (use puro)'
+          before: 'Se durmió de '
+          after: ' aburrido.'
+          accept:
+            - text: puro
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'He jumped for joy. (use saltar: preterite, la alegría)'
+          answer:
+            text: Saltó de alegría.
+            tiles:
+              - surface: saltó
+                base: saltar
+                reading: saltó
+                item: es:word:saltar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: alegría
+                base: alegría
+                reading: alegría
+                item: es:word:alegría
+          distractors:
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: With how expensive it is, nobody buys it. (use con lo, caro, comprar,
+            lo)
+          answer:
+            text: Con lo caro que es, nadie lo compra.
+            tiles:
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: caro
+                base: caro
+                reading: caro
+                item: es:word:caro
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: compra
+                base: comprar
+                reading: compra
+                item: es:word:comprar
+          distractors:
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 1
+              - 7
+              - 0
+              - 6
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'They thanked him for having helped. (use dar las gracias: preterite,
+            le)'
+          answer:
+            text: Le dieron las gracias por haber ayudado.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: dieron
+                base: dar
+                reading: dieron
+                item: es:word:dar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: gracias
+                base: gracia
+                reading: gracias
+                item: es:word:gracia
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: haber
+                base: haber
+                reading: haber
+                item: es:word:haber
+              - surface: ayudado
+                base: ayudar
+                reading: ayudado
+                item: es:word:ayudar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: From so much waiting, he fell asleep. (use de tanto, esperar, dormirse)
+          answer:
+            text: De tanto esperar, se durmió.
+            tiles:
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: tanto
+                base: tanto
+                reading: tanto
+                item: es:word:tanto
+              - surface: esperar
+                base: esperar
+                reading: esperar
+                item: es:word:esperar
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: durmió
+                base: dormir
+                reading: durmió
+                item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She said it out of kindness. (use decir, lo, la amabilidad)
+          answer:
+            text: Lo dijo por amabilidad.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: dijo
+                base: decir
+                reading: dijo
+                item: es:word:decir
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: amabilidad
+                base: amabilidad
+                reading: amabilidad
+                item: es:word:amabilidad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The baby is crying with hunger.
+          answer:
+            text: El bebé llora de hambre.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: llora
+                base: llorar
+                reading: llora
+                item: es:word:llorar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: hambre
+                base: hambre
+                reading: hambre
+                item: es:word:hambre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: By dint of insisting, we achieved it. (use insistir, lograr, lo)
+          answer:
+            text: A fuerza de insistir, lo logramos.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: fuerza
+                base: fuerza
+                reading: fuerza
+                item: es:word:fuerza
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: insistir
+                base: insistir
+                reading: insistir
+                item: es:word:insistir
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: logramos
+                base: lograr
+                reading: logramos
+                item: es:word:lograr
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c2:cause-and-chance:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:cause-and-chance:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Two things happen together by chance. It is a…”?
+          options:
+            - text: coincidencia
+            - text: consistencia
+            - text: formulación
+            - text: inercia
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “De tanto aparentar calma, se lo creyó él mismo.” mean?
+          options:
+            - text: He appeared calm because he believed himself.
+            - text: He was so calm that nobody believed him.
+            - text: He pretended to be calm so much that he believed it himself.
+            - text: He believed that everybody else was calm.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A method that never fails is…
+          options:
+            - text: hipotético
+            - text: infalible
+            - text: colateral
+            - text: incierto
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The person who had the job before you is your…
+          options:
+            - text: causante
+            - text: influjo
+            - text: predecesor
+            - text: química
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The result is uncertain. (use incierto)
+          before: 'El resultado es '
+          after: .
+          accept:
+            - text: incierto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They sanctioned him for having interfered. (use interferir)
+          before: 'Lo sancionaron por haber '
+          after: .
+          accept:
+            - text: interferido
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Reason prevailed. (use prevalecer: preterite)'
+          before: 'La razón '
+          after: .
+          accept:
+            - text: prevaleció
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The complexity of the problem frightens them. (use complejidad, asustar,
+            los)
+          answer:
+            text: La complejidad del problema los asusta.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: complejidad
+                base: complejidad
+                reading: complejidad
+                item: es:word:complejidad
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: problema
+                base: problema
+                reading: problema
+                item: es:word:problema
+              - surface: los
+                base: lo
+                reading: los
+                item: es:word:lo
+              - surface: asusta
+                base: asustar
+                reading: asusta
+                item: es:word:asustar
+          distractors:
+            - surface: asustan
+              base: asustar
+              reading: asustan
+              item: es:word:asustar
+            - surface: les
+              base: le
+              reading: les
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is an indirect effect. (use un efecto)
+          answer:
+            text: Es un efecto indirecto.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: efecto
+                base: efecto
+                reading: efecto
+                item: es:word:efecto
+              - surface: indirecto
+                base: indirecto
+                reading: indirecto
+                item: es:word:indirecto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: genoma
+              match: genome
+              item: es:word:genoma
+            - term: genética
+              match: genetics
+              item: es:word:genética
+            - term: biotecnología
+              match: biotechnology
+              item: es:word:biotecnología
+            - term: microorganismo
+              match: microorganism
+              item: es:word:microorganismo
+            - term: clasificación
+              match: classification
+              item: es:word:clasificación
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vertiente
+              match: slope
+              item: es:word:vertiente
+            - term: variación
+              match: variation
+              item: es:word:variación
+            - term: regeneración
+              match: regeneration
+              item: es:word:regeneración
+            - term: regenerar
+              match: to regenerate
+              item: es:word:regenerar
+            - term: plaga
+              match: plague
+              item: es:word:plaga
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: erradicar
+              match: to eradicate
+              item: es:word:erradicar
+            - term: asimilar
+              match: to assimilate
+              item: es:word:asimilar
+            - term: metamorfosis
+              match: metamorphosis
+              item: es:word:metamorfosis
+            - term: simular
+              match: to simulate
+              item: es:word:simular
+            - term: similitud
+              match: similarity
+              item: es:word:similitud
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: equivalencia
+              match: equivalence
+              item: es:word:equivalencia
+            - term: homogéneo
+              match: homogeneous
+              item: es:word:homogéneo
+            - term: dispar
+              match: uneven
+              item: es:word:dispar
+            - term: disparidad
+              match: disparity
+              item: es:word:disparidad
+            - term: inherente
+              match: inherent
+              item: es:word:inherente
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: índole
+              match: nature
+              item: es:word:índole
+            - term: propenso
+              match: prone
+              item: es:word:propenso
+            - term: susceptible
+              match: sensitive
+              item: es:word:susceptible
+            - term: sucesivo
+              match: successive
+              item: es:word:sucesivo
+            - term: secuencia
+              match: sequence
+              item: es:word:secuencia
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inverso
+              match: inverse
+              item: es:word:inverso
+            - term: progresión
+              match: progression
+              item: es:word:progresión
+            - term: nitrógeno
+              match: nitrogen
+              item: es:word:nitrógeno
+            - term: nitrato
+              match: nitrate
+              item: es:word:nitrato
+            - term: carbonato
+              match: carbonate
+              item: es:word:carbonato

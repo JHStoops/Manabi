@@ -1,0 +1,916 @@
+# C2 unit 280. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:markets
+section: es-en:c2-3
+title: Boom and bust
+status: published
+lessons:
+  - key: es-en:c2:markets:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:accionista
+      - es:word:cotización
+      - es:word:cotizar
+      - es:word:bancarrota
+      - es:word:monetario
+      - es:word:monopolio
+      - es:word:recesión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: legislar
+              match: to legislate
+              item: es:word:legislar
+            - term: legislación
+              match: legislation
+              item: es:word:legislación
+            - term: legalización
+              match: legalization
+              item: es:word:legalización
+            - term: legitimar
+              match: to legitimize
+              item: es:word:legitimar
+            - term: parlamentario
+              match: parliamentary
+              item: es:word:parlamentario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tenencia
+              match: possession
+              item: es:word:tenencia
+            - term: legislar
+              match: to legislate
+              item: es:word:legislar
+            - term: legislación
+              match: legislation
+              item: es:word:legislación
+            - term: legalización
+              match: legalization
+              item: es:word:legalización
+            - term: legitimar
+              match: to legitimize
+              item: es:word:legitimar
+  - key: es-en:c2:markets:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:devaluación
+      - es:word:fluctuación
+      - es:word:superávit
+      - es:word:tesorería
+      - es:word:tesorero
+      - es:word:presupuestario
+      - es:word:trimestre
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: denegar
+              match: to refuse
+              item: es:word:denegar
+            - term: demandante
+              match: plaintiff
+              item: es:word:demandante
+            - term: ordenación
+              match: arrangement
+              item: es:word:ordenación
+            - term: multar
+              match: to fine
+              item: es:word:multar
+            - term: sancionar
+              match: to punish
+              item: es:word:sancionar
+  - key: es-en:c2:markets:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:rentable
+      - es:word:rentabilidad
+      - es:word:subsidio
+      - es:word:subvencionar
+      - es:word:privatizar
+      - es:word:recaudación
+      - es:word:facturación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retención
+              match: retention
+              item: es:word:retención
+            - term: cancelación
+              match: cancellation
+              item: es:word:cancelación
+            - term: asegurador
+              match: insurer
+              item: es:word:asegurador
+            - term: solvencia
+              match: solvency
+              item: es:word:solvencia
+            - term: divisa
+              match: foreign currency
+              item: es:word:divisa
+  - key: es-en:c2:markets:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:excedente
+      - es:word:neto
+      - es:word:porcentual
+      - es:word:nómina
+      - es:word:anticipo
+      - es:word:ofertar
+      - es:word:sectorial
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: patrimonial
+              match: heritage
+              item: es:word:patrimonial
+            - term: portador
+              match: carrier
+              item: es:word:portador
+            - term: limitado
+              match: limited
+              item: es:word:limitado
+            - term: lineamiento
+              match: guideline
+              item: es:word:lineamiento
+            - term: infiltrar
+              match: to infiltrate
+              item: es:word:infiltrar
+  - key: es-en:c2:markets:phrase-nouns
+    type: grammar
+    title: 'El qué dirán, el visto bueno, un no sé qué: phrases as nouns'
+    status: published
+    items:
+      - es:grammar:phrase-nouns
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The bank gave its approval.”?
+          options:
+            - text: El banco dio la vista buena.
+            - text: El banco dio el bien visto.
+            - text: El banco dio el visto bueno.
+            - text: El banco dio lo visto bueno de.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He doesn't care what people will say.”?
+          options:
+            - text: No le importa el que digan qué.
+            - text: No le importa la qué dirán.
+            - text: No le importan el qué dicen.
+            - text: No le importa el qué dirán.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She has a certain something.”?
+          options:
+            - text: Tiene un no sabe qué.
+            - text: Tiene un no sé qué.
+            - text: Tiene algo de no saber que.
+            - text: Tiene una no sé qué.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “after months of hard bargaining”?
+          options:
+            - text: tras meses de tirar y aflojo
+            - text: tras meses de tiran y aflojan
+            - text: tras meses de tirado y flojo
+            - text: tras meses de tira y afloja
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Aquel accionista es un don nadie.” mean?
+          options:
+            - text: That shareholder has no name.
+            - text: That shareholder is a nobody.
+            - text: No shareholder is called Don.
+            - text: Nobody knows that shareholder's gift.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Falta decidir el cómo y el cuándo.” mean?
+          options:
+            - text: Nobody decided when he would eat.
+            - text: It remains to decide how and when.
+            - text: They have decided how it was done.
+            - text: They forgot when they decided it.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Es el hazmerreír de la empresa.” mean?
+          options:
+            - text: He makes the company money.
+            - text: He is the laughing stock of the company.
+            - text: He is the clown that the company hired.
+            - text: He tells the best jokes in the company.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “un sabelotodo” is someone who…
+          options:
+            - text: knows nobody
+            - text: thinks he knows everything
+            - text: has no money
+            - text: carries gossip
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “un pagaré” is…
+          options:
+            - text: a payment made yesterday
+            - text: a written promise to pay
+            - text: a rich man
+            - text: a tax
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ ir y venir de camiones” Which word fits?
+          options:
+            - text: una
+            - text: lo
+            - text: un
+            - text: (nothing)
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'We need the approval of the management: the go-ahead. (use visto)'
+          before: 'Necesitamos el '
+          after: ' bueno de la dirección.'
+          accept:
+            - text: visto
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She is not afraid of what people will say. (use decir)
+          before: 'No teme el qué '
+          after: .
+          accept:
+            - text: dirán
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: His voice has a certain something. (use saber)
+          before: 'Su voz tiene un no '
+          after: ' qué.'
+          accept:
+            - text: sé
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Nobody explained the reason for the devaluation. (one word)
+          before: 'Nadie explicó el '
+          after: ' de la devaluación.'
+          accept:
+            - text: porqué
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It was a constant tug-of-war. (use aflojar)
+          before: 'Fue un constante tira y '
+          after: .
+          accept:
+            - text: afloja
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There was a coming and going of customers. (use ir)
+          before: 'Había un '
+          after: ' y venir de clientes.'
+          accept:
+            - text: ir
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They live in fear of what people will say. (use con miedo a)
+          answer:
+            text: Viven con miedo al qué dirán.
+            tiles:
+              - surface: viven
+                base: vivir
+                reading: viven
+                item: es:word:vivir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: miedo
+                base: miedo
+                reading: miedo
+                item: es:word:miedo
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: dirán
+                base: decir
+                reading: dirán
+                item: es:word:decir
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: dicen
+              base: decir
+              reading: dicen
+              item: es:word:decir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The treasurer gave the go-ahead to the project. (a man; use el tesorero,
+            el proyecto)
+          answer:
+            text: El tesorero dio el visto bueno al proyecto.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tesorero
+                base: tesorero
+                reading: tesorero
+                item: es:word:tesorero
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: visto
+                base: ver
+                reading: visto
+                item: es:word:ver
+              - surface: bueno
+                base: bueno
+                reading: bueno
+                item: es:word:bueno
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: proyecto
+                base: proyecto
+                reading: proyecto
+                item: es:word:proyecto
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: vio
+              base: ver
+              reading: vio
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 6
+              - 7
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'He was a nobody, and now he is a magnate. (use ser: imperfect,
+            magnate)'
+          answer:
+            text: Era un don nadie, y ahora es un magnate.
+            tiles:
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: don
+                base: don
+                reading: don
+                item: es:word:don
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: magnate
+                base: magnate
+                reading: magnate
+                item: es:word:magnate
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 7
+              - 8
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What matters is the how, not the when. (use lo que importa)
+          answer:
+            text: Lo que importa es el cómo, no el cuándo.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: importa
+                base: importar
+                reading: importa
+                item: es:word:importar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My cousin is a know-all. (a man)
+          answer:
+            text: Mi primo es un sabelotodo.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: primo
+                base: primo
+                reading: primo
+                item: es:word:primo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: sabelotodo
+                base: sabelotodo
+                reading: sabelotodo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: That house has a certain something that I like. (use aquella, gustar)
+          answer:
+            text: Aquella casa tiene un no sé qué que me gusta.
+            tiles:
+              - surface: aquella
+                base: aquel
+                reading: aquella
+                item: es:word:aquel
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'He signed an IOU for me. (use firmar: preterite, me)'
+          answer:
+            text: Me firmó un pagaré.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: firmó
+                base: firmar
+                reading: firmó
+                item: es:word:firmar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: pagaré
+                base: pagaré
+                reading: pagaré
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c2:markets:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:markets:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The company cannot pay its debts and closes. That
+            is…”?
+          options:
+            - text: superávit
+            - text: nómina
+            - text: subsidio
+            - text: bancarrota
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Los accionistas dieron el visto bueno al presupuesto.” mean?
+          options:
+            - text: The shareholders approved the budget.
+            - text: The shareholders saw that the budget was good for them.
+            - text: The shareholders were good at making budgets.
+            - text: The shareholders wrote a good budget.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A business that makes money is…
+          options:
+            - text: presupuestaria
+            - text: rentable
+            - text: porcentual
+            - text: sectorial
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Three months are a…
+          options:
+            - text: sexenio
+            - text: monopolio
+            - text: anticipo
+            - text: trimestre
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: After months of hard bargaining, they paid the payroll. (use aflojar)
+          before: 'Tras meses de tira y '
+          after: ', pagaron la nómina.'
+          accept:
+            - text: afloja
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The state gives subsidies to farmers. (use subvencionar a)
+          before: 'El estado '
+          after: ' a los agricultores.'
+          accept:
+            - text: subvenciona
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The recession lasted two years. (use recesión)
+          before: 'La '
+          after: ' duró dos años.'
+          accept:
+            - text: recesión
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The shares are listed on the stock exchange. (use la acción, cotizar, la
+            bolsa)
+          answer:
+            text: Las acciones cotizan en la bolsa.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: acciones
+                base: acción
+                reading: acciones
+                item: es:word:acción
+              - surface: cotizan
+                base: cotizar
+                reading: cotizan
+                item: es:word:cotizar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: bolsa
+                base: bolsa
+                reading: bolsa
+                item: es:word:bolsa
+          distractors:
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+            - surface: cotiza
+              base: cotizar
+              reading: cotiza
+              item: es:word:cotizar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'He asked for an advance on his salary. (use pedir: preterite, anticipo,
+            de)'
+          answer:
+            text: Pidió un anticipo de su sueldo.
+            tiles:
+              - surface: pidió
+                base: pedir
+                reading: pidió
+                item: es:word:pedir
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: anticipo
+                base: anticipo
+                reading: anticipo
+                item: es:word:anticipo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: sueldo
+                base: sueldo
+                reading: sueldo
+                item: es:word:sueldo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: terrorismo
+              match: terrorism
+              item: es:word:terrorismo
+            - term: sangriento
+              match: bloody
+              item: es:word:sangriento
+            - term: delatar
+              match: to give away
+              item: es:word:delatar
+            - term: dañino
+              match: harmful
+              item: es:word:dañino
+            - term: veneno
+              match: poison
+              item: es:word:veneno
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: macabro
+              match: macabre
+              item: es:word:macabro
+            - term: espeluznante
+              match: hair-raising
+              item: es:word:espeluznante
+            - term: cautivar
+              match: to captivate
+              item: es:word:cautivar
+            - term: magnate
+              match: magnate
+              item: es:word:magnate
+            - term: matriz
+              match: womb
+              item: es:word:matriz
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gueto
+              match: ghetto
+              item: es:word:gueto
+            - term: antisocial
+              match: antisocial
+              item: es:word:antisocial
+            - term: marginalidad
+              match: marginality
+              item: es:word:marginalidad
+            - term: policial
+              match: police
+              item: es:word:policial
+            - term: inspeccionar
+              match: to inspect
+              item: es:word:inspeccionar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: incursión
+              match: raid
+              item: es:word:incursión
+            - term: implicación
+              match: implication
+              item: es:word:implicación
+            - term: impedido
+              match: disabled
+              item: es:word:impedido
+            - term: repentino
+              match: sudden
+              item: es:word:repentino
+            - term: acallar
+              match: to silence
+              item: es:word:acallar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: esparcir
+              match: to scatter
+              item: es:word:esparcir
+            - term: mendigo
+              match: beggar
+              item: es:word:mendigo
+            - term: accidentar
+              match: to have an accident
+              item: es:word:accidentar
+            - term: sublevación
+              match: uprising
+              item: es:word:sublevación
+            - term: disturbio
+              match: disturbance
+              item: es:word:disturbio

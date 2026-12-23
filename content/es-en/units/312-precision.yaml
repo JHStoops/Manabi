@@ -1,0 +1,798 @@
+# C2 unit 312. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:precision
+section: es-en:c2-7
+title: The exact word
+status: published
+lessons:
+  - key: es-en:c2:precision:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:adrede
+      - es:word:arbitrario
+      - es:word:aplicable
+      - es:word:concerniente
+      - es:word:respectivo
+      - es:word:sobrante
+      - es:word:pensante
+      - es:word:imperante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jabonar
+              match: to soap
+              item: es:word:jabonar
+            - term: mortero
+              match: mortar
+              item: es:word:mortero
+            - term: tripa
+              match: gut
+              item: es:word:tripa
+            - term: panza
+              match: belly
+              item: es:word:panza
+            - term: ahogado
+              match: drowned
+              item: es:word:ahogado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: distraído
+              match: distracted
+              item: es:word:distraído
+            - term: inofensivo
+              match: harmless
+              item: es:word:inofensivo
+            - term: recorte
+              match: cutback
+              item: es:word:recorte
+            - term: amargar
+              match: to make bitter
+              item: es:word:amargar
+            - term: incompetencia
+              match: incompetence
+              item: es:word:incompetencia
+  - key: es-en:c2:precision:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:prominente
+      - es:word:predominio
+      - es:word:eminente
+      - es:word:inusual
+      - es:word:ingente
+      - es:word:inmediación
+      - es:word:tradicionalmente
+      - es:word:lentamente
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sofocar
+              match: to suffocate
+              item: es:word:sofocar
+            - term: horroroso
+              match: horrible
+              item: es:word:horroroso
+            - term: adecuado
+              match: suitable
+              item: es:word:adecuado
+            - term: fundido
+              match: melted
+              item: es:word:fundido
+            - term: decepcionante
+              match: disappointing
+              item: es:word:decepcionante
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: incompetente
+              match: incompetent
+              item: es:word:incompetente
+            - term: excremento
+              match: excrement
+              item: es:word:excremento
+            - term: pienso
+              match: animal feed
+              item: es:word:pienso
+            - term: panal
+              match: honeycomb
+              item: es:word:panal
+            - term: jabonar
+              match: to soap
+              item: es:word:jabonar
+  - key: es-en:c2:precision:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:catalogar
+      - es:word:denominador
+      - es:word:designación
+      - es:word:diferenciación
+      - es:word:distanciar
+      - es:word:distar
+      - es:word:especialización
+      - es:word:estimación
+      - es:word:englobar
+      - es:word:insertar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: confortable
+              match: comfortable
+              item: es:word:confortable
+            - term: atraso
+              match: delay
+              item: es:word:atraso
+            - term: abrumar
+              match: to overwhelm
+              item: es:word:abrumar
+            - term: descuidar
+              match: to neglect
+              item: es:word:descuidar
+            - term: despistado
+              match: absent-minded
+              item: es:word:despistado
+  - key: es-en:c2:precision:near-synonyms
+    type: grammar
+    title: 'Oír, escuchar; pedir, preguntar: choosing between close verbs'
+    status: published
+    items:
+      - es:grammar:near-synonyms
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I can hear you, but I'm not listening. (to a
+            friend)”?
+          options:
+            - text: Te escucho, pero no te oigo a.
+            - text: Te oigo, pero no te escucho.
+            - text: Te oigo, pero no te oigo.
+            - text: Te pregunto, pero no te oigo.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I missed the train.”?
+          options:
+            - text: Extrañé el tren.
+            - text: Perdí el tren.
+            - text: Falté el tren.
+            - text: Fallé el tren.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Save the file! (to a friend)”?
+          options:
+            - text: ¡Salva el dinero!
+            - text: ¡Ahorra el archivo!
+            - text: ¡Rescata el archivo!
+            - text: ¡Guarda el archivo!
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She asked me for help.”?
+          options:
+            - text: Me pidió ayuda.
+            - text: Me preguntó ayuda.
+            - text: Me preguntó por ayudar.
+            - text: Me pidió para ayuda.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Miré, pero no vi nada.” mean?
+          options:
+            - text: I saw it, but I did not look.
+            - text: I looked, but I saw nothing.
+            - text: I watched, and there was nobody.
+            - text: I looked at nothing and saw it.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Le pedí que me preguntara la lección.” mean?
+          options:
+            - text: I asked her to test me on the lesson.
+            - text: I asked her what the lesson was.
+            - text: She asked me for a lesson.
+            - text: I asked if she knew the lesson.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hoy no puedo nadar, pero sé.” mean?
+          options:
+            - text: I cannot swim, and I know it.
+            - text: I know how to swim, but today I am not able to.
+            - text: I can swim today, but I do not know how.
+            - text: I do not know whether I can swim today.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ una vida” (save) Which verb fits?
+          options:
+            - text: ahorrar
+            - text: guardar
+            - text: salvar
+            - text: conservar en
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ un libro a la biblioteca” (return) Which verb fits?
+          options:
+            - text: volver
+            - text: devolver
+            - text: regresar de
+            - text: dar la vuelta
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which pair always means the same?
+          options:
+            - text: empezar / comenzar
+            - text: pedir / preguntar
+            - text: oír / escuchar
+            - text: saber / poder
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We save money every month.
+          before: ''
+          after: ' dinero cada mes.'
+          accept:
+            - text: Ahorramos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I tried on the dress. (use probarse: preterite)'
+          before: 'Me '
+          after: ' el vestido.'
+          accept:
+            - text: probé
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I realized the error. (use cuenta)
+          before: 'Me di '
+          after: ' del error.'
+          accept:
+            - text: cuenta
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They asked me the time.
+          before: 'Me '
+          after: ' la hora.'
+          accept:
+            - text: preguntaron
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It takes an hour to arrive. (use tardar)
+          before: ''
+          after: ' una hora en llegar.'
+          accept:
+            - text: Tarda
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I miss my grandmother. (Latin America)
+          before: ''
+          after: ' a mi abuela.'
+          accept:
+            - text: Extraño
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'She left the keys on the table and left. (use dejar, irse: preterite)'
+          answer:
+            text: Dejó las llaves en la mesa y se fue.
+            tiles:
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: llaves
+                base: llave
+                reading: llaves
+                item: es:word:llave
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: fue
+                base: ir
+                reading: fue
+                item: es:word:ir
+          distractors:
+            - surface: salió
+              base: salir
+              reading: salió
+              item: es:word:salir
+            - surface: puso
+              base: poner
+              reading: puso
+              item: es:word:poner
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He suffers from a rare illness. (use padecer, raro)
+          answer:
+            text: Padece una enfermedad rara.
+            tiles:
+              - surface: padece
+                base: padecer
+                reading: padece
+                item: es:word:padecer
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: enfermedad
+                base: enfermedad
+                reading: enfermedad
+                item: es:word:enfermedad
+              - surface: rara
+                base: raro
+                reading: rara
+                item: es:word:raro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Bring me the book, please. (to a friend)
+          answer:
+            text: Tráeme el libro, por favor.
+            tiles:
+              - surface: tráeme
+                base: traer
+                reading: tráeme
+                item: es:word:traer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Taste the soup. (to a friend; use probar)
+          answer:
+            text: Prueba la sopa.
+            tiles:
+              - surface: prueba
+                base: probar
+                reading: prueba
+                item: es:word:probar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: sopa
+                base: sopa
+                reading: sopa
+                item: es:word:sopa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I will take you to the airport. (to a friend; use llevar)
+          answer:
+            text: Te llevaré al aeropuerto.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: llevaré
+                base: llevar
+                reading: llevaré
+                item: es:word:llevar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: aeropuerto
+                base: aeropuerto
+                reading: aeropuerto
+                item: es:word:aeropuerto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Take off your coat. (to a friend; use quitarse)
+          answer:
+            text: Quítate el abrigo.
+            tiles:
+              - surface: quítate
+                base: quitar
+                reading: quítate
+                item: es:word:quitar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: abrigo
+                base: abrigo
+                reading: abrigo
+                item: es:word:abrigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-6
+        type: reorder
+        payload:
+          prompt: 'He stopped smoking. (use dejar: preterite, fumar)'
+          answer:
+            text: Dejó de fumar.
+            tiles:
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: fumar
+                base: fumar
+                reading: fumar
+                item: es:word:fumar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: es-en:c2:precision:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:precision:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “He did it on purpose: he did it…”?'
+          options:
+            - text: adrede
+            - text: lentamente
+            - text: tradicionalmente
+            - text: sobremanera
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Escuchó la estimación, pero no preguntó nada.” mean?
+          options:
+            - text: He heard the estimate and asked for nothing more.
+            - text: He estimated what he had heard.
+            - text: He did not hear the estimate because nobody asked.
+            - text: He listened to the estimate, but he asked nothing.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Something decided with no good reason is…
+          options:
+            - text: eminente
+            - text: respectivo
+            - text: arbitrario
+            - text: prominente
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something very big, enormous, is…
+          options:
+            - text: sobrante
+            - text: ingente
+            - text: aplicable
+            - text: pensante
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They asked for help.
+          before: ''
+          after: ' ayuda.'
+          accept:
+            - text: Pidieron
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Each one went back to their respective country. (use respectivo)
+          before: 'Cada uno volvió a su '
+          after: ' país.'
+          accept:
+            - text: respectivo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They have a common denominator. (use denominador)
+          before: 'Tienen un '
+          after: ' común.'
+          accept:
+            - text: denominador
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This rule is not applicable to children. (use esta norma)
+          answer:
+            text: Esta norma no es aplicable a los niños.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: norma
+                base: norma
+                reading: norma
+                item: es:word:norma
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: aplicable
+                base: aplicable
+                reading: aplicable
+                item: es:word:aplicable
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Insert the card slowly. (polite; use insertar, la tarjeta, lentamente)
+          answer:
+            text: Inserte la tarjeta lentamente.
+            tiles:
+              - surface: inserte
+                base: insertar
+                reading: inserte
+                item: es:word:insertar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tarjeta
+                base: tarjeta
+                reading: tarjeta
+                item: es:word:tarjeta
+              - surface: lentamente
+                base: lentamente
+                reading: lentamente
+                item: es:word:lentamente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: adverso
+              match: adverse
+              item: es:word:adverso
+            - term: calamidad
+              match: calamity
+              item: es:word:calamidad
+            - term: colapsar
+              match: to collapse
+              item: es:word:colapsar
+            - term: fiasco
+              match: fiasco
+              item: es:word:fiasco
+            - term: desmantelamiento
+              match: dismantlement
+              item: es:word:desmantelamiento
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desuso
+              match: disuse
+              item: es:word:desuso
+            - term: obsoleto
+              match: obsolete
+              item: es:word:obsoleto
+            - term: inutilidad
+              match: uselessness
+              item: es:word:inutilidad
+            - term: inexistencia
+              match: inexistence
+              item: es:word:inexistencia
+            - term: imprevisto
+              match: unforeseen event
+              item: es:word:imprevisto
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inaccesible
+              match: inaccessible
+              item: es:word:inaccesible
+            - term: inalcanzable
+              match: unreachable
+              item: es:word:inalcanzable
+            - term: incapacidad
+              match: inability
+              item: es:word:incapacidad
+            - term: perturbación
+              match: disturbance
+              item: es:word:perturbación
+            - term: provocación
+              match: provocation
+              item: es:word:provocación
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: provocador
+              match: provocative
+              item: es:word:provocador
+            - term: aferrar
+              match: to cling to
+              item: es:word:aferrar
+            - term: aguardar
+              match: to wait for
+              item: es:word:aguardar
+            - term: arañar
+              match: to scratch
+              item: es:word:arañar
+            - term: ahondar
+              match: to go deeper
+              item: es:word:ahondar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: encarar
+              match: to face
+              item: es:word:encarar
+            - term: resolución
+              match: resolution
+              item: es:word:resolución
+            - term: próspero
+              match: prosperous
+              item: es:word:próspero
+            - term: prosperidad
+              match: prosperity
+              item: es:word:prosperidad
+            - term: salvaguardar
+              match: to safeguard
+              item: es:word:salvaguardar

@@ -1,0 +1,814 @@
+# C2 unit 259. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:family-tree
+section: es-en:c2-1
+title: Bloodlines
+status: published
+lessons:
+  - key: es-en:c2:family-tree:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:linaje
+      - es:word:dinastía
+      - es:word:hidalgo
+      - es:word:descendencia
+      - es:word:antecesor
+      - es:word:ancestro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: párpado
+              match: eyelid
+              item: es:word:párpado
+            - term: pupila
+              match: pupil
+              item: es:word:pupila
+            - term: tez
+              match: complexion
+              item: es:word:tez
+            - term: nuca
+              match: nape of the neck
+              item: es:word:nuca
+            - term: muslo
+              match: thigh
+              item: es:word:muslo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: talante
+              match: disposition
+              item: es:word:talante
+            - term: talle
+              match: waist
+              item: es:word:talle
+            - term: porte
+              match: bearing
+              item: es:word:porte
+            - term: parecido
+              match: resemblance
+              item: es:word:parecido
+            - term: apuesto
+              match: handsome
+              item: es:word:apuesto
+  - key: es-en:c2:family-tree:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:huérfano
+      - es:word:madrastra
+      - es:word:allegado
+      - es:word:compatriota
+      - es:word:tutor
+      - es:word:varonil
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: glúteo
+              match: buttock
+              item: es:word:glúteo
+            - term: costado
+              match: side
+              item: es:word:costado
+            - term: costilla
+              match: rib
+              item: es:word:costilla
+            - term: moño
+              match: bun
+              item: es:word:moño
+            - term: rizo
+              match: curl
+              item: es:word:rizo
+  - key: es-en:c2:family-tree:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:conyugal
+      - es:word:paternidad
+      - es:word:paternal
+      - es:word:maternal
+      - es:word:parental
+      - es:word:patriarcal
+      - es:word:fraternidad
+      - es:word:niñez
+      - es:word:lactancia
+      - es:word:filiación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lacio
+              match: straight
+              item: es:word:lacio
+            - term: escote
+              match: neckline
+              item: es:word:escote
+            - term: cana
+              match: gray hair
+              item: es:word:cana
+            - term: chato
+              match: flat
+              item: es:word:chato
+            - term: silueta
+              match: silhouette
+              item: es:word:silueta
+  - key: es-en:c2:family-tree:article-surname
+    type: grammar
+    title: 'Los Buendía, la Mistral, el Pedro: articles with names'
+    status: published
+    items:
+      - es:grammar:article-surname
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the Garcías (the family)”?
+          options:
+            - text: los García
+            - text: los Garcías
+            - text: García los
+            - text: las García todos
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Somebody called Ramírez asked for you. (to a
+            friend)”?
+          options:
+            - text: Preguntó por ti el tal un Ramírez.
+            - text: Preguntó por ti tal Ramírez un.
+            - text: Preguntó por ti un tal Ramírez.
+            - text: Preguntó por ti un cual Ramírez.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Good morning, Dr. Ruiz. (to a woman)”?
+          options:
+            - text: Buenos días, doctora Ruiz.
+            - text: Buenos días, la doctora Ruiz.
+            - text: Buenos días, una doctora Ruiz.
+            - text: Buenos días a la doctora Ruiz tú.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Alfonso the Wise”?
+          options:
+            - text: Alfonso Sabio
+            - text: Alfonso el Sabio
+            - text: el Alfonso Sabio de
+            - text: Alfonso lo Sabio
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “En su casa hay un Picasso.” mean?
+          options:
+            - text: Picasso lives in her house.
+            - text: There is a painting by Picasso in her house.
+            - text: One of the Picassos is at home.
+            - text: Her house looks like a Picasso.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Prefiero el Neruda joven.” mean?
+          options:
+            - text: I prefer Neruda's son.
+            - text: I prefer young people to Neruda.
+            - text: I prefer the poems Neruda wrote when he was young.
+            - text: Young people prefer Neruda.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los Borbones gobernaron España.” mean?
+          options:
+            - text: Two men called Borbón visited Spain.
+            - text: The Bourbon dynasty ruled Spain.
+            - text: Spain ruled the Bourbons.
+            - text: The Bourbons left Spain.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ señor Díaz llega mañana.” Which word fits?
+          options:
+            - text: (nothing)
+            - text: Un
+            - text: Lo
+            - text: El
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ don Miguel llega mañana.” Which is right?
+          options:
+            - text: El
+            - text: Los
+            - text: Lo
+            - text: (nothing)
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Why do many people avoid “la Mistral”?
+          options:
+            - text: It is not a name.
+            - text: A man would not get the article.
+            - text: It is plural.
+            - text: It is a painting.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The Buendías lived in Macondo.
+          before: ''
+          after: ' Buendía vivían en Macondo.'
+          accept:
+            - text: Los
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Mrs. Ruiz is my tutor.
+          before: ''
+          after: ' señora Ruiz es mi tutora.'
+          accept:
+            - text: La
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A certain Pedro telephoned you. (to a friend)
+          before: 'Te llamó un '
+          after: ' Pedro.'
+          accept:
+            - text: tal
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The Mexico of my childhood no longer exists.
+          before: ''
+          after: ' México de mi niñez ya no existe.'
+          accept:
+            - text: El
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Juana the Mad was a queen. (use loco)
+          before: 'Juana '
+          after: ' Loca fue reina.'
+          accept:
+            - text: la
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is no Cervantes.
+          before: 'No es '
+          after: ' Cervantes.'
+          accept:
+            - text: un
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The Ruizes are descendants of nobles. (use descender de, noble)
+          answer:
+            text: Los Ruiz descienden de nobles.
+            tiles:
+              - surface: los
+                base: lo
+                reading: los
+                item: es:word:lo
+              - surface: Ruiz
+                base: Ruiz
+                reading: Ruiz
+              - surface: descienden
+                base: descender
+                reading: descienden
+                item: es:word:descender
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: nobles
+                base: noble
+                reading: nobles
+                item: es:word:noble
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: Ruices
+              base: Ruices
+              reading: Ruices
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They sold a Goya for a million. (use por)
+          answer:
+            text: Vendieron un Goya por un millón.
+            tiles:
+              - surface: vendieron
+                base: vender
+                reading: vendieron
+                item: es:word:vender
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: Goya
+                base: Goya
+                reading: Goya
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: millón
+                base: millón
+                reading: millón
+                item: es:word:millón
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The Lópezes have invited us to dinner. (use invitar a, cenar)
+          answer:
+            text: Los López nos han invitado a cenar.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: López
+                base: López
+                reading: López
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: han
+                base: haber
+                reading: han
+                item: es:word:haber
+              - surface: invitado
+                base: invitar
+                reading: invitado
+                item: es:word:invitar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cenar
+                base: cenar
+                reading: cenar
+                item: es:word:cenar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I have an appointment with Dr. Vega. (a woman; use cita)
+          answer:
+            text: Tengo una cita con la doctora Vega.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: cita
+                base: cita
+                reading: cita
+                item: es:word:cita
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: doctora
+                base: doctor
+                reading: doctora
+                item: es:word:doctor
+              - surface: Vega
+                base: Vega
+                reading: Vega
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: 'Colonial Lima was rich. (use colonial, ser: imperfect)'
+          answer:
+            text: La Lima colonial era rica.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: Lima
+                base: Lima
+                reading: Lima
+              - surface: colonial
+                base: colonial
+                reading: colonial
+                item: es:word:colonial
+              - surface: era
+                base: era
+                reading: era
+                item: es:word:era
+              - surface: rica
+                base: rico
+                reading: rica
+                item: es:word:rico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'A certain Gómez wants to see you. (polite; use lo: verlo)'
+          answer:
+            text: Un tal Gómez quiere verlo.
+            tiles:
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: Gómez
+                base: Gómez
+                reading: Gómez
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+              - surface: verlo
+                base: ver
+                reading: verlo
+                item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Mr. President, may I speak? (use señor, poder)
+          answer:
+            text: Señor presidente, ¿puedo hablar?
+            tiles:
+              - surface: señor
+                base: señor
+                reading: señor
+                item: es:word:señor
+              - surface: presidente
+                base: presidente
+                reading: presidente
+                item: es:word:presidente
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: hablar
+                base: hablar
+                reading: hablar
+                item: es:word:hablar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:c2:family-tree:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:family-tree:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Her parents are dead. She is a…”?
+          options:
+            - text: madrastra
+            - text: huérfana
+            - text: tutora
+            - text: antecesora
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Los Vega son un linaje de hidalgos.” mean?
+          options:
+            - text: The Vegas are a line of nobles.
+            - text: A nobleman called Vega has many children.
+            - text: The nobles come from the city of Vega.
+            - text: The Vegas serve a noble family.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: My father's new wife is my…
+          options:
+            - text: suegra
+            - text: madrastra
+            - text: cuñada
+            - text: nuera
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Your ancestors are your…
+          options:
+            - text: descendencia
+            - text: antecesores
+            - text: tutores
+            - text: compatriotas
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The Garcías have no offspring. (use descendencia)
+          before: ''
+          after: ' García no tienen descendencia.'
+          accept:
+            - text: Los
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He is on paternity leave. (use paternidad)
+          before: 'Está de permiso de '
+          after: .
+          accept:
+            - text: paternidad
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A compatriot of mine, a certain Ruiz, helped me.
+          before: 'Un compatriota mío, un '
+          after: ' Ruiz, me ayudó.'
+          accept:
+            - text: tal
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Our ancestors came by ship. (use el ancestro, en barco)
+          answer:
+            text: Nuestros ancestros vinieron en barco.
+            tiles:
+              - surface: nuestros
+                base: nuestro
+                reading: nuestros
+                item: es:word:nuestro
+              - surface: ancestros
+                base: ancestro
+                reading: ancestros
+                item: es:word:ancestro
+              - surface: vinieron
+                base: venir
+                reading: vinieron
+                item: es:word:venir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: barco
+                base: barco
+                reading: barco
+                item: es:word:barco
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: nosotros
+              base: nosotros
+              reading: nosotros
+              item: es:word:nosotros
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The dynasty ruled for three centuries. (use gobernar, tres siglos)
+          answer:
+            text: La dinastía gobernó tres siglos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: dinastía
+                base: dinastía
+                reading: dinastía
+                item: es:word:dinastía
+              - surface: gobernó
+                base: gobernar
+                reading: gobernó
+                item: es:word:gobernar
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: siglos
+                base: siglo
+                reading: siglos
+                item: es:word:siglo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: resentimiento
+              match: resentment
+              item: es:word:resentimiento
+            - term: enemistad
+              match: enmity
+              item: es:word:enemistad
+            - term: riña
+              match: fight
+              item: es:word:riña
+            - term: disputa
+              match: dispute
+              item: es:word:disputa
+            - term: enojo
+              match: anger
+              item: es:word:enojo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cólera
+              match: anger
+              item: es:word:cólera
+            - term: recelo
+              match: mistrust
+              item: es:word:recelo
+            - term: reprochar
+              match: to reproach
+              item: es:word:reprochar
+            - term: escrúpulo
+              match: scruple
+              item: es:word:escrúpulo
+            - term: maldad
+              match: evil
+              item: es:word:maldad
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: vicioso
+              match: depraved
+              item: es:word:vicioso
+            - term: maltrato
+              match: abuse
+              item: es:word:maltrato
+            - term: insensible
+              match: insensitive
+              item: es:word:insensible
+            - term: desinterés
+              match: disinterest
+              item: es:word:desinterés
+            - term: lastimar
+              match: to hurt
+              item: es:word:lastimar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acosar
+              match: to harass
+              item: es:word:acosar
+            - term: acoso
+              match: harassment
+              item: es:word:acoso
+            - term: humillante
+              match: humiliating
+              item: es:word:humillante
+            - term: injuria
+              match: insult
+              item: es:word:injuria
+            - term: bofetada
+              match: slap
+              item: es:word:bofetada
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: traidor
+              match: traitor
+              item: es:word:traidor
+            - term: apaciguar
+              match: to calm down
+              item: es:word:apaciguar
+            - term: tregua
+              match: truce
+              item: es:word:tregua
+            - term: lidiar
+              match: to deal with
+              item: es:word:lidiar
+            - term: arrepentimiento
+              match: regret
+              item: es:word:arrepentimiento

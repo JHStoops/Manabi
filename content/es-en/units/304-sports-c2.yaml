@@ -1,0 +1,812 @@
+# C2 unit 304. Plan: content/es-en/plan/c2.md.
+key: es-en:c2:sports-c2
+section: es-en:c2-6
+title: Extra time
+status: published
+lessons:
+  - key: es-en:c2:sports-c2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:goleador
+      - es:word:córner
+      - es:word:penalti
+      - es:word:rematar
+      - es:word:finalista
+      - es:word:empate
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: duende
+              match: elf
+              item: es:word:duende
+            - term: bruja
+              match: witch
+              item: es:word:bruja
+            - term: sultán
+              match: sultan
+              item: es:word:sultán
+            - term: saga
+              match: saga
+              item: es:word:saga
+            - term: fábula
+              match: fable
+              item: es:word:fábula
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cofre
+              match: chest
+              item: es:word:cofre
+            - term: manuscrito
+              match: manuscript
+              item: es:word:manuscrito
+            - term: zacateco
+              match: Zacateco
+              item: es:word:zacateco
+            - term: duende
+              match: elf
+              item: es:word:duende
+            - term: bruja
+              match: witch
+              item: es:word:bruja
+  - key: es-en:c2:sports-c2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:supremacía
+      - es:word:jugada
+      - es:word:banquillo
+      - es:word:supervisor
+      - es:word:básquet
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: apocalipsis
+              match: apocalypse
+              item: es:word:apocalipsis
+            - term: holocausto
+              match: holocaust
+              item: es:word:holocausto
+            - term: heroico
+              match: heroic
+              item: es:word:heroico
+            - term: heroísmo
+              match: heroism
+              item: es:word:heroísmo
+            - term: hazaña
+              match: feat
+              item: es:word:hazaña
+  - key: es-en:c2:sports-c2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:jaque
+      - es:word:duelo
+      - es:word:invencible
+      - es:word:defensivo
+      - es:word:reaparición
+      - es:word:aguante
+      - es:word:tanda
+      - es:word:chispa
+      - es:word:palmero
+      - es:word:palomar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: victoriano
+              match: Victorian
+              item: es:word:victoriano
+            - term: godo
+              match: Gothic
+              item: es:word:godo
+            - term: feudal
+              match: feudal
+              item: es:word:feudal
+            - term: germano
+              match: Germanic
+              item: es:word:germano
+            - term: reconquista
+              match: reconquest
+              item: es:word:reconquista
+  - key: es-en:c2:sports-c2:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:deportiva
+      - es:word:defendido
+      - es:word:racha
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: alcázar
+              match: fortress
+              item: es:word:alcázar
+            - term: pérsico
+              match: Persian
+              item: es:word:pérsico
+            - term: vasallo
+              match: vassal
+              item: es:word:vasallo
+            - term: súbdito
+              match: subject
+              item: es:word:súbdito
+            - term: escribano
+              match: notary
+              item: es:word:escribano
+  - key: es-en:c2:sports-c2:ellipsis
+    type: grammar
+    title: "Que si esto, que si lo otro: leaving out what's understood"
+    status: published
+    items:
+      - es:grammar:ellipsis
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana defends well; Pablo, badly.”?
+          options:
+            - text: Ana defiende bien; Pablo es mal.
+            - text: Ana defiende bien; mal es Pablo de.
+            - text: Ana defiende bien; a Pablo, malo.
+            - text: Ana defiende bien; Pablo, mal.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Sunday's match and yesterday's”?
+          options:
+            - text: el partido del domingo y ayer su
+            - text: el partido del domingo y el de ayer
+            - text: el partido del domingo y lo ayer
+            - text: el partido del domingo y uno ayer de
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It's the referee, it's the rain… (excuses)”?
+          options:
+            - text: Si que el árbitro, si que la lluvia…
+            - text: Que sea árbitro, que llueva si…
+            - text: Que si el árbitro, que si la lluvia…
+            - text: Qué el árbitro, qué la lluvia si…
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We have played and lost.”?
+          options:
+            - text: Hemos jugado y perdimos sido.
+            - text: Hemos jugando y perdiendo.
+            - text: Hemos jugado y perdido.
+            - text: Jugado hemos y perder.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¡Si yo te contara…!” mean?
+          options:
+            - text: Would you like me to count?
+            - text: I have told you already!
+            - text: You would not believe what I know!
+            - text: If you tell me, I will tell you!
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se levantó como si nada.” mean?
+          options:
+            - text: He got up and there was nothing.
+            - text: Nothing could get him up.
+            - text: He got up in order to swim.
+            - text: He got up as if nothing had happened.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Unos creen en la suerte; yo no.” mean?
+          options:
+            - text: Some people do not believe in me.
+            - text: I believe that some people are not lucky.
+            - text: Some people believe in luck, but I do not.
+            - text: Some believe that I have no luck.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In “Ana pidió agua, y Luis, vino”, “vino” is…
+          options:
+            - text: wine
+            - text: he came
+            - text: he was coming
+            - text: a street
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Yo no juego, pero mi hermana ___.” (does) Which one fits?
+          options:
+            - text: lo
+            - text: que
+            - text: sí
+            - text: es
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Vendrán?” “Creo que ___.” (not) Which word fits?
+          options:
+            - text: nada
+            - text: ningún
+            - text: no
+            - text: ni
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like tennis; they do not. (use a ellos)
+          before: 'A mí me gusta el tenis; a ellos, '
+          after: .
+          accept:
+            - text: no
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The first goal and the second one…
+          before: 'El primer gol y '
+          after: ' segundo…'
+          accept:
+            - text: el
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My team is good, and Carlos's is better.
+          before: 'Mi equipo es bueno, y el '
+          after: ' Carlos es mejor.'
+          accept:
+            - text: de
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: "It's the cold, it's the wind: he always complains."
+          before: 'Que '
+          after: ' el frío, que si el viento: siempre se queja.'
+          accept:
+            - text: si
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She has trained and won. (use ganar)
+          before: 'Ha entrenado y '
+          after: .
+          accept:
+            - text: ganado
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: And I trusted him so much… (use confiar)
+          before: 'Con lo que yo '
+          after: ' en él…'
+          accept:
+            - text: confiaba
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: leave out the noun
+          word: la camiseta roja
+          accept:
+            - text: la roja
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: leave out the noun
+          word: los jugadores que ganaron
+          accept:
+            - text: los que ganaron
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The best ones do both things. (use los mejores, las dos cosas)
+          answer:
+            text: Los mejores hacen las dos cosas.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: mejores
+                base: mejor
+                reading: mejores
+                item: es:word:mejor
+              - surface: hacen
+                base: hacer
+                reading: hacen
+                item: es:word:hacer
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: cosas
+                base: cosa
+                reading: cosas
+                item: es:word:cosa
+          distractors:
+            - surface: ambos
+              base: ambos
+              reading: ambos
+              item: es:word:ambos
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The finalists were tired; we were not. (use el finalista, estar:
+            imperfect, nosotros)'
+          answer:
+            text: Los finalistas estaban cansados; nosotros no.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: finalistas
+                base: finalista
+                reading: finalistas
+                item: es:word:finalista
+              - surface: estaban
+                base: estar
+                reading: estaban
+                item: es:word:estar
+              - surface: cansados
+                base: cansado
+                reading: cansados
+                item: es:word:cansado
+              - surface: nosotros
+                base: nosotros
+                reading: nosotros
+                item: es:word:nosotros
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She says yes, but I say no. (use que)
+          answer:
+            text: Ella dice que sí, pero yo digo que no.
+            tiles:
+              - surface: ella
+                base: ella
+                reading: ella
+                item: es:word:ella
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sí
+                base: sí
+                reading: sí
+                item: es:word:sí
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: digo
+                base: decir
+                reading: digo
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My ball is red; Pablo's, green. (use la pelota)
+          answer:
+            text: Mi pelota es roja; la de Pablo, verde.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: pelota
+                base: pelota
+                reading: pelota
+                item: es:word:pelota
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: roja
+                base: rojo
+                reading: roja
+                item: es:word:rojo
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+              - surface: verde
+                base: verde
+                reading: verde
+                item: es:word:verde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: 'He fell and got up as if nothing had happened. (use caerse, levantarse:
+            preterite)'
+          answer:
+            text: Se cayó y se levantó como si nada.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: cayó
+                base: caer
+                reading: cayó
+                item: es:word:caer
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: levantó
+                base: levantar
+                reading: levantó
+                item: es:word:levantar
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: nada
+                base: nadar
+                reading: nada
+                item: es:word:nadar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: es-en:c2:sports-c2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c2:sports-c2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The player who scores most is the…”?
+          options:
+            - text: supervisor
+            - text: goleador
+            - text: banquillo
+            - text: duelo
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El goleador marcó dos; el defensa, uno.” mean?
+          options:
+            - text: The scorer beat the defender twice.
+            - text: The defender stopped two goals by the scorer.
+            - text: The scorer got two goals, and the defender got one.
+            - text: Two scorers and one defender played.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Both teams finish with the same score: it is an…'
+          options:
+            - text: empate
+            - text: aguante
+            - text: duelo
+            - text: jaque
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A team that nobody can beat is…
+          options:
+            - text: defensivo
+            - text: invencible
+            - text: palmero
+            - text: defendido
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: "It's the referee, it's the bench: excuses."
+          before: 'Que '
+          after: ' el árbitro, que si el banquillo: excusas.'
+          accept:
+            - text: si
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are on a winning run. (use racha)
+          before: 'Tienen una buena '
+          after: .
+          accept:
+            - text: racha
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'He shot from the corner of the area. (use rematar: preterite)'
+          before: ''
+          after: ' desde la esquina del área.'
+          accept:
+            - text: Remató
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The finalist missed the penalty. (a man; use fallar: preterite)'
+          answer:
+            text: El finalista falló el penalti.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: finalista
+                base: finalista
+                reading: finalista
+                item: es:word:finalista
+              - surface: falló
+                base: fallar
+                reading: falló
+                item: es:word:fallar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: penalti
+                base: penalti
+                reading: penalti
+                item: es:word:penalti
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: faltó
+              base: faltar
+              reading: faltó
+              item: es:word:faltar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The move began in midfield. (use la jugada, empezar: preterite, el
+            centro del campo)'
+          answer:
+            text: La jugada empezó en el centro del campo.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: jugada
+                base: jugada
+                reading: jugada
+                item: es:word:jugada
+              - surface: empezó
+                base: empezar
+                reading: empezó
+                item: es:word:empezar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: centro
+                base: centro
+                reading: centro
+                item: es:word:centro
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: campo
+                base: campo
+                reading: campo
+                item: es:word:campo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: toreo
+              match: bullfighting
+              item: es:word:toreo
+            - term: faena
+              match: task
+              item: es:word:faena
+            - term: telón
+              match: curtain
+              item: es:word:telón
+            - term: temple
+              match: mettle
+              item: es:word:temple
+            - term: lanza
+              match: spear
+              item: es:word:lanza
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gesta
+              match: heroic deed
+              item: es:word:gesta
+            - term: grito
+              match: shout
+              item: es:word:grito
+            - term: quite
+              match: dodge
+              item: es:word:quite
+            - term: pincha
+              match: DJ
+              item: es:word:pincha
+            - term: pique
+              match: rivalry
+              item: es:word:pique
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: peste
+              match: plague
+              item: es:word:peste
+            - term: panda
+              match: panda
+              item: es:word:panda
+            - term: escama
+              match: scale
+              item: es:word:escama
+            - term: topo
+              match: mole
+              item: es:word:topo
+            - term: milanés
+              match: Milanese
+              item: es:word:milanés
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cubierto
+              match: cutlery
+              item: es:word:cubierto
+            - term: flamante
+              match: brand-new
+              item: es:word:flamante
+            - term: graso
+              match: greasy
+              item: es:word:graso
+            - term: gruesa
+              match: gross
+              item: es:word:gruesa
+            - term: sake
+              match: sake
+              item: es:word:sake
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: riñón
+              match: kidney
+              item: es:word:riñón
+            - term: cinematografía
+              match: cinematography
+              item: es:word:cinematografía
+            - term: rodaje
+              match: filming
+              item: es:word:rodaje
+            - term: televidente
+              match: TV viewer
+              item: es:word:televidente
+            - term: plató
+              match: film set
+              item: es:word:plató
