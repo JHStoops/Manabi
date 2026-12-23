@@ -1,3 +1,4 @@
+import { Actions, Chips, Header, ItemPage } from './layout';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link, useParams } from 'react-router-dom';
@@ -8,7 +9,6 @@ import { SpeechProvider } from '../audio/speech';
 import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
-import { tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { LIBRARY_SECTION, cardItem } from './cardItem';
@@ -20,12 +20,23 @@ import { useApi } from '../../state/session';
 
 // FR-100: reading, meanings, part of speech, audio, an example sentence and links to the
 // word's kanji, plus the learner's stage (FR-102). Rules: Product Spec section 8.
-// IF-03: the kanji links are 44 px tap targets.
-const KanjiList = styled.ul`
-  li a {
-    ${({ theme }) => tapTarget(theme)};
-    display: inline-flex;
-    align-items: center;
+const Reading = styled.span`
+  font-size: 1.25rem;
+`;
+
+const Example = styled.p`
+  margin: 0 0 ${({ theme }) => theme.spacing(3)};
+  font-size: 1.375rem;
+`;
+
+const Senses = styled.ol`
+  margin: 0;
+  padding-left: 1.5rem;
+  li + li {
+    margin-top: ${({ theme }) => theme.spacing(2)};
+  }
+  small {
+    color: ${({ theme }) => theme.colors.textMuted};
   }
 `;
 
@@ -68,67 +79,87 @@ export default function WordPage() {
 
   return (
     <SpeechProvider locale={plugin.ttsVoice.locale}>
-      <BackLink to="/library">{t('area.library')}</BackLink>
-      <h1>
-        {/* FR-093 (owner decision on #76): a headword is tappable as its item. */}
-        <AnnotatedText
-          plugin={plugin}
-          tiles={[{ surface: card.term, base: card.term, reading: card.term, itemId: item.id }]}
-        />
-      </h1>
-      <p>
-        {card.reading && <span lang={plugin.code}>{card.reading}</span>}{' '}
-        <SpeakerButtons reading={card.spoken} what="word" owner={{ type: 'item', id: item.id }} />
-      </p>
-      <p>
-        {item.stage !== null ? t('library.stage', { stage: item.stage }) : t('library.notStarted')}
-      </p>
-      {item.taught && <PracticeLink itemKey={item.key} />}
-      <AddToList itemKey={item.key} />
-      <ItemProgressButtons item={item} onChange={setItem} />
-      {card.senses ? (
-        <ol>
-          {card.senses.map((s, i) => (
-            <li key={i}>
-              {s.meanings.join('; ')}
-              {s.partsOfSpeech.length > 0 && (
-                <small> {t('library.partOfSpeech', { pos: s.partsOfSpeech.join(', ') })}</small>
-              )}
-            </li>
-          ))}
-        </ol>
-      ) : (
-        card.meaning && <p>{card.meaning}</p>
-      )}
-      {sentence && (
-        <section aria-labelledby="word-example">
-          <h2 id="word-example">{t('library.example')}</h2>
-          <AnnotatedText plugin={plugin} tiles={sentence.tokens} text={sentence.text} />{' '}
-          <SpeakerButtons
-            reading={plugin.readingOf(sentence.tokens)}
-            what="example"
-            owner={{ type: 'sentence', id: sentence.id }}
-          />
-          <SentenceCredit credit={sentence.credit} side="sentence" />
-          <p>{sentence.translation}</p>
-          <SentenceCredit credit={sentence.credit} side="translation" />
-        </section>
-      )}
-      {kanji.length > 0 && (
-        <section aria-labelledby="word-kanji">
-          <h2 id="word-kanji">{t('library.kanji')}</h2>
-          <KanjiList>
-            {kanji.map(({ item: k }) => (
-              <li key={k.key}>
-                <Link to={`/library/kanji/${encodeURIComponent(k.key)}`} lang={plugin.code}>
-                  {String(k.data.character)}
-                </Link>
-              </li>
-            ))}
-          </KanjiList>
-        </section>
-      )}
-      <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
+      <ItemPage>
+        <BackLink to="/library/words">{t('words.title')}</BackLink>
+        <Header>
+          <div>
+            <h1>
+              {/* FR-093 (owner decision on #76): a headword is tappable as its item. */}
+              <AnnotatedText
+                plugin={plugin}
+                tiles={[
+                  { surface: card.term, base: card.term, reading: card.term, itemId: item.id },
+                ]}
+              />
+            </h1>
+            {card.reading && <Reading lang={plugin.code}>{card.reading}</Reading>}
+            <p>
+              {item.stage !== null
+                ? t('library.stage', { stage: item.stage })
+                : t('library.notStarted')}
+            </p>
+          </div>
+          <SpeakerButtons reading={card.spoken} what="word" owner={{ type: 'item', id: item.id }} />
+        </Header>
+        <Actions>
+          {item.taught && <PracticeLink itemKey={item.key} />}
+          <AddToList itemKey={item.key} />
+          <ItemProgressButtons item={item} onChange={setItem} />
+        </Actions>
+        {(card.senses || card.meaning) && (
+          <section aria-labelledby="word-meanings">
+            <h2 id="word-meanings">{t('library.meanings')}</h2>
+            {card.senses ? (
+              <Senses>
+                {card.senses.map((s, i) => (
+                  <li key={i}>
+                    {s.meanings.join('; ')}
+                    {s.partsOfSpeech.length > 0 && (
+                      <small>
+                        {' '}
+                        {t('library.partOfSpeech', { pos: s.partsOfSpeech.join(', ') })}
+                      </small>
+                    )}
+                  </li>
+                ))}
+              </Senses>
+            ) : (
+              <p>{card.meaning}</p>
+            )}
+          </section>
+        )}
+        {sentence && (
+          <section aria-labelledby="word-example">
+            <h2 id="word-example">{t('library.example')}</h2>
+            <Example>
+              <AnnotatedText plugin={plugin} tiles={sentence.tokens} text={sentence.text} />
+            </Example>
+            <SpeakerButtons
+              reading={plugin.readingOf(sentence.tokens)}
+              what="example"
+              owner={{ type: 'sentence', id: sentence.id }}
+            />
+            <SentenceCredit credit={sentence.credit} side="sentence" />
+            <p>{sentence.translation}</p>
+            <SentenceCredit credit={sentence.credit} side="translation" />
+          </section>
+        )}
+        {kanji.length > 0 && (
+          <section aria-labelledby="word-kanji">
+            <h2 id="word-kanji">{t('library.kanji')}</h2>
+            <Chips>
+              {kanji.map(({ item: k }) => (
+                <li key={k.key}>
+                  <Link to={`/library/kanji/${encodeURIComponent(k.key)}`} lang={plugin.code}>
+                    {String(k.data.character)}
+                  </Link>
+                </li>
+              ))}
+            </Chips>
+          </section>
+        )}
+        <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
+      </ItemPage>
     </SpeechProvider>
   );
 }

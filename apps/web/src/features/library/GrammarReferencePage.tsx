@@ -1,3 +1,8 @@
+import { ChevronRight } from 'lucide-react';
+import { Segmented } from '../../ui';
+import { BackLink } from './BackLink';
+import { Controls } from './itemList';
+import { LinkRows } from './layout';
 import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
@@ -11,35 +16,30 @@ import { grammarOf } from './grammar';
 // FR-092: every grammar point by level or theme, searchable by pattern and English meaning;
 // points the learner has not reached are readable and marked.
 
-const Controls = styled.div`
+const Point = styled(Link)`
+  ${({ theme }) => tapTarget(theme)};
   display: flex;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing(2)};
-  margin-bottom: ${({ theme }) => theme.spacing(4)};
-  input,
-  button {
-    ${({ theme }) => tapTarget(theme)};
-    padding: 0 ${({ theme }) => theme.spacing(3)};
-    border-radius: ${({ theme }) => theme.radii.small};
-    border: 1px solid ${({ theme }) => theme.colors.border};
-    background: ${({ theme }) => theme.colors.surface};
-    color: ${({ theme }) => theme.colors.text};
-    font-size: ${({ theme }) => theme.fontSizes.body};
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(3)};
+  padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)};
+  color: ${({ theme }) => theme.colors.text};
+  text-decoration: none;
+  > div {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
   }
-`;
-
-const List = styled.ul`
-  list-style: none;
-  margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  padding: 0;
-  li {
-    padding: ${({ theme }) => theme.spacing(2)} 0;
+  &:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
-  /* IF-03: each point's link is a 44 px tap target. */
-  li a {
-    ${({ theme }) => tapTarget(theme)};
-    display: inline-flex;
-    align-items: center;
+  @media (min-width: 768px) {
+    > div {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: ${({ theme }) => theme.spacing(4)};
+    }
   }
 `;
 
@@ -113,25 +113,31 @@ export default function GrammarReferencePage() {
 
   return (
     <>
+      <BackLink to="/library">{t('area.library')}</BackLink>
       <h1>{t('grammar.title')}</h1>
-      <Controls>
-        <input
-          type="search"
-          aria-label={t('grammar.search')}
-          placeholder={t('grammar.search')}
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
-        {(['level', 'theme'] as const).map((g) => (
-          <button
-            key={g}
-            type="button"
-            aria-pressed={grouping === g}
-            onClick={() => setGrouping(g)}
-          >
-            {t(`grammar.groupBy.${g}`)}
-          </button>
-        ))}
+      <Controls role="search" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          {t('characters.search')}
+          <input
+            type="search"
+            aria-label={t('grammar.search')}
+            placeholder={t('grammar.search')}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </label>
+        <Segmented role="group" aria-label={t('grammar.title')}>
+          {(['level', 'theme'] as const).map((g) => (
+            <button
+              key={g}
+              type="button"
+              aria-pressed={grouping === g}
+              onClick={() => setGrouping(g)}
+            >
+              {t(`grammar.groupBy.${g}`)}
+            </button>
+          ))}
+        </Segmented>
       </Controls>
       {problem && <p role="alert">{problem}</p>}
       {items === null && !problem && <p>{t('app.loading')}</p>}
@@ -139,18 +145,25 @@ export default function GrammarReferencePage() {
       {ordered.map(([group, points]) => (
         <section key={group}>
           <h2>{group}</h2>
-          <List>
+          <LinkRows>
             {points.map((item) => {
               const { pattern, meaning } = grammarOf(item);
               return (
                 <li key={item.key}>
-                  <Link to={`/library/grammar/${encodeURIComponent(item.key)}`}>{pattern}</Link>
-                  {meaning && <span> {meaning}</span>}
-                  {item.stage === null && <em> {t('grammar.notYetLearnedTag')}</em>}
+                  <Point to={`/library/grammar/${encodeURIComponent(item.key)}`}>
+                    <div>
+                      <strong>{pattern}</strong>
+                      <span>
+                        {meaning}
+                        {item.stage === null && <em> {t('grammar.notYetLearnedTag')}</em>}
+                      </span>
+                    </div>
+                    <ChevronRight size={20} aria-hidden="true" />
+                  </Point>
                 </li>
               );
             })}
-          </List>
+          </LinkRows>
         </section>
       ))}
     </>

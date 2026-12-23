@@ -6,7 +6,8 @@ import { STAGE_BANDS } from '@manabi/core';
 import type { LanguagePlugin, LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { Button } from '../../ui';
+import { panel, tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { LIBRARY_SECTION, cardItem } from './cardItem';
@@ -28,9 +29,12 @@ import { VirtualGrid } from './VirtualGrid';
 // FR-250: the row's link and its "Add to list" sit side by side.
 const Cell = styled.div`
   display: flex;
+  ${({ theme }) => panel(theme)};
   align-items: center;
   gap: ${({ theme }) => theme.spacing(2)};
   height: 100%;
+  padding: 0 ${({ theme }) => theme.spacing(3)} 0 ${({ theme }) => theme.spacing(1)};
+  border-radius: ${({ theme }) => theme.radii.medium};
 `;
 
 const Row = styled(Link)`
@@ -43,6 +47,12 @@ const Row = styled(Link)`
   height: 100%;
   color: inherit;
   text-decoration: none;
+  /* The word's tile gives its frame to the row. */
+  > [data-stage-band] {
+    flex: 0 1 auto;
+    border: 0;
+    background: none;
+  }
   > span:last-child {
     display: flex;
     flex-direction: column;
@@ -159,9 +169,9 @@ export default function VocabularyPage() {
       {list.problem && (
         <p role="alert">
           {list.problem}{' '}
-          <button type="button" onClick={retry}>
+          <Button type="button" variant="secondary" onClick={retry}>
             {t('characters.retry')}
-          </button>
+          </Button>
         </p>
       )}
       {list.generation > 0 && !list.loading && !list.problem && list.items.length === 0 && (
@@ -191,7 +201,7 @@ export default function VocabularyPage() {
                   {meaning && <small>{meaning}</small>}
                 </span>
               </Row>
-              <AddToList itemKey={item.key} label={term} />
+              <AddToList itemKey={item.key} label={term} compact />
             </Cell>
           );
         }}

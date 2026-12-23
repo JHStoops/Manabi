@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Medal } from 'lucide-react';
 import type { WeeklyBadges } from '@manabi/core';
+import { Rows } from '../../ui/Rows';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 
@@ -20,14 +22,14 @@ export default function Badges() {
       <h2 id="badges-heading">{t('leaderboard.badgesTitle')}</h2>
       {problem && <p role="alert">{problem}</p>}
       {data && data.badges.length === 0 && <p>{t('leaderboard.noBadges')}</p>}
-      <ul>
+      <Rows>
         {data?.badges.map((b) => (
           <li key={b.weekStart}>
-            <span aria-hidden="true">{['🥇', '🥈', '🥉'][b.rank - 1]} </span>
+            <Medal size={24} aria-hidden="true" />
             {t('leaderboard.badge', { date: b.weekStart, rank: b.rank, xp: b.xp })}
           </li>
         ))}
-      </ul>
+      </Rows>
     </section>
   );
 }

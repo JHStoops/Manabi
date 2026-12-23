@@ -12,7 +12,7 @@ Behavior is described for Japanese. Anything marked *language-specific* comes fr
 
 > Diagram: app map · 5 learner tabs plus the admin area. See the live document.
 
-The five tabs sit in a bottom bar on phones and a side rail on wider screens. The lesson player and review session open full screen and hide the tabs until finished. The admin area appears as a sixth entry only for admins.
+The five tabs sit in a bottom bar on phones and a side rail on wider screens. The Learn tab opens on **Today** (daily goal, streak, the next lesson, reviews due and the next stretch of the path); "See the whole path" opens the path itself on its own page. The lesson player and review session open full screen and hide the tabs until finished. The admin area appears as a sixth entry only for admins.
 
 ## 3. Course structure
 
@@ -357,6 +357,8 @@ The app is bright, rounded and playful, and gets its personality from color, sha
 - **Shape language.** Chunky rounded buttons with a pressed-down state, pill-shaped progress bars, circular lesson nodes on a winding path, large friendly type.
 - **Color as meaning.** Each lesson type keeps its color in every theme (vocabulary blue, kanji purple, grammar green, listening orange, review gold). Correct is green, wrong is red, and both always carry an icon as well.
 - **Celebration without characters.** Confetti, a growing streak flame icon, XP counters that tick up, progress rings that close, and short sound effects. All motion and sound can be reduced or turned off.
+- **Neutral ground.** Backgrounds and cards are neutral in every theme; the theme's accent marks what can be acted on and where the learner is, so color keeps its meaning.
+- **Type and icons.** Interface text is set in Rubik and the interface's own icons are drawn line icons (Lucide), both served by the app. Emoji appear only where content supplies them (topics, stories).
 - **Themes.** The learner picks one in settings; each has a light and a dark variant.
 
 | Theme | Feel | Accent |

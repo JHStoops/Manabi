@@ -1,9 +1,9 @@
+import { Actions, Chips, Glyph, Header, ItemPage, Lines, Split, WordLine } from './layout';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { LibraryItem, LibraryItemDetail } from '@manabi/core';
-import { tapTarget } from '../../theme';
 import { useApi, useSettings } from '../../state/session';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { SpeakerButtons } from '../audio/SpeakerButton';
@@ -24,46 +24,13 @@ import { AnnotatedText } from '../text/AnnotatedText';
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji detail page): one kanji from GET /items/:key.
 // The My note block is not part of FR-070 and comes with its own issue.
 
-const Page = styled.article`
-  max-width: 40rem;
-  margin: 0 auto;
-  /* NFR: no horizontal scroll at 360 px; long meanings and readings wrap. */
-  overflow-wrap: anywhere;
-  section {
-    margin-top: ${({ theme }) => theme.spacing(4)};
-  }
-  h2 {
-    font-size: ${({ theme }) => theme.fontSizes.body};
-  }
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: ${({ theme }) => theme.spacing(2)};
-  }
-  /* IF-03: component and word links are tappable at 44 px. */
-  li a {
-    ${({ theme }) => tapTarget(theme)};
-    display: inline-flex;
-    align-items: center;
-  }
+const Page = styled(ItemPage)`
+  max-width: none;
 `;
 
-const Glyph = styled.span`
-  font-size: 5rem;
-  line-height: 1;
-`;
-
-const Header = styled.header`
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing(3)};
-  p {
-    margin: 0;
-  }
+const DrawToggle = styled(Button)`
+  width: 100%;
+  margin-top: ${({ theme }) => theme.spacing(3)};
 `;
 
 const Okurigana = styled.span`
@@ -71,7 +38,19 @@ const Okurigana = styled.span`
 `;
 
 // NFR-31: the first-taught reading is marked by weight and an accessible label, not color alone.
+const Readings = styled.ul`
+  && {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ${({ theme }) => theme.spacing(1)} ${({ theme }) => theme.spacing(4)};
+    & + h3 {
+      margin-top: ${({ theme }) => theme.spacing(3)};
+    }
+  }
+`;
+
 const Reading = styled.li`
+  font-size: 1.125rem;
   &[data-first='true'] {
     font-weight: bold;
   }
@@ -152,20 +131,20 @@ export default function KanjiDetailPage() {
     list.length > 0 && (
       <>
         <h3>{label}</h3>
-        <ul>
+        <Readings>
           {list.map((r) => (
             <Reading key={r} lang={plugin.code} data-first={r === firstReading}>
               <ReadingText value={r} />
               {r === firstReading && ` (${t('library.firstTaught')})`}
             </Reading>
           ))}
-        </ul>
+        </Readings>
       </>
     );
 
   return (
     <Page>
-      <BackLink to="/library">{t('area.library')}</BackLink>
+      <BackLink to="/library/kanji">{t('characters.title.kanji')}</BackLink>
       <Header>
         <Glyph lang={plugin.code}>{kanji.character}</Glyph>
         <div>
@@ -177,122 +156,133 @@ export default function KanjiDetailPage() {
           </p>
         </div>
       </Header>
-      {item.taught && <PracticeLink itemKey={item.key} />}
-      <AddToList itemKey={item.key} />
-      <ItemProgressButtons item={item} onChange={setItem} />
+      <Actions>
+        {item.taught && <PracticeLink itemKey={item.key} />}
+        <AddToList itemKey={item.key} />
+        <ItemProgressButtons item={item} onChange={setItem} />
+      </Actions>
 
-      <section aria-labelledby="k-strokes">
-        <h2 id="k-strokes">{t('library.strokeOrder')}</h2>
-        <StrokeCanvas
-          itemKey={item.key}
-          character={kanji.character}
-          mode={practice ? 'trace' : 'animate'}
-        />
-        <Button variant="secondary" type="button" onClick={() => setPractice(!practice)}>
-          {t(practice ? 'library.watchAnimation' : 'library.practiceDrawing')}
-        </Button>
-      </section>
+      <Split>
+        <div>
+          <section aria-labelledby="k-strokes">
+            <h2 id="k-strokes">{t('library.strokeOrder')}</h2>
+            <StrokeCanvas
+              itemKey={item.key}
+              character={kanji.character}
+              mode={practice ? 'trace' : 'animate'}
+            />
+            <DrawToggle variant="secondary" type="button" onClick={() => setPractice(!practice)}>
+              {t(practice ? 'library.watchAnimation' : 'library.practiceDrawing')}
+            </DrawToggle>
+          </section>
 
-      <section aria-labelledby="k-meanings">
-        <h2 id="k-meanings">{t('library.meanings')}</h2>
-        <p>{kanji.meanings.join(', ')}</p>
-      </section>
+          <section aria-labelledby="k-meanings">
+            <h2 id="k-meanings">{t('library.meanings')}</h2>
+            <p>{kanji.meanings.join(', ')}</p>
+          </section>
 
-      <section aria-labelledby="k-readings">
-        <h2 id="k-readings">{t('library.readings')}</h2>
-        {readings(t('library.on'), kanji.onReadings)}
-        {readings(t('library.kun'), kanji.kunReadings)}
-      </section>
+          <section aria-labelledby="k-readings">
+            <h2 id="k-readings">{t('library.readings')}</h2>
+            {readings(t('library.on'), kanji.onReadings)}
+            {readings(t('library.kun'), kanji.kunReadings)}
+          </section>
 
-      {(components.length > 0 || kanji.components.length > 0) && (
-        <section aria-labelledby="k-components">
-          <h2 id="k-components">{t('library.components')}</h2>
-          <ul>
-            {/* The importer lists the radical first (kanjidic2.ts); parts that are course kanji link. */}
-            {[...new Set([...kanji.components, ...linkedChars])].map((c, i) => {
-              const part = components.find((p) => kanjiOf(p).character === c);
-              const radical = i === 0 && kanji.components[0] === c;
-              return (
-                <li key={c} lang={plugin.code}>
-                  {/* FR-248: the radical opens its component page, with its family. */}
-                  {radical ? (
-                    <Link to={`/library/components/${encodeURIComponent(c)}`}>{c}</Link>
-                  ) : part ? (
-                    <Link to={`/library/kanji/${part.key}`}>{c}</Link>
-                  ) : (
-                    c
-                  )}
-                  {radical && <span lang="en">{` (${t('library.radical')})`}</span>}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+          {(components.length > 0 || kanji.components.length > 0) && (
+            <section aria-labelledby="k-components">
+              <h2 id="k-components">{t('library.components')}</h2>
+              <Chips>
+                {/* The importer lists the radical first (kanjidic2.ts); parts that are course kanji link. */}
+                {[...new Set([...kanji.components, ...linkedChars])].map((c, i) => {
+                  const part = components.find((p) => kanjiOf(p).character === c);
+                  const radical = i === 0 && kanji.components[0] === c;
+                  return (
+                    <li key={c} lang={plugin.code}>
+                      {/* FR-248: the radical opens its component page, with its family. */}
+                      {radical ? (
+                        <Link to={`/library/components/${encodeURIComponent(c)}`}>{c}</Link>
+                      ) : part ? (
+                        <Link to={`/library/kanji/${part.key}`}>{c}</Link>
+                      ) : (
+                        c
+                      )}
+                      {radical && <span lang="en">{` (${t('library.radical')})`}</span>}
+                    </li>
+                  );
+                })}
+              </Chips>
+            </section>
+          )}
+        </div>
+        <div>
+          <section aria-labelledby="k-words">
+            <h2 id="k-words">{t('library.words')}</h2>
+            <SpeechProvider locale={plugin.ttsVoice.locale}>
+              <Lines>
+                {words.map((w) => {
+                  // The plugin reads the word (#368), not lang-ja's data shape.
+                  const word = listedWord(plugin, w);
+                  return (
+                    <WordLine key={w.key}>
+                      <div>
+                        {/* FR-093 (owner decision on #76): a listed word opens its word card. */}
+                        <AnnotatedText
+                          plugin={plugin}
+                          tiles={[
+                            {
+                              surface: word.term,
+                              base: word.term,
+                              reading: word.term,
+                              itemId: w.id,
+                            },
+                          ]}
+                        />{' '}
+                        {word.reading && <span lang={plugin.code}>{word.reading}</span>}
+                        <small>
+                          {[word.meaning, w.levelCode, stage(w)].filter(Boolean).join(' · ')}
+                        </small>
+                      </div>
+                      <SpeakerButtons
+                        reading={word.spoken}
+                        what="word"
+                        owner={{ type: 'item', id: w.id }}
+                      />
+                    </WordLine>
+                  );
+                })}
+              </Lines>
+            </SpeechProvider>
+          </section>
 
-      <section aria-labelledby="k-words">
-        <h2 id="k-words">{t('library.words')}</h2>
-        <SpeechProvider locale={plugin.ttsVoice.locale}>
-          <ul>
-            {words.map((w) => {
-              // The plugin reads the word (#368), not lang-ja's data shape.
-              const word = listedWord(plugin, w);
-              return (
-                <li key={w.key}>
-                  {/* FR-093 (owner decision on #76): a listed word opens its word card. */}
-                  <AnnotatedText
-                    plugin={plugin}
-                    tiles={[
-                      {
-                        surface: word.term,
-                        base: word.term,
-                        reading: word.term,
-                        itemId: w.id,
-                      },
-                    ]}
-                  />{' '}
-                  {word.reading && <span lang={plugin.code}>{word.reading}</span>}{' '}
-                  {[word.meaning, w.levelCode, stage(w)].filter(Boolean).join(' · ')}{' '}
-                  <SpeakerButtons
-                    reading={word.spoken}
-                    what="word"
-                    owner={{ type: 'item', id: w.id }}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </SpeechProvider>
-      </section>
+          {activeCourseId !== null && (
+            <section aria-labelledby="k-dictionary">
+              <h2 id="k-dictionary">{t('dictionary.moreWords')}</h2>
+              <DictionaryWords
+                query={{ courseId: activeCourseId, character: kanji.character }}
+                lang={plugin.code}
+              />
+            </section>
+          )}
 
-      {activeCourseId !== null && (
-        <section aria-labelledby="k-dictionary">
-          <h2 id="k-dictionary">{t('dictionary.moreWords')}</h2>
-          <DictionaryWords
-            query={{ courseId: activeCourseId, character: kanji.character }}
-            lang={plugin.code}
-          />
-        </section>
-      )}
-
-      {item.sentences.length > 0 && (
-        <section aria-labelledby="k-sentences">
-          <h2 id="k-sentences">{t('library.sentences')}</h2>
-          <ul>
-            {item.sentences.map((s) => (
-              <li key={s.id}>
-                <p>
-                  <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} />
-                </p>
-                <SentenceCredit credit={s.credit} side="sentence" />
-                <p>{s.translation}</p>
-                <SentenceCredit credit={s.credit} side="translation" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
+          {item.sentences.length > 0 && (
+            <section aria-labelledby="k-sentences">
+              <h2 id="k-sentences">{t('library.sentences')}</h2>
+              <Lines>
+                {item.sentences.map((s) => (
+                  <li key={s.id}>
+                    <p>
+                      <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} />
+                    </p>
+                    <SentenceCredit credit={s.credit} side="sentence" />
+                    <p>{s.translation}</p>
+                    <SentenceCredit credit={s.credit} side="translation" />
+                  </li>
+                ))}
+              </Lines>
+            </section>
+          )}
+          <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
+        </div>
+      </Split>
     </Page>
   );
 }

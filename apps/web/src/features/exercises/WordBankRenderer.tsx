@@ -3,6 +3,7 @@ import type { KeyboardEvent } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { WordBankPayload } from '@manabi/core';
+import { well } from '../../theme';
 import type { ExerciseRendererProps } from './registry';
 import { ChoiceButton, Prompt, shuffled } from './ui';
 
@@ -18,8 +19,18 @@ const Row = styled.div`
 `;
 
 const Answer = styled(Row)`
-  padding-bottom: ${({ theme }) => theme.spacing(2)};
-  border-bottom: 2px solid ${({ theme }) => theme.colors.border};
+  align-content: flex-start;
+  min-height: 84px;
+  padding: ${({ theme }) => theme.spacing(3)};
+  border-radius: ${({ theme }) => theme.radii.large};
+  background: ${({ theme }) => well(theme)};
+`;
+
+/** A used tile leaves its hollow behind, so the bank keeps its shape. */
+const Bank = styled(Row)`
+  > [aria-disabled='true'] {
+    color: transparent;
+  }
 `;
 
 const Hint = styled.p`
@@ -82,7 +93,7 @@ export default function WordBankRenderer({
           </ChoiceButton>
         ))}
       </Answer>
-      <Row role="group" aria-label={t('exercise.wordBank.bank')}>
+      <Bank role="group" aria-label={t('exercise.wordBank.bank')}>
         {bankOrder.map((index) => {
           const used = built.includes(index);
           return (
@@ -97,7 +108,7 @@ export default function WordBankRenderer({
             </ChoiceButton>
           );
         })}
-      </Row>
+      </Bank>
       <Hint id={hintId}>{t('exercise.wordBank.hint')}</Hint>
     </div>
   );

@@ -1,4 +1,5 @@
 import styled from '@emotion/styled';
+import { wash } from '../../theme';
 import { buttonStyle, fieldStyle, Input } from '../../ui';
 import { KanaInput } from './KanaInput';
 
@@ -6,28 +7,40 @@ import { KanaInput } from './KanaInput';
 // operable) with a tap target of at least 44 px.
 
 export const Prompt = styled.p`
-  margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  font-size: ${({ theme }) => theme.fontSizes.title};
+  margin: 0 0 ${({ theme }) => theme.spacing(5)};
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
   color: ${({ theme }) => theme.colors.text};
 `;
 
 export const ChoiceButton = styled.button`
   ${({ theme }) => buttonStyle(theme, 'secondary')};
-  display: inline-block;
+  min-height: 52px;
+  font-size: 1.125rem;
+  /* NFR-31: chosen shows as a thicker edge as well as the color. */
   &[aria-pressed='true'] {
     border-color: ${({ theme }) => theme.colors.primary};
-    font-weight: bold;
+    background: ${({ theme }) => wash(theme, theme.colors.primary)};
+    box-shadow:
+      inset 0 0 0 1px ${({ theme }) => theme.colors.primary},
+      0 3px 0 ${({ theme }) => theme.colors.primary};
   }
 `;
 
 /** A typed-answer text field. */
 export const Field = styled(Input)`
   width: 100%;
+  min-height: 56px;
+  font-size: 1.25rem;
 `;
 /** A typed-answer field with romaji-to-kana input (FR-142). */
 export const KanaField = styled(KanaInput)`
   ${({ theme }) => fieldStyle(theme)};
   width: 100%;
+  min-height: 56px;
+  font-size: 1.25rem;
 `;
 
 /** A copy of `items` in random order (Fisher-Yates). */

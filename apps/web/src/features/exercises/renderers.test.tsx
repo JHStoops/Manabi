@@ -60,7 +60,7 @@ describe('EX-01 choice renderer', () => {
     expect(onAnswer).toHaveBeenLastCalledWith(1);
     expect(water.getAttribute('aria-pressed')).toBe('true');
     expect(grade()).toBe('correct');
-    expect(getComputedStyle(water).minHeight).toBe('44px');
+    expect(parseInt(getComputedStyle(water).minHeight)).toBeGreaterThanOrEqual(44);
   });
 
   it('selects options with keys 1 to 4 and ignores other keys', async () => {

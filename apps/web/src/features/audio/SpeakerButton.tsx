@@ -2,18 +2,26 @@ import { useState } from 'react';
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
+import { Turtle, Volume2 } from 'lucide-react';
 import { Button } from '../../ui';
 import { clipUrl, useSpeech } from './speech';
 import type { ClipOwner, Utterance } from './speech';
 
 const Pair = styled.span`
   display: inline-flex;
-  gap: ${({ theme }) => theme.spacing(1)};
+  gap: ${({ theme }) => theme.spacing(2)};
   vertical-align: middle;
 `;
 
 const spin = keyframes`to { transform: rotate(1turn); }`;
 const appear = keyframes`from { visibility: hidden; }`;
+
+const Speaker = styled(Button)`
+  position: relative;
+  width: 52px;
+  padding: 0;
+  color: ${({ theme }) => theme.colors.primary};
+`;
 
 /** Laid over the icon, so the button keeps its size; after 150 ms, so a stored clip shows none. */
 const Spinner = styled.span`
@@ -48,10 +56,9 @@ export function SpeakerButton({ slow = false, what, owner, ...utterance }: Speak
   // FR-135: hidden only when neither a server clip nor a device voice can speak it.
   if (!canSpeak && !clip) return null;
   return (
-    <Button
+    <Speaker
       variant="secondary"
       type="button"
-      style={{ position: 'relative' }}
       aria-label={t(slow ? 'audio.playSlow' : 'audio.play', { what: t(`audio.what.${what}`) })}
       aria-busy={loading}
       aria-disabled={loading}
@@ -61,9 +68,9 @@ export function SpeakerButton({ slow = false, what, owner, ...utterance }: Speak
         void speak({ ...utterance, clip, rate: slow ? 0.5 : 1 }).finally(() => setLoading(false));
       }}
     >
-      {slow ? '🐢' : '🔊'}
+      {slow ? <Turtle size={22} aria-hidden="true" /> : <Volume2 size={22} aria-hidden="true" />}
       {loading && <Spinner aria-hidden="true" />}
-    </Button>
+    </Speaker>
   );
 }
 

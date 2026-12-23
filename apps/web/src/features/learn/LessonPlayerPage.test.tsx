@@ -571,10 +571,10 @@ describe('LessonPlayerPage', () => {
     );
     await startExercises();
     await answer('raw');
-    expect(status()).toBe('✓Correct. The taught answer is: life');
+    expect(status()).toBe('Correct. The taught answer is: life');
     fireEvent.click(button('Continue'));
     await answer('life');
-    expect(status()).toBe('✓Correct!');
+    expect(status()).toBe('Correct!');
   });
 
   it('counts wrong-then-right as correct and re-queues an exercise wrong twice', async () => {
@@ -587,12 +587,12 @@ describe('LessonPlayerPage', () => {
     // The second try needs a new answer: Enter again cannot spend it on the same one.
     expect(button('Check').getAttribute('aria-disabled')).toBe('true');
     await answer('a0');
-    expect(status()).toBe('✓Correct!');
+    expect(status()).toBe('Correct!');
     fireEvent.click(button('Continue'));
 
     await answer('x');
     await answer('y');
-    expect(status()).toBe('✗Not quite. The answer is: a1');
+    expect(status()).toBe('Not quite. The answer is: a1');
     fireEvent.click(button('Continue'));
 
     for (let i = 2; i < 10; i++) {
@@ -626,7 +626,7 @@ describe('LessonPlayerPage', () => {
     await startExercises();
     expect(api.POST).toHaveBeenCalledTimes(1); // starting the session
     await answer('a0');
-    expect(status()).toBe('✓Correct!');
+    expect(status()).toBe('Correct!');
     expect(api.POST).toHaveBeenCalledTimes(1);
   });
 
@@ -662,7 +662,7 @@ describe('LessonPlayerPage', () => {
     expect(button('Check')).toBeTruthy();
     fireEvent.change(input, { target: { value: 'a0' } });
     fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 });
-    expect(status()).toBe('✓Correct!');
+    expect(status()).toBe('Correct!');
   });
 
   it('keeps the Check button unusable until there is an answer', async () => {

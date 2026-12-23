@@ -26,7 +26,7 @@ export default function SignOutButton() {
 
   return (
     <>
-      <Button type="button" onClick={signOut}>
+      <Button type="button" variant="secondary" onClick={signOut}>
         {t('signOut')}
       </Button>
       {problem && <p role="alert">{problem}</p>}

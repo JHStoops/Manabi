@@ -9,9 +9,9 @@ describe('readableOn', () => {
     expect(contrastRatio('#ffffff', '#e8822a')).toBeCloseTo(2.74, 1);
   });
 
-  it('picks dark ink on light lesson colors and white on dark ones', () => {
-    expect(readableOn(sakuraLight.lessonColors.listening, '#ffffff', ink)).toBe(ink);
-    expect(readableOn(sakuraLight.lessonColors.review, '#ffffff', ink)).toBe(ink);
+  it('picks dark ink on light colors and white on dark ones', () => {
+    expect(readableOn('#e8822a', '#ffffff', ink)).toBe(ink);
+    expect(readableOn('#f2c230', '#ffffff', ink)).toBe(ink);
     expect(readableOn(sakuraLight.lessonColors.kanji, '#ffffff', ink)).toBe('#ffffff');
   });
 

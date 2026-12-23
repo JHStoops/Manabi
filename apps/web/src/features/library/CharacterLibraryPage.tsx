@@ -1,3 +1,4 @@
+import { Button, Segmented } from '../../ui';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link, useLocation } from 'react-router-dom';
@@ -25,13 +26,25 @@ import { VirtualGrid } from './VirtualGrid';
 // and searched by character, meaning or reading. The server filters and searches (GET /items).
 // FR-241: the Library shows the entry here only when the course plugin has character study.
 
-const Kinds = styled.div`
+/** FR-252: a row of scripts to practise, above the filters so it is met before the long grid. */
+const Practising = styled.section`
   display: flex;
-  gap: ${({ theme }) => theme.spacing(2)};
-  width: 100%;
-  button[aria-pressed='true'] {
-    border-color: ${({ theme }) => theme.colors.primary};
-    font-weight: 700;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(3)};
+  margin-bottom: ${({ theme }) => theme.spacing(5)};
+  h2 {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: ${({ theme }) => theme.fontSizes.body};
+  }
+  p,
+  a {
+    margin: 0;
+  }
+  p {
+    color: ${({ theme }) => theme.colors.textMuted};
+    font-size: ${({ theme }) => theme.fontSizes.small};
   }
 `;
 
@@ -158,14 +171,38 @@ export default function CharacterLibraryPage() {
     <>
       <BackLink to="/library">{t('area.library')}</BackLink>
       <h1>{t(`characters.title.${kind}`)}</h1>
+      {/* FR-252: practise a script's learned characters; the title is the plugin's, as given. */}
+      {scripts.length > 0 && (
+        <Practising aria-labelledby="character-practice">
+          <h2 id="character-practice">{t('characterPractice.heading')}</h2>
+          {scripts.map((script) =>
+            script.learned < CHARACTER_PRACTICE_MIN ? (
+              <p key={script.id}>
+                <Button type="button" variant="secondary" disabled>
+                  {script.title}
+                </Button>{' '}
+                {t('characterPractice.needMore', { min: CHARACTER_PRACTICE_MIN })}
+              </p>
+            ) : (
+              <Practice
+                key={script.id}
+                to={`/characters/${activeCourseId}/${encodeURIComponent(script.id)}`}
+                state={{ from: pathname }}
+              >
+                {script.title}
+              </Practice>
+            ),
+          )}
+        </Practising>
+      )}
       <Controls role="search" onSubmit={(e) => e.preventDefault()}>
-        <Kinds>
+        <Segmented role="group" aria-label={t('area.library')}>
           {(['kanji', 'kana'] as const).map((k) => (
             <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
               {t(`characters.kind.${k}`)}
             </button>
           ))}
-        </Kinds>
+        </Segmented>
         <label>
           {t('characters.search')}
           <input
@@ -229,30 +266,6 @@ export default function CharacterLibraryPage() {
           </select>
         </label>
       </Controls>
-      {/* FR-252: practise a script's learned characters; the title is the plugin's, as given. */}
-      {scripts.length > 0 && (
-        <section aria-labelledby="character-practice">
-          <h2 id="character-practice">{t('characterPractice.heading')}</h2>
-          {scripts.map((script) =>
-            script.learned < CHARACTER_PRACTICE_MIN ? (
-              <p key={script.id}>
-                <button type="button" disabled>
-                  {script.title}
-                </button>{' '}
-                {t('characterPractice.needMore', { min: CHARACTER_PRACTICE_MIN })}
-              </p>
-            ) : (
-              <Practice
-                key={script.id}
-                to={`/characters/${activeCourseId}/${encodeURIComponent(script.id)}`}
-                state={{ from: pathname }}
-              >
-                {script.title}
-              </Practice>
-            ),
-          )}
-        </section>
-      )}
       {/* FR-248: a radical filter leads to that component's page and practice. */}
       {query?.radical && (
         <p>
@@ -265,9 +278,9 @@ export default function CharacterLibraryPage() {
       {list.problem && (
         <p role="alert">
           {list.problem}{' '}
-          <button type="button" onClick={retry}>
+          <Button type="button" variant="secondary" onClick={retry}>
             {t('characters.retry')}
-          </button>
+          </Button>
         </p>
       )}
       {list.generation > 0 && !list.loading && !list.problem && list.items.length === 0 && (

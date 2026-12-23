@@ -12,7 +12,6 @@ import { Button, Textarea } from '../../ui';
 const NoteText = styled(Textarea)`
   display: block;
   width: 100%;
-  max-width: 40rem;
   margin-bottom: ${({ theme }) => theme.spacing(2)};
 `;
 

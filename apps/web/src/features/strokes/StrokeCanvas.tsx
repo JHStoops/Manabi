@@ -26,8 +26,8 @@ const Board = styled.div`
   width: ${SIZE}px;
   height: ${SIZE}px;
   margin: 0 auto;
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.small};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.large};
   background:
     linear-gradient(${({ theme }) => theme.colors.border}, ${({ theme }) => theme.colors.border})
       center / 1px 100% no-repeat,

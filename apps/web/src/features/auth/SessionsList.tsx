@@ -4,6 +4,7 @@ import type { Session } from '@manabi/core';
 import { useApi, useSessionDispatch } from '../../state/session';
 import { apiErrorMessage } from './ui';
 import { Button } from '../../ui';
+import { Rows } from '../../ui/Rows';
 
 // FR-004: the signed-in user's active sessions, each revocable.
 export default function SessionsList() {
@@ -42,16 +43,25 @@ export default function SessionsList() {
     <section aria-labelledby="sessions-heading">
       <h2 id="sessions-heading">{t('sessions.title')}</h2>
       {problem && <p role="alert">{problem}</p>}
-      <ul>
+      <Rows>
         {sessions?.map((session) => {
           const name = `${t(`sessions.kind.${session.clientKind}`)}${
             session.current ? ` (${t('sessions.current')})` : ''
           }, ${t('sessions.lastSeen', { date: new Date(session.lastSeenAt).toLocaleString() })}`;
           return (
             <li key={session.id}>
-              {name}{' '}
+              <div>
+                <strong>
+                  {t(`sessions.kind.${session.clientKind}`)}
+                  {session.current && ` (${t('sessions.current')})`}
+                </strong>
+                <small>
+                  {t('sessions.lastSeen', { date: new Date(session.lastSeenAt).toLocaleString() })}
+                </small>
+              </div>
               <Button
                 type="button"
+                variant="secondary"
                 onClick={() => revoke(session)}
                 aria-label={t('sessions.revokeNamed', { name })}
               >
@@ -60,7 +70,7 @@ export default function SessionsList() {
             </li>
           );
         })}
-      </ul>
+      </Rows>
     </section>
   );
 }

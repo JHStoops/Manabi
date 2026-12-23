@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { PromptWord } from '@manabi/core';
+import { floating } from '../../theme';
 import { Button } from '../../ui';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { Prompt } from './ui';
@@ -37,12 +38,9 @@ const Popover = styled.div`
   justify-items: start;
   gap: ${({ theme }) => theme.spacing(2)};
   margin-top: ${({ theme }) => theme.spacing(1)};
-  padding: ${({ theme }) => theme.spacing(3)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
-  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  padding: ${({ theme }) => theme.spacing(4)};
+  ${({ theme }) => floating(theme)};
+  font-size: 1.125rem;
   p {
     margin: 0;
   }

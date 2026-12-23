@@ -1,6 +1,7 @@
 // FR-243: English UI string catalog. Every visible string comes from here.
 export const en = {
   app: {
+    name: 'Manabi',
     loading: 'Loading…',
     confirmAction: '{{action}}: {{name}}?',
     courseLoadFailed: 'Your course could not be loaded. Check your connection and reload the page.',
@@ -85,6 +86,10 @@ export const en = {
     stories: 'Stories',
     story: '{{title}}: {{source}}, {{licence}}',
     software: 'Software and voices',
+    rubik:
+      'Text is set in Rubik, copyright the Rubik Project Authors, under the SIL Open Font License 1.1.',
+    lucide:
+      'Icons are from Lucide, under the ISC licence below. Some come from Feather, copyright (c) 2013-present Cole Bemis, under the MIT licence above.',
     hanziWriter: 'Stroke animations use Hanzi Writer by David Chanin, under the MIT licence:',
     kokoro:
       'Generated audio uses the Kokoro-82M voice model by hexgrad, under the Apache 2.0 licence.',
@@ -105,7 +110,10 @@ export const en = {
     noteCleared: 'Note cleared.',
     // FR-070: the kanji detail page.
     notKanji: 'This item is not a kanji.',
-    // FR-241: the Library landing page, one entry per area.
+    // FR-241: the Library landing page, one entry per area, in groups.
+    groups: { reference: 'Look things up', explore: 'Read and explore' },
+    lookUp: 'Look up a word',
+    find: 'Search',
     landing: {
       words: 'Every word in the course with its reading, meaning and stage.',
       dictionary: 'Look up any word, in the course or not, by its meaning, reading or spelling.',
@@ -314,8 +322,11 @@ export const en = {
   },
   // FR-113, FR-114: the Review tab and the review session.
   review: {
-    dueNow: 'Due now: {{count}}',
-    nothingDue: 'Nothing is due right now.',
+    dueNow_one: 'review due now',
+    dueNow_other: 'reviews due now',
+    about: 'Short answers on what you have learned, just before you would forget it.',
+    nothingDue: 'You are all caught up',
+    nothingDueText: 'Nothing is due right now. The next reviews are below.',
     start: 'Start review',
     intro: 'Questions: {{count}}. Leave any time: answers you gave are kept.',
     forecast: 'Next 7 days',
@@ -326,7 +337,6 @@ export const en = {
     capReached: "You've reached today's review limit. More tomorrow, or raise it in your profile.",
     // FR-115, Product Spec section 7: notices on the path; neither blocks a lesson.
     reviewFirst: '{{count}} reviews are due. Consider reviewing before new lessons.',
-    goReview: 'Go to reviews',
     newItemCapReached:
       "You've reached today's limit of new items. You can keep going, or review and come back tomorrow.",
   },
@@ -350,7 +360,7 @@ export const en = {
     none: 'No grammar points found.',
     notYetLearned: 'Not yet learned',
     notYetLearnedTag: '(not yet learned)',
-    level: 'Level {{level}}. ',
+    level: 'Level {{level}}',
     formation: 'Formation',
     wordType: 'Word type',
     form: 'Form',
@@ -363,7 +373,7 @@ export const en = {
   leaderboard: {
     title: 'This week',
     empty: 'Nobody has earned XP this week yet.',
-    row: '{{rank}}. {{name}}: {{xp}} XP',
+    xp: '{{xp}} XP',
     you: 'you',
     // FR-182 (#367): follow a learner from their row.
     follow: 'Follow',
@@ -498,13 +508,10 @@ export const en = {
   social: {
     friends: {
       title: 'Friends',
-      actions: 'Actions',
       empty: "You are not following anyone yet. Follow learners from this week's board.",
-      name: 'Name',
       streak: 'Streak',
       level: 'Level',
       weeklyXp: 'XP this week',
-      section: 'Section',
       unfollow: 'Unfollow',
       nudge: { nice_work: 'Nice work', keep_going: 'Keep going' },
       nudgeSent: 'Nudge sent',
@@ -747,12 +754,12 @@ export const en = {
     roles: { admin: 'Admin', learner: 'Learner' },
     users: {
       title: 'Users',
+      actions: 'Actions',
       username: 'Username',
       role: 'Role',
       lastActive: 'Last active',
       streak: 'Streak',
       status: 'Status',
-      actions: 'Actions',
       never: 'Never',
       enabled: 'Active',
       disabled: 'Disabled',
@@ -857,9 +864,26 @@ export const en = {
     done: 'Your password is changed. Sign in with it.',
     signIn: 'Back to sign in',
   },
-  // FR-020, FR-023: the Learn tab path screen.
+  // FR-020, FR-023, FR-265: the Learn tab: Today, and the whole path one step away.
   learn: {
+    today: 'Today',
     course: 'Course',
+    nextLesson: 'Next lesson',
+    lessonIn: '{{type}} in {{unit}}',
+    startLesson: 'Start lesson',
+    continueLesson: 'Continue lesson',
+    courseDone: 'You finished the course',
+    courseDoneText:
+      'Every lesson is complete. Reviews keep it fresh, and any lesson can be replayed.',
+    reviewsDue_one: 'review due',
+    reviewsDue_other: 'reviews due',
+    caughtUp: 'No reviews due',
+    nextReviews_one: '{{count}} comes due on {{day}}.',
+    nextReviews_other: '{{count}} come due on {{day}}.',
+    noneSoon: 'Finish a lesson to add items to review.',
+    wholePath: 'See the whole path',
+    path: 'Your path',
+    lessonsDone: '{{done}} of {{total}} lessons',
     availableCourses: 'Courses you can start',
     enroll: 'Enroll in {{title}}',
     noCourse: 'You are not enrolled in a course yet.',
@@ -874,6 +898,7 @@ export const en = {
     no: 'No',
     freezes_one: '{{count}} streak freeze',
     freezes_other: '{{count}} streak freezes',
+    lessonLabelShort: '{{title}}, {{state}}',
     lessonLabel: '{{title}}, {{type}} lesson, {{state}}',
     // FR-257: an unfinished lesson of several rounds, shown under its node and in its label.
     rounds: '{{done}} of {{total}} rounds done',
@@ -888,10 +913,13 @@ export const en = {
     },
     state: { locked: 'locked', available: 'available', completed: 'completed' },
     testOut: 'Test out of {{title}}',
+    testOutShort: 'Test out',
     // FR-259
     testOutSection: 'Test out of the whole section: {{title}}',
     // FR-057: the optional unit challenge node.
-    challengeLabel: 'Challenge for {{title}}, optional, {{state}}',
+    challenge: 'Challenge',
+    challengeOptional: 'Optional',
+    challengeLabel: 'Challenge, optional, for {{title}}, {{state}}',
   },
   // FR-057, FR-058: the unit challenge, played by the lesson player.
   challenge: {

@@ -7,7 +7,7 @@ import { STUDY_LIST_NAME_MAX } from '@manabi/core';
 import type { StudyListSummary } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { panel, tapTarget } from '../../theme';
 import { Button, Field } from '../../ui';
 import { BackLink } from './BackLink';
 
@@ -23,15 +23,14 @@ const Lists = styled.ul`
   gap: ${({ theme }) => theme.spacing(2)};
   li {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: ${({ theme }) => theme.spacing(2)};
-    padding: ${({ theme }) => theme.spacing(2)};
-    background: ${({ theme }) => theme.colors.surface};
-    border: 1px solid ${({ theme }) => theme.colors.border};
-    border-radius: ${({ theme }) => theme.radii.medium};
+    ${({ theme }) => panel(theme)};
+    padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(2)}
+      ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
   }
   form {
+    flex: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -42,6 +41,8 @@ const Lists = styled.ul`
 const Open = styled(Link)`
   ${({ theme }) => tapTarget(theme)};
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -57,7 +58,12 @@ const Create = styled.form`
   flex-wrap: wrap;
   align-items: flex-end;
   gap: ${({ theme }) => theme.spacing(2)};
-  margin-bottom: ${({ theme }) => theme.spacing(4)};
+  margin-bottom: ${({ theme }) => theme.spacing(5)};
+  label {
+    flex: 1 1 14rem;
+    max-width: 28rem;
+    margin: 0;
+  }
 `;
 
 function ListRow({
@@ -124,7 +130,7 @@ function ListRow({
       </Open>
       <Button
         type="button"
-        variant="secondary"
+        variant="quiet"
         aria-label={t('studyLists.renameList', { name: list.name })}
         onClick={() => {
           setName(list.name);
@@ -135,7 +141,7 @@ function ListRow({
       </Button>
       <Button
         type="button"
-        variant="secondary"
+        variant="quiet"
         aria-label={t('studyLists.deleteList', { name: list.name })}
         onClick={remove}
       >

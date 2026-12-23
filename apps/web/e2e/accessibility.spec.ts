@@ -33,6 +33,7 @@ test('the learner’s screens have no serious accessibility problem', async ({ p
   await expect(page.getByRole('button', { name: /Kana lesson, available/ })).toBeVisible();
   for (const path of [
     '/learn',
+    '/learn/path',
     '/review',
     '/library',
     '/library/kanji',
@@ -97,7 +98,8 @@ test('every theme has enough contrast (NFR-30)', async ({ page }, testInfo) => {
       });
       expect(saved.ok()).toBe(true);
       const found: string[] = [];
-      for (const path of ['/learn', '/library/kanji', '/profile']) await visit(page, path, found);
+      for (const path of ['/learn', '/learn/path', '/library/kanji', '/profile'])
+        await visit(page, path, found);
       problems.push(...found.map((problem) => `${theme} ${colorMode} ${problem}`));
     }
   }

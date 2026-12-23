@@ -79,7 +79,8 @@ describe('ProfilePage', () => {
     expect((study.getByLabelText('Drawing exercises') as HTMLInputElement).checked).toBe(true);
     expect((study.getByLabelText(/word bank/) as HTMLInputElement).checked).toBe(false);
     const display = group('Display');
-    expect((display.getByLabelText('Theme') as HTMLSelectElement).value).toBe('sakura');
+    expect((display.getByRole('radio', { name: 'Sakura' }) as HTMLInputElement).checked).toBe(true);
+    expect(display.getAllByRole('radio')).toHaveLength(5);
     expect((display.getByLabelText('Light or dark') as HTMLSelectElement).value).toBe('system');
     expect((display.getByLabelText('Furigana') as HTMLSelectElement).value).toBe('unlearned');
     expect((display.getByLabelText('Japanese text size') as HTMLSelectElement).value).toBe(
@@ -117,7 +118,7 @@ describe('ProfilePage', () => {
     const patch = jest.fn().mockImplementation((_url, { body }) =>
       Promise.resolve({
         ...user,
-        displayName: body.displayName,
+        displayName: body.displayName ?? user.displayName,
         settings: { ...user.settings, ...body.settings },
       }),
     );
@@ -126,7 +127,7 @@ describe('ProfilePage', () => {
     fireEvent.change(display, { target: { value: ' Hanako ' } });
     fireEvent.change(screen.getByLabelText('Daily goal'), { target: { value: '50' } });
     fireEvent.change(screen.getByLabelText('Reviews per day'), { target: { value: '250' } });
-    fireEvent.change(screen.getByLabelText('Theme'), { target: { value: 'sumi' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Sumi' }));
     fireEvent.change(screen.getByLabelText(/Avatar initial/), { target: { value: 'は' } });
     fireEvent.click(screen.getByLabelText('Reduce motion'));
     fireEvent.click(screen.getByLabelText('Allow nudges from friends'));

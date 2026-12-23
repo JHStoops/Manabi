@@ -1,3 +1,5 @@
+import { ChevronRight } from 'lucide-react';
+import { LinkRows } from './layout';
 import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
@@ -11,20 +13,29 @@ import { BackLink } from './BackLink';
 // FR-253: the active course's stories by level, in path order, each with its progress. Nothing is
 // locked: a story beyond the learner's path is readable and marked (as the grammar reference).
 
-const List = styled.ul`
-  list-style: none;
-  margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  padding: 0;
-  li a {
-    ${({ theme }) => tapTarget(theme)};
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: ${({ theme }) => theme.spacing(1)} ${({ theme }) => theme.spacing(2)};
-    padding: ${({ theme }) => theme.spacing(2)} 0;
+const Story = styled(Link)`
+  ${({ theme }) => tapTarget(theme)};
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(4)};
+  padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)};
+  color: ${({ theme }) => theme.colors.text};
+  text-decoration: none;
+  > span:first-of-type {
+    font-size: 1.75rem;
+    line-height: 1;
   }
-  small {
-    color: ${({ theme }) => theme.colors.textMuted};
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+  &:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 `;
 
@@ -64,27 +75,30 @@ export default function StoriesPage() {
       {[...groups].map(([level, list]) => (
         <section key={level}>
           <h2>{level}</h2>
-          <List>
+          <LinkRows>
             {list.map((story) => (
               <li key={story.key}>
-                <Link to={`/library/stories/${encodeURIComponent(story.key)}`}>
+                <Story to={`/library/stories/${encodeURIComponent(story.key)}`}>
                   {story.icon && <span aria-hidden="true">{story.icon}</span>}
-                  <strong>{story.title}</strong>
-                  <small>
-                    {story.position >= story.sentenceCount
-                      ? t('stories.status.done')
-                      : story.position > 0
-                        ? t('stories.status.progress', {
-                            position: story.position,
-                            total: story.sentenceCount,
-                          })
-                        : t('stories.status.new')}
-                  </small>
-                  {story.beyond && <em>{t('stories.beyondTag')}</em>}
-                </Link>
+                  <div>
+                    <strong>{story.title}</strong>
+                    <small>
+                      {story.position >= story.sentenceCount
+                        ? t('stories.status.done')
+                        : story.position > 0
+                          ? t('stories.status.progress', {
+                              position: story.position,
+                              total: story.sentenceCount,
+                            })
+                          : t('stories.status.new')}
+                    </small>
+                    {story.beyond && <em>{` · ${t('stories.beyondTag')}`}</em>}
+                  </div>
+                  <ChevronRight size={20} aria-hidden="true" />
+                </Story>
               </li>
             ))}
-          </List>
+          </LinkRows>
         </section>
       ))}
     </>

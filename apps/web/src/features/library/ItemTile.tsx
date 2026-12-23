@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { RETIRED_STAGE, STAGE_BANDS } from '@manabi/core';
 import type { Stage, StageBand } from '@manabi/core';
+import { fieldEdge } from '../../theme';
 
 const Tile = styled.div`
   display: inline-flex;
@@ -11,6 +12,9 @@ const Tile = styled.div`
   padding: ${({ theme }) => theme.spacing(2)};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.medium};
+  a:hover > & {
+    border-color: ${({ theme }) => fieldEdge(theme)};
+  }
   background: ${({ theme }) => theme.colors.surface};
   small {
     color: ${({ theme }) => theme.colors.textMuted};
@@ -32,6 +36,11 @@ const GridTile = styled(Tile)`
   box-sizing: border-box;
   width: 100%;
   height: 100%;
+  padding: ${({ theme }) => theme.spacing(1)};
+  small {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
 `;
 
 const Ringed = styled.span`

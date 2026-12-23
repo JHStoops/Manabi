@@ -9,12 +9,29 @@ import { ChoiceButton } from './ui';
 
 const Options = styled.div`
   display: grid;
-  gap: ${({ theme }) => theme.spacing(2)};
+  gap: ${({ theme }) => theme.spacing(3)};
+  button {
+    justify-content: flex-start;
+    gap: ${({ theme }) => theme.spacing(3)};
+    min-height: 60px;
+    text-align: start;
+  }
 `;
 
 const Shortcut = styled.span`
-  margin-right: ${({ theme }) => theme.spacing(2)};
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 8px;
   color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.fontSizes.small};
+  /* A phone has no keys to hint at. */
+  @media (hover: none) {
+    display: none;
+  }
 `;
 
 export default function ChoiceRenderer({

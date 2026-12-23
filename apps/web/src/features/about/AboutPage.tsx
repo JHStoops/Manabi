@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { DatasetList, StorySummary } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { safeHref, WebLink } from '../../ui';
+import { well } from '../../theme';
 import { useApi } from '../../state/session';
 
 // The MIT licence requires this notice to ship with Hanzi Writer, which is in the bundle.
@@ -28,9 +29,35 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`;
 
+// The ISC licence requires the same of Lucide's icons.
+const LUCIDE_LICENCE = `ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.`;
+
 // Wraps on narrow screens instead of scrolling sideways.
 const Licence = styled.pre`
+  ${({ theme }) => well(theme)};
+  padding: ${({ theme }) => theme.spacing(4)};
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: ${({ theme }) => theme.fontSizes.small};
+`;
+
+const Page = styled.div`
+  max-width: 760px;
+  margin: 0 auto;
 `;
 
 /**
@@ -57,7 +84,7 @@ export default function AboutPage() {
   }, [api, t]);
 
   return (
-    <>
+    <Page>
       <h1>{t('about.title')}</h1>
       <section aria-labelledby="about-datasets">
         <h2 id="about-datasets">{t('about.datasets')}</h2>
@@ -103,8 +130,11 @@ export default function AboutPage() {
         <h2 id="about-software">{t('about.software')}</h2>
         <p>{t('about.hanziWriter')}</p>
         <Licence>{HANZI_WRITER_LICENCE}</Licence>
+        <p>{t('about.lucide')}</p>
+        <Licence>{LUCIDE_LICENCE}</Licence>
+        <p>{t('about.rubik')}</p>
         <p>{t('about.kokoro')}</p>
       </section>
-    </>
+    </Page>
   );
 }

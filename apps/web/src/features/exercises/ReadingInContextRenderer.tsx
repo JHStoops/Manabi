@@ -8,7 +8,7 @@ import type { ExerciseRendererProps } from './registry';
 
 const Word = styled.p`
   margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  font-size: ${({ theme }) => theme.fontSizes.title};
+  font-size: 3rem;
   color: ${({ theme }) => theme.colors.text};
   text-align: center;
 `;

@@ -14,7 +14,8 @@ const Sentence = styled.p`
   align-items: center;
   gap: ${({ theme }) => theme.spacing(1)};
   margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  font-size: ${({ theme }) => theme.fontSizes.title};
+  font-size: 1.75rem;
+  line-height: 1.5;
   color: ${({ theme }) => theme.colors.text};
 `;
 

@@ -1,3 +1,5 @@
+import { Actions } from './layout';
+import { panel } from '../../theme';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
@@ -23,6 +25,9 @@ const Items = styled.ul`
   gap: ${({ theme }) => theme.spacing(2)};
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   li {
+    ${({ theme }) => panel(theme)};
+    padding: ${({ theme }) => theme.spacing(3)};
+    border-radius: ${({ theme }) => theme.radii.medium};
     display: flex;
     flex-direction: column;
     gap: ${({ theme }) => theme.spacing(1)};
@@ -31,6 +36,16 @@ const Items = styled.ul`
   li > button {
     margin-top: auto;
     align-self: flex-start;
+  }
+  /* The item's tile gives its frame to the cell. */
+  [data-stage-band] {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
   small {
     color: ${({ theme }) => theme.colors.textMuted};
@@ -83,9 +98,11 @@ export default function StudyListPage() {
       <h1>{list.name}</h1>
       <p>{t('studyLists.counts', { count: list.items.length, learned })}</p>
       {learned > 0 ? (
-        <Practice to={`/study-list/${list.id}`} state={{ from: pathname }}>
-          {t('studyLists.practise')}
-        </Practice>
+        <Actions>
+          <Practice to={`/study-list/${list.id}`} state={{ from: pathname }}>
+            {t('studyLists.practise')}
+          </Practice>
+        </Actions>
       ) : (
         <p>
           <Button type="button" variant="secondary" disabled aria-describedby="nothing-learned">

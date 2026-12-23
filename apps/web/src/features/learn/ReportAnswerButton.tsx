@@ -8,16 +8,20 @@ import { apiErrorMessage } from '../auth/ui';
 
 const Report = styled(Button)`
   align-self: flex-start;
-  margin-bottom: ${({ theme }) => theme.spacing(3)};
-  padding: ${({ theme }) => theme.spacing(2)} 0;
+  margin: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   font-size: ${({ theme }) => theme.fontSizes.small};
 `;
 
 const Note = styled.p`
-  margin: 0 0 ${({ theme }) => theme.spacing(3)};
+  && {
+    margin: 0;
+  }
   font-size: ${({ theme }) => theme.fontSizes.small};
   &:empty {
-    margin: 0;
+    margin-top: -${({ theme }) => theme.spacing(3)};
   }
 `;
 

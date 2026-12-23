@@ -131,7 +131,6 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   // progress is exactly as it was.
   await page.context().clearCookies();
   await page.context().addCookies(learnerCookies);
-  await page.goto('/learn');
   await showSection(page, section);
   await expect(page.getByRole('button', { name: `${lesson}, Kana lesson, locked` })).toBeVisible();
   expect(await progressOf(username)).toEqual(progressBefore);

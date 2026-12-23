@@ -17,9 +17,12 @@ beforeAll(() => {
 afterEach(cleanup);
 
 describe('LessonResults', () => {
-  it('shows XP earned and progress within the level', () => {
-    render(<LessonResults xpEarned={15} totalXp={350} />);
-    expect(screen.getByText('+15 XP')).toBeTruthy();
+  it('shows progress within the level', () => {
+    render(
+      <AppThemeProvider>
+        <LessonResults totalXp={350} />
+      </AppThemeProvider>,
+    );
     expect(screen.getByText('Level 3')).toBeTruthy();
     const bar = screen.getByRole('progressbar', { name: 'Progress to level 4' });
     expect(bar.getAttribute('value')).toBe('50');
@@ -36,7 +39,6 @@ describe('LessonResults', () => {
         <SessionProvider>
           <AppThemeProvider>
             <LessonResults
-              xpEarned={15}
               totalXp={350}
               lang="ja"
               taught={[
@@ -53,7 +55,11 @@ describe('LessonResults', () => {
     await screen.findByRole('button', { name: 'Add to list: 水' });
     screen.getByRole('button', { name: 'Add to list: 米' });
     cleanup();
-    render(<LessonResults xpEarned={15} totalXp={350} />);
+    render(
+      <AppThemeProvider>
+        <LessonResults totalXp={350} />
+      </AppThemeProvider>,
+    );
     expect(screen.queryByRole('heading', { name: 'Taught in this lesson' })).toBeNull();
   });
 });

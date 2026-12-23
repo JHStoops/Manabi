@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import styled from '@emotion/styled';
+import { ListPlus } from 'lucide-react';
+import { floating } from '../../theme';
 import { useTranslation } from 'react-i18next';
 import { STUDY_LIST_NAME_MAX } from '@manabi/core';
 import type { StudyListSummary } from '@manabi/core';
@@ -28,10 +30,8 @@ const Popup = styled.div<{ up: boolean; left: boolean }>`
   max-height: 60vh;
   overflow-y: auto;
   padding: ${({ theme }) => theme.spacing(2)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
+  ${({ theme }) => floating(theme)};
+  margin: ${({ theme }) => theme.spacing(1)} 0;
   form {
     display: flex;
     flex-direction: column;
@@ -39,6 +39,7 @@ const Popup = styled.div<{ up: boolean; left: boolean }>`
 `;
 
 const MenuItem = styled(Button)`
+  width: 100%;
   justify-content: flex-start;
   text-align: left;
 `;
@@ -53,12 +54,15 @@ export function AddToList({
   itemKey,
   label,
   up = false,
+  compact = false,
 }: {
   itemKey: string;
   /** The item as text, so each button names its item where many are listed. */
   label?: string;
   /** Opens the menu above the button (for a card pinned to the bottom of the screen). */
   up?: boolean;
+  /** Icon only, for rows of a list; needs `label`. */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
@@ -190,7 +194,9 @@ export function AddToList({
         aria-label={label ? t('studyLists.addItem', { item: label }) : undefined}
         onClick={toggle}
       >
-        {t('studyLists.add')}
+        <ListPlus size={20} aria-hidden="true" />
+        {/* Beside other rows of the same, the icon says it; the name is in the label. */}
+        {!compact && t('studyLists.add')}
       </Button>
       {open && (
         <Popup ref={popupRef} up={up} left={left} onKeyDown={onKeyDown}>

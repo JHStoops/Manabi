@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
@@ -13,7 +14,9 @@ export default function DictionaryPage() {
   const { activeCourseId } = useSettings();
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
-  const [search, setSearch] = useState('');
+  // The Library's look-up box hands its word over in the address.
+  const [params] = useSearchParams();
+  const [search, setSearch] = useState(() => params.get('q') ?? '');
   const q = useDebounced(search, SEARCH_DELAY_MS).trim();
 
   if (activeCourseId === null) return <p>{t('dictionary.noCourse')}</p>;

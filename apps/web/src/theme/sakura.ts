@@ -1,15 +1,17 @@
 import type { ManabiTheme } from './types';
 
-// PLACEHOLDER palette; real design tokens come later.
+// The design tokens every theme shares, and the default theme. Pages are near neutral, with only a
+// hint of the theme; its color is kept for actions and progress.
 export const spacing = (units: number): string => `${units * 4}px`;
-export const radii = { small: '8px', medium: '16px', pill: '999px' };
-export const fontSizes = { small: '0.875rem', body: '1rem', title: '1.5rem', display: '2rem' };
+export const radii = { small: '10px', medium: '14px', large: '22px', pill: '999px' };
+export const fontSizes = { small: '0.875rem', body: '1rem', title: '1.375rem', display: '2rem' };
+// Each at least 3:1 under a white icon and against every theme's page (WCAG 1.4.11).
 export const lessonColors = {
-  vocabulary: '#2f7de1',
-  kanji: '#8a4fd8',
-  grammar: '#2e9d5b',
-  listening: '#e8822a',
-  review: '#d4a017',
+  vocabulary: '#2673d9',
+  kanji: '#8449d1',
+  grammar: '#23864b',
+  listening: '#c75f18',
+  review: '#a87600',
 };
 // Mid-tones: at least 3:1 against every theme's surface, light and dark (WCAG 1.4.11).
 export const stageColors = {
@@ -29,13 +31,13 @@ export const sakuraLight: ManabiTheme = {
   name: 'sakura',
   mode: 'light',
   colors: {
-    background: '#fff8fa',
+    background: '#f8f6f7',
     surface: '#ffffff',
-    text: '#2b1d22',
-    textMuted: '#6e5a62',
-    primary: '#c2185b',
+    text: '#241b20',
+    textMuted: '#65595f',
+    primary: '#bf1f5c',
     primaryText: '#ffffff',
-    border: '#f0d5de',
+    border: '#e5dfe2',
     correct: '#2e7d32',
     tryAgain: '#a15c00',
     wrong: '#c62828',
@@ -52,13 +54,13 @@ export const sakuraDark: ManabiTheme = {
   name: 'sakura',
   mode: 'dark',
   colors: {
-    background: '#1c1317',
-    surface: '#271b21',
-    text: '#f6e9ee',
-    textMuted: '#b8a0aa',
-    primary: '#f08cb0',
-    primaryText: '#1c1317',
-    border: '#3d2a33',
+    background: '#161315',
+    surface: '#201c1e',
+    text: '#f3eef0',
+    textMuted: '#aba1a6',
+    primary: '#f291b4',
+    primaryText: '#2a0d18',
+    border: '#383134',
     correct: '#66bb6a',
     tryAgain: '#ffb74d',
     wrong: '#ef5350',

@@ -43,10 +43,7 @@ describe('Button', () => {
     expect(css('quiet')).not.toBe(css('primary'));
     const primary = getComputedStyle(screen.getByRole('button', { name: 'primary' }));
     expect(primary.minHeight).toBe('44px');
-    expect(primary.fontWeight).toBe('700');
-    expect(
-      getComputedStyle(screen.getByRole('button', { name: 'quiet' })).textDecoration,
-    ).toContain('underline');
+    expect(primary.fontWeight).toBe('600');
     // Quiet opts out of the ledge that secondary keeps.
     const shadow = (name: string) =>
       getComputedStyle(screen.getByRole('button', { name })).boxShadow;

@@ -116,9 +116,9 @@ describe('KanjiDetailPage', () => {
     screen.getByText('Loading…');
   });
 
-  it('gives the Library back link a 44 px tap target (#260, IF-03)', async () => {
+  it('gives the back link a 44 px tap target (#260, IF-03)', async () => {
     mount(detail);
-    const style = getComputedStyle(await screen.findByRole('link', { name: 'Library' }));
+    const style = getComputedStyle(await screen.findByRole('link', { name: 'Kanji' }));
     expect(style.minHeight).toBe('44px');
     expect(style.minWidth).toBe('44px');
   });
@@ -166,7 +166,7 @@ describe('KanjiDetailPage', () => {
     expect(items[0]!.textContent).toContain('Stage 4');
     expect(items[1]!.textContent).toContain('Not started');
     // FR-093 (owner decision on #76): a listed word opens its word card.
-    expect(within(items[0]!).getByRole('button', { name: '食べる' })).toBeTruthy();
+    expect(within(items[0]!.closest('li')!).getByRole('button', { name: '食べる' })).toBeTruthy();
   });
 
   it('gives component links and listed words a 44 px tap target', async () => {
@@ -174,7 +174,7 @@ describe('KanjiDetailPage', () => {
     const words = await screen.findAllByText(/to eat/);
     for (const target of [
       await screen.findByRole('link', { name: '良' }),
-      ...words.map((li) => li.querySelector('[role="button"]')!),
+      ...words.map((el) => el.closest('li')!.querySelector('[role="button"]')!),
     ]) {
       const style = getComputedStyle(target);
       expect(style.minHeight).toBe('44px');

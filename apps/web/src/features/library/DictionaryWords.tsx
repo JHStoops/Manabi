@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { DictionaryEntry, DictionaryQuery } from '@manabi/core';
 import { tapTarget } from '../../theme';
-import { Button } from '../../ui';
+import { Button, Segmented } from '../../ui';
 import { useDictionaryList } from './itemList';
 
 // FR-263, FR-264: the words the dictionary has for a search or a character, with the switch
@@ -12,11 +12,8 @@ import { useDictionaryList } from './itemList';
 
 const PAGE = 30;
 
-const Switch = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing(2)};
-  margin-bottom: ${({ theme }) => theme.spacing(3)};
+const Switch = styled(Segmented)`
+  margin-bottom: ${({ theme }) => theme.spacing(4)};
 `;
 
 const Entries = styled.ul`
@@ -26,8 +23,11 @@ const Entries = styled.ul`
     padding: 0;
     list-style: none;
   }
+  > li > strong {
+    font-size: 1.25rem;
+  }
   > li {
-    padding: ${({ theme }) => theme.spacing(3)} 0;
+    padding: ${({ theme }) => theme.spacing(4)} 0;
     border-bottom: 1px solid ${({ theme }) => theme.colors.border};
     overflow-wrap: anywhere;
   }
@@ -100,15 +100,14 @@ export function DictionaryWords({
     <>
       <Switch role="group" aria-label={t('dictionary.show')}>
         {(['common', 'all'] as const).map((choice) => (
-          <Button
+          <button
             key={choice}
             type="button"
-            variant={words === choice ? 'primary' : 'secondary'}
             aria-pressed={words === choice}
             onClick={() => setWords(choice)}
           >
             {t(`dictionary.${choice}`)}
-          </Button>
+          </button>
         ))}
       </Switch>
       {searched && list.items.length > 0 && (

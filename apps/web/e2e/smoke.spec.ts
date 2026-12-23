@@ -40,6 +40,6 @@ for (const viewport of [
       await page.keyboard.press('Tab');
       await expect(tab).toBeFocused();
     }
-    await expect(page.getByRole('heading', { name: 'Learn' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
   });
 }

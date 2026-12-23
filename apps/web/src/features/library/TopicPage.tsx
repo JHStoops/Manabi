@@ -1,3 +1,5 @@
+import { Actions } from './layout';
+import { panel } from '../../theme';
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
@@ -22,9 +24,22 @@ export const Words = styled.ul`
   gap: ${({ theme }) => theme.spacing(2)};
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   li {
+    ${({ theme }) => panel(theme)};
+    padding: ${({ theme }) => theme.spacing(3)};
+    border-radius: ${({ theme }) => theme.radii.medium};
     display: flex;
     flex-direction: column;
     gap: ${({ theme }) => theme.spacing(1)};
+  }
+  /* The item's tile gives its frame to the cell. */
+  [data-stage-band] {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
   small {
     color: ${({ theme }) => theme.colors.textMuted};
@@ -67,9 +82,11 @@ export default function TopicPage() {
       </h1>
       <p>{t('topics.learned', { learned: topic.learned, total: topic.total })}</p>
       {topic.words.some((w) => w.taught) ? (
-        <Practice to={`/topic/${encodeURIComponent(topic.key)}`} state={{ from: pathname }}>
-          {t('topics.practise')}
-        </Practice>
+        <Actions>
+          <Practice to={`/topic/${encodeURIComponent(topic.key)}`} state={{ from: pathname }}>
+            {t('topics.practise')}
+          </Practice>
+        </Actions>
       ) : (
         <p>{t('topics.nothingTaught')}</p>
       )}

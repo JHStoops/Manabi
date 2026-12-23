@@ -1,9 +1,8 @@
+import { Actions, Glyph, Header, ItemPage, Lines } from './layout';
 import { useContext, useEffect, useState } from 'react';
-import styled from '@emotion/styled';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { LibraryItem, LibraryItemDetail } from '@manabi/core';
-import { tapTarget } from '../../theme';
 import { useApi } from '../../state/session';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { SpeakerButtons } from '../audio/SpeakerButton';
@@ -21,51 +20,6 @@ import { PracticeLink } from './PracticeLink';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji library: "The same stroke animation, trace
 // and draw features apply to kana"): one kana from GET /items/:key, with the kanji page's canvas.
-
-const Page = styled.article`
-  max-width: 40rem;
-  margin: 0 auto;
-  overflow-wrap: anywhere;
-  section {
-    margin-top: ${({ theme }) => theme.spacing(4)};
-  }
-  h2 {
-    font-size: ${({ theme }) => theme.fontSizes.body};
-  }
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  /* IF-03: word links are tappable at 44 px. */
-  li a {
-    ${({ theme }) => tapTarget(theme)};
-    display: inline-flex;
-    align-items: center;
-  }
-`;
-
-const Glyph = styled.span`
-  font-size: 5rem;
-  line-height: 1;
-`;
-
-const Header = styled.header`
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing(3)};
-  p {
-    margin: 0;
-  }
-`;
-
-const Actions = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing(2)};
-`;
 
 type Kana = { character: string; script: 'hiragana' | 'katakana'; romaji: string };
 
@@ -118,7 +72,7 @@ export default function KanaDetailPage() {
   const hasCanvas = [...kana.character].length === 1;
 
   return (
-    <Page>
+    <ItemPage>
       <BackLink to="/library">{t('area.library')}</BackLink>
       <Header>
         <Glyph lang={plugin.code}>{kana.character}</Glyph>
@@ -138,8 +92,8 @@ export default function KanaDetailPage() {
       <Actions>
         {item.taught && <PracticeLink itemKey={item.key} />}
         <AddToList itemKey={item.key} />
+        <ItemProgressButtons item={item} onChange={setItem} />
       </Actions>
-      <ItemProgressButtons item={item} onChange={setItem} />
 
       {hasCanvas && (
         <section aria-labelledby="a-strokes">
@@ -149,16 +103,18 @@ export default function KanaDetailPage() {
             character={kana.character}
             mode={practice ? 'trace' : 'animate'}
           />
-          <Button variant="secondary" type="button" onClick={() => setPractice(!practice)}>
-            {t(practice ? 'library.watchAnimation' : 'library.practiceDrawing')}
-          </Button>
+          <Actions>
+            <Button variant="secondary" type="button" onClick={() => setPractice(!practice)}>
+              {t(practice ? 'library.watchAnimation' : 'library.practiceDrawing')}
+            </Button>
+          </Actions>
         </section>
       )}
 
       {words.length > 0 && (
         <section aria-labelledby="a-words">
           <h2 id="a-words">{t('library.words')}</h2>
-          <ul>
+          <Lines>
             {words.map((w) => {
               // The plugin reads the word (#368), not lang-ja's data shape.
               const word = listedWord(plugin, w);
@@ -180,10 +136,10 @@ export default function KanaDetailPage() {
                 </li>
               );
             })}
-          </ul>
+          </Lines>
         </section>
       )}
       <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
-    </Page>
+    </ItemPage>
   );
 }

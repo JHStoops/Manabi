@@ -37,6 +37,6 @@ export interface ManabiTheme {
   /** Path section color bands, cycled in section order; kana lessons take their section's color. */
   sectionColors: string[];
   spacing: (units: number) => string;
-  radii: { small: string; medium: string; pill: string };
+  radii: { small: string; medium: string; large: string; pill: string };
   fontSizes: { small: string; body: string; title: string; display: string };
 }

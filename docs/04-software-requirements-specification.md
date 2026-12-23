@@ -249,6 +249,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-262 | Keep every checked answer of an unfinished lesson, unit challenge or practice session (every session FR-050 keeps) on the server, for 24 hours after the learner last opened it or answered. Reopening it says how far the learner had come and goes on with the exercises not answered yet; teaching cards already passed do not show again, and exercises answered wrong still come back at the end (FR-047). The first answer saved for an exercise is the one graded on completion | PR-1 | v1.0 |
 | FR-263 | Let a learner look up any word of the course's full dictionary (Japanese: every JMdict entry), by its written form, reading (kana or romaji) or English meaning. Best matches come first, then course words by level, then common words. A switch shows common words (the dataset's, and every course word) or all words, and starts on common words. An entry that is a course word shows its level and links to it; the others say they are not on the course's lists. Vulgar and derogatory senses show only when the word itself is searched | PR-32 | v1.0 |
 | FR-264 | List, on a kanji's page, after the course's words (each with its level), the other dictionary words written with it: common words, or all words with the switch of FR-263 | PR-30 | v1.0 |
+| FR-265 | Open the Learn tab on a Today page that shows the daily goal, the streak, the next lesson with a button that starts or continues it, the number of reviews due and the next stretch of the path, and link from it to the whole path on a page of its own (FR-020, FR-258) | PR-1 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -354,7 +355,7 @@ Every PRD requirement maps to at least one requirement here.
 
 | PRD | Topic | SRS requirements |
 | --- | --- | --- |
-| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257, FR-258 |
+| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257, FR-258, FR-265 |
 | PR-2 | Lesson types | FR-040 |
 | PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056, FR-138, FR-257 |
 | PR-4 | Immediate feedback, retry | FR-046, FR-047, FR-053, FR-054 |

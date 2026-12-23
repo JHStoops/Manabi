@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
+import { Check } from 'lucide-react';
 import type { MatchPairsPayload } from '@manabi/core';
 import { clipUrl, useSpeech } from '../audio/speech';
 import type { ExerciseRendererProps } from './registry';
@@ -13,18 +14,23 @@ import { ChoiceButton, Prompt, shuffled } from './ui';
 const Columns = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: ${({ theme }) => theme.spacing(2)};
+  gap: ${({ theme }) => theme.spacing(3)};
 `;
 
 const Column = styled.div`
+  align-content: start;
+  button {
+    min-height: 60px;
+    overflow-wrap: anywhere;
+  }
   display: grid;
-  gap: ${({ theme }) => theme.spacing(2)};
+  gap: ${({ theme }) => theme.spacing(3)};
 `;
 
 type Side = 'term' | 'match';
 
 // NFR-31: a matched pair is marked by an icon, not color alone.
-const matchedIcon = '✓';
+const matchedIcon = <Check size={18} strokeWidth={3} aria-hidden="true" />;
 
 export default function MatchPairsRenderer({
   payload,
@@ -68,7 +74,7 @@ export default function MatchPairsRenderer({
         aria-pressed={selected?.side === side && selected.index === index}
         onClick={() => tap(side, index)}
       >
-        {done && <span aria-hidden="true">{matchedIcon} </span>}
+        {done && matchedIcon}
         {text}
       </ChoiceButton>
     );

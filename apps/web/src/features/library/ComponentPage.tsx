@@ -1,3 +1,4 @@
+import { Actions } from './layout';
 import { useContext, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -61,12 +62,14 @@ export default function ComponentPage() {
       </h1>
       <p>{t('components.learned', { learned: detail.learned, total: detail.total })}</p>
       {detail.members.some((m) => m.taught) ? (
-        <Practice
-          to={`/component/${activeCourseId}/${encodeURIComponent(detail.component)}`}
-          state={{ from: pathname }}
-        >
-          {t('components.practise')}
-        </Practice>
+        <Actions>
+          <Practice
+            to={`/component/${activeCourseId}/${encodeURIComponent(detail.component)}`}
+            state={{ from: pathname }}
+          >
+            {t('components.practise')}
+          </Practice>
+        </Actions>
       ) : (
         <p>{t('components.nothingTaught')}</p>
       )}

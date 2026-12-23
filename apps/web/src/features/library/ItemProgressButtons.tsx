@@ -1,7 +1,15 @@
+import styled from '@emotion/styled';
+import { Button } from '../../ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LibraryItemDetail } from '@manabi/core';
 import { useApi } from '../../state/session';
+
+const Row = styled.span`
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+`;
 
 /**
  * FR-116: on an item in the learner's reviews, send it back to stage 1 or retire it. The server
@@ -41,18 +49,18 @@ export function ItemProgressButtons(props: {
   }
 
   return (
-    <p>
+    <Row>
       {item.stage !== 1 && (
-        <button type="button" disabled={busy} onClick={() => void change('reset')}>
+        <Button variant="quiet" type="button" disabled={busy} onClick={() => void change('reset')}>
           {t('itemProgress.reset')}
-        </button>
-      )}{' '}
+        </Button>
+      )}
       {item.stage !== 8 && (
-        <button type="button" disabled={busy} onClick={() => void change('retire')}>
+        <Button variant="quiet" type="button" disabled={busy} onClick={() => void change('retire')}>
           {t('itemProgress.retire')}
-        </button>
+        </Button>
       )}
       {failed && <span role="alert"> {t('itemProgress.failed')}</span>}
-    </p>
+    </Row>
   );
 }

@@ -11,6 +11,7 @@ import {
 } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import styled from '@emotion/styled';
+import { Check, X } from 'lucide-react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -45,7 +46,7 @@ import { audioOwner } from '../exercises/Heard';
 import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
 import { plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
-import { Confetti, tapTarget, useSound } from '../../theme';
+import { Confetti, contrastRatio, panel, tapTarget, useSound, wash } from '../../theme';
 import { Button, isImeKeyEvent } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
@@ -54,7 +55,8 @@ import { SentenceCredit } from '../library/SentenceCredit';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { LibraryLinksContext } from '../text/WordCard';
 import { BoosterChip } from './BoosterChip';
-import { LessonResults } from './LessonResults';
+import { LessonResults, Stat, Stats } from './LessonResults';
+import { lessonIcons } from './PathTrack';
 import { ReportAnswerButton } from './ReportAnswerButton';
 
 import {
@@ -72,7 +74,12 @@ const StrokeCanvas = lazy(() =>
 );
 
 // NFR-31: every feedback color comes with an icon (and text).
-const icons = { close: '✕', correct: '✓', tryAgain: '!', wrong: '✗' };
+const icons = {
+  correct: <Check size={18} strokeWidth={3.5} />,
+  tryAgain: '!',
+  wrong: <X size={18} strokeWidth={3.5} />,
+};
+type Tone = keyof typeof icons;
 
 /** IF-12 (#451): from here up the action sits under the content, not at the bottom of the screen. */
 const WIDE = '@media (min-width: 768px)';
@@ -84,8 +91,9 @@ const Screen = styled.div`
   min-height: 100dvh;
   max-width: 640px;
   margin: 0 auto;
-  padding: ${({ theme }) => theme.spacing(4)};
+  padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)} 0;
   ${WIDE} {
+    padding: ${({ theme }) => theme.spacing(4)};
     padding-top: ${({ theme }) => theme.spacing(8)};
   }
 `;
@@ -97,8 +105,7 @@ const Top = styled.header`
   margin-bottom: ${({ theme }) => theme.spacing(6)};
   progress {
     flex: 1;
-    height: 16px;
-    accent-color: ${({ theme }) => theme.colors.primary};
+    height: 14px;
   }
 `;
 
@@ -107,53 +114,128 @@ const Close = styled(Link)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-left: -${({ theme }) => theme.spacing(2)};
+  border-radius: 50%;
   color: ${({ theme }) => theme.colors.textMuted};
-  font-size: ${({ theme }) => theme.fontSizes.title};
   text-decoration: none;
+  &:hover {
+    color: ${({ theme }) => theme.colors.text};
+  }
 `;
 
 const Body = styled.main`
   flex: 1;
+  padding-bottom: ${({ theme }) => theme.spacing(4)};
   ${WIDE} {
     flex: none;
   }
   &:focus {
     outline: none;
   }
+  > [role='note'] {
+    padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)};
+    border-radius: ${({ theme }) => theme.radii.medium};
+    background: ${({ theme }) => wash(theme, theme.colors.primary, 10)};
+    text-align: center;
+  }
 `;
 
-const Bar = styled.div<{ tone: Exclude<keyof typeof icons, 'close'> | null }>`
-  min-height: 1.5em;
-  margin: ${({ theme }) => theme.spacing(4)} 0;
-  padding: ${({ tone, theme }) => (tone ? theme.spacing(3) : 0)};
-  border-left: ${({ tone, theme }) => (tone ? `6px solid ${theme.colors[tone]}` : 'none')};
-  border-radius: ${({ theme }) => theme.radii.small};
-  background: ${({ tone, theme }) => (tone ? theme.colors.surface : 'transparent')};
-  font-weight: bold;
+/**
+ * The feedback and what to do next, one block: at the bottom of the screen on phones, tinted edge
+ * to edge by how the answer was; directly under the content, as a card, from 768 px (IF-12).
+ */
+const Dock = styled.div<{ tone: Tone | null }>`
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing(3)};
+  margin: 0 -${({ theme }) => theme.spacing(4)};
+  padding: ${({ theme }) => theme.spacing(4)};
+  padding-bottom: max(${({ theme }) => theme.spacing(4)}, env(safe-area-inset-bottom));
+  background: ${({ tone, theme }) =>
+    tone ? wash(theme, theme.colors[tone], 14) : theme.colors.background};
+  ${WIDE} {
+    position: static;
+    margin: 0;
+    padding: ${({ tone, theme }) => (tone ? theme.spacing(5) : `${theme.spacing(4)} 0`)};
+    border-radius: ${({ theme }) => theme.radii.large};
+  }
+  > p {
+    margin: 0;
+  }
+`;
+
+const Bar = styled.div<{ tone: Tone | null }>`
+  display: flex;
+  align-items: flex-start;
+  gap: ${({ theme }) => theme.spacing(3)};
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  /* Empty, it still announces, but takes up no gap. */
+  &:empty {
+    margin-bottom: -${({ theme }) => theme.spacing(3)};
+  }
   [aria-hidden] {
-    margin-right: ${({ theme }) => theme.spacing(2)};
-    color: ${({ tone, theme }) => (tone ? theme.colors[tone] : 'inherit')};
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: ${({ tone, theme }) => (tone ? theme.colors[tone] : 'none')};
+    /* WCAG 1.4.11: the icon needs 3:1 on its tone. */
+    color: ${({ tone, theme }) =>
+      tone && contrastRatio(theme.colors[tone], '#ffffff') < 3 ? '#000000' : '#ffffff'};
+  }
+`;
+
+/** The answer's words and its sound, on one line where they fit. */
+const Said = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
+  &:empty {
+    display: none;
+  }
+  > p {
+    margin: 0;
+    font-size: 1.125rem;
   }
 `;
 
 const Action = styled(Button)`
   width: 100%;
-  padding: ${({ theme }) => theme.spacing(3)};
+  min-height: 52px;
+  font-size: 1.0625rem;
 `;
 
 const DoneLink = Action.withComponent(Link);
 
+const Term = styled.p`
+  margin: ${({ theme }) => theme.spacing(2)} 0 ${({ theme }) => theme.spacing(5)};
+  font-size: 4rem;
+  line-height: 1.3;
+  text-align: center;
+`;
+
 const Card = styled.div`
-  padding: ${({ theme }) => theme.spacing(4)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.surface};
+  ${({ theme }) => panel(theme)};
+  padding: ${({ theme }) => theme.spacing(5)};
   ${WIDE} {
     max-height: 60dvh;
     overflow-y: auto;
   }
   dl {
     margin: 0;
+  }
+  ${Term} ~ dl {
+    text-align: center;
   }
   dt {
     color: ${({ theme }) => theme.colors.textMuted};
@@ -183,7 +265,10 @@ const Card = styled.div`
 const Speakers = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.spacing(2)};
-  margin-top: ${({ theme }) => theme.spacing(3)};
+  ${Card} & {
+    margin-top: ${({ theme }) => theme.spacing(3)};
+    justify-content: center;
+  }
 `;
 
 const SkipButton = styled(Button)`
@@ -191,9 +276,53 @@ const SkipButton = styled(Button)`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
-const Term = styled.p`
-  margin: 0 0 ${({ theme }) => theme.spacing(4)};
-  font-size: 4rem;
+/** What a lesson is, before it starts: its type's icon, its title and what it brings. */
+const Intro = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: ${({ theme }) => theme.spacing(4)};
+  text-align: center;
+  > span {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin-bottom: ${({ theme }) => theme.spacing(4)};
+    border-radius: 50%;
+    background: ${({ theme }) => wash(theme, theme.colors.primary, 14)};
+    color: ${({ theme }) => theme.colors.primary};
+  }
+  h1 {
+    margin-bottom: ${({ theme }) => theme.spacing(1)};
+  }
+  p {
+    margin: 0 0 ${({ theme }) => theme.spacing(2)};
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: ${({ theme }) => theme.spacing(2)};
+    margin: ${({ theme }) => theme.spacing(3)} 0 ${({ theme }) => theme.spacing(5)};
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    ${({ theme }) => panel(theme)};
+    padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
+    border-radius: ${({ theme }) => theme.radii.medium};
+    font-size: 1.375rem;
+    text-align: center;
+  }
+  li > span,
+  li [role='button'] {
+    justify-content: center;
+  }
+`;
+
+const Saved = styled.div`
   text-align: center;
 `;
 
@@ -1181,8 +1310,12 @@ export default function LessonPlayerPage({
     const refreshers = new Set(
       session.teachingCards.filter((c) => c.refresher).map((c) => c.item.id),
     ).size;
+    const LessonIcon = lessonIcons[session.lessonType];
     content = (
-      <>
+      <Intro>
+        <span aria-hidden="true">
+          <LessonIcon size={44} />
+        </span>
         <h1>{session.lessonTitle}</h1>
         <p>{t(`learn.lessonType.${session.lessonType}`)}</p>
         {/* FR-257: which of the lesson's rounds this is; the later ones only practise. */}
@@ -1211,7 +1344,7 @@ export default function LessonPlayerPage({
           </>
         )}
         {refreshers > 0 && <p>{t('player.introRefreshers', { count: refreshers })}</p>}
-      </>
+      </Intro>
     );
     actionLabel = t('player.start');
   } else if (phase === 'teaching' && session && 'practiceMode' in session && plugin) {
@@ -1338,16 +1471,18 @@ export default function LessonPlayerPage({
   } else if (review && phase === 'completing') {
     // FR-114: every answer is already saved; this only summarises the session.
     content = (
-      <>
+      <Saved>
         <Confetti />
         <h1>{t('review.done')}</h1>
-        <p>
-          {t('player.accuracy', {
-            accuracy: Math.round((100 * tally.right) / Math.max(1, tally.first)),
-          })}
-        </p>
-        <p>{t('results.xpEarned', { count: tally.xp })}</p>
-      </>
+        <Stats>
+          <Stat kind="xp">{t('results.xpEarned', { count: tally.xp })}</Stat>
+          <Stat kind="accuracy">
+            {t('player.accuracy', {
+              accuracy: Math.round((100 * tally.right) / Math.max(1, tally.first)),
+            })}
+          </Stat>
+        </Stats>
+      </Saved>
     );
   } else if (phase === 'completing') {
     content = error ? <p role="alert">{apiErrorMessage(t, error)}</p> : <p>{t('player.saving')}</p>;
@@ -1355,7 +1490,7 @@ export default function LessonPlayerPage({
   } else if (phase === 'results' && state.completion) {
     const { completion } = state;
     content = (
-      <>
+      <Saved>
         {(!('passed' in completion) || completion.passed) && <Confetti />}
         <h1>
           {'passed' in completion
@@ -1387,10 +1522,14 @@ export default function LessonPlayerPage({
         </h1>
         {/* FR-257: the lesson is complete, and the next one open, only after its last round. */}
         {roundsLeft > 0 && <p>{t('player.roundsLeft', { count: roundsLeft })}</p>}
-        <p>{t('player.accuracy', { accuracy: completion.accuracy })}</p>
+        <Stats>
+          {'xpEarned' in completion && (
+            <Stat kind="xp">{t('results.xpEarned', { count: completion.xpEarned })}</Stat>
+          )}
+          <Stat kind="accuracy">{t('player.accuracy', { accuracy: completion.accuracy })}</Stat>
+        </Stats>
         {'xpEarned' in completion ? (
           <LessonResults
-            xpEarned={completion.xpEarned}
             totalXp={completion.totalXp}
             // FR-250: a lesson's taught items, each with "Add to list".
             taught={
@@ -1406,7 +1545,7 @@ export default function LessonPlayerPage({
         ) : (
           <p>{t('lessonEditor.previewNote')}</p>
         )}
-      </>
+      </Saved>
     );
   }
 
@@ -1482,7 +1621,7 @@ export default function LessonPlayerPage({
         <Screen onKeyDown={onKeyDown}>
           <Top>
             <Close to={exit} replace={story} aria-label={t('player.close')}>
-              <span aria-hidden="true">{icons.close}</span>
+              <X size={26} aria-hidden="true" />
             </Close>
             {session && (
               <progress
@@ -1503,84 +1642,92 @@ export default function LessonPlayerPage({
             {content}
           </Body>
           {/* IF-03 / SDD section 9: one live region for feedback; NFR-31: icon and text with color. */}
-          <Bar tone={tone} role="status" aria-live="polite">
-            {tone && <span aria-hidden="true">{icons[tone]}</span>}
-            {message}
-          </Bar>
-          {reportable && (
-            <ReportAnswerButton
-              key={state.step}
-              session={{ kind: review ? 'review' : 'lesson', id: session.id }}
-              exercise={exercise}
-              answer={lastAnswer}
-              onSent={() => actionRef.current?.focus()}
-            />
-          )}
-          {answer?.tiles?.length && plugin ? (
-            <p>
-              {t('player.answerWords')}{' '}
-              <AnnotatedText plugin={plugin} tiles={answer.tiles} text={answer.text} />
-            </p>
-          ) : optionTiles.length > 0 && plugin ? (
-            <p>
-              {t('player.optionWords')}{' '}
-              {optionTiles.map((tile) => (
-                <Fragment key={tile.itemId}>
-                  <AnnotatedText plugin={plugin} tiles={[tile]} />{' '}
-                </Fragment>
-              ))}
-            </p>
-          ) : null}
-          {answerReading && (
-            <Speakers>
-              {/* FR-130 (#276): the answer's server clip, when one says it. */}
-              <SpeakerButton what="answer" reading={answerReading} owner={exercise?.answerClip} />
-              <SpeakerButton
-                what="answer"
-                reading={answerReading}
-                owner={exercise?.answerClip}
-                slow
+          <Dock tone={tone}>
+            <Bar tone={tone} role="status" aria-live="polite">
+              {tone && <span aria-hidden="true">{icons[tone]}</span>}
+              {message}
+            </Bar>
+            <Said>
+              {answer?.tiles?.length && plugin ? (
+                <p>
+                  {t('player.answerWords')}{' '}
+                  <AnnotatedText plugin={plugin} tiles={answer.tiles} text={answer.text} />
+                </p>
+              ) : optionTiles.length > 0 && plugin ? (
+                <p>
+                  {t('player.optionWords')}{' '}
+                  {optionTiles.map((tile) => (
+                    <Fragment key={tile.itemId}>
+                      <AnnotatedText plugin={plugin} tiles={[tile]} />{' '}
+                    </Fragment>
+                  ))}
+                </p>
+              ) : null}
+              {answerReading && (
+                <Speakers>
+                  {/* FR-130 (#276): the answer's server clip, when one says it. */}
+                  <SpeakerButton
+                    what="answer"
+                    reading={answerReading}
+                    owner={exercise?.answerClip}
+                  />
+                  <SpeakerButton
+                    what="answer"
+                    reading={answerReading}
+                    owner={exercise?.answerClip}
+                    slow
+                  />
+                </Speakers>
+              )}
+            </Said>
+            {reportable && (
+              <ReportAnswerButton
+                key={state.step}
+                session={{ kind: review ? 'review' : 'lesson', id: session.id }}
+                exercise={exercise}
+                answer={lastAnswer}
+                onSent={() => actionRef.current?.focus()}
               />
-            </Speakers>
-          )}
-          {session && (
-            <ListeningGate
-              key={user?.id}
-              dispatch={dispatch}
-              userId={user?.id}
-              offer={
-                phase === 'answering' &&
-                state.attempts.length === 0 &&
-                LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')
-              }
-            />
-          )}
-          {showAction && (
-            <Action
-              ref={actionRef}
-              type="button"
-              aria-disabled={actionDisabled}
-              onClick={() => !actionDisabled && act()}
-            >
-              {actionLabel}
-            </Action>
-          )}
-          {phase === 'results' && roundsLeft > 0 && (
-            <Action
-              type="button"
-              onClick={() => {
-                dispatch({ type: 'restarted' });
-                setPlaying((n) => n + 1);
-              }}
-            >
-              {t('player.nextRound')}
-            </Action>
-          )}
-          {(phase === 'results' || (review && phase === 'completing' && !error)) && (
-            <DoneLink to={exit} replace={story}>
-              {t('player.done')}
-            </DoneLink>
-          )}
+            )}
+            {session && (
+              <ListeningGate
+                key={user?.id}
+                dispatch={dispatch}
+                userId={user?.id}
+                offer={
+                  phase === 'answering' &&
+                  state.attempts.length === 0 &&
+                  LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')
+                }
+              />
+            )}
+            {showAction && (
+              <Action
+                ref={actionRef}
+                type="button"
+                aria-disabled={actionDisabled}
+                onClick={() => !actionDisabled && act()}
+              >
+                {actionLabel}
+              </Action>
+            )}
+            {phase === 'results' && roundsLeft > 0 && (
+              <Action
+                type="button"
+                onClick={() => {
+                  dispatch({ type: 'restarted' });
+                  setPlaying((n) => n + 1);
+                }}
+              >
+                {t('player.nextRound')}
+              </Action>
+            )}
+            {(phase === 'results' || (review && phase === 'completing' && !error)) && (
+              <DoneLink to={exit} replace={story}>
+                {t('player.done')}
+              </DoneLink>
+            )}
+          </Dock>
         </Screen>
       </LibraryLinksContext.Provider>
     </SpeechProvider>
