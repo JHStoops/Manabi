@@ -58,15 +58,21 @@ interface Place {
   verbBehind: boolean;
   /** The same, or further on a word that can only be a verb. */
   hasVerb: boolean;
+  /** The word that opens the clause: que, cuando, ojalá. */
+  opener: string;
   /** The sentence is an exclamation. */
   exclaimed: boolean;
   /** The sentence says ayer or the like. */
   past: boolean;
 }
 
+/** Words that open a clause whose verb may well be in the subjunctive. */
+const WISHES = new Set(['que', 'ojalá', 'cuando', 'aunque', 'quizá', 'quizás', 'acaso', 'donde']);
+
 /** How well a reading fits its place; the lexicon's order, most likely first, decides a tie. */
 function fit(reading: Reading, place: Place): number {
-  const { small, surface, before, after, paired, verbBehind, hasVerb, exclaimed, past } = place;
+  const { small, surface, before, after, paired, verbBehind, hasVerb, opener, exclaimed, past } =
+    place;
   const [tag, form, person] = reading.pos;
   const word = lower(before);
   const starts = !isWord(before);
@@ -77,8 +83,10 @@ function fit(reading: Reading, place: Place): number {
   let score = small && (tag === 'noun' || tag === 'verb') ? -8 : 0;
   // Estas son mis llaves: the music called son is rare.
   if (surface === 'son' && tag === 'noun') score -= 12;
-  // El tiempo pasa: hardly ever a raisin.
-  if (surface === 'pasa' && tag === 'noun') score -= 6;
+  // La mía, las tuyas: the possessive, not a noun of its own.
+  if (tag === 'noun' && /^(?:mí|tuy|suy)as?$/.test(surface)) score -= 12;
+  // El tiempo pasa, pienso viajar: hardly ever a raisin or animal feed.
+  if (['pasa', 'pienso'].includes(surface) && tag === 'noun') score -= 6;
   // ¡Qué concierto tan largo!: a noun, not “I agree on”.
   if (tag === 'noun' && word === 'qué' && /^(?:tan|más)$/.test(lower(after))) score += 6;
   // Más comida: food, not eaten.
@@ -154,6 +162,15 @@ function fit(reading: Reading, place: Place): number {
     // Mi hermano compra, María cocina; but la ropa limpia está…
     const subject = previous === 'noun' || before.baseForm === null;
     if (subject && finite && third && indicative && !hasVerb) score += 4;
+    // Quiero que Ana baile, ojalá todo salga bien.
+    const all = /^tod[oa]s?$/.test(word);
+    const wisher =
+      subject ||
+      all ||
+      word === 'ojalá' ||
+      (/^(?:adverb|pronoun)$/.test(previous!) && !CLITICS.has(word));
+    if (WISHES.has(opener) && wisher && form?.startsWith('subjunctive') && !hasVerb)
+      score += all ? 14 : 7;
     // Mañana trabajo, ahora como.
     if (previous === 'adverb' && finite && person === '1s' && indicative && !hasVerb) score += 4;
     // El médico cura: a noun, unless another follows: el viejo amigo.
@@ -246,8 +263,10 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
     return false;
   };
   let verbBehind = false;
+  let opener = '';
   tokens.forEach((token, i) => {
     if (startsClause(i)) verbBehind = false;
+    if (startsClause(i) || WISHES.has(lower(token))) opener = lower(token);
     const place: Place = {
       small: lower(token) !== 'como' && (SMALL.has(token.pos[0] ?? '') || lower(token) === 'uno'),
       surface: lower(token),
@@ -256,6 +275,7 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
       paired: chosen[i - 2]?.pos[0],
       verbBehind,
       hasVerb: verbBehind || verbAhead(i + 1),
+      opener,
       exclaimed,
       past,
     };

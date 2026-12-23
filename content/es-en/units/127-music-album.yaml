@@ -1,0 +1,1235 @@
+# A2 unit 127. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:music-album
+section: es-en:a2-7
+title: Music
+status: published
+lessons:
+  - key: es-en:a2:music-album:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:álbum
+      - es:word:ópera
+      - es:word:compositor
+      - es:word:compás
+      - es:word:canto
+      - es:word:gira
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: departamento
+              match: department
+              item: es:word:departamento
+            - term: sector
+              match: sector
+              item: es:word:sector
+            - term: industria
+              match: industry
+              item: es:word:industria
+            - term: industrial
+              match: industrial
+              item: es:word:industrial
+            - term: multinacional
+              match: multinational
+              item: es:word:multinacional
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: crecimiento
+              match: growth
+              item: es:word:crecimiento
+            - term: desarrollo
+              match: development
+              item: es:word:desarrollo
+            - term: desarrollar
+              match: to develop
+              item: es:word:desarrollar
+            - term: facilidad
+              match: ease
+              item: es:word:facilidad
+            - term: complicar
+              match: to complicate
+              item: es:word:complicar
+  - key: es-en:a2:music-album:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:ensayar
+      - es:word:ensayo
+      - es:word:improvisar
+      - es:word:interpretar
+      - es:word:interpretación
+      - es:word:combinar
+      - es:word:armonía
+      - es:word:radio
+      - es:word:auditorio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comerciante
+              match: trader
+              item: es:word:comerciante
+            - term: campaña
+              match: campaign
+              item: es:word:campaña
+            - term: publicidad
+              match: advertising
+              item: es:word:publicidad
+            - term: promoción
+              match: promotion
+              item: es:word:promoción
+            - term: administrar
+              match: to administer
+              item: es:word:administrar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: disponer
+              match: to have available
+              item: es:word:disponer
+            - term: disposición
+              match: arrangement
+              item: es:word:disposición
+            - term: selección
+              match: selection
+              item: es:word:selección
+            - term: especializar
+              match: to specialize
+              item: es:word:especializar
+            - term: equipar
+              match: to equip
+              item: es:word:equipar
+  - key: es-en:a2:music-album:mientras-gerund
+    type: grammar
+    title: 'Cocina cantando: two things at once'
+    status: published
+    items:
+      - es:grammar:mientras-gerund
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She cooks listening to the radio.”?
+          options:
+            - text: Cocina escuchar la radio.
+            - text: Cocina por escuchando la radio.
+            - text: Cocinando escucha a la radio y.
+            - text: Cocina escuchando la radio.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I learned Spanish by listening to songs.”?
+          options:
+            - text: Aprendí español escuchando canciones.
+            - text: Aprendí español por escuchando canciones.
+            - text: Aprendí español escuchar canciones.
+            - text: Aprendí español de escuchando canciones.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I rehearse while the children are asleep.”?
+          options:
+            - text: Ensayo durmiendo los niños.
+            - text: Ensayo mientras los niños dormir.
+            - text: Ensayo mientras los niños duermen.
+            - text: Ensayo mientras durmiendo los niños.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Singing is fun.”?
+          options:
+            - text: Cantando es divertido.
+            - text: Canta es divertido.
+            - text: El cantando es divertido.
+            - text: Cantar es divertido.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Salieron del concierto cantando.” mean?
+          options:
+            - text: They went out to sing at the concert.
+            - text: They left the concert singing.
+            - text: They left because of the singing.
+            - text: They sang and then left the concert early.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ella leía mientras él tocaba la guitarra.” mean?
+          options:
+            - text: She read about how he played the guitar.
+            - text: She was reading while he played the guitar.
+            - text: He played the guitar until she read.
+            - text: She read, and then he played the guitar.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se ganan la vida improvisando en la calle.” mean?
+          options:
+            - text: They earn their living by improvising in the street.
+            - text: They live in the street without improvising.
+            - text: They won a prize for improvising.
+            - text: They improvised their life.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Aprendió a tocar ___ videos.” (by watching) Which form fits?
+          options:
+            - text: mirar
+            - text: por mirando
+            - text: mirando
+            - text: mira
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ana estudia ___ su hermano ve la tele.” Which word fits?
+          options:
+            - text: mientras
+            - text: durante
+            - text: sin
+            - text: por
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Antes de ___, bebe agua.” Which form fits?
+          options:
+            - text: cantando
+            - text: canta
+            - text: cantó
+            - text: cantar
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I always sing while I take a shower.
+          before: 'Siempre canto '
+          after: ' me ducho.'
+          accept:
+            - text: mientras
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The children came in running.
+          before: 'Los niños entraron '
+          after: .
+          accept:
+            - text: corriendo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My mother danced while my father played the drums. (use tocar)
+          before: 'Mi madre bailaba mientras mi padre '
+          after: ' la batería.'
+          accept:
+            - text: tocaba
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He spends the day making music.
+          before: 'Pasa el día '
+          after: ' música.'
+          accept:
+            - text: haciendo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: One learns by making mistakes. (use equivocarse)
+          before: 'Uno aprende '
+          after: .
+          accept:
+            - text: equivocándose
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We ate without talking.
+          before: 'Comimos sin '
+          after: .
+          accept:
+            - text: hablar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He drives listening to music.
+          answer:
+            text: Conduce escuchando música.
+            tiles:
+              - surface: conduce
+                base: conducir
+                reading: conduce
+                item: es:word:conducir
+              - surface: escuchando
+                base: escuchar
+                reading: escuchando
+                item: es:word:escuchar
+              - surface: música
+                base: música
+                reading: música
+                item: es:word:música
+          distractors:
+            - surface: escuchar
+              base: escuchar
+              reading: escuchar
+              item: es:word:escuchar
+            - surface: por
+              base: por
+              reading: por
+              item: es:word:por
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I read while I wait for the bus.
+          answer:
+            text: Leo mientras espero el autobús.
+            tiles:
+              - surface: leo
+                base: leer
+                reading: leo
+                item: es:word:leer
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+          distractors:
+            - surface: esperando
+              base: esperar
+              reading: esperando
+              item: es:word:esperar
+            - surface: durante
+              base: durante
+              reading: durante
+              item: es:word:durante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She came home crying. (use llegar)
+          answer:
+            text: Llegó a casa llorando.
+            tiles:
+              - surface: llegó
+                base: llegar
+                reading: llegó
+                item: es:word:llegar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: llorando
+                base: llorar
+                reading: llorando
+                item: es:word:llorar
+          distractors:
+            - surface: llorar
+              base: llorar
+              reading: llorar
+              item: es:word:llorar
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I met my husband dancing tango.
+          answer:
+            text: Conocí a mi esposo bailando tango.
+            tiles:
+              - surface: conocí
+                base: conocer
+                reading: conocí
+                item: es:word:conocer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: esposo
+                base: esposo
+                reading: esposo
+                item: es:word:esposo
+              - surface: bailando
+                base: bailar
+                reading: bailando
+                item: es:word:bailar
+              - surface: tango
+                base: tango
+                reading: tango
+                item: es:word:tango
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do not talk while you eat. (to a friend)
+          answer:
+            text: No hables mientras comes.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hables
+                base: hablar
+                reading: hables
+                item: es:word:hablar
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: comes
+                base: comer
+                reading: comes
+                item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: They were having dinner while it was raining.
+          answer:
+            text: Cenaban mientras llovía.
+            tiles:
+              - surface: cenaban
+                base: cenar
+                reading: cenaban
+                item: es:word:cenar
+              - surface: mientras
+                base: mientras
+                reading: mientras
+                item: es:word:mientras
+              - surface: llovía
+                base: llover
+                reading: llovía
+                item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I found the album by looking on the Internet. (use buscar)
+          answer:
+            text: Encontré el álbum buscando en internet.
+            tiles:
+              - surface: encontré
+                base: encontrar
+                reading: encontré
+                item: es:word:encontrar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: álbum
+                base: álbum
+                reading: álbum
+                item: es:word:álbum
+              - surface: buscando
+                base: buscar
+                reading: buscando
+                item: es:word:buscar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: internet
+                base: internet
+                reading: internet
+                item: es:word:internet
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a2:music-album:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:prestigioso
+      - es:word:carnaval
+      - es:word:festivo
+      - es:word:verbena
+      - es:word:margarita
+      - es:word:petardo
+      - es:word:pinta
+      - es:word:fino
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: publicitario
+              match: advertising
+              item: es:word:publicitario
+            - term: encuesta
+              match: survey
+              item: es:word:encuesta
+            - term: estadística
+              match: statistics
+              item: es:word:estadística
+            - term: factor
+              match: factor
+              item: es:word:factor
+            - term: crisis
+              match: crisis
+              item: es:word:crisis
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: monitor
+              match: instructor
+              item: es:word:monitor
+            - term: diseñador
+              match: designer
+              item: es:word:diseñador
+            - term: diseñar
+              match: to design
+              item: es:word:diseñar
+            - term: agente
+              match: agent
+              item: es:word:agente
+            - term: departamento
+              match: department
+              item: es:word:departamento
+  - key: es-en:a2:music-album:exclamation-review
+    type: grammar
+    title: '¡Qué bien canta!, ¡cuánta gente!: how well! so many!'
+    status: published
+    items:
+      - es:grammar:exclamation-review
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How well she sings!”?
+          options:
+            - text: ¡Qué bien canta!
+            - text: ¡Cómo bien canta!
+            - text: ¡Qué buena canta!
+            - text: ¡Cuánto bien canta!
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What a long opera!”?
+          options:
+            - text: ¡Qué una ópera larga!
+            - text: ¡Qué ópera muy larga!
+            - text: ¡Cuánta ópera larga!
+            - text: ¡Qué ópera tan larga!
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “So many people!”?
+          options:
+            - text: ¡Cuántos gente!
+            - text: ¡Cuánta gente!
+            - text: ¡Cuánto gente!
+            - text: ¡Qué mucha gente!
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What luck!”?
+          options:
+            - text: ¡Qué una suerte!
+            - text: ¡Qué suerte!
+            - text: ¡Cuál suerte!
+            - text: ¡Cómo suerte!
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¡Cómo llueve!” mean?
+          options:
+            - text: How is the rain?
+            - text: It is really raining hard!
+            - text: It never rains!
+            - text: When will it rain?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¡Cuánto has crecido!” mean?
+          options:
+            - text: How you have grown!
+            - text: How tall are you?
+            - text: How many years old are you?
+            - text: You have not grown at all!
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¡Qué ojos más bonitos tienes!” mean?
+          options:
+            - text: Which eyes are the most beautiful?
+            - text: Your eyes are more beautiful than mine!
+            - text: How many eyes do you have?
+            - text: What beautiful eyes you have!
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¡___ mal toca la guitarra!” Which word fits?
+          options:
+            - text: Cuánto
+            - text: Qué
+            - text: Cuál
+            - text: Cuánta
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¡___ flores!” (there are so many) Which word fits?
+          options:
+            - text: Cuántas
+            - text: Cuántos
+            - text: Qué muchas
+            - text: Cuánto
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¡Qué casa ___ grande!” Which word fits?
+          options:
+            - text: muy
+            - text: mucho
+            - text: tan
+            - text: bien
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: How beautiful! (the song)
+          before: ¡
+          after: ' bonita!'
+          accept:
+            - text: Qué
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: So many mistakes!
+          before: ¡
+          after: ' errores!'
+          accept:
+            - text: Cuántos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How well you speak Spanish! (to a friend)
+          before: '¡Qué '
+          after: ' hablas español!'
+          accept:
+            - text: bien
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What a strange day!
+          before: '¡Qué día '
+          after: ' raro!'
+          accept:
+            - text: tan
+            - text: más
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: So much noise!
+          before: ¡
+          after: ' ruido!'
+          accept:
+            - text: Cuánto
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How I miss you! (use cuánto, extrañar, to a friend)
+          before: ¡
+          after: ' te extraño!'
+          accept:
+            - text: Cuánto
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: How well your sister dances! (to a friend)
+          answer:
+            text: ¡Qué bien baila tu hermana!
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: baila
+                base: bailar
+                reading: baila
+                item: es:word:bailar
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+          distractors:
+            - surface: buena
+              base: bueno
+              reading: buena
+              item: es:word:bueno
+            - surface: cómo
+              base: cómo
+              reading: cómo
+              item: es:word:cómo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What a funny movie!
+          answer:
+            text: ¡Qué película tan divertida!
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+              - surface: tan
+                base: tan
+                reading: tan
+                item: es:word:tan
+              - surface: divertida
+                base: divertido
+                reading: divertida
+                item: es:word:divertido
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: So many people at the concert!
+          answer:
+            text: ¡Cuánta gente en el concierto!
+            tiles:
+              - surface: cuánta
+                base: cuánto
+                reading: cuánta
+                item: es:word:cuánto
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: concierto
+                base: concierto
+                reading: concierto
+                item: es:word:concierto
+          distractors:
+            - surface: cuántos
+              base: cuánto
+              reading: cuántos
+              item: es:word:cuánto
+            - surface: mucha
+              base: mucho
+              reading: mucha
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What a pretty dress! (use bonito)
+          answer:
+            text: ¡Qué vestido tan bonito!
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: vestido
+                base: vestido
+                reading: vestido
+                item: es:word:vestido
+              - surface: tan
+                base: tan
+                reading: tan
+                item: es:word:tan
+              - surface: bonito
+                base: bonito
+                reading: bonito
+                item: es:word:bonito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: How well you cook! (to a friend)
+          answer:
+            text: ¡Qué bien cocinas!
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: cocinas
+                base: cocina
+                reading: cocinas
+                item: es:word:cocina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: What a beautiful voice she has! (use bonito)
+          answer:
+            text: ¡Qué voz tan bonita tiene!
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: voz
+                base: voz
+                reading: voz
+                item: es:word:voz
+              - surface: tan
+                base: tan
+                reading: tan
+                item: es:word:tan
+              - surface: bonita
+                base: bonito
+                reading: bonita
+                item: es:word:bonito
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: How cold it is today!
+          answer:
+            text: ¡Qué frío hace hoy!
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:music-album:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:music-album:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The band is on tour.”?
+          options:
+            - text: La banda está de compás.
+            - text: La banda está de ópera.
+            - text: La banda está de gira.
+            - text: La banda está de margarita.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Los músicos ensayan todos los días.” mean?
+          options:
+            - text: The musicians rehearse every day.
+            - text: The musicians play concerts every day.
+            - text: The musicians write essays every day.
+            - text: The musicians improvise every day.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A person who writes music is a…
+          options:
+            - text: auditorio
+            - text: compositor
+            - text: ensayo
+            - text: petardo
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: To play without preparing is to…
+          options:
+            - text: improvisar
+            - text: combinar
+            - text: interpretar
+            - text: ensayar
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which party has costumes and parades?
+          options:
+            - text: la radio
+            - text: el compás
+            - text: el carnaval
+            - text: la armonía
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She sings while she cooks.
+          before: 'Canta '
+          after: ' cocina.'
+          accept:
+            - text: mientras
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: How well they play!
+          before: ¡
+          after: ' bien tocan!'
+          accept:
+            - text: Qué
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The opera lasts more than three hours.
+          answer:
+            text: La ópera dura más de tres horas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ópera
+                base: ópera
+                reading: ópera
+                item: es:word:ópera
+              - surface: dura
+                base: durar
+                reading: dura
+                item: es:word:durar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: horas
+                base: hora
+                reading: horas
+                item: es:word:hora
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: largo
+              base: largo
+              reading: largo
+              item: es:word:largo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They learned the song by listening to the radio.
+          answer:
+            text: Aprendieron la canción escuchando la radio.
+            tiles:
+              - surface: aprendieron
+                base: aprender
+                reading: aprendieron
+                item: es:word:aprender
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: canción
+                base: canción
+                reading: canción
+                item: es:word:canción
+              - surface: escuchando
+                base: escuchar
+                reading: escuchando
+                item: es:word:escuchar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: radio
+                base: radio
+                reading: radio
+                item: es:word:radio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 1
+              - 5
+              - 0
+              - 4
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: actriz
+              match: actress
+              item: es:word:actriz
+            - term: escena
+              match: scene
+              item: es:word:escena
+            - term: escenario
+              match: stage
+              item: es:word:escenario
+            - term: comedia
+              match: comedy
+              item: es:word:comedia
+            - term: protagonista
+              match: protagonist
+              item: es:word:protagonista
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: protagonizar
+              match: to star in
+              item: es:word:protagonizar
+            - term: excitar
+              match: to excite
+              item: es:word:excitar
+            - term: serie
+              match: series
+              item: es:word:serie
+            - term: televisor
+              match: television set
+              item: es:word:televisor
+            - term: emitir
+              match: to broadcast
+              item: es:word:emitir
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tv
+              match: TV
+              item: es:word:tv
+            - term: concurso
+              match: contest
+              item: es:word:concurso
+            - term: presentador
+              match: presenter
+              item: es:word:presentador
+            - term: evento
+              match: event
+              item: es:word:evento
+            - term: en público
+              match: in public
+              item: es:word:en_público
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: entretener
+              match: to entertain
+              item: es:word:entretener
+            - term: fascinar
+              match: to fascinate
+              item: es:word:fascinar
+            - term: fan
+              match: fan
+              item: es:word:fan
+            - term: encantador
+              match: charming
+              item: es:word:encantador
+            - term: género
+              match: genre
+              item: es:word:género
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: versión
+              match: version
+              item: es:word:versión
+            - term: sonido
+              match: sound
+              item: es:word:sonido
+            - term: tono
+              match: tone
+              item: es:word:tono
+            - term: exilio
+              match: exile
+              item: es:word:exilio
+            - term: patria
+              match: homeland
+              item: es:word:patria

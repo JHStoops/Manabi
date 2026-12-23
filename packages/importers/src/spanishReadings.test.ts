@@ -59,6 +59,10 @@ test.each([
   ['Viven juntos.', 'vivir junto'],
   ['¡Qué concierto tan largo!', 'qué concierto tan largo'],
   ['¡Qué rápido pasa el tiempo!', 'qué rápido pasar el tiempo'],
+  ['Es igual que la mía.', 'ser igual que el mío'],
+  ['El año próximo pienso vivir aquí.', 'el año próximo pensar vivir aquí'],
+  ['Espero que todo salga bien.', 'esperar que todo salir bien'],
+  ['Quiero que la niña baile hoy.', 'querer que el niño bailar hoy'],
   ['Cualquiera puede hacerlo.', 'cualquiera poder hacer'],
   ['Fue un día larguísimo.', 'ser un día largo'],
 ])('%s', (text, bases) => {

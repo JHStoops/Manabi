@@ -1,0 +1,1431 @@
+# A2 unit 129. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:bookworm
+section: es-en:a2-7
+title: A good book
+status: published
+lessons:
+  - key: es-en:a2:bookworm:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:lector
+      - es:word:poesía
+      - es:word:poeta
+      - es:word:biografía
+      - es:word:moraleja
+      - es:word:describir
+      - es:word:descripción
+      - es:word:contexto
+      - es:word:contener
+      - es:word:edición
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instituto
+              match: high school
+              item: es:word:instituto
+            - term: academia
+              match: academy
+              item: es:word:academia
+            - term: enseñanza
+              match: teaching
+              item: es:word:enseñanza
+            - term: aprendizaje
+              match: learning
+              item: es:word:aprendizaje
+            - term: educar
+              match: to educate
+              item: es:word:educar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: latín
+              match: Latin
+              item: es:word:latín
+            - term: castellano
+              match: Spanish
+              item: es:word:castellano
+            - term: lenguaje
+              match: language
+              item: es:word:lenguaje
+            - term: traducir
+              match: to translate
+              item: es:word:traducir
+            - term: traducción
+              match: translation
+              item: es:word:traducción
+  - key: es-en:a2:bookworm:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:comentario
+      - es:word:mencionar
+      - es:word:referir
+      - es:word:ironía
+      - es:word:irónico
+      - es:word:imaginación
+      - es:word:introducir
+      - es:word:índice
+      - es:word:subrayar
+      - es:word:complejo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: educativo
+              match: educational
+              item: es:word:educativo
+            - term: catedrático
+              match: professor
+              item: es:word:catedrático
+            - term: asistir
+              match: to attend
+              item: es:word:asistir
+            - term: asistencia
+              match: attendance
+              item: es:word:asistencia
+            - term: participante
+              match: participant
+              item: es:word:participante
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: categoría
+              match: category
+              item: es:word:categoría
+            - term: test
+              match: test
+              item: es:word:test
+            - term: significado
+              match: meaning
+              item: es:word:significado
+            - term: sinónimo
+              match: synonym
+              item: es:word:sinónimo
+            - term: enunciado
+              match: statement
+              item: es:word:enunciado
+  - key: es-en:a2:bookworm:lo-adjective
+    type: grammar
+    title: 'Lo bueno, lo malo: the good thing, the bad part'
+    status: published
+    items:
+      - es:grammar:lo-adjective
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The good thing about the book is the ending.”?
+          options:
+            - text: El bueno del libro es el final.
+            - text: Lo buena del libro es el final.
+            - text: Lo bueno del libro es el final.
+            - text: La cosa buena libro es el final.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The bad thing is that it is very long.”?
+          options:
+            - text: El malo es que es muy largo.
+            - text: Lo malo es es muy largo.
+            - text: Lo malo es que es muy largo.
+            - text: Lo mal es que es muy largo.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The hard part was getting started.”?
+          options:
+            - text: Lo difícil fue empezar.
+            - text: Lo difícil fue empezando.
+            - text: El difícil fue empezar.
+            - text: La difícil parte fue empieza.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He always says the same thing.”?
+          options:
+            - text: Siempre dice el mismo.
+            - text: Siempre dice la misma.
+            - text: Siempre dice lo mismo.
+            - text: Siempre dice mismo.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Lo bueno de este trabajo es el horario.” mean?
+          options:
+            - text: This is a good job with a bad schedule.
+            - text: The good job has a different schedule.
+            - text: The schedule of this job is not good.
+            - text: The good thing about this job is the schedule.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Lo curioso es que nadie lo leyó.” mean?
+          options:
+            - text: The curious thing is that nobody read it.
+            - text: The curious man read it to nobody.
+            - text: Nobody is curious about it.
+            - text: The curious one is the one that nobody read.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Lo importante es aprender.” mean?
+          options:
+            - text: It is important to win.
+            - text: The important one is learning.
+            - text: The important thing is to learn.
+            - text: Learning is not important.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Tengo dos novelas. ___ buena es esta.” Which word is missing?
+          options:
+            - text: Lo
+            - text: La
+            - text: El
+            - text: Las
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ malo de vivir aquí es el ruido.” Which word is missing?
+          options:
+            - text: El
+            - text: La
+            - text: Lo
+            - text: Los
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “the best thing”?
+          options:
+            - text: el mejor
+            - text: la mejor
+            - text: lo mejor
+            - text: lo más bueno
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The strange thing is that she did not say anything. (use extraño)
+          before: ''
+          after: ' extraño es que no dijo nada.'
+          accept:
+            - text: Lo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The good thing about winter is the snow.
+          before: 'Lo '
+          after: ' del invierno es la nieve.'
+          accept:
+            - text: bueno
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I think the same.
+          before: 'Pienso lo '
+          after: .
+          accept:
+            - text: mismo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The bad thing is that we do not have time.
+          before: 'Lo malo es '
+          after: ' no tenemos tiempo.'
+          accept:
+            - text: que
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The interesting part of the biography is his childhood.
+          before: 'Lo '
+          after: ' de la biografía es su infancia.'
+          accept:
+            - text: interesante
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The easy part has already ended.
+          before: ''
+          after: ' fácil ya terminó.'
+          accept:
+            - text: Lo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The good thing is that it is free.
+          answer:
+            text: Lo bueno es que es gratis.
+            tiles:
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: bueno
+                base: bueno
+                reading: bueno
+                item: es:word:bueno
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: gratis
+                base: gratis
+                reading: gratis
+                item: es:word:gratis
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The hard part of the poem is the last line.
+          answer:
+            text: Lo difícil del poema es el último verso.
+            tiles:
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: difícil
+                base: difícil
+                reading: difícil
+                item: es:word:difícil
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: poema
+                base: poema
+                reading: poema
+                item: es:word:poema
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: último
+                base: último
+                reading: último
+                item: es:word:último
+              - surface: verso
+                base: verso
+                reading: verso
+                item: es:word:verso
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The sad thing is that he died young.
+          answer:
+            text: Lo triste es que murió joven.
+            tiles:
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: triste
+                base: triste
+                reading: triste
+                item: es:word:triste
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: murió
+                base: morir
+                reading: murió
+                item: es:word:morir
+              - surface: joven
+                base: joven
+                reading: joven
+                item: es:word:joven
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: muere
+              base: morir
+              reading: muere
+              item: es:word:morir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The best thing about the book is the ending.
+          answer:
+            text: Lo mejor del libro es el final.
+            tiles:
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: final
+                base: final
+                reading: final
+                item: es:word:final
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We always do the same thing.
+          answer:
+            text: Siempre hacemos lo mismo.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: hacemos
+                base: hacer
+                reading: hacemos
+                item: es:word:hacer
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: mismo
+                base: mismo
+                reading: mismo
+                item: es:word:mismo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The bad thing about the city is the traffic.
+          answer:
+            text: Lo malo de la ciudad es el tráfico.
+            tiles:
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: malo
+                base: malo
+                reading: malo
+                item: es:word:malo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tráfico
+                base: tráfico
+                reading: tráfico
+                item: es:word:tráfico
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: What is the good thing about living in the country?
+          answer:
+            text: ¿Qué es lo bueno de vivir en el campo?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: bueno
+                base: bueno
+                reading: bueno
+                item: es:word:bueno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: vivir
+                base: vivir
+                reading: vivir
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: campo
+                base: campo
+                reading: campo
+                item: es:word:campo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: es-en:a2:bookworm:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:nobel
+      - es:word:merecer
+      - es:word:obtener
+      - es:word:estimar
+      - es:word:elogiar
+      - es:word:influencia
+      - es:word:esencial
+      - es:word:fundamental
+      - es:word:básico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: filosofía
+              match: philosophy
+              item: es:word:filosofía
+            - term: psicología
+              match: psychology
+              item: es:word:psicología
+            - term: psicólogo
+              match: psychologist
+              item: es:word:psicólogo
+            - term: sociólogo
+              match: sociologist
+              item: es:word:sociólogo
+            - term: literario
+              match: literary
+              item: es:word:literario
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: denominar
+              match: to name
+              item: es:word:denominar
+            - term: denominación
+              match: name
+              item: es:word:denominación
+            - term: tutear
+              match: to address as tú
+              item: es:word:tutear
+            - term: equivalente
+              match: equivalent
+              item: es:word:equivalente
+            - term: equivaler
+              match: to be equivalent
+              item: es:word:equivaler
+  - key: es-en:a2:bookworm:relative-lo-que-past
+    type: grammar
+    title: 'Lo que me gustó: what I liked'
+    status: published
+    items:
+      - es:grammar:relative-lo-que-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What I liked most was the ending.”?
+          options:
+            - text: Qué más me gustó fue el final.
+            - text: Lo que más me gustó fue el final.
+            - text: El que más me gustó fue el final de.
+            - text: Lo más que me gustó fue el final.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I did not understand what he said.”?
+          options:
+            - text: No entendí que dijo.
+            - text: No entendí lo dijo.
+            - text: No entendí el que dijo.
+            - text: No entendí lo que dijo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I read everything that she wrote.”?
+          options:
+            - text: Leí todo que escribió.
+            - text: Leí todos que escribió.
+            - text: Leí todo lo que escribió.
+            - text: Leí lo todo escribió.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What did he say?”?
+          options:
+            - text: ¿Lo que dijo?
+            - text: ¿Que dijo?
+            - text: ¿Qué dijo?
+            - text: ¿Cuál lo dijo?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Lo que pasó es que me quedé dormido.” mean?
+          options:
+            - text: I fell asleep and nothing happened.
+            - text: What happened is that I fell asleep.
+            - text: I do not know what happened while I slept.
+            - text: I was asleep because of what happened.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Eso no es lo que pedí.” mean?
+          options:
+            - text: I did not order anything.
+            - text: That is not what I like.
+            - text: I asked what that is.
+            - text: That is not what I ordered.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hacía todo lo que le decían.” mean?
+          options:
+            - text: He told them everything he did.
+            - text: He never did what they told him.
+            - text: They did everything he said.
+            - text: He did everything they told him.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Me contó ___ había leído.” Which one is missing?
+          options:
+            - text: qué lo
+            - text: lo que
+            - text: que lo
+            - text: el que lo
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No me gusta el libro ___ compraste.” Which one is missing?
+          options:
+            - text: lo que
+            - text: qué
+            - text: que
+            - text: el que lo
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ no me gustó fue el precio.” Which one is missing?
+          options:
+            - text: Que
+            - text: Qué
+            - text: Lo que
+            - text: El que
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What surprised me was the irony.
+          before: ''
+          after: ' que me sorprendió fue la ironía.'
+          accept:
+            - text: Lo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I forgot what I wanted to say.
+          before: 'Se me olvidó lo '
+          after: ' quería decir.'
+          accept:
+            - text: que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She gave me everything that she had.
+          before: 'Me dio '
+          after: ' lo que tenía.'
+          accept:
+            - text: todo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: That is what I thought. (use pensar)
+          before: 'Eso es lo que '
+          after: .
+          accept:
+            - text: pensaba
+            - text: pensé
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What I did not like was the language.
+          before: 'Lo que no me '
+          after: ' fue el lenguaje.'
+          accept:
+            - text: gustó
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Do you remember what we talked about? (to a friend)
+          before: '¿Te acuerdas de '
+          after: ' que hablamos?'
+          accept:
+            - text: lo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What happened is that I lost the book.
+          answer:
+            text: Lo que pasó es que perdí el libro.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: pasó
+                base: pasar
+                reading: pasó
+                item: es:word:pasar
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: perdí
+                base: perder
+                reading: perdí
+                item: es:word:perder
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: libro
+                base: libro
+                reading: libro
+                item: es:word:libro
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: pasa
+              base: pasar
+              reading: pasa
+              item: es:word:pasar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I did not hear what the poet said. (a man)
+          answer:
+            text: No oí lo que dijo el poeta.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: oí
+                base: oír
+                reading: oí
+                item: es:word:oír
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: dijo
+                base: decir
+                reading: dijo
+                item: es:word:decir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: poeta
+                base: poeta
+                reading: poeta
+                item: es:word:poeta
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: dice
+              base: decir
+              reading: dice
+              item: es:word:decir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I liked everything that I saw.
+          answer:
+            text: Me gustó todo lo que vi.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustó
+                base: gustar
+                reading: gustó
+                item: es:word:gustar
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: vi
+                base: ver
+                reading: vi
+                item: es:word:ver
+          distractors:
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+            - surface: gusté
+              base: gustar
+              reading: gusté
+              item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What I liked least was the title.
+          answer:
+            text: Lo que menos me gustó fue el título.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustó
+                base: gustar
+                reading: gustó
+                item: es:word:gustar
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: título
+                base: título
+                reading: título
+                item: es:word:título
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That is what my grandfather used to say.
+          answer:
+            text: Eso es lo que decía mi abuelo.
+            tiles:
+              - surface: eso
+                base: eso
+                reading: eso
+                item: es:word:eso
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: decía
+                base: decir
+                reading: decía
+                item: es:word:decir
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I liked what she read.
+          answer:
+            text: Me gustó lo que leyó.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustó
+                base: gustar
+                reading: gustó
+                item: es:word:gustar
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: leyó
+                base: leer
+                reading: leyó
+                item: es:word:leer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Tell me what you saw. (to a friend)
+          answer:
+            text: Dime lo que viste.
+            tiles:
+              - surface: dime
+                base: decir
+                reading: dime
+                item: es:word:decir
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: viste
+                base: vestir
+                reading: viste
+                item: es:word:vestir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a2:bookworm:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:bookworm:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He is a very well-known poet.”?
+          options:
+            - text: Es una poesía muy conocida.
+            - text: Es un lector muy básico.
+            - text: Es un contexto muy conocido.
+            - text: Es un poeta muy conocido.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Esta edición contiene comentarios del autor.” mean?
+          options:
+            - text: The author did not like this edition.
+            - text: This edition mentions other authors.
+            - text: The comments are longer than the book.
+            - text: This edition contains comments by the author.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The story of a person's life is a…
+          options:
+            - text: biografía
+            - text: moraleja
+            - text: poesía
+            - text: descripción
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “sencillo”?
+          options:
+            - text: básico
+            - text: esencial
+            - text: complejo
+            - text: fundamental
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The good thing about this novel is the irony.
+          before: 'Lo '
+          after: ' de esta novela es la ironía.'
+          accept:
+            - text: bueno
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did not understand what the poet wanted to say. (a man)
+          before: 'No entendí lo '
+          after: ' quería decir el poeta.'
+          accept:
+            - text: que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She deserves the prize. (use merecer)
+          before: ''
+          after: ' el premio.'
+          accept:
+            - text: Merece
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I underline the words that I do not know.
+          answer:
+            text: Subrayo las palabras que no conozco.
+            tiles:
+              - surface: subrayo
+                base: subrayar
+                reading: subrayo
+                item: es:word:subrayar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: palabras
+                base: palabra
+                reading: palabras
+                item: es:word:palabra
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: conozco
+                base: conocer
+                reading: conozco
+                item: es:word:conocer
+          distractors:
+            - surface: sé
+              base: saber
+              reading: sé
+              item: es:word:saber
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Describe the main character. (to a friend)
+          answer:
+            text: Describe al personaje principal.
+            tiles:
+              - surface: describe
+                base: describir
+                reading: describe
+                item: es:word:describir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: personaje
+                base: personaje
+                reading: personaje
+                item: es:word:personaje
+              - surface: principal
+                base: principal
+                reading: principal
+                item: es:word:principal
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: artístico
+              match: artistic
+              item: es:word:artístico
+            - term: escultor
+              match: sculptor
+              item: es:word:escultor
+            - term: mural
+              match: mural
+              item: es:word:mural
+            - term: póster
+              match: poster
+              item: es:word:póster
+            - term: lienzo
+              match: canvas
+              item: es:word:lienzo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: marco
+              match: frame
+              item: es:word:marco
+            - term: círculo
+              match: circle
+              item: es:word:círculo
+            - term: redondo
+              match: round
+              item: es:word:redondo
+            - term: símbolo
+              match: symbol
+              item: es:word:símbolo
+            - term: simbolizar
+              match: to symbolize
+              item: es:word:simbolizar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lisa
+              match: smooth
+              item: es:word:lisa
+            - term: fotográfico
+              match: photographic
+              item: es:word:fotográfico
+            - term: fotógrafo
+              match: photographer
+              item: es:word:fotógrafo
+            - term: modelo
+              match: model
+              item: es:word:modelo
+            - term: máscara
+              match: mask
+              item: es:word:máscara
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bellas artes
+              match: fine arts
+              item: es:word:bellas_artes
+            - term: inauguración
+              match: inauguration
+              item: es:word:inauguración
+            - term: creación
+              match: creation
+              item: es:word:creación
+            - term: escucha
+              match: listening
+              item: es:word:escucha
+            - term: autor
+              match: author
+              item: es:word:autor
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: auténtico
+              match: authentic
+              item: es:word:auténtico
+            - term: artificial
+              match: artificial
+              item: es:word:artificial
+            - term: surrealista
+              match: surreal
+              item: es:word:surrealista
+            - term: contemporáneo
+              match: contemporary
+              item: es:word:contemporáneo
+            - term: contemplar
+              match: to contemplate
+              item: es:word:contemplar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: iluminar
+              match: to illuminate
+              item: es:word:iluminar
+            - term: idéntico
+              match: identical
+              item: es:word:idéntico
+            - term: similar
+              match: similar
+              item: es:word:similar
+            - term: álbum
+              match: album
+              item: es:word:álbum
+            - term: ópera
+              match: opera
+              item: es:word:ópera
