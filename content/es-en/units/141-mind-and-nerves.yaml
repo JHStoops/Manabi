@@ -1,0 +1,887 @@
+# B1 unit 141. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:mind-and-nerves
+section: es-en:b1-1
+title: The mind
+status: published
+lessons:
+  - key: es-en:b1:mind-and-nerves:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:mental
+      - es:word:psicológico
+      - es:word:nervio
+      - es:word:inconsciente
+      - es:word:reacción
+      - es:word:intensidad
+      - es:word:latir
+      - es:word:trastorno
+      - es:word:mudo
+      - es:word:miope
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ojalá
+              match: hopefully
+              item: es:word:ojalá
+            - term: gripe
+              match: flu
+              item: es:word:gripe
+            - term: infección
+              match: infection
+              item: es:word:infección
+            - term: herida
+              match: wound
+              item: es:word:herida
+            - term: fractura
+              match: fracture
+              item: es:word:fractura
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inyección
+              match: injection
+              item: es:word:inyección
+            - term: pastilla
+              match: pill
+              item: es:word:pastilla
+            - term: clínico
+              match: clinical
+              item: es:word:clínico
+            - term: cirugía
+              match: surgery
+              item: es:word:cirugía
+            - term: respiración
+              match: breathing
+              item: es:word:respiración
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: colesterol
+              match: cholesterol
+              item: es:word:colesterol
+            - term: ambulancia
+              match: ambulance
+              item: es:word:ambulancia
+            - term: fallecer
+              match: to die
+              item: es:word:fallecer
+            - term: aliviar
+              match: to relieve
+              item: es:word:aliviar
+            - term: resistencia
+              match: resistance
+              item: es:word:resistencia
+  - key: es-en:b1:mind-and-nerves:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:cura
+      - es:word:ciego
+      - es:word:pediatra
+      - es:word:contracción
+      - es:word:deformación
+      - es:word:concepción
+      - es:word:callo
+      - es:word:rasgo
+      - es:word:perfil
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: insomnio
+              match: insomnia
+              item: es:word:insomnio
+            - term: náusea
+              match: nausea
+              item: es:word:náusea
+            - term: vértigo
+              match: vertigo
+              item: es:word:vértigo
+            - term: malestar
+              match: discomfort
+              item: es:word:malestar
+            - term: marear
+              match: to make dizzy
+              item: es:word:marear
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: virus
+              match: virus
+              item: es:word:virus
+            - term: contagiar
+              match: to infect
+              item: es:word:contagiar
+            - term: desmayar
+              match: to faint
+              item: es:word:desmayar
+            - term: sufrimiento
+              match: suffering
+              item: es:word:sufrimiento
+            - term: presión
+              match: pressure
+              item: es:word:presión
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: toser
+              match: to cough
+              item: es:word:toser
+            - term: ojalá
+              match: hopefully
+              item: es:word:ojalá
+            - term: gripe
+              match: flu
+              item: es:word:gripe
+            - term: infección
+              match: infection
+              item: es:word:infección
+            - term: herida
+              match: wound
+              item: es:word:herida
+  - key: es-en:b1:mind-and-nerves:dejar-que
+    type: grammar
+    title: 'Deja que te ayude: letting someone do something'
+    status: published
+    items:
+      - es:grammar:dejar-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Let me help you. (to a friend; use que)”?
+          options:
+            - text: Deja que te ayudo.
+            - text: Deja que ayudarte.
+            - text: Deja de ayudarte.
+            - text: Deja que te ayude.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My parents do not let me go out.”?
+          options:
+            - text: Mis padres no me dejan de salir.
+            - text: Mis padres no dejan que salgo.
+            - text: Mis padres no me dejan salga.
+            - text: Mis padres no me dejan salir.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not let them talk to you like that. (to a
+            friend)”?
+          options:
+            - text: No permitas que te hablan así.
+            - text: No permitas que te hablen así.
+            - text: No permites que te hablen así.
+            - text: No permitas hablar que así.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Stop shouting! (to a friend)”?
+          options:
+            - text: ¡Deja que grites!
+            - text: ¡Deja gritar te!
+            - text: ¡Deja de gritar!
+            - text: ¡Deja que gritas!
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Déjame en paz.” mean?
+          options:
+            - text: Leave me alone.
+            - text: Let me make peace.
+            - text: Stop the war.
+            - text: Leave my house in peace.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El ruido hace que me duela la cabeza.” mean?
+          options:
+            - text: My head hurts, but there is no noise.
+            - text: The noise makes my head hurt.
+            - text: I make a noise when my head hurts.
+            - text: The noise is in my head.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “La pediatra no permite que entre nadie.” mean?
+          options:
+            - text: Nobody allows the pediatrician to come in.
+            - text: The pediatrician does not allow anyone to come in.
+            - text: The pediatrician does not come in.
+            - text: Nobody goes in to see the pediatrician.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Deja que el niño ___ solo.” Which form fits?
+          options:
+            - text: come
+            - text: comer
+            - text: coma
+            - text: comió
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Déjala ___.” (she sleeps) Which form fits?
+          options:
+            - text: duerma
+            - text: dormir
+            - text: que duerme
+            - text: durmiendo a
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Esta crema evita que ___ callos.” Which form fits?
+          options:
+            - text: salen
+            - text: salgan
+            - text: salir
+            - text: saldrán
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Let them speak. (to a friend; use hablar)
+          before: 'Deja que ellos '
+          after: .
+          accept:
+            - text: hablen
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My doctor does not let me drink coffee. (a woman; use beber)
+          before: 'Mi médica no me deja '
+          after: ' café.'
+          accept:
+            - text: beber
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not allow you to open my letters. (to a friend)
+          before: 'No permito que '
+          after: ' mis cartas.'
+          accept:
+            - text: abras
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: That song makes me cry. (use hacer que, llorar)
+          before: 'Esa canción hace que '
+          after: .
+          accept:
+            - text: llore
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do not let it die. (to a friend; use dejar)
+          before: 'No '
+          after: ' que muera.'
+          accept:
+            - text: dejes
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Let me see. (to a friend; use ver)
+          before: ''
+          after: ' ver.'
+          accept:
+            - text: Déjame
+            - text: Dejame
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Let your brother rest. (to a friend; use que)
+          answer:
+            text: Deja que tu hermano descanse.
+            tiles:
+              - surface: deja
+                base: dejar
+                reading: deja
+                item: es:word:dejar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: descanse
+                base: descansar
+                reading: descanse
+                item: es:word:descansar
+          distractors:
+            - surface: descansa
+              base: descansar
+              reading: descansa
+              item: es:word:descansar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My mother does not let us use the phone at dinner. (use que)
+          answer:
+            text: Mi madre no deja que usemos el teléfono en la cena.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: deja
+                base: dejar
+                reading: deja
+                item: es:word:dejar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: usemos
+                base: usar
+                reading: usemos
+                item: es:word:usar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cena
+                base: cena
+                reading: cena
+                item: es:word:cena
+          distractors:
+            - surface: usamos
+              base: usar
+              reading: usamos
+              item: es:word:usar
+            - surface: nos
+              base: nos
+              reading: nos
+              item: es:word:nos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We must prevent it from happening again. (use evitar, pasar)
+          answer:
+            text: Debemos evitar que pase otra vez.
+            tiles:
+              - surface: debemos
+                base: deber
+                reading: debemos
+                item: es:word:deber
+              - surface: evitar
+                base: evitar
+                reading: evitar
+                item: es:word:evitar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: pase
+                base: pasar
+                reading: pase
+                item: es:word:pasar
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+          distractors:
+            - surface: pasa
+              base: pasar
+              reading: pasa
+              item: es:word:pasar
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let me tell you a story. (to a friend; use dejar, contar)
+          answer:
+            text: Déjame contarte una historia.
+            tiles:
+              - surface: déjame
+                base: dejar
+                reading: déjame
+                item: es:word:dejar
+              - surface: contarte
+                base: contar
+                reading: contarte
+                item: es:word:contar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: historia
+                base: historia
+                reading: historia
+                item: es:word:historia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do you let your children play in the street? (to a friend; use que)
+          answer:
+            text: ¿Dejas que tus hijos jueguen en la calle?
+            tiles:
+              - surface: dejas
+                base: dejar
+                reading: dejas
+                item: es:word:dejar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: tus
+                base: tu
+                reading: tus
+                item: es:word:tu
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: jueguen
+                base: jugar
+                reading: jueguen
+                item: es:word:jugar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+              - 5
+              - 6
+              - 7
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Do not let me fall. (to a friend; use que)
+          answer:
+            text: No dejes que me caiga.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dejes
+                base: dejar
+                reading: dejes
+                item: es:word:dejar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: caiga
+                base: caer
+                reading: caiga
+                item: es:word:caer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Nothing makes him react. (use hacer que, reaccionar)
+          answer:
+            text: Nada hace que reaccione.
+            tiles:
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: reaccione
+                base: reaccionar
+                reading: reaccione
+                item: es:word:reaccionar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:b1:mind-and-nerves:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:mind-and-nerves:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He is blind.”?
+          options:
+            - text: Es mudo.
+            - text: Es miope.
+            - text: Es clínico.
+            - text: Es ciego.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Su corazón latía con intensidad.” mean?
+          options:
+            - text: Her heart stopped beating.
+            - text: She had a weak heart.
+            - text: She spoke with a lot of love.
+            - text: Her heart was beating hard.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Somebody who sees badly from far away is…
+          options:
+            - text: mudo
+            - text: miope
+            - text: inconsciente
+            - text: ciego
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Who treats children?
+          options:
+            - text: el perfil
+            - text: el callo
+            - text: el trastorno
+            - text: el pediatra
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Somebody who cannot speak is…
+          options:
+            - text: miope
+            - text: mental
+            - text: nervioso
+            - text: mudo
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Let her sleep. (to a friend; use que, dormir)
+          before: 'Deja que '
+          after: .
+          accept:
+            - text: duerma
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no cure for this disorder. (use trastorno)
+          before: 'No hay '
+          after: ' para este trastorno.'
+          accept:
+            - text: cura
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I hope he does not get on my nerves. (use poner, nervioso)
+          before: 'Espero que no me '
+          after: ' nervioso.'
+          accept:
+            - text: ponga
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They found him unconscious. (use inconsciente)
+          answer:
+            text: Lo encontraron inconsciente.
+            tiles:
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: encontraron
+                base: encontrar
+                reading: encontraron
+                item: es:word:encontrar
+              - surface: inconsciente
+                base: inconsciente
+                reading: inconsciente
+                item: es:word:inconsciente
+          distractors:
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+            - surface: mental
+              base: mental
+              reading: mental
+              item: es:word:mental
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not let the nerves win. (to a friend; use dejar, ganar)
+          answer:
+            text: No dejes que ganen los nervios.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: dejes
+                base: dejar
+                reading: dejes
+                item: es:word:dejar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: ganen
+                base: ganar
+                reading: ganen
+                item: es:word:ganar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: nervios
+                base: nervio
+                reading: nervios
+                item: es:word:nervio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuñado
+              match: brother-in-law
+              item: es:word:cuñado
+            - term: pariente
+              match: relative
+              item: es:word:pariente
+            - term: paterno
+              match: paternal
+              item: es:word:paterno
+            - term: adoptivo
+              match: adopted
+              item: es:word:adoptivo
+            - term: adoptar
+              match: to adopt
+              item: es:word:adoptar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: adopción
+              match: adoption
+              item: es:word:adopción
+            - term: criatura
+              match: creature
+              item: es:word:criatura
+            - term: divorcio
+              match: divorce
+              item: es:word:divorcio
+            - term: embarazar
+              match: to get (someone) pregnant
+              item: es:word:embarazar
+            - term: natal
+              match: native
+              item: es:word:natal
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nido
+              match: nest
+              item: es:word:nido
+            - term: herencia
+              match: inheritance
+              item: es:word:herencia
+            - term: íntimo
+              match: intimate
+              item: es:word:íntimo
+            - term: intimidad
+              match: privacy
+              item: es:word:intimidad
+            - term: enamorado
+              match: in love
+              item: es:word:enamorado
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mascota
+              match: pet
+              item: es:word:mascota
+            - term: pañal
+              match: diaper
+              item: es:word:pañal
+            - term: princesa
+              match: princess
+              item: es:word:princesa
+            - term: obedecer
+              match: to obey
+              item: es:word:obedecer
+            - term: guardián
+              match: guardian
+              item: es:word:guardián
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: juntos
+              match: together
+              item: es:word:juntos
+            - term: juntar
+              match: to join
+              item: es:word:juntar
+            - term: acogedor
+              match: cozy
+              item: es:word:acogedor
+            - term: insistir
+              match: to insist
+              item: es:word:insistir
+            - term: afectuoso
+              match: affectionate
+              item: es:word:afectuoso

@@ -87,6 +87,7 @@ export async function storeDictionary(
     seen.push(...batch.map((e) => e.sourceId));
   });
   const removed = await q.deleteEntriesExcept(db, course.id, seen);
+  await q.analyzeForLinks(db);
   await q.linkItems(db, course.id, items);
   return { ...counts, removed };
 }

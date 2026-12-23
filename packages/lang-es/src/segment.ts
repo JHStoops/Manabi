@@ -67,7 +67,17 @@ interface Place {
 }
 
 /** Words that open a clause whose verb may well be in the subjunctive. */
-const WISHES = new Set(['que', 'ojalá', 'cuando', 'aunque', 'quizá', 'quizás', 'acaso', 'donde']);
+const WISHES = new Set([
+  'que',
+  'ojalá',
+  'cuando',
+  'aunque',
+  'quizá',
+  'quizás',
+  'acaso',
+  'donde',
+  'cuanto',
+]);
 
 /** How well a reading fits its place; the lexicon's order, most likely first, decides a tie. */
 function fit(reading: Reading, place: Place): number {
@@ -86,9 +96,18 @@ function fit(reading: Reading, place: Place): number {
   // La mía, las tuyas: the possessive, not a noun of its own.
   if (tag === 'noun' && /^(?:mí|tuy|suy)as?$/.test(surface)) score -= 12;
   // El tiempo pasa, pienso viajar: hardly ever a raisin or animal feed.
-  if (['pasa', 'pienso'].includes(surface) && tag === 'noun') score -= 6;
+  if (/^(?:pasa|pienso|leo|dejo|deje|llegues?|verme)$/.test(surface) && tag === 'noun') score -= 6;
+  // A lo mejor miente: tells lies, not a mind or a form of mentar.
+  if (surface === 'miente' && reading.baseForm !== 'mentir') score -= 12;
+  // Cuyo nombre he olvidado: always haber. Si la ves: see, not the name of the letter.
+  if (/^(?:he|ves)$/.test(surface) && finite) score += 14;
+  // Dale la bandeja: give, not the interjection. Nadie sale: hardly ever from salar.
+  if (surface === 'dale' && finite) score += 8;
+  if (/^sales?$/.test(surface) && reading.baseForm === 'salar') score -= 12;
   // ¡Qué concierto tan largo!: a noun, not “I agree on”.
   if (tag === 'noun' && word === 'qué' && /^(?:tan|más)$/.test(lower(after))) score += 6;
+  // ¿Qué libro?
+  if (tag === 'noun' && word === 'qué' && !isWord(after) && surface.endsWith('o')) score += 6;
   // Más comida: food, not eaten.
   if (surface === 'comida' && tag === 'noun') score += 4;
   if (starts && isWord(after)) {
@@ -169,8 +188,11 @@ function fit(reading: Reading, place: Place): number {
       all ||
       word === 'ojalá' ||
       (/^(?:adverb|pronoun)$/.test(previous!) && !CLITICS.has(word));
-    if (WISHES.has(opener) && wisher && form?.startsWith('subjunctive') && !hasVerb)
+    const open = opener !== 'cuanto' || /^(?:más|menos)$/.test(word);
+    if (WISHES.has(opener) && open && wisher && form?.startsWith('subjunctive') && !hasVerb)
       score += all ? 14 : 7;
+    // Cuanto más cuesta, menos venden.
+    if (opener === 'cuanto' && /^(?:más|menos)$/.test(word) && finite && !hasVerb) score += 8;
     // Mañana trabajo, ahora como.
     if (previous === 'adverb' && finite && person === '1s' && indicative && !hasVerb) score += 4;
     // El médico cura: a noun, unless another follows: el viejo amigo.
@@ -211,7 +233,10 @@ function fit(reading: Reading, place: Place): number {
     // A la una: not a form of unir.
     const one = lower(after) === 'una';
     const verb = !one && can(after, isFinite);
-    const nominal = one || can(after, isNominal);
+    const adjectival = can(after, (r) => r.pos[0] === 'adjective') && lower(after) !== 'leo';
+    // Lo bueno, but never lo and a noun: lo compra.
+    const nominal =
+      surface === 'lo' ? adjectival : one || (lower(after) !== 'ves' && can(after, isNominal));
     // No la cocina, él la ayuda, me lo compra.
     const object =
       CLITICS.has(word) ||
@@ -220,11 +245,9 @@ function fit(reading: Reading, place: Place): number {
       word === 'ya' ||
       (!hasVerb && /^(?:nunca|siempre|también|tampoco|dónde|cuándo|cómo)$/.test(word));
     if (tag === 'pronoun' && verb) score += !nominal ? 3 : object ? 6 : 0;
-    // Lo bueno, but never lo and a noun: lo compra.
-    const article = surface === 'lo' ? can(after, (r) => r.pos[0] === 'adjective') : nominal;
     // La casa en la que vivo, la de Ana: the article.
     const alone = surface !== 'lo' && /^(?:que|de)$/.test(lower(after));
-    if (tag === 'determiner') score += article || alone ? 2 : -3;
+    if (tag === 'determiner') score += nominal || alone ? 2 : -3;
   }
   return score;
 }

@@ -88,12 +88,20 @@ jobs:
       # which must match the PostgreSQL 17 service.
       - name: Install ffmpeg and pg_dump 17
         if: steps.affected.outputs.api_tests == 'true'
-        timeout-minutes: 10
+        timeout-minutes: 12
         run: |
           # Time out and retry stalled mirror connections instead of hanging.
           echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-retries
-          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-          sudo apt-get install -y --no-install-recommends ffmpeg postgresql-client-17
+          # A mirror can also be alive and far too slow: give each try two minutes, then leave
+          # the runner's own mirror for Ubuntu's. Only the download is timed, never the install.
+          packages="ffmpeg postgresql-client-17"
+          for try in 1 2 3; do
+            sudo timeout 60 /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y &&
+              sudo timeout 120 apt-get install -y --no-install-recommends --download-only $packages &&
+              break
+            echo "http://archive.ubuntu.com/ubuntu/" | sudo tee /etc/apt/apt-mirrors.txt
+          done
+          sudo apt-get install -y --no-install-recommends $packages
       # Everything, or a whole package, runs with its coverage gate (NFR-51).
       - name: Test
         run: node scripts/affected.ts test $BASE

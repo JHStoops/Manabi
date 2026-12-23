@@ -1,0 +1,965 @@
+# B1 unit 150. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:at-sea
+section: es-en:b1-2
+title: At sea
+status: published
+lessons:
+  - key: es-en:b1:at-sea:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:navegación
+      - es:word:náutico
+      - es:word:nudo
+      - es:word:bordear
+      - es:word:coto
+      - es:word:anzuelo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: olla
+              match: pot
+              item: es:word:olla
+            - term: especia
+              match: spice
+              item: es:word:especia
+            - term: elaboración
+              match: preparation
+              item: es:word:elaboración
+            - term: empanar
+              match: to coat in breadcrumbs
+              item: es:word:empanar
+            - term: canelón
+              match: cannelloni
+              item: es:word:canelón
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ceviche
+              match: ceviche
+              item: es:word:ceviche
+            - term: gazpacho
+              match: gazpacho
+              item: es:word:gazpacho
+            - term: cantina
+              match: bar
+              item: es:word:cantina
+            - term: olla
+              match: pot
+              item: es:word:olla
+            - term: especia
+              match: spice
+              item: es:word:especia
+  - key: es-en:b1:at-sea:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:concha
+      - es:word:dragado
+      - es:word:embarcación
+      - es:word:sumergir
+      - es:word:volador
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: judía
+              match: bean
+              item: es:word:judía
+            - term: pasa
+              match: raisin
+              item: es:word:pasa
+            - term: toque
+              match: touch
+              item: es:word:toque
+            - term: merendar
+              match: to have an afternoon snack
+              item: es:word:merendar
+            - term: carrito
+              match: cart
+              item: es:word:carrito
+  - key: es-en:b1:at-sea:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:paraguas
+      - es:word:mojar
+      - es:word:visera
+      - es:word:plataforma
+      - es:word:vera
+      - es:word:golfo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cafetero
+              match: coffee
+              item: es:word:cafetero
+            - term: refrescante
+              match: refreshing
+              item: es:word:refrescante
+            - term: potable
+              match: drinkable
+              item: es:word:potable
+            - term: helar
+              match: to freeze
+              item: es:word:helar
+            - term: prender
+              match: to turn on
+              item: es:word:prender
+  - key: es-en:b1:at-sea:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:barlovento
+      - es:word:buque
+      - es:word:cabo
+      - es:word:buceo
+      - es:word:embarcar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barbacoa
+              match: barbecue
+              item: es:word:barbacoa
+            - term: diversión
+              match: fun
+              item: es:word:diversión
+            - term: convencional
+              match: conventional
+              item: es:word:convencional
+            - term: cultivo
+              match: crop
+              item: es:word:cultivo
+            - term: guacamole
+              match: guacamole
+              item: es:word:guacamole
+  - key: es-en:b1:at-sea:hasta-que
+    type: grammar
+    title: 'Hasta que vuelva: until'
+    status: published
+    items:
+      - es:grammar:hasta-que
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I'll wait here until you come back. (to a
+            friend)”?
+          options:
+            - text: Esperaré aquí hasta que vuelvas.
+            - text: Esperaré aquí hasta que vuelves.
+            - text: Esperaré aquí hasta que volverás.
+            - text: Esperaré aquí hasta vuelvas.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I waited until she came back.”?
+          options:
+            - text: Esperé hasta que vuelva.
+            - text: Esperé hasta que volvió.
+            - text: Esperé hasta que volverá.
+            - text: Esperé hasta volvió.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We're not leaving until the wind stops.”?
+          options:
+            - text: No nos vamos hasta que pare el viento.
+            - text: No nos vamos hasta que para el viento.
+            - text: No nos vamos hasta parar que el viento.
+            - text: No nos vamos hasta que parará el viento.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He swam until he reached the coast.”?
+          options:
+            - text: Nadó hasta que llegue a la costa.
+            - text: Nadó hasta llegó a la costa.
+            - text: Nadó hasta llegar a la costa.
+            - text: Nadó hasta llegando a la costa.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Hasta los niños saben navegar.” mean?
+          options:
+            - text: They sail until they have children.
+            - text: The children sail to the end.
+            - text: They sailed as far as the children.
+            - text: Even the children know how to sail.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No subas al barco hasta que te lo diga.” mean?
+          options:
+            - text: Get on the boat when I say no.
+            - text: I did not tell you to get on the boat.
+            - text: You got on the boat before I told you.
+            - text: Do not get on the boat until I tell you.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se quedó en la plataforma hasta que se hizo de noche.” mean?
+          options:
+            - text: She will stay on the platform until it gets dark.
+            - text: She stayed on the platform all night.
+            - text: She stayed on the platform until it got dark.
+            - text: She left the platform before night.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No sueltes el nudo hasta que yo ___.” (come) Which form fits?
+          options:
+            - text: vengo
+            - text: venga
+            - text: vendré
+            - text: venir
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Siguieron buscando hasta que ___ la embarcación.” Which form fits?
+          options:
+            - text: encuentren
+            - text: encontrarán
+            - text: encontrar
+            - text: encontraron
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Todos los días leo hasta que me ___.” Which form fits?
+          options:
+            - text: duermo
+            - text: duerma
+            - text: dormiré
+            - text: dormir
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do not move until the boat stops. (to a friend; use parar)
+          before: 'No te muevas hasta que el barco '
+          after: .
+          accept:
+            - text: pare
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We will not eat until they arrive.
+          before: 'No comeremos hasta que '
+          after: .
+          accept:
+            - text: lleguen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They danced until the music ended. (use terminar)
+          before: 'Bailaron hasta que '
+          after: ' la música.'
+          accept:
+            - text: terminó
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Keep swimming until you get tired. (to a friend; use one word with -te)
+          before: 'Sigue nadando hasta '
+          after: .
+          accept:
+            - text: cansarte
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will stay until you fall asleep. (to a friend; use dormirse)
+          before: 'Me quedaré hasta que te '
+          after: .
+          accept:
+            - text: duermas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even my grandfather went diving. (use hacer buceo)
+          before: ''
+          after: ' mi abuelo hizo buceo.'
+          accept:
+            - text: Hasta
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not go out until it stops raining. (to a friend; use dejar de)
+          answer:
+            text: No salgas hasta que deje de llover.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: salgas
+                base: salir
+                reading: salgas
+                item: es:word:salir
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: deje
+                base: dejar
+                reading: deje
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: llover
+                base: llover
+                reading: llover
+                item: es:word:llover
+          distractors:
+            - surface: deja
+              base: dejar
+              reading: deja
+              item: es:word:dejar
+            - surface: sales
+              base: salir
+              reading: sales
+              item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I waited for you until ten. (to a friend)
+          answer:
+            text: Te esperé hasta las diez.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: esperé
+                base: esperar
+                reading: esperé
+                item: es:word:esperar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: esperó
+              base: esperar
+              reading: esperó
+              item: es:word:esperar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I will not stop until I find it. (use parar, encontrarlo)
+          answer:
+            text: No pararé hasta encontrarlo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: pararé
+                base: parar
+                reading: pararé
+                item: es:word:parar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: encontrarlo
+                base: encontrar
+                reading: encontrarlo
+                item: es:word:encontrar
+          distractors:
+            - surface: encuentro
+              base: encontrar
+              reading: encuentro
+              item: es:word:encontrar
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am not going to sleep until you tell me the truth. (to a friend; use
+            dormir, decir)
+          answer:
+            text: No voy a dormir hasta que me digas la verdad.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: dormir
+                base: dormir
+                reading: dormir
+                item: es:word:dormir
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: digas
+                base: decir
+                reading: digas
+                item: es:word:decir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We stayed on the beach until the sun set. (use ponerse)
+          answer:
+            text: Nos quedamos en la playa hasta que se puso el sol.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: quedamos
+                base: quedar
+                reading: quedamos
+                item: es:word:quedar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: puso
+                base: poner
+                reading: puso
+                item: es:word:poner
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sol
+                base: sol
+                reading: sol
+                item: es:word:sol
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 9
+              - 10
+              - 7
+              - 8
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Wait until I call you. (to a friend)
+          answer:
+            text: Espera hasta que te llame.
+            tiles:
+              - surface: espera
+                base: esperar
+                reading: espera
+                item: es:word:esperar
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: llame
+                base: llamar
+                reading: llame
+                item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: She does not eat until everyone sits down. (always; use sentarse)
+          answer:
+            text: No come hasta que todos se sientan.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: sientan
+                base: sentar
+                reading: sientan
+                item: es:word:sentar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+  - key: es-en:b1:at-sea:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:at-sea:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You are going to get wet! (to a friend; use
+            mojarse)”?
+          options:
+            - text: ¡Te vas a embarcar!
+            - text: ¡Te vas a bordear!
+            - text: ¡Te vas a sumergir en!
+            - text: ¡Te vas a mojar!
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El buque no saldrá hasta que pare el viento.” mean?
+          options:
+            - text: The ship left before the wind stopped.
+            - text: The wind will stop when the ship leaves.
+            - text: The ship cannot stop in this wind.
+            - text: The ship will not leave until the wind stops.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you need when it rains?
+          options:
+            - text: un anzuelo
+            - text: una visera
+            - text: un paraguas
+            - text: un cabo
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you catch a fish with?
+          options:
+            - text: un golfo
+            - text: un anzuelo
+            - text: una plataforma
+            - text: un buque
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We cannot embark until they open the door. (use abrir)
+          before: 'No podemos embarcar hasta que '
+          after: ' la puerta.'
+          accept:
+            - text: abran
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My hat got wet. (use mojarse)
+          before: 'Se me '
+          after: ' el sombrero.'
+          accept:
+            - text: mojó
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like diving. (a noun)
+          before: 'Me gusta el '
+          after: .
+          accept:
+            - text: buceo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They stayed underwater until they had no air. (use bajo el agua)
+          answer:
+            text: Se quedaron bajo el agua hasta que no tuvieron aire.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: quedaron
+                base: quedar
+                reading: quedaron
+                item: es:word:quedar
+              - surface: bajo
+                base: bajo
+                reading: bajo
+                item: es:word:bajo
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tuvieron
+                base: tener
+                reading: tuvieron
+                item: es:word:tener
+              - surface: aire
+                base: aire
+                reading: aire
+                item: es:word:aire
+          distractors:
+            - surface: tengan
+              base: tener
+              reading: tengan
+              item: es:word:tener
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The boat went round the coast. (use bordear, embarcación)
+          answer:
+            text: La embarcación bordeó la costa.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: embarcación
+                base: embarcación
+                reading: embarcación
+                item: es:word:embarcación
+              - surface: bordeó
+                base: bordear
+                reading: bordeó
+                item: es:word:bordear
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: costa
+                base: costa
+                reading: costa
+                item: es:word:costa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 4
+              - 3
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: azafata
+              match: flight attendant
+              item: es:word:azafata
+            - term: cabina
+              match: cabin
+              item: es:word:cabina
+            - term: despistar
+              match: to throw off track
+              item: es:word:despistar
+            - term: visado
+              match: visa
+              item: es:word:visado
+            - term: extraer
+              match: to extract
+              item: es:word:extraer
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: visa
+              match: visa
+              item: es:word:visa
+            - term: trayecto
+              match: route
+              item: es:word:trayecto
+            - term: autopista
+              match: highway
+              item: es:word:autopista
+            - term: atasco
+              match: traffic jam
+              item: es:word:atasco
+            - term: atascar
+              match: to block
+              item: es:word:atascar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: frenar
+              match: to brake
+              item: es:word:frenar
+            - term: estacionar
+              match: to park
+              item: es:word:estacionar
+            - term: semáforo
+              match: traffic light
+              item: es:word:semáforo
+            - term: gasolina
+              match: gasoline
+              item: es:word:gasolina
+            - term: combustible
+              match: fuel
+              item: es:word:combustible
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bocina
+              match: horn
+              item: es:word:bocina
+            - term: furgoneta
+              match: van
+              item: es:word:furgoneta
+            - term: circulación
+              match: traffic
+              item: es:word:circulación
+            - term: helicóptero
+              match: helicopter
+              item: es:word:helicóptero
+            - term: crucero
+              match: cruise
+              item: es:word:crucero
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tranvía
+              match: tram
+              item: es:word:tranvía
+            - term: bus
+              match: bus
+              item: es:word:bus
+            - term: automóvil
+              match: car
+              item: es:word:automóvil
+            - term: burro
+              match: donkey
+              item: es:word:burro
+            - term: cancelar
+              match: to cancel
+              item: es:word:cancelar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: auto
+              match: car
+              item: es:word:auto
+            - term: carga
+              match: load
+              item: es:word:carga
+            - term: bañera
+              match: bathtub
+              item: es:word:bañera
+            - term: recibidor
+              match: entrance hall
+              item: es:word:recibidor
+            - term: vestíbulo
+              match: lobby
+              item: es:word:vestíbulo

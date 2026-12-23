@@ -76,6 +76,15 @@ export async function deleteEntriesExcept(
   return row!.removed;
 }
 
+/**
+ * Refreshes the planner's statistics for `linkItems`. Autovacuum cannot see the rows of an open
+ * import: if it runs in the middle of one, it records both tables as empty, and the join below then
+ * compares every word with every entry (minutes instead of a moment).
+ */
+export async function analyzeForLinks(db: Queryable): Promise<void> {
+  await query(db, 'ANALYZE items, dictionary_entries');
+}
+
 /** Links the course's words to the entries they came from. */
 export async function linkItems(
   db: Queryable,

@@ -1,0 +1,1374 @@
+# B1 unit 146. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:kitchen-things
+section: es-en:b1-2
+title: In the kitchen
+status: published
+lessons:
+  - key: es-en:b1:kitchen-things:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:cafetera
+      - es:word:fregar
+      - es:word:lavadora
+      - es:word:detergente
+      - es:word:jarra
+      - es:word:bandeja
+      - es:word:filtro
+      - es:word:microondas
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mental
+              match: mental
+              item: es:word:mental
+            - term: psicológico
+              match: psychological
+              item: es:word:psicológico
+            - term: nervio
+              match: nerve
+              item: es:word:nervio
+            - term: inconsciente
+              match: unconscious
+              item: es:word:inconsciente
+            - term: reacción
+              match: reaction
+              item: es:word:reacción
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: concepción
+              match: conception
+              item: es:word:concepción
+            - term: callo
+              match: callus
+              item: es:word:callo
+            - term: rasgo
+              match: feature
+              item: es:word:rasgo
+            - term: perfil
+              match: profile
+              item: es:word:perfil
+            - term: mental
+              match: mental
+              item: es:word:mental
+  - key: es-en:b1:kitchen-things:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:derretir
+      - es:word:dorar
+      - es:word:tostar
+      - es:word:machacar
+      - es:word:revolver
+      - es:word:agregar
+      - es:word:enfriar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: intensidad
+              match: intensity
+              item: es:word:intensidad
+            - term: latir
+              match: to beat
+              item: es:word:latir
+            - term: trastorno
+              match: disorder
+              item: es:word:trastorno
+            - term: mudo
+              match: mute
+              item: es:word:mudo
+            - term: miope
+              match: nearsighted
+              item: es:word:miope
+  - key: es-en:b1:kitchen-things:cuando-subjunctive
+    type: grammar
+    title: 'Cuando llegues, llámame: when, about the future'
+    status: published
+    items:
+      - es:grammar:cuando-subjunctive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When you arrive, call me. (to a friend)”?
+          options:
+            - text: Cuando llegarás, llámame.
+            - text: Cuando llegas, llámame.
+            - text: Cuando llegues, llámame.
+            - text: Cuando llegar, llámame.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When I get home, I always make coffee.”?
+          options:
+            - text: Cuando llegue a casa, siempre preparo café.
+            - text: Cuando llegaré a casa, siempre preparo café.
+            - text: Cuando llego a casa, siempre preparo café.
+            - text: Cuando llegar a casa, siempre preparo café.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I'll tell you when I know. (to a friend)”?
+          options:
+            - text: Te lo diré cuando lo sabré.
+            - text: Te lo diré cuando lo sepa.
+            - text: Te lo diré cuando lo sé.
+            - text: Te lo diré cuando saberlo.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “When will you come? (to a friend)”?
+          options:
+            - text: ¿Cuándo vengas?
+            - text: ¿Cuando vengas tú?
+            - text: ¿Cuándo vendrás?
+            - text: ¿Cuándo venir?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Cuando sea mayor, viajaré más.” mean?
+          options:
+            - text: When I was older, I traveled more.
+            - text: Older people travel more.
+            - text: I am old, so I travel more.
+            - text: When I am older, I will travel more.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Cuando se rompa la cafetera, compraremos otra.” mean?
+          options:
+            - text: We bought another when the coffee maker broke.
+            - text: We buy coffee makers when they break.
+            - text: When the coffee maker breaks, we will buy another.
+            - text: Another coffee maker broke when we bought it.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No sé cuándo volverá.” mean?
+          options:
+            - text: I do not know her when she comes back.
+            - text: I do not know when she will be back.
+            - text: When she comes back, I will not know.
+            - text: I did not know that she was back.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Cuando ___ dinero, compraré una lavadora.” Which form fits?
+          options:
+            - text: tengo
+            - text: tendré
+            - text: tenga
+            - text: tuve
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Cuando ___ niño, no teníamos lavadora.” Which form fits?
+          options:
+            - text: era
+            - text: sea
+            - text: seré
+            - text: soy
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Apaga el microondas cuando la sopa ___ caliente.” Which form fits?
+          options:
+            - text: está
+            - text: esté
+            - text: estará
+            - text: estar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When you finish, clean the coffee maker. (to a friend; use terminar)
+          before: 'Cuando '
+          after: ', limpia la cafetera.'
+          accept:
+            - text: termines
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We will have dinner when everybody arrives. (use llegar todos)
+          before: 'Cenaremos cuando '
+          after: ' todos.'
+          accept:
+            - text: lleguen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When the butter melts, add the flour. (to a friend; use derretirse)
+          before: 'Cuando la mantequilla se '
+          after: ', agrega la harina.'
+          accept:
+            - text: derrita
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When I have time, I read. (always)
+          before: 'Cuando '
+          after: ' tiempo, leo.'
+          accept:
+            - text: tengo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When you see Luis, give him this tray. (to a friend; use ver)
+          before: 'Cuando '
+          after: ' a Luis, dale esta bandeja.'
+          accept:
+            - text: veas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When it gets cold, serve it. (to a friend; use enfriarse)
+          before: 'Cuando se '
+          after: ', sírvelo.'
+          accept:
+            - text: enfríe
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will call you when I leave work. (to a friend; use salir)
+          answer:
+            text: Te llamaré cuando salga del trabajo.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: llamaré
+                base: llamar
+                reading: llamaré
+                item: es:word:llamar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: salga
+                base: salir
+                reading: salga
+                item: es:word:salir
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+          distractors:
+            - surface: salgo
+              base: salir
+              reading: salgo
+              item: es:word:salir
+            - surface: saldré
+              base: salir
+              reading: saldré
+              item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When you go to the market, buy eggs. (to a friend)
+          answer:
+            text: Cuando vayas al mercado, compra huevos.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: vayas
+                base: ir
+                reading: vayas
+                item: es:word:ir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: mercado
+                base: mercado
+                reading: mercado
+                item: es:word:mercado
+              - surface: compra
+                base: comprar
+                reading: compra
+                item: es:word:comprar
+              - surface: huevos
+                base: huevo
+                reading: huevos
+                item: es:word:huevo
+          distractors:
+            - surface: vas
+              base: ir
+              reading: vas
+              item: es:word:ir
+            - surface: irás
+              base: ir
+              reading: irás
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When there is no water, call the owner. (to a friend)
+          answer:
+            text: Cuando no haya agua, llama al dueño.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: llama
+                base: llamar
+                reading: llama
+                item: es:word:llamar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: dueño
+                base: dueño
+                reading: dueño
+                item: es:word:dueño
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: habrá
+              base: haber
+              reading: habrá
+              item: es:word:haber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When can you come? (to a friend)
+          answer:
+            text: ¿Cuándo puedes venir?
+            tiles:
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: puedes
+                base: poder
+                reading: puedes
+                item: es:word:poder
+              - surface: venir
+                base: venir
+                reading: venir
+                item: es:word:venir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: When the jug is empty, fill it. (to a friend; use estar vacía)
+          answer:
+            text: Cuando la jarra esté vacía, llénala.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: jarra
+                base: jarra
+                reading: jarra
+                item: es:word:jarra
+              - surface: esté
+                base: estar
+                reading: esté
+                item: es:word:estar
+              - surface: vacía
+                base: vacío
+                reading: vacía
+                item: es:word:vacío
+              - surface: llénala
+                base: llenar
+                reading: llénala
+                item: es:word:llenar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I will be happy when it stops raining. (use dejar de)
+          answer:
+            text: Seré feliz cuando deje de llover.
+            tiles:
+              - surface: seré
+                base: ser
+                reading: seré
+                item: es:word:ser
+              - surface: feliz
+                base: feliz
+                reading: feliz
+                item: es:word:feliz
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: deje
+                base: dejar
+                reading: deje
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: llover
+                base: llover
+                reading: llover
+                item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: What will you do when you retire? (to a friend; use dejar de trabajar)
+          answer:
+            text: ¿Qué harás cuando dejes de trabajar?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: harás
+                base: hacer
+                reading: harás
+                item: es:word:hacer
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: dejes
+                base: dejar
+                reading: dejes
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: trabajar
+                base: trabajar
+                reading: trabajar
+                item: es:word:trabajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+  - key: es-en:b1:kitchen-things:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:utensilio
+      - es:word:desechable
+      - es:word:inútil
+      - es:word:grifo
+      - es:word:gota
+      - es:word:vaciar
+      - es:word:vaina
+      - es:word:coser
+      - es:word:aguja
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cura
+              match: cure
+              item: es:word:cura
+            - term: ciego
+              match: blind
+              item: es:word:ciego
+            - term: pediatra
+              match: pediatrician
+              item: es:word:pediatra
+            - term: contracción
+              match: contraction
+              item: es:word:contracción
+            - term: deformación
+              match: deformation
+              item: es:word:deformación
+  - key: es-en:b1:kitchen-things:en-cuanto
+    type: grammar
+    title: 'En cuanto pueda: as soon as'
+    status: published
+    items:
+      - es:grammar:en-cuanto
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I'll fix it as soon as I can.”?
+          options:
+            - text: Lo arreglaré en cuanto pueda.
+            - text: Lo arreglaré en cuanto podré.
+            - text: Lo arreglaré en cuanto puedo.
+            - text: Lo arreglaré en cuanto poder.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As soon as she arrived, she ate.”?
+          options:
+            - text: En cuanto llegó, comió.
+            - text: En cuanto llegue, comió.
+            - text: En cuanto llega, comió.
+            - text: En cuanto llegar, comió.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “as soon as possible”?
+          options:
+            - text: en cuanto posible
+            - text: tan pronto como posible que
+            - text: lo pronto posible
+            - text: lo antes posible
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “As soon as we know something, we will call you.
+            (to a friend)”?
+          options:
+            - text: Tan pronto como sabemos algo, te llamaremos.
+            - text: Tan pronto como sepamos algo, te llamaremos.
+            - text: Tan pronto como sabremos algo, te llamaremos.
+            - text: Tan pronto que sepamos algo, te llamaremos.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “En cuanto sale el sol, me despierto.” mean?
+          options:
+            - text: I will wake up when the sun rises tomorrow.
+            - text: I woke up before the sun rose.
+            - text: As soon as the sun rises, I wake up.
+            - text: The sun rises when I wake up.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Una vez que esté dorado, sácalo del horno.” mean?
+          options:
+            - text: It was once golden, but the oven burned it.
+            - text: Take it out of the oven once more.
+            - text: Once it is golden, take it out of the oven.
+            - text: Take it out before it is golden.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Contéstame cuanto antes.” mean?
+          options:
+            - text: Answer me the way you did before.
+            - text: How long ago did you answer me?
+            - text: Tell me how much it was before.
+            - text: Answer me as soon as possible.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “En cuanto ___ el agua, mete la pasta.” (hervir) Which form fits?
+          options:
+            - text: hierva
+            - text: hierve
+            - text: hervirá
+            - text: hirvió
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “En cuanto ___ al perro, el niño lloró.” Which form fits?
+          options:
+            - text: vea
+            - text: ver
+            - text: vio
+            - text: verá
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “En cuanto a la cena, no te preocupes.” What does “en cuanto a” mean?
+          options:
+            - text: as soon as
+            - text: how much
+            - text: as for
+            - text: before
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As soon as I finish, I will help you. (to a friend; use terminar)
+          before: 'En cuanto '
+          after: ', te ayudaré.'
+          accept:
+            - text: termine
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Turn it off as soon as it boils. (to a friend; use hervir)
+          before: 'Apágalo en cuanto '
+          after: .
+          accept:
+            - text: hierva
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As soon as they arrive, we will eat.
+          before: 'En cuanto '
+          after: ', comeremos.'
+          accept:
+            - text: lleguen
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As soon as I saw her, I knew who she was.
+          before: 'En cuanto la '
+          after: ', supe quién era.'
+          accept:
+            - text: vi
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Call me as soon as you can. (to a friend; use poder)
+          before: 'Llámame en cuanto '
+          after: .
+          accept:
+            - text: puedas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Come as soon as possible!
+          before: '¡Ven lo '
+          after: ' posible!'
+          accept:
+            - text: antes
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As soon as it is clean, put it away. (to a friend; use estar, guardarlo)
+          answer:
+            text: En cuanto esté limpio, guárdalo.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cuanto
+                base: cuanto
+                reading: cuanto
+                item: es:word:cuanto
+              - surface: esté
+                base: estar
+                reading: esté
+                item: es:word:estar
+              - surface: limpio
+                base: limpio
+                reading: limpio
+                item: es:word:limpio
+              - surface: guárdalo
+                base: guardar
+                reading: guárdalo
+                item: es:word:guardar
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: sea
+              base: ser
+              reading: sea
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will write to you as soon as I have news. (to a friend)
+          answer:
+            text: Te escribiré en cuanto tenga noticias.
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: escribiré
+                base: escribir
+                reading: escribiré
+                item: es:word:escribir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cuanto
+                base: cuanto
+                reading: cuanto
+                item: es:word:cuanto
+              - surface: tenga
+                base: tener
+                reading: tenga
+                item: es:word:tener
+              - surface: noticias
+                base: noticia
+                reading: noticias
+                item: es:word:noticia
+          distractors:
+            - surface: tengo
+              base: tener
+              reading: tengo
+              item: es:word:tener
+            - surface: tendré
+              base: tener
+              reading: tendré
+              item: es:word:tener
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As soon as the tap broke, we called him.
+          answer:
+            text: En cuanto se rompió el grifo, lo llamamos.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cuanto
+                base: cuanto
+                reading: cuanto
+                item: es:word:cuanto
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: rompió
+                base: romper
+                reading: rompió
+                item: es:word:romper
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: grifo
+                base: grifo
+                reading: grifo
+                item: es:word:grifo
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: llamamos
+                base: llamar
+                reading: llamamos
+                item: es:word:llamar
+          distractors:
+            - surface: rompa
+              base: romper
+              reading: rompa
+              item: es:word:romper
+            - surface: le
+              base: le
+              reading: le
+              item: es:word:le
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As soon as you get up, make the coffee. (to a friend; use levantarse)
+          answer:
+            text: En cuanto te levantes, prepara el café.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cuanto
+                base: cuanto
+                reading: cuanto
+                item: es:word:cuanto
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: levantes
+                base: levantar
+                reading: levantes
+                item: es:word:levantar
+              - surface: prepara
+                base: preparar
+                reading: prepara
+                item: es:word:preparar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want to leave as soon as possible. (use antes)
+          answer:
+            text: Quiero salir lo antes posible.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: salir
+                base: salir
+                reading: salir
+                item: es:word:salir
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: posible
+                base: posible
+                reading: posible
+                item: es:word:posible
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: As soon as she turns on the washing machine, the lights go out. (every
+            time; use prender, irse la luz)
+          answer:
+            text: En cuanto prende la lavadora, se va la luz.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cuanto
+                base: cuanto
+                reading: cuanto
+                item: es:word:cuanto
+              - surface: prende
+                base: prendar
+                reading: prende
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: lavadora
+                base: lavadora
+                reading: lavadora
+                item: es:word:lavadora
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 3
+              - 8
+              - 0
+              - 1
+              - 2
+              - 7
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: They will leave as soon as it stops raining. (use irse, dejar de)
+          answer:
+            text: Se irán en cuanto deje de llover.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: irán
+                base: ir
+                reading: irán
+                item: es:word:ir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cuanto
+                base: cuanto
+                reading: cuanto
+                item: es:word:cuanto
+              - surface: deje
+                base: dejar
+                reading: deje
+                item: es:word:dejar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: llover
+                base: llover
+                reading: llover
+                item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+  - key: es-en:b1:kitchen-things:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:kitchen-things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Where do you heat up your food in one minute?”?
+          options:
+            - text: en el grifo
+            - text: en la bandeja
+            - text: en el filtro
+            - text: en el microondas
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “En cuanto se derrita el chocolate, agrega la leche.” mean?
+          options:
+            - text: Melt the chocolate and the milk together.
+            - text: As soon as the chocolate melts, add the milk.
+            - text: The milk was hot before the chocolate.
+            - text: Add the chocolate as soon as you have the milk.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you need to sew?
+          options:
+            - text: aguja e hilo
+            - text: jarra y bandeja
+            - text: grifo y gota
+            - text: detergente y filtro
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one can you use only once?
+          options:
+            - text: una jarra
+            - text: una lavadora
+            - text: un plato desechable
+            - text: una cafetera
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When you finish, wash the dishes. (to a friend; use terminar, fregar)
+          before: 'Cuando '
+          after: ', friega los platos.'
+          accept:
+            - text: termines
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Stir the soup slowly. (to a friend; use revolver)
+          before: ''
+          after: ' la sopa despacio.'
+          accept:
+            - text: Revuelve
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is not a drop of milk.
+          before: 'No hay ni una '
+          after: ' de leche.'
+          accept:
+            - text: gota
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Empty the jug before washing it. (to a friend)
+          answer:
+            text: Vacía la jarra antes de lavarla.
+            tiles:
+              - surface: vacía
+                base: vaciar
+                reading: vacía
+                item: es:word:vaciar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: jarra
+                base: jarra
+                reading: jarra
+                item: es:word:jarra
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: lavarla
+                base: lavar
+                reading: lavarla
+                item: es:word:lavar
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: lave
+              base: lavar
+              reading: lave
+              item: es:word:lavar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Toast the bread when they arrive. (to a friend; use tostar, ellos)
+          answer:
+            text: Tuesta el pan cuando ellos lleguen.
+            tiles:
+              - surface: tuesta
+                base: tostar
+                reading: tuesta
+                item: es:word:tostar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: ellos
+                base: ellos
+                reading: ellos
+                item: es:word:ellos
+              - surface: lleguen
+                base: llegar
+                reading: lleguen
+                item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: olla
+              match: pot
+              item: es:word:olla
+            - term: especia
+              match: spice
+              item: es:word:especia
+            - term: elaboración
+              match: preparation
+              item: es:word:elaboración
+            - term: empanar
+              match: to coat in breadcrumbs
+              item: es:word:empanar
+            - term: canelón
+              match: cannelloni
+              item: es:word:canelón
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: judía
+              match: bean
+              item: es:word:judía
+            - term: pasa
+              match: raisin
+              item: es:word:pasa
+            - term: toque
+              match: touch
+              item: es:word:toque
+            - term: merendar
+              match: to have an afternoon snack
+              item: es:word:merendar
+            - term: carrito
+              match: cart
+              item: es:word:carrito
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cafetero
+              match: coffee
+              item: es:word:cafetero
+            - term: refrescante
+              match: refreshing
+              item: es:word:refrescante
+            - term: potable
+              match: drinkable
+              item: es:word:potable
+            - term: helar
+              match: to freeze
+              item: es:word:helar
+            - term: prender
+              match: to turn on
+              item: es:word:prender
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barbacoa
+              match: barbecue
+              item: es:word:barbacoa
+            - term: diversión
+              match: fun
+              item: es:word:diversión
+            - term: convencional
+              match: conventional
+              item: es:word:convencional
+            - term: cultivo
+              match: crop
+              item: es:word:cultivo
+            - term: guacamole
+              match: guacamole
+              item: es:word:guacamole
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ceviche
+              match: ceviche
+              item: es:word:ceviche
+            - term: gazpacho
+              match: gazpacho
+              item: es:word:gazpacho
+            - term: cantina
+              match: bar
+              item: es:word:cantina
+            - term: amargo
+              match: bitter
+              item: es:word:amargo
+            - term: sabroso
+              match: tasty
+              item: es:word:sabroso
