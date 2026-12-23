@@ -1,0 +1,1065 @@
+# A2 unit 75. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:children
+section: ru-en:a2-3
+title: Growing up
+status: published
+lessons:
+  - key: ru-en:a2:children:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:детский
+      - ru:word:детский_сад
+      - ru:word:кормить
+      - ru:word:накормить
+      - ru:word:корм
+      - ru:word:кукла
+      - ru:word:запрещать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: расска́з
+              match: story
+              item: ru:word:рассказ
+            - term: ска́зка
+              match: fairy tale
+              item: ru:word:сказка
+            - term: литерату́ра
+              match: literature
+              item: ru:word:литература
+            - term: писа́тель
+              match: writer
+              item: ru:word:писатель
+            - term: чита́тель
+              match: reader
+              item: ru:word:читатель
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нача́ло
+              match: beginning
+              item: ru:word:начало
+            - term: снача́ла
+              match: at first
+              item: ru:word:сначала
+            - term: середи́на
+              match: middle
+              item: ru:word:середина
+            - term: оконча́ние
+              match: end
+              item: ru:word:окончание
+            - term: продолже́ние
+              match: continuation
+              item: ru:word:продолжение
+  - key: ru-en:a2:children:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:запретить
+      - ru:word:разрешать
+      - ru:word:разрешить
+      - ru:word:ругать
+      - ru:word:кричать
+      - ru:word:замолчать
+      - ru:word:молчать
+      - ru:word:тишина
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: стихи́
+              match: poem
+              item: ru:word:стихи
+            - term: заголо́вок
+              match: heading
+              item: ru:word:заголовок
+            - term: загла́вие
+              match: title
+              item: ru:word:заглавие
+            - term: катало́г
+              match: catalog
+              item: ru:word:каталог
+            - term: ко́микс
+              match: comic
+              item: ru:word:комикс
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: продолжа́ть
+              match: to continue
+              item: ru:word:продолжать
+            - term: расска́з
+              match: story
+              item: ru:word:рассказ
+            - term: ска́зка
+              match: fairy tale
+              item: ru:word:сказка
+            - term: литерату́ра
+              match: literature
+              item: ru:word:литература
+            - term: писа́тель
+              match: writer
+              item: ru:word:писатель
+  - key: ru-en:a2:children:razreshit-dative
+    type: grammar
+    title: To allow, to forbid
+    status: published
+    items:
+      - ru:grammar:razreshit-dative
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Mom let the children play.”?
+          options:
+            - text: Ма́ма разреши́ла де́тям игра́ть.
+            - text: Ма́ма разреши́ла дете́й игра́ть.
+            - text: Ма́ма разреши́ла де́ти игра́ть.
+            - text: Ма́ма разреши́ла де́тям игра́ют.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The doctor forbade me to smoke.”?
+          options:
+            - text: Врач запрети́л меня́ кури́ть.
+            - text: Врач запрети́л мне кури́ть.
+            - text: Врач запрети́л мне ку́рит.
+            - text: Врач запрети́ла я кури́ть.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “May I come in? (polite)”?
+          options:
+            - text: Разреши́ть войду́?
+            - text: Разреши́те войти́?
+            - text: Разреши́те вошёл?
+            - text: Разреша́ю войти́ вы?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She is feeding the child.”?
+          options:
+            - text: Она́ ко́рмит ребёнка.
+            - text: Она́ ко́рмит ребёнку.
+            - text: Она́ корми́ть ребёнка.
+            - text: Она́ корм ребёнка.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Роди́тели запреща́ют ему́ води́ть маши́ну.” mean?
+          options:
+            - text: His parents teach him to drive.
+            - text: His parents forbid him to drive.
+            - text: He doesn't let his parents drive.
+            - text: His parents allow him to drive.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Разреши́те пройти́!” mean?
+          options:
+            - text: You may not pass!
+            - text: Let me through, please!
+            - text: He let me through.
+            - text: How do I get there?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Я разреши́л ___ взять маши́ну.” Which form fits?
+          options:
+            - text: сы́ну
+            - text: сы́на
+            - text: сын
+            - text: сы́ном
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Учи́тель запрети́л нам ___.” Which form fits?
+          options:
+            - text: поговори́ть
+            - text: разгова́ривать
+            - text: говори́м
+            - text: говори́те
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“запрети́ть”: which form goes with “я”?'
+          options:
+            - text: запретю́
+            - text: запрещу́
+            - text: запрети́шу
+            - text: запреща́ю был
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“накорми́ть ___”: which form fits?'
+          options:
+            - text: ко́шке
+            - text: ко́шка
+            - text: ко́шкой
+            - text: ко́шку
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They don't let us shout here.
+          before: 'Нам не '
+          after: ' здесь крича́ть.'
+          accept:
+            - text: разреша́ют
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Dad forbade her to go there. (on foot)
+          before: 'Па́па '
+          after: ' ей ходи́ть туда́.'
+          accept:
+            - text: запрети́л
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I'll let you play. (to a friend, разреши́ть)
+          before: 'Я '
+          after: ' тебе́ игра́ть.'
+          accept:
+            - text: разрешу́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I let my daughter watch TV. (a woman)
+          before: 'Я разреши́ла '
+          after: ' смотре́ть телеви́зор.'
+          accept:
+            - text: до́чери
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Feed the dog! (to a friend, one time)
+          before: ''
+          after: ' соба́ку!'
+          accept:
+            - text: Накорми́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I don't allow you to be silent! (to a friend)
+          before: 'Я не разреша́ю '
+          after: ' молча́ть!'
+          accept:
+            - text: тебе́
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (разреши́ть …)
+          word: внук
+          accept:
+            - text: вну́ку
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (запрети́ть …)
+          word: де́ти
+          accept:
+            - text: де́тям
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (они́, всегда́)
+          word: запрети́ть
+          accept:
+            - text: запреща́ют
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Grandma lets us eat ice cream.
+          answer:
+            text: Бабушка разрешает нам есть мороженое.
+            tiles:
+              - surface: бабушка
+                base: бабушка
+                reading: ба́бушка
+                item: ru:word:бабушка
+              - surface: разрешает
+                base: разрешать
+                reading: разреша́ет
+                item: ru:word:разрешать
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: мороженое
+                base: мороженое
+                reading: моро́женое
+                item: ru:word:мороженое
+          distractors:
+            - surface: разрешить
+              base: разрешить
+              reading: разреши́ть
+              item: ru:word:разрешить
+            - surface: нас
+              base: мы
+              reading: нас
+              item: ru:word:мы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In our school they forbid phones.
+          answer:
+            text: В нашей школе запрещают телефоны.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: нашей
+                base: наш
+                reading: на́шей
+                item: ru:word:наш
+              - surface: школе
+                base: школа
+                reading: шко́ле
+                item: ru:word:школа
+              - surface: запрещают
+                base: запрещать
+                reading: запреща́ют
+                item: ru:word:запрещать
+              - surface: телефоны
+                base: телефон
+                reading: телефо́ны
+                item: ru:word:телефон
+          distractors:
+            - surface: запретить
+              base: запретить
+              reading: запрети́ть
+              item: ru:word:запретить
+            - surface: телефонам
+              base: телефон
+              reading: телефо́нам
+              item: ru:word:телефон
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The doctor allowed Grandpa to get up.
+          answer:
+            text: Врач разрешил дедушке вставать.
+            tiles:
+              - surface: врач
+                base: врач
+                reading: врач
+                item: ru:word:врач
+              - surface: разрешил
+                base: разрешить
+                reading: разреши́л
+                item: ru:word:разрешить
+              - surface: дедушке
+                base: дедушка
+                reading: де́душке
+                item: ru:word:дедушка
+              - surface: вставать
+                base: вставать
+                reading: встава́ть
+                item: ru:word:вставать
+          distractors:
+            - surface: дедушку
+              base: дедушка
+              reading: де́душку
+              item: ru:word:дедушка
+            - surface: встал
+              base: встать
+              reading: встал
+              item: ru:word:встать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Did Mom let you go for a walk? (to a friend)
+          answer:
+            text: Мама разрешила тебе гулять?
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: разрешила
+                base: разрешить
+                reading: разреши́ла
+                item: ru:word:разрешить
+              - surface: тебе
+                base: ты
+                reading: тебе́
+                item: ru:word:ты
+              - surface: гулять
+                base: гулять
+                reading: гуля́ть
+                item: ru:word:гулять
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+  - key: ru-en:a2:children:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:тихий
+      - ru:word:слышать
+      - ru:word:услышать
+      - ru:word:слышно
+      - ru:word:вслух
+      - ru:word:внимательно
+      - ru:word:верный
+      - ru:word:неверный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: брошю́ра
+              match: brochure
+              item: ru:word:брошюра
+            - term: проче́сть
+              match: to read
+              item: ru:word:прочесть
+            - term: зага́дка
+              match: riddle
+              item: ru:word:загадка
+            - term: отга́дывать
+              match: to guess
+              item: ru:word:отгадывать
+            - term: переска́зывать
+              match: to retell
+              item: ru:word:пересказывать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: продо́лжить
+              match: to continue
+              item: ru:word:продолжить
+            - term: расска́з
+              match: story
+              item: ru:word:рассказ
+            - term: ска́зка
+              match: fairy tale
+              item: ru:word:сказка
+            - term: литерату́ра
+              match: literature
+              item: ru:word:литература
+            - term: писа́тель
+              match: writer
+              item: ru:word:писатель
+  - key: ru-en:a2:children:slyshno-vidno
+    type: grammar
+    title: You can hear it, you can see it
+    status: published
+    items:
+      - ru:grammar:slyshno-vidno
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You can see the sea from here.”?
+          options:
+            - text: Отсю́да ви́дит мо́ре.
+            - text: Отсю́да ви́дно мо́ре.
+            - text: Отсю́да ви́дно моря́ есть.
+            - text: Отсю́да ви́деть мо́ре.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I can't hear!”?
+          options:
+            - text: Я не слы́шно!
+            - text: Мне не слы́шно!
+            - text: Меня́ не слы́шно я!
+            - text: Мне не слы́шит!
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm listening but I don't hear anything.”?
+          options:
+            - text: Я слы́шу, но ничего́ не слу́шаю.
+            - text: Я слу́шаю, но ничего́ слы́шу.
+            - text: Я слу́шаю, но ничего́ не слы́шу.
+            - text: Я слы́шать, но ничего́ не слу́шать.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You can't see the moon.”?
+          options:
+            - text: Луна́ не ви́дно.
+            - text: Луны́ не ви́дно.
+            - text: Луну́ не ви́дит.
+            - text: Луне́ не ви́дно.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Вам хорошо́ ви́дно?” mean?
+          options:
+            - text: Do you look well?
+            - text: Is it good to see you?
+            - text: Do I look well to you?
+            - text: Can you see well?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Но́чью здесь ничего́ не слы́шно.” mean?
+          options:
+            - text: At night nobody listens here.
+            - text: At night you can't hear anything here.
+            - text: You can hear everything here at night.
+            - text: At night I don't hear you.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Ты меня́ ___?” (hear) Which form fits?
+          options:
+            - text: слы́шишь
+            - text: слу́шаешь
+            - text: слы́шно
+            - text: слу́шай
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Не ви́дно ___.” (road) Which form fits?
+          options:
+            - text: дорога́
+            - text: доро́ге
+            - text: дорого́й
+            - text: до́роги
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ не ви́дно отсю́да.” (the child can't see) Which form fits?
+          options:
+            - text: Ребёнок
+            - text: Ребёнку
+            - text: Ребёнка
+            - text: Ребёнком
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Де́ти, ___ внима́тельно!” Which form fits?
+          options:
+            - text: слу́шайте
+            - text: слы́шите
+            - text: слы́шно
+            - text: услы́шите
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: One can hear the children.
+          before: ''
+          after: ' дете́й.'
+          accept:
+            - text: Слы́шно
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The house can't be seen from here.
+          before: 'До́ма отсю́да не '
+          after: .
+          accept:
+            - text: ви́дно
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I heard your song. (a man, one time, to a friend)
+          before: 'Я '
+          after: ' твою́ пе́сню.'
+          accept:
+            - text: услы́шал
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Listen carefully! (to a friend)
+          before: 'Слу́шай '
+          after: '!'
+          accept:
+            - text: внима́тельно
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It's quiet, one can't hear anybody.
+          before: 'Ти́хо, никого́ не '
+          after: .
+          accept:
+            - text: слы́шно
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Do you hear me? (polite)
+          before: 'Вы меня́ '
+          after: '?'
+          accept:
+            - text: слы́шите
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (не ви́дно …)
+          word: река́
+          accept:
+            - text: ре́ки
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(… не слы́шно: кому́?)'
+          word: ба́бушка
+          accept:
+            - text: ба́бушке
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (они́)
+          word: слы́шать
+          accept:
+            - text: слы́шат
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: From the window you can see the old city.
+          answer:
+            text: Из окна видно старый город.
+            tiles:
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: окна
+                base: окно
+                reading: окна́
+                item: ru:word:окно
+              - surface: видно
+                base: видно
+                reading: ви́дно
+                item: ru:word:видно
+              - surface: старый
+                base: старый
+                reading: ста́рый
+                item: ru:word:старый
+              - surface: город
+                base: город
+                reading: го́род
+                item: ru:word:город
+          distractors:
+            - surface: видеть
+              base: видеть
+              reading: ви́деть
+              item: ru:word:видеть
+            - surface: окно
+              base: окно
+              reading: окно́
+              item: ru:word:окно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Read aloud, we can't hear! (polite)
+          answer:
+            text: Читайте вслух, нам не слышно!
+            tiles:
+              - surface: читайте
+                base: читать
+                reading: чита́йте
+                item: ru:word:читать
+              - surface: вслух
+                base: вслух
+                reading: вслух
+                item: ru:word:вслух
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: слышно
+                base: слышно
+                reading: слы́шно
+                item: ru:word:слышно
+          distractors:
+            - surface: мы
+              base: мы
+              reading: мы
+              item: ru:word:мы
+            - surface: слышим
+              base: слышать
+              reading: слы́шим
+              item: ru:word:слышать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Did you hear that? (polite)
+          answer:
+            text: Вы это слышали?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: слышали
+                base: слышать
+                reading: слы́шали
+                item: ru:word:слышать
+          distractors:
+            - surface: слушать
+              base: слушать
+              reading: слу́шать
+              item: ru:word:слушать
+            - surface: вам
+              base: вы
+              reading: вам
+              item: ru:word:вы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: At night one can hear the sea.
+          answer:
+            text: Ночью слышно море.
+            tiles:
+              - surface: ночью
+                base: ночью
+                reading: но́чью
+                item: ru:word:ночью
+              - surface: слышно
+                base: слышно
+                reading: слы́шно
+                item: ru:word:слышно
+              - surface: море
+                base: море
+                reading: мо́ре
+                item: ru:word:море
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 1
+              - 0
+            - - 0
+              - 2
+              - 1
+  - key: ru-en:a2:children:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:children:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Don't shout, the baby is sleeping! (to a friend)”?
+          options:
+            - text: Не кричи́шь, ребёнок спит!
+            - text: Не крича́ть, ребёнок спишь!
+            - text: Не кри́кни, ребёнок спать!
+            - text: Не кричи́, ребёнок спит!
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do little children go before school?
+          options:
+            - text: в декана́т
+            - text: в клуб
+            - text: в аудито́рию
+            - text: в де́тский сад
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a toy?
+          options:
+            - text: корм
+            - text: тишина́
+            - text: по́вар
+            - text: ку́кла
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Он молча́л весь ве́чер.” mean?
+          options:
+            - text: He shouted all evening.
+            - text: He fell silent in the evening.
+            - text: He was silent all evening.
+            - text: He will be silent all evening.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I love silence.
+          before: 'Я люблю́ '
+          after: .
+          accept:
+            - text: тишину́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Grandma never scolds us.
+          before: 'Ба́бушка никогда́ нас не '
+          after: .
+          accept:
+            - text: руга́ет
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Read aloud! (to a friend)
+          before: 'Чита́й '
+          after: '!'
+          accept:
+            - text: вслух
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Your answer is not correct. (polite)
+          answer:
+            text: Ваш ответ неверный.
+            tiles:
+              - surface: ваш
+                base: ваш
+                reading: ваш
+                item: ru:word:ваш
+              - surface: ответ
+                base: ответ
+                reading: отве́т
+                item: ru:word:ответ
+              - surface: неверный
+                base: неверный
+                reading: неве́рный
+                item: ru:word:неверный
+          distractors:
+            - surface: неверно
+              base: неверный
+              reading: неве́рно
+              item: ru:word:неверный
+            - surface: ваша
+              base: ваш
+              reading: ва́ша
+              item: ru:word:ваш
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We need to feed the children. (once)
+          answer:
+            text: Нам нужно накормить детей.
+            tiles:
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: нужно
+                base: нужно
+                reading: ну́жно
+                item: ru:word:нужно
+              - surface: накормить
+                base: накормить
+                reading: накорми́ть
+                item: ru:word:накормить
+              - surface: детей
+                base: дети
+                reading: дете́й
+                item: ru:word:дети
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ро́дственник
+              match: relative
+              item: ru:word:родственник
+            - term: член
+              match: member
+              item: ru:word:член
+            - term: член семьи́
+              match: family member
+              item: ru:word:член_семьи
+            - term: двою́родный
+              match: cousin
+              item: ru:word:двоюродный
+            - term: семе́йный
+              match: family
+              item: ru:word:семейный
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: жени́ться
+              match: to get married
+              item: ru:word:жениться
+            - term: за́муж
+              match: married
+              item: ru:word:замуж
+            - term: разводи́ться
+              match: to get divorced
+              item: ru:word:разводиться
+            - term: воспи́тывать
+              match: to bring up
+              item: ru:word:воспитывать
+            - term: де́тство
+              match: childhood
+              item: ru:word:детство
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пожени́ться
+              match: to get married
+              item: ru:word:пожениться
+            - term: развести́сь
+              match: to get divorced
+              item: ru:word:развестись
+            - term: воспита́ть
+              match: to bring up
+              item: ru:word:воспитать
+            - term: расти́
+              match: to grow
+              item: ru:word:расти
+            - term: дружи́ть
+              match: to be friends
+              item: ru:word:дружить
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: выходи́ть за́муж
+              match: to get married
+              item: ru:word:выходить_замуж
+            - term: вы́расти
+              match: to grow
+              item: ru:word:вырасти
+            - term: дру́жно
+              match: together
+              item: ru:word:дружно
+            - term: любо́вь
+              match: love
+              item: ru:word:любовь
+            - term: целова́ть
+              match: to kiss
+              item: ru:word:целовать
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: выраста́ть
+              match: to grow
+              item: ru:word:вырастать
+            - term: поцелова́ть
+              match: to kiss
+              item: ru:word:поцеловать
+            - term: поцелу́й
+              match: kiss
+              item: ru:word:поцелуй
+            - term: полюби́ть
+              match: to fall in love with
+              item: ru:word:полюбить
+            - term: хара́ктер
+              match: character
+              item: ru:word:характер
