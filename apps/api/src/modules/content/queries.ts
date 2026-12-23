@@ -759,6 +759,29 @@ export function listSupplementaryWords(
   );
 }
 
+/** #504: a course's active words with a level that no active sentence uses, in section order. */
+export function listWordsWithoutSentence(
+  db: Queryable,
+  courseId: number,
+): Promise<{ level: string; key: string }[]> {
+  return query(
+    db,
+    `SELECT i.level_code AS level, i.key
+     FROM items i
+     LEFT JOIN (
+       SELECT level_code, min(position) AS position FROM sections
+       WHERE course_id = $1 AND archived_at IS NULL GROUP BY level_code
+     ) s ON s.level_code = i.level_code
+     WHERE i.course_id = $1 AND i.type = 'word' AND i.archived_at IS NULL
+       AND i.level_code IS NOT NULL
+       AND NOT EXISTS (
+         SELECT 1 FROM sentence_items si JOIN sentences t ON t.id = si.sentence_id
+         WHERE si.item_id = i.id AND t.archived_at IS NULL)
+     ORDER BY s.position NULLS LAST, i.level_code, i.key COLLATE "C"`,
+    [courseId],
+  );
+}
+
 /** FR-228: the course's active items with these keys, and whether each has stroke data. */
 export function findLintItems(
   db: Queryable,

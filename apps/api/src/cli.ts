@@ -11,7 +11,7 @@ import { createAdmin } from './modules/auth/service';
 import { lintPack, lintWarnings } from './modules/content/lint';
 import { readPack, writePack } from './modules/content/packFiles';
 import { rebuildXpTotals } from './modules/courses/service';
-import { exportPack, importPack } from './modules/content/service';
+import { exportPack, importPack, wordsWithoutSentence } from './modules/content/service';
 import { seedCapacity } from './modules/perf/service';
 import {
   importJmdict,
@@ -24,6 +24,7 @@ import {
 const USAGE = `Usage: manabi pack lint <dir>   (database checks too when DATABASE_URL is set)
        manabi pack import <dir> [--structure-only]   (course, sections and lists only)
        manabi pack export <dir>   (the folder name is the course key, for example content/ja-en)
+       manabi pack gaps <course-key>   (the imported course's words that no sentence uses)
        manabi import kanjidic2 <course-key> <file>
        manabi import level-lists <course-key>   (up to LEVEL_CEILING, default N1)
        manabi import jmdict <course-key> <file>
@@ -67,6 +68,9 @@ function command(args: string[]): ((pool: Pool) => Promise<unknown>) | null {
   }
   if (group === 'import' && name === 'level-lists' && !file) {
     return (pool) => importLevelLists(pool, { courseKey: arg, ceiling: loadConfig().levelCeiling });
+  }
+  if (group === 'pack' && name === 'gaps' && !file) {
+    return (pool) => wordsWithoutSentence(pool, arg);
   }
   const dir = resolve(cwd, arg);
   if (group === 'pack' && name === 'import' && !file) {
@@ -144,7 +148,7 @@ async function lint(dir: string): Promise<void> {
 }
 
 /**
- * `manabi pack lint` (FR-228), `manabi pack import|export` (FR-227), `manabi import <dataset>` (FR-226) and
+ * `manabi pack lint` (FR-228), `manabi pack import|export` (FR-227), `manabi pack gaps` (#504), `manabi import <dataset>` (FR-226) and
  * `manabi create-admin` (FR-009), `manabi rebuild-xp` (DR-04) and `manabi perf seed` (#84, NFR-06)
  * on DATABASE_URL.
  */

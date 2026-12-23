@@ -11,7 +11,7 @@ import { insertExercise } from '../authoring/lessonEditorQueries';
 import { insertItem } from './queries';
 import { readPack, writePack } from './packFiles';
 import type { JsonObject } from './rows';
-import { exportPack, importPack } from './service';
+import { exportPack, importPack, wordsWithoutSentence } from './service';
 import { importJmdict, importKanjidic2, importKanjiVg, importLevelLists } from '../imports/service';
 
 // Integration tests for content pack import and export (FR-227, FR-232, DR-02, DR-03). Raw SQL
@@ -951,6 +951,45 @@ describeWithDb('content packs', () => {
       `SELECT tokens_edited FROM sentences WHERE source IS NOT NULL`,
     );
     expect(tiles).toEqual({ tokens_edited: true });
+  });
+
+  it('lists the words that no sentence uses, by level (#504)', async () => {
+    const pack = await readPack(FIXTURE);
+    await importPack(pool(), pack);
+    const course = await queryOne<{ id: number }>(pool(), 'SELECT id FROM courses');
+    const listed = async () => (await wordsWithoutSentence(pool(), 'ja-en')).split('\n');
+    const before = await listed();
+    expect(before.at(-1)).toBe(`${before.length - 1} word(s) without a sentence`);
+
+    const word = (key: string, levelCode: string | null) =>
+      insertItem(pool(), {
+        courseId: course!.id,
+        key,
+        type: 'word',
+        levelCode,
+        data: {},
+        source: 'jmdict',
+        datasetVersion: '2026-10-01',
+      });
+    const used = await word('ja:word:犬:いぬ', 'N5');
+    await word('ja:word:猫:ねこ', 'N5');
+    await word('ja:word:鳥:とり', null); // on no list, so never taught
+    const sentence = await queryOne<{ id: number }>(
+      pool(),
+      `UPDATE sentences SET archived_at = NULL
+        WHERE id = (SELECT min(id) FROM sentences) RETURNING id`,
+    );
+    await query(pool(), 'INSERT INTO sentence_items (sentence_id, item_id) VALUES ($1, $2)', [
+      sentence!.id,
+      used.id,
+    ]);
+    const added = async () => (await listed()).filter((l) => !before.includes(l)).slice(0, -1);
+    expect(await added()).toEqual(['N5 ja:word:猫:ねこ']);
+
+    // An archived sentence does not count.
+    await query(pool(), 'UPDATE sentences SET archived_at = now() WHERE id = $1', [sentence!.id]);
+    expect(await added()).toContain('N5 ja:word:犬:いぬ');
+    await expect(wordsWithoutSentence(pool(), 'xx-en')).rejects.toThrow('no course xx-en');
   });
 
   it('applies overrides to dataset-imported items', async () => {

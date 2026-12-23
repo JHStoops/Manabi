@@ -53,6 +53,7 @@ import {
   listPackItems,
   replaceBlockedWords,
   listSupplementaryWords,
+  listWordsWithoutSentence,
   replaceLessonItems,
   replaceLessonRefreshers,
   replaceItemTopics,
@@ -691,6 +692,16 @@ function storedTokens(tiles: PackTile[], idOf: (key: string) => number): Tile[] 
   return tiles.map(({ item, ...tile }): Tile =>
     item === undefined ? tile : { ...tile, itemId: idOf(item) },
   );
+}
+
+/** #504: the course's words that no sentence uses, one `level key` line each, then the total. */
+export async function wordsWithoutSentence(db: Queryable, courseKey: string): Promise<string> {
+  const course = (await findCourseByKey(db, courseKey)) ?? fail(`no course ${courseKey}`);
+  const words = await listWordsWithoutSentence(db, course.id);
+  return [
+    ...words.map((w) => `${w.level} ${w.key}`),
+    `${words.length} word(s) without a sentence`,
+  ].join('\n');
 }
 
 /** Reads a course's active content back into pack form (the reverse of importPack). */

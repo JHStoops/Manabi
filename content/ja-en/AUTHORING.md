@@ -382,6 +382,10 @@ Example: N4. Do it on a branch `issue-<n>-<slug>`.
    without which several hundred sentences are dropped.
    Compare the sentences per level before and after: a new word can take sentences from an easier
    one that shares its spelling.
+   Then list the words that no sentence uses, and write one for each in `sentences.yaml`:
+   ```sh
+   npm run manabi -- pack gaps ja-en
+   ```
 4. **Draft units.** For each unit, add `units/<nn>-<slug>.yaml` with `status: draft` lessons,
    alternating kana or vocabulary or kanji lessons with grammar lessons. Draft grammar pages in
    `grammar/`, tag sentences in `sentences.yaml`, and add topics if needed. Reference the level's plan
