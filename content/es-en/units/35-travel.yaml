@@ -1,0 +1,1509 @@
+# A1 unit 35. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:travel
+section: es-en:a1-3
+title: On a trip
+status: published
+lessons:
+  - key: es-en:a1:travel:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:aeropuerto
+      - es:word:vuelo
+      - es:word:volar
+      - es:word:pasajero
+      - es:word:pasaporte
+      - es:word:maleta
+      - es:word:boleto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dinero
+              match: money
+              item: es:word:dinero
+            - term: precio
+              match: price
+              item: es:word:precio
+            - term: tarjeta
+              match: card
+              item: es:word:tarjeta
+            - term: dólar
+              match: dollar
+              item: es:word:dólar
+            - term: peso
+              match: peso
+              item: es:word:peso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: calidad
+              match: quality
+              item: es:word:calidad
+            - term: moda
+              match: fashion
+              item: es:word:moda
+            - term: espacio
+              match: space
+              item: es:word:espacio
+            - term: elegante
+              match: elegant
+              item: es:word:elegante
+            - term: cualquiera
+              match: any
+              item: es:word:cualquiera
+  - key: es-en:a1:travel:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:hotel
+      - es:word:reserva
+      - es:word:reservar
+      - es:word:salida
+      - es:word:entrada
+      - es:word:entrar
+      - es:word:subir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: moneda
+              match: coin
+              item: es:word:moneda
+            - term: cliente
+              match: customer
+              item: es:word:cliente
+            - term: oferta
+              match: offer
+              item: es:word:oferta
+            - term: marca
+              match: brand
+              item: es:word:marca
+            - term: tipo
+              match: type
+              item: es:word:tipo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: probar
+              match: to try
+              item: es:word:probar
+            - term: ciento
+              match: hundred
+              item: es:word:ciento
+            - term: doscientos
+              match: two hundred
+              item: es:word:doscientos
+            - term: trescientos
+              match: three hundred
+              item: es:word:trescientos
+            - term: cuatrocientos
+              match: four hundred
+              item: es:word:cuatrocientos
+  - key: es-en:a1:travel:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:bajar
+      - es:word:puerto
+      - es:word:barco
+      - es:word:isla
+      - es:word:mar
+      - es:word:costa
+      - es:word:turismo
+      - es:word:turístico
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gratuito
+              match: free
+              item: es:word:gratuito
+            - term: venta
+              match: sale
+              item: es:word:venta
+            - term: cuenta
+              match: bill
+              item: es:word:cuenta
+            - term: pagar
+              match: to pay
+              item: es:word:pagar
+            - term: mil
+              match: thousand
+              item: es:word:mil
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: quinientos
+              match: five hundred
+              item: es:word:quinientos
+            - term: seiscientos
+              match: six hundred
+              item: es:word:seiscientos
+            - term: setecientos
+              match: seven hundred
+              item: es:word:setecientos
+            - term: ochocientos
+              match: eight hundred
+              item: es:word:ochocientos
+            - term: novecientos
+              match: nine hundred
+              item: es:word:novecientos
+  - key: es-en:a1:travel:antes-despues-de
+    type: grammar
+    title: Antes de salir, después de comer
+    status: published
+    items:
+      - es:grammar:antes-despues-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have breakfast before going out.”?
+          options:
+            - text: Desayuno antes salir.
+            - text: Desayuno antes de salgo.
+            - text: Desayuno antes que salir.
+            - text: Desayuno antes de salir.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “After eating, we rest.”?
+          options:
+            - text: Después comer, descansamos.
+            - text: Después de comemos, descansamos.
+            - text: Después de comer, descansamos.
+            - text: Antes de comer, descansamos.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I read before I go to bed.”?
+          options:
+            - text: Leo antes de acostarme.
+            - text: Leo antes de me acostar.
+            - text: Leo antes de acostarse.
+            - text: Leo antes acostarme.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are going to the hotel after the flight.”?
+          options:
+            - text: Vamos al hotel después del vuelo.
+            - text: Vamos al hotel después el vuelo.
+            - text: Vamos al hotel antes del vuelo.
+            - text: Vamos al hotel después al vuelo.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Antes de viajar, siempre preparo la maleta.” mean?
+          options:
+            - text: After I travel, I always buy a suitcase.
+            - text: I travel with a suitcase before breakfast.
+            - text: I never pack my suitcase before I travel.
+            - text: Before I travel, I always pack my suitcase.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Qué hacen ustedes después de trabajar?” mean?
+          options:
+            - text: What do you do before work?
+            - text: What work do you do?
+            - text: Where do you work after eating?
+            - text: What do you do after work?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hay que pagar antes de entrar.” mean?
+          options:
+            - text: You have to pay before going in.
+            - text: You have to go in before paying.
+            - text: You have to pay after going in.
+            - text: You do not have to pay to go in.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Compro el boleto antes ___ entrar.” Which word is missing?
+          options:
+            - text: de
+            - text: que
+            - text: a
+            - text: en
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Después de ___ del avión, voy al hotel.” (to get off) Which form is
+            right?
+          options:
+            - text: bajo
+            - text: baja
+            - text: bajamos
+            - text: bajar
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one do I do first in “Como antes de estudiar”?
+          options:
+            - text: study
+            - text: eat
+            - text: both at the same time
+            - text: it does not say
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a coffee before working.
+          before: 'Tomo un café antes '
+          after: ' trabajar.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: After having dinner, we go out.
+          before: 'Después de '
+          after: ', salimos.'
+          accept:
+            - text: cenar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We are going to eat before the flight.
+          before: 'Vamos a comer '
+          after: ' del vuelo.'
+          accept:
+            - text: antes
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She goes to the gym after work.
+          before: 'Va al gimnasio '
+          after: ' del trabajo.'
+          accept:
+            - text: después
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Before going to bed, I drink milk.
+          before: 'Antes de '
+          after: ', bebo leche.'
+          accept:
+            - text: acostarme
+            - text: ir a la cama
+            - text: irme a la cama
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You have to reserve the hotel before traveling. (to a friend)
+          before: 'Tienes que reservar el hotel antes de '
+          after: .
+          accept:
+            - text: viajar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I always read the menu before ordering.
+          answer:
+            text: Siempre leo el menú antes de pedir.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: leo
+                base: leer
+                reading: leo
+                item: es:word:leer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: menú
+                base: menú
+                reading: menú
+                item: es:word:menú
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: pedir
+                base: pedir
+                reading: pedir
+                item: es:word:pedir
+          distractors:
+            - surface: pido
+              base: pedir
+              reading: pido
+              item: es:word:pedir
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: After crossing the street, you have to go up. (to a friend)
+          answer:
+            text: Después de cruzar la calle, tienes que subir.
+            tiles:
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cruzar
+                base: cruzar
+                reading: cruzar
+                item: es:word:cruzar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: subir
+                base: subir
+                reading: subir
+                item: es:word:subir
+          distractors:
+            - surface: cruzas
+              base: cruzar
+              reading: cruzas
+              item: es:word:cruzar
+            - surface: subes
+              base: subir
+              reading: subes
+              item: es:word:subir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I need to rest after traveling.
+          answer:
+            text: Necesito descansar después de viajar.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: descansar
+                base: descansar
+                reading: descansar
+                item: es:word:descansar
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: viajar
+                base: viajar
+                reading: viajar
+                item: es:word:viajar
+          distractors:
+            - surface: descanso
+              base: descanso
+              reading: descanso
+            - surface: viajo
+              base: viajar
+              reading: viajo
+              item: es:word:viajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My children play before having dinner.
+          answer:
+            text: Mis hijos juegan antes de cenar.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: juegan
+                base: jugar
+                reading: juegan
+                item: es:word:jugar
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: cenar
+                base: cenar
+                reading: cenar
+                item: es:word:cenar
+          distractors:
+            - surface: cenan
+              base: cenar
+              reading: cenan
+              item: es:word:cenar
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The passengers wait before getting on the plane.
+          answer:
+            text: Los pasajeros esperan antes de subir al avión.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: pasajeros
+                base: pasajero
+                reading: pasajeros
+                item: es:word:pasajero
+              - surface: esperan
+                base: esperar
+                reading: esperan
+                item: es:word:esperar
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: subir
+                base: subir
+                reading: subir
+                item: es:word:subir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: avión
+                base: avión
+                reading: avión
+                item: es:word:avión
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: After swimming in the sea, we sleep on the beach.
+          answer:
+            text: Después de nadar en el mar, dormimos en la playa.
+            tiles:
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: nadar
+                base: nadar
+                reading: nadar
+                item: es:word:nadar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mar
+                base: mar
+                reading: mar
+                item: es:word:mar
+              - surface: dormimos
+                base: dormir
+                reading: dormimos
+                item: es:word:dormir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 6
+              - 3
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+              - 7
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I never eat before running.
+          answer:
+            text: Nunca como antes de correr.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: como
+                base: comer
+                reading: como
+                item: es:word:comer
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: correr
+                base: correr
+                reading: correr
+                item: es:word:correr
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:a1:travel:necesitar-deber
+    type: grammar
+    title: 'Debo, necesito: should and need to'
+    status: published
+    items:
+      - es:grammar:necesitar-deber
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You should reserve the hotel. (to a friend)”?
+          options:
+            - text: Debes que reservar el hotel.
+            - text: Debes a reservar el hotel.
+            - text: Debes reservas el hotel.
+            - text: Debes reservar el hotel.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I need to buy a ticket.”?
+          options:
+            - text: Necesito a comprar un boleto.
+            - text: Necesito compro un boleto.
+            - text: Necesito comprar un boleto.
+            - text: Necesito que comprar un boleto.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You must not go in there. (polite)”?
+          options:
+            - text: No tiene que entrar allí.
+            - text: No debe entra allí.
+            - text: No debe entrar allí.
+            - text: Debe no entra allí.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We need two suitcases.”?
+          options:
+            - text: Necesitamos de dos maletas.
+            - text: Debemos dos maletas.
+            - text: Necesitamos dos maletas.
+            - text: Necesitamos que dos maletas.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Los pasajeros deben llegar dos horas antes.” mean?
+          options:
+            - text: The passengers are arriving in two hours.
+            - text: The passengers always arrive two hours late.
+            - text: The passengers should arrive two hours early.
+            - text: The passengers want to arrive before two.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No debes viajar solo.” mean?
+          options:
+            - text: You do not have to travel alone.
+            - text: You cannot travel alone.
+            - text: You do not like to travel alone.
+            - text: You should not travel alone.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Necesitas cambiar dinero?” mean?
+          options:
+            - text: Do you need to change money?
+            - text: Do you need more money?
+            - text: Do you have to pay in cash?
+            - text: Do I need to change money?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Debemos ___ antes de las ocho.” Which form is right?
+          options:
+            - text: salimos
+            - text: salir
+            - text: que salir
+            - text: a salir
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “You do not have to pay, but you can”?
+          options:
+            - text: No debes pagar.
+            - text: No puedes pagar.
+            - text: No necesitas dinero.
+            - text: No tienes que pagar.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend is very tired. What is good advice?
+          options:
+            - text: Debes correr más.
+            - text: No debes dormir.
+            - text: Debo descansar.
+            - text: Debes descansar.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I should help my mother.
+          before: ''
+          after: ' ayudar a mi madre.'
+          accept:
+            - text: Debo
+            - text: Yo debo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you need your passport? (to a friend)
+          before: ¿
+          after: ' tu pasaporte?'
+          accept:
+            - text: Necesitas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We should not swim here.
+          before: 'No '
+          after: ' nadar aquí.'
+          accept:
+            - text: debemos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I need to rest before the trip.
+          before: 'Necesito '
+          after: ' antes del viaje.'
+          accept:
+            - text: descansar
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The tourists should visit the island.
+          before: 'Los turistas '
+          after: ' visitar la isla.'
+          accept:
+            - text: deben
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: tú
+          word: deber
+          accept:
+            - text: debes
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: necesitar
+          accept:
+            - text: necesitamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You should get off here. (to a friend)
+          answer:
+            text: Debes bajar aquí.
+            tiles:
+              - surface: debes
+                base: deber
+                reading: debes
+                item: es:word:deber
+              - surface: bajar
+                base: bajar
+                reading: bajar
+                item: es:word:bajar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: bajas
+              base: bajo
+              reading: bajas
+              item: es:word:bajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I need to find the exit.
+          answer:
+            text: Necesito encontrar la salida.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: encontrar
+                base: encontrar
+                reading: encontrar
+                item: es:word:encontrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: salida
+                base: salida
+                reading: salida
+                item: es:word:salida
+          distractors:
+            - surface: encuentro
+              base: encontrar
+              reading: encuentro
+              item: es:word:encontrar
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My parents need a cheap hotel near the coast.
+          answer:
+            text: Mis padres necesitan un hotel barato cerca de la costa.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: necesitan
+                base: necesitar
+                reading: necesitan
+                item: es:word:necesitar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+              - surface: barato
+                base: barato
+                reading: barato
+                item: es:word:barato
+              - surface: cerca de
+                base: cerca de
+                reading: cerca de
+                item: es:word:cerca_de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: costa
+                base: costa
+                reading: costa
+                item: es:word:costa
+          distractors:
+            - surface: deben
+              base: deber
+              reading: deben
+              item: es:word:deber
+            - surface: barata
+              base: barato
+              reading: barata
+              item: es:word:barato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: You should not leave your suitcase here. (polite)
+          answer:
+            text: No debe dejar su maleta aquí.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: dejar
+                base: dejar
+                reading: dejar
+                item: es:word:dejar
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: maleta
+                base: maleta
+                reading: maleta
+                item: es:word:maleta
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: deja
+              base: dejar
+              reading: deja
+              item: es:word:dejar
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We should cross the avenue now.
+          answer:
+            text: Debemos cruzar la avenida ahora.
+            tiles:
+              - surface: debemos
+                base: deber
+                reading: debemos
+                item: es:word:deber
+              - surface: cruzar
+                base: cruzar
+                reading: cruzar
+                item: es:word:cruzar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: avenida
+                base: avenida
+                reading: avenida
+                item: es:word:avenida
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The boat needs to leave the port before nightfall.
+          answer:
+            text: El barco necesita salir del puerto antes de la noche.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: barco
+                base: barco
+                reading: barco
+                item: es:word:barco
+              - surface: necesita
+                base: necesitar
+                reading: necesita
+                item: es:word:necesitar
+              - surface: salir
+                base: salir
+                reading: salir
+                item: es:word:salir
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: puerto
+                base: puerto
+                reading: puerto
+                item: es:word:puerto
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I need a quiet room to sleep well.
+          answer:
+            text: Necesito una habitación tranquila para dormir bien.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: habitación
+                base: habitación
+                reading: habitación
+                item: es:word:habitación
+              - surface: tranquila
+                base: tranquilo
+                reading: tranquila
+                item: es:word:tranquilo
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: dormir
+                base: dormir
+                reading: dormir
+                item: es:word:dormir
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:travel:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:travel:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The flight leaves at seven.”?
+          options:
+            - text: El vuelo salgo a las siete.
+            - text: El vuelo sale a las siete.
+            - text: El vuelo sale en las siete.
+            - text: El vuelo entra a las siete.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have to pack my suitcase before going to bed.”?
+          options:
+            - text: Tengo que preparar la maleta antes de acostarse.
+            - text: Tengo que preparar la maleta antes acostarme.
+            - text: Tengo que preparo la maleta antes de acostarme.
+            - text: Tengo que preparar la maleta antes de acostarme.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “¿Tiene usted una reserva?” mean?
+          options:
+            - text: Do you want to reserve a table?
+            - text: Do you have a reservation?
+            - text: Do you have a ticket?
+            - text: Do I have a reservation?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Subir” is the opposite of…
+          options:
+            - text: entrar
+            - text: volar
+            - text: reservar
+            - text: bajar
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What do you need to travel to another country?
+          options:
+            - text: un pasaporte
+            - text: una entrada
+            - text: una salida
+            - text: un puerto
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You should reserve a room. (to a friend)
+          before: ''
+          after: ' reservar una habitación.'
+          accept:
+            - text: Debes
+            - text: Tú debes
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The airport is far from the center.
+          before: 'El '
+          after: ' está lejos del centro.'
+          accept:
+            - text: aeropuerto
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I want to travel by boat to an island.
+          before: 'Quiero viajar en '
+          after: ' a una isla.'
+          accept:
+            - text: barco
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hotel is across from the sea.
+          answer:
+            text: El hotel está frente al mar.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: frente
+                base: frente
+                reading: frente
+                item: es:word:frente
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: mar
+                base: mar
+                reading: mar
+                item: es:word:mar
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Our flight arrives at the airport at ten.
+          answer:
+            text: Nuestro vuelo llega al aeropuerto a las diez.
+            tiles:
+              - surface: nuestro
+                base: nuestro
+                reading: nuestro
+                item: es:word:nuestro
+              - surface: vuelo
+                base: vuelo
+                reading: vuelo
+                item: es:word:vuelo
+              - surface: llega
+                base: llegar
+                reading: llega
+                item: es:word:llegar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: aeropuerto
+                base: aeropuerto
+                reading: aeropuerto
+                item: es:word:aeropuerto
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dirección
+              match: address
+              item: es:word:dirección
+            - term: camino
+              match: path
+              item: es:word:camino
+            - term: lugar
+              match: place
+              item: es:word:lugar
+            - term: sitio
+              match: spot
+              item: es:word:sitio
+            - term: seguir
+              match: to follow
+              item: es:word:seguir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cruzar
+              match: to cross
+              item: es:word:cruzar
+            - term: parar
+              match: to stop
+              item: es:word:parar
+            - term: hacia
+              match: toward
+              item: es:word:hacia
+            - term: hasta
+              match: until
+              item: es:word:hasta
+            - term: desde
+              match: from
+              item: es:word:desde
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: izquierda
+              match: left
+              item: es:word:izquierda
+            - term: derecha
+              match: right
+              item: es:word:derecha
+            - term: derecho
+              match: straight ahead
+              item: es:word:derecho
+            - term: abajo
+              match: down
+              item: es:word:abajo
+            - term: alrededor
+              match: around
+              item: es:word:alrededor
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: junto
+              match: together
+              item: es:word:junto
+            - term: kilómetro
+              match: kilometer
+              item: es:word:kilómetro
+            - term: norte
+              match: north
+              item: es:word:norte
+            - term: sur
+              match: south
+              item: es:word:sur
+            - term: oeste
+              match: west
+              item: es:word:oeste
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estación
+              match: station
+              item: es:word:estación
+            - term: parada
+              match: stop
+              item: es:word:parada
+            - term: carretera
+              match: road
+              item: es:word:carretera
+            - term: avenida
+              match: avenue
+              item: es:word:avenida
+            - term: uniforme
+              match: uniform
+              item: es:word:uniforme

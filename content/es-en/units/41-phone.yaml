@@ -1,0 +1,1356 @@
+# A1 unit 41. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:phone
+section: es-en:a1-3
+title: On the phone
+status: published
+lessons:
+  - key: es-en:a1:phone:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:celular
+      - es:word:correo
+      - es:word:correo_electrónico
+      - es:word:internet
+      - es:word:video
+      - es:word:televisión
+      - es:word:canal
+      - es:word:programa
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuerpo
+              match: body
+              item: es:word:cuerpo
+            - term: cabeza
+              match: head
+              item: es:word:cabeza
+            - term: cara
+              match: face
+              item: es:word:cara
+            - term: ojo
+              match: eye
+              item: es:word:ojo
+            - term: boca
+              match: mouth
+              item: es:word:boca
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: salud
+              match: health
+              item: es:word:salud
+            - term: golpe
+              match: blow
+              item: es:word:golpe
+            - term: físico
+              match: physical
+              item: es:word:físico
+            - term: delgado
+              match: thin
+              item: es:word:delgado
+            - term: gordo
+              match: fat
+              item: es:word:gordo
+  - key: es-en:a1:phone:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:enviar
+      - es:word:mirar
+      - es:word:buscar
+      - es:word:conectar
+      - es:word:electrónico
+      - es:word:dato
+      - es:word:información
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: labio
+              match: lip
+              item: es:word:labio
+            - term: pelo
+              match: hair
+              item: es:word:pelo
+            - term: brazo
+              match: arm
+              item: es:word:brazo
+            - term: mano
+              match: hand
+              item: es:word:mano
+            - term: dedo
+              match: finger
+              item: es:word:dedo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: calvo
+              match: bald
+              item: es:word:calvo
+            - term: cuerpo
+              match: body
+              item: es:word:cuerpo
+            - term: cabeza
+              match: head
+              item: es:word:cabeza
+            - term: cara
+              match: face
+              item: es:word:cara
+            - term: ojo
+              match: eye
+              item: es:word:ojo
+  - key: es-en:a1:phone:object-pronoun-position
+    type: grammar
+    title: Quiero verlo or lo quiero ver
+    status: published
+    items:
+      - es:grammar:object-pronoun-position
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to see it. (the video)”?
+          options:
+            - text: Quiero lo ver.
+            - text: Quiero ver él.
+            - text: Quiero verlo.
+            - text: Lo quiero verlo.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to call her.”?
+          options:
+            - text: La voy a llamar.
+            - text: Voy la a llamar.
+            - text: Voy a la llamar.
+            - text: Voy a llamar ella.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Can you help me? (to a friend)”?
+          options:
+            - text: ¿Me puedes ayudar?
+            - text: ¿Puedes me ayudar?
+            - text: ¿Puedes ayudar mí?
+            - text: ¿Me puedes ayudarme?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I have to send them today. (the letters)”?
+          options:
+            - text: Tengo que enviarlos hoy.
+            - text: Tengo que enviarlas hoy.
+            - text: Tengo que las enviar hoy.
+            - text: Las tengo que enviarlas hoy.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿El programa? No quiero verlo.” mean?
+          options:
+            - text: The program? He does not want to watch it.
+            - text: The program? I do not want to watch it.
+            - text: The program? I cannot see it from here.
+            - text: The program? I never watch it.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Vamos a buscarte en el aeropuerto.” mean?
+          options:
+            - text: You are going to pick us up at the airport.
+            - text: We are going to look for the airport.
+            - text: We are going to buy you a plane ticket.
+            - text: We are going to pick you up at the airport.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Necesito escribirle un correo electrónico.” mean?
+          options:
+            - text: He needs to write me an e-mail.
+            - text: I need to read his e-mail.
+            - text: I need to write him an e-mail.
+            - text: I need to write them an e-mail.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means the same as “Lo voy a comprar”?
+          options:
+            - text: Voy a comprarlo.
+            - text: Voy a lo comprar.
+            - text: Voy a comprar.
+            - text: Voy comprarlo.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Hay que ___.” (do it) Which form is right?
+          options:
+            - text: lo hacer
+            - text: lo hace
+            - text: hacerlo
+            - text: lo hago
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Tus fotos son muy buenas. Quiero ___.” Which form is right?
+          options:
+            - text: verlas
+            - text: verlos
+            - text: verla
+            - text: las ver
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The video? I am going to watch it tonight.
+          before: '¿El video? Voy a '
+          after: ' esta noche.'
+          accept:
+            - text: verlo
+            - text: mirarlo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Where is Ana? I cannot see her.
+          before: '¿Dónde está Ana? No '
+          after: ' puedo ver.'
+          accept:
+            - text: la
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am going to call you tomorrow. (to a friend)
+          before: ''
+          after: ' voy a llamar mañana.'
+          accept:
+            - text: Te
+            - text: Yo te
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The TV is expensive. We cannot buy it.
+          before: 'La televisión es cara. No podemos '
+          after: .
+          accept:
+            - text: comprarla
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Can you wait for me? (to a friend)
+          before: '¿Puedes '
+          after: '?'
+          accept:
+            - text: esperarme
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: quiero … (las cartas)
+          word: leer
+          accept:
+            - text: leerlas
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: vamos a … (el correo)
+          word: enviar
+          accept:
+            - text: enviarlo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have to send it before eight. (the message)
+          answer:
+            text: Tengo que enviarlo antes de las ocho.
+            tiles:
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: enviarlo
+                base: enviar
+                reading: enviarlo
+                item: es:word:enviar
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+          distractors:
+            - surface: envío
+              base: enviar
+              reading: envío
+              item: es:word:enviar
+            - surface: enviarla
+              base: enviar
+              reading: enviarla
+              item: es:word:enviar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not want to sell them. (the books)
+          answer:
+            text: No los quiero vender.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: los
+                base: lo
+                reading: los
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: vender
+                base: vender
+                reading: vender
+                item: es:word:vender
+          distractors:
+            - surface: ellos
+              base: ellos
+              reading: ellos
+              item: es:word:ellos
+            - surface: las
+              base: el
+              reading: las
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The boss wants to see us now. (a man)
+          answer:
+            text: El jefe nos quiere ver ahora.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+              - surface: ver
+                base: ver
+                reading: ver
+                item: es:word:ver
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+          distractors:
+            - surface: nosotros
+              base: nosotros
+              reading: nosotros
+              item: es:word:nosotros
+            - surface: quieren
+              base: querer
+              reading: quieren
+              item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I am going to give her a kiss.
+          answer:
+            text: Voy a darle un beso.
+            tiles:
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: darle
+                base: dar
+                reading: darle
+                item: es:word:dar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: beso
+                base: beso
+                reading: beso
+                item: es:word:beso
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: dar
+              base: dar
+              reading: dar
+              item: es:word:dar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Can you bring me the cell phone, please? (to a friend)
+          answer:
+            text: ¿Me puedes traer el celular, por favor?
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: puedes
+                base: poder
+                reading: puedes
+                item: es:word:poder
+              - surface: traer
+                base: traer
+                reading: traer
+                item: es:word:traer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: celular
+                base: celular
+                reading: celular
+                item: es:word:celular
+              - surface: por favor
+                base: por favor
+                reading: por favor
+                item: es:word:por_favor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This song is new; you have to listen to it. (to a friend)
+          answer:
+            text: Esta canción es nueva; tienes que escucharla.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: canción
+                base: canción
+                reading: canción
+                item: es:word:canción
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+              - surface: tienes
+                base: tener
+                reading: tienes
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: escucharla
+                base: escuchar
+                reading: escucharla
+                item: es:word:escuchar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I cannot find it on the internet. (the ad)
+          answer:
+            text: No lo puedo encontrar en internet.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: encontrar
+                base: encontrar
+                reading: encontrar
+                item: es:word:encontrar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: internet
+                base: internet
+                reading: internet
+                item: es:word:internet
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:phone:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:anuncio
+      - es:word:lo
+      - es:word:olvidar
+      - es:word:descubrir
+      - es:word:funcionar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pie
+              match: foot
+              item: es:word:pie
+            - term: espalda
+              match: back
+              item: es:word:espalda
+            - term: piel
+              match: skin
+              item: es:word:piel
+            - term: barba
+              match: beard
+              item: es:word:barba
+            - term: sangre
+              match: blood
+              item: es:word:sangre
+  - key: es-en:a1:phone:present-progressive
+    type: grammar
+    title: 'Estoy comiendo: what is happening now'
+    status: published
+    items:
+      - es:grammar:present-progressive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am eating right now.”?
+          options:
+            - text: Ahora soy comiendo.
+            - text: Ahora estoy comer.
+            - text: Ahora estoy comando.
+            - text: Ahora estoy comiendo.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What are you doing? (to a friend)”?
+          options:
+            - text: ¿Qué eres haciendo?
+            - text: ¿Qué estás haciendo?
+            - text: ¿Qué estás hacer?
+            - text: ¿Qué estás haces?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is sleeping.”?
+          options:
+            - text: Está dormiendo.
+            - text: Es durmiendo.
+            - text: Está durmiendo.
+            - text: Está dormir.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are looking for information on the internet.”?
+          options:
+            - text: Estamos busciendo información en internet.
+            - text: Estamos buscando información en internet.
+            - text: Somos buscando información en internet.
+            - text: Estamos buscar información en internet.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mis padres están viendo la televisión.” mean?
+          options:
+            - text: My parents want to watch television.
+            - text: My parents are going to buy a television.
+            - text: My parents are watching television.
+            - text: My parents never watch television.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Está lloviendo mucho.” mean?
+          options:
+            - text: It is going to rain a lot.
+            - text: It never rains much.
+            - text: It is raining a lot.
+            - text: It is very cold.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No puedo hablar, estoy trabajando.” mean?
+          options:
+            - text: I cannot talk, I am going out.
+            - text: I do not want to talk about work.
+            - text: I cannot talk, I am working.
+            - text: I cannot work when you talk.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say “I am leaving tomorrow”?
+          options:
+            - text: Estoy saliendo mañana.
+            - text: Soy saliendo mañana.
+            - text: Salgo mañana.
+            - text: Estoy salir mañana.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Luis está ___ un mensaje.” Which form is right?
+          options:
+            - text: leiendo
+            - text: leyendo
+            - text: leer
+            - text: lee
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “La computadora no está ___.” Which form is right?
+          options:
+            - text: funcioniendo
+            - text: funcionando
+            - text: funciona
+            - text: funcionar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am working at the moment.
+          before: 'En este momento '
+          after: ' trabajando.'
+          accept:
+            - text: estoy
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are writing an e-mail.
+          before: 'Están '
+          after: ' un correo electrónico.'
+          accept:
+            - text: escribiendo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My mother is talking on the phone.
+          before: 'Mi madre está '
+          after: ' por teléfono.'
+          accept:
+            - text: hablando
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are having dinner.
+          before: 'Estamos '
+          after: .
+          accept:
+            - text: cenando
+            - text: comiendo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Who are you waiting for? (to a friend)
+          before: '¿A quién '
+          after: ' esperando?'
+          accept:
+            - text: estás
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: comer
+          word: estoy …
+          accept:
+            - text: comiendo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: leer
+          word: estoy …
+          accept:
+            - text: leyendo
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: pedir
+          word: estoy …
+          accept:
+            - text: pidiendo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The children are playing in the park.
+          answer:
+            text: Los niños están jugando en el parque.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: jugando
+                base: jugar
+                reading: jugando
+                item: es:word:jugar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: jugar
+              base: jugar
+              reading: jugar
+              item: es:word:jugar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am watching a very interesting program.
+          answer:
+            text: Estoy viendo un programa muy interesante.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: viendo
+                base: ver
+                reading: viendo
+                item: es:word:ver
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: programa
+                base: programa
+                reading: programa
+                item: es:word:programa
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: interesante
+                base: interesante
+                reading: interesante
+                item: es:word:interesante
+          distractors:
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+            - surface: ver
+              base: ver
+              reading: ver
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My sister is looking at an ad for a hotel.
+          answer:
+            text: Mi hermana está mirando un anuncio de un hotel.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: mirando
+                base: mirar
+                reading: mirando
+                item: es:word:mirar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: anuncio
+                base: anuncio
+                reading: anuncio
+                item: es:word:anuncio
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: mirar
+              base: mirar
+              reading: mirar
+              item: es:word:mirar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandfather is learning to use the internet.
+          answer:
+            text: Mi abuelo está aprendiendo a usar internet.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuelo
+                base: abuelo
+                reading: abuelo
+                item: es:word:abuelo
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: aprendiendo
+                base: aprender
+                reading: aprendiendo
+                item: es:word:aprender
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: usar
+                base: usar
+                reading: usar
+                item: es:word:usar
+              - surface: internet
+                base: internet
+                reading: internet
+                item: es:word:internet
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What are you looking for on the table? (polite)
+          answer:
+            text: ¿Qué está buscando usted en la mesa?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: buscando
+                base: buscar
+                reading: buscando
+                item: es:word:buscar
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The baby is not sleeping now.
+          answer:
+            text: El bebé no está durmiendo ahora.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: durmiendo
+                base: dormir
+                reading: durmiendo
+                item: es:word:dormir
+              - surface: ahora
+                base: ahora
+                reading: ahora
+                item: es:word:ahora
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 5
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:phone:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:phone:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am sending an e-mail.”?
+          options:
+            - text: Estoy enviando un correo electrónico.
+            - text: Estoy enviar un correo electrónico.
+            - text: Soy enviando un correo electrónico.
+            - text: Estoy enviendo un correo electrónico.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not want to forget it. (your name)”?
+          options:
+            - text: No quiero lo olvidar.
+            - text: No lo quiero olvidarlo.
+            - text: No quiero olvidarlo.
+            - text: No quiero olvidar él.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Mi computadora no funciona.” mean?
+          options:
+            - text: I do not work with my computer.
+            - text: My computer is not working.
+            - text: My computer is not new.
+            - text: I cannot find my computer.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you change when you do not like the program on TV?
+          options:
+            - text: el correo
+            - text: el dato
+            - text: el mensaje
+            - text: el canal
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Voy a llamar a Diego.” How do you say the same with “him”?
+          options:
+            - text: Lo voy a llamar.
+            - text: La voy a llamar.
+            - text: Voy a lo llamar.
+            - text: Voy a llamar él.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am looking for information about Peru.
+          before: 'Estoy '
+          after: ' información sobre Perú.'
+          accept:
+            - text: buscando
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I need to connect my cell phone to the internet.
+          before: 'Necesito '
+          after: ' mi celular a internet.'
+          accept:
+            - text: conectar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am going to send you the video. (to a friend)
+          before: ''
+          after: ' voy a enviar el video.'
+          accept:
+            - text: Te
+            - text: Yo te
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My children watch very little television.
+          answer:
+            text: Mis hijos ven muy poca televisión.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: ven
+                base: ver
+                reading: ven
+                item: es:word:ver
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: poca
+                base: poco
+                reading: poca
+                item: es:word:poco
+              - surface: televisión
+                base: televisión
+                reading: televisión
+                item: es:word:televisión
+          distractors:
+            - surface: poco
+              base: poco
+              reading: poco
+              item: es:word:poco
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This channel has too many ads.
+          answer:
+            text: Este canal tiene demasiados anuncios.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: canal
+                base: canal
+                reading: canal
+                item: es:word:canal
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: demasiados
+                base: demasiado
+                reading: demasiados
+                item: es:word:demasiado
+              - surface: anuncios
+                base: anuncio
+                reading: anuncios
+                item: es:word:anuncio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: celebrar
+              match: to celebrate
+              item: es:word:celebrar
+            - term: felicidades
+              match: congratulations
+              item: es:word:felicidades
+            - term: suerte
+              match: luck
+              item: es:word:suerte
+            - term: sorpresa
+              match: surprise
+              item: es:word:sorpresa
+            - term: regalar
+              match: to give
+              item: es:word:regalar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recibir
+              match: to receive
+              item: es:word:recibir
+            - term: divertir
+              match: to entertain
+              item: es:word:divertir
+            - term: bailarín
+              match: dancer
+              item: es:word:bailarín
+            - term: discoteca
+              match: nightclub
+              item: es:word:discoteca
+            - term: flamenco
+              match: flamenco
+              item: es:word:flamenco
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: festival
+              match: festival
+              item: es:word:festival
+            - term: tradición
+              match: tradition
+              item: es:word:tradición
+            - term: tradicional
+              match: traditional
+              item: es:word:tradicional
+            - term: popular
+              match: popular
+              item: es:word:popular
+            - term: famoso
+              match: famous
+              item: es:word:famoso
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: invitación
+              match: invitation
+              item: es:word:invitación
+            - term: acabar
+              match: to finish
+              item: es:word:acabar
+            - term: reunir
+              match: to gather
+              item: es:word:reunir
+            - term: reunión
+              match: meeting
+              item: es:word:reunión
+            - term: amistad
+              match: friendship
+              item: es:word:amistad

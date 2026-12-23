@@ -1,0 +1,1334 @@
+# A1 unit 45. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:animals
+section: es-en:a1-4
+title: Animals and the planet
+status: published
+lessons:
+  - key: es-en:a1:animals:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:gallo
+      - es:word:tortuga
+      - es:word:mono
+      - es:word:gusano
+      - es:word:llama
+      - es:word:especie
+      - es:word:matar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: celebrar
+              match: to celebrate
+              item: es:word:celebrar
+            - term: felicidades
+              match: congratulations
+              item: es:word:felicidades
+            - term: suerte
+              match: luck
+              item: es:word:suerte
+            - term: sorpresa
+              match: surprise
+              item: es:word:sorpresa
+            - term: regalar
+              match: to give
+              item: es:word:regalar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: invitación
+              match: invitation
+              item: es:word:invitación
+            - term: acabar
+              match: to finish
+              item: es:word:acabar
+            - term: reunir
+              match: to gather
+              item: es:word:reunir
+            - term: reunión
+              match: meeting
+              item: es:word:reunión
+            - term: celebrar
+              match: to celebrate
+              item: es:word:celebrar
+  - key: es-en:a1:animals:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:planeta
+      - es:word:mundo
+      - es:word:ecológico
+      - es:word:proteger
+      - es:word:conservar
+      - es:word:desierto
+      - es:word:valle
+      - es:word:cordillera
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recibir
+              match: to receive
+              item: es:word:recibir
+            - term: divertir
+              match: to entertain
+              item: es:word:divertir
+            - term: bailarín
+              match: dancer
+              item: es:word:bailarín
+            - term: discoteca
+              match: nightclub
+              item: es:word:discoteca
+            - term: flamenco
+              match: flamenco
+              item: es:word:flamenco
+  - key: es-en:a1:animals:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:estrella
+      - es:word:dios
+      - es:word:mundial
+      - es:word:continente
+      - es:word:altura
+      - es:word:extremo
+      - es:word:frecuente
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: festival
+              match: festival
+              item: es:word:festival
+            - term: tradición
+              match: tradition
+              item: es:word:tradición
+            - term: tradicional
+              match: traditional
+              item: es:word:tradicional
+            - term: popular
+              match: popular
+              item: es:word:popular
+            - term: famoso
+              match: famous
+              item: es:word:famoso
+  - key: es-en:a1:animals:superlative
+    type: grammar
+    title: The biggest, the best
+    status: published
+    items:
+      - es:grammar:superlative
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is the highest mountain in the world.”?
+          options:
+            - text: Es la más montaña alta del mundo.
+            - text: Es la montaña muy alta del mundo.
+            - text: Es la montaña más alta del mundo.
+            - text: Es una montaña más alta que el mundo.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She is the best student in the class.”?
+          options:
+            - text: Es la más mejor estudiante de la clase.
+            - text: Es la estudiante mejor que la clase.
+            - text: Es la mejor estudiante de la clase.
+            - text: Es el mejor estudiante de la clase.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the most dangerous animals in the desert”?
+          options:
+            - text: los más animales peligrosos del desierto
+            - text: los animales más peligrosos del desierto
+            - text: los animales más peligroso del desierto
+            - text: los animales peligrosos más del desierto
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “the least expensive hotel”?
+          options:
+            - text: el hotel menos caro
+            - text: el menos caro hotel
+            - text: el hotel menor caro
+            - text: el hotel más caro
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Es el río más largo del continente.” mean?
+          options:
+            - text: It is longer than the rivers on this continent.
+            - text: It is a very long river on another continent.
+            - text: It is not the longest river on the continent.
+            - text: It is the longest river on the continent.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Febrero es el mes más corto del año.” mean?
+          options:
+            - text: February is not a short month.
+            - text: February is the coldest month of the year.
+            - text: February is one month shorter than the year.
+            - text: February is the shortest month of the year.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Cuál es el peor día de la semana?” mean?
+          options:
+            - text: What is the worst day of the week?
+            - text: What is the best day of the week?
+            - text: Is today the worst day of the week?
+            - text: Which week is the worst?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es el perro más grande ___ parque.” Which word is missing?
+          options:
+            - text: que
+            - text: del
+            - text: de
+            - text: con
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is “the smallest monkey”?
+          options:
+            - text: el más pequeño mono
+            - text: el mono más pequeño
+            - text: el mono muy pequeño
+            - text: un mono más pequeño
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is “the oldest brother”?
+          options:
+            - text: el hermano mejor
+            - text: el hermano menor
+            - text: el hermano mayor
+            - text: el mayor que hermano
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is the most beautiful valley in the country.
+          before: 'Es el valle '
+          after: ' hermoso del país.'
+          accept:
+            - text: más
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He is the best friend in the world.
+          before: 'Es el '
+          after: ' amigo del mundo.'
+          accept:
+            - text: mejor
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is the oldest church in the city.
+          before: 'Es la iglesia más antigua '
+          after: ' la ciudad.'
+          accept:
+            - text: de
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are the tallest trees in the forest.
+          before: 'Son los árboles más '
+          after: ' del bosque.'
+          accept:
+            - text: altos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What is the biggest desert in the world?
+          before: ¿
+          after: ' es el desierto más grande del mundo?'
+          accept:
+            - text: Cuál
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is the least interesting museum.
+          before: 'Es el museo '
+          after: ' interesante.'
+          accept:
+            - text: menos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What is the fastest animal?
+          answer:
+            text: ¿Cuál es el animal más rápido?
+            tiles:
+              - surface: cuál
+                base: cuál
+                reading: cuál
+                item: es:word:cuál
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: animal
+                base: animal
+                reading: animal
+                item: es:word:animal
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: rápido
+                base: rápido
+                reading: rápido
+                item: es:word:rápido
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 1
+              - 2
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Sofía is the tallest girl in the class.
+          answer:
+            text: Sofía es la chica más alta de la clase.
+            tiles:
+              - surface: Sofía
+                base: Sofía
+                reading: Sofía
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: chica
+                base: chico
+                reading: chica
+                item: es:word:chico
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: alta
+                base: alto
+                reading: alta
+                item: es:word:alto
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: alto
+              base: alto
+              reading: alto
+              item: es:word:alto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 1
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is the best restaurant in the neighborhood.
+          answer:
+            text: Es el mejor restaurante del barrio.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: restaurante
+                base: restaurante
+                reading: restaurante
+                item: es:word:restaurante
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: barrio
+                base: barrio
+                reading: barrio
+                item: es:word:barrio
+          distractors:
+            - surface: más
+              base: más
+              reading: más
+              item: es:word:más
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: These are the most expensive shoes in the store.
+          answer:
+            text: Estos son los zapatos más caros de la tienda.
+            tiles:
+              - surface: estos
+                base: este
+                reading: estos
+                item: es:word:este
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: zapatos
+                base: zapato
+                reading: zapatos
+                item: es:word:zapato
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: caros
+                base: caro
+                reading: caros
+                item: es:word:caro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+          distractors:
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is the most famous volcano in Mexico.
+          answer:
+            text: Es el volcán más famoso de México.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: volcán
+                base: volcán
+                reading: volcán
+                item: es:word:volcán
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: famoso
+                base: famoso
+                reading: famoso
+                item: es:word:famoso
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: México
+                base: México
+                reading: México
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is the coldest place on the planet.
+          answer:
+            text: Es el lugar más frío del planeta.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: lugar
+                base: lugar
+                reading: lugar
+                item: es:word:lugar
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: planeta
+                base: planeta
+                reading: planeta
+                item: es:word:planeta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Today is the best day of the year.
+          answer:
+            text: Hoy es el mejor día del año.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 1
+              - 0
+  - key: es-en:a1:animals:g-j-verbs
+    type: grammar
+    title: 'Protejo, dirijo, sigo: keeping the sound'
+    status: published
+    items:
+      - es:grammar:g-j-verbs
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I protect nature.”?
+          options:
+            - text: Protejo la naturaleza.
+            - text: Protego la naturaleza.
+            - text: Protege la naturaleza.
+            - text: Protejeo la naturaleza.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I run a small company.”?
+          options:
+            - text: Dirijo una empresa pequeña.
+            - text: Dirigo una empresa pequeña.
+            - text: Dirige una empresa pequeña.
+            - text: Dirijeo una empresa pequeña.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am following the road.”?
+          options:
+            - text: Siguo el camino.
+            - text: Sego el camino.
+            - text: Sigue el camino.
+            - text: Sigo el camino.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We protect the trees.”?
+          options:
+            - text: Protegemos los árboles.
+            - text: Protejemos los árboles.
+            - text: Protegen los árboles.
+            - text: Protigemos los árboles.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Siempre consigo buenos boletos.” mean?
+          options:
+            - text: I always want good tickets.
+            - text: I always get good tickets.
+            - text: He always gets good tickets.
+            - text: I never get good tickets.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Quién dirige el proyecto?” mean?
+          options:
+            - text: Who is following the project?
+            - text: Who is running the project?
+            - text: What is the project?
+            - text: Are you running the project?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los perros siguen al niño.” mean?
+          options:
+            - text: The boy is following the dogs.
+            - text: The dogs are protecting the boy.
+            - text: The boy has two dogs.
+            - text: The dogs are following the boy.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Why is it “protejo” and not “protego”?
+          options:
+            - text: because the verb changes e to i
+            - text: to keep the sound of the g in “proteger”
+            - text: because it is about the past
+            - text: because every “yo” form has a j
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Yo ___ las plantas del sol.” (proteger) Which form is right?
+          options:
+            - text: protego
+            - text: protege
+            - text: protegeo
+            - text: protejo
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form of “seguir” is right with “nosotros”?
+          options:
+            - text: seguimos
+            - text: siguimos
+            - text: sigimos
+            - text: seguemos
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I protect my skin from the sun.
+          before: ''
+          after: ' mi piel del sol.'
+          accept:
+            - text: Protejo
+            - text: Yo protejo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I always follow the recipe.
+          before: 'Siempre '
+          after: ' la receta.'
+          accept:
+            - text: sigo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I direct a small theater. (use dirigir)
+          before: ''
+          after: ' un teatro pequeño.'
+          accept:
+            - text: Dirijo
+            - text: Yo dirijo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They protect the animals.
+          before: ''
+          after: ' a los animales.'
+          accept:
+            - text: Protegen
+            - text: Ellos protegen
+            - text: Ellas protegen
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you follow this team? (to a friend)
+          before: ¿
+          after: ' a este equipo?'
+          accept:
+            - text: Sigues
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I never get tickets for the concert. (use conseguir)
+          before: 'Nunca '
+          after: ' boletos para el concierto.'
+          accept:
+            - text: consigo
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: proteger
+          accept:
+            - text: protejo
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: yo
+          word: dirigir
+          accept:
+            - text: dirijo
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: yo
+          word: seguir
+          accept:
+            - text: sigo
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: dirigir
+          accept:
+            - text: dirigimos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I protect my eyes with glasses.
+          answer:
+            text: Protejo mis ojos con lentes.
+            tiles:
+              - surface: protejo
+                base: proteger
+                reading: protejo
+                item: es:word:proteger
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: ojos
+                base: ojo
+                reading: ojos
+                item: es:word:ojo
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: lentes
+                base: lentes
+                reading: lentes
+                item: es:word:lentes
+          distractors:
+            - surface: protege
+              base: proteger
+              reading: protege
+              item: es:word:proteger
+            - surface: sin
+              base: sin
+              reading: sin
+              item: es:word:sin
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My sister runs a school in Lima.
+          answer:
+            text: Mi hermana dirige una escuela en Lima.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: dirige
+                base: dirigir
+                reading: dirige
+                item: es:word:dirigir
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: Lima
+                base: Lima
+                reading: Lima
+          distractors:
+            - surface: dirijo
+              base: dirigir
+              reading: dirijo
+              item: es:word:dirigir
+            - surface: dirigo
+              base: dirigo
+              reading: dirigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I follow the news every day.
+          answer:
+            text: Sigo las noticias todos los días.
+            tiles:
+              - surface: sigo
+                base: seguir
+                reading: sigo
+                item: es:word:seguir
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: noticias
+                base: noticia
+                reading: noticias
+                item: es:word:noticia
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: días
+                base: día
+                reading: días
+                item: es:word:día
+          distractors:
+            - surface: sigue
+              base: seguir
+              reading: sigue
+              item: es:word:seguir
+            - surface: cada
+              base: cada
+              reading: cada
+              item: es:word:cada
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We have to protect the planet.
+          answer:
+            text: Tenemos que proteger el planeta.
+            tiles:
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: proteger
+                base: proteger
+                reading: proteger
+                item: es:word:proteger
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: planeta
+                base: planeta
+                reading: planeta
+                item: es:word:planeta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The dog follows me to the park.
+          answer:
+            text: El perro me sigue hasta el parque.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: sigue
+                base: seguir
+                reading: sigue
+                item: es:word:seguir
+              - surface: hasta
+                base: hasta
+                reading: hasta
+                item: es:word:hasta
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a1:animals:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:animals:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The desert is the driest place in the country.”?
+          options:
+            - text: El desierto es el más lugar seco del país.
+            - text: El desierto es el lugar más seco del país.
+            - text: El desierto es el lugar más seco que el país.
+            - text: El desierto es el lugar muy seco del país.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother runs the company and I run the store.”?
+          options:
+            - text: Mi madre dirige la empresa y yo dirigo la tienda.
+            - text: Mi madre dirige la empresa y yo dirijo la tienda.
+            - text: Mi madre dirijo la empresa y yo dirige la tienda.
+            - text: Mi madre dirije la empresa y yo dirijo la tienda.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Hay que conservar los bosques del planeta.” mean?
+          options:
+            - text: The planet does not have many forests.
+            - text: It is necessary to visit the planet's forests.
+            - text: It is necessary to preserve the planet's forests.
+            - text: The planet has very old forests.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one wakes people up early in the morning?
+          options:
+            - text: el gallo
+            - text: la tortuga
+            - text: el gusano
+            - text: la llama
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one is not an animal?
+          options:
+            - text: la cordillera
+            - text: el mono
+            - text: la llama
+            - text: el gusano
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There are many stars in the sky.
+          before: 'Hay muchas '
+          after: ' en el cielo.'
+          accept:
+            - text: estrellas
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is the best park in the world.
+          before: 'Es el mejor parque del '
+          after: .
+          accept:
+            - text: mundo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I follow the river to the valley.
+          before: ''
+          after: ' el río hasta el valle.'
+          accept:
+            - text: Sigo
+            - text: Yo sigo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Africa is a huge continent.
+          answer:
+            text: África es un continente enorme.
+            tiles:
+              - surface: África
+                base: África
+                reading: África
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: continente
+                base: continente
+                reading: continente
+                item: es:word:continente
+              - surface: enorme
+                base: enorme
+                reading: enorme
+                item: es:word:enorme
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Many species live in the desert.
+          answer:
+            text: Muchas especies viven en el desierto.
+            tiles:
+              - surface: muchas
+                base: mucho
+                reading: muchas
+                item: es:word:mucho
+              - surface: especies
+                base: especie
+                reading: especies
+                item: es:word:especie
+              - surface: viven
+                base: vivir
+                reading: viven
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: desierto
+                base: desierto
+                reading: desierto
+                item: es:word:desierto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: naturaleza
+              match: nature
+              item: es:word:naturaleza
+            - term: árbol
+              match: tree
+              item: es:word:árbol
+            - term: río
+              match: river
+              item: es:word:río
+            - term: lago
+              match: lake
+              item: es:word:lago
+            - term: bosque
+              match: forest
+              item: es:word:bosque
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: arena
+              match: sand
+              item: es:word:arena
+            - term: hoja
+              match: leaf
+              item: es:word:hoja
+            - term: fuego
+              match: fire
+              item: es:word:fuego
+            - term: aire
+              match: air
+              item: es:word:aire
+            - term: interior
+              match: inside
+              item: es:word:interior
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: montón
+              match: pile
+              item: es:word:montón
+            - term: ola
+              match: wave
+              item: es:word:ola
+            - term: bahía
+              match: bay
+              item: es:word:bahía
+            - term: sierra
+              match: mountain range
+              item: es:word:sierra
+            - term: volcán
+              match: volcano
+              item: es:word:volcán
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: paisaje
+              match: landscape
+              item: es:word:paisaje
+            - term: hermoso
+              match: beautiful
+              item: es:word:hermoso
+            - term: impresionante
+              match: impressive
+              item: es:word:impresionante
+            - term: enorme
+              match: huge
+              item: es:word:enorme
+            - term: natural
+              match: natural
+              item: es:word:natural
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: precioso
+              match: beautiful
+              item: es:word:precioso
+            - term: tropical
+              match: tropical
+              item: es:word:tropical
+            - term: selva
+              match: jungle
+              item: es:word:selva
+            - term: edificio
+              match: building
+              item: es:word:edificio
+            - term: biblioteca
+              match: library
+              item: es:word:biblioteca

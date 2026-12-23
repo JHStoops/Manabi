@@ -35,7 +35,7 @@ const japanese: Course = {
 const spanishCourse: Course = {
   pack: 'content/es-en',
   planned: ['es-en:a1:', 'es-en:a2:', 'es-en:b1:', 'es-en:b2:', 'es-en:c1:', 'es-en:c2:'],
-  complete: {},
+  complete: { 'es-en:a1:': 64 },
   analyzer: 'lexicon-es',
   words: (tokens) => spanish.segment(tokens).flatMap((t) => (t.counted ? [[t.base]] : [])),
 };

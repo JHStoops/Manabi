@@ -1,0 +1,1333 @@
+# A1 unit 50. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:spain
+section: es-en:a1-4
+title: Spanish in Spain
+status: published
+lessons:
+  - key: es-en:a1:spain:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:vosotros
+      - es:word:vuestro
+      - es:word:coche
+      - es:word:móvil
+      - es:word:ordenador
+      - es:word:piso
+      - es:word:patata
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: gallo
+              match: rooster
+              item: es:word:gallo
+            - term: tortuga
+              match: turtle
+              item: es:word:tortuga
+            - term: mono
+              match: monkey
+              item: es:word:mono
+            - term: gusano
+              match: worm
+              item: es:word:gusano
+            - term: llama
+              match: llama
+              item: es:word:llama
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estrella
+              match: star
+              item: es:word:estrella
+            - term: dios
+              match: god
+              item: es:word:dios
+            - term: mundial
+              match: world
+              item: es:word:mundial
+            - term: continente
+              match: continent
+              item: es:word:continente
+            - term: altura
+              match: height
+              item: es:word:altura
+  - key: es-en:a1:spain:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:tuyo
+      - es:word:suyo
+      - es:word:gafas
+      - es:word:camarero
+      - es:word:billete
+      - es:word:caña
+      - es:word:jersey
+      - es:word:nene
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: especie
+              match: species
+              item: es:word:especie
+            - term: matar
+              match: to kill
+              item: es:word:matar
+            - term: planeta
+              match: planet
+              item: es:word:planeta
+            - term: mundo
+              match: world
+              item: es:word:mundo
+            - term: ecológico
+              match: ecological
+              item: es:word:ecológico
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: extremo
+              match: extreme
+              item: es:word:extremo
+            - term: frecuente
+              match: frequent
+              item: es:word:frecuente
+            - term: gallo
+              match: rooster
+              item: es:word:gallo
+            - term: tortuga
+              match: turtle
+              item: es:word:tortuga
+            - term: mono
+              match: monkey
+              item: es:word:mono
+  - key: es-en:a1:spain:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:coger
+      - es:word:botar
+      - es:word:tirar
+      - es:word:quedar
+      - es:word:cámara
+      - es:word:común
+      - es:word:según
+      - es:word:mientras
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: proteger
+              match: to protect
+              item: es:word:proteger
+            - term: conservar
+              match: to preserve
+              item: es:word:conservar
+            - term: desierto
+              match: desert
+              item: es:word:desierto
+            - term: valle
+              match: valley
+              item: es:word:valle
+            - term: cordillera
+              match: mountain range
+              item: es:word:cordillera
+  - key: es-en:a1:spain:long-possessives
+    type: grammar
+    title: Mine, yours, a friend of mine
+    status: published
+    items:
+      - es:grammar:long-possessives
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This suitcase is mine.”?
+          options:
+            - text: Esta maleta es mi.
+            - text: Esta maleta es mía.
+            - text: Esta maleta es mío.
+            - text: Esta maleta es de mi.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He is a friend of mine.”?
+          options:
+            - text: Es un mi amigo.
+            - text: Es un amigo de mi.
+            - text: Es un amigo mi.
+            - text: Es un amigo mío.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Your car is new and mine is old. (to a friend)”?
+          options:
+            - text: Tu carro es nuevo y el mío es viejo.
+            - text: Tu carro es nuevo y el mi es viejo.
+            - text: Tu carro es nuevo y la mía es vieja.
+            - text: Tu carro es nuevo y mi es viejo.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “These books are ours.”?
+          options:
+            - text: Estos libros son nuestro.
+            - text: Estos libros son nuestros.
+            - text: Estos libros son nosotros.
+            - text: Estos libros son nuestras.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Esta cámara no es mía.” mean?
+          options:
+            - text: This camera is not mine.
+            - text: This is not my best camera.
+            - text: This camera is not new.
+            - text: I do not have a camera.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Su casa es azul y la nuestra es blanca.” mean?
+          options:
+            - text: His house is white and ours is blue.
+            - text: Our house is blue and white.
+            - text: His house is blue and ours is white.
+            - text: His house is blue, but he wants a white one.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Mi carro es viejo y el ___ es nuevo.” (yours, to a friend) Which is
+            right?
+          options:
+            - text: tuyo
+            - text: tu
+            - text: tú
+            - text: tuya
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Tu casa es grande, pero ___ es pequeña.” (mine) Which is right?
+          options:
+            - text: la mía
+            - text: el mío
+            - text: la mi
+            - text: mi
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What can “suyo” mean?
+          options:
+            - text: only his
+            - text: mine or ours
+            - text: yours, to a friend
+            - text: his, hers, theirs, or yours (polite)
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is “a friend of ours”? (a woman)
+          options:
+            - text: una amiga nuestra
+            - text: una nuestra amiga
+            - text: una amiga nosotras
+            - text: una amiga nuestro
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This room is mine.
+          before: 'Este cuarto es '
+          after: .
+          accept:
+            - text: mío
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: These keys are yours. (to a friend)
+          before: 'Estas llaves son '
+          after: .
+          accept:
+            - text: tuyas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Your brother is tall and mine is short.
+          before: 'Tu hermano es alto y el '
+          after: ' es bajo.'
+          accept:
+            - text: mío
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: A cousin of mine speaks Japanese. (a man)
+          before: 'Un primo '
+          after: ' habla japonés.'
+          accept:
+            - text: mío
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The blue house is ours.
+          before: 'La casa azul es '
+          after: .
+          accept:
+            - text: nuestra
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My coffee is cold, but hers is hot.
+          before: 'Mi café está frío, pero el '
+          after: ' está caliente.'
+          accept:
+            - text: suyo
+            - text: de ella
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: la casa
+          word: mío
+          accept:
+            - text: mía
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: los libros
+          word: tuyo
+          accept:
+            - text: tuyos
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: las maletas
+          word: nuestro
+          accept:
+            - text: nuestras
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: la cama
+          word: suyo
+          accept:
+            - text: suya
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A colleague of mine lives in Madrid. (a man)
+          answer:
+            text: Un colega mío vive en Madrid.
+            tiles:
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: colega
+                base: colega
+                reading: colega
+                item: es:word:colega
+              - surface: mío
+                base: mío
+                reading: mío
+                item: es:word:mío
+              - surface: vive
+                base: vivir
+                reading: vive
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: Madrid
+                base: Madrid
+                reading: Madrid
+          distractors:
+            - surface: mi
+              base: mi
+              reading: mi
+              item: es:word:mi
+            - surface: mía
+              base: mío
+              reading: mía
+              item: es:word:mío
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: That backpack is not yours. (to a friend)
+          answer:
+            text: Esa mochila no es tuya.
+            tiles:
+              - surface: esa
+                base: ese
+                reading: esa
+                item: es:word:ese
+              - surface: mochila
+                base: mochila
+                reading: mochila
+                item: es:word:mochila
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: tuya
+                base: tuyo
+                reading: tuya
+                item: es:word:tuyo
+          distractors:
+            - surface: tu
+              base: tu
+              reading: tu
+              item: es:word:tu
+            - surface: tuyo
+              base: tuyo
+              reading: tuyo
+              item: es:word:tuyo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Their children are older than ours.
+          answer:
+            text: Sus hijos son mayores que los nuestros.
+            tiles:
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: mayores
+                base: mayor
+                reading: mayores
+                item: es:word:mayor
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: los
+                base: lo
+                reading: los
+                item: es:word:lo
+              - surface: nuestros
+                base: nuestro
+                reading: nuestros
+                item: es:word:nuestro
+          distractors:
+            - surface: nosotros
+              base: nosotros
+              reading: nosotros
+              item: es:word:nosotros
+            - surface: nuestro
+              base: nuestro
+              reading: nuestro
+              item: es:word:nuestro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This newspaper is not ours.
+          answer:
+            text: Este periódico no es nuestro.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: periódico
+                base: periódico
+                reading: periódico
+                item: es:word:periódico
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: nuestro
+                base: nuestro
+                reading: nuestro
+                item: es:word:nuestro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The red bicycle is hers.
+          answer:
+            text: La bicicleta roja es suya.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: bicicleta
+                base: bicicleta
+                reading: bicicleta
+                item: es:word:bicicleta
+              - surface: roja
+                base: rojo
+                reading: roja
+                item: es:word:rojo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: suya
+                base: suyo
+                reading: suya
+                item: es:word:suyo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: es-en:a1:spain:ordenador-computadora
+    type: grammar
+    title: Computadora or ordenador? Words that change
+    status: published
+    items:
+      - es:grammar:ordenador-computadora
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a red car. (in Spain)”?
+          options:
+            - text: Tengo un coche rojo.
+            - text: Tengo un piso rojo.
+            - text: Tengo un billete rojo.
+            - text: Tengo un móvil rojo.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My computer is new. (in Spain)”?
+          options:
+            - text: Mi móvil es nuevo.
+            - text: Mi ordenador es nuevo.
+            - text: Mi jersey es nuevo.
+            - text: Mi coche es nuevo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Where are my glasses? (in Spain)”?
+          options:
+            - text: ¿Dónde están mis gafas?
+            - text: ¿Dónde están mis patatas?
+            - text: ¿Dónde están mis cañas?
+            - text: ¿Dónde están mis billetes?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Vivo en un piso pequeño.” mean?
+          options:
+            - text: I live in a small town.
+            - text: I live on a small street.
+            - text: I live in a small apartment.
+            - text: I live in a small hotel.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El camarero trae las patatas.” mean?
+          options:
+            - text: The cook is bringing the potatoes.
+            - text: The waiter is bringing the potatoes.
+            - text: The waiter is bringing the glasses.
+            - text: The waiter wants the potatoes.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Cuánto cuesta el billete de tren?” mean?
+          options:
+            - text: How long is the train trip?
+            - text: Where is the train ticket?
+            - text: How much is the train ticket?
+            - text: How many trains are there?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which word do people in Latin America use for “ordenador”?
+          options:
+            - text: computadora
+            - text: refrigerador
+            - text: carro
+            - text: apartamento
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word do people in Spain use for “carro”?
+          options:
+            - text: piso
+            - text: coche
+            - text: móvil
+            - text: billete
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is a “suéter” in Spain?
+          options:
+            - text: un jersey
+            - text: una caña
+            - text: un nene
+            - text: un billete
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 'A friend in Madrid says: “Tengo un piso en el centro.” What does she
+            have?'
+          options:
+            - text: a store
+            - text: an apartment
+            - text: a car
+            - text: an office
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not have a car. (in Spain)
+          before: 'No tengo '
+          after: .
+          accept:
+            - text: coche
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I work with two computers. (in Spain)
+          before: 'Trabajo con dos '
+          after: .
+          accept:
+            - text: ordenadores
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My cell phone is on the table. (in Spain)
+          before: 'Mi '
+          after: ' está en la mesa.'
+          accept:
+            - text: móvil
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are looking for an apartment. (in Spain)
+          before: 'Buscamos un '
+          after: .
+          accept:
+            - text: piso
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you wear glasses? (to a friend, in Latin America)
+          before: '¿Usas '
+          after: '?'
+          accept:
+            - text: lentes
+            - text: anteojos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I buy the train ticket at the station. (in Latin America)
+          before: 'Compro el '
+          after: ' de tren en la estación.'
+          accept:
+            - text: boleto
+            - text: pasaje
+            - text: tiquete
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The waiter is very nice. (in Spain)
+          answer:
+            text: El camarero es muy simpático.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: camarero
+                base: camarero
+                reading: camarero
+                item: es:word:camarero
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: simpático
+                base: simpático
+                reading: simpático
+                item: es:word:simpático
+          distractors:
+            - surface: mesero
+              base: mesero
+              reading: mesero
+              item: es:word:mesero
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My new sweater is green. (in Spain)
+          answer:
+            text: Mi jersey nuevo es verde.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: jersey
+                base: jersey
+                reading: jersey
+                item: es:word:jersey
+              - surface: nuevo
+                base: nuevo
+                reading: nuevo
+                item: es:word:nuevo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: verde
+                base: verde
+                reading: verde
+                item: es:word:verde
+          distractors:
+            - surface: suéter
+              base: suéter
+              reading: suéter
+              item: es:word:suéter
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I leave my cell phone in the car. (in Spain)
+          answer:
+            text: Dejo el móvil en el coche.
+            tiles:
+              - surface: dejo
+                base: dejar
+                reading: dejo
+                item: es:word:dejar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: móvil
+                base: móvil
+                reading: móvil
+                item: es:word:móvil
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+          distractors:
+            - surface: carro
+              base: carro
+              reading: carro
+              item: es:word:carro
+            - surface: deja
+              base: dejar
+              reading: deja
+              item: es:word:dejar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I always lose my glasses. (in Spain)
+          answer:
+            text: Siempre pierdo las gafas.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: pierdo
+                base: perder
+                reading: pierdo
+                item: es:word:perder
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: gafas
+                base: gafas
+                reading: gafas
+                item: es:word:gafas
+          distractors:
+            - surface: lentes
+              base: lentes
+              reading: lentes
+              item: es:word:lentes
+            - surface: perdo
+              base: perdo
+              reading: perdo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: The apartment has three bedrooms. (in Latin America)
+          answer:
+            text: El apartamento tiene tres habitaciones.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: apartamento
+                base: apartamento
+                reading: apartamento
+                item: es:word:apartamento
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: habitaciones
+                base: habitación
+                reading: habitaciones
+                item: es:word:habitación
+          distractors:
+            - surface: piso
+              base: piso
+              reading: piso
+              item: es:word:piso
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The potatoes are in the kitchen. (in Spain)
+          answer:
+            text: Las patatas están en la cocina.
+            tiles:
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: patatas
+                base: patata
+                reading: patatas
+                item: es:word:patata
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My brother's car is on the street. (in Spain)
+          answer:
+            text: El coche de mi hermano está en la calle.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: coche
+                base: coche
+                reading: coche
+                item: es:word:coche
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 6
+              - 7
+              - 8
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a1:spain:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:spain:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This sweater is not mine. (in Spain)”?
+          options:
+            - text: Este jersey no es mi.
+            - text: Este jersey no es mía.
+            - text: Este jersey no es mío.
+            - text: Este jersey no es el mi.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Según Marta, la cámara no funciona.” mean?
+          options:
+            - text: Marta's camera is not new.
+            - text: Marta does not have a camera.
+            - text: According to Marta, the camera does not work.
+            - text: Marta does not know how to use the camera.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You do not want an old newspaper anymore. What do you do with it?
+          options:
+            - text: tirarlo
+            - text: leerlo
+            - text: comprarlo
+            - text: buscarlo
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What is a “caña” in a bar in Spain?
+          options:
+            - text: a large coffee
+            - text: a glass of milk
+            - text: a small beer
+            - text: a big salad
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A friend of mine works here. (a woman)
+          before: 'Una amiga '
+          after: ' trabaja aquí.'
+          accept:
+            - text: mía
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a very common last name.
+          before: 'Es un apellido muy '
+          after: .
+          accept:
+            - text: común
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Luis cooks while I set the table.
+          before: 'Luis cocina '
+          after: ' yo pongo la mesa.'
+          accept:
+            - text: mientras
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to stay home today.
+          answer:
+            text: Quiero quedarme en casa hoy.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: quedarme
+                base: quedar
+                reading: quedarme
+                item: es:word:quedar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: quedo
+              base: quedar
+              reading: quedo
+              item: es:word:quedar
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Your apartment is small, but mine is huge. (to a friend, in Spain)
+          answer:
+            text: Tu piso es pequeño, pero el mío es enorme.
+            tiles:
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: piso
+                base: piso
+                reading: piso
+                item: es:word:piso
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: pequeño
+                base: pequeño
+                reading: pequeño
+                item: es:word:pequeño
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mío
+                base: mío
+                reading: mío
+                item: es:word:mío
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: enorme
+                base: enorme
+                reading: enorme
+                item: es:word:enorme
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hispano
+              match: Hispanic
+              item: es:word:hispano
+            - term: latino
+              match: Latin
+              item: es:word:latino
+            - term: caribe
+              match: Caribbean
+              item: es:word:caribe
+            - term: mediterráneo
+              match: Mediterranean
+              item: es:word:mediterráneo
+            - term: pacífico
+              match: Pacific
+              item: es:word:pacífico
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: catalán
+              match: Catalan
+              item: es:word:catalán
+            - term: gallego
+              match: Galician
+              item: es:word:gallego
+            - term: madrileño
+              match: from Madrid
+              item: es:word:madrileño
+            - term: tortilla
+              match: tortilla
+              item: es:word:tortilla
+            - term: empanada
+              match: empanada
+              item: es:word:empanada
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tinto
+              match: red
+              item: es:word:tinto
+            - term: tapa
+              match: tapa
+              item: es:word:tapa
+            - term: gastronomía
+              match: cuisine
+              item: es:word:gastronomía
+            - term: paladar
+              match: palate
+              item: es:word:paladar
+            - term: cultura
+              match: culture
+              item: es:word:cultura
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cultural
+              match: cultural
+              item: es:word:cultural
+            - term: costumbre
+              match: custom
+              item: es:word:costumbre
+            - term: especialidad
+              match: specialty
+              item: es:word:especialidad
+            - term: mayoría
+              match: majority
+              item: es:word:mayoría
+            - term: variar
+              match: to vary
+              item: es:word:variar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: varios
+              match: several
+              item: es:word:varios
+            - term: distinto
+              match: different
+              item: es:word:distinto
+            - term: región
+              match: region
+              item: es:word:región
+            - term: provincia
+              match: province
+              item: es:word:provincia
+            - term: territorio
+              match: territory
+              item: es:word:territorio
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diferente
+              match: different
+              item: es:word:diferente
+            - term: región
+              match: region
+              item: es:word:región
+            - term: provincia
+              match: province
+              item: es:word:provincia
+            - term: territorio
+              match: territory
+              item: es:word:territorio
+            - term: capital
+              match: capital city
+              item: es:word:capital

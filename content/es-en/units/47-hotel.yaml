@@ -1,0 +1,1394 @@
+# A1 unit 47. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:hotel
+section: es-en:a1-4
+title: A place to stay
+status: published
+lessons:
+  - key: es-en:a1:hotel:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:alojamiento
+      - es:word:albergue
+      - es:word:casa_rural
+      - es:word:pensión
+      - es:word:alquilar
+      - es:word:alquiler
+      - es:word:salón
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: actividad
+              match: activity
+              item: es:word:actividad
+            - term: proyecto
+              match: project
+              item: es:word:proyecto
+            - term: servicio
+              match: service
+              item: es:word:servicio
+            - term: negocio
+              match: business
+              item: es:word:negocio
+            - term: comercio
+              match: trade
+              item: es:word:comercio
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ofrecer
+              match: to offer
+              item: es:word:ofrecer
+            - term: conseguir
+              match: to get
+              item: es:word:conseguir
+            - term: experiencia
+              match: experience
+              item: es:word:experiencia
+            - term: organizar
+              match: to organize
+              item: es:word:organizar
+            - term: puesto
+              match: job
+              item: es:word:puesto
+  - key: es-en:a1:hotel:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:residencia
+      - es:word:acá
+      - es:word:bello
+      - es:word:recomendable
+      - es:word:recomendar
+      - es:word:situar
+      - es:word:situación
+      - es:word:agencia
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comercial
+              match: commercial
+              item: es:word:comercial
+            - term: constructor
+              match: builder
+              item: es:word:constructor
+            - term: profesional
+              match: professional
+              item: es:word:profesional
+            - term: empresarial
+              match: business
+              item: es:word:empresarial
+            - term: producto
+              match: product
+              item: es:word:producto
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: oportunidad
+              match: opportunity
+              item: es:word:oportunidad
+            - term: dirigir
+              match: to direct
+              item: es:word:dirigir
+            - term: director
+              match: director
+              item: es:word:director
+            - term: creer
+              match: to believe
+              item: es:word:creer
+            - term: quien
+              match: who
+              item: es:word:quien
+  - key: es-en:a1:hotel:alguno-ninguno
+    type: grammar
+    title: 'Some, any, none: algún, ninguna'
+    status: published
+    items:
+      - es:grammar:alguno-ninguno
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There are some cheap hotels near here.”?
+          options:
+            - text: Hay algún hoteles baratos cerca de aquí.
+            - text: Hay alguno hoteles baratos cerca de aquí.
+            - text: Hay algunas hoteles baratos cerca de aquí.
+            - text: Hay algunos hoteles baratos cerca de aquí.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not have any suitcases.”?
+          options:
+            - text: No tengo ningún maleta.
+            - text: Tengo ninguna maleta.
+            - text: No tengo ninguna maleta.
+            - text: Tengo no ninguna maleta.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Is there any hotel downtown?”?
+          options:
+            - text: ¿Hay alguno hotel en el centro?
+            - text: ¿Hay algún hotel en el centro?
+            - text: ¿Hay alguna hotel en el centro?
+            - text: ¿Hay ningún hotel en el centro?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “None of my friends smokes.”?
+          options:
+            - text: Ningún de mis amigos fuma.
+            - text: Ninguno de mis amigos fuma.
+            - text: Ninguno de mis amigos no fuma.
+            - text: Nada de mis amigos fuma.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Algunas habitaciones tienen balcón.” mean?
+          options:
+            - text: All the rooms have a balcony.
+            - text: None of the rooms has a balcony.
+            - text: One room has two balconies.
+            - text: Some rooms have a balcony.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No hay ningún problema.” mean?
+          options:
+            - text: There is no problem.
+            - text: There are some problems.
+            - text: It is not my problem.
+            - text: There is only one problem.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “¿Tienes ___ pregunta?” Which word is missing?
+          options:
+            - text: alguna
+            - text: algún
+            - text: alguno
+            - text: algunos
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “No conozco ___ restaurante en este barrio.” Which word is missing?
+          options:
+            - text: ninguno
+            - text: ningún
+            - text: ninguna
+            - text: nadie
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: When do you say “algún” and not “alguno”?
+          options:
+            - text: before a feminine noun
+            - text: at the end of a sentence
+            - text: before a masculine noun
+            - text: for more than one thing
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Hay autobuses?” There are zero. What do you say?
+          options:
+            - text: No, no hay ningún.
+            - text: No, hay ninguno.
+            - text: No, no hay ninguno.
+            - text: No, no hay nadie.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Some guests arrive late.
+          before: ''
+          after: ' invitados llegan tarde.'
+          accept:
+            - text: Algunos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Is there any pharmacy near here?
+          before: '¿Hay '
+          after: ' farmacia cerca de aquí?'
+          accept:
+            - text: alguna
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not have any idea.
+          before: 'No tengo '
+          after: ' idea.'
+          accept:
+            - text: ninguna
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is no bus on Sundays.
+          before: 'No hay '
+          after: ' autobús los domingos.'
+          accept:
+            - text: ningún
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you know any good hotel? (to a friend)
+          before: '¿Conoces '
+          after: ' hotel bueno?'
+          accept:
+            - text: algún
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: None of my sisters lives here.
+          before: ''
+          after: ' de mis hermanas vive aquí.'
+          accept:
+            - text: Ninguna
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: before “museo”
+          word: alguno
+          accept:
+            - text: algún
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: before “viaje”
+          word: ninguno
+          accept:
+            - text: ningún
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: before “casas”
+          word: alguno
+          accept:
+            - text: algunas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Some guesthouses are very cheap.
+          answer:
+            text: Algunas pensiones son muy baratas.
+            tiles:
+              - surface: algunas
+                base: alguno
+                reading: algunas
+                item: es:word:alguno
+              - surface: pensiones
+                base: pensión
+                reading: pensiones
+                item: es:word:pensión
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: baratas
+                base: barato
+                reading: baratas
+                item: es:word:barato
+          distractors:
+            - surface: algunos
+              base: alguno
+              reading: algunos
+              item: es:word:alguno
+            - surface: baratos
+              base: barato
+              reading: baratos
+              item: es:word:barato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not see any taxi on the street.
+          answer:
+            text: No veo ningún taxi en la calle.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: veo
+                base: ver
+                reading: veo
+                item: es:word:ver
+              - surface: ningún
+                base: ninguno
+                reading: ningún
+                item: es:word:ninguno
+              - surface: taxi
+                base: taxi
+                reading: taxi
+                item: es:word:taxi
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: calle
+                base: calle
+                reading: calle
+                item: es:word:calle
+          distractors:
+            - surface: algún
+              base: alguno
+              reading: algún
+              item: es:word:alguno
+            - surface: ninguno
+              base: ninguno
+              reading: ninguno
+              item: es:word:ninguno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you have any questions? (polite)
+          answer:
+            text: ¿Tiene alguna pregunta?
+            tiles:
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: alguna
+                base: alguno
+                reading: alguna
+                item: es:word:alguno
+              - surface: pregunta
+                base: pregunta
+                reading: pregunta
+                item: es:word:pregunta
+          distractors:
+            - surface: algún
+              base: alguno
+              reading: algún
+              item: es:word:alguno
+            - surface: ninguna
+              base: ninguno
+              reading: ninguna
+              item: es:word:ninguno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Some of my friends live in Lima.
+          answer:
+            text: Algunos de mis amigos viven en Lima.
+            tiles:
+              - surface: algunos
+                base: alguno
+                reading: algunos
+                item: es:word:alguno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: viven
+                base: vivir
+                reading: viven
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: Lima
+                base: Lima
+                reading: Lima
+          distractors:
+            - surface: algún
+              base: alguno
+              reading: algún
+              item: es:word:alguno
+            - surface: vive
+              base: vivir
+              reading: vive
+              item: es:word:vivir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is no hostel in this neighborhood.
+          answer:
+            text: No hay ningún albergue en este barrio.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: ningún
+                base: ninguno
+                reading: ningún
+                item: es:word:ninguno
+              - surface: albergue
+                base: albergue
+                reading: albergue
+                item: es:word:albergue
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: barrio
+                base: barrio
+                reading: barrio
+                item: es:word:barrio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Some day I want to live in Mexico.
+          answer:
+            text: Algún día quiero vivir en México.
+            tiles:
+              - surface: algún
+                base: alguno
+                reading: algún
+                item: es:word:alguno
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: vivir
+                base: vivir
+                reading: vivir
+                item: es:word:vivir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: México
+                base: México
+                reading: México
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+  - key: es-en:a1:hotel:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:calefacción
+      - es:word:agradable
+      - es:word:completo
+      - es:word:incluso
+      - es:word:además
+      - es:word:vista
+      - es:word:galería
+      - es:word:bodega
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: producir
+              match: to produce
+              item: es:word:producir
+            - term: fabricar
+              match: to manufacture
+              item: es:word:fabricar
+            - term: fabricación
+              match: manufacturing
+              item: es:word:fabricación
+            - term: compañía
+              match: company
+              item: es:word:compañía
+            - term: funcionario
+              match: civil servant
+              item: es:word:funcionario
+  - key: es-en:a1:hotel:hay-vs-esta
+    type: grammar
+    title: Hay un hotel, el hotel está…
+    status: published
+    items:
+      - es:grammar:hay-vs-esta
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a hostel near the station.”?
+          options:
+            - text: Está un albergue cerca de la estación.
+            - text: Hay un albergue cerca de la estación.
+            - text: Hay el albergue cerca de la estación.
+            - text: Es un albergue cerca de la estación.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The hostel is near the station.”?
+          options:
+            - text: El albergue hay cerca de la estación.
+            - text: El albergue es cerca de la estación.
+            - text: Hay el albergue cerca de la estación.
+            - text: El albergue está cerca de la estación.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Where is the key?”?
+          options:
+            - text: ¿Dónde hay la llave?
+            - text: ¿Dónde es la llave?
+            - text: ¿Dónde está la llave?
+            - text: ¿Dónde están la llave?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There are three beds in the room.”?
+          options:
+            - text: Están tres camas en la habitación.
+            - text: Son tres camas en la habitación.
+            - text: Hay tres camas en la habitación.
+            - text: Hayan tres camas en la habitación.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Dónde hay una farmacia?” mean?
+          options:
+            - text: Who works at the pharmacy?
+            - text: Where is there a pharmacy?
+            - text: Is the pharmacy open?
+            - text: How many pharmacies are there?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “En este hotel no hay calefacción.” mean?
+          options:
+            - text: The heating in this hotel is very good.
+            - text: There is no heating in this hotel.
+            - text: This hotel is not far away.
+            - text: There is no light in this hotel.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “En el salón ___ dos sillas.” Which word is missing?
+          options:
+            - text: hay
+            - text: están
+            - text: son
+            - text: está
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mis maletas ___ en el salón.” Which word is missing?
+          options:
+            - text: hay
+            - text: son
+            - text: están
+            - text: está
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ mucha gente en la galería.” Which word is missing?
+          options:
+            - text: Hay
+            - text: Está
+            - text: Están
+            - text: Es
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word can come after “hay”?
+          options:
+            - text: la
+            - text: mi
+            - text: esta
+            - text: una
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a guesthouse on this street.
+          before: ''
+          after: ' una pensión en esta calle.'
+          accept:
+            - text: Hay
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The guesthouse is on this street.
+          before: 'La pensión '
+          after: ' en esta calle.'
+          accept:
+            - text: está
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Are there good restaurants near here?
+          before: ¿
+          after: ' buenos restaurantes cerca de aquí?'
+          accept:
+            - text: Hay
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Where are the bathrooms?
+          before: '¿Dónde '
+          after: ' los baños?'
+          accept:
+            - text: están
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is a terrace with a beautiful view.
+          before: 'Hay '
+          after: ' terraza con una vista hermosa.'
+          accept:
+            - text: una
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Our residence is across from the park.
+          before: 'Nuestra residencia '
+          after: ' frente al parque.'
+          accept:
+            - text: está
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a travel agency at the airport.
+          answer:
+            text: Hay una agencia de viajes en el aeropuerto.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: agencia
+                base: agencia
+                reading: agencia
+                item: es:word:agencia
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: viajes
+                base: viaje
+                reading: viajes
+                item: es:word:viaje
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: aeropuerto
+                base: aeropuerto
+                reading: aeropuerto
+                item: es:word:aeropuerto
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The agency is next to the bank.
+          answer:
+            text: La agencia está al lado del banco.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: agencia
+                base: agencia
+                reading: agencia
+                item: es:word:agencia
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: lado
+                base: lado
+                reading: lado
+                item: es:word:lado
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: banco
+                base: banco
+                reading: banco
+                item: es:word:banco
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There are two buses in the morning.
+          answer:
+            text: Hay dos autobuses en la mañana.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: autobuses
+                base: autobús
+                reading: autobuses
+                item: es:word:autobús
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          distractors:
+            - surface: están
+              base: estar
+              reading: están
+              item: es:word:estar
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My suitcase is not here.
+          answer:
+            text: Mi maleta no está aquí.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: maleta
+                base: maleta
+                reading: maleta
+                item: es:word:maleta
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Is there a pool at the hotel?
+          answer:
+            text: ¿Hay piscina en el hotel?
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: piscina
+                base: piscina
+                reading: piscina
+                item: es:word:piscina
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The beach is near the hotel.
+          answer:
+            text: La playa está cerca del hotel.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: cerca
+                base: cerca
+                reading: cerca
+                item: es:word:cerca
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There is a lot of wine in the wine cellar.
+          answer:
+            text: Hay mucho vino en la bodega.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: vino
+                base: vino
+                reading: vino
+                item: es:word:vino
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: bodega
+                base: bodega
+                reading: bodega
+                item: es:word:bodega
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a1:hotel:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:hotel:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We want to rent an apartment.”?
+          options:
+            - text: Queremos alquilamos un apartamento.
+            - text: Queremos alquiler un apartamento.
+            - text: Queremos a alquilar un apartamento.
+            - text: Queremos alquilar un apartamento.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no room with a view.”?
+          options:
+            - text: No hay ningún habitación con vista.
+            - text: No hay ninguna habitación con vista.
+            - text: Hay ninguna habitación con vista.
+            - text: No está ninguna habitación con vista.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “El hotel es agradable y, además, barato.” mean?
+          options:
+            - text: The hotel is pleasant, but expensive.
+            - text: The hotel is cheap, but not pleasant.
+            - text: The hotel is more pleasant than cheap.
+            - text: The hotel is pleasant and also cheap.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: You are cold in your hotel room. What do you need?
+          options:
+            - text: la galería
+            - text: la bodega
+            - text: la vista
+            - text: la calefacción
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Acá” means the same as…
+          options:
+            - text: allá
+            - text: lejos
+            - text: aquí
+            - text: además
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The rent is very expensive.
+          before: 'El '
+          after: ' es muy caro.'
+          accept:
+            - text: alquiler
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Where is the agency?
+          before: '¿Dónde '
+          after: ' la agencia?'
+          accept:
+            - text: está
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Some rooms have a terrace.
+          before: ''
+          after: ' habitaciones tienen terraza.'
+          accept:
+            - text: Algunas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I recommend this hostel.
+          answer:
+            text: Recomiendo este albergue.
+            tiles:
+              - surface: recomiendo
+                base: recomendar
+                reading: recomiendo
+                item: es:word:recomendar
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: albergue
+                base: albergue
+                reading: albergue
+                item: es:word:albergue
+          distractors:
+            - surface: recomendo
+              base: recomendo
+              reading: recomendo
+            - surface: esta
+              base: este
+              reading: esta
+              item: es:word:este
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The hotel is full, even in winter.
+          answer:
+            text: El hotel está lleno, incluso en invierno.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hotel
+                base: hotel
+                reading: hotel
+                item: es:word:hotel
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: lleno
+                base: lleno
+                reading: lleno
+                item: es:word:lleno
+              - surface: incluso
+                base: incluso
+                reading: incluso
+                item: es:word:incluso
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: invierno
+                base: invierno
+                reading: invierno
+                item: es:word:invierno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: excursión
+              match: excursion
+              item: es:word:excursión
+            - term: paseo
+              match: walk
+              item: es:word:paseo
+            - term: pasear
+              match: to go for a walk
+              item: es:word:pasear
+            - term: ruta
+              match: route
+              item: es:word:ruta
+            - term: paso
+              match: step
+              item: es:word:paso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: patio
+              match: patio
+              item: es:word:patio
+            - term: acompañar
+              match: to accompany
+              item: es:word:acompañar
+            - term: disfrutar
+              match: to enjoy
+              item: es:word:disfrutar
+            - term: pescar
+              match: to fish
+              item: es:word:pescar
+            - term: rodear
+              match: to surround
+              item: es:word:rodear
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: animar
+              match: to encourage
+              item: es:word:animar
+            - term: atracción
+              match: attraction
+              item: es:word:atracción
+            - term: aventura
+              match: adventure
+              item: es:word:aventura
+            - term: atractivo
+              match: attractive
+              item: es:word:atractivo
+            - term: rato
+              match: while
+              item: es:word:rato
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: final
+              match: end
+              item: es:word:final
+            - term: vuelta
+              match: walk
+              item: es:word:vuelta
+            - term: visitante
+              match: visitor
+              item: es:word:visitante
+            - term: viajero
+              match: traveler
+              item: es:word:viajero
+            - term: destino
+              match: destination
+              item: es:word:destino
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: acercar
+              match: to bring closer
+              item: es:word:acercar
+            - term: gallo
+              match: rooster
+              item: es:word:gallo
+            - term: tortuga
+              match: turtle
+              item: es:word:tortuga
+            - term: mono
+              match: monkey
+              item: es:word:mono
+            - term: gusano
+              match: worm
+              item: es:word:gusano

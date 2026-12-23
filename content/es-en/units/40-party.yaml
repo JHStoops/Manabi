@@ -1,0 +1,1360 @@
+# A1 unit 40. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:party
+section: es-en:a1-3
+title: Let's celebrate
+status: published
+lessons:
+  - key: es-en:a1:party:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:celebrar
+      - es:word:felicidades
+      - es:word:suerte
+      - es:word:sorpresa
+      - es:word:regalar
+      - es:word:recibir
+      - es:word:divertir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aeropuerto
+              match: airport
+              item: es:word:aeropuerto
+            - term: vuelo
+              match: flight
+              item: es:word:vuelo
+            - term: volar
+              match: to fly
+              item: es:word:volar
+            - term: pasajero
+              match: passenger
+              item: es:word:pasajero
+            - term: pasaporte
+              match: passport
+              item: es:word:pasaporte
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: puerto
+              match: port
+              item: es:word:puerto
+            - term: barco
+              match: boat
+              item: es:word:barco
+            - term: isla
+              match: island
+              item: es:word:isla
+            - term: mar
+              match: sea
+              item: es:word:mar
+            - term: costa
+              match: coast
+              item: es:word:costa
+  - key: es-en:a1:party:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:bailarín
+      - es:word:discoteca
+      - es:word:flamenco
+      - es:word:festival
+      - es:word:tradición
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: maleta
+              match: suitcase
+              item: es:word:maleta
+            - term: boleto
+              match: ticket
+              item: es:word:boleto
+            - term: hotel
+              match: hotel
+              item: es:word:hotel
+            - term: reserva
+              match: reservation
+              item: es:word:reserva
+            - term: reservar
+              match: to reserve
+              item: es:word:reservar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: turismo
+              match: tourism
+              item: es:word:turismo
+            - term: turístico
+              match: tourist
+              item: es:word:turístico
+            - term: aeropuerto
+              match: airport
+              item: es:word:aeropuerto
+            - term: vuelo
+              match: flight
+              item: es:word:vuelo
+            - term: volar
+              match: to fly
+              item: es:word:volar
+  - key: es-en:a1:party:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:tradicional
+      - es:word:popular
+      - es:word:famoso
+      - es:word:invitación
+      - es:word:acabar
+      - es:word:reunir
+      - es:word:reunión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: salida
+              match: departure
+              item: es:word:salida
+            - term: entrada
+              match: entrance
+              item: es:word:entrada
+            - term: entrar
+              match: to enter
+              item: es:word:entrar
+            - term: subir
+              match: to go up
+              item: es:word:subir
+            - term: bajar
+              match: to go down
+              item: es:word:bajar
+  - key: es-en:a1:party:indirect-object-le
+    type: grammar
+    title: 'Le doy un libro: to him, to her'
+    status: published
+    items:
+      - es:grammar:indirect-object-le
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I give her a book.”?
+          options:
+            - text: La doy un libro.
+            - text: Doy le un libro.
+            - text: Lo doy un libro.
+            - text: Le doy un libro.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am telling you the truth. (to a friend)”?
+          options:
+            - text: Le digo la verdad.
+            - text: Digo te la verdad.
+            - text: Te digo la verdad.
+            - text: Tú digo la verdad.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We write them a letter.”?
+          options:
+            - text: Los escribimos una carta.
+            - text: Les escribimos una carta.
+            - text: Le escribimos una carta.
+            - text: Ellos escribimos una carta.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I give Ana a gift.”?
+          options:
+            - text: La doy un regalo a Ana.
+            - text: Le doy un regalo a Ana.
+            - text: Les doy un regalo a Ana.
+            - text: Le doy un regalo Ana.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi abuela nos regala dinero cada año.” mean?
+          options:
+            - text: We give my grandmother money every year.
+            - text: My grandmother gives them money every year.
+            - text: My grandmother gives us money every year.
+            - text: My grandmother earns more money every year.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Qué le vas a regalar a tu novio?” mean?
+          options:
+            - text: What are you going to give your boyfriend?
+            - text: What is your boyfriend going to give you?
+            - text: What does your boyfriend want?
+            - text: What is your boyfriend giving me?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Les sirvo café a los invitados.” mean?
+          options:
+            - text: The guests serve me coffee.
+            - text: I drink coffee with the guests.
+            - text: I serve coffee to the guests.
+            - text: The guests want coffee.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ escribo un mensaje a mis padres.” Which word is missing?
+          options:
+            - text: Le
+            - text: Los
+            - text: Les
+            - text: Me
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Le doy las flores a Marta.” Who gets the flowers?
+          options:
+            - text: Marta
+            - text: I do
+            - text: my mother
+            - text: he does
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ traigo una sorpresa, señora.” Which word is missing?
+          options:
+            - text: La
+            - text: Le
+            - text: Lo
+            - text: Te
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am going to give him the invitation.
+          before: ''
+          after: ' voy a dar la invitación.'
+          accept:
+            - text: Le
+            - text: Yo le
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They tell me their secrets.
+          before: ''
+          after: ' dicen sus secretos.'
+          accept:
+            - text: Me
+            - text: Ellos me
+            - text: Ellas me
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I bring you a coffee. (to a friend)
+          before: ''
+          after: ' traigo un café.'
+          accept:
+            - text: Te
+            - text: Yo te
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I give my nephews chocolate.
+          before: ''
+          after: ' doy chocolate a mis sobrinos.'
+          accept:
+            - text: Les
+            - text: Yo les
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He never writes to us.
+          before: 'Nunca '
+          after: ' escribe.'
+          accept:
+            - text: nos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am giving my father a book for his party.
+          before: 'Le regalo un libro '
+          after: ' mi padre para su fiesta.'
+          accept:
+            - text: a
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My aunt gives me clothes every year.
+          answer:
+            text: Mi tía me regala ropa cada año.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: tía
+                base: tío
+                reading: tía
+                item: es:word:tío
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: regala
+                base: regalar
+                reading: regala
+                item: es:word:regalar
+              - surface: ropa
+                base: ropa
+                reading: ropa
+                item: es:word:ropa
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+          distractors:
+            - surface: yo
+              base: yo
+              reading: yo
+              item: es:word:yo
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I give Pablo a hug.
+          answer:
+            text: Le doy un abrazo a Pablo.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: doy
+                base: dar
+                reading: doy
+                item: es:word:dar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: abrazo
+                base: abrazo
+                reading: abrazo
+                item: es:word:abrazo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: Pablo
+                base: Pablo
+                reading: Pablo
+          distractors:
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She tells her children a story.
+          answer:
+            text: Les cuenta una historia a sus hijos.
+            tiles:
+              - surface: les
+                base: le
+                reading: les
+                item: es:word:le
+              - surface: cuenta
+                base: contar
+                reading: cuenta
+                item: es:word:contar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: historia
+                base: historia
+                reading: historia
+                item: es:word:historia
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+          distractors:
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+            - surface: ella
+              base: ella
+              reading: ella
+              item: es:word:ella
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The teacher asks us many questions.
+          answer:
+            text: El profesor nos hace muchas preguntas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: muchas
+                base: mucho
+                reading: muchas
+                item: es:word:mucho
+              - surface: preguntas
+                base: pregunta
+                reading: preguntas
+                item: es:word:pregunta
+          distractors:
+            - surface: les
+              base: le
+              reading: les
+              item: es:word:le
+            - surface: nosotros
+              base: nosotros
+              reading: nosotros
+              item: es:word:nosotros
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am going to write her a message.
+          answer:
+            text: Le voy a escribir un mensaje.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: escribir
+                base: escribir
+                reading: escribir
+                item: es:word:escribir
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: mensaje
+                base: mensaje
+                reading: mensaje
+                item: es:word:mensaje
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Luis serves us the drinks.
+          answer:
+            text: Luis nos sirve las bebidas.
+            tiles:
+              - surface: Luis
+                base: Luis
+                reading: Luis
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: sirve
+                base: servir
+                reading: sirve
+                item: es:word:servir
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: bebidas
+                base: bebida
+                reading: bebidas
+                item: es:word:bebida
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I bring my boss the wine.
+          answer:
+            text: Le traigo el vino a mi jefe.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: traigo
+                base: traer
+                reading: traigo
+                item: es:word:traer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: vino
+                base: vino
+                reading: vino
+                item: es:word:vino
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+  - key: es-en:a1:party:acabar-de
+    type: grammar
+    title: 'Acabo de llegar: just now'
+    status: published
+    items:
+      - es:grammar:acabar-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have just arrived.”?
+          options:
+            - text: Acabo llegar.
+            - text: Acabo de llegar.
+            - text: Acabo de llego.
+            - text: Voy a llegar.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The train has just left.”?
+          options:
+            - text: El tren acaba de salir.
+            - text: El tren acaba salir.
+            - text: El tren acaba de sale.
+            - text: El tren acaba a salir.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We have just eaten.”?
+          options:
+            - text: Acabamos de comemos.
+            - text: Acabamos comer.
+            - text: Acabamos de comer.
+            - text: Vamos a comer.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Have you just received the invitation? (to a
+            friend)”?
+          options:
+            - text: ¿Acabas recibir la invitación?
+            - text: ¿Acaba de recibir la invitación?
+            - text: ¿Acabas de recibir la invitación?
+            - text: ¿Acabas de recibes la invitación?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Acaban de casarse.” mean?
+          options:
+            - text: They are going to get married.
+            - text: They want to get married.
+            - text: They have just gotten married.
+            - text: They cannot get married.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “La fiesta acaba de empezar.” mean?
+          options:
+            - text: The party is going to start soon.
+            - text: The party has just started.
+            - text: The party has just ended.
+            - text: The party always starts late.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Acabo de hablar con ella.” mean?
+          options:
+            - text: I am going to talk with her.
+            - text: I need to talk with her.
+            - text: I have just talked with her.
+            - text: I have to talk with her.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mis padres ___ de llegar.” Which form is right?
+          options:
+            - text: acaba
+            - text: acaban
+            - text: acabamos
+            - text: acabar
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence is about a moment ago?
+          options:
+            - text: Voy a cenar.
+            - text: Tengo que cenar.
+            - text: Acabo de cenar.
+            - text: Quiero cenar.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Quieres comer algo?” “No, gracias, ___.” What fits?
+          options:
+            - text: acabo de comer
+            - text: voy a comer
+            - text: tengo mucha hambre
+            - text: quiero comer
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have just bought the gift.
+          before: 'Acabo '
+          after: ' comprar el regalo.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Carlos has just left.
+          before: 'Carlos '
+          after: ' de salir.'
+          accept:
+            - text: acaba
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We have just finished the exercise.
+          before: ''
+          after: ' de terminar el ejercicio.'
+          accept:
+            - text: Acabamos
+            - text: Nosotros acabamos
+            - text: Nosotras acabamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My friends have just called.
+          before: 'Mis amigos '
+          after: ' de llamar.'
+          accept:
+            - text: acaban
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have just seen Elena in the street.
+          before: 'Acabo de '
+          after: ' a Elena en la calle.'
+          accept:
+            - text: ver
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: acabar de llegar
+          accept:
+            - text: acabo de llegar
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: acabar de salir
+          accept:
+            - text: acabas de salir
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My sister has just gotten up.
+          answer:
+            text: Mi hermana acaba de levantarse.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: acaba
+                base: acabar
+                reading: acaba
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: levantarse
+                base: levantar
+                reading: levantarse
+                item: es:word:levantar
+          distractors:
+            - surface: levanta
+              base: levantar
+              reading: levanta
+              item: es:word:levantar
+            - surface: va
+              base: ir
+              reading: va
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The guests have just arrived at the party.
+          answer:
+            text: Los invitados acaban de llegar a la fiesta.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: invitados
+                base: invitado
+                reading: invitados
+                item: es:word:invitado
+              - surface: acaban
+                base: acabar
+                reading: acaban
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+          distractors:
+            - surface: llegan
+              base: llegar
+              reading: llegan
+              item: es:word:llegar
+            - surface: acaba
+              base: acabar
+              reading: acaba
+              item: es:word:acabar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I have just read the news.
+          answer:
+            text: Acabo de leer las noticias.
+            tiles:
+              - surface: acabo
+                base: acabar
+                reading: acabo
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: leer
+                base: leer
+                reading: leer
+                item: es:word:leer
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: noticias
+                base: noticia
+                reading: noticias
+                item: es:word:noticia
+          distractors:
+            - surface: leo
+              base: leer
+              reading: leo
+              item: es:word:leer
+            - surface: voy
+              base: ir
+              reading: voy
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The festival has just finished.
+          answer:
+            text: El festival acaba de terminar.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: festival
+                base: festival
+                reading: festival
+                item: es:word:festival
+              - surface: acaba
+                base: acabar
+                reading: acaba
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: terminar
+                base: terminar
+                reading: terminar
+                item: es:word:terminar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am not hungry because I have just had breakfast.
+          answer:
+            text: No tengo hambre porque acabo de desayunar.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tengo
+                base: tener
+                reading: tengo
+                item: es:word:tener
+              - surface: hambre
+                base: hambre
+                reading: hambre
+                item: es:word:hambre
+              - surface: porque
+                base: porque
+                reading: porque
+                item: es:word:porque
+              - surface: acabo
+                base: acabar
+                reading: acabo
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: desayunar
+                base: desayunar
+                reading: desayunar
+                item: es:word:desayunar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: We have just met a famous dancer. (a man)
+          answer:
+            text: Acabamos de conocer a un bailarín famoso.
+            tiles:
+              - surface: acabamos
+                base: acabar
+                reading: acabamos
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: conocer
+                base: conocer
+                reading: conocer
+                item: es:word:conocer
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: bailarín
+                base: bailarín
+                reading: bailarín
+                item: es:word:bailarín
+              - surface: famoso
+                base: famoso
+                reading: famoso
+                item: es:word:famoso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a1:party:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:party:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I give my mother flowers.”?
+          options:
+            - text: Le regalo flores a mi madre.
+            - text: La regalo flores a mi madre.
+            - text: Le regalo flores mi madre.
+            - text: Les regalo flores a mi madre.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I receive many gifts.”?
+          options:
+            - text: Recibo muchas regalos.
+            - text: Recibe muchos regalos.
+            - text: Recibo muchos regalos.
+            - text: Regalo muchos regalos.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “¡Mucha suerte!” mean?
+          options:
+            - text: Congratulations!
+            - text: What a surprise!
+            - text: Good luck!
+            - text: Many thanks!
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Your friend is getting married. What do you say?
+          options:
+            - text: ¡Hasta luego!
+            - text: ¡Felicidades!
+            - text: ¡De nada!
+            - text: ¡Por favor!
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Where do people go to dance at night?
+          options:
+            - text: a la invitación
+            - text: a la tradición
+            - text: a la sorpresa
+            - text: a la discoteca
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a surprise for you. (to a friend)
+          before: 'Tengo una '
+          after: ' para ti.'
+          accept:
+            - text: sorpresa
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She has just arrived.
+          before: ''
+          after: ' de llegar.'
+          accept:
+            - text: Acaba
+            - text: Ella acaba
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am going to write to my cousins.
+          before: ''
+          after: ' voy a escribir a mis primos.'
+          accept:
+            - text: Les
+            - text: Yo les
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is a very popular tradition in my country.
+          answer:
+            text: Es una tradición muy popular en mi país.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: tradición
+                base: tradición
+                reading: tradición
+                item: es:word:tradición
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: popular
+                base: popular
+                reading: popular
+                item: es:word:popular
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+          distractors:
+            - surface: mucho
+              base: mucho
+              reading: mucho
+              item: es:word:mucho
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We always have a lot of fun at the festival.
+          answer:
+            text: Siempre nos divertimos mucho en el festival.
+            tiles:
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: divertimos
+                base: divertir
+                reading: divertimos
+                item: es:word:divertir
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: festival
+                base: festival
+                reading: festival
+                item: es:word:festival
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: amistad
+              match: friendship
+              item: es:word:amistad
+            - term: amor
+              match: love
+              item: es:word:amor
+            - term: amar
+              match: to love
+              item: es:word:amar
+            - term: enamorar
+              match: to make fall in love
+              item: es:word:enamorar
+            - term: beso
+              match: kiss
+              item: es:word:beso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abrazo
+              match: hug
+              item: es:word:abrazo
+            - term: casar
+              match: to marry
+              item: es:word:casar
+            - term: conmigo
+              match: with me
+              item: es:word:conmigo
+            - term: contigo
+              match: with you
+              item: es:word:contigo
+            - term: sin
+              match: without
+              item: es:word:sin
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: charlar
+              match: to chat
+              item: es:word:charlar
+            - term: conversación
+              match: conversation
+              item: es:word:conversación
+            - term: llamada
+              match: call
+              item: es:word:llamada
+            - term: relación
+              match: relationship
+              item: es:word:relación
+            - term: cita
+              match: date
+              item: es:word:cita
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mío
+              match: mine
+              item: es:word:mío
+            - term: vecino
+              match: neighbor
+              item: es:word:vecino
+            - term: colega
+              match: colleague
+              item: es:word:colega
+            - term: miembro
+              match: member
+              item: es:word:miembro
+            - term: personalidad
+              match: personality
+              item: es:word:personalidad
