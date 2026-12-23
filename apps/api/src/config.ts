@@ -28,7 +28,6 @@ export interface Config {
   webDistDir: string;
   logLevel: 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent';
   trustProxy: TrustProxy;
-  /** Highest level the level-list import reads (SDD section 10 step 2); raise it to add a level. */
   /** FR-111: hours until the next review at SRS stages 1 to 7. */
   srsIntervalHours: number[];
   /** FR-041 (#256): the most teaching cards per exercises in a lesson session (3 per 5). */
