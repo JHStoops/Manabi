@@ -130,7 +130,14 @@ describeWithDb('importWiktionary (#525, FR-226, FR-234, FR-263, NFR-62)', () => 
   it("imports the committed dictionary of the course's language", async () => {
     const courseId = await seed();
     await importLevelLists(pool(), { courseKey: 'es-en' });
-    const summary = await importWiktionary(pool(), { courseKey: 'es-en' });
+    // Autovacuum may analyze the tables while the import is open, and then takes them for empty.
+    // Linking the words must stay fast when that happens.
+    const autovacuum = setInterval(() => {
+      void query(pool(), 'ANALYZE items, dictionary_entries').catch(() => undefined);
+    }, 1000);
+    const summary = await importWiktionary(pool(), { courseKey: 'es-en' }).finally(() =>
+      clearInterval(autovacuum),
+    );
     expect(summary).toMatchObject({ added: 7461, skipped: 0, unmatched: [] });
     expect((summary.dictionary as { added: number }).added).toBeGreaterThan(90_000);
     expect((await search(courseId, 'hablo'))[0]).toBe('hablar');
