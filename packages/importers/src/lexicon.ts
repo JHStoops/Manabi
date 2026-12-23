@@ -5,7 +5,7 @@ import { gunzip } from 'node:zlib';
 import type { AnalyzerToken } from '@manabi/core';
 
 /** What a word may be, most likely first. */
-type Readings = Pick<AnalyzerToken, 'pos' | 'baseForm'>[];
+type Readings = NonNullable<AnalyzerToken['others']>[number][];
 
 const NUMBER = String.raw`\p{N}+(?:[.,:]\p{N}+)*(?![\p{L}\p{M}\p{N}])`;
 const WORD = String.raw`[\p{L}\p{M}\p{N}]+(?:['’\-\u2011][\p{L}\p{M}\p{N}]+)*`;
@@ -31,8 +31,8 @@ export const readGzip = async (dir: string, name: string): Promise<Buffer> =>
   promisify(gunzip)(await readFile(join(dir, name)));
 
 /**
- * The words of `forms.tsv.gz` (`surface<TAB>base<TAB>tags`, one line per reading, sorted by the
- * surface's UTF-8 bytes). Kept as the file's bytes and searched by halving: the Spanish file has
+ * The words of `forms.tsv.gz` (`surface<TAB>base<TAB>tags[<TAB>stressed surface]`, one line per
+ * reading, sorted by the surface's UTF-8 bytes). Kept as the file's bytes and searched by halving: the Spanish file has
  * 480,000 lines, and as objects they would take many times the memory and seconds to load.
  */
 class Lexicon {
@@ -69,8 +69,10 @@ class Lexicon {
     let at = this.lowerBound(Buffer.from(surface));
     while (at < this.bytes.length && this.starts(at, key)) {
       const end = this.lineEnd(at);
-      const [base = '', tags = ''] = this.bytes.toString('utf8', at + key.length, end).split('\t');
-      readings.push({ baseForm: base, pos: tags.split(' ') });
+      const [base = '', tags = '', reading] = this.bytes
+        .toString('utf8', at + key.length, end)
+        .split('\t');
+      readings.push({ baseForm: base, pos: tags.split(' '), ...(reading && { reading }) });
       at = end + 1;
     }
     const phrase = Buffer.from(`${surface} `);
@@ -112,7 +114,7 @@ const token = (surface: string, readings: Readings): AnalyzerToken => ({
   baseForm: readings[0]?.baseForm ?? null,
   conjugationType: null,
   conjugationForm: null,
-  reading: null,
+  reading: readings[0]?.reading ?? null,
   ...(readings.length > 1 && { others: readings.slice(1) }),
 });
 

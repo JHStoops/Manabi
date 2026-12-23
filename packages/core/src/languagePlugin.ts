@@ -138,14 +138,17 @@ export interface AnalyzerToken {
   conjugationForm: string | null;
   /** Dictionary (base) form, e.g. 食べ → 食べる; null when unknown to the analyzer. */
   baseForm: string | null;
-  /** Reading in the analyzer's script (katakana for kuromoji); null when unknown. */
+  /**
+   * Reading in the analyzer's script (katakana for kuromoji), or the surface with its stress marked
+   * (a Russian lexicon: говори́т); null when unknown or the same as the surface.
+   */
   reading: string | null;
   /**
    * #524: what else the surface may be, most likely first, from an analyzer that looks words up
    * and does not read the sentence (a lexicon: Spanish vino is "wine" or "came"). The plugin
    * chooses between them. Absent: the analyzer chose, or there is nothing else.
    */
-  others?: readonly Pick<AnalyzerToken, 'pos' | 'baseForm'>[];
+  others?: readonly (Pick<AnalyzerToken, 'pos' | 'baseForm'> & { reading?: string })[];
 }
 
 /**
@@ -310,6 +313,11 @@ export interface LanguagePlugin {
    * Spanish shows a word's other forms there. Absent: "Reading".
    */
   readingLabel?: string;
+  /**
+   * What its reading annotations are called in the settings (plugin text in the base language):
+   * "Stress marks". Absent: the app's own word for readings above the text.
+   */
+  readingAnnotationsLabel?: string;
   /**
    * Product Spec section 12: letters a learner's keyboard may lack (á, ñ), offered as buttons under
    * a field for a typed answer in the language. Absent: none.

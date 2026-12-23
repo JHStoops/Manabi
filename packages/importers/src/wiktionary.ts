@@ -15,6 +15,15 @@ interface WiktionaryEntry {
   pos: string;
   name?: true;
   gender?: keyof typeof GENDERS;
+  /** The word with its stress marked, where the language needs it: говори́ть. */
+  stressed?: string;
+  animate?: true;
+  indeclinable?: true;
+  /** A verb's aspect, and its verbs of the other one. */
+  aspect?: string;
+  partners?: string[];
+  /** A listed word's forms, in the order the folder's README gives. */
+  forms?: string[];
   feminine?: string;
   plural?: string;
   pluralOnly?: true;
@@ -42,7 +51,14 @@ export interface WiktionaryWords extends ParsedDataset {
   entries: { key: string; entryId: string }[];
 }
 
-const GENDERS = { m: 'masculine', f: 'feminine', mf: 'masculine or feminine' } as const;
+const GENDERS = {
+  m: 'masculine',
+  f: 'feminine',
+  n: 'neuter',
+  mf: 'masculine or feminine',
+} as const;
+
+const ASPECTS: Readonly<Record<string, string>> = { both: 'imperfective or perfective' };
 
 /** The lines of a UTF-8 file, without making one string of it. */
 function* linesOf(bytes: Buffer): Generator<string> {
@@ -110,7 +126,7 @@ function wordData(written: string, all: WiktionaryEntry[]): object | null {
   );
   const parts = new Set(senses.flatMap((s) => s.partsOfSpeech));
   const noun = used.find((e) => e.pos === 'noun' && parts.has('noun'));
-  const { feminine } = main.entry;
+  const { feminine, stressed, animate, indeclinable, aspect, partners, forms } = main.entry;
   const spellings = [...new Set(used.flatMap((e) => e.spellings ?? []))];
   return {
     written,
@@ -120,6 +136,13 @@ function wordData(written: string, all: WiktionaryEntry[]): object | null {
     ...(noun?.plural && { plural: noun.plural }),
     ...(noun?.pluralOnly && { pluralOnly: true }),
     ...(spellings.length > 0 && { spellings }),
+    // These describe the main part of speech, as the word's cards and drills do.
+    ...(stressed && { stressed }),
+    ...(animate && { animate }),
+    ...(indeclinable && { indeclinable }),
+    ...(aspect && { aspect }),
+    ...(partners && { partners }),
+    ...(forms && { forms }),
     senses,
   };
 }
@@ -158,6 +181,7 @@ export function wiktionaryWords(
 const describe = (entry: WiktionaryEntry, sense: Sense): string[] => [
   entry.name ? 'name' : entry.pos,
   ...(entry.gender ? [GENDERS[entry.gender]] : []),
+  ...(entry.aspect ? [ASPECTS[entry.aspect] ?? entry.aspect] : []),
   ...(sense.labels ?? []),
 ];
 
@@ -179,7 +203,7 @@ export async function storeWiktionary(
     batch.push({
       sourceId: written,
       written,
-      reading: written,
+      reading: parts.find((e) => e.stressed)?.stressed ?? written,
       data: {
         spellings,
         readings: [],
