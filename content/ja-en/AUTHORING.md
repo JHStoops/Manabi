@@ -11,7 +11,7 @@ edit here.
 ## Quick path for a new level
 
 1. Add its section to `course.yaml` (see "Procedure for adding a level").
-2. Run the dataset imports (`LEVEL_CEILING` must be the level or higher; the default is `N1`).
+2. Run the dataset imports (the Japanese level in `LEVEL_CEILING` must be the level or higher; the default is `N1,C2`).
 3. Draft units under `units/`, grammar points under `grammar/`, sentences in `sentences.yaml`.
 4. `npm run manabi -- pack lint content/ja-en` until it reports `0 problem(s)`.
 5. Import into a dev database, preview each lesson as an admin, then publish.

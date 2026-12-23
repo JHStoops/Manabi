@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { readLevelLists } from './levelLists';
+import { levelListsDir, readLevelLists, readLevelOrder } from './levelLists';
 
 const FIXTURE = join(__dirname, '../fixtures/tanos');
 
@@ -33,8 +33,40 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
     await expect(readLevelLists('N6', FIXTURE)).rejects.toThrow(/N6 is not one of N5, N4/);
   });
 
-  it('reads the committed copy', async () => {
-    const lists = await readLevelLists('N1');
+  it('reads the ceiling of its own language, and every level when only others are named (#523)', async () => {
+    expect((await readLevelLists('C2,N4', FIXTURE)).levels).toEqual(['N5', 'N4']);
+    expect((await readLevelLists('C2', FIXTURE)).levels).toEqual(['N5', 'N4', 'N2']);
+    await expect(readLevelLists('C2,N6', FIXTURE)).rejects.toThrow(/N6/);
+    // A server configured before Spanish came.
+    const es = await readLevelLists('N1', levelListsDir('es'));
+    expect(es.levels).toEqual(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+    expect((await readLevelLists('N1, A2', levelListsDir('es'))).levels).toEqual(['A1', 'A2']);
+  });
+
+  it('refuses a language with no lists', () => {
+    expect(() => levelListsDir('xx')).toThrow(/xx/);
+  });
+
+  it('reads the committed Spanish copy, with no separate readings (#523)', async () => {
+    const lists = await readLevelLists('C2', levelListsDir('es'));
+    expect(await readLevelOrder('es')).toEqual(lists.levels);
+    expect(lists.licence).toBe('CC BY-NC-SA 4.0');
+    expect(lists.kanji).toEqual([]);
+    const count = (level: string) => lists.words.filter((w) => w.level === level).length;
+    expect(lists.levels.map(count)).toEqual([1256, 1643, 1371, 907, 769, 1513]);
+    expect(lists.words).toContainEqual({ level: 'A1', written: 'perro', reading: 'perro' });
+    expect(lists.words).toContainEqual({
+      level: 'C1',
+      written: 'a través de',
+      reading: 'a través de',
+    });
+    expect(lists.words.filter((w) => !/^[a-záéíóúüñ]+( [a-záéíóúüñ]+)*$/.test(w.written))).toEqual(
+      [],
+    );
+  });
+
+  it('reads the committed Japanese copy', async () => {
+    const lists = await readLevelLists('N1', levelListsDir('ja'));
     expect(lists.levels).toEqual(['N5', 'N4', 'N3', 'N2', 'N1']);
     expect(lists.kanji).toHaveLength(79 + 166 + 367 + 367 + 1232);
     expect(lists.words).toHaveLength(687 + 581 + 1556 + 1681 + 2728);

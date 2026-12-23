@@ -389,16 +389,17 @@ export interface DatasetRow {
 }
 
 /**
- * FR-230, NFR-62: each importer's latest successful run, with what its summary records. A run
+ * FR-230, NFR-62: each importer's latest successful run per source credited, with what its summary
+ * records: the level lists of two languages are one importer but two sources (#523). A run
  * whose summary lacks a field is skipped, so one odd row cannot break the About page.
  */
 export function listDatasets(db: Queryable): Promise<DatasetRow[]> {
   return query<DatasetRow>(
     db,
-    `SELECT DISTINCT ON (importer) importer, summary->>'datasetVersion' AS dataset_version,
+    `SELECT DISTINCT ON (importer, summary->>'attribution') importer, summary->>'datasetVersion' AS dataset_version,
        summary->>'licence' AS licence, summary->>'attribution' AS attribution, finished_at
        FROM import_runs WHERE status = 'succeeded'
         AND summary ?& ARRAY['datasetVersion', 'licence', 'attribution']
-      ORDER BY importer, finished_at DESC, id DESC`,
+      ORDER BY importer, summary->>'attribution', finished_at DESC, id DESC`,
   );
 }

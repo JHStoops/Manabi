@@ -5,6 +5,7 @@ import type { Pool } from 'pg';
 import { parseItemData } from '@manabi/core';
 import {
   datasets,
+  levelListsDir,
   kanaItems,
   kanjiVgToHanziWriter,
   parseJmdict,
@@ -14,7 +15,6 @@ import {
   parseTatoeba,
   readLevelLists,
   readLevelOrder,
-  wordKey,
 } from '@manabi/importers';
 import type { DatasetName, ParsedDataset } from '@manabi/importers';
 import type { DatasetList } from '@manabi/core';
@@ -59,7 +59,7 @@ export interface ImportSummary {
   skipped: number;
 }
 
-/** FR-230, NFR-62: the latest successful run of each importer, for the About page. */
+/** FR-230, NFR-62: the latest successful run of each importer and source, for the About page. */
 export async function listDatasets(db: Queryable): Promise<DatasetList['datasets']> {
   return (await listDatasetRows(db)).map((row) => ({
     importer: row.importer,
@@ -208,9 +208,9 @@ export function importKanjidic2(
 
 export interface ImportLevelLists {
   courseKey: string;
-  /** The configured level ceiling (`LEVEL_CEILING`); later levels are skipped. */
+  /** The configured level ceilings (`LEVEL_CEILING`), one per language; later levels are skipped. */
   ceiling: string;
-  /** Lists folder; defaults to the committed copy. */
+  /** Lists folder; defaults to the committed copy for the course's language. */
   dir?: string;
 }
 
@@ -224,10 +224,10 @@ export function importLevelLists(
   { courseKey, ceiling, dir }: ImportLevelLists,
 ): Promise<ImportSummary> {
   return recordRun(pool, 'level-lists', async () => {
-    const lists = await readLevelLists(ceiling, dir);
+    const course = await findCourseByKey(pool, courseKey);
+    if (!course) throw new Error(`No course ${courseKey}: import its content pack first`);
+    const lists = await readLevelLists(ceiling, dir ?? levelListsDir(course.target_lang));
     return withTransaction(pool, async (db) => {
-      const course = await findCourseByKey(db, courseKey);
-      if (!course) throw new Error(`No course ${courseKey}: import its content pack first`);
       const kanji = await setImportedItemLevels(db, { courseId: course.id, levels: lists.kanji });
       const words = await upsertLevelListWords(db, { courseId: course.id, words: lists.words });
       const { datasetVersion, licence, attribution, levels } = lists;
@@ -328,6 +328,8 @@ export function importTatoeba(pool: Pool, { courseKey, file }: ImportFile): Prom
     if (words.length === 0) {
       throw new Error(`No level-list words for ${courseKey}: run the level-list import first`);
     }
+    const plugin = languagePlugins.get(course.plugin);
+    const { wordKey } = plugin;
     // FR-235 (#147): the plugin matches a word by its item's other forms too (ご飯 for 御飯).
     const data = new Map(
       (await findItemData(pool, { courseId: course.id, keys: words.map(wordKey) })).map((r) => [
@@ -336,14 +338,13 @@ export function importTatoeba(pool: Pool, { courseKey, file }: ImportFile): Prom
       ]),
     );
     const wanted = words.map((w) => ({ ...w, data: data.get(wordKey(w)) }));
-    const plugin = languagePlugins.get(course.plugin);
     const points = await listGrammarPoints(pool, course.id);
     const blocked = new Set(await listBlockedWords(pool, course.target_lang));
     const parsed = await parseTatoeba(
       file,
       plugin,
       wanted,
-      await readLevelOrder(),
+      await readLevelOrder(course.target_lang),
       points,
       blocked,
     );

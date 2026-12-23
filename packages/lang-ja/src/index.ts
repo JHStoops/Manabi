@@ -18,6 +18,7 @@ import { segment } from './segment';
 import { itemReading, teachingCard } from './teachingCard';
 import { lookupKeys, phrases } from './lookup';
 import { readingOf, tokenize } from './tokenize';
+import { wordKey } from './wordKey';
 
 export { annotate } from './annotate';
 export { checkAnswer, normalizeAnswer } from './answer';
@@ -28,6 +29,7 @@ export { courseKana } from './kana';
 export { libraryFields, searchKey } from './library';
 export { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 export { segment } from './segment';
+export { wordKey } from './wordKey';
 export { readingOf, splitByScript, tokenize } from './tokenize';
 
 /** The Japanese language plugin (SDD section 4, FR-240). */
@@ -84,6 +86,7 @@ export const japanese: LanguagePlugin = {
   // FR-238: kuromoji 0.1.2 with its IPADIC dictionary, run by the adapter in packages/importers.
   analyzer: 'kuromoji-ipadic',
   segment,
+  wordKey,
   // FR-235 (#147): spelling variants and potential verbs in the sentence coverage check.
   wantedForms,
   tileForms,

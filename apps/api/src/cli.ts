@@ -26,7 +26,7 @@ const USAGE = `Usage: manabi pack lint <dir>   (database checks too when DATABAS
        manabi pack export <dir>   (the folder name is the course key, for example content/ja-en)
        manabi pack gaps <course-key>   (the imported course's words that no sentence uses)
        manabi import kanjidic2 <course-key> <file>
-       manabi import level-lists <course-key>   (up to LEVEL_CEILING, default N1)
+       manabi import level-lists <course-key>   (up to LEVEL_CEILING, default N1,C2)
        manabi import jmdict <course-key> <file>
        manabi import kanjivg <course-key> <file>
        manabi import tatoeba <course-key> <dir>

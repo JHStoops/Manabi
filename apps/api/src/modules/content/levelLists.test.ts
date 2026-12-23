@@ -11,8 +11,10 @@ const ROOT = join(__dirname, '../../../../..');
 jest.setTimeout(30_000);
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
-const rows = async (file: string) =>
-  (await readFile(join(ROOT, 'packages/importers/data/tanos', file), 'utf8'))
+const SPANISH = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+const rows = async (file: string, dir = 'tanos') =>
+  (await readFile(join(ROOT, 'packages/importers/data', dir, file), 'utf8'))
     .split('\n')
     .filter(Boolean);
 const repeated = (all: string[]) => all.filter((entry, i) => all.indexOf(entry) !== i);
@@ -28,4 +30,9 @@ test('no word is on two level lists, or on one and in the supplementary words (F
 test('no kanji is on two level lists (FR-233)', async () => {
   const kanji = (await Promise.all(LEVELS.map((level) => rows(`${level}-kanji.txt`)))).flat();
   expect(repeated(kanji)).toEqual([]);
+});
+
+test('no Spanish word is on two level lists (FR-233, #523)', async () => {
+  const files = SPANISH.map((level) => rows(`${level}-words.tsv`, 'elelex'));
+  expect(repeated((await Promise.all(files)).flat())).toEqual([]);
 });

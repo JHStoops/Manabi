@@ -1,8 +1,9 @@
 import { SaxesParser } from 'saxes';
 import type { DictionaryData } from '@manabi/core';
+import { wordKey } from '@manabi/lang-ja';
 import type { WordData } from '@manabi/lang-ja';
 import type { ImportedItem, ParsedDataset } from './kanjidic2';
-import { wordKey, type LevelWord } from './levelLists';
+import type { LevelWord } from './levelLists';
 
 export interface ParsedJmdict extends ParsedDataset<WordData> {
   /** Each imported word's key with its list level. */

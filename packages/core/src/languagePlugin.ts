@@ -412,6 +412,8 @@ export interface LanguagePlugin {
    * whether it counts toward the vocabulary level (FR-235).
    */
   segment(tokens: readonly AnalyzerToken[]): SegmentedTile[];
+  /** DR-02: the item key of a level-list word, e.g. `ja:word:水:みず`. Never has whitespace. */
+  wordKey(word: { written: string; reading: string }): string;
   /**
    * FR-235 (#147): the forms a wanted word is matched by in the sentence coverage check, from its
    * level-list entry and, when it has an item, the item's merged data (Japanese: also the other

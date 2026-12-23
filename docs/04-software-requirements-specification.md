@@ -223,7 +223,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-230 | Show dataset names, versions and licences on an About page | PR-75 | v1.0 |
 | FR-231 | Include a content authoring guide in the repository covering data sources and licences, pack structure with worked examples, conventions, the procedure for adding a level and the validation command, sufficient for Claude or a person to add a new level | PR-77 | v1.0 |
 | FR-232 | Leave every learner's lesson completion, review stages, XP, level and streak unchanged when a content pack is updated or expanded; archive content removed from a pack instead of deleting it; never re-lock a completed unit because lessons were added to it | PR-87 | M0 |
-| FR-233 | Import the JLPT level lists from a parsed copy committed in the repository with its credit, making no request to the lists' source site | PR-75 | M0 |
+| FR-233 | Import a course's level lists (JLPT for Japanese, CEFR for Spanish) from a copy committed in the repository with its credit and licence, making no request to the lists' source site | PR-75 | M0 |
 | FR-234 | Keep a supplementary common-words list per level, seeded with the missing words that block the most imported sentences and editable by an admin, and treat its words as level-list words in vocabulary import and sentence filtering | PR-74, PR-75 | M0 |
 | FR-235 | Import a Tatoeba sentence only if it has a direct English translation, contains no Latin letters, is at most 15 characters long excluding spaces and punctuation, uses only content words at or below its level (level lists plus supplementary words), and its owner declares the sentence's language as native in Tatoeba's user languages export; store it as unreviewed | PR-75 | M0 |
 | FR-236 | Detect the course's grammar points in each imported sentence from each point's detection patterns, matched by the language plugin over the analyzer's tokens; store the sentence's grammar level as the highest level among its detected points (none when no point is detected); never drop or flag a sentence because of its grammar. A sentence whose grammar level is above its vocabulary level (its stored vocabulary level, the highest level among its content words) is challenging, unless an author has overridden that status | PR-75 | M0 |
@@ -341,6 +341,7 @@ Each requirement is verified by the cheapest method that gives confidence.
 - [ ] Fresh deployment on the home server from the published images succeeds with only the environment file edited.
 - [ ] An invited learner on a phone completes the first kana lesson within 5 minutes of opening the invite link.
 - [ ] The kana section and all N5, N4, N3, N2 and N1 units are published, with stroke data for every character and audio for every item (uploaded, cached or generated on first play).
+- [ ] All A1, A2, B1, B2, C1 and C2 units of the Spanish course are published, with audio for every item.
 - [ ] A learner can complete a vocabulary, kanji, grammar and listening lesson and a unit review.
 - [ ] Items from completed lessons come due and move through stages as specified.
 - [ ] Drawing a kanji from memory works with finger and mouse.
