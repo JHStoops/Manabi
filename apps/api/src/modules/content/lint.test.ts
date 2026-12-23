@@ -7,6 +7,7 @@ import { describeWithDb, useTestDatabase } from '../../test/db';
 import type { ContentPack } from '@manabi/core';
 import { withStory } from '../../test/stories';
 import { spanish } from '@manabi/lang-es';
+import { russian } from '@manabi/lang-ru';
 import { japanese } from '@manabi/lang-ja';
 import { lintPack, lintWarnings } from './lint';
 import { readPack, writePack } from './packFiles';
@@ -74,26 +75,22 @@ describe('pack lint file checks', () => {
     WHOLE_PACK,
   );
 
-  it(
-    'passes content/es-en, which has the page its conjugation mode starts from (#528)',
-    async () => {
-      expect(await lintPack(join(CONTENT, 'es-en'), null)).toEqual([]);
-      const { items, units } = await course('es-en');
-      const mode = spanish.practiceModes!.find((m) => m.id === 'conjugation')!;
+  it.each([
+    { name: 'es-en', plugin: spanish, id: 'conjugation' },
+    { name: 'ru-en', plugin: russian, id: 'conjugation' },
+    { name: 'ru-en', plugin: russian, id: 'cases' },
+  ])(
+    'passes content/$name, which has the page its $id mode starts from (#528, #568)',
+    async ({ name, plugin, id }) => {
+      expect(await lintPack(join(CONTENT, name), null)).toEqual([]);
+      const { items, units } = await course(name);
+      const mode = plugin.practiceModes!.find((m) => m.id === id)!;
       const { teachingItemKey } = mode.options![0]!;
       expect(items.map((i) => i.key)).toContain(teachingItemKey);
-      const unit = units.filter((u) => u.key.startsWith('es-en:a1:'))[
+      const unit = units.filter((u) => u.key.startsWith(`${name}:a1:`))[
         mode.recommendedFrom.unit - 1
       ]!;
       expect(unit.lessons.flatMap((l) => l.items ?? [])).toContain(teachingItemKey);
-    },
-    WHOLE_PACK,
-  );
-
-  it(
-    'passes content/ru-en (#568)',
-    async () => {
-      expect(await lintPack(join(CONTENT, 'ru-en'), null)).toEqual([]);
     },
     WHOLE_PACK,
   );

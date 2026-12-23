@@ -1,0 +1,1037 @@
+# A1 unit 23. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:where-from
+section: ru-en:a1-2
+title: Where from?
+status: published
+lessons:
+  - key: ru-en:a1:where-from:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:из
+      - ru:word:с
+      - ru:word:откуда
+      - ru:word:отсюда
+      - ru:word:оттуда
+      - ru:word:север
+      - ru:word:юг
+      - ru:word:запад
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: вре́мя
+              match: time
+              item: ru:word:время
+            - term: час
+              match: hour
+              item: ru:word:час
+            - term: мину́та
+              match: minute
+              item: ru:word:минута
+            - term: полчаса́
+              match: half an hour
+              item: ru:word:полчаса
+            - term: секу́нда
+              match: second
+              item: ru:word:секунда
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: три́дцать
+              match: thirty
+              item: ru:word:тридцать
+            - term: со́рок
+              match: forty
+              item: ru:word:сорок
+            - term: пятьдеся́т
+              match: fifty
+              item: ru:word:пятьдесят
+            - term: ве́чер
+              match: evening
+              item: ru:word:вечер
+            - term: ночь
+              match: night
+              item: ru:word:ночь
+  - key: ru-en:a1:where-from:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:восток
+      - ru:word:Европа
+      - ru:word:Азия
+      - ru:word:Африка
+      - ru:word:родина
+      - ru:word:украинский
+      - ru:word:американский
+      - ru:word:европейский
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уже́
+              match: already
+              item: ru:word:уже
+            - term: ско́ро
+              match: soon
+              item: ru:word:скоро
+            - term: начина́ться
+              match: to begin
+              item: ru:word:начинаться
+            - term: конча́ться
+              match: to end
+              item: ru:word:кончаться
+            - term: коне́ц
+              match: end
+              item: ru:word:конец
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: то́чка
+              match: dot
+              item: ru:word:точка
+            - term: почти́
+              match: almost
+              item: ru:word:почти
+            - term: когда́
+              match: when
+              item: ru:word:когда
+            - term: вре́мя
+              match: time
+              item: ru:word:время
+            - term: час
+              match: hour
+              item: ru:word:час
+  - key: ru-en:a1:where-from:genitive-singular
+    type: grammar
+    title: From Moscow, from work
+    status: published
+    items:
+      - ru:grammar:genitive-singular
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am from Moscow.”?
+          options:
+            - text: Я из Москва́.
+            - text: Я из Москвы́.
+            - text: Я из Москве́.
+            - text: Я с Москвы́.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She is coming home from work. (on foot)”?
+          options:
+            - text: Она́ идёт домо́й из рабо́ты.
+            - text: Она́ идёт домо́й с рабо́ту.
+            - text: Она́ идёт домо́й с рабо́ты.
+            - text: Она́ идёт до́ма с рабо́та.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The children are coming from school.”?
+          options:
+            - text: Де́ти иду́т из шко́лу.
+            - text: Де́ти иду́т с шко́ла.
+            - text: Де́ти иду́т из шко́лы.
+            - text: Де́ти иду́т в шко́ле.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Where are you from? (polite)”?
+          options:
+            - text: Куда́ вы?
+            - text: Где вы?
+            - text: Из вы?
+            - text: Отку́да вы?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мой муж из А́фрики.” mean?
+          options:
+            - text: My husband is from Africa.
+            - text: My husband is in Africa.
+            - text: My husband is going to Africa.
+            - text: My husband and I are from Africa.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “По́езд идёт с ю́га на се́вер.” mean?
+          options:
+            - text: The train goes from the north to the south.
+            - text: The train goes from the south to the north.
+            - text: The train goes south and north.
+            - text: The train is in the south.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“на вокза́л”, and then back: ___ вокза́ла'
+          options:
+            - text: из
+            - text: с
+            - text: в
+            - text: на
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“в теа́тр”, and then back: ___ теа́тра'
+          options:
+            - text: с
+            - text: из
+            - text: на
+            - text: в
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Он из ___.” Which form fits?
+          options:
+            - text: Ло́ндон
+            - text: Ло́ндона
+            - text: Ло́ндоне
+            - text: Ло́ндону
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Она́ из ___.” Which form fits?
+          options:
+            - text: Герма́нии
+            - text: Герма́ния
+            - text: Герма́нию
+            - text: Герма́ниа
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We are from Russia.
+          before: 'Мы из '
+          after: .
+          accept:
+            - text: Росси́и
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am going home from the library.
+          before: 'Я иду́ домо́й из '
+          after: .
+          accept:
+            - text: библиоте́ки
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He is coming from the store.
+          before: 'Он идёт из '
+          after: .
+          accept:
+            - text: магази́на
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Where are you from? (to a friend)
+          before: ''
+          after: ' ты?'
+          accept:
+            - text: Отку́да
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Mom is coming from the market.
+          before: 'Ма́ма идёт '
+          after: ' ры́нка.'
+          accept:
+            - text: с
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: These tourists are from Europe.
+          before: 'Э́ти тури́сты из '
+          after: .
+          accept:
+            - text: Евро́пы
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (from …)
+          word: го́род
+          accept:
+            - text: города́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (from …)
+          word: А́зия
+          accept:
+            - text: А́зии
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (from …)
+          word: дере́вня
+          accept:
+            - text: дере́вни
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My friend is from Italy.
+          answer:
+            text: Мой друг из Италии.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: Италии
+                base: Италия
+                reading: Ита́лии
+          distractors:
+            - surface: Италия
+              base: Италия
+              reading: Ита́лия
+            - surface: с
+              base: с
+              reading: с
+              item: ru:word:с
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This word is from the French language.
+          answer:
+            text: Это слово из французского языка.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: слово
+                base: слово
+                reading: сло́во
+                item: ru:word:слово
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: французского
+                base: французский
+                reading: францу́зского
+                item: ru:word:французский
+              - surface: языка
+                base: язык
+                reading: языка́
+                item: ru:word:язык
+          distractors:
+            - surface: французский
+              base: французский
+              reading: францу́зский
+              item: ru:word:французский
+            - surface: с
+              base: с
+              reading: с
+              item: ru:word:с
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We are going home from the sea. (by transport)
+          answer:
+            text: Мы едем домой с моря.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: едем
+                base: ехать
+                reading: е́дем
+                item: ru:word:ехать
+              - surface: домой
+                base: домой
+                reading: домо́й
+                item: ru:word:домой
+              - surface: с
+                base: с
+                reading: с
+                item: ru:word:с
+              - surface: моря
+                base: море
+                reading: мо́ря
+                item: ru:word:море
+          distractors:
+            - surface: море
+              base: море
+              reading: мо́ре
+              item: ru:word:море
+            - surface: из
+              base: из
+              reading: из
+              item: ru:word:из
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is he from here or from there?
+          answer:
+            text: Он отсюда или оттуда?
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: отсюда
+                base: отсюда
+                reading: отсю́да
+                item: ru:word:отсюда
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: оттуда
+                base: оттуда
+                reading: отту́да
+                item: ru:word:оттуда
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+  - key: ru-en:a1:where-from:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:британский
+      - ru:word:польский
+      - ru:word:финский
+      - ru:word:африканский
+      - ru:word:азиатский
+      - ru:word:индийский
+      - ru:word:голландский
+      - ru:word:белорусский
+      - ru:word:иностранный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: переры́в
+              match: break
+              item: ru:word:перерыв
+            - term: днём
+              match: in the afternoon
+              item: ru:word:днём
+            - term: у́тром
+              match: in the morning
+              item: ru:word:утром
+            - term: ве́чером
+              match: in the evening
+              item: ru:word:вечером
+            - term: но́чью
+              match: at night, by night
+              item: ru:word:ночью
+  - key: ru-en:a1:where-from:city-of
+    type: grammar
+    title: The center of the city
+    status: published
+    items:
+      - ru:grammar:city-of
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the center of the city”?
+          options:
+            - text: центр го́род
+            - text: города́ центр
+            - text: центр го́рода
+            - text: центр го́роду
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This is Ivan's car.”?
+          options:
+            - text: Э́то маши́на Ива́н.
+            - text: Э́то Ива́на маши́ну.
+            - text: Э́то маши́на Ива́на.
+            - text: Э́то маши́на Ива́ну.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Where is my sister's bag?”?
+          options:
+            - text: Где су́мка моя́ сестра́?
+            - text: Где мое́й су́мка сестры́?
+            - text: Где су́мка мою́ сестру́?
+            - text: Где су́мка мое́й сестры́?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What is the capital of France?”?
+          options:
+            - text: Кака́я столи́ца Фра́нции?
+            - text: Кака́я столи́ца Фра́нция?
+            - text: Кака́я столи́ца Фра́нцию?
+            - text: Како́й столи́ца Фра́нции?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Э́то дом учи́теля.” mean?
+          options:
+            - text: This teacher is at home.
+            - text: This house has a teacher.
+            - text: This is the teacher's house.
+            - text: This is a teacher from the house.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Муж О́льги рабо́тает в университе́те.” mean?
+          options:
+            - text: Olga works at a university.
+            - text: Olga's husband studies at a university.
+            - text: Olga and her husband work at a university.
+            - text: Olga's husband works at a university.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: "“кни́га ___” (Anna's book): which form fits?"
+          options:
+            - text: А́нна
+            - text: А́нну
+            - text: А́нне
+            - text: А́нны
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: "“телефо́н ___” (my friend's phone): which form fits?"
+          options:
+            - text: мой друг
+            - text: моему́ дру́гу
+            - text: моего́ дру́га
+            - text: мою́ дру́га
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “инди́йский чай” is tea from…
+          options:
+            - text: China
+            - text: Japan
+            - text: India
+            - text: Africa
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where does the owner stand in Russian?
+          options:
+            - text: before the thing
+            - text: before the verb
+            - text: only at the end of a sentence
+            - text: after the thing
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: "This is my father's jacket. (father: па́па)"
+          before: 'Э́то ку́ртка '
+          after: .
+          accept:
+            - text: па́пы
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Here is the center of the city.
+          before: 'Вот центр '
+          after: .
+          accept:
+            - text: го́рода
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Moscow is the capital of Russia.
+          before: 'Москва́ — столи́ца '
+          after: .
+          accept:
+            - text: Росси́и
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Is this the doctor's phone number?
+          before: 'Э́то но́мер телефо́на '
+          after: '?'
+          accept:
+            - text: врача́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I like Polish food.
+          before: 'Я люблю́ '
+          after: ' еду́.'
+          accept:
+            - text: по́льскую
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: His homeland is in the east.
+          before: 'Его́ ро́дина на '
+          after: .
+          accept:
+            - text: восто́ке
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (… of the school)
+          word: шко́ла
+          accept:
+            - text: шко́лы
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (the letter of …)
+          word: Оле́г
+          accept:
+            - text: Оле́га
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (… of the lesson)
+          word: уро́к
+          accept:
+            - text: уро́ка
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is my son's school.
+          answer:
+            text: Это школа моего сына.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: школа
+                base: школа
+                reading: шко́ла
+                item: ru:word:школа
+              - surface: моего
+                base: мой
+                reading: моего́
+                item: ru:word:мой
+              - surface: сына
+                base: сын
+                reading: сы́на
+                item: ru:word:сын
+          distractors:
+            - surface: мой
+              base: мой
+              reading: мой
+              item: ru:word:мой
+            - surface: сын
+              base: сын
+              reading: сын
+              item: ru:word:сын
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Where is Lena's coat?
+          answer:
+            text: Где пальто Лены?
+            tiles:
+              - surface: где
+                base: где
+                reading: где
+                item: ru:word:где
+              - surface: пальто
+                base: пальто
+                reading: пальто́
+                item: ru:word:пальто
+              - surface: Лены
+                base: Лена
+                reading: Ле́ны
+          distractors:
+            - surface: Лена
+              base: Лена
+              reading: Ле́на
+            - surface: куда
+              base: куда
+              reading: куда́
+              item: ru:word:куда
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My brother's wife is from Africa.
+          answer:
+            text: Жена моего брата из Африки.
+            tiles:
+              - surface: жена
+                base: жена
+                reading: жена́
+                item: ru:word:жена
+              - surface: моего
+                base: мой
+                reading: моего́
+                item: ru:word:мой
+              - surface: брата
+                base: брат
+                reading: бра́та
+                item: ru:word:брат
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: Африки
+                base: Африка
+                reading: А́фрики
+          distractors:
+            - surface: мой
+              base: мой
+              reading: мой
+              item: ru:word:мой
+            - surface: брат
+              base: брат
+              reading: брат
+              item: ru:word:брат
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is this an American movie or a European one?
+          answer:
+            text: Это американский фильм или европейский?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: американский
+                base: американский
+                reading: америка́нский
+                item: ru:word:американский
+              - surface: фильм
+                base: фильм
+                reading: фильм
+                item: ru:word:фильм
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: европейский
+                base: европейский
+                reading: европе́йский
+                item: ru:word:европейский
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 4
+              - 2
+              - 3
+              - 1
+  - key: ru-en:a1:where-from:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:where-from:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He is from Moscow, but his wife is from London.”?
+          options:
+            - text: Он из Москвы́, а его́ жена́ из Ло́ндона.
+            - text: Он с Москвы́, а его́ жена́ с Ло́ндона.
+            - text: Он из Москва́, а его́ жена́ из Ло́ндон.
+            - text: Он в Москве́, а его́ жена́ в Ло́ндоне.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is opposite “се́вер”?
+          options:
+            - text: юг
+            - text: за́пад
+            - text: восто́к
+            - text: мо́ре
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is not a part of the world like Asia?
+          options:
+            - text: Москва́
+            - text: А́фрика
+            - text: Евро́па
+            - text: А́зия
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Моя́ ро́дина — ма́ленький го́род на за́паде.” mean?
+          options:
+            - text: I live in a small town in the east.
+            - text: My homeland is a big city in the west.
+            - text: My homeland is a small town in the west.
+            - text: A small town is my favorite place.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is Maksim's dog.
+          before: 'Э́то соба́ка '
+          after: .
+          accept:
+            - text: Макси́ма
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We are going home from the theater.
+          before: 'Мы е́дем домо́й '
+          after: ' теа́тра.'
+          accept:
+            - text: из
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am learning Finnish.
+          before: 'Я учу́ '
+          after: ' язы́к.'
+          accept:
+            - text: фи́нский
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He is a foreign student.
+          before: 'Он '
+          after: ' студе́нт.'
+          accept:
+            - text: иностра́нный
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is my brother's book.
+          answer:
+            text: Это книга моего брата.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: книга
+                base: книга
+                reading: кни́га
+                item: ru:word:книга
+              - surface: моего
+                base: мой
+                reading: моего́
+                item: ru:word:мой
+              - surface: брата
+                base: брат
+                reading: бра́та
+                item: ru:word:брат
+          distractors:
+            - surface: мой
+              base: мой
+              reading: мой
+              item: ru:word:мой
+            - surface: брат
+              base: брат
+              reading: брат
+              item: ru:word:брат
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Where are these tourists from?
+          answer:
+            text: Откуда эти туристы?
+            tiles:
+              - surface: откуда
+                base: откуда
+                reading: отку́да
+                item: ru:word:откуда
+              - surface: эти
+                base: этот
+                reading: э́ти
+                item: ru:word:этот
+              - surface: туристы
+                base: турист
+                reading: тури́сты
+                item: ru:word:турист
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: авто́бус
+              match: bus
+              item: ru:word:автобус
+            - term: трамва́й
+              match: tram
+              item: ru:word:трамвай
+            - term: тролле́йбус
+              match: trolleybus
+              item: ru:word:троллейбус
+            - term: такси́
+              match: taxi
+              item: ru:word:такси
+            - term: по́езд
+              match: train
+              item: ru:word:поезд
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: самолёт
+              match: airplane
+              item: ru:word:самолёт
+            - term: автомоби́ль
+              match: car
+              item: ru:word:автомобиль
+            - term: велосипе́д
+              match: bicycle
+              item: ru:word:велосипед
+            - term: ходи́ть
+              match: to go
+              item: ru:word:ходить
+            - term: пешехо́д
+              match: pedestrian
+              item: ru:word:пешеход
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пешехо́дный
+              match: pedestrian
+              item: ru:word:пешеходный
+            - term: подзе́мный перехо́д
+              match: underpass
+              item: ru:word:подземный_переход
+            - term: перехо́д
+              match: crossing
+              item: ru:word:переход
+            - term: светофо́р
+              match: traffic light
+              item: ru:word:светофор
+            - term: мотоци́кл
+              match: motorcycle
+              item: ru:word:мотоцикл
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мост
+              match: bridge
+              item: ru:word:мост
+            - term: биле́т
+              match: ticket
+              item: ru:word:билет
+            - term: вход
+              match: entrance
+              item: ru:word:вход
+            - term: вы́ход
+              match: exit
+              item: ru:word:выход
+            - term: маршру́тное такси́
+              match: marshrutka
+              item: ru:word:маршрутное_такси
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: эскала́тор
+              match: escalator
+              item: ru:word:эскалатор
+            - term: тра́нспорт
+              match: transport
+              item: ru:word:транспорт
+            - term: ме́сто
+              match: place
+              item: ru:word:место
+            - term: тротуа́р
+              match: sidewalk
+              item: ru:word:тротуар
+            - term: ме́дленный
+              match: slow
+              item: ru:word:медленный

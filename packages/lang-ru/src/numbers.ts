@@ -194,7 +194,7 @@ export const numbersMode: PracticeMode = {
   title: 'Numbers, prices, times and dates',
   description:
     'Write and understand numbers, prices, clock times and dates: два́дцать два, сто рубле́й, три часа́.',
-  recommendedFrom: { levelCode: 'A1', unit: 10 },
+  recommendedFrom: { levelCode: 'A1', unit: 17 },
   generate: (count) => {
     // FR-041: at most 3 sub-skills a session, so a beyond session shows at most 3 cards.
     const pool = shuffle(TOPICS).slice(0, 3);

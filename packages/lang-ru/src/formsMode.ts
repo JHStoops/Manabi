@@ -321,11 +321,11 @@ export const casesMode = mode(CASE_FORMS, {
   id: 'cases',
   title: 'Cases',
   description: 'Pick cases and put words into them: кни́га, кни́гу, книг and more.',
-  recommendedFrom: { levelCode: 'A1', unit: 8 },
+  recommendedFrom: { levelCode: 'A1', unit: 7 },
 });
 export const conjugationMode = mode(VERB_FORMS, {
   id: 'conjugation',
   title: 'Conjugation',
   description: 'Pick tenses and conjugate verbs: чита́ю, чита́л, прочита́ю and more.',
-  recommendedFrom: { levelCode: 'A1', unit: 6 },
+  recommendedFrom: { levelCode: 'A1', unit: 9 },
 });

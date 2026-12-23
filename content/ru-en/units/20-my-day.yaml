@@ -1,0 +1,1066 @@
+# A1 unit 20. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:my-day
+section: ru-en:a1-2
+title: My day
+status: published
+lessons:
+  - key: ru-en:a1:my-day:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:вставать
+      - ru:word:завтракать
+      - ru:word:обедать
+      - ru:word:ужинать
+      - ru:word:умываться
+      - ru:word:одеваться
+      - ru:word:бриться
+      - ru:word:здороваться
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: обе́д
+              match: lunch
+              item: ru:word:обед
+            - term: у́жин
+              match: dinner
+              item: ru:word:ужин
+            - term: еда́
+              match: food
+              item: ru:word:еда
+            - term: мя́со
+              match: meat
+              item: ru:word:мясо
+            - term: ры́ба
+              match: fish
+              item: ru:word:рыба
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: капу́ста
+              match: cabbage
+              item: ru:word:капуста
+            - term: люби́ть
+              match: to love
+              item: ru:word:любить
+            - term: лук
+              match: onion
+              item: ru:word:лук
+            - term: морко́вь
+              match: carrot
+              item: ru:word:морковь
+            - term: чесно́к
+              match: garlic
+              item: ru:word:чеснок
+  - key: ru-en:a1:my-day:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:всегда
+      - ru:word:часто
+      - ru:word:иногда
+      - ru:word:никогда
+      - ru:word:потом
+      - ru:word:долго
+      - ru:word:учиться
+      - ru:word:начинать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: суп
+              match: soup
+              item: ru:word:суп
+            - term: сала́т
+              match: salad
+              item: ru:word:салат
+            - term: рис
+              match: rice
+              item: ru:word:рис
+            - term: карто́фель
+              match: potatoes
+              item: ru:word:картофель
+            - term: ку́рица
+              match: chicken
+              item: ru:word:курица
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: соль
+              match: salt
+              item: ru:word:соль
+            - term: пе́рец
+              match: pepper
+              item: ru:word:перец
+            - term: гото́вить
+              match: to cook
+              item: ru:word:готовить
+            - term: солёный
+              match: salty
+              item: ru:word:солёный
+            - term: блю́до
+              match: dish
+              item: ru:word:блюдо
+  - key: ru-en:a1:my-day:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:спать
+      - ru:word:отдыхать
+      - ru:word:гулять
+      - ru:word:домой
+      - ru:word:душ
+      - ru:word:зубная_щётка
+      - ru:word:зубная_паста
+      - ru:word:раздеваться
+      - ru:word:засыпать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: карто́шка
+              match: potatoes
+              item: ru:word:картошка
+            - term: свини́на
+              match: pork
+              item: ru:word:свинина
+            - term: макаро́ны
+              match: pasta
+              item: ru:word:макароны
+            - term: помидо́р
+              match: tomato
+              item: ru:word:помидор
+            - term: огуре́ц
+              match: cucumber
+              item: ru:word:огурец
+  - key: ru-en:a1:my-day:reflexive-verbs
+    type: grammar
+    title: 'I get dressed: verbs with -ся'
+    status: published
+    items:
+      - ru:grammar:reflexive-verbs
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In the morning I wash.”?
+          options:
+            - text: У́тром я умыва́ю.
+            - text: У́тром я умыва́юся.
+            - text: У́тром я умыва́юсь.
+            - text: У́тром я умыва́ется.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She is getting dressed.”?
+          options:
+            - text: Она́ одева́ет.
+            - text: Она́ одева́юсь.
+            - text: Она́ одева́ется.
+            - text: Она́ одева́ться.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My son studies at a school.”?
+          options:
+            - text: Мой сын у́чится в шко́ле.
+            - text: Мой сын у́чит в шко́ле.
+            - text: Мой сын учу́сь в шко́ле.
+            - text: Мой сын у́чится шко́лу.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We get undressed.”?
+          options:
+            - text: Мы раздева́емсь.
+            - text: Мы раздева́ются.
+            - text: Мы раздева́ем.
+            - text: Мы раздева́емся.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Па́па бре́ется ка́ждое у́тро.” mean?
+          options:
+            - text: Dad washes every morning.
+            - text: Dad gets up early every morning.
+            - text: Dad shaves every morning.
+            - text: Dad doesn't shave in the morning.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Где вы у́читесь?” mean?
+          options:
+            - text: What are you learning?
+            - text: Where do you study?
+            - text: Where do they study?
+            - text: Who teaches you?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: After which forms do you write -сь?
+          options:
+            - text: ты and он
+            - text: мы and они́
+            - text: я and вы
+            - text: all of them
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does the end of “учи́ться” sound?
+          options:
+            - text: tsa
+            - text: tee-sya
+            - text: sh
+            - text: s
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Я ___ ру́сский язы́к.” Which word fits?
+          options:
+            - text: учу́сь
+            - text: у́чится
+            - text: у́чимся
+            - text: учу́
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Они́ ___ в институ́те.” Which word fits?
+          options:
+            - text: у́чатся
+            - text: у́чат
+            - text: у́чится
+            - text: у́чимся
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I get dressed quickly.
+          before: 'Я бы́стро '
+          after: .
+          accept:
+            - text: одева́юсь
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My daughter studies at the university.
+          before: 'Моя́ дочь '
+          after: ' в университе́те.'
+          accept:
+            - text: у́чится
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He shaves in the morning.
+          before: 'У́тром он '
+          after: .
+          accept:
+            - text: бре́ется
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do you study in Moscow? (to a friend)
+          before: 'Ты '
+          after: ' в Москве́?'
+          accept:
+            - text: у́чишься
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The children are washing.
+          before: 'Де́ти '
+          after: .
+          accept:
+            - text: умыва́ются
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We study here.
+          before: 'Мы '
+          after: ' здесь.'
+          accept:
+            - text: у́чимся
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: я
+          word: умыва́ться
+          accept:
+            - text: умыва́юсь
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: вы
+          word: одева́ться
+          accept:
+            - text: одева́етесь
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: они́
+          word: учи́ться
+          accept:
+            - text: у́чатся
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I wash and get dressed.
+          answer:
+            text: Я умываюсь и одеваюсь.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: умываюсь
+                base: умываться
+                reading: умыва́юсь
+                item: ru:word:умываться
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: одеваюсь
+                base: одеваться
+                reading: одева́юсь
+                item: ru:word:одеваться
+          distractors:
+            - surface: умывается
+              base: умываться
+              reading: умыва́ется
+              item: ru:word:умываться
+            - surface: одеться
+              base: одеться
+              reading: оде́ться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Where does your brother study? (to a friend)
+          answer:
+            text: Где учится твой брат?
+            tiles:
+              - surface: где
+                base: где
+                reading: где
+                item: ru:word:где
+              - surface: учится
+                base: учиться
+                reading: у́чится
+                item: ru:word:учиться
+              - surface: твой
+                base: твой
+                reading: твой
+                item: ru:word:твой
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+          distractors:
+            - surface: учит
+              base: учить
+              reading: у́чит
+              item: ru:word:учить
+            - surface: учусь
+              base: учиться
+              reading: учу́сь
+              item: ru:word:учиться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The movie begins at six o'clock.
+          answer:
+            text: Фильм начинается в шесть часов.
+            tiles:
+              - surface: фильм
+                base: фильм
+                reading: фильм
+                item: ru:word:фильм
+              - surface: начинается
+                base: начинаться
+                reading: начина́ется
+                item: ru:word:начинаться
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: шесть
+                base: шесть
+                reading: шесть
+                item: ru:word:шесть
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: начинаюсь
+              base: начинаться
+              reading: начина́юсь
+              item: ru:word:начинаться
+            - surface: на
+              base: на
+              reading: на
+              item: ru:word:на
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 1
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In the evening the children get undressed.
+          answer:
+            text: Вечером дети раздеваются.
+            tiles:
+              - surface: вечером
+                base: вечером
+                reading: ве́чером
+                item: ru:word:вечером
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: раздеваются
+                base: раздеваться
+                reading: раздева́ются
+                item: ru:word:раздеваться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+            - - 1
+              - 0
+              - 2
+  - key: ru-en:a1:my-day:word-order-adverbs
+    type: grammar
+    title: Always, often, sometimes, never
+    status: published
+    items:
+      - ru:grammar:word-order-adverbs
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I always have breakfast at home.”?
+          options:
+            - text: Я всегда́ за́втрак до́ма.
+            - text: Я всегда́ за́втракаю до́ма.
+            - text: Я никогда́ за́втракаю до́ма.
+            - text: Я всегда́ за́втракать до́ма.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He never has dinner.”?
+          options:
+            - text: Он никогда́ не у́жинает.
+            - text: Он никогда́ у́жинает.
+            - text: Он не всегда́ у́жинает.
+            - text: Он никогда́ нет у́жинает.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We often go for walks in the park.”?
+          options:
+            - text: Мы ча́сто гуля́ть в па́рке.
+            - text: Мы ча́сто гуля́ем в па́рке.
+            - text: Мы иногда́ гуля́ем в па́рке.
+            - text: Мы ча́сто гуля́ем в парк.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I get up at seven o'clock.”?
+          options:
+            - text: Я встава́ю в семь часо́в.
+            - text: Я встаю́ в семь часо́в.
+            - text: Я встаёт в семь часо́в.
+            - text: Я встаю́ семь часа́.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Иногда́ я сплю днём.” mean?
+          options:
+            - text: I always sleep in the afternoon.
+            - text: I never sleep in the afternoon.
+            - text: Sometimes I sleep in the afternoon.
+            - text: Sometimes I sleep at night.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Пото́м мы отдыха́ем.” mean?
+          options:
+            - text: We always rest.
+            - text: Then we rest.
+            - text: We never rest.
+            - text: We rest for a long time.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Я никогда́ ___ пью ко́фе.” Which word is missing?
+          options:
+            - text: нет
+            - text: не
+            - text: и
+            - text: none
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means “often”?
+          options:
+            - text: иногда́
+            - text: ча́сто
+            - text: всегда́
+            - text: до́лго
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes with “я”?
+          options:
+            - text: спю
+            - text: сплю
+            - text: спит
+            - text: спать
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Де́ти ___ в де́вять часо́в.” They get up. Which word fits?
+          options:
+            - text: встаю́т
+            - text: встава́ют
+            - text: встаёт
+            - text: встаю́
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I often have lunch here.
+          before: 'Я '
+          after: ' обе́даю здесь.'
+          accept:
+            - text: ча́сто
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She always gets up at six.
+          before: 'Она́ '
+          after: ' встаёт в шесть часо́в.'
+          accept:
+            - text: всегда́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They never have breakfast.
+          before: 'Они́ '
+          after: ' не за́втракают.'
+          accept:
+            - text: никогда́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The dog is sleeping on the sofa.
+          before: 'Соба́ка '
+          after: ' на дива́не.'
+          accept:
+            - text: спит
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In the evening we rest.
+          before: 'Ве́чером мы '
+          after: .
+          accept:
+            - text: отдыха́ем
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Then I have dinner.
+          before: ''
+          after: ' я у́жинаю.'
+          accept:
+            - text: Пото́м
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: я
+          word: встава́ть
+          accept:
+            - text: встаю́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: я
+          word: спать
+          accept:
+            - text: сплю
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: они́
+          word: у́жинать
+          accept:
+            - text: у́жинают
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Grandpa walks for a long time in the morning.
+          answer:
+            text: Утром дедушка долго гуляет.
+            tiles:
+              - surface: утром
+                base: утром
+                reading: у́тром
+                item: ru:word:утром
+              - surface: дедушка
+                base: дедушка
+                reading: де́душка
+                item: ru:word:дедушка
+              - surface: долго
+                base: долго
+                reading: до́лго
+                item: ru:word:долго
+              - surface: гуляет
+                base: гулять
+                reading: гуля́ет
+                item: ru:word:гулять
+          distractors:
+            - surface: часто
+              base: часто
+              reading: ча́сто
+              item: ru:word:часто
+            - surface: гуляют
+              base: гулять
+              reading: гуля́ют
+              item: ru:word:гулять
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I never sleep in the afternoon.
+          answer:
+            text: Я никогда не сплю днём.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: никогда
+                base: никогда
+                reading: никогда́
+                item: ru:word:никогда
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: сплю
+                base: спать
+                reading: сплю
+                item: ru:word:спать
+              - surface: днём
+                base: днём
+                reading: днём
+                item: ru:word:днём
+          distractors:
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+            - surface: спит
+              base: спать
+              reading: спит
+              item: ru:word:спать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 4
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The child falls asleep at eight o'clock.
+          answer:
+            text: Ребёнок засыпает в восемь часов.
+            tiles:
+              - surface: ребёнок
+                base: ребёнок
+                reading: ребёнок
+                item: ru:word:ребёнок
+              - surface: засыпает
+                base: засыпать
+                reading: засыпа́ет
+                item: ru:word:засыпать
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: восемь
+                base: восемь
+                reading: во́семь
+                item: ru:word:восемь
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: засыпаю
+              base: засыпать
+              reading: засыпа́ю
+              item: ru:word:засыпать
+            - surface: часа
+              base: час
+              reading: ча́са
+              item: ru:word:час
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Sometimes my brother cooks.
+          answer:
+            text: Иногда мой брат готовит.
+            tiles:
+              - surface: иногда
+                base: иногда
+                reading: иногда́
+                item: ru:word:иногда
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+              - surface: готовит
+                base: готовить
+                reading: гото́вит
+                item: ru:word:готовить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: ru-en:a1:my-day:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:my-day:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I get up, wash and have breakfast.”?
+          options:
+            - text: Я встаёт, умыва́ется и за́втракает.
+            - text: Я встаю́, умыва́юсь и за́втракаю.
+            - text: Я встава́ю, умыва́ю и за́втракаю.
+            - text: Я встаю́, одева́юсь и у́жинаю.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you brush your teeth with?
+          options:
+            - text: зубна́я щётка
+            - text: душ
+            - text: поду́шка
+            - text: ло́жка
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one do you do last in the evening?
+          options:
+            - text: встава́ть
+            - text: за́втракать
+            - text: засыпа́ть
+            - text: одева́ться
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Мы ___ не обе́даем до́ма.” Which word fits?
+          options:
+            - text: никогда́
+            - text: всегда́
+            - text: иногда́
+            - text: ча́сто
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ рабо́тает, а ве́чером у́чится.” mean?
+          options:
+            - text: She studies, and in the evening she works.
+            - text: She works in the evening and doesn't study.
+            - text: She works, and in the evening she studies.
+            - text: She teaches in the evening.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: On Sunday I rest.
+          before: 'В воскресе́нье я '
+          after: .
+          accept:
+            - text: отдыха́ю
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Every morning he shaves.
+          before: 'Ка́ждое у́тро он '
+          after: .
+          accept:
+            - text: бре́ется
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I often have dinner at home.
+          answer:
+            text: Я часто ужинаю дома.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: ужинаю
+                base: ужинать
+                reading: у́жинаю
+                item: ru:word:ужинать
+              - surface: дома
+                base: дома
+                reading: до́ма
+                item: ru:word:дома
+          distractors:
+            - surface: ужинает
+              base: ужинать
+              reading: у́жинает
+              item: ru:word:ужинать
+            - surface: никогда
+              base: никогда
+              reading: никогда́
+              item: ru:word:никогда
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The neighbors always say hello.
+          answer:
+            text: Соседи всегда здороваются.
+            tiles:
+              - surface: соседи
+                base: сосед
+                reading: сосе́ди
+                item: ru:word:сосед
+              - surface: всегда
+                base: всегда
+                reading: всегда́
+                item: ru:word:всегда
+              - surface: здороваются
+                base: здороваться
+                reading: здоро́ваются
+                item: ru:word:здороваться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: понеде́льник
+              match: Monday
+              item: ru:word:понедельник
+            - term: вто́рник
+              match: Tuesday
+              item: ru:word:вторник
+            - term: среда́
+              match: Wednesday
+              item: ru:word:среда
+            - term: четве́рг
+              match: Thursday
+              item: ru:word:четверг
+            - term: пя́тница
+              match: Friday
+              item: ru:word:пятница
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: суббо́та
+              match: Saturday
+              item: ru:word:суббота
+            - term: воскресе́нье
+              match: Sunday
+              item: ru:word:воскресенье
+            - term: неде́ля
+              match: week
+              item: ru:word:неделя
+            - term: день неде́ли
+              match: day of the week
+              item: ru:word:день_недели
+            - term: выходно́й день
+              match: day off
+              item: ru:word:выходной_день
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сего́дня
+              match: today
+              item: ru:word:сегодня
+            - term: за́втра
+              match: tomorrow
+              item: ru:word:завтра
+            - term: вчера́
+              match: yesterday
+              item: ru:word:вчера
+            - term: ка́ждый
+              match: every
+              item: ru:word:каждый
+            - term: раз
+              match: time
+              item: ru:word:раз
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кино́
+              match: movies
+              item: ru:word:кино
+            - term: спорт
+              match: sport
+              item: ru:word:спорт
+            - term: те́ннис
+              match: tennis
+              item: ru:word:теннис
+            - term: хокке́й
+              match: hockey
+              item: ru:word:хоккей
+            - term: баскетбо́л
+              match: basketball
+              item: ru:word:баскетбол
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: волейбо́л
+              match: volleyball
+              item: ru:word:волейбол
+            - term: игра́ть
+              match: to play
+              item: ru:word:играть
+            - term: бассе́йн
+              match: swimming pool
+              item: ru:word:бассейн
+            - term: вре́мя
+              match: time
+              item: ru:word:время
+            - term: час
+              match: hour
+              item: ru:word:час

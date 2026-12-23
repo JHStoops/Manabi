@@ -1,0 +1,1035 @@
+# A1 unit 26. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:shopping
+section: ru-en:a1-2
+title: How much is it?
+status: published
+lessons:
+  - key: ru-en:a1:shopping:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:стоить
+      - ru:word:покупать
+      - ru:word:рубль
+      - ru:word:копейка
+      - ru:word:доллар
+      - ru:word:евро
+      - ru:word:цена
+      - ru:word:касса
+      - ru:word:покупка
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: идти́
+              match: to go
+              item: ru:word:идти
+            - term: куда́
+              match: where to
+              item: ru:word:куда
+            - term: туда́
+              match: there
+              item: ru:word:туда
+            - term: сюда́
+              match: here
+              item: ru:word:сюда
+            - term: рабо́та
+              match: work
+              item: ru:word:работа
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: гора́
+              match: mountain
+              item: ru:word:гора
+            - term: напра́во
+              match: to the right
+              item: ru:word:направо
+            - term: нале́во
+              match: to the left
+              item: ru:word:налево
+            - term: пря́мо
+              match: straight ahead
+              item: ru:word:прямо
+            - term: далеко́
+              match: far
+              item: ru:word:далеко
+  - key: ru-en:a1:shopping:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:сто
+      - ru:word:двести
+      - ru:word:триста
+      - ru:word:четыреста
+      - ru:word:пятьсот
+      - ru:word:шестьсот
+      - ru:word:семьсот
+      - ru:word:восемьсот
+      - ru:word:девятьсот
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: е́хать
+              match: to go
+              item: ru:word:ехать
+            - term: мо́ре
+              match: sea
+              item: ru:word:море
+            - term: вокза́л
+              match: train station
+              item: ru:word:вокзал
+            - term: аэропо́рт
+              match: airport
+              item: ru:word:аэропорт
+            - term: ры́нок
+              match: market
+              item: ru:word:рынок
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: бли́зко
+              match: close
+              item: ru:word:близко
+            - term: ста́нция
+              match: station
+              item: ru:word:станция
+            - term: остано́вка
+              match: stop
+              item: ru:word:остановка
+            - term: идти́
+              match: to go
+              item: ru:word:идти
+            - term: куда́
+              match: where to
+              item: ru:word:куда
+  - key: ru-en:a1:shopping:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:шестьдесят
+      - ru:word:семьдесят
+      - ru:word:восемьдесят
+      - ru:word:девяносто
+      - ru:word:тысяча
+      - ru:word:дорогой
+      - ru:word:дешёвый
+      - ru:word:дорого
+      - ru:word:дёшево
+      - ru:word:сдача
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: музе́й
+              match: museum
+              item: ru:word:музей
+            - term: кафе́
+              match: café
+              item: ru:word:кафе
+            - term: суперма́ркет
+              match: supermarket
+              item: ru:word:супермаркет
+            - term: кинотеа́тр
+              match: movie theater
+              item: ru:word:кинотеатр
+            - term: лес
+              match: forest
+              item: ru:word:лес
+  - key: ru-en:a1:shopping:after-numbers
+    type: grammar
+    title: Two rubles, five rubles
+    status: published
+    items:
+      - ru:grammar:after-numbers
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “two rubles”?
+          options:
+            - text: два рубле́й
+            - text: два рубль
+            - text: две рубля́
+            - text: два рубля́
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “one hundred rubles”?
+          options:
+            - text: сто рубля́
+            - text: сто рубль
+            - text: сто рубле́й
+            - text: сто рубли́
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “How much does this bag cost?”?
+          options:
+            - text: Ско́лько сто́ят э́та су́мка?
+            - text: Как сто́ит э́та су́мка?
+            - text: Ско́лько сто́ит э́ту су́мку?
+            - text: Ско́лько сто́ит э́та су́мка?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “How much do these shoes cost?”?
+          options:
+            - text: Ско́лько сто́ит э́ти ту́фли?
+            - text: Ско́лько сто́ят э́ти ту́фли?
+            - text: Ско́лько сто́ят э́та ту́фли?
+            - text: Како́й сто́ят э́ти ту́фли?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Э́то о́чень до́рого.” mean?
+          options:
+            - text: That is very cheap.
+            - text: That is very expensive.
+            - text: It is very far.
+            - text: He is very dear to me.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Биле́т сто́ит пятьдеся́т три рубля́.” mean?
+          options:
+            - text: The ticket costs thirty-five rubles.
+            - text: The ticket costs fifteen rubles.
+            - text: The tickets cost fifty rubles.
+            - text: The ticket costs fifty-three rubles.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“два́дцать оди́н ___”: which form fits?'
+          options:
+            - text: рубль
+            - text: рубля́
+            - text: рубле́й
+            - text: рубли́
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“двена́дцать ___”: which form fits?'
+          options:
+            - text: рубля́
+            - text: рубль
+            - text: рубле́й
+            - text: рубли́
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“два́дцать четы́ре ___”: which form fits?'
+          options:
+            - text: до́лларов
+            - text: до́ллар
+            - text: до́ллара
+            - text: до́ллары
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which number is 700?
+          options:
+            - text: семна́дцать
+            - text: се́мьдесят
+            - text: семьсо́т
+            - text: шестьсо́т
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It costs three rubles.
+          before: 'Э́то сто́ит три '
+          after: .
+          accept:
+            - text: рубля́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This hat costs six hundred rubles.
+          before: 'Э́та ша́пка сто́ит шестьсо́т '
+          after: .
+          accept:
+            - text: рубле́й
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How much does the coat cost?
+          before: 'Ско́лько '
+          after: ' пальто́?'
+          accept:
+            - text: сто́ит
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The jeans cost ninety dollars.
+          before: 'Джи́нсы '
+          after: ' девяно́сто до́лларов.'
+          accept:
+            - text: сто́ят
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Bread costs eighty rubles.
+          before: 'Хлеб сто́ит '
+          after: ' рубле́й.'
+          accept:
+            - text: во́семьдесят
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This car is very expensive.
+          before: 'Э́то о́чень '
+          after: ' маши́на.'
+          accept:
+            - text: дорога́я
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 2 …
+          word: до́ллар
+          accept:
+            - text: до́ллара
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 5 …
+          word: рубль
+          accept:
+            - text: рубле́й
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: 4 …
+          word: копе́йка
+          accept:
+            - text: копе́йки
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The book costs four hundred rubles.
+          answer:
+            text: Книга стоит четыреста рублей.
+            tiles:
+              - surface: книга
+                base: книга
+                reading: кни́га
+                item: ru:word:книга
+              - surface: стоит
+                base: стоить
+                reading: сто́ит
+                item: ru:word:стоить
+              - surface: четыреста
+                base: четыреста
+                reading: четы́реста
+                item: ru:word:четыреста
+              - surface: рублей
+                base: рубль
+                reading: рубле́й
+                item: ru:word:рубль
+          distractors:
+            - surface: рубля
+              base: рубль
+              reading: рубля́
+              item: ru:word:рубль
+            - surface: стоят
+              base: стоить
+              reading: сто́ят
+              item: ru:word:стоить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I buy cheap clothes.
+          answer:
+            text: Я покупаю дешёвую одежду.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: покупаю
+                base: покупать
+                reading: покупа́ю
+                item: ru:word:покупать
+              - surface: дешёвую
+                base: дешёвый
+                reading: дешёвую
+                item: ru:word:дешёвый
+              - surface: одежду
+                base: одежда
+                reading: оде́жду
+                item: ru:word:одежда
+          distractors:
+            - surface: дешёвая
+              base: дешёвый
+              reading: дешёвая
+              item: ru:word:дешёвый
+            - surface: дорого
+              base: дорого
+              reading: до́рого
+              item: ru:word:дорого
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: How much does the fish cost?
+          answer:
+            text: Сколько стоит рыба?
+            tiles:
+              - surface: сколько
+                base: сколько
+                reading: ско́лько
+                item: ru:word:сколько
+              - surface: стоит
+                base: стоить
+                reading: сто́ит
+                item: ru:word:стоить
+              - surface: рыба
+                base: рыба
+                reading: ры́ба
+                item: ru:word:рыба
+          distractors:
+            - surface: стоят
+              base: стоить
+              reading: сто́ят
+              item: ru:word:стоить
+            - surface: рыбу
+              base: рыба
+              reading: ры́бу
+              item: ru:word:рыба
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This phone costs two hundred euros.
+          answer:
+            text: Этот телефон стоит двести евро.
+            tiles:
+              - surface: этот
+                base: этот
+                reading: э́тот
+                item: ru:word:этот
+              - surface: телефон
+                base: телефон
+                reading: телефо́н
+                item: ru:word:телефон
+              - surface: стоит
+                base: стоить
+                reading: сто́ит
+                item: ru:word:стоить
+              - surface: двести
+                base: двести
+                reading: две́сти
+                item: ru:word:двести
+              - surface: евро
+                base: евро
+                reading: е́вро
+                item: ru:word:евро
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a1:shopping:genitive-plural
+    type: grammar
+    title: Many books, five houses
+    status: published
+    items:
+      - ru:grammar:genitive-plural
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “five books”?
+          options:
+            - text: пять книг
+            - text: пять кни́ги
+            - text: пять кни́гов
+            - text: пять кни́га
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There are many houses here.”?
+          options:
+            - text: Здесь мно́го до́ма.
+            - text: Здесь мно́го дом.
+            - text: Здесь мно́го домо́в.
+            - text: Здесь мно́го до́мы.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “How many children do you have? (polite)”?
+          options:
+            - text: Ско́лько у вас де́ти?
+            - text: Ско́лько у вас ребёнок?
+            - text: Ско́лько вы дете́й?
+            - text: Ско́лько у вас дете́й?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “ten doctors”?
+          options:
+            - text: де́сять враче́й
+            - text: де́сять врачо́в
+            - text: де́сять врача́
+            - text: де́сять врачи́
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “В го́роде мно́го маши́н.” mean?
+          options:
+            - text: There is one car in the city.
+            - text: There are many cars in the city.
+            - text: There are no cars in the city.
+            - text: The cars go to the city.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “У неё нет бра́тьев.” mean?
+          options:
+            - text: She has no brothers.
+            - text: She has five brothers.
+            - text: Her brothers are not here.
+            - text: Her brother isn't here.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“мно́го ___”: which form fits?'
+          options:
+            - text: слов
+            - text: сло́во
+            - text: слова́
+            - text: сло́вов
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“семь ___”: which form fits?'
+          options:
+            - text: столы́
+            - text: стола́
+            - text: стол
+            - text: столо́в
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “У меня́ мно́го ___.” Which form fits?
+          options:
+            - text: друзе́й
+            - text: друзья́
+            - text: дру́гов
+            - text: дру́га
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“пять ___”: which form fits?'
+          options:
+            - text: су́мка
+            - text: су́мки
+            - text: су́мков
+            - text: су́мок
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There are many tourists here.
+          before: 'Здесь мно́го '
+          after: .
+          accept:
+            - text: тури́стов
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We have six chairs. (сту́лья)
+          before: 'У нас шесть '
+          after: .
+          accept:
+            - text: сту́льев
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I know a thousand words.
+          before: 'Я зна́ю ты́сячу '
+          after: .
+          accept:
+            - text: слов
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There are many people on the street.
+          before: 'На у́лице мно́го '
+          after: .
+          accept:
+            - text: люде́й
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How many students are there at the institute?
+          before: 'Ско́лько '
+          after: ' в институ́те?'
+          accept:
+            - text: студе́нтов
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Five girls are playing. (де́вушка)
+          before: 'Пять '
+          after: ' игра́ют.'
+          accept:
+            - text: де́вушек
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (мно́го …)
+          word: го́род
+          accept:
+            - text: городо́в
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (мно́го …)
+          word: шко́ла
+          accept:
+            - text: школ
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (мно́го …)
+          word: учи́тель
+          accept:
+            - text: учителе́й
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have five hundred rubles.
+          answer:
+            text: У меня пятьсот рублей.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: пятьсот
+                base: пятьсот
+                reading: пятьсо́т
+                item: ru:word:пятьсот
+              - surface: рублей
+                base: рубль
+                reading: рубле́й
+                item: ru:word:рубль
+          distractors:
+            - surface: рубля
+              base: рубль
+              reading: рубля́
+              item: ru:word:рубль
+            - surface: я
+              base: я
+              reading: я
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There are few stores here.
+          answer:
+            text: Здесь мало магазинов.
+            tiles:
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: мало
+                base: мало
+                reading: ма́ло
+                item: ru:word:мало
+              - surface: магазинов
+                base: магазин
+                reading: магази́нов
+                item: ru:word:магазин
+          distractors:
+            - surface: магазины
+              base: магазин
+              reading: магази́ны
+              item: ru:word:магазин
+            - surface: много
+              base: много
+              reading: мно́го
+              item: ru:word:много
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They have many friends.
+          answer:
+            text: У них много друзей.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: них
+                base: они
+                reading: них
+                item: ru:word:они
+              - surface: много
+                base: много
+                reading: мно́го
+                item: ru:word:много
+              - surface: друзей
+                base: друг
+                reading: друзе́й
+                item: ru:word:друг
+          distractors:
+            - surface: друзья
+              base: друг
+              reading: друзья́
+              item: ru:word:друг
+            - surface: их
+              base: они
+              reading: их
+              item: ru:word:они
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There are twenty tables in the room.
+          answer:
+            text: В комнате двадцать столов.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: комнате
+                base: комната
+                reading: ко́мнате
+                item: ru:word:комната
+              - surface: двадцать
+                base: двадцать
+                reading: два́дцать
+                item: ru:word:двадцать
+              - surface: столов
+                base: стол
+                reading: столо́в
+                item: ru:word:стол
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: ru-en:a1:shopping:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:shopping:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How much does this shirt cost?”?
+          options:
+            - text: Ско́лько сто́ят э́та руба́шка?
+            - text: Ско́лько сто́ит э́та руба́шка?
+            - text: Кака́я сто́ит э́та руба́шка?
+            - text: Ско́лько э́ту руба́шку?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do you pay in a store?
+          options:
+            - text: сда́ча
+            - text: поку́пка
+            - text: цена́
+            - text: ка́сса
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which number is 90?
+          options:
+            - text: девятьсо́т
+            - text: девятна́дцать
+            - text: девяно́сто
+            - text: де́вять
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which number is 300?
+          options:
+            - text: три́дцать
+            - text: три́ста
+            - text: трина́дцать
+            - text: три
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Здесь дешёвые о́вощи.” mean?
+          options:
+            - text: The vegetables here are expensive.
+            - text: There are no vegetables here.
+            - text: The vegetables here are cheap.
+            - text: The vegetables here are fresh.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It costs five euros.
+          before: 'Э́то сто́ит пять '
+          after: .
+          accept:
+            - text: е́вро
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In the store there are many people.
+          before: 'В магази́не мно́го '
+          after: .
+          accept:
+            - text: люде́й
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Here is your change. (polite)
+          before: 'Вот ва́ша '
+          after: .
+          accept:
+            - text: сда́ча
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am buying two shirts.
+          answer:
+            text: Я покупаю две рубашки.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: покупаю
+                base: покупать
+                reading: покупа́ю
+                item: ru:word:покупать
+              - surface: две
+                base: два
+                reading: две
+                item: ru:word:два
+              - surface: рубашки
+                base: рубашка
+                reading: руба́шки
+                item: ru:word:рубашка
+          distractors:
+            - surface: два
+              base: два
+              reading: два
+              item: ru:word:два
+            - surface: рубашек
+              base: рубашка
+              reading: руба́шек
+              item: ru:word:рубашка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a lot of work in the store.
+          answer:
+            text: В магазине много работы.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: магазине
+                base: магазин
+                reading: магази́не
+                item: ru:word:магазин
+              - surface: много
+                base: много
+                reading: мно́го
+                item: ru:word:много
+              - surface: работы
+                base: работа
+                reading: рабо́ты
+                item: ru:word:работа
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: без
+              match: without
+              item: ru:word:без
+            - term: мно́го
+              match: a lot
+              item: ru:word:много
+            - term: ма́ло
+              match: little
+              item: ru:word:мало
+            - term: бо́льше
+              match: more
+              item: ru:word:больше
+            - term: оши́бка
+              match: mistake
+              item: ru:word:ошибка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: свет
+              match: light
+              item: ru:word:свет
+            - term: электри́чество
+              match: electricity
+              item: ru:word:электричество
+            - term: мы́ло
+              match: soap
+              item: ru:word:мыло
+            - term: шампу́нь
+              match: shampoo
+              item: ru:word:шампунь
+            - term: полоте́нце
+              match: towel
+              item: ru:word:полотенце
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: гель
+              match: gel
+              item: ru:word:гель
+            - term: бума́га
+              match: paper
+              item: ru:word:бумага
+            - term: мука́
+              match: flour
+              item: ru:word:мука
+            - term: расти́тельный
+              match: vegetable
+              item: ru:word:растительный
+            - term: кило́
+              match: kilogram
+              item: ru:word:кило
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: полкило́
+              match: half a kilo
+              item: ru:word:полкило
+            - term: килогра́мм
+              match: kilogram
+              item: ru:word:килограмм
+            - term: грамм
+              match: gram
+              item: ru:word:грамм
+            - term: литр
+              match: liter
+              item: ru:word:литр
+            - term: буты́лка
+              match: bottle
+              item: ru:word:бутылка
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: смета́на
+              match: sour cream
+              item: ru:word:сметана
+            - term: сли́вки
+              match: cream
+              item: ru:word:сливки
+            - term: оре́х
+              match: nut
+              item: ru:word:орех
+            - term: пиро́г
+              match: pie
+              item: ru:word:пирог
+            - term: пирожо́к
+              match: small filled pie
+              item: ru:word:пирожок

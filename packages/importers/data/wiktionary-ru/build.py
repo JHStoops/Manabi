@@ -278,10 +278,25 @@ def participle(entry):
     return None
 
 
+# Two words written the same, where Wiktionary puts the less common one first.
+FIRST = {('засыпать', 'verb'): 'засыпа́ть'}  # to fall asleep; засы́пать is to cover
+
+
+def common_first(entries):
+    later = []
+    for entry in entries:
+        want = FIRST.get((entry['w'], entry['p']))
+        if want and not any(h.startswith(want) for h in entry['h']):
+            later.append(entry)
+        else:
+            yield entry
+    yield from later
+
+
 def build_lemmas(entries):
     """Lemmas by (word, part of speech, name or not), participles, and spellings of other words."""
     lemmas, participles = {}, []
-    for entry in entries:
+    for entry in common_first(entries):
         w, pos = entry['w'], POS[entry['p']]
         if not RUSSIAN.fullmatch(w) or not entry['h'] and not entry['f']:
             continue
