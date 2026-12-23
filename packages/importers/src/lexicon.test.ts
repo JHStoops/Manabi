@@ -147,3 +147,32 @@ describe('the committed Spanish lexicon', () => {
 it('refuses a language code that is not one', () => {
   expect(() => wiktionaryDir('../es')).toThrow('Not a language code');
 });
+
+describe('the committed Russian lexicon (#565)', () => {
+  let analyze: (text: string) => AnalyzerToken[];
+  beforeAll(async () => {
+    analyze = await loadLexicon(wiktionaryDir('ru'));
+  }, 60_000);
+
+  it('gives each form with its stress, and ё where a text writes е', () => {
+    const tokens = analyze('Она ещё читает новую книгу. Все идет хорошо.');
+    expect(tokens.map((t) => t.reading ?? t.surface).join(' ')).toMatch(
+      /^она́ ещё чита́ет но́вую кни́гу \. .* идёт хорошо́ \.$/i,
+    );
+    expect(tokens[2]).toMatchObject({
+      baseForm: 'читать',
+      pos: ['verb', 'present', '3s', 'imperfective'],
+    });
+  });
+
+  it('gives the stress of every other reading too: за́мок, a castle, and замо́к, a lock', () => {
+    const [token] = analyze('замок');
+    const readings = [token!, ...token!.others!].map((r) => r.reading);
+    expect(readings).toEqual(expect.arrayContaining(['за́мок', 'замо́к']));
+  });
+
+  it('takes a phrase in any of its forms as one token', () => {
+    const [, phrase] = analyze('поздравляю днём рождения');
+    expect(phrase).toMatchObject({ surface: 'днём рождения', baseForm: 'день рождения' });
+  });
+});

@@ -178,3 +178,75 @@ describe('the committed Spanish dictionary (#525)', () => {
     ]);
   });
 });
+
+describe('the committed Russian dictionary (#565)', () => {
+  type Word = {
+    written: string;
+    stressed?: string;
+    gender?: string;
+    aspect?: string;
+    partners?: string[];
+    forms?: string[];
+    senses: { partsOfSpeech: string[]; meanings: string[] }[];
+  };
+  let data: WiktionaryData;
+  let items: Map<string, Word>;
+  let unmatched: unknown[];
+
+  beforeAll(async () => {
+    data = await readWiktionary(wiktionaryDir('ru'));
+    const { words } = await readLevelLists(levelListsDir('ru'));
+    const parsed = wiktionaryWords(data, words, key);
+    items = new Map(parsed.items.map((i) => [(i.data as Word).written, i.data as Word]));
+    unmatched = parsed.unmatched;
+  }, 60_000);
+
+  it('has its licence, and an entry and forms for every listed word', () => {
+    expect(data.licence).toBe('CC BY-SA 4.0');
+    expect(unmatched).toEqual([]);
+    expect(items.size).toBe(9636);
+    expect([...items.keys()].filter((w) => !data.forms.get(w)?.includes(w))).toEqual([]);
+  });
+
+  it('marks the stress of every word of two syllables or more, except where ё shows it', () => {
+    const syllables = (w: string) => w.match(/[аеёиоуыэюя]/gi)?.length ?? 0;
+    const bare = [...items.values()].filter(
+      ({ written, stressed }) =>
+        !stressed && written.split(' ').some((w) => syllables(w) > 1 && !w.includes('ё')),
+    );
+    expect(bare.map((i) => i.written)).toEqual([]);
+    const wrong = [...items.values()].filter(
+      ({ written, stressed }) => stressed && stressed.replace(/\u0301/g, '') !== written,
+    );
+    expect(wrong.map((i) => i.written)).toEqual([]);
+  });
+
+  it('gives verbs their aspect and partner, and words their forms with stress', () => {
+    expect(items.get('получить')).toMatchObject({
+      stressed: 'получи́ть',
+      aspect: 'perfective',
+      partners: ['получа́ть'],
+    });
+    expect(items.get('говорить')!.forms!.slice(0, 3)).toEqual(['говорю́', 'говори́шь', 'говори́т']);
+    expect(items.get('город')).toMatchObject({ gender: 'm', stressed: 'го́род' });
+    expect(items.get('город')!.forms![6]).toBe('города́');
+    const verbs = [...items.values()].filter((i) => i.senses[0]!.partsOfSpeech[0] === 'verb');
+    expect(verbs.filter((v) => !v.aspect || !v.forms).map((v) => v.written)).toEqual([]);
+  });
+
+  it('gives each listed word a first meaning short enough for an option', () => {
+    const first = [...items.values()].map((i) => i.senses[0]!.meanings[0]!);
+    expect(first.filter((m) => m.length > 35)).toEqual([]);
+    expect(
+      first.filter((m) => /(alternative|synonym|form|spelling|passive) of|[:;]|^-$/.test(m)),
+    ).toEqual([]);
+  });
+
+  it('puts the everyday meaning first', () => {
+    expect(
+      ['мир', 'мочь', 'дорогой', 'есть', 'красный', 'замок', 'родители', 'день рождения'].map(
+        (w) => items.get(w)?.senses[0]!.meanings[0],
+      ),
+    ).toEqual(['world', 'can', 'expensive', 'to eat', 'red', 'castle', 'parents', 'birthday']);
+  });
+});

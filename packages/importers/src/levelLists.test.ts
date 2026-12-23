@@ -54,7 +54,7 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
     expect(await readLevelOrder('ru')).toEqual(lists.levels);
     expect(lists.licence).toBe('CC BY-NC-SA 4.0');
     const count = (level: string) => lists.words.filter((w) => w.level === level).length;
-    expect(lists.levels.map(count)).toEqual([1064, 1129, 1729, 3672, 1470, 589]);
+    expect(lists.levels.map(count)).toEqual([1064, 1128, 1728, 3664, 1468, 584]);
     const levels = new Map(lists.words.map((w) => [w.written, w.level]));
     // No word twice, also not at two levels.
     expect(levels.size).toBe(lists.words.length);

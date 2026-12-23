@@ -78,7 +78,9 @@ again if its lessons link the new words.
   gets the senses of all its parts of speech, the main one first, but only one gender of a noun
   (la capital, not el capital). Crude senses are left out of items, and so are regional and slang
   ones when the word has a general sense; the dictionary has them all, with their labels. Run it
-  after the level lists; the summary is like JMdict's.
+  after the level lists; the summary is like JMdict's. The Russian dictionary (`data/wiktionary-ru/`,
+  56,850 words) is made and read in the same way; its items also have the stress, aspect and
+  inflected forms. It gets its course with the Russian plugin (#564).
 - KanjiVG (CC BY-SA 3.0, Ulrich Apel and contributors): `npm run manabi -- import kanjivg ja-en packages/importers/datasets/kanjivg/kanjivg-20260714.xml`,
   or the `import-kanjivg` worker job with `{ courseKey, file }`. Creates the course's kana items
   (`ja:kana:<char>`, the 71 hiragana and 71 katakana in `@manabi/lang-ja`) if missing, then stores
@@ -103,7 +105,7 @@ plugin's `segment`. There are two adapters:
   bundle keeps kuromoji external.
 - `lexicon-<language>`: splits text into words and punctuation and looks each word up in
   `data/wiktionary-<language>/forms.tsv.gz`. A form that can be several words gets the likeliest
-  reading, with the rest in `others`.
+  reading, with the rest in `others`, each with its stress mark where the file has one.
 
 Adapters hold no language
 rules: lint rejects Japanese text in this package's source and kuromoji imports anywhere else.

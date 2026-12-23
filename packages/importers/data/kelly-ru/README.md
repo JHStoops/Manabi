@@ -19,7 +19,7 @@ One word or phrase per line, most used first. Words are spelled with ё.
 
 | A1    | A2    | B1    | B2    | C1    | C2  |
 | ----- | ----- | ----- | ----- | ----- | --- |
-| 1,064 | 1,129 | 1,729 | 3,672 | 1,470 | 589 |
+| 1,064 | 1,128 | 1,728 | 3,664 | 1,468 | 584 |
 
 ## How the lists were made
 
@@ -33,7 +33,7 @@ with a level from A1 to C2.
    for Japanese and Spanish. `build.py` prints them by reason.
 3. **The other verb of each pair.** The source nearly always has only the imperfective verb
    (_получать_), and a learner needs both. The partner that Wiktionary names joins at the level of the
-   listed verb when it is used at least 8 times in a million words (_получить_): 728 verbs. The partners
+   listed verb when it is used at least 8 times in a million words (_получить_): 727 verbs. The partners
    of rarer verbs are shown on the word's card but are not taught as words of their own.
 4. **Added by hand:** about 190 common words the source lacks, mostly the second word of a family:
    _днём_, _интересно_, _немецкий_, _рад_.
