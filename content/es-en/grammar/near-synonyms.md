@@ -29,11 +29,6 @@ formation:
   - wordType: 'leave: place; thing; stop'
     form: salir, irse; dejar; dejar de
     example: dejé las llaves
-detection:
-  - - surface: oír
-  - - surface: escuchar
-  - - base: oír
-  - - base: escuchar
 related:
   - es:grammar:false-friends-c1
   - es:grammar:saber-infinitive

@@ -32,9 +32,6 @@ formation:
 detection:
   - - surface: un
     - surface: tal
-  - - surface: los
-    - pos:
-        - noun
 related:
   - es:grammar:article-c1
   - es:grammar:articles-geography

@@ -36,8 +36,6 @@ detection:
     - surface: poco
   - - surface: por
     - surface: mí
-  - - surface: para
-    - surface: mí
 related:
   - es:grammar:por-uses
   - es:grammar:para-uses

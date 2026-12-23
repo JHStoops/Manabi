@@ -26,10 +26,6 @@ formation:
     form: ándale, córrele, pásale
     example: ¡Pásale!
 detection:
-  - - surface: se
-    - surface: le
-    - pos:
-        - verb
   - - surface: échale
   - - surface: le
     - base: echar

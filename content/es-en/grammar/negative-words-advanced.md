@@ -35,7 +35,6 @@ detection:
     - pos:
         - verb
   - - surface: jamás
-  - - surface: alguna
 related:
   - es:grammar:indefinite-algo-nada
   - es:grammar:ni-ni

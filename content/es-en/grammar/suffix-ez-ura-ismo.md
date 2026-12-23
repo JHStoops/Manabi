@@ -28,7 +28,6 @@ formation:
     example: lo bello
 detection:
   - - surface: sencillez
-  - - surface: belleza
   - - surface: altura
   - - surface: locura
   - - surface: modernismo

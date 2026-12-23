@@ -35,12 +35,6 @@ detection:
         - verb
     - pos:
         - adjective
-  - - base: quedar
-      pos:
-        - verb
-    - pos:
-        - verb
-        - participle
   - - base: resultar
       pos:
         - verb

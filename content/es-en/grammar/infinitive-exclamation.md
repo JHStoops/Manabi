@@ -33,14 +33,6 @@ formation:
 detection:
   - - surface: pensar
     - surface: que
-  - - surface: a
-    - pos:
-        - verb
-        - infinitive
-  - - surface: haber
-    - pos:
-        - verb
-        - participle
   - - surface: haberlo
     - pos:
         - verb

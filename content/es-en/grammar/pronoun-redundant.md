@@ -29,16 +29,10 @@ formation:
     form: any thing + verb
     example: Dinero no tengo.
 detection:
-  - - surface: le
-    - pos:
-        - verb
-    - surface: a
   - - surface: lo
     - pos:
         - verb
     - surface: todo
-  - - surface: a
-    - surface: mí
 related:
   - es:grammar:double-object-se
   - es:grammar:cleft-ser

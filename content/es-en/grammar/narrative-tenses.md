@@ -27,16 +27,6 @@ formation:
     form: en cuanto, apenas + preterite
     example: apenas salió
 detection:
-  - - pos:
-        - verb
-        - imperfect
-  - - pos:
-        - verb
-        - preterite
-  - - surface: había
-    - pos:
-        - verb
-        - participle
   - - surface: apenas
     - pos:
         - verb

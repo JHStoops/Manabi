@@ -33,9 +33,6 @@ detection:
         - verb
         - subjunctive
   - - surface: mientras
-    - pos:
-        - verb
-  - - surface: mientras
     - surface: tanto
   - - surface: mientras
     - surface: más

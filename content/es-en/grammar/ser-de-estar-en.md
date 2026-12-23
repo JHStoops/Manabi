@@ -26,22 +26,6 @@ formation:
     form: ser de
     example: Es de lana.
 detection:
-  - - base: ser
-      pos:
-        - verb
-    - surface: de
-  - - base: estar
-      pos:
-        - verb
-    - surface: en
-  - - base: ser
-      pos:
-        - verb
-    - surface: en
-  - - base: quedar
-      pos:
-        - verb
-    - surface: en
   - - base: proceder
       pos:
         - verb

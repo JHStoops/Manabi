@@ -24,10 +24,6 @@ formation:
     form: same meaning, less feeling
     example: El niño no come.
 detection:
-  - - surface: se
-    - surface: me
-    - pos:
-        - verb
   - - surface: no
     - surface: me
     - pos:

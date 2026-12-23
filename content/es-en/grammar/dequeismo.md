@@ -30,8 +30,6 @@ formation:
     form: ¿qué…? or ¿de qué…?
     example: ¿De qué me alegro?
 detection:
-  - - surface: de
-    - surface: que
   - - surface: en
     - surface: que
 related:

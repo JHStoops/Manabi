@@ -24,10 +24,6 @@ formation:
     form: creía que era / no creía que fuera
     example: No creía que fuera él.
 detection:
-  - - surface: creo
-    - surface: que
-    - pos:
-        - verb
   - - base: dudar
       pos:
         - verb

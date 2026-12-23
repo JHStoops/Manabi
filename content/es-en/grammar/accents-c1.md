@@ -30,7 +30,6 @@ formation:
     form: con que, con qué, conque
     example: Conque aquí estás.
 detection:
-  - - surface: aún
   - - surface: aun
   - - surface: porqué
   - - surface: conque

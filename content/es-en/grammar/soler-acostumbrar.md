@@ -31,9 +31,6 @@ formation:
     form: quitarse de, perder la costumbre de, desacostumbrarse
     example: Se quitó del tabaco.
 detection:
-  - - base: soler
-      pos:
-        - verb
   - - base: acostumbrar
       pos:
         - verb

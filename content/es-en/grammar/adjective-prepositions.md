@@ -27,12 +27,6 @@ formation:
     form: de, a, en + que
     example: consciente de que
 detection:
-  - - pos:
-        - adjective
-    - surface: de
-  - - pos:
-        - adjective
-    - surface: a
   - - surface: dispuesto
     - surface: a
   - - surface: culpable

@@ -33,11 +33,6 @@ detection:
   - - base: estar
       pos:
         - verb
-    - pos:
-        - adjective
-  - - base: estar
-      pos:
-        - verb
     - surface: de
     - pos:
         - noun

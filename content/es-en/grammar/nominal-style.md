@@ -27,10 +27,6 @@ formation:
     form: go back to the verb
     example: Detuvieron al ladrón.
 detection:
-  - - surface: la
-    - pos:
-        - noun
-    - surface: de
   - - surface: por
     - surface: parte
     - surface: de
