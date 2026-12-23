@@ -1,0 +1,1209 @@
+# A1 unit 28. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:yo-go
+section: es-en:a1-2
+title: I do, I make, I say
+status: published
+lessons:
+  - key: es-en:a1:yo-go:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:poner
+      - es:word:traer
+      - es:word:venir
+      - es:word:oír
+      - es:word:decir
+      - es:word:dar
+      - es:word:ver
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ir
+              match: to go
+              item: es:word:ir
+            - term: adónde
+              match: where
+              item: es:word:adónde
+            - term: playa
+              match: beach
+              item: es:word:playa
+            - term: montaña
+              match: mountain
+              item: es:word:montaña
+            - term: supermercado
+              match: supermarket
+              item: es:word:supermercado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: visitar
+              match: to visit
+              item: es:word:visitar
+            - term: visita
+              match: visit
+              item: es:word:visita
+            - term: turista
+              match: tourist
+              item: es:word:turista
+            - term: vamos
+              match: let's go!
+              item: es:word:vamos
+            - term: ir
+              match: to go
+              item: es:word:ir
+  - key: es-en:a1:yo-go:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:saber
+      - es:word:conocer
+      - es:word:verdad
+      - es:word:mentira
+      - es:word:secreto
+      - es:word:mensaje
+      - es:word:noticia
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mercado
+              match: market
+              item: es:word:mercado
+            - term: autobús
+              match: bus
+              item: es:word:autobús
+            - term: metro
+              match: subway
+              item: es:word:metro
+            - term: taxi
+              match: taxi
+              item: es:word:taxi
+            - term: tren
+              match: train
+              item: es:word:tren
+  - key: es-en:a1:yo-go:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:algo
+      - es:word:alguien
+      - es:word:nadie
+      - es:word:ninguno
+      - es:word:alguno
+      - es:word:tal
+      - es:word:mismo
+      - es:word:otro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bicicleta
+              match: bicycle
+              item: es:word:bicicleta
+            - term: carro
+              match: car
+              item: es:word:carro
+            - term: avión
+              match: plane
+              item: es:word:avión
+            - term: viaje
+              match: trip
+              item: es:word:viaje
+            - term: viajar
+              match: to travel
+              item: es:word:viajar
+  - key: es-en:a1:yo-go:yo-irregular
+    type: grammar
+    title: 'Hago, pongo, digo: unusual “I” forms'
+    status: published
+    items:
+      - es:grammar:yo-irregular
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do my homework at night.”?
+          options:
+            - text: Haco la tarea en la noche.
+            - text: Hace la tarea en la noche.
+            - text: Hazo la tarea en la noche.
+            - text: Hago la tarea en la noche.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I go out at eight.”?
+          options:
+            - text: Salo a las ocho.
+            - text: Sale a las ocho.
+            - text: Salgo son las ocho.
+            - text: Salgo a las ocho.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I always tell the truth.”?
+          options:
+            - text: Siempre dico la verdad.
+            - text: Siempre dice la verdad.
+            - text: Siempre dijo la verdad.
+            - text: Siempre digo la verdad.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Are you coming to the party? (to a friend)”?
+          options:
+            - text: ¿Venes a la fiesta?
+            - text: ¿Vengo a la fiesta?
+            - text: ¿Vienes a la fiesta?
+            - text: ¿Viene a la fiesta?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Traigo algo de comer.” mean?
+          options:
+            - text: I am buying something to eat.
+            - text: I am bringing something to eat.
+            - text: I want something to eat.
+            - text: She is bringing something to eat.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “No veo la mesa.” mean?
+          options:
+            - text: I do not see the table.
+            - text: He does not see the table.
+            - text: I do not have a table.
+            - text: I am not going to the table.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Oyes la música?” mean?
+          options:
+            - text: Do you like the music?
+            - text: Do I hear the music?
+            - text: Is there any music?
+            - text: Do you hear the music?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is right for “poner”, yo?
+          options:
+            - text: pono
+            - text: poneo
+            - text: pongo
+            - text: puego
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is right for “dar”, yo?
+          options:
+            - text: do
+            - text: dago
+            - text: da
+            - text: doy
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mis amigos ___ mañana.” (venir) Which form is right?
+          options:
+            - text: venen
+            - text: vienen
+            - text: vengan
+            - text: venimos
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I put the keys on the table.
+          before: ''
+          after: ' las llaves en la mesa.'
+          accept:
+            - text: Pongo
+            - text: Yo pongo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I see the mountains when I open the window.
+          before: ''
+          after: ' las montañas cuando abro la ventana.'
+          accept:
+            - text: Veo
+            - text: Yo veo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I give English classes.
+          before: ''
+          after: ' clases de inglés.'
+          accept:
+            - text: Doy
+            - text: Yo doy
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I come here every Sunday.
+          before: ''
+          after: ' aquí cada domingo.'
+          accept:
+            - text: Vengo
+            - text: Yo vengo
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Ana never tells lies.
+          before: 'Ana nunca '
+          after: ' mentiras.'
+          accept:
+            - text: dice
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I hear music in the street.
+          before: ''
+          after: ' música en la calle.'
+          accept:
+            - text: Oigo
+            - text: Escucho
+            - text: Yo oigo
+            - text: Yo escucho
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: hacer
+          accept:
+            - text: hago
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: yo
+          word: traer
+          accept:
+            - text: traigo
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: yo
+          word: salir
+          accept:
+            - text: salgo
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ella
+          word: venir
+          accept:
+            - text: viene
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I make breakfast on Saturdays.
+          answer:
+            text: Hago el desayuno los sábados.
+            tiles:
+              - surface: hago
+                base: hacer
+                reading: hago
+                item: es:word:hacer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: desayuno
+                base: desayuno
+                reading: desayuno
+                item: es:word:desayuno
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: sábados
+                base: sábado
+                reading: sábados
+                item: es:word:sábado
+          distractors:
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I watch the news at night.
+          answer:
+            text: Veo las noticias en la noche.
+            tiles:
+              - surface: veo
+                base: ver
+                reading: veo
+                item: es:word:ver
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: noticias
+                base: noticia
+                reading: noticias
+                item: es:word:noticia
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: ve
+              base: ver
+              reading: ve
+              item: es:word:ver
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I go out with my friends on Fridays.
+          answer:
+            text: Salgo con mis amigos los viernes.
+            tiles:
+              - surface: salgo
+                base: salir
+                reading: salgo
+                item: es:word:salir
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: viernes
+                base: viernes
+                reading: viernes
+                item: es:word:viernes
+          distractors:
+            - surface: sale
+              base: salir
+              reading: sale
+              item: es:word:salir
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 4
+              - 5
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I bring the drinks and you bring the bread. (to a friend)
+          answer:
+            text: Yo traigo las bebidas y tú traes el pan.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: traigo
+                base: traer
+                reading: traigo
+                item: es:word:traer
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: bebidas
+                base: bebida
+                reading: bebidas
+                item: es:word:bebida
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tú
+                base: tú
+                reading: tú
+                item: es:word:tú
+              - surface: traes
+                base: traer
+                reading: traes
+                item: es:word:traer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:yo-go:saber-conocer
+    type: grammar
+    title: 'Saber or conocer: two ways to know'
+    status: published
+    items:
+      - es:grammar:saber-conocer
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I know the answer.”?
+          options:
+            - text: Conozco a la respuesta.
+            - text: Sabo la respuesta.
+            - text: Sabe la respuesta.
+            - text: Sé la respuesta.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I know this city well.”?
+          options:
+            - text: Conozco bien esta ciudad.
+            - text: Sé bien esta ciudad.
+            - text: Conoco bien esta ciudad.
+            - text: Conoce bien esta ciudad.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know my sister? (to a friend)”?
+          options:
+            - text: ¿Sabes a mi hermana?
+            - text: ¿Sabes mi hermana?
+            - text: ¿Conoces a mi hermana?
+            - text: ¿Conozco a mi hermana?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not know where Luis is.”?
+          options:
+            - text: No conozco dónde está Luis.
+            - text: No sé dónde está Luis.
+            - text: No sabo dónde está Luis.
+            - text: No sé dónde es Luis.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Nadie sabe la verdad.” mean?
+          options:
+            - text: Someone knows the truth.
+            - text: Nobody tells the truth.
+            - text: Everybody knows the truth.
+            - text: Nobody knows the truth.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Conoce usted un buen restaurante?” mean?
+          options:
+            - text: Is that a good restaurant?
+            - text: Do you know a good restaurant? (polite)
+            - text: Do you work at a good restaurant? (polite)
+            - text: Do I know a good restaurant?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No sabemos cuándo llegan.” mean?
+          options:
+            - text: They do not know when we arrive.
+            - text: We do not know who is arriving.
+            - text: We do not know where they are arriving.
+            - text: We do not know when they arrive.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Someone asks you a question and you do not have the answer. What do you
+            say?
+          options:
+            - text: No sé.
+            - text: No conozco.
+            - text: No soy.
+            - text: No sabo.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ Madrid muy bien.” (I) Which word is missing?
+          options:
+            - text: Conozco
+            - text: Sé
+            - text: Conoco
+            - text: Sabo
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿___ usted qué hora es?” Which word is missing?
+          options:
+            - text: Sabe
+            - text: Conoce
+            - text: Sabes
+            - text: Conoces
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I know where your house is. (to a friend)
+          before: ''
+          after: ' dónde está tu casa.'
+          accept:
+            - text: Sé
+            - text: Yo sé
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I know Pablo.
+          before: ''
+          after: ' a Pablo.'
+          accept:
+            - text: Conozco
+            - text: Yo conozco
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do you know where the bank is? (to a friend)
+          before: ¿
+          after: ' dónde está el banco?'
+          accept:
+            - text: Sabes
+            - text: tú sabes
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We do not know this beach.
+          before: 'No '
+          after: ' esta playa.'
+          accept:
+            - text: conocemos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My mother knows my secret.
+          before: 'Mi madre '
+          after: ' mi secreto.'
+          accept:
+            - text: sabe
+            - text: conoce
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: saber
+          accept:
+            - text: sé
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: yo
+          word: conocer
+          accept:
+            - text: conozco
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: saber
+          accept:
+            - text: saben
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not know what day it is today.
+          answer:
+            text: No sé qué día es hoy.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: conozco
+              base: conocer
+              reading: conozco
+              item: es:word:conocer
+            - surface: cuál
+              base: cuál
+              reading: cuál
+              item: es:word:cuál
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Do you know this song? (to a friend)
+          answer:
+            text: ¿Conoces esta canción?
+            tiles:
+              - surface: conoces
+                base: conocer
+                reading: conoces
+                item: es:word:conocer
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: canción
+                base: canción
+                reading: canción
+                item: es:word:canción
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: conozco
+              base: conocer
+              reading: conozco
+              item: es:word:conocer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Someone knows the answer.
+          answer:
+            text: Alguien sabe la respuesta.
+            tiles:
+              - surface: alguien
+                base: alguien
+                reading: alguien
+                item: es:word:alguien
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: respuesta
+                base: respuesta
+                reading: respuesta
+                item: es:word:respuesta
+          distractors:
+            - surface: conocen
+              base: conocer
+              reading: conocen
+              item: es:word:conocer
+            - surface: sé
+              base: saber
+              reading: sé
+              item: es:word:saber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My friends do not know my city.
+          answer:
+            text: Mis amigos no conocen mi ciudad.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: conocen
+                base: conocer
+                reading: conocen
+                item: es:word:conocer
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+          distractors:
+            - surface: saben
+              base: saber
+              reading: saben
+              item: es:word:saber
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not know who that man is.
+          answer:
+            text: No sé quién es ese hombre.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The tourists do not know where the museum is.
+          answer:
+            text: Los turistas no saben dónde está el museo.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: turistas
+                base: turista
+                reading: turistas
+                item: es:word:turista
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: saben
+                base: saber
+                reading: saben
+                item: es:word:saber
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: es-en:a1:yo-go:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:yo-go:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I make dinner every day.”?
+          options:
+            - text: Hace la cena cada día.
+            - text: Haco la cena cada día.
+            - text: Hago la cena cada días.
+            - text: Hago la cena cada día.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know my parents? (to a friend)”?
+          options:
+            - text: ¿Conoces a mis padres?
+            - text: ¿Sabes a mis padres?
+            - text: ¿Conozco a mis padres?
+            - text: ¿Sabes mis padres?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Alguien sabe nuestro secreto.” mean?
+          options:
+            - text: Someone knows our secret.
+            - text: Nobody knows our secret.
+            - text: Someone is telling our secret.
+            - text: We know someone's secret.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Verdad” is the opposite of…
+          options:
+            - text: noticia
+            - text: mensaje
+            - text: mentira
+            - text: secreto
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Nadie” is the opposite of…
+          options:
+            - text: algo
+            - text: otro
+            - text: alguien
+            - text: mismo
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not know the answer.
+          before: 'No '
+          after: ' la respuesta.'
+          accept:
+            - text: sé
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I go out at six.
+          before: ''
+          after: ' a las seis.'
+          accept:
+            - text: Salgo
+            - text: Yo salgo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am bringing good news.
+          before: ''
+          after: ' buenas noticias.'
+          accept:
+            - text: Traigo
+            - text: Yo traigo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I see the same movie every year.
+          answer:
+            text: Veo la misma película cada año.
+            tiles:
+              - surface: veo
+                base: ver
+                reading: veo
+                item: es:word:ver
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: misma
+                base: mismo
+                reading: misma
+                item: es:word:mismo
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+              - surface: cada
+                base: cada
+                reading: cada
+                item: es:word:cada
+              - surface: año
+                base: año
+                reading: año
+                item: es:word:año
+          distractors:
+            - surface: mismo
+              base: mismo
+              reading: mismo
+              item: es:word:mismo
+            - surface: ve
+              base: ver
+              reading: ve
+              item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to see another movie.
+          answer:
+            text: Quiero ver otra película.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: ver
+                base: ver
+                reading: ver
+                item: es:word:ver
+              - surface: otra
+                base: otro
+                reading: otra
+                item: es:word:otro
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: poder
+              match: to be able to
+              item: es:word:poder
+            - term: encontrar
+              match: to find
+              item: es:word:encontrar
+            - term: recordar
+              match: to remember
+              item: es:word:recordar
+            - term: costar
+              match: to cost
+              item: es:word:costar
+            - term: morir
+              match: to die
+              item: es:word:morir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: soler
+              match: to usually do
+              item: es:word:soler
+            - term: contar
+              match: to count
+              item: es:word:contar
+            - term: jugar
+              match: to play
+              item: es:word:jugar
+            - term: juego
+              match: game
+              item: es:word:juego
+            - term: equipo
+              match: team
+              item: es:word:equipo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pelota
+              match: ball
+              item: es:word:pelota
+            - term: partido
+              match: game
+              item: es:word:partido
+            - term: ganar
+              match: to win
+              item: es:word:ganar
+            - term: piscina
+              match: swimming pool
+              item: es:word:piscina
+            - term: nadar
+              match: to swim
+              item: es:word:nadar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: correr
+              match: to run
+              item: es:word:correr
+            - term: saltar
+              match: to jump
+              item: es:word:saltar
+            - term: rápido
+              match: fast
+              item: es:word:rápido
+            - term: deportista
+              match: sportsperson
+              item: es:word:deportista
+            - term: gimnasio
+              match: gym
+              item: es:word:gimnasio

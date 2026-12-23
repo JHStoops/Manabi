@@ -1,0 +1,1264 @@
+# A1 unit 14. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:where-is
+section: es-en:a1-1
+title: Where is it?
+status: published
+lessons:
+  - key: es-en:a1:where-is:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:estar
+      - es:word:aquí
+      - es:word:ahí
+      - es:word:allí
+      - es:word:allá
+      - es:word:cerca
+      - es:word:lejos
+      - es:word:a
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: color
+              match: color
+              item: es:word:color
+            - term: rojo
+              match: red
+              item: es:word:rojo
+            - term: azul
+              match: blue
+              item: es:word:azul
+            - term: verde
+              match: green
+              item: es:word:verde
+            - term: blanco
+              match: white
+              item: es:word:blanco
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ropa
+              match: clothes
+              item: es:word:ropa
+            - term: camiseta
+              match: T-shirt
+              item: es:word:camiseta
+            - term: pantalón
+              match: pants
+              item: es:word:pantalón
+            - term: zapato
+              match: shoe
+              item: es:word:zapato
+            - term: chaqueta
+              match: jacket
+              item: es:word:chaqueta
+  - key: es-en:a1:where-is:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:sobre
+      - es:word:entre
+      - es:word:cerca_de
+      - es:word:lado
+      - es:word:frente
+      - es:word:centro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: negro
+              match: black
+              item: es:word:negro
+            - term: gris
+              match: gray
+              item: es:word:gris
+            - term: naranja
+              match: orange
+              item: es:word:naranja
+            - term: rosa
+              match: pink
+              item: es:word:rosa
+            - term: moreno
+              match: dark-haired
+              item: es:word:moreno
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: suéter
+              match: pullover
+              item: es:word:suéter
+            - term: color
+              match: color
+              item: es:word:color
+            - term: rojo
+              match: red
+              item: es:word:rojo
+            - term: azul
+              match: blue
+              item: es:word:azul
+            - term: verde
+              match: green
+              item: es:word:verde
+  - key: es-en:a1:where-is:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:calle
+      - es:word:plaza
+      - es:word:parque
+      - es:word:banco
+      - es:word:esquina
+      - es:word:tienda
+      - es:word:hospital
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: claro
+              match: light
+              item: es:word:claro
+            - term: oscuro
+              match: dark
+              item: es:word:oscuro
+            - term: vivo
+              match: bright
+              item: es:word:vivo
+            - term: favorito
+              match: favorite
+              item: es:word:favorito
+            - term: flor
+              match: flower
+              item: es:word:flor
+  - key: es-en:a1:where-is:estar-location
+    type: grammar
+    title: 'Where it is: estar'
+    status: published
+    items:
+      - es:grammar:estar-location
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Where is the bank?”?
+          options:
+            - text: ¿Dónde está el banco?
+            - text: ¿Dónde es el banco?
+            - text: ¿Dónde hay el banco?
+            - text: ¿Cómo está el banco?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am at home.”?
+          options:
+            - text: Soy en casa.
+            - text: Estoy en casa.
+            - text: Está en casa.
+            - text: Estoy a casa.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The keys are on the table.”?
+          options:
+            - text: Las llaves son en la mesa.
+            - text: Las llaves están en la mesa.
+            - text: Las llaves está en la mesa.
+            - text: Las llaves hay en la mesa.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are in the square.”?
+          options:
+            - text: Estamos en la plaza.
+            - text: Somos en la plaza.
+            - text: Están en la plaza.
+            - text: Hay en la plaza.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “La escuela está lejos.” mean?
+          options:
+            - text: The school is big.
+            - text: The school is nearby.
+            - text: There is no school.
+            - text: The school is far away.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Están ustedes en el hospital?” mean?
+          options:
+            - text: Is there a hospital?
+            - text: Where is the hospital?
+            - text: Do you work at the hospital?
+            - text: Are you at the hospital?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mi hermana está allí, en la esquina.” mean?
+          options:
+            - text: My sister is here, at home.
+            - text: My sister is there, on the corner.
+            - text: My sister lives on the corner.
+            - text: My sister works at the store.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verb tells where something is?
+          options:
+            - text: ser
+            - text: estar
+            - text: tener
+            - text: llamar
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes with “yo”?
+          options:
+            - text: está
+            - text: estás
+            - text: estoy
+            - text: estamos
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Lejos” is the opposite of…
+          options:
+            - text: allí
+            - text: sobre
+            - text: cerca
+            - text: entre
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Where are you? (to a friend)
+          before: '¿Dónde '
+          after: '?'
+          accept:
+            - text: estás
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The store is on this street.
+          before: 'La tienda '
+          after: ' en esta calle.'
+          accept:
+            - text: está
+            - text: queda
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My parents are in Colombia.
+          before: 'Mis padres '
+          after: ' en Colombia.'
+          accept:
+            - text: están
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are here.
+          before: ''
+          after: ' aquí.'
+          accept:
+            - text: Estamos
+            - text: Nosotros estamos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am in the park.
+          before: ''
+          after: ' en el parque.'
+          accept:
+            - text: Estoy
+            - text: Yo estoy
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: estar
+          accept:
+            - text: estoy
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: estar
+          accept:
+            - text: estás
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: estar
+          accept:
+            - text: están
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hospital is far from here.
+          answer:
+            text: El hospital está lejos de aquí.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: lejos
+                base: lejos
+                reading: lejos
+                item: es:word:lejos
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: cerca
+              base: cerca
+              reading: cerca
+              item: es:word:cerca
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The books are on the chair.
+          answer:
+            text: Los libros están sobre la silla.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: libros
+                base: libro
+                reading: libros
+                item: es:word:libro
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: sobre
+                base: sobre
+                reading: sobre
+                item: es:word:sobre
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: silla
+                base: silla
+                reading: silla
+                item: es:word:silla
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: entre
+              base: entre
+              reading: entre
+              item: es:word:entre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The bank is between the park and the store.
+          answer:
+            text: El banco está entre el parque y la tienda.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: banco
+                base: banco
+                reading: banco
+                item: es:word:banco
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: entre
+                base: entre
+                reading: entre
+                item: es:word:entre
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: sobre
+              base: sobre
+              reading: sobre
+              item: es:word:sobre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 7
+              - 8
+              - 6
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Where are my glasses?
+          answer:
+            text: ¿Dónde están mis lentes?
+            tiles:
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: lentes
+                base: lentes
+                reading: lentes
+                item: es:word:lentes
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The corner is near.
+          answer:
+            text: La esquina está cerca.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: esquina
+                base: esquina
+                reading: esquina
+                item: es:word:esquina
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: cerca
+                base: cerca
+                reading: cerca
+                item: es:word:cerca
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:a1:where-is:al-del
+    type: grammar
+    title: al and del
+    status: published
+    items:
+      - es:grammar:al-del
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “next to the bank”?
+          options:
+            - text: a el lado de el banco
+            - text: al lado de banco
+            - text: al lado del banco
+            - text: el lado del banco
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “near the park”?
+          options:
+            - text: cerca de el parque
+            - text: cerca el parque
+            - text: cerca de parque
+            - text: cerca del parque
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the teacher's book”?
+          options:
+            - text: el libro del profesor
+            - text: el libro de el profesor
+            - text: el libro el profesor
+            - text: el libro de la profesor
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “near the square”?
+          options:
+            - text: cerca de la plaza
+            - text: cerca del plaza
+            - text: cerca de plaza
+            - text: cerca la plaza
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Está frente al hospital.” mean?
+          options:
+            - text: It is far from the hospital.
+            - text: It is in the hospital.
+            - text: It is behind the hospital.
+            - text: It is across from the hospital.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “La casa del médico está lejos.” mean?
+          options:
+            - text: The doctor's house is far away.
+            - text: The doctor is far from home.
+            - text: The doctor has a house.
+            - text: The hospital is far away.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: de + el =
+          options:
+            - text: de el
+            - text: del
+            - text: dal
+            - text: dele
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: a + el =
+          options:
+            - text: al
+            - text: a el
+            - text: el
+            - text: all
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: la puerta del casa
+            - text: la puerta de el casa
+            - text: la puerta al casa
+            - text: la puerta de la casa
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which two words never join?
+          options:
+            - text: de + el
+            - text: de + la
+            - text: a + el
+            - text: they all join
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The store is near the park.
+          before: 'La tienda está cerca '
+          after: ' parque.'
+          accept:
+            - text: del
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is next to the bank.
+          before: 'Está '
+          after: ' lado del banco.'
+          accept:
+            - text: al
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is far from the square.
+          before: 'Está lejos '
+          after: ' plaza.'
+          accept:
+            - text: de la
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is my boss's phone.
+          before: 'Es el teléfono '
+          after: ' jefe.'
+          accept:
+            - text: del
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The bank is across from the hospital.
+          before: 'El banco está frente '
+          after: ' hospital.'
+          accept:
+            - text: al
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: joined
+          word: de + el
+          accept:
+            - text: del
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: joined
+          word: a + el
+          accept:
+            - text: al
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The school is near the park.
+          answer:
+            text: La escuela está cerca del parque.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: cerca
+                base: cerca
+                reading: cerca
+                item: es:word:cerca
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+          distractors:
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I live next to the hospital.
+          answer:
+            text: Vivo al lado del hospital.
+            tiles:
+              - surface: vivo
+                base: vivir
+                reading: vivo
+                item: es:word:vivir
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: lado
+                base: lado
+                reading: lado
+                item: es:word:lado
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is the center of the city.
+          answer:
+            text: Es el centro de la ciudad.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: centro
+                base: centro
+                reading: centro
+                item: es:word:centro
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+          distractors:
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The children are across from the store.
+          answer:
+            text: Los niños están frente a la tienda.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: frente
+                base: frente
+                reading: frente
+                item: es:word:frente
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+          distractors:
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The boy's dog is in the garden.
+          answer:
+            text: El perro del niño está en el jardín.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: perro
+                base: perro
+                reading: perro
+                item: es:word:perro
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jardín
+                base: jardín
+                reading: jardín
+                item: es:word:jardín
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 0
+              - 7
+              - 4
+              - 6
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The bathroom door is white.
+          answer:
+            text: La puerta del baño es blanca.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: baño
+                base: baño
+                reading: baño
+                item: es:word:baño
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: blanca
+                base: blanco
+                reading: blanca
+                item: es:word:blanco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:where-is:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:where-is:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The store is on the corner of my street.”?
+          options:
+            - text: La tienda es en la esquina de mi calle.
+            - text: La tienda está en la esquina del mi calle.
+            - text: La tienda hay en la esquina de mi calle.
+            - text: La tienda está en la esquina de mi calle.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Is there a bank near here?”?
+          options:
+            - text: ¿Hay un banco cerca de aquí?
+            - text: ¿Está un banco cerca de aquí?
+            - text: ¿Es un banco cerca de aquí?
+            - text: ¿Hay el banco cerca de aquí?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Tu mochila está ahí, sobre la cama.” mean?
+          options:
+            - text: Your backpack is there, on the bed.
+            - text: Your backpack is here, next to the bed.
+            - text: There is a backpack on the bed.
+            - text: Your backpack is far from the bed.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The park is ten steps away. It is…
+          options:
+            - text: lejos
+            - text: sobre
+            - text: cerca
+            - text: entre
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The square is in the center.
+          before: 'La plaza '
+          after: ' en el centro.'
+          accept:
+            - text: está
+            - text: queda
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Ana's house is next to the park.
+          before: 'La casa de Ana está al '
+          after: ' del parque.'
+          accept:
+            - text: lado
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am between my mom and my dad.
+          before: 'Estoy '
+          after: ' mi mamá y mi papá.'
+          accept:
+            - text: entre
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: estar
+          accept:
+            - text: estamos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hospital is across from the bank.
+          answer:
+            text: El hospital está frente al banco.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: frente
+                base: frente
+                reading: frente
+                item: es:word:frente
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: banco
+                base: banco
+                reading: banco
+                item: es:word:banco
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My phone is not here.
+          answer:
+            text: Mi teléfono no está aquí.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: teléfono
+                base: teléfono
+                reading: teléfono
+                item: es:word:teléfono
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: casa
+              match: house
+              item: es:word:casa
+            - term: apartamento
+              match: apartment
+              item: es:word:apartamento
+            - term: cocina
+              match: kitchen
+              item: es:word:cocina
+            - term: baño
+              match: bathroom
+              item: es:word:baño
+            - term: sala
+              match: living room
+              item: es:word:sala
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: habitación
+              match: room
+              item: es:word:habitación
+            - term: puerta
+              match: door
+              item: es:word:puerta
+            - term: ventana
+              match: window
+              item: es:word:ventana
+            - term: cama
+              match: bed
+              item: es:word:cama
+            - term: espejo
+              match: mirror
+              item: es:word:espejo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuarto
+              match: room
+              item: es:word:cuarto
+            - term: mueble
+              match: piece of furniture
+              item: es:word:mueble
+            - term: pared
+              match: wall
+              item: es:word:pared
+            - term: suelo
+              match: floor
+              item: es:word:suelo
+            - term: jardín
+              match: garden
+              item: es:word:jardín
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: haber
+              match: there to be
+              item: es:word:haber
+            - term: tocar
+              match: to touch
+              item: es:word:tocar
+            - term: planta
+              match: plant
+              item: es:word:planta
+            - term: cómodo
+              match: comfortable
+              item: es:word:cómodo
+            - term: tranquilo
+              match: calm
+              item: es:word:tranquilo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: luz
+              match: light
+              item: es:word:luz
+            - term: trabajo
+              match: work
+              item: es:word:trabajo
+            - term: trabajar
+              match: to work
+              item: es:word:trabajar
+            - term: oficina
+              match: office
+              item: es:word:oficina
+            - term: empresa
+              match: company
+              item: es:word:empresa

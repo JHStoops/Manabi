@@ -1,0 +1,1378 @@
+# A1 unit 24. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:plans
+section: es-en:a1-2
+title: Making plans
+status: published
+lessons:
+  - key: es-en:a1:plans:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:plan
+      - es:word:idea
+      - es:word:salir
+      - es:word:fuera
+      - es:word:luego
+      - es:word:entonces
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hora
+              match: hour
+              item: es:word:hora
+            - term: minuto
+              match: minute
+              item: es:word:minuto
+            - term: medio
+              match: half
+              item: es:word:medio
+            - term: momento
+              match: moment
+              item: es:word:momento
+            - term: tarde
+              match: afternoon
+              item: es:word:tarde
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: llegar
+              match: to arrive
+              item: es:word:llegar
+            - term: abrir
+              match: to open
+              item: es:word:abrir
+            - term: cerrar
+              match: to close
+              item: es:word:cerrar
+            - term: horario
+              match: schedule
+              item: es:word:horario
+            - term: hora
+              match: hour
+              item: es:word:hora
+  - key: es-en:a1:plans:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:cenar
+      - es:word:cena
+      - es:word:desayunar
+      - es:word:desayuno
+      - es:word:cocinar
+      - es:word:preparar
+      - es:word:restaurante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: noche
+              match: night
+              item: es:word:noche
+            - term: mañana
+              match: morning
+              item: es:word:mañana
+            - term: temprano
+              match: early
+              item: es:word:temprano
+            - term: antes
+              match: before
+              item: es:word:antes
+            - term: después
+              match: after
+              item: es:word:después
+  - key: es-en:a1:plans:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:deber
+      - es:word:esperar
+      - es:word:necesitar
+      - es:word:desear
+      - es:word:descansar
+      - es:word:comprar
+      - es:word:siesta
+      - es:word:ocio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pronto
+              match: soon
+              item: es:word:pronto
+            - term: todavía
+              match: still
+              item: es:word:todavía
+            - term: ya
+              match: already
+              item: es:word:ya
+            - term: empezar
+              match: to begin
+              item: es:word:empezar
+            - term: terminar
+              match: to finish
+              item: es:word:terminar
+  - key: es-en:a1:plans:ir-a-infinitive
+    type: grammar
+    title: 'Voy a comer: what you are going to do'
+    status: published
+    items:
+      - es:grammar:ir-a-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to have dinner at home.”?
+          options:
+            - text: Voy cenar en casa.
+            - text: Voy a cenar en casa.
+            - text: Voy a ceno en casa.
+            - text: Voy en cenar a casa.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What are you going to do tomorrow? (to a friend)”?
+          options:
+            - text: ¿Qué vas a hacer mañana?
+            - text: ¿Qué vas hacer mañana?
+            - text: ¿Qué vas a haces mañana?
+            - text: ¿Qué va a hacer mañana?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We are not going to go out tonight.”?
+          options:
+            - text: Esta noche no vamos a salir.
+            - text: Esta noche vamos no a salir.
+            - text: Esta noche no vamos a salimos.
+            - text: Esta noche no vamos salir.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is going to rain.”?
+          options:
+            - text: Va a llueve.
+            - text: Va a llover.
+            - text: Voy a llover.
+            - text: Es ir a llover.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mis padres van a viajar en julio.” mean?
+          options:
+            - text: My parents are going to travel in July.
+            - text: My parents travel every July.
+            - text: My parents are going home in July.
+            - text: We are going to travel in July.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Van a cenar ustedes aquí?” mean?
+          options:
+            - text: Do you always have dinner here?
+            - text: Is dinner here?
+            - text: Are you going to have dinner here?
+            - text: Are you going to have breakfast here?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Elena va a preparar el desayuno.” mean?
+          options:
+            - text: Elena is going to make breakfast.
+            - text: Elena is making dinner.
+            - text: Elena is going to have breakfast.
+            - text: Elena likes making breakfast.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ellos ___ a visitar el museo.” Which word is missing?
+          options:
+            - text: va
+            - text: vamos
+            - text: voy
+            - text: van
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Vas ___ cocinar hoy?” Which word is missing?
+          options:
+            - text: en
+            - text: a
+            - text: de
+            - text: al
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Qué vas a hacer el domingo?” Which answer fits?
+          options:
+            - text: Descanso mucho siempre.
+            - text: Voy a descansar.
+            - text: Es domingo.
+            - text: Voy en autobús.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am going to cook fish.
+          before: 'Voy a '
+          after: ' pescado.'
+          accept:
+            - text: cocinar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Are you going to go out tonight? (to a friend)
+          before: '¿Vas '
+          after: ' salir esta noche?'
+          accept:
+            - text: a
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We are going to have breakfast at eight.
+          before: ''
+          after: ' a desayunar a las ocho.'
+          accept:
+            - text: Vamos
+            - text: Nosotros vamos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My brother is going to buy a car.
+          before: 'Mi hermano '
+          after: ' comprar un carro.'
+          accept:
+            - text: va a
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am not going to work on Monday.
+          before: 'No voy a '
+          after: ' el lunes.'
+          accept:
+            - text: trabajar
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: ir a comer
+          accept:
+            - text: voy a comer
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: ir a salir
+          accept:
+            - text: van a salir
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Tomorrow it is going to be hot.
+          answer:
+            text: Mañana va a hacer calor.
+            tiles:
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: calor
+                base: calor
+                reading: calor
+                item: es:word:calor
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am going to rest this weekend.
+          answer:
+            text: Voy a descansar este fin de semana.
+            tiles:
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: descansar
+                base: descansar
+                reading: descansar
+                item: es:word:descansar
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: fin
+                base: fin
+                reading: fin
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: semana
+                base: semana
+                reading: semana
+                item: es:word:semana
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: descanso
+              base: descanso
+              reading: descanso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Are you going to buy the gift today? (polite)
+          answer:
+            text: ¿Va a comprar el regalo hoy?
+            tiles:
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: regalo
+                base: regalo
+                reading: regalo
+                item: es:word:regalo
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: vas
+              base: ir
+              reading: vas
+              item: es:word:ir
+            - surface: compra
+              base: comprar
+              reading: compra
+              item: es:word:comprar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My children are going to visit a museum.
+          answer:
+            text: Mis hijos van a visitar un museo.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: van
+                base: ir
+                reading: van
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: visitar
+                base: visitar
+                reading: visitar
+                item: es:word:visitar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: We are going to wait for the bus on the corner.
+          answer:
+            text: Vamos a esperar el autobús en la esquina.
+            tiles:
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: esperar
+                base: esperar
+                reading: esperar
+                item: es:word:esperar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: esquina
+                base: esquina
+                reading: esquina
+                item: es:word:esquina
+          distractors:
+            - surface: esperamos
+              base: esperar
+              reading: esperamos
+              item: es:word:esperar
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: First we are going to have dinner and then we are going to dance.
+          answer:
+            text: Primero vamos a cenar y luego vamos a bailar.
+            tiles:
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cenar
+                base: cenar
+                reading: cenar
+                item: es:word:cenar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: luego
+                base: luego
+                reading: luego
+                item: es:word:luego
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: bailar
+                base: bailar
+                reading: bailar
+                item: es:word:bailar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 6
+              - 7
+              - 8
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 7
+              - 8
+              - 5
+  - key: es-en:a1:plans:infinitive-after-verb
+    type: grammar
+    title: 'Two verbs together: Necesito comprar pan'
+    status: published
+    items:
+      - es:grammar:infinitive-after-verb
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I need to buy milk.”?
+          options:
+            - text: Necesito compro leche.
+            - text: Necesito comprar leche.
+            - text: Necesito a comprar leche.
+            - text: Necesitar compro leche.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You should rest. (to a friend)”?
+          options:
+            - text: Debes descansas.
+            - text: Debes a descansar.
+            - text: Debes descansar.
+            - text: Deber descansas.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We hope to travel in summer.”?
+          options:
+            - text: Esperamos viajamos en verano.
+            - text: Esperamos viajar en verano.
+            - text: Esperar viajamos en verano.
+            - text: Esperamos a viajamos en verano.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “They do not need to work today.”?
+          options:
+            - text: Hoy necesitan no trabajan.
+            - text: Hoy no necesitan trabajan.
+            - text: Hoy no necesitan trabajar.
+            - text: Hoy no necesitar trabajan.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No debemos llegar tarde.” mean?
+          options:
+            - text: We must not arrive late.
+            - text: We always arrive late.
+            - text: We do not need the train.
+            - text: They must not arrive late.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Desea usted cenar ahora?” mean?
+          options:
+            - text: Are you having dinner now? (polite)
+            - text: Would you like to have dinner now? (polite)
+            - text: Do you need to cook now? (polite)
+            - text: Is dinner ready now?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Luis necesita hablar con su jefe.” mean?
+          options:
+            - text: Luis is speaking with his boss.
+            - text: Luis's boss needs to speak with him.
+            - text: Luis needs to speak with his boss.
+            - text: Luis needs a new boss.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Debo ___ la tarea.” Which form is right?
+          options:
+            - text: hace
+            - text: hacer
+            - text: a hacer
+            - text: haces
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verb needs “a” before a second verb?
+          options:
+            - text: necesitar
+            - text: deber
+            - text: esperar
+            - text: ir
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In “Ana espera viajar”, which verb changes with the person?
+          options:
+            - text: viajar
+            - text: espera
+            - text: both
+            - text: neither
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I need to study a lot.
+          before: 'Necesito '
+          after: ' mucho.'
+          accept:
+            - text: estudiar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You should eat fruit. (to a friend)
+          before: ''
+          after: ' comer fruta.'
+          accept:
+            - text: Debes
+            - text: Tienes que
+            - text: Tú debes
+            - text: Tú tienes que
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We need to rest.
+          before: ''
+          after: ' descansar.'
+          accept:
+            - text: Necesitamos
+            - text: Tenemos que
+            - text: Nosotros necesitamos
+            - text: Nosotros tenemos que
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I hope to live in Spain.
+          before: 'Espero '
+          after: ' en España.'
+          accept:
+            - text: vivir
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She must work on Saturday.
+          before: 'Debe '
+          after: ' el sábado.'
+          accept:
+            - text: trabajar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I need to buy bread and eggs.
+          answer:
+            text: Necesito comprar pan y huevos.
+            tiles:
+              - surface: necesito
+                base: necesitar
+                reading: necesito
+                item: es:word:necesitar
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: huevos
+                base: huevo
+                reading: huevos
+                item: es:word:huevo
+          distractors:
+            - surface: compro
+              base: comprar
+              reading: compro
+              item: es:word:comprar
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We should have breakfast before eight.
+          answer:
+            text: Debemos desayunar antes de las ocho.
+            tiles:
+              - surface: debemos
+                base: deber
+                reading: debemos
+                item: es:word:deber
+              - surface: desayunar
+                base: desayunar
+                reading: desayunar
+                item: es:word:desayunar
+              - surface: antes
+                base: antes
+                reading: antes
+                item: es:word:antes
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: ocho
+                base: ocho
+                reading: ocho
+                item: es:word:ocho
+          distractors:
+            - surface: desayunamos
+              base: desayunar
+              reading: desayunamos
+              item: es:word:desayunar
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My son needs to eat more.
+          answer:
+            text: Mi hijo necesita comer más.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: necesita
+                base: necesitar
+                reading: necesita
+                item: es:word:necesitar
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+          distractors:
+            - surface: come
+              base: comer
+              reading: come
+              item: es:word:comer
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: You must not drink a lot of coffee. (to a friend)
+          answer:
+            text: No debes beber mucho café.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: debes
+                base: deber
+                reading: debes
+                item: es:word:deber
+              - surface: beber
+                base: beber
+                reading: beber
+                item: es:word:beber
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          distractors:
+            - surface: bebes
+              base: beber
+              reading: bebes
+              item: es:word:beber
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I hope to have a big garden.
+          answer:
+            text: Espero tener un jardín grande.
+            tiles:
+              - surface: espero
+                base: esperar
+                reading: espero
+                item: es:word:esperar
+              - surface: tener
+                base: tener
+                reading: tener
+                item: es:word:tener
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: jardín
+                base: jardín
+                reading: jardín
+                item: es:word:jardín
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+          distractors:
+            - surface: tengo
+              base: tener
+              reading: tengo
+              item: es:word:tener
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: What do you need to buy? (polite)
+          answer:
+            text: ¿Qué necesita comprar usted?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: necesita
+                base: necesitar
+                reading: necesita
+                item: es:word:necesitar
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+          distractors:
+            - surface: compra
+              base: comprar
+              reading: compra
+              item: es:word:comprar
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My parents hope to arrive soon.
+          answer:
+            text: Mis padres esperan llegar pronto.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: esperan
+                base: esperar
+                reading: esperan
+                item: es:word:esperar
+              - surface: llegar
+                base: llegar
+                reading: llegar
+                item: es:word:llegar
+              - surface: pronto
+                base: pronto
+                reading: pronto
+                item: es:word:pronto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I should not go out today.
+          answer:
+            text: Hoy no debo salir.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: debo
+                base: deber
+                reading: debo
+                item: es:word:deber
+              - surface: salir
+                base: salir
+                reading: salir
+                item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: es-en:a1:plans:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:plans:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Tonight I am going to cook.”?
+          options:
+            - text: Esta noche voy a cocinar.
+            - text: Esta noche voy cocinar.
+            - text: Esta noche voy a cocino.
+            - text: Esta noche va a cocinar.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a very good idea.”?
+          options:
+            - text: Es un idea muy buena.
+            - text: Es una idea muy bueno.
+            - text: Es una idea muy buena.
+            - text: Está una idea muy buena.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Necesito descansar después de cenar.” mean?
+          options:
+            - text: I need to have dinner after resting.
+            - text: I rest before dinner.
+            - text: I need to rest after dinner.
+            - text: I need a new restaurant.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What is the first meal of the day?
+          options:
+            - text: el desayuno
+            - text: la cena
+            - text: la siesta
+            - text: el restaurante
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Mañana ___ a comprar los regalos.” (we) Which word is missing?
+          options:
+            - text: vamos
+            - text: van
+            - text: voy
+            - text: necesitamos
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We are going to have dinner at a restaurant.
+          before: 'Vamos '
+          after: ' cenar en un restaurante.'
+          accept:
+            - text: a
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I need to buy sugar.
+          before: 'Necesito '
+          after: ' azúcar.'
+          accept:
+            - text: comprar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What time are you going to go out? (to a friend)
+          before: '¿A qué hora '
+          after: ' a salir?'
+          accept:
+            - text: vas
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We do not have plans on Sunday.
+          answer:
+            text: No tenemos planes el domingo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: planes
+                base: plan
+                reading: planes
+                item: es:word:plan
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: domingo
+                base: domingo
+                reading: domingo
+                item: es:word:domingo
+          distractors:
+            - surface: plan
+              base: plan
+              reading: plan
+              item: es:word:plan
+            - surface: los
+              base: el
+              reading: los
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is going to rain this afternoon.
+          answer:
+            text: Va a llover esta tarde.
+            tiles:
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: llover
+                base: llover
+                reading: llover
+                item: es:word:llover
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ir
+              match: to go
+              item: es:word:ir
+            - term: adónde
+              match: where
+              item: es:word:adónde
+            - term: playa
+              match: beach
+              item: es:word:playa
+            - term: montaña
+              match: mountain
+              item: es:word:montaña
+            - term: supermercado
+              match: supermarket
+              item: es:word:supermercado
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mercado
+              match: market
+              item: es:word:mercado
+            - term: autobús
+              match: bus
+              item: es:word:autobús
+            - term: metro
+              match: subway
+              item: es:word:metro
+            - term: taxi
+              match: taxi
+              item: es:word:taxi
+            - term: tren
+              match: train
+              item: es:word:tren
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bicicleta
+              match: bicycle
+              item: es:word:bicicleta
+            - term: carro
+              match: car
+              item: es:word:carro
+            - term: avión
+              match: plane
+              item: es:word:avión
+            - term: viaje
+              match: trip
+              item: es:word:viaje
+            - term: viajar
+              match: to travel
+              item: es:word:viajar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: visitar
+              match: to visit
+              item: es:word:visitar
+            - term: visita
+              match: visit
+              item: es:word:visita
+            - term: turista
+              match: tourist
+              item: es:word:turista
+            - term: vamos
+              match: let's go!
+              item: es:word:vamos
+            - term: tiempo
+              match: weather
+              item: es:word:tiempo

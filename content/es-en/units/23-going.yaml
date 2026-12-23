@@ -1,0 +1,1378 @@
+# A1 unit 23. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:going
+section: es-en:a1-2
+title: Going places
+status: published
+lessons:
+  - key: es-en:a1:going:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:ir
+      - es:word:adónde
+      - es:word:playa
+      - es:word:montaña
+      - es:word:supermercado
+      - es:word:mercado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tampoco
+              match: neither
+              item: es:word:tampoco
+            - term: bastante
+              match: quite
+              item: es:word:bastante
+            - term: demasiado
+              match: too
+              item: es:word:demasiado
+            - term: casi
+              match: almost
+              item: es:word:casi
+            - term: mí
+              match: me
+              item: es:word:mí
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pintura
+              match: painting
+              item: es:word:pintura
+            - term: museo
+              match: museum
+              item: es:word:museo
+            - term: fotografía
+              match: photograph
+              item: es:word:fotografía
+            - term: interesante
+              match: interesting
+              item: es:word:interesante
+            - term: genial
+              match: great
+              item: es:word:genial
+  - key: es-en:a1:going:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:autobús
+      - es:word:metro
+      - es:word:taxi
+      - es:word:tren
+      - es:word:bicicleta
+      - es:word:carro
+      - es:word:avión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ti
+              match: you
+              item: es:word:ti
+            - term: rock
+              match: rock
+              item: es:word:rock
+            - term: jazz
+              match: jazz
+              item: es:word:jazz
+            - term: piano
+              match: piano
+              item: es:word:piano
+            - term: guitarra
+              match: guitar
+              item: es:word:guitarra
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: malo
+              match: bad
+              item: es:word:malo
+            - term: igual
+              match: same
+              item: es:word:igual
+            - term: tampoco
+              match: neither
+              item: es:word:tampoco
+            - term: bastante
+              match: quite
+              item: es:word:bastante
+            - term: demasiado
+              match: too
+              item: es:word:demasiado
+  - key: es-en:a1:going:ir-present
+    type: grammar
+    title: 'The verb ir: to go'
+    status: published
+    items:
+      - es:grammar:ir-present
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to the beach.”?
+          options:
+            - text: Voy en la playa.
+            - text: Va a la playa.
+            - text: Voy la playa.
+            - text: Voy a la playa.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Where are you going? (to a friend)”?
+          options:
+            - text: ¿Adónde vas?
+            - text: ¿Adónde va?
+            - text: ¿Adónde eres?
+            - text: ¿Cuándo vas?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We go to the market on Saturdays.”?
+          options:
+            - text: Los sábados vamos a el mercado.
+            - text: Los sábados vamos al mercado.
+            - text: Los sábados imos al mercado.
+            - text: Los sábados van al mercado.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My parents are going to the museum.”?
+          options:
+            - text: Mis padres va al museo.
+            - text: Mis padres vamos al museo.
+            - text: Mis padres van al museo.
+            - text: Mis padres van en el museo.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Va usted al supermercado?” mean?
+          options:
+            - text: Is there a supermarket?
+            - text: Are you at the supermarket? (polite)
+            - text: Are you going to the supermarket? (polite)
+            - text: Do they go to the supermarket?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi tío va a casa.” mean?
+          options:
+            - text: My uncle is at home.
+            - text: My uncle lives in a house.
+            - text: My uncle is going home.
+            - text: My uncle has a house.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¡Vamos a la montaña!” mean?
+          options:
+            - text: They are going to the mountains!
+            - text: The mountain is big!
+            - text: I am at the mountain!
+            - text: Let's go to the mountains!
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes with “yo”?
+          options:
+            - text: va
+            - text: voy
+            - text: vo
+            - text: vas
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Voy ___ cine.” Which word is missing?
+          options:
+            - text: al
+            - text: a la
+            - text: en el
+            - text: el
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¿Adónde vas?” Which answer fits?
+          options:
+            - text: En la playa.
+            - text: El lunes.
+            - text: Con Ana.
+            - text: A la playa.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am going to work.
+          before: ''
+          after: ' al trabajo.'
+          accept:
+            - text: Voy
+            - text: Yo voy
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Are you going to the party? (to a friend)
+          before: ¿
+          after: ' a la fiesta?'
+          accept:
+            - text: Vas
+            - text: tú vas
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Ana is going to the hospital.
+          before: 'Ana va '
+          after: ' hospital.'
+          accept:
+            - text: al
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They never go to the park.
+          before: 'Nunca '
+          after: ' al parque.'
+          accept:
+            - text: van
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We are going home.
+          before: ''
+          after: ' a casa.'
+          accept:
+            - text: Vamos
+            - text: Nosotros vamos
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: ir
+          accept:
+            - text: voy
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: ir
+          accept:
+            - text: vas
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: ir
+          accept:
+            - text: vamos
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: ir
+          accept:
+            - text: van
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: On Sundays my family goes to the beach.
+          answer:
+            text: Los domingos mi familia va a la playa.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: domingos
+                base: domingo
+                reading: domingos
+                item: es:word:domingo
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: familia
+                base: familia
+                reading: familia
+                item: es:word:familia
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+          distractors:
+            - surface: van
+              base: ir
+              reading: van
+              item: es:word:ir
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am not going to school tomorrow.
+          answer:
+            text: Mañana no voy a la escuela.
+            tiles:
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+          distractors:
+            - surface: va
+              base: ir
+              reading: va
+              item: es:word:ir
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 0
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Where are your friends going? (to a friend)
+          answer:
+            text: ¿Adónde van tus amigos?
+            tiles:
+              - surface: adónde
+                base: adónde
+                reading: adónde
+                item: es:word:adónde
+              - surface: van
+                base: ir
+                reading: van
+                item: es:word:ir
+              - surface: tus
+                base: tu
+                reading: tus
+                item: es:word:tu
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+          distractors:
+            - surface: va
+              base: ir
+              reading: va
+              item: es:word:ir
+            - surface: cuándo
+              base: cuándo
+              reading: cuándo
+              item: es:word:cuándo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When it is hot, we go to the mountains.
+          answer:
+            text: Cuando hace calor, vamos a la montaña.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: calor
+                base: calor
+                reading: calor
+                item: es:word:calor
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: montaña
+                base: montaña
+                reading: montaña
+                item: es:word:montaña
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+  - key: es-en:a1:going:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:viaje
+      - es:word:viajar
+      - es:word:visitar
+      - es:word:visita
+      - es:word:turista
+      - es:word:vamos
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: instrumento
+              match: instrument
+              item: es:word:instrumento
+            - term: músico
+              match: musician
+              item: es:word:músico
+            - term: concierto
+              match: concert
+              item: es:word:concierto
+            - term: ritmo
+              match: rhythm
+              item: es:word:ritmo
+            - term: teatro
+              match: theater
+              item: es:word:teatro
+  - key: es-en:a1:going:ir-en
+    type: grammar
+    title: 'En autobús, a pie: how you travel'
+    status: published
+    items:
+      - es:grammar:ir-en
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to work by bus.”?
+          options:
+            - text: Voy al trabajo a autobús.
+            - text: Voy al trabajo en autobús.
+            - text: Voy al trabajo de autobús.
+            - text: Voy en el trabajo autobús.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We travel by train.”?
+          options:
+            - text: Viajamos en tren.
+            - text: Viajamos a tren.
+            - text: Viajamos de tren.
+            - text: Viajamos un tren.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “How do you get to school? (to a friend)”?
+          options:
+            - text: ¿Qué vas a la escuela?
+            - text: ¿Cómo va a la escuela?
+            - text: ¿Cómo vas en la escuela?
+            - text: ¿Cómo vas a la escuela?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are going in my father's car.”?
+          options:
+            - text: Vamos en carro mi padre.
+            - text: Vamos en el carro de mi padre.
+            - text: Vamos a el carro de mi padre.
+            - text: Vamos en mi padre carro.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ana va a la oficina en bicicleta.” mean?
+          options:
+            - text: Ana has a bike at the office.
+            - text: Ana goes to the office by bus.
+            - text: Ana sells bikes at the office.
+            - text: Ana goes to the office by bike.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Viajan ustedes en avión?” mean?
+          options:
+            - text: Are you traveling by plane?
+            - text: Are you traveling by train?
+            - text: Do you like planes?
+            - text: Are you on vacation?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mis hijos van en metro.” mean?
+          options:
+            - text: My children go by subway.
+            - text: My children go by train.
+            - text: My children like the subway.
+            - text: My children are in the subway station.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say “on foot”?
+          options:
+            - text: en pie
+            - text: a pie
+            - text: por pie
+            - text: con pie
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Cómo vas al centro?” Which answer fits?
+          options:
+            - text: Al centro.
+            - text: A las tres.
+            - text: El martes.
+            - text: En taxi.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one takes “a”, not “en”?
+          options:
+            - text: caballo
+            - text: tren
+            - text: avión
+            - text: taxi
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I go by subway.
+          before: 'Voy '
+          after: ' metro.'
+          accept:
+            - text: en
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They travel by plane.
+          before: 'Viajan en '
+          after: .
+          accept:
+            - text: avión
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How do you go to the market? By bus. (polite)
+          before: ¿
+          after: ' va usted al mercado? En autobús.'
+          accept:
+            - text: Cómo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My grandfather goes on horseback.
+          before: 'Mi abuelo va '
+          after: ' caballo.'
+          accept:
+            - text: a
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I go to the park by bike.
+          before: ''
+          after: ' al parque en bicicleta.'
+          accept:
+            - text: Voy
+            - text: Yo voy
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We are going in Marta's car.
+          before: 'Vamos '
+          after: ' carro de Marta.'
+          accept:
+            - text: en el
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When it rains, I go by taxi.
+          answer:
+            text: Cuando llueve, voy en taxi.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: llueve
+                base: llover
+                reading: llueve
+                item: es:word:llover
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: taxi
+                base: taxi
+                reading: taxi
+                item: es:word:taxi
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: va
+              base: ir
+              reading: va
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My sister travels by train a lot.
+          answer:
+            text: Mi hermana viaja mucho en tren.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: viaja
+                base: viajar
+                reading: viaja
+                item: es:word:viajar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+          distractors:
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The tourists visit the city by bike.
+          answer:
+            text: Los turistas visitan la ciudad en bicicleta.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: turistas
+                base: turista
+                reading: turistas
+                item: es:word:turista
+              - surface: visitan
+                base: visitar
+                reading: visitan
+                item: es:word:visitar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: bicicleta
+                base: bicicleta
+                reading: bicicleta
+                item: es:word:bicicleta
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: visita
+              base: visita
+              reading: visita
+              item: es:word:visita
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I never go to the office by car.
+          answer:
+            text: Nunca voy a la oficina en carro.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: oficina
+                base: oficina
+                reading: oficina
+                item: es:word:oficina
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: carro
+                base: carro
+                reading: carro
+                item: es:word:carro
+          distractors:
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+            - surface: va
+              base: ir
+              reading: va
+              item: es:word:ir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: How do your children go to school? (polite)
+          answer:
+            text: ¿Cómo van sus hijos a la escuela?
+            tiles:
+              - surface: cómo
+                base: cómo
+                reading: cómo
+                item: es:word:cómo
+              - surface: van
+                base: ir
+                reading: van
+                item: es:word:ir
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+          distractors:
+            - surface: va
+              base: ir
+              reading: va
+              item: es:word:ir
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I like to travel by plane.
+          answer:
+            text: Me gusta viajar en avión.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: viajar
+                base: viajar
+                reading: viajar
+                item: es:word:viajar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: avión
+                base: avión
+                reading: avión
+                item: es:word:avión
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The train trip is very expensive.
+          answer:
+            text: El viaje en tren es muy caro.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: tren
+                base: tren
+                reading: tren
+                item: es:word:tren
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: caro
+                base: caro
+                reading: caro
+                item: es:word:caro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:going:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:going:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We are going to the mountains on Saturday.”?
+          options:
+            - text: Vamos en la montaña el sábado.
+            - text: Vamos a la montaña la sábado.
+            - text: Voy a la montaña el sábado.
+            - text: Vamos a la montaña el sábado.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to the supermarket by car.”?
+          options:
+            - text: Voy a el supermercado a carro.
+            - text: Voy al supermercado en carro.
+            - text: Voy en el supermercado a carro.
+            - text: Va al supermercado en carro.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Las turistas visitan el mercado.” mean?
+          options:
+            - text: The tourists work at the market.
+            - text: The tourists are visiting the market.
+            - text: The tourists are at the museum.
+            - text: The tourist is visiting the market.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one goes in the sky?
+          options:
+            - text: el avión
+            - text: el metro
+            - text: la bicicleta
+            - text: el carro
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Tú y yo ___ a la fiesta.” Which word is missing?
+          options:
+            - text: van
+            - text: vas
+            - text: vamos
+            - text: voy
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Where are they going?
+          before: '¿Adónde '
+          after: ' ellos?'
+          accept:
+            - text: van
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I go to work by bike.
+          before: 'Voy al trabajo '
+          after: ' bicicleta.'
+          accept:
+            - text: en
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like to travel.
+          before: 'Me gusta '
+          after: .
+          accept:
+            - text: viajar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In summer many people go to the beach.
+          answer:
+            text: En verano mucha gente va a la playa.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: verano
+                base: verano
+                reading: verano
+                item: es:word:verano
+              - surface: mucha
+                base: mucho
+                reading: mucha
+                item: es:word:mucho
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: va
+                base: ir
+                reading: va
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+          distractors:
+            - surface: van
+              base: ir
+              reading: van
+              item: es:word:ir
+            - surface: al
+              base: a
+              reading: al
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What time are you going to the office? (to a friend)
+          answer:
+            text: ¿A qué hora vas a la oficina?
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: vas
+                base: ir
+                reading: vas
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: oficina
+                base: oficina
+                reading: oficina
+                item: es:word:oficina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tiempo
+              match: weather
+              item: es:word:tiempo
+            - term: sol
+              match: sun
+              item: es:word:sol
+            - term: calor
+              match: heat
+              item: es:word:calor
+            - term: frío
+              match: cold
+              item: es:word:frío
+            - term: lluvia
+              match: rain
+              item: es:word:lluvia
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: viento
+              match: wind
+              item: es:word:viento
+            - term: nieve
+              match: snow
+              item: es:word:nieve
+            - term: primavera
+              match: spring
+              item: es:word:primavera
+            - term: verano
+              match: summer
+              item: es:word:verano
+            - term: otoño
+              match: fall
+              item: es:word:otoño
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: invierno
+              match: winter
+              item: es:word:invierno
+            - term: llover
+              match: to rain
+              item: es:word:llover
+            - term: cielo
+              match: sky
+              item: es:word:cielo
+            - term: nublado
+              match: cloudy
+              item: es:word:nublado
+            - term: clima
+              match: climate
+              item: es:word:clima
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: temperatura
+              match: temperature
+              item: es:word:temperatura
+            - term: caliente
+              match: hot
+              item: es:word:caliente
+            - term: fresco
+              match: cool
+              item: es:word:fresco
+            - term: seco
+              match: dry
+              item: es:word:seco
+            - term: fuerte
+              match: strong
+              item: es:word:fuerte
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: suave
+              match: soft
+              item: es:word:suave
+            - term: enero
+              match: January
+              item: es:word:enero
+            - term: febrero
+              match: February
+              item: es:word:febrero
+            - term: marzo
+              match: March
+              item: es:word:marzo
+            - term: abril
+              match: April
+              item: es:word:abril

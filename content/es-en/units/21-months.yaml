@@ -1,0 +1,1556 @@
+# A1 unit 21. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:months
+section: es-en:a1-2
+title: Months and dates
+status: published
+lessons:
+  - key: es-en:a1:months:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:enero
+      - es:word:febrero
+      - es:word:marzo
+      - es:word:abril
+      - es:word:mayo
+      - es:word:junio
+      - es:word:julio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comer
+              match: to eat
+              item: es:word:comer
+            - term: beber
+              match: to drink
+              item: es:word:beber
+            - term: comida
+              match: food
+              item: es:word:comida
+            - term: agua
+              match: water
+              item: es:word:agua
+            - term: pan
+              match: bread
+              item: es:word:pan
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: azúcar
+              match: sugar
+              item: es:word:azúcar
+            - term: sal
+              match: salt
+              item: es:word:sal
+            - term: jugo
+              match: juice
+              item: es:word:jugo
+            - term: bebida
+              match: drink
+              item: es:word:bebida
+            - term: vino
+              match: wine
+              item: es:word:vino
+  - key: es-en:a1:months:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:agosto
+      - es:word:septiembre
+      - es:word:octubre
+      - es:word:noviembre
+      - es:word:diciembre
+      - es:word:cuándo
+      - es:word:cumpleaños
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: leche
+              match: milk
+              item: es:word:leche
+            - term: café
+              match: coffee
+              item: es:word:café
+            - term: arroz
+              match: rice
+              item: es:word:arroz
+            - term: carne
+              match: meat
+              item: es:word:carne
+            - term: pollo
+              match: chicken
+              item: es:word:pollo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cerveza
+              match: beer
+              item: es:word:cerveza
+            - term: comer
+              match: to eat
+              item: es:word:comer
+            - term: beber
+              match: to drink
+              item: es:word:beber
+            - term: comida
+              match: food
+              item: es:word:comida
+            - term: agua
+              match: water
+              item: es:word:agua
+  - key: es-en:a1:months:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:fiesta
+      - es:word:cuando
+      - es:word:regalo
+      - es:word:invitado
+      - es:word:invitar
+      - es:word:vacaciones
+      - es:word:época
+      - es:word:siglo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pescado
+              match: fish
+              item: es:word:pescado
+            - term: huevo
+              match: egg
+              item: es:word:huevo
+            - term: queso
+              match: cheese
+              item: es:word:queso
+            - term: fruta
+              match: fruit
+              item: es:word:fruta
+            - term: té
+              match: tea
+              item: es:word:té
+  - key: es-en:a1:months:dates
+    type: grammar
+    title: Saying the date
+    status: published
+    items:
+      - es:grammar:dates
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The party is on May 3.”?
+          options:
+            - text: La fiesta es el tres de mayo.
+            - text: La fiesta es en tres de mayo.
+            - text: La fiesta es el mayo tres.
+            - text: La fiesta es el tres mayo.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Classes end in June.”?
+          options:
+            - text: Las clases terminan el junio.
+            - text: Las clases terminan a junio.
+            - text: Las clases terminan en junio.
+            - text: Las clases terminan de junio.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “January 1”?
+          options:
+            - text: el primero de enero
+            - text: el primer enero
+            - text: la primera de enero
+            - text: el enero primero
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Today is October 12.”?
+          options:
+            - text: Hoy es doce octubre.
+            - text: Hoy es doce de octubre.
+            - text: Hoy es octubre de doce.
+            - text: Hoy está doce de octubre.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El concierto es el quince de agosto.” mean?
+          options:
+            - text: The concert is on August 5.
+            - text: There are fifteen concerts in August.
+            - text: The concert is on April 15.
+            - text: The concert is on August 15.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Llegamos el treinta de noviembre.” mean?
+          options:
+            - text: We arrive on November 13.
+            - text: They arrive on November 30.
+            - text: We arrive in thirty days.
+            - text: We arrive on November 30.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “¿Qué día es hoy?” mean?
+          options:
+            - text: What day is it today?
+            - text: What time is it today?
+            - text: What do you do today?
+            - text: How many days are there?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In Mexico, someone writes 4/7. What date is it?
+          options:
+            - text: el siete de abril
+            - text: el cuatro de julio
+            - text: el cuatro de abril
+            - text: el siete de julio
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which month comes before “marzo”?
+          options:
+            - text: febrero
+            - text: abril
+            - text: mayo
+            - text: enero
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is written correctly?
+          options:
+            - text: el Dos de Diciembre
+            - text: el 2o Diciembre
+            - text: el dos de diciembre
+            - text: diciembre el dos
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The party is on September 20.
+          before: 'La fiesta es '
+          after: ' veinte de septiembre.'
+          accept:
+            - text: el
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Today is July 8.
+          before: 'Hoy es ocho '
+          after: ' julio.'
+          accept:
+            - text: de
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I arrive on April 1.
+          before: 'Llego el '
+          after: ' de abril.'
+          accept:
+            - text: primero
+            - text: uno
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is a lot of work in December.
+          before: 'Hay mucho trabajo '
+          after: ' diciembre.'
+          accept:
+            - text: en
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The museum opens on March 5.
+          before: 'El museo abre el cinco de '
+          after: .
+          accept:
+            - text: marzo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The concert is on February 11.
+          answer:
+            text: El concierto es el once de febrero.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: concierto
+                base: concierto
+                reading: concierto
+                item: es:word:concierto
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: once
+                base: once
+                reading: once
+                item: es:word:once
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: febrero
+                base: febrero
+                reading: febrero
+                item: es:word:febrero
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My vacation ends on August 31.
+          answer:
+            text: Mis vacaciones terminan el treinta y uno de agosto.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: vacaciones
+                base: vacaciones
+                reading: vacaciones
+                item: es:word:vacaciones
+              - surface: terminan
+                base: terminar
+                reading: terminan
+                item: es:word:terminar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: treinta
+                base: treinta
+                reading: treinta
+                item: es:word:treinta
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: uno
+                base: uno
+                reading: uno
+                item: es:word:uno
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: agosto
+                base: agosto
+                reading: agosto
+                item: es:word:agosto
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In November there are two parties.
+          answer:
+            text: En noviembre hay dos fiestas.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: noviembre
+                base: noviembre
+                reading: noviembre
+                item: es:word:noviembre
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: fiestas
+                base: fiesta
+                reading: fiestas
+                item: es:word:fiesta
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Carlos's party is in April.
+          answer:
+            text: La fiesta de Carlos es en abril.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Carlos
+                base: Carlos
+                reading: Carlos
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: abril
+                base: abril
+                reading: abril
+                item: es:word:abril
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Today is Monday, June 6.
+          answer:
+            text: Hoy es lunes, seis de junio.
+            tiles:
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: lunes
+                base: lunes
+                reading: lunes
+                item: es:word:lunes
+              - surface: seis
+                base: seis
+                reading: seis
+                item: es:word:seis
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: junio
+                base: junio
+                reading: junio
+                item: es:word:junio
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: There is no class on May 1.
+          answer:
+            text: No hay clase el primero de mayo.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: primero
+                base: primero
+                reading: primero
+                item: es:word:primero
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: mayo
+                base: mayo
+                reading: mayo
+                item: es:word:mayo
+          distractors:
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The store opens on October 3.
+          answer:
+            text: La tienda abre el tres de octubre.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+              - surface: abre
+                base: abrir
+                reading: abre
+                item: es:word:abrir
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: octubre
+                base: octubre
+                reading: octubre
+                item: es:word:octubre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: January has thirty-one days.
+          answer:
+            text: Enero tiene treinta y un días.
+            tiles:
+              - surface: enero
+                base: enero
+                reading: enero
+                item: es:word:enero
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: treinta
+                base: treinta
+                reading: treinta
+                item: es:word:treinta
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: días
+                base: día
+                reading: días
+                item: es:word:día
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:months:when
+    type: grammar
+    title: ¿Cuándo? and cuando
+    status: published
+    items:
+      - es:grammar:when
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When is the party?”?
+          options:
+            - text: ¿Cuando la fiesta es?
+            - text: ¿Qué es la fiesta?
+            - text: ¿Cuánto es la fiesta?
+            - text: ¿Cuándo es la fiesta?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When does your brother arrive? (to a friend)”?
+          options:
+            - text: ¿Cuándo llega tu hermano?
+            - text: ¿Cuándo llegas tu hermano?
+            - text: ¿Dónde llega tu hermano?
+            - text: ¿Cuánto llega tu hermano?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I sing when I am happy. (a man)”?
+          options:
+            - text: Canto cuando estoy contento.
+            - text: Canto cuánto estoy contento.
+            - text: Canto qué estoy contento.
+            - text: Canto como estoy contento.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “When I work, I drink coffee.”?
+          options:
+            - text: Cuando trabajar, bebo café.
+            - text: Cuando trabaja, bebo café.
+            - text: Cuando trabajo, bebo café.
+            - text: Cuánto trabajo, bebo café.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Cuándo terminan las vacaciones?” mean?
+          options:
+            - text: When does the vacation start?
+            - text: How long is the vacation?
+            - text: Where is the vacation?
+            - text: When does the vacation end?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Cuando mi padre llega, comemos.” mean?
+          options:
+            - text: My father arrives after we eat.
+            - text: When my father arrives, we eat.
+            - text: When does my father arrive to eat?
+            - text: When we arrive, my father eats.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Mi hija no habla cuando está enojada.” mean?
+          options:
+            - text: My daughter does not speak when she is angry.
+            - text: My daughter is angry when I do not speak.
+            - text: My daughter always speaks when she is angry.
+            - text: When does my daughter get angry?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¿Cuándo es el concierto?” Which answer fits?
+          options:
+            - text: En el parque.
+            - text: Es muy bueno.
+            - text: El doce de mayo.
+            - text: Doce músicos.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Someone answers “En julio.” What was the question?
+          options:
+            - text: ¿Dónde son tus vacaciones?
+            - text: ¿Cuántas vacaciones tienes?
+            - text: ¿Cómo son tus vacaciones?
+            - text: ¿Cuándo son tus vacaciones?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: When does “cuándo” have an accent?
+          options:
+            - text: in a question
+            - text: always
+            - text: never
+            - text: after a comma
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When is the class?
+          before: ¿
+          after: ' es la clase?'
+          accept:
+            - text: Cuándo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I listen to music when I am tired. (a man)
+          before: 'Escucho música '
+          after: ' estoy cansado.'
+          accept:
+            - text: cuando
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When do the guests arrive?
+          before: ¿
+          after: ' llegan los invitados?'
+          accept:
+            - text: Cuándo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When I study at home, I am alone. (a woman)
+          before: ''
+          after: ' estudio en casa, estoy sola.'
+          accept:
+            - text: Cuando
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When does the class end?
+          before: '¿Cuándo '
+          after: ' la clase?'
+          accept:
+            - text: termina
+            - text: acaba
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When is the school party?
+          answer:
+            text: ¿Cuándo es la fiesta de la escuela?
+            tiles:
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: fiesta
+                base: fiesta
+                reading: fiesta
+                item: es:word:fiesta
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+          distractors:
+            - surface: cuánto
+              base: cuánto
+              reading: cuánto
+              item: es:word:cuánto
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When I am sad, I eat chocolate.
+          answer:
+            text: Cuando estoy triste, como chocolate.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: triste
+                base: triste
+                reading: triste
+                item: es:word:triste
+              - surface: como
+                base: comer
+                reading: como
+                item: es:word:comer
+              - surface: chocolate
+                base: chocolate
+                reading: chocolate
+                item: es:word:chocolate
+          distractors:
+            - surface: cuánto
+              base: cuánto
+              reading: cuánto
+              item: es:word:cuánto
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My mother sings when she is alone.
+          answer:
+            text: Mi madre canta cuando está sola.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: canta
+                base: cantar
+                reading: canta
+                item: es:word:cantar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: sola
+                base: solo
+                reading: sola
+                item: es:word:solo
+          distractors:
+            - surface: cuánto
+              base: cuánto
+              reading: cuánto
+              item: es:word:cuánto
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 2
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: When do you eat? (polite)
+          answer:
+            text: ¿Cuándo come usted?
+            tiles:
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+              - surface: usted
+                base: usted
+                reading: usted
+                item: es:word:usted
+          distractors:
+            - surface: cuánto
+              base: cuánto
+              reading: cuánto
+              item: es:word:cuánto
+            - surface: comes
+              base: comer
+              reading: comes
+              item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+            - - 0
+              - 1
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: When there is no class, we listen to music.
+          answer:
+            text: Cuando no hay clase, escuchamos música.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: clase
+                base: clase
+                reading: clase
+                item: es:word:clase
+              - surface: escuchamos
+                base: escuchar
+                reading: escuchamos
+                item: es:word:escuchar
+              - surface: música
+                base: música
+                reading: música
+                item: es:word:música
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: cuánto
+              base: cuánto
+              reading: cuánto
+              item: es:word:cuánto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: I do not eat a lot when I am nervous. (a woman)
+          answer:
+            text: No como mucho cuando estoy nerviosa.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: como
+                base: comer
+                reading: como
+                item: es:word:comer
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: nerviosa
+                base: nervioso
+                reading: nerviosa
+                item: es:word:nervioso
+          distractors:
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When do Ana and Luis arrive at the hospital?
+          answer:
+            text: ¿Cuándo llegan Ana y Luis al hospital?
+            tiles:
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: llegan
+                base: llegar
+                reading: llegan
+                item: es:word:llegar
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: Luis
+                base: Luis
+                reading: Luis
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 5
+              - 6
+              - 4
+              - 3
+              - 2
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I do not answer when I am busy. (a woman)
+          answer:
+            text: No contesto cuando estoy ocupada.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: contesto
+                base: contestar
+                reading: contesto
+                item: es:word:contestar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: ocupada
+                base: ocupado
+                reading: ocupada
+                item: es:word:ocupado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:a1:months:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:months:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The party is on the first of June.”?
+          options:
+            - text: La fiesta es el primero de junio.
+            - text: La fiesta es en el primero junio.
+            - text: La fiesta es la primera junio.
+            - text: La fiesta está primero de junio.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When is your vacation? (to a friend)”?
+          options:
+            - text: ¿Cuándo es tus vacaciones?
+            - text: ¿Cuándo son tu vacaciones?
+            - text: ¿Cuándo son tus vacaciones?
+            - text: ¿Cuánto son tus vacaciones?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Hay veinte invitados en la fiesta.” mean?
+          options:
+            - text: The party is on the twentieth.
+            - text: There are twenty gifts at the party.
+            - text: I have twelve guests at my house.
+            - text: There are twenty guests at the party.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: How many months are there in a year?
+          options:
+            - text: diez
+            - text: veinte
+            - text: doce
+            - text: siete
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: A hundred years are…
+          options:
+            - text: un siglo
+            - text: un mes
+            - text: una semana
+            - text: un momento
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Sofía's party is on October 9.
+          before: 'La fiesta de Sofía es el nueve '
+          after: ' octubre.'
+          accept:
+            - text: de
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a gift from my parents.
+          before: 'Es un '
+          after: ' de mis padres.'
+          accept:
+            - text: regalo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When there is a party, I dance a lot.
+          before: ''
+          after: ' hay una fiesta, bailo mucho.'
+          accept:
+            - text: Cuando
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The store does not open in August.
+          answer:
+            text: La tienda no abre en agosto.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: abre
+                base: abrir
+                reading: abre
+                item: es:word:abrir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: agosto
+                base: agosto
+                reading: agosto
+                item: es:word:agosto
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When do classes end?
+          answer:
+            text: ¿Cuándo terminan las clases?
+            tiles:
+              - surface: cuándo
+                base: cuándo
+                reading: cuándo
+                item: es:word:cuándo
+              - surface: terminan
+                base: terminar
+                reading: terminan
+                item: es:word:terminar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: clases
+                base: clase
+                reading: clases
+                item: es:word:clase
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: día
+              match: day
+              item: es:word:día
+            - term: semana
+              match: week
+              item: es:word:semana
+            - term: lunes
+              match: Monday
+              item: es:word:lunes
+            - term: martes
+              match: Tuesday
+              item: es:word:martes
+            - term: miércoles
+              match: Wednesday
+              item: es:word:miércoles
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jueves
+              match: Thursday
+              item: es:word:jueves
+            - term: viernes
+              match: Friday
+              item: es:word:viernes
+            - term: sábado
+              match: Saturday
+              item: es:word:sábado
+            - term: domingo
+              match: Sunday
+              item: es:word:domingo
+            - term: fin de semana
+              match: weekend
+              item: es:word:fin_de_semana
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mes
+              match: month
+              item: es:word:mes
+            - term: cada
+              match: each
+              item: es:word:cada
+            - term: a veces
+              match: sometimes
+              item: es:word:a_veces
+            - term: vez
+              match: time
+              item: es:word:vez
+            - term: hacer
+              match: to do
+              item: es:word:hacer
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: normal
+              match: normal
+              item: es:word:normal
+            - term: siguiente
+              match: next
+              item: es:word:siguiente
+            - term: último
+              match: last
+              item: es:word:último
+            - term: primero
+              match: first
+              item: es:word:primero
+            - term: segundo
+              match: second
+              item: es:word:segundo
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: próximo
+              match: next
+              item: es:word:próximo
+            - term: hora
+              match: hour
+              item: es:word:hora
+            - term: minuto
+              match: minute
+              item: es:word:minuto
+            - term: medio
+              match: half
+              item: es:word:medio
+            - term: momento
+              match: moment
+              item: es:word:momento

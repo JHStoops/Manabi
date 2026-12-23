@@ -1,0 +1,1345 @@
+# A1 unit 15. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:feelings
+section: es-en:a1-1
+title: How are you?
+status: published
+lessons:
+  - key: es-en:a1:feelings:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:contento
+      - es:word:triste
+      - es:word:cansado
+      - es:word:ocupado
+      - es:word:nervioso
+      - es:word:enojado
+      - es:word:preocupado
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: en
+              match: in
+              item: es:word:en
+            - term: escuela
+              match: school
+              item: es:word:escuela
+            - term: clase
+              match: class
+              item: es:word:clase
+            - term: alumno
+              match: student
+              item: es:word:alumno
+            - term: maestro
+              match: teacher
+              item: es:word:maestro
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: respuesta
+              match: answer
+              item: es:word:respuesta
+            - term: estudiar
+              match: to study
+              item: es:word:estudiar
+            - term: hablar
+              match: to speak
+              item: es:word:hablar
+            - term: escuchar
+              match: to listen to
+              item: es:word:escuchar
+            - term: como
+              match: like
+              item: es:word:como
+  - key: es-en:a1:feelings:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:hoy
+      - es:word:así
+      - es:word:más_o_menos
+      - es:word:feliz
+      - es:word:tan
+      - es:word:sano
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: colegio
+              match: school
+              item: es:word:colegio
+            - term: compañero
+              match: classmate
+              item: es:word:compañero
+            - term: tarea
+              match: homework
+              item: es:word:tarea
+            - term: página
+              match: page
+              item: es:word:página
+            - term: palabra
+              match: word
+              item: es:word:palabra
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: preguntar
+              match: to ask
+              item: es:word:preguntar
+            - term: contestar
+              match: to answer
+              item: es:word:contestar
+            - term: lengua
+              match: language
+              item: es:word:lengua
+            - term: en
+              match: in
+              item: es:word:en
+            - term: escuela
+              match: school
+              item: es:word:escuela
+  - key: es-en:a1:feelings:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:solo
+      - es:word:seguro
+      - es:word:abierto
+      - es:word:cerrado
+      - es:word:lleno
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: letra
+              match: letter
+              item: es:word:letra
+            - term: frase
+              match: sentence
+              item: es:word:frase
+            - term: ejemplo
+              match: example
+              item: es:word:ejemplo
+            - term: ejercicio
+              match: exercise
+              item: es:word:ejercicio
+            - term: pregunta
+              match: question
+              item: es:word:pregunta
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: idioma
+              match: language
+              item: es:word:idioma
+            - term: en
+              match: in
+              item: es:word:en
+            - term: escuela
+              match: school
+              item: es:word:escuela
+            - term: clase
+              match: class
+              item: es:word:clase
+            - term: alumno
+              match: student
+              item: es:word:alumno
+  - key: es-en:a1:feelings:estar-feelings
+    type: grammar
+    title: How are you? estar + feeling
+    status: published
+    items:
+      - es:grammar:estar-feelings
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How are you? (to a friend)”?
+          options:
+            - text: ¿Cómo eres?
+            - text: ¿Cómo está?
+            - text: ¿Quién estás?
+            - text: ¿Cómo estás?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am tired. (a woman)”?
+          options:
+            - text: Soy cansada.
+            - text: Estoy cansado.
+            - text: Tengo cansada.
+            - text: Estoy cansada.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My parents are very happy today.”?
+          options:
+            - text: Mis padres son muy contentos hoy.
+            - text: Mis padres están muy contento hoy.
+            - text: Mis padres está muy contentos hoy.
+            - text: Mis padres están muy contentos hoy.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are well, thank you.”?
+          options:
+            - text: Estamos bien, gracias.
+            - text: Somos bien, gracias.
+            - text: Estamos buenos, gracias.
+            - text: Están bien, gracias.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi jefe está enojado.” mean?
+          options:
+            - text: My boss is busy.
+            - text: My boss is tired.
+            - text: My boss is angry.
+            - text: My boss is happy.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Por favor, ¿está ocupada esta silla?” mean?
+          options:
+            - text: Please, is this chair new?
+            - text: Excuse me, is this chair taken?
+            - text: Where is this chair, please?
+            - text: Is this chair comfortable?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Someone asks “¿Cómo está usted?” Which answer fits?
+          options:
+            - text: Muy bien, gracias.
+            - text: Soy alto.
+            - text: Me llamo Luis.
+            - text: Estoy en casa.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Ana and Sofía have worked all day. They are…
+          options:
+            - text: cansadas
+            - text: cansados
+            - text: cansada
+            - text: cansan
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: A friend asks how you are. Which answer is right?
+          options:
+            - text: Estoy bueno.
+            - text: Soy bien.
+            - text: Estoy bien.
+            - text: Soy mal.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Triste” is the opposite of…
+          options:
+            - text: nervioso
+            - text: ocupado
+            - text: lleno
+            - text: feliz
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am very nervous. (a man)
+          before: ''
+          after: ' muy nervioso.'
+          accept:
+            - text: Estoy
+            - text: Yo estoy
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Are you sad? (to a friend)
+          before: ¿
+          after: ' triste?'
+          accept:
+            - text: Estás
+            - text: tú estás
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My sister is busy.
+          before: 'Mi hermana está '
+          after: .
+          accept:
+            - text: ocupada
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: How are you? (polite)
+          before: '¿Cómo '
+          after: ' usted?'
+          accept:
+            - text: está
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are worried. (men)
+          before: 'Están '
+          after: .
+          accept:
+            - text: preocupados
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: estar
+          accept:
+            - text: estoy
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ellas
+          word: estar
+          accept:
+            - text: están
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My grandmother is happy today.
+          answer:
+            text: Mi abuela está contenta hoy.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: contenta
+                base: contento
+                reading: contenta
+                item: es:word:contento
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: contento
+              base: contento
+              reading: contento
+              item: es:word:contento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am tired, but I am well. (a man)
+          answer:
+            text: Estoy cansado, pero estoy bien.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: cansado
+                base: cansado
+                reading: cansado
+                item: es:word:cansado
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+          distractors:
+            - surface: soy
+              base: ser
+              reading: soy
+              item: es:word:ser
+            - surface: bueno
+              base: bueno
+              reading: bueno
+              item: es:word:bueno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The children are very sad.
+          answer:
+            text: Los niños están muy tristes.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: tristes
+                base: triste
+                reading: tristes
+                item: es:word:triste
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: triste
+              base: triste
+              reading: triste
+              item: es:word:triste
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Are you angry with your brother? (to a man)
+          answer:
+            text: ¿Estás enojado con tu hermano?
+            tiles:
+              - surface: estás
+                base: estar
+                reading: estás
+                item: es:word:estar
+              - surface: enojado
+                base: enojado
+                reading: enojado
+                item: es:word:enojado
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+          distractors:
+            - surface: eres
+              base: ser
+              reading: eres
+              item: es:word:ser
+            - surface: enojada
+              base: enojado
+              reading: enojada
+              item: es:word:enojado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We are very busy at work. (women)
+          answer:
+            text: Estamos muy ocupadas en el trabajo.
+            tiles:
+              - surface: estamos
+                base: estar
+                reading: estamos
+                item: es:word:estar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: ocupadas
+                base: ocupado
+                reading: ocupadas
+                item: es:word:ocupado
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The bank is closed.
+          answer:
+            text: El banco está cerrado.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: banco
+                base: banco
+                reading: banco
+                item: es:word:banco
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: cerrado
+                base: cerrado
+                reading: cerrado
+                item: es:word:cerrado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: es-en:a1:feelings:ser-vs-estar
+    type: grammar
+    title: ser or estar?
+    status: published
+    items:
+      - es:grammar:ser-vs-estar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Luis is tall.”?
+          options:
+            - text: Luis está alto.
+            - text: Luis hay alto.
+            - text: Luis es alto.
+            - text: Luis tiene alto.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Luis is at the store.”?
+          options:
+            - text: Luis es en la tienda.
+            - text: Luis hay en la tienda.
+            - text: Luis son en la tienda.
+            - text: Luis está en la tienda.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We are Mexican and we are in Spain.”?
+          options:
+            - text: Estamos mexicanos y somos en España.
+            - text: Somos mexicanos y estamos en España.
+            - text: Somos mexicanos y somos en España.
+            - text: Estamos mexicanos y estamos en España.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The door is open.”?
+          options:
+            - text: La puerta es abierta.
+            - text: La puerta está abierta.
+            - text: La puerta hay abierta.
+            - text: La puerta está abierto.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi hija es tranquila, pero hoy está nerviosa.” mean?
+          options:
+            - text: My daughter is nervous, but today she is calm.
+            - text: My daughter is calm today.
+            - text: My daughter is a calm person, but today she is nervous.
+            - text: My daughter is always nervous.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Estoy segura.” mean?
+          options:
+            - text: I am alone. (a woman)
+            - text: It is safe.
+            - text: I am sure. (a woman)
+            - text: She is sure.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Mi casa ___ en el centro.” Which word is missing?
+          options:
+            - text: es
+            - text: está
+            - text: hay
+            - text: tiene
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Mi casa ___ grande.” Which word is missing?
+          options:
+            - text: está
+            - text: hay
+            - text: es
+            - text: tiene
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “El vaso ___ lleno.” (full right now) Which word is missing?
+          options:
+            - text: es
+            - text: son
+            - text: hay
+            - text: está
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one asks what a person is like?
+          options:
+            - text: ¿Cómo es Ana?
+            - text: ¿Cómo está Ana?
+            - text: ¿Dónde está Ana?
+            - text: ¿Quién es Ana?
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am from Chile.
+          before: ''
+          after: ' de Chile.'
+          accept:
+            - text: Soy
+            - text: Yo soy
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am at the bank.
+          before: ''
+          after: ' en el banco.'
+          accept:
+            - text: Estoy
+            - text: Yo estoy
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My brother is a lawyer.
+          before: 'Mi hermano '
+          after: ' abogado.'
+          accept:
+            - text: es
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: ella (what she is)
+          word: ser
+          accept:
+            - text: es
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My brother is tired.
+          before: 'Mi hermano '
+          after: ' cansado.'
+          accept:
+            - text: está
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The windows are closed.
+          before: 'Las ventanas '
+          after: ' cerradas.'
+          accept:
+            - text: están
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: These chairs are very comfortable.
+          before: 'Estas sillas '
+          after: ' muy cómodas.'
+          accept:
+            - text: son
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bag is full.
+          answer:
+            text: La bolsa está llena.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: bolsa
+                base: bolsa
+                reading: bolsa
+                item: es:word:bolsa
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: llena
+                base: lleno
+                reading: llena
+                item: es:word:lleno
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: lleno
+              base: lleno
+              reading: lleno
+              item: es:word:lleno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My boss is a nice man, but today he is angry.
+          answer:
+            text: Mi jefe es simpático, pero hoy está enojado.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: jefe
+                base: jefe
+                reading: jefe
+                item: es:word:jefe
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: simpático
+                base: simpático
+                reading: simpático
+                item: es:word:simpático
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: enojado
+                base: enojado
+                reading: enojado
+                item: es:word:enojado
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: estoy
+              base: estar
+              reading: estoy
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 7
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The apartment is small and it is far from the center.
+          answer:
+            text: El apartamento es pequeño y está lejos del centro.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: apartamento
+                base: apartamento
+                reading: apartamento
+                item: es:word:apartamento
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: pequeño
+                base: pequeño
+                reading: pequeño
+                item: es:word:pequeño
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: lejos
+                base: lejos
+                reading: lejos
+                item: es:word:lejos
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: centro
+                base: centro
+                reading: centro
+                item: es:word:centro
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Ana is alone at home.
+          answer:
+            text: Ana está sola en casa.
+            tiles:
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: sola
+                base: solo
+                reading: sola
+                item: es:word:solo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: solo
+              base: solo
+              reading: solo
+              item: es:word:solo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My parents are doctors and they are at the hospital.
+          answer:
+            text: Mis padres son médicos y están en el hospital.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: padres
+                base: padre
+                reading: padres
+                item: es:word:padre
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: médicos
+                base: médico
+                reading: médicos
+                item: es:word:médico
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Is the bank open today?
+          answer:
+            text: ¿Está abierto el banco hoy?
+            tiles:
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: abierto
+                base: abierto
+                reading: abierto
+                item: es:word:abierto
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: banco
+                base: banco
+                reading: banco
+                item: es:word:banco
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:a1:feelings:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:feelings:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “So-so. And you? (to a friend)”?
+          options:
+            - text: Más y menos. ¿Y tú?
+            - text: Menos o más. ¿Y usted?
+            - text: Muy bien. ¿Y tú?
+            - text: Más o menos. ¿Y tú?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The bank is closed today.”?
+          options:
+            - text: El banco es cerrado hoy.
+            - text: El banco está cerrado hoy.
+            - text: El banco hay cerrado hoy.
+            - text: El banco está cerrada hoy.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Mi abuelo está sano y contento.” mean?
+          options:
+            - text: My grandfather is old and tired.
+            - text: My grandfather is alone and sad.
+            - text: My grandfather is healthy and happy.
+            - text: My grandfather is nice and tall.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: You have an exam in five minutes. You are…
+          options:
+            - text: cerrado
+            - text: lleno
+            - text: sano
+            - text: nervioso
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Are you busy? (to a friend, a woman)
+          before: '¿Estás '
+          after: '?'
+          accept:
+            - text: ocupada
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am not sure. (a man)
+          before: 'No estoy '
+          after: .
+          accept:
+            - text: seguro
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The door is not open.
+          before: 'La puerta no '
+          after: ' abierta.'
+          accept:
+            - text: está
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Who is angry?
+          before: '¿Quién '
+          after: ' enojado?'
+          accept:
+            - text: está
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My mother is not so worried today.
+          answer:
+            text: Mi madre no está tan preocupada hoy.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: tan
+                base: tan
+                reading: tan
+                item: es:word:tan
+              - surface: preocupada
+                base: preocupado
+                reading: preocupada
+                item: es:word:preocupado
+              - surface: hoy
+                base: hoy
+                reading: hoy
+                item: es:word:hoy
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: preocupado
+              base: preocupado
+              reading: preocupado
+              item: es:word:preocupado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 6
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am happy in my new house.
+          answer:
+            text: Estoy feliz en mi casa nueva.
+            tiles:
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: feliz
+                base: feliz
+                reading: feliz
+                item: es:word:feliz
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: estar
+              match: to be
+              item: es:word:estar
+            - term: aquí
+              match: here
+              item: es:word:aquí
+            - term: ahí
+              match: there
+              item: es:word:ahí
+            - term: cerca
+              match: near
+              item: es:word:cerca
+            - term: lejos
+              match: far
+              item: es:word:lejos
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: allí
+              match: there
+              item: es:word:allí
+            - term: a
+              match: to
+              item: es:word:a
+            - term: sobre
+              match: on
+              item: es:word:sobre
+            - term: entre
+              match: between
+              item: es:word:entre
+            - term: cerca de
+              match: near
+              item: es:word:cerca_de
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: allá
+              match: there
+              item: es:word:allá
+            - term: lado
+              match: side
+              item: es:word:lado
+            - term: frente
+              match: front
+              item: es:word:frente
+            - term: centro
+              match: center
+              item: es:word:centro
+            - term: calle
+              match: street
+              item: es:word:calle
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: plaza
+              match: square
+              item: es:word:plaza
+            - term: parque
+              match: park
+              item: es:word:parque
+            - term: banco
+              match: bank
+              item: es:word:banco
+            - term: esquina
+              match: corner
+              item: es:word:esquina
+            - term: tienda
+              match: store
+              item: es:word:tienda
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hospital
+              match: hospital
+              item: es:word:hospital
+            - term: casa
+              match: house
+              item: es:word:casa
+            - term: apartamento
+              match: apartment
+              item: es:word:apartamento
+            - term: cocina
+              match: kitchen
+              item: es:word:cocina
+            - term: baño
+              match: bathroom
+              item: es:word:baño

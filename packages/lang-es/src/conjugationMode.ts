@@ -218,7 +218,7 @@ export const conjugationMode: PracticeMode = {
   id: 'conjugation',
   title: 'Conjugation',
   description: 'Pick tenses and conjugate verbs: hablo, comí, viviré and more.',
-  recommendedFrom: { levelCode: 'A1', unit: 6 },
+  recommendedFrom: { levelCode: 'A1', unit: 11 },
   options: FORMS.map(({ id, label, teaches }) => ({
     id,
     label,

@@ -1,0 +1,1439 @@
+# A1 unit 4. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:people
+section: es-en:a1-1
+title: People
+status: published
+lessons:
+  - key: es-en:a1:people:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:hombre
+      - es:word:mujer
+      - es:word:niño
+      - es:word:bebé
+      - es:word:persona
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+            - term: no
+              match: no
+              item: es:word:no
+            - term: gracias
+              match: thank you
+              item: es:word:gracias
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: buenas tardes
+              match: good afternoon
+              item: es:word:buenas_tardes
+            - term: buenas noches
+              match: good night
+              item: es:word:buenas_noches
+            - term: hasta luego
+              match: see you later
+              item: es:word:hasta_luego
+            - term: por favor
+              match: please
+              item: es:word:por_favor
+            - term: de nada
+              match: you're welcome
+              item: es:word:de_nada
+  - key: es-en:a1:people:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:muchacho
+      - es:word:joven
+      - es:word:viejo
+      - es:word:adulto
+      - es:word:gente
+      - es:word:quién
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: yo
+              match: I
+              item: es:word:yo
+            - term: tú
+              match: you
+              item: es:word:tú
+            - term: ser
+              match: to be
+              item: es:word:ser
+            - term: estudiante
+              match: student
+              item: es:word:estudiante
+            - term: profesor
+              match: teacher
+              item: es:word:profesor
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: muy
+              match: very
+              item: es:word:muy
+            - term: bueno
+              match: good
+              item: es:word:bueno
+            - term: hola
+              match: hello
+              item: es:word:hola
+            - term: adiós
+              match: goodbye
+              item: es:word:adiós
+            - term: sí
+              match: yes
+              item: es:word:sí
+  - key: es-en:a1:people:noun-gender
+    type: grammar
+    title: 'el and la: the'
+    status: published
+    items:
+      - es:grammar:noun-gender
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “the woman”?
+          options:
+            - text: el mujer
+            - text: la mujera
+            - text: la mujer
+            - text: lo mujer
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “the man”?
+          options:
+            - text: la hombre
+            - text: el hombro
+            - text: el hombre
+            - text: lo hombre
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “the city”?
+          options:
+            - text: el ciudad
+            - text: las ciudad
+            - text: la ciudad
+            - text: lo ciudad
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The girl's name is Lucía.”?
+          options:
+            - text: La niña se llama Lucía.
+            - text: El niña se llama Lucía.
+            - text: La niño se llama Lucía.
+            - text: El niño se llama Lucía.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El muchacho es mexicano.” mean?
+          options:
+            - text: The girl is Mexican.
+            - text: The boy is Mexican.
+            - text: A boy from Mexico is here.
+            - text: Mexico is a country.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “La gente es buena.” mean?
+          options:
+            - text: People are good.
+            - text: The person is a good friend.
+            - text: The city is good.
+            - text: He is good.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which word goes before “persona”?
+          options:
+            - text: el
+            - text: los
+            - text: la
+            - text: lo
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word goes before “nombre”?
+          options:
+            - text: la
+            - text: las
+            - text: lo
+            - text: el
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word goes before “niño”?
+          options:
+            - text: la
+            - text: las
+            - text: el
+            - text: una
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is right when you talk about Mr. López?
+          options:
+            - text: Señor López es profesor.
+            - text: La señor López es profesor.
+            - text: El señor López es profesor.
+            - text: Lo señor López es profesor.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The woman is Colombian.
+          before: ''
+          after: ' mujer es colombiana.'
+          accept:
+            - text: La
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The man is my teacher.
+          before: ''
+          after: ' hombre es mi profesor.'
+          accept:
+            - text: El
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The boy is from Chile.
+          before: ''
+          after: ' niño es de Chile.'
+          accept:
+            - text: El
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The person is my friend Ana.
+          before: ''
+          after: ' persona es mi amiga Ana.'
+          accept:
+            - text: La
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What country are the people from?
+          before: '¿De qué país es '
+          after: ' gente?'
+          accept:
+            - text: la
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The girl is from Peru.
+          answer:
+            text: La niña es de Perú.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: niña
+                base: niño
+                reading: niña
+                item: es:word:niño
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Perú
+                base: Perú
+                reading: Perú
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: niño
+              base: niño
+              reading: niño
+              item: es:word:niño
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The young man is my friend.
+          answer:
+            text: El joven es mi amigo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: joven
+                base: joven
+                reading: joven
+                item: es:word:joven
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: mujer
+              base: mujer
+              reading: mujer
+              item: es:word:mujer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The city is very pretty.
+          answer:
+            text: La ciudad es muy bonita.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: bonita
+                base: bonito
+                reading: bonita
+                item: es:word:bonito
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: bonito
+              base: bonito
+              reading: bonito
+              item: es:word:bonito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Mr. Pérez is a teacher.
+          answer:
+            text: El señor Pérez es profesor.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: señor
+                base: señor
+                reading: señor
+                item: es:word:señor
+              - surface: Pérez
+                base: Pérez
+                reading: Pérez
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: profesor
+                base: profesor
+                reading: profesor
+                item: es:word:profesor
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Who is the woman?
+          answer:
+            text: ¿Quién es la mujer?
+            tiles:
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mujer
+                base: mujer
+                reading: mujer
+                item: es:word:mujer
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: The man and the woman are Spanish.
+          answer:
+            text: El hombre y la mujer son españoles.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mujer
+                base: mujer
+                reading: mujer
+                item: es:word:mujer
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: españoles
+                base: español
+                reading: españoles
+                item: es:word:español
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: española
+              base: español
+              reading: española
+              item: es:word:español
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The baby is a girl.
+          answer:
+            text: El bebé es una niña.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: niña
+                base: niño
+                reading: niña
+                item: es:word:niño
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The girl is English and the boy is French.
+          answer:
+            text: La muchacha es inglesa y el muchacho es francés.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: muchacha
+                base: muchacho
+                reading: muchacha
+                item: es:word:muchacho
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: inglesa
+                base: inglés
+                reading: inglesa
+                item: es:word:inglés
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: muchacho
+                base: muchacho
+                reading: muchacho
+                item: es:word:muchacho
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: francés
+                base: francés
+                reading: francés
+                item: es:word:francés
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: es-en:a1:people:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:alto
+      - es:word:bajo
+      - es:word:guapo
+      - es:word:inteligente
+      - es:word:simpático
+      - es:word:tímido
+      - es:word:rubio
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: usted
+              match: you
+              item: es:word:usted
+            - term: amigo
+              match: friend
+              item: es:word:amigo
+            - term: señor
+              match: Mr.
+              item: es:word:señor
+            - term: y
+              match: and
+              item: es:word:y
+            - term: buenos días
+              match: good morning
+              item: es:word:buenos_días
+  - key: es-en:a1:people:indefinite-article
+    type: grammar
+    title: 'un and una: a, an'
+    status: published
+    items:
+      - es:grammar:indefinite-article
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “a man”?
+          options:
+            - text: una hombre
+            - text: el hombre
+            - text: un mujer
+            - text: un hombre
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “a city”?
+          options:
+            - text: un ciudad
+            - text: la ciudad
+            - text: una ciudad
+            - text: uno ciudad
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is a good friend.”?
+          options:
+            - text: Ella es un buena amiga.
+            - text: Ella es una buen amiga.
+            - text: Ella es un buen amiga.
+            - text: Ella es una buena amiga.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He is a tall man.”?
+          options:
+            - text: Es una hombre alto.
+            - text: Es un hombre alta.
+            - text: Es el hombre alto.
+            - text: Es un hombre alto.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “I am a student.”?
+          options:
+            - text: Soy el estudiante.
+            - text: Soy estudiante.
+            - text: Soy un estudiantes.
+            - text: Soy uno estudiante.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Es una persona inteligente.” mean?
+          options:
+            - text: The person is short.
+            - text: He or she is an intelligent person.
+            - text: They are intelligent people.
+            - text: Who is intelligent?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Un niño tímido.” mean?
+          options:
+            - text: The shy boy.
+            - text: A shy girl.
+            - text: A tall boy.
+            - text: A shy boy.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word goes before “país”?
+          options:
+            - text: una
+            - text: la
+            - text: unas
+            - text: un
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word goes before “mujer”?
+          options:
+            - text: un
+            - text: uno
+            - text: el
+            - text: una
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: un bueno amigo
+            - text: una buen amigo
+            - text: un buen amigo
+            - text: un buena amigo
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Bogotá is a city.
+          before: 'Bogotá es '
+          after: ' ciudad.'
+          accept:
+            - text: una
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Peru is a country.
+          before: 'Perú es '
+          after: ' país.'
+          accept:
+            - text: un
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He is a nice boy.
+          before: 'Es '
+          after: ' muchacho simpático.'
+          accept:
+            - text: un
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is a tall woman.
+          before: 'Es '
+          after: ' mujer alta.'
+          accept:
+            - text: una
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He is a good teacher.
+          before: 'Es un '
+          after: ' profesor.'
+          accept:
+            - text: buen
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Luis is a very nice person.
+          answer:
+            text: Luis es una persona muy simpática.
+            tiles:
+              - surface: Luis
+                base: Luis
+                reading: Luis
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: persona
+                base: persona
+                reading: persona
+                item: es:word:persona
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: simpática
+                base: simpático
+                reading: simpática
+                item: es:word:simpático
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: simpático
+              base: simpático
+              reading: simpático
+              item: es:word:simpático
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She is a shy girl.
+          answer:
+            text: Es una niña tímida.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: niña
+                base: niño
+                reading: niña
+                item: es:word:niño
+              - surface: tímida
+                base: tímido
+                reading: tímida
+                item: es:word:tímido
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: tímido
+              base: tímido
+              reading: tímido
+              item: es:word:tímido
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My friend is a tall, blond man.
+          answer:
+            text: Mi amigo es un hombre alto y rubio.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: amigo
+                base: amigo
+                reading: amigo
+                item: es:word:amigo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: alto
+                base: alto
+                reading: alto
+                item: es:word:alto
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: rubio
+                base: rubio
+                reading: rubio
+                item: es:word:rubio
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: rubia
+              base: rubio
+              reading: rubia
+              item: es:word:rubio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 7
+              - 6
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Ana is a good friend.
+          answer:
+            text: Ana es una buena amiga.
+            tiles:
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: buena
+                base: bueno
+                reading: buena
+                item: es:word:bueno
+              - surface: amiga
+                base: amigo
+                reading: amiga
+                item: es:word:amigo
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: buen
+              base: bueno
+              reading: buen
+              item: es:word:bueno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: He is a short old man.
+          answer:
+            text: Es un hombre viejo y bajo.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: viejo
+                base: viejo
+                reading: viejo
+                item: es:word:viejo
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: bajo
+                base: bajo
+                reading: bajo
+                item: es:word:bajo
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: baja
+              base: bajo
+              reading: baja
+              item: es:word:bajo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 5
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: Who is Marta? She is a young woman from Cuba.
+          answer:
+            text: ¿Quién es Marta? Es una joven de Cuba.
+            tiles:
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: Marta
+                base: Marta
+                reading: Marta
+              - surface: Es
+                base: ser
+                reading: Es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: joven
+                base: joven
+                reading: joven
+                item: es:word:joven
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Cuba
+                base: Cuba
+                reading: Cuba
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: qué
+              base: qué
+              reading: qué
+              item: es:word:qué
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a pretty country.
+          answer:
+            text: Es un país bonito.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+              - surface: bonito
+                base: bonito
+                reading: bonito
+                item: es:word:bonito
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: A man and a woman.
+          answer:
+            text: Un hombre y una mujer.
+            tiles:
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: mujer
+                base: mujer
+                reading: mujer
+                item: es:word:mujer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: es-en:a1:people:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:people:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The children are very shy.”?
+          options:
+            - text: Los niños es muy tímido.
+            - text: El niño son muy tímidos.
+            - text: Las niñas es muy tímidas.
+            - text: Los niños son muy tímidos.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is the tall boy?”?
+          options:
+            - text: ¿Qué es el muchacho alto?
+            - text: ¿Quién es el muchacho bajo?
+            - text: ¿Quién es el muchacho alto?
+            - text: ¿Quién es la muchacha alta?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “La mujer rubia es mi amiga.” mean?
+          options:
+            - text: The tall woman is my friend.
+            - text: The blonde woman is my friend.
+            - text: My friend is a blond man.
+            - text: The blonde woman is a teacher.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word means many people, but takes “la” and “es”?
+          options:
+            - text: personas
+            - text: adultos
+            - text: gente
+            - text: niños
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He is an adult, but she is a girl.
+          before: 'Él es un adulto, pero ella es '
+          after: ' niña.'
+          accept:
+            - text: una
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The baby's name is Mateo.
+          before: ''
+          after: ' bebé se llama Mateo.'
+          accept:
+            - text: El
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend is young and handsome.
+          before: 'Mi amigo es '
+          after: ' y guapo.'
+          accept:
+            - text: joven
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She is a very intelligent person.
+          answer:
+            text: Es una persona muy inteligente.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: persona
+                base: persona
+                reading: persona
+                item: es:word:persona
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: inteligente
+                base: inteligente
+                reading: inteligente
+                item: es:word:inteligente
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: hombre
+              base: hombre
+              reading: hombre
+              item: es:word:hombre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The old man is Italian.
+          answer:
+            text: El hombre viejo es italiano.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: viejo
+                base: viejo
+                reading: viejo
+                item: es:word:viejo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: italiano
+                base: italiano
+                reading: italiano
+                item: es:word:italiano
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: italiana
+              base: italiano
+              reading: italiana
+              item: es:word:italiano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The short man is from Argentina.
+          answer:
+            text: El hombre bajo es de Argentina.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: hombre
+                base: hombre
+                reading: hombre
+                item: es:word:hombre
+              - surface: bajo
+                base: bajo
+                reading: bajo
+                item: es:word:bajo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: Argentina
+                base: Argentina
+                reading: Argentina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dónde
+              match: where
+              item: es:word:dónde
+            - term: país
+              match: country
+              item: es:word:país
+            - term: ciudad
+              match: city
+              item: es:word:ciudad
+            - term: pero
+              match: but
+              item: es:word:pero
+            - term: su
+              match: his
+              item: es:word:su
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: o
+              match: or
+              item: es:word:o
+            - term: un
+              match: a
+              item: es:word:un
+            - term: mexicano
+              match: Mexican
+              item: es:word:mexicano
+            - term: colombiano
+              match: Colombian
+              item: es:word:colombiano
+            - term: argentino
+              match: Argentinian
+              item: es:word:argentino
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: chileno
+              match: Chilean
+              item: es:word:chileno
+            - term: peruano
+              match: Peruvian
+              item: es:word:peruano
+            - term: cubano
+              match: Cuban
+              item: es:word:cubano
+            - term: estadounidense
+              match: American
+              item: es:word:estadounidense
+            - term: brasileño
+              match: Brazilian
+              item: es:word:brasileño
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: francés
+              match: French
+              item: es:word:francés
+            - term: italiano
+              match: Italian
+              item: es:word:italiano
+            - term: alemán
+              match: German
+              item: es:word:alemán
+            - term: chino
+              match: Chinese
+              item: es:word:chino
+            - term: japonés
+              match: Japanese
+              item: es:word:japonés
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: portugués
+              match: Portuguese
+              item: es:word:portugués
+            - term: español
+              match: Spanish
+              item: es:word:español
+            - term: inglés
+              match: English
+              item: es:word:inglés
+            - term: bonito
+              match: pretty
+              item: es:word:bonito
+            - term: me
+              match: me
+              item: es:word:me

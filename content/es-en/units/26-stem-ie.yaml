@@ -1,0 +1,1241 @@
+# A1 unit 26. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:stem-ie
+section: es-en:a1-2
+title: Wanting and preferring
+status: published
+lessons:
+  - key: es-en:a1:stem-ie:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:querer
+      - es:word:preferir
+      - es:word:pensar
+      - es:word:sentir
+      - es:word:perder
+      - es:word:comenzar
+      - es:word:entender
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enero
+              match: January
+              item: es:word:enero
+            - term: febrero
+              match: February
+              item: es:word:febrero
+            - term: marzo
+              match: March
+              item: es:word:marzo
+            - term: abril
+              match: April
+              item: es:word:abril
+            - term: mayo
+              match: May
+              item: es:word:mayo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuando
+              match: when
+              item: es:word:cuando
+            - term: regalo
+              match: gift
+              item: es:word:regalo
+            - term: invitado
+              match: guest
+              item: es:word:invitado
+            - term: invitar
+              match: to invite
+              item: es:word:invitar
+            - term: vacaciones
+              match: vacation
+              item: es:word:vacaciones
+  - key: es-en:a1:stem-ie:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:problema
+      - es:word:solución
+      - es:word:decisión
+      - es:word:consejo
+      - es:word:dificultad
+      - es:word:duda
+      - es:word:razón
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: junio
+              match: June
+              item: es:word:junio
+            - term: julio
+              match: July
+              item: es:word:julio
+            - term: agosto
+              match: August
+              item: es:word:agosto
+            - term: septiembre
+              match: September
+              item: es:word:septiembre
+            - term: octubre
+              match: October
+              item: es:word:octubre
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: época
+              match: era
+              item: es:word:época
+            - term: siglo
+              match: century
+              item: es:word:siglo
+            - term: enero
+              match: January
+              item: es:word:enero
+            - term: febrero
+              match: February
+              item: es:word:febrero
+            - term: marzo
+              match: March
+              item: es:word:marzo
+  - key: es-en:a1:stem-ie:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:importante
+      - es:word:necesario
+      - es:word:posible
+      - es:word:fácil
+      - es:word:difícil
+      - es:word:mejor
+      - es:word:peor
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: noviembre
+              match: November
+              item: es:word:noviembre
+            - term: diciembre
+              match: December
+              item: es:word:diciembre
+            - term: cuándo
+              match: when
+              item: es:word:cuándo
+            - term: cumpleaños
+              match: birthday
+              item: es:word:cumpleaños
+            - term: fiesta
+              match: party
+              item: es:word:fiesta
+  - key: es-en:a1:stem-ie:stem-ie
+    type: grammar
+    title: 'Quiero, prefiero: verbs that change e to ie'
+    status: published
+    items:
+      - es:grammar:stem-ie
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I want a coffee with milk.”?
+          options:
+            - text: Quero un café con leche.
+            - text: Quiere un café con leche.
+            - text: Quiero un café con leche.
+            - text: Querer un café con leche.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you understand the question? (to a friend)”?
+          options:
+            - text: ¿Entendes la pregunta?
+            - text: ¿Entiende la pregunta?
+            - text: ¿Entiendo la pregunta?
+            - text: ¿Entiendes la pregunta?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We prefer the train.”?
+          options:
+            - text: Prefierimos el tren.
+            - text: Prefieren el tren.
+            - text: Preferemos el tren.
+            - text: Preferimos el tren.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The movie starts at eight.”?
+          options:
+            - text: La película empeza a las ocho.
+            - text: La película empiezo a las ocho.
+            - text: La película empieza a las ocho.
+            - text: La película empieza en ocho.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El banco cierra a las tres.” mean?
+          options:
+            - text: The bank opens at three.
+            - text: The bank closes at three.
+            - text: The bank is closed today.
+            - text: The bank closes at four.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Mi hermano siempre pierde las llaves.” mean?
+          options:
+            - text: My brother never loses his keys.
+            - text: My brother always has the keys.
+            - text: My brother wants the keys.
+            - text: My brother always loses his keys.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Hoy me siento bien.” mean?
+          options:
+            - text: I am sitting well today.
+            - text: I want to sit down today.
+            - text: He feels well today.
+            - text: I feel well today.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form does not change to “ie”?
+          options:
+            - text: yo
+            - text: tú
+            - text: ellos
+            - text: nosotros
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Qué ___ ustedes, agua o café?” (prefer) Which form is right?
+          options:
+            - text: preferen
+            - text: prefieres
+            - text: preferimos
+            - text: prefieren
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Yo me ___ a las siete.” (wake up) Which form is right?
+          options:
+            - text: desperto
+            - text: despierto
+            - text: despierta
+            - text: despertar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We want water, please.
+          before: ''
+          after: ' agua, por favor.'
+          accept:
+            - text: Queremos
+            - text: Nosotros queremos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I do not understand the problem.
+          before: 'No '
+          after: ' el problema.'
+          accept:
+            - text: entiendo
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Ana prefers the red jacket.
+          before: 'Ana '
+          after: ' la chaqueta roja.'
+          accept:
+            - text: prefiere
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Classes begin in September.
+          before: 'Las clases '
+          after: ' en septiembre.'
+          accept:
+            - text: empiezan
+            - text: comienzan
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What do you think of this idea? (to a friend)
+          before: '¿Qué '
+          after: ' de esta idea?'
+          accept:
+            - text: piensas
+            - text: opinas
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: preferir
+          accept:
+            - text: prefiero
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: querer
+          accept:
+            - text: quieres
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: pensar
+          accept:
+            - text: pensamos
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: perder
+          accept:
+            - text: pierden
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The children want ice cream.
+          answer:
+            text: Los niños quieren helado.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: helado
+                base: helado
+                reading: helado
+                item: es:word:helado
+          distractors:
+            - surface: quiere
+              base: querer
+              reading: quiere
+              item: es:word:querer
+            - surface: queren
+              base: queren
+              reading: queren
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The store closes at nine at night.
+          answer:
+            text: La tienda cierra a las nueve de la noche.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tienda
+                base: tienda
+                reading: tienda
+                item: es:word:tienda
+              - surface: cierra
+                base: cerrar
+                reading: cierra
+                item: es:word:cerrar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: nueve
+                base: nueve
+                reading: nueve
+                item: es:word:nueve
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: cerra
+              base: cerra
+              reading: cerra
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 8
+              - 2
+              - 7
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I prefer the easy exercises.
+          answer:
+            text: Prefiero los ejercicios fáciles.
+            tiles:
+              - surface: prefiero
+                base: preferir
+                reading: prefiero
+                item: es:word:preferir
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: ejercicios
+                base: ejercicio
+                reading: ejercicios
+                item: es:word:ejercicio
+              - surface: fáciles
+                base: fácil
+                reading: fáciles
+                item: es:word:fácil
+          distractors:
+            - surface: preferimos
+              base: preferir
+              reading: preferimos
+              item: es:word:preferir
+            - surface: fácil
+              base: fácil
+              reading: fácil
+              item: es:word:fácil
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I am not well: I feel tired. (a woman)'
+          answer:
+            text: 'No estoy bien: me siento cansada.'
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: bien
+                base: bien
+                reading: bien
+                item: es:word:bien
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: siento
+                base: sentir
+                reading: siento
+                item: es:word:sentir
+              - surface: cansada
+                base: cansado
+                reading: cansada
+                item: es:word:cansado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do you want bread or rice? (to a friend)
+          answer:
+            text: ¿Quieres pan o arroz?
+            tiles:
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+              - surface: pan
+                base: pan
+                reading: pan
+                item: es:word:pan
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: arroz
+                base: arroz
+                reading: arroz
+                item: es:word:arroz
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+  - key: es-en:a1:stem-ie:querer-infinitive
+    type: grammar
+    title: 'Quiero ir: wanting to do something'
+    status: published
+    items:
+      - es:grammar:querer-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to go to the beach.”?
+          options:
+            - text: Quiero voy a la playa.
+            - text: Quiero a ir a la playa.
+            - text: Quiero ir en la playa.
+            - text: Quiero ir a la playa.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you want to have dinner with my family? (to a
+            friend)”?
+          options:
+            - text: ¿Quieres cenas con mi familia?
+            - text: ¿Quieres de cenar con mi familia?
+            - text: ¿Quieres cenar con mi familia?
+            - text: ¿Quiere cenar con mi familia?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We prefer to walk.”?
+          options:
+            - text: Preferimos caminamos.
+            - text: Preferimos a caminar.
+            - text: Preferimos caminar.
+            - text: Prefieren caminar.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My son does not want to eat fish.”?
+          options:
+            - text: Mi hijo quiere no come pescado.
+            - text: Mi hijo no quiere comer pescado.
+            - text: Mi hijo no quiere come pescado.
+            - text: Mi hijo no quiero comer pescado.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Pienso comprar una bicicleta.” mean?
+          options:
+            - text: I bought a bike.
+            - text: I am thinking about my bike.
+            - text: I am planning to buy a bike.
+            - text: I need my bike.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Quieren sentarse?” mean?
+          options:
+            - text: Do we want to sit down?
+            - text: Are you sitting down? (to a group)
+            - text: Do you want to sit down? (to a group)
+            - text: Do you want a chair? (to a friend)
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Prefiere vivir sola.” mean?
+          options:
+            - text: She prefers to live alone.
+            - text: She lives alone now.
+            - text: I prefer to live alone.
+            - text: She does not want to live alone.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Quiero ___ español.” Which form is right?
+          options:
+            - text: aprender
+            - text: aprendo
+            - text: a aprender
+            - text: aprende
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Mis padres ___ comprar una casa.” Which word is missing?
+          options:
+            - text: quiere
+            - text: queren
+            - text: queremos
+            - text: quieren
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means the same as “Me quiero acostar”?
+          options:
+            - text: Quiero acostar.
+            - text: Quiero acostarme.
+            - text: Quiero acostarte.
+            - text: Quiere acostarme.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want to sleep.
+          before: 'Quiero '
+          after: .
+          accept:
+            - text: dormir
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you want to dance? (to a friend)
+          before: ¿
+          after: ' bailar?'
+          accept:
+            - text: Quieres
+            - text: tú quieres
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She prefers to study in the morning.
+          before: 'Ella '
+          after: ' estudiar en la mañana.'
+          accept:
+            - text: prefiere
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are planning to travel in August. (use pensar)
+          before: ''
+          after: ' viajar en agosto.'
+          accept:
+            - text: Pensamos
+            - text: Nosotros pensamos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They do not want to wait.
+          before: 'No quieren '
+          after: .
+          accept:
+            - text: esperar
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want to be a journalist.
+          before: 'Quiero '
+          after: ' periodista.'
+          accept:
+            - text: ser
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to buy a new computer.
+          answer:
+            text: Quiero comprar una computadora nueva.
+            tiles:
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: comprar
+                base: comprar
+                reading: comprar
+                item: es:word:comprar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: computadora
+                base: computadora
+                reading: computadora
+                item: es:word:computadora
+              - surface: nueva
+                base: nuevo
+                reading: nueva
+                item: es:word:nuevo
+          distractors:
+            - surface: compro
+              base: comprar
+              reading: compro
+              item: es:word:comprar
+            - surface: quiere
+              base: querer
+              reading: quiere
+              item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Do you want to go out tonight? (to a friend)
+          answer:
+            text: ¿Quieres salir esta noche?
+            tiles:
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+              - surface: salir
+                base: salir
+                reading: salir
+                item: es:word:salir
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          distractors:
+            - surface: sales
+              base: salir
+              reading: sales
+              item: es:word:salir
+            - surface: quiere
+              base: querer
+              reading: quiere
+              item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My grandmother prefers to rest after eating.
+          answer:
+            text: Mi abuela prefiere descansar después de comer.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: prefiere
+                base: preferir
+                reading: prefiere
+                item: es:word:preferir
+              - surface: descansar
+                base: descansar
+                reading: descansar
+                item: es:word:descansar
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+          distractors:
+            - surface: descansa
+              base: descansar
+              reading: descansa
+              item: es:word:descansar
+            - surface: come
+              base: comer
+              reading: come
+              item: es:word:comer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: We do not want to lose the keys.
+          answer:
+            text: No queremos perder las llaves.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: queremos
+                base: querer
+                reading: queremos
+                item: es:word:querer
+              - surface: perder
+                base: perder
+                reading: perder
+                item: es:word:perder
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: llaves
+                base: llave
+                reading: llaves
+                item: es:word:llave
+          distractors:
+            - surface: perdemos
+              base: perder
+              reading: perdemos
+              item: es:word:perder
+            - surface: quieren
+              base: querer
+              reading: quieren
+              item: es:word:querer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When it is cold, I do not want to get up.
+          answer:
+            text: Cuando hace frío, no quiero levantarme.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: levantarme
+                base: levantar
+                reading: levantarme
+                item: es:word:levantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What do you want to do on Saturday? (to a friend)
+          answer:
+            text: ¿Qué quieres hacer el sábado?
+            tiles:
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: sábado
+                base: sábado
+                reading: sábado
+                item: es:word:sábado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My sister wants to live near the park.
+          answer:
+            text: Mi hermana quiere vivir cerca del parque.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermana
+                base: hermano
+                reading: hermana
+                item: es:word:hermano
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+              - surface: vivir
+                base: vivir
+                reading: vivir
+                item: es:word:vivir
+              - surface: cerca
+                base: cerca
+                reading: cerca
+                item: es:word:cerca
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: parque
+                base: parque
+                reading: parque
+                item: es:word:parque
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a1:stem-ie:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:stem-ie:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not understand this word.”?
+          options:
+            - text: No entendo esta palabra.
+            - text: No entiende esta palabra.
+            - text: No entiendo este palabra.
+            - text: No entiendo esta palabra.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The problem is very difficult.”?
+          options:
+            - text: La problema es muy difícil.
+            - text: El problema es mucho difícil.
+            - text: El problema es muy difícil.
+            - text: El problema está mucho difícil.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Mis amigos quieren cenar fuera.” mean?
+          options:
+            - text: My friends are having dinner at home.
+            - text: My friends do not want dinner.
+            - text: I want to have dinner with my friends.
+            - text: My friends want to have dinner out.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Mejor” is the opposite of…
+          options:
+            - text: difícil
+            - text: posible
+            - text: peor
+            - text: importante
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Comenzar” means the same as…
+          options:
+            - text: terminar
+            - text: empezar
+            - text: perder
+            - text: cerrar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What time does the store close?
+          before: '¿A qué hora '
+          after: ' la tienda?'
+          accept:
+            - text: cierra
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We want to sit here.
+          before: 'Queremos '
+          after: ' aquí.'
+          accept:
+            - text: sentarnos
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I feel very happy today.
+          before: 'Hoy me '
+          after: ' muy feliz.'
+          accept:
+            - text: siento
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is a very important decision.
+          answer:
+            text: Es una decisión muy importante.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: decisión
+                base: decisión
+                reading: decisión
+                item: es:word:decisión
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: importante
+                base: importante
+                reading: importante
+                item: es:word:importante
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: mucho
+              base: mucho
+              reading: mucho
+              item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I prefer to go by bus.
+          answer:
+            text: Prefiero ir en autobús.
+            tiles:
+              - surface: prefiero
+                base: preferir
+                reading: prefiero
+                item: es:word:preferir
+              - surface: ir
+                base: ir
+                reading: ir
+                item: es:word:ir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: autobús
+                base: autobús
+                reading: autobús
+                item: es:word:autobús
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: despertar
+              match: to wake (someone) up
+              item: es:word:despertar
+            - term: levantar
+              match: to lift
+              item: es:word:levantar
+            - term: acostar
+              match: to put to bed
+              item: es:word:acostar
+            - term: dormir
+              match: to sleep
+              item: es:word:dormir
+            - term: vestir
+              match: to dress
+              item: es:word:vestir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sentar
+              match: to seat
+              item: es:word:sentar
+            - term: relajar
+              match: to relax
+              item: es:word:relajar
+            - term: caminar
+              match: to walk
+              item: es:word:caminar
+            - term: volver
+              match: to return
+              item: es:word:volver
+            - term: pasar
+              match: to pass
+              item: es:word:pasar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tomar
+              match: to take
+              item: es:word:tomar
+            - term: usar
+              match: to use
+              item: es:word:usar
+            - term: llevar
+              match: to carry
+              item: es:word:llevar
+            - term: dejar
+              match: to leave
+              item: es:word:dejar
+            - term: hábito
+              match: habit
+              item: es:word:hábito
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enseguida
+              match: right away
+              item: es:word:enseguida
+            - term: silencio
+              match: silence
+              item: es:word:silencio
+            - term: diario
+              match: daily
+              item: es:word:diario
+            - term: plan
+              match: plan
+              item: es:word:plan
+            - term: idea
+              match: idea
+              item: es:word:idea

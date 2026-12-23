@@ -38,6 +38,8 @@ const Text = styled.div`
 const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
+  /* A word stays whole: with the page's own wrapping, a short column split “estar”. */
+  overflow-wrap: break-word;
   th {
     color: ${({ theme }) => theme.colors.textMuted};
     font-size: ${({ theme }) => theme.fontSizes.small};

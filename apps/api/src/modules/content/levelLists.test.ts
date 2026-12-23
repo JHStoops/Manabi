@@ -32,7 +32,10 @@ test('no kanji is on two level lists (FR-233)', async () => {
   expect(repeated(kanji)).toEqual([]);
 });
 
-test('no Spanish word is on two level lists (FR-233, #523)', async () => {
+test('no Spanish word is on two level lists, or on one and in the supplementary words (#523, #528)', async () => {
   const files = SPANISH.map((level) => rows(`${level}-words.tsv`, 'elelex'));
-  expect(repeated((await Promise.all(files)).flat())).toEqual([]);
+  const { supplementaryWords } = await readPack(join(ROOT, 'content/es-en'));
+  const added = supplementaryWords.map((w) => w.written);
+  expect(added.length).toBeGreaterThan(0);
+  expect(repeated([...(await Promise.all(files)).flat(), ...added])).toEqual([]);
 });

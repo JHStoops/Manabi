@@ -1,0 +1,1337 @@
+# A1 unit 16. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:food
+section: es-en:a1-2
+title: Food and drink
+status: published
+lessons:
+  - key: es-en:a1:food:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:comer
+      - es:word:beber
+      - es:word:comida
+      - es:word:agua
+      - es:word:pan
+      - es:word:leche
+      - es:word:café
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: leer
+              match: to read
+              item: es:word:leer
+            - term: escribir
+              match: to write
+              item: es:word:escribir
+            - term: comprender
+              match: to understand
+              item: es:word:comprender
+            - term: aprender
+              match: to learn
+              item: es:word:aprender
+            - term: vivir
+              match: to live
+              item: es:word:vivir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: historia
+              match: story
+              item: es:word:historia
+            - term: carta
+              match: letter
+              item: es:word:carta
+            - term: periódico
+              match: newspaper
+              item: es:word:periódico
+            - term: leer
+              match: to read
+              item: es:word:leer
+            - term: escribir
+              match: to write
+              item: es:word:escribir
+  - key: es-en:a1:food:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:arroz
+      - es:word:carne
+      - es:word:pollo
+      - es:word:pescado
+      - es:word:huevo
+      - es:word:queso
+      - es:word:fruta
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: verbo
+              match: verb
+              item: es:word:verbo
+            - term: texto
+              match: text
+              item: es:word:texto
+            - term: poco
+              match: little
+              item: es:word:poco
+            - term: mucho
+              match: much
+              item: es:word:mucho
+            - term: todo
+              match: all
+              item: es:word:todo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cuento
+              match: story
+              item: es:word:cuento
+            - term: leer
+              match: to read
+              item: es:word:leer
+            - term: escribir
+              match: to write
+              item: es:word:escribir
+            - term: comprender
+              match: to understand
+              item: es:word:comprender
+            - term: aprender
+              match: to learn
+              item: es:word:aprender
+  - key: es-en:a1:food:el-agua
+    type: grammar
+    title: 'El agua: feminine words that take el'
+    status: published
+    items:
+      - es:grammar:el-agua
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The water is here.”?
+          options:
+            - text: La agua está aquí.
+            - text: El agua está aquí.
+            - text: Los agua está aquí.
+            - text: El agua es aquí.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The water is clear.”?
+          options:
+            - text: El agua está clara.
+            - text: El agua está claro.
+            - text: La agua está clara.
+            - text: La agua está claro.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The birds are small.”?
+          options:
+            - text: Las aves son pequeñas.
+            - text: Los aves son pequeños.
+            - text: El aves son pequeñas.
+            - text: Las aves son pequeños.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “This water is good.”?
+          options:
+            - text: Esta agua es buena.
+            - text: Este agua es bueno.
+            - text: Esta agua es bueno.
+            - text: Estas agua es buena.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Hay mucha agua en la cocina.” mean?
+          options:
+            - text: There is no water in the kitchen.
+            - text: There is a lot of water in the kitchen.
+            - text: The kitchen is very big.
+            - text: The water in the kitchen is good.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El ave blanca está en el jardín.” mean?
+          options:
+            - text: The white flower is in the garden.
+            - text: The birds are in the white garden.
+            - text: There is a white dog in the garden.
+            - text: The white bird is in the garden.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Is “agua” masculine or feminine?
+          options:
+            - text: masculine
+            - text: feminine
+            - text: both
+            - text: neither
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the plural of “el agua”?
+          options:
+            - text: los aguas
+            - text: el aguas
+            - text: las aguas
+            - text: las agua
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: la amiga
+            - text: el amiga
+            - text: un amiga
+            - text: los amigas
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word is missing in “___ ave” (a bird)?
+          options:
+            - text: unas
+            - text: un
+            - text: la
+            - text: unos
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The water is on the table.
+          before: ''
+          after: ' agua está en la mesa.'
+          accept:
+            - text: El
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I drink a lot of water.
+          before: 'Bebo '
+          after: ' agua.'
+          accept:
+            - text: mucha
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The water in my city is expensive.
+          before: 'El agua de mi ciudad es '
+          after: .
+          accept:
+            - text: cara
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The birds are in the park.
+          before: ''
+          after: ' aves están en el parque.'
+          accept:
+            - text: Las
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is a very pretty bird.
+          before: 'Es '
+          after: ' ave muy bonita.'
+          accept:
+            - text: un
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: the
+          word: agua
+          accept:
+            - text: el agua
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: the
+          word: aves
+          accept:
+            - text: las aves
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This water is not clear.
+          answer:
+            text: Esta agua no está clara.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: clara
+                base: claro
+                reading: clara
+                item: es:word:claro
+          distractors:
+            - surface: este
+              base: este
+              reading: este
+              item: es:word:este
+            - surface: claro
+              base: claro
+              reading: claro
+              item: es:word:claro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My daughter does not drink water.
+          answer:
+            text: Mi hija no bebe agua.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hija
+                base: hijo
+                reading: hija
+                item: es:word:hijo
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: bebe
+                base: beber
+                reading: bebe
+                item: es:word:beber
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+          distractors:
+            - surface: bebo
+              base: beber
+              reading: bebo
+              item: es:word:beber
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There is a very old bird in the garden.
+          answer:
+            text: Hay un ave muy vieja en el jardín.
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: ave
+                base: ave
+                reading: ave
+                item: es:word:ave
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: vieja
+                base: viejo
+                reading: vieja
+                item: es:word:viejo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: jardín
+                base: jardín
+                reading: jardín
+                item: es:word:jardín
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: viejo
+              base: viejo
+              reading: viejo
+              item: es:word:viejo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: The children drink little water.
+          answer:
+            text: Los niños beben poca agua.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: beben
+                base: beber
+                reading: beben
+                item: es:word:beber
+              - surface: poca
+                base: poco
+                reading: poca
+                item: es:word:poco
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+          distractors:
+            - surface: poco
+              base: poco
+              reading: poco
+              item: es:word:poco
+            - surface: bebe
+              base: beber
+              reading: bebe
+              item: es:word:beber
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The water in this house is very good.
+          answer:
+            text: El agua de esta casa es muy buena.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: buena
+                base: bueno
+                reading: buena
+                item: es:word:bueno
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Is there water at your school? (to a friend)
+          answer:
+            text: ¿Hay agua en tu escuela?
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:a1:food:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:té
+      - es:word:azúcar
+      - es:word:sal
+      - es:word:jugo
+      - es:word:bebida
+      - es:word:vino
+      - es:word:cerveza
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: siempre
+              match: always
+              item: es:word:siempre
+            - term: nunca
+              match: never
+              item: es:word:nunca
+            - term: ahora
+              match: now
+              item: es:word:ahora
+            - term: revista
+              match: magazine
+              item: es:word:revista
+            - term: novela
+              match: novel
+              item: es:word:novela
+  - key: es-en:a1:food:some-omitted
+    type: grammar
+    title: 'Bebo agua: food with no article'
+    status: published
+    items:
+      - es:grammar:some-omitted
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I drink milk.”?
+          options:
+            - text: Bebo leche.
+            - text: Bebo de leche.
+            - text: Bebo una leches.
+            - text: Bebe leche.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We do not eat meat.”?
+          options:
+            - text: Comemos no carne.
+            - text: No comemos una carne.
+            - text: No comemos de la carne.
+            - text: No comemos carne.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you have any salt? (to a friend)”?
+          options:
+            - text: ¿Tienes unas sal?
+            - text: ¿Tiene sal?
+            - text: ¿Tienes sal?
+            - text: ¿Tienes de sal?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The bread is on the table.”?
+          options:
+            - text: Pan está en la mesa.
+            - text: La pan está en la mesa.
+            - text: El pan es en la mesa.
+            - text: El pan está en la mesa.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Hay leche?” mean?
+          options:
+            - text: Where is the milk?
+            - text: Is it milk?
+            - text: The milk is here.
+            - text: Is there any milk?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ana come huevos.” mean?
+          options:
+            - text: Ana has two eggs.
+            - text: Ana sells eggs.
+            - text: Ana eats eggs.
+            - text: Ana does not eat eggs.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El vino es caro.” mean?
+          options:
+            - text: I drink expensive wine.
+            - text: There is no wine.
+            - text: The wine is good.
+            - text: Wine is expensive.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Bebo ___ agua” (some water). Which word is missing?
+          options:
+            - text: una
+            - text: de
+            - text: unas
+            - text: no word at all
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “I do not drink beer”?
+          options:
+            - text: No bebo una cervezas.
+            - text: Bebo no cerveza.
+            - text: No bebo cerveza.
+            - text: No bebe cerveza.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence needs “el”?
+          options:
+            - text: Bebo ___ café en la oficina.
+            - text: No hay ___ café.
+            - text: ¿Tienen ustedes ___ café?
+            - text: ___ café está en la cocina.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I eat fish.
+          before: 'Como '
+          after: .
+          accept:
+            - text: pescado
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no cheese.
+          before: 'No hay '
+          after: .
+          accept:
+            - text: queso
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They drink wine.
+          before: ''
+          after: ' vino.'
+          accept:
+            - text: Beben
+            - text: Toman
+            - text: Ellos beben
+            - text: Ellos toman
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The fruit is on the chair.
+          before: ''
+          after: ' fruta está en la silla.'
+          accept:
+            - text: La
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We eat bread and eggs.
+          before: ''
+          after: ' pan y huevos.'
+          accept:
+            - text: Comemos
+            - text: Nosotros comemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I drink coffee with milk.
+          answer:
+            text: Bebo café con leche.
+            tiles:
+              - surface: bebo
+                base: beber
+                reading: bebo
+                item: es:word:beber
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: leche
+                base: leche
+                reading: leche
+                item: es:word:leche
+          distractors:
+            - surface: bebe
+              base: beber
+              reading: bebe
+              item: es:word:beber
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My brother does not eat fish.
+          answer:
+            text: Mi hermano no come pescado.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hermano
+                base: hermano
+                reading: hermano
+                item: es:word:hermano
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+              - surface: pescado
+                base: pescado
+                reading: pescado
+                item: es:word:pescado
+          distractors:
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We eat rice and chicken.
+          answer:
+            text: Comemos arroz y pollo.
+            tiles:
+              - surface: comemos
+                base: comer
+                reading: comemos
+                item: es:word:comer
+              - surface: arroz
+                base: arroz
+                reading: arroz
+                item: es:word:arroz
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: pollo
+                base: pollo
+                reading: pollo
+                item: es:word:pollo
+          distractors:
+            - surface: comen
+              base: comer
+              reading: comen
+              item: es:word:comer
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Is there any sugar in the kitchen?
+          answer:
+            text: ¿Hay azúcar en la cocina?
+            tiles:
+              - surface: hay
+                base: haber
+                reading: hay
+                item: es:word:haber
+              - surface: azúcar
+                base: azúcar
+                reading: azúcar
+                item: es:word:azúcar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cocina
+                base: cocina
+                reading: cocina
+                item: es:word:cocina
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: unos
+              base: un
+              reading: unos
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Children do not drink wine.
+          answer:
+            text: Los niños no beben vino.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: niños
+                base: niño
+                reading: niños
+                item: es:word:niño
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: beben
+                base: beber
+                reading: beben
+                item: es:word:beber
+              - surface: vino
+                base: vino
+                reading: vino
+                item: es:word:vino
+          distractors:
+            - surface: bebe
+              base: beber
+              reading: bebe
+              item: es:word:beber
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My mother always eats fruit.
+          answer:
+            text: Mi madre siempre come fruta.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: madre
+                base: madre
+                reading: madre
+                item: es:word:madre
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: come
+                base: comer
+                reading: come
+                item: es:word:comer
+              - surface: fruta
+                base: fruta
+                reading: fruta
+                item: es:word:fruta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This drink has a lot of sugar.
+          answer:
+            text: Esta bebida tiene mucho azúcar.
+            tiles:
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: bebida
+                base: bebida
+                reading: bebida
+                item: es:word:bebida
+              - surface: tiene
+                base: tener
+                reading: tiene
+                item: es:word:tener
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: azúcar
+                base: azúcar
+                reading: azúcar
+                item: es:word:azúcar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My son drinks milk with sugar.
+          answer:
+            text: Mi hijo bebe leche con azúcar.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: hijo
+                base: hijo
+                reading: hijo
+                item: es:word:hijo
+              - surface: bebe
+                base: beber
+                reading: bebe
+                item: es:word:beber
+              - surface: leche
+                base: leche
+                reading: leche
+                item: es:word:leche
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: azúcar
+                base: azúcar
+                reading: azúcar
+                item: es:word:azúcar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:a1:food:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:food:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The water in the bathroom is clear.”?
+          options:
+            - text: La agua del baño está clara.
+            - text: El agua del baño está clara.
+            - text: El agua del baño está claro.
+            - text: El agua del baño tiene clara.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am eating bread with cheese.”?
+          options:
+            - text: Bebo pan con queso.
+            - text: Como pan con queso.
+            - text: Como pan de queso.
+            - text: Come pan con queso.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “La comida de mi abuela es muy buena.” mean?
+          options:
+            - text: My grandmother is a very good person.
+            - text: My grandmother eats very well.
+            - text: My grandmother's food is very good.
+            - text: My grandmother has a lot of food.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is a drink?
+          options:
+            - text: el arroz
+            - text: el huevo
+            - text: la sal
+            - text: la cerveza
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one comes from the sea?
+          options:
+            - text: el pescado
+            - text: el pollo
+            - text: la leche
+            - text: el pan
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do you drink coffee? (polite)
+          before: ¿
+          after: ' usted café?'
+          accept:
+            - text: Bebe
+            - text: Toma
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no salt in the rice.
+          before: 'No '
+          after: ' sal en el arroz.'
+          accept:
+            - text: hay
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This water is very good.
+          before: 'Esta agua es muy '
+          after: .
+          accept:
+            - text: buena
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The food is on the table.
+          answer:
+            text: La comida está en la mesa.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: comida
+                base: comida
+                reading: comida
+                item: es:word:comida
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mesa
+                base: mesa
+                reading: mesa
+                item: es:word:mesa
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 0
+              - 5
+              - 2
+              - 4
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Meat is expensive, but eggs are cheap.
+          answer:
+            text: La carne es cara, pero los huevos son baratos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: carne
+                base: carne
+                reading: carne
+                item: es:word:carne
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: cara
+                base: caro
+                reading: cara
+                item: es:word:caro
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: huevos
+                base: huevo
+                reading: huevos
+                item: es:word:huevo
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: baratos
+                base: barato
+                reading: baratos
+                item: es:word:barato
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: contento
+              match: happy
+              item: es:word:contento
+            - term: triste
+              match: sad
+              item: es:word:triste
+            - term: cansado
+              match: tired
+              item: es:word:cansado
+            - term: ocupado
+              match: busy
+              item: es:word:ocupado
+            - term: nervioso
+              match: nervous
+              item: es:word:nervioso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: enojado
+              match: angry
+              item: es:word:enojado
+            - term: preocupado
+              match: worried
+              item: es:word:preocupado
+            - term: hoy
+              match: today
+              item: es:word:hoy
+            - term: así
+              match: like this
+              item: es:word:así
+            - term: más o menos
+              match: more or less
+              item: es:word:más_o_menos
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: feliz
+              match: happy
+              item: es:word:feliz
+            - term: tan
+              match: so
+              item: es:word:tan
+            - term: sano
+              match: healthy
+              item: es:word:sano
+            - term: solo
+              match: alone
+              item: es:word:solo
+            - term: seguro
+              match: sure
+              item: es:word:seguro
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abierto
+              match: open
+              item: es:word:abierto
+            - term: cerrado
+              match: closed
+              item: es:word:cerrado
+            - term: lleno
+              match: full
+              item: es:word:lleno
+            - term: estar
+              match: to be
+              item: es:word:estar
+            - term: aquí
+              match: here
+              item: es:word:aquí

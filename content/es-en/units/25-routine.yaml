@@ -1,0 +1,1255 @@
+# A1 unit 25. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:routine
+section: es-en:a1-2
+title: My day
+status: published
+lessons:
+  - key: es-en:a1:routine:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:despertar
+      - es:word:levantar
+      - es:word:acostar
+      - es:word:dormir
+      - es:word:vestir
+      - es:word:sentar
+      - es:word:relajar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: día
+              match: day
+              item: es:word:día
+            - term: semana
+              match: week
+              item: es:word:semana
+            - term: lunes
+              match: Monday
+              item: es:word:lunes
+            - term: martes
+              match: Tuesday
+              item: es:word:martes
+            - term: miércoles
+              match: Wednesday
+              item: es:word:miércoles
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: normal
+              match: normal
+              item: es:word:normal
+            - term: siguiente
+              match: next
+              item: es:word:siguiente
+            - term: último
+              match: last
+              item: es:word:último
+            - term: primero
+              match: first
+              item: es:word:primero
+            - term: segundo
+              match: second
+              item: es:word:segundo
+  - key: es-en:a1:routine:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:caminar
+      - es:word:volver
+      - es:word:pasar
+      - es:word:tomar
+      - es:word:usar
+      - es:word:llevar
+      - es:word:dejar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: jueves
+              match: Thursday
+              item: es:word:jueves
+            - term: viernes
+              match: Friday
+              item: es:word:viernes
+            - term: sábado
+              match: Saturday
+              item: es:word:sábado
+            - term: domingo
+              match: Sunday
+              item: es:word:domingo
+            - term: fin de semana
+              match: weekend
+              item: es:word:fin_de_semana
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: próximo
+              match: next
+              item: es:word:próximo
+            - term: día
+              match: day
+              item: es:word:día
+            - term: semana
+              match: week
+              item: es:word:semana
+            - term: lunes
+              match: Monday
+              item: es:word:lunes
+            - term: martes
+              match: Tuesday
+              item: es:word:martes
+  - key: es-en:a1:routine:reflexive-verbs
+    type: grammar
+    title: 'Me levanto: what you do to yourself'
+    status: published
+    items:
+      - es:grammar:reflexive-verbs
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I get up at six.”?
+          options:
+            - text: Me levanto a las seis.
+            - text: Levanto a las seis.
+            - text: Me levantar a las seis.
+            - text: Se levanto a las seis.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What time do you get up? (to a friend)”?
+          options:
+            - text: ¿A qué hora se levantas?
+            - text: ¿A qué hora levantas te?
+            - text: ¿A qué hora te levantas?
+            - text: ¿A qué hora me levantas?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We go to bed late.”?
+          options:
+            - text: Acostamos tarde.
+            - text: Se acostamos tarde.
+            - text: Nos acostarnos tarde.
+            - text: Nos acostamos tarde.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My brothers get up at five.”?
+          options:
+            - text: Mis hermanos se levantan a las cinco.
+            - text: Mis hermanos les levantan a las cinco.
+            - text: Mis hermanos se levanta a las cinco.
+            - text: Mis hermanos nos levantan a las cinco.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Mi hija se levanta a las ocho.” mean?
+          options:
+            - text: My daughter gets up at eight.
+            - text: My daughter has breakfast at eight.
+            - text: My daughter goes to bed at eight.
+            - text: I get my daughter up at eight.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Siempre nos sentamos aquí.” mean?
+          options:
+            - text: They always sit here.
+            - text: We always wait here.
+            - text: We always feel good here.
+            - text: We always sit here.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No me relajo en el trabajo.” mean?
+          options:
+            - text: I do not go to work.
+            - text: He does not relax at work.
+            - text: I do not relax at work.
+            - text: I relax after work.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Nosotros ___ levantamos.” (we get up) Which word is missing?
+          options:
+            - text: se
+            - text: me
+            - text: nos
+            - text: les
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Usted ___ relaja?” (do you relax?) Which word is missing?
+          options:
+            - text: te
+            - text: se
+            - text: le
+            - text: me
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “I lift the chair”?
+          options:
+            - text: Me levanto de la silla.
+            - text: Levanto la silla.
+            - text: Se levanta de la silla.
+            - text: Me levanto y me siento.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I get up at seven.
+          before: ''
+          after: ' levanto a las siete.'
+          accept:
+            - text: Me
+            - text: Yo me
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You always get up late. (to a friend)
+          before: 'Siempre '
+          after: ' levantas tarde.'
+          accept:
+            - text: te
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Luis relaxes at home.
+          before: 'Luis '
+          after: ' relaja en casa.'
+          accept:
+            - text: se
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We wake up at six.
+          before: ''
+          after: ' despertamos a las seis.'
+          accept:
+            - text: Nos
+            - text: Nosotros nos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They get up and have breakfast.
+          before: ''
+          after: ' levantan y desayunan.'
+          accept:
+            - text: Se
+            - text: Ellos se
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: yo
+          word: levantarse
+          accept:
+            - text: me levanto
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: tú
+          word: relajarse
+          accept:
+            - text: te relajas
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: nosotros
+          word: acostarse
+          accept:
+            - text: nos acostamos
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: ellos
+          word: levantarse
+          accept:
+            - text: se levantan
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I get up and drink coffee.
+          answer:
+            text: Me levanto y tomo café.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: levanto
+                base: levantar
+                reading: levanto
+                item: es:word:levantar
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: tomo
+                base: tomar
+                reading: tomo
+                item: es:word:tomar
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My grandparents get up at five in the morning.
+          answer:
+            text: Mis abuelos se levantan a las cinco de la mañana.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: abuelos
+                base: abuelo
+                reading: abuelos
+                item: es:word:abuelo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: levantan
+                base: levantar
+                reading: levantan
+                item: es:word:levantar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: cinco
+                base: cinco
+                reading: cinco
+                item: es:word:cinco
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          distractors:
+            - surface: les
+              base: le
+              reading: les
+              item: es:word:le
+            - surface: levanta
+              base: levantar
+              reading: levanta
+              item: es:word:levantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 2
+              - 3
+              - 0
+              - 1
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: On Saturdays we go to bed at one.
+          answer:
+            text: Los sábados nos acostamos a la una.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: sábados
+                base: sábado
+                reading: sábados
+                item: es:word:sábado
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: acostamos
+                base: acostar
+                reading: acostamos
+                item: es:word:acostar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+          distractors:
+            - surface: se
+              base: se
+              reading: se
+              item: es:word:se
+            - surface: en
+              base: en
+              reading: en
+              item: es:word:en
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you relax when you listen to music? (to a friend)
+          answer:
+            text: ¿Te relajas cuando escuchas música?
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: relajas
+                base: relajar
+                reading: relajas
+                item: es:word:relajar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: escuchas
+                base: escuchar
+                reading: escuchas
+                item: es:word:escuchar
+              - surface: música
+                base: música
+                reading: música
+                item: es:word:música
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+  - key: es-en:a1:routine:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:hábito
+      - es:word:enseguida
+      - es:word:silencio
+      - es:word:diario
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mes
+              match: month
+              item: es:word:mes
+            - term: cada
+              match: each
+              item: es:word:cada
+            - term: a veces
+              match: sometimes
+              item: es:word:a_veces
+            - term: vez
+              match: time
+              item: es:word:vez
+            - term: hacer
+              match: to do
+              item: es:word:hacer
+  - key: es-en:a1:routine:reflexive-infinitive
+    type: grammar
+    title: Voy a acostarme or me voy a acostar
+    status: published
+    items:
+      - es:grammar:reflexive-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to go to bed.”?
+          options:
+            - text: Voy a me acostar.
+            - text: Voy a acostarme.
+            - text: Voy a acostarse.
+            - text: Voy a acostar.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What time are you going to get up? (to a friend)”?
+          options:
+            - text: ¿A qué hora te vas a levantar?
+            - text: ¿A qué hora vas a te levantar?
+            - text: ¿A qué hora vas a levantarse?
+            - text: ¿A qué hora vas a levantar?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We need to relax.”?
+          options:
+            - text: Necesitamos nos relajar.
+            - text: Necesitamos relajarse.
+            - text: Necesitamos relajamos.
+            - text: Necesitamos relajarnos.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Ana is going to sit here.”?
+          options:
+            - text: Ana va a se sentar aquí.
+            - text: Ana va a sentarse aquí.
+            - text: Ana va a sentarme aquí.
+            - text: Ana va a se sienta aquí.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No me gusta levantarme tarde.” mean?
+          options:
+            - text: I never get up late.
+            - text: I do not like to go to bed late.
+            - text: I do not like to get up late.
+            - text: He does not like to get up late.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Van a acostarse ahora?” mean?
+          options:
+            - text: Are we going to go to bed now?
+            - text: Do you always go to bed now? (to a group)
+            - text: Are you going to go to bed now? (to a group)
+            - text: Are you going to get up now? (to a group)
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Los niños no se deben acostar tarde.” mean?
+          options:
+            - text: The children should not go to bed late.
+            - text: The children always go to bed late.
+            - text: The children do not need to sleep.
+            - text: The children should not get up late.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means the same as “Voy a vestirme”?
+          options:
+            - text: Voy a vestir.
+            - text: Me vas a vestir.
+            - text: Me voy a vestir.
+            - text: Voy a vestirte.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Nosotros vamos a ___.” Which form is right?
+          options:
+            - text: levantarse
+            - text: nos levantar
+            - text: levantarnos
+            - text: levantamos
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mi padre necesita ___.” (to relax) Which form is right?
+          options:
+            - text: relajarme
+            - text: se relajar
+            - text: relaja
+            - text: relajarse
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I need to relax.
+          before: 'Necesito '
+          after: .
+          accept:
+            - text: relajarme
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am going to get up at five.
+          before: ''
+          after: ' voy a levantar a las cinco.'
+          accept:
+            - text: Me
+            - text: Yo me
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Are you going to go to bed now? (to a friend)
+          before: ¿
+          after: ' vas a acostar ahora?'
+          accept:
+            - text: Te
+            - text: tú te
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are going to sit down.
+          before: 'Vamos a '
+          after: .
+          accept:
+            - text: sentarnos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My son does not like to get up.
+          before: 'A mi hijo no le gusta '
+          after: .
+          accept:
+            - text: levantarse
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 'yo: voy a …'
+          word: acostarse
+          accept:
+            - text: acostarme
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 'tú: vas a …'
+          word: levantarse
+          accept:
+            - text: levantarte
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: 'ella: va a …'
+          word: vestirse
+          accept:
+            - text: vestirse
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like to go to bed late.
+          answer:
+            text: Me gusta acostarme tarde.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: acostarme
+                base: acostar
+                reading: acostarme
+                item: es:word:acostar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          distractors:
+            - surface: acostar
+              base: acostar
+              reading: acostar
+              item: es:word:acostar
+            - surface: acostarse
+              base: acostar
+              reading: acostarse
+              item: es:word:acostar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Tomorrow I am going to get up at seven.
+          answer:
+            text: Mañana voy a levantarme a las siete.
+            tiles:
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: levantarme
+                base: levantar
+                reading: levantarme
+                item: es:word:levantar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: siete
+                base: siete
+                reading: siete
+                item: es:word:siete
+          distractors:
+            - surface: levantarse
+              base: levantar
+              reading: levantarse
+              item: es:word:levantar
+            - surface: levanto
+              base: levantar
+              reading: levanto
+              item: es:word:levantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+            - - 0
+              - 2
+              - 5
+              - 6
+              - 1
+              - 4
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Marta needs to relax after work.
+          answer:
+            text: Marta necesita relajarse después del trabajo.
+            tiles:
+              - surface: Marta
+                base: Marta
+                reading: Marta
+              - surface: necesita
+                base: necesitar
+                reading: necesita
+                item: es:word:necesitar
+              - surface: relajarse
+                base: relajar
+                reading: relajarse
+                item: es:word:relajar
+              - surface: después
+                base: después
+                reading: después
+                item: es:word:después
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+          distractors:
+            - surface: relajarme
+              base: relajar
+              reading: relajarme
+              item: es:word:relajar
+            - surface: relaja
+              base: relajar
+              reading: relaja
+              item: es:word:relajar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We are going to go to bed soon.
+          answer:
+            text: Vamos a acostarnos pronto.
+            tiles:
+              - surface: vamos
+                base: ir
+                reading: vamos
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: acostarnos
+                base: acostar
+                reading: acostarnos
+                item: es:word:acostar
+              - surface: pronto
+                base: pronto
+                reading: pronto
+                item: es:word:pronto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What time are you going to go to bed? (to a friend)
+          answer:
+            text: ¿A qué hora te vas a acostar?
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: vas
+                base: ir
+                reading: vas
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: acostar
+                base: acostar
+                reading: acostar
+                item: es:word:acostar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:a1:routine:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:routine:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother gets up at six.”?
+          options:
+            - text: Mi madre se levanta a las seis.
+            - text: Mi madre levanta a las seis.
+            - text: Mi madre me levanta a las seis.
+            - text: Mi madre se levantan a las seis.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to sleep a lot tomorrow.”?
+          options:
+            - text: Mañana voy a duermo mucho.
+            - text: Mañana voy a dormir mucho.
+            - text: Mañana voy dormir mucho.
+            - text: Mañana voy a dormir muy.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Tomo el autobús enseguida.” mean?
+          options:
+            - text: I take the bus home.
+            - text: I take the bus right away.
+            - text: I never take the bus.
+            - text: I am waiting for the bus.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you do at the end of the day?
+          options:
+            - text: levantarte
+            - text: acostarte
+            - text: despertarte
+            - text: desayunar
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: There is no noise and nobody speaks. There is…
+          options:
+            - text: diario
+            - text: hábito
+            - text: silencio
+            - text: música
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We get up late on Sundays.
+          before: 'Los domingos '
+          after: ' levantamos tarde.'
+          accept:
+            - text: nos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I like to walk in the park.
+          before: 'Me gusta '
+          after: ' en el parque.'
+          accept:
+            - text: caminar
+            - text: pasear
+            - text: andar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am going to relax.
+          before: ''
+          after: ' voy a relajar.'
+          accept:
+            - text: Me
+            - text: Yo me
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My children always use my computer.
+          answer:
+            text: Mis hijos siempre usan mi computadora.
+            tiles:
+              - surface: mis
+                base: mi
+                reading: mis
+                item: es:word:mi
+              - surface: hijos
+                base: hijo
+                reading: hijos
+                item: es:word:hijo
+              - surface: siempre
+                base: siempre
+                reading: siempre
+                item: es:word:siempre
+              - surface: usan
+                base: usar
+                reading: usan
+                item: es:word:usar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: computadora
+                base: computadora
+                reading: computadora
+                item: es:word:computadora
+          distractors:
+            - surface: usa
+              base: usar
+              reading: usa
+              item: es:word:usar
+            - surface: sus
+              base: su
+              reading: sus
+              item: es:word:su
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am going to walk a lot this afternoon.
+          answer:
+            text: Voy a caminar mucho esta tarde.
+            tiles:
+              - surface: voy
+                base: ir
+                reading: voy
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: caminar
+                base: caminar
+                reading: caminar
+                item: es:word:caminar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: plan
+              match: plan
+              item: es:word:plan
+            - term: idea
+              match: idea
+              item: es:word:idea
+            - term: salir
+              match: to go out
+              item: es:word:salir
+            - term: fuera
+              match: outside
+              item: es:word:fuera
+            - term: luego
+              match: later
+              item: es:word:luego
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: entonces
+              match: then
+              item: es:word:entonces
+            - term: cenar
+              match: to have dinner
+              item: es:word:cenar
+            - term: cena
+              match: dinner
+              item: es:word:cena
+            - term: desayunar
+              match: to have breakfast
+              item: es:word:desayunar
+            - term: desayuno
+              match: breakfast
+              item: es:word:desayuno
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cocinar
+              match: to cook
+              item: es:word:cocinar
+            - term: preparar
+              match: to prepare
+              item: es:word:preparar
+            - term: restaurante
+              match: restaurant
+              item: es:word:restaurante
+            - term: deber
+              match: must
+              item: es:word:deber
+            - term: esperar
+              match: to wait
+              item: es:word:esperar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: necesitar
+              match: to need
+              item: es:word:necesitar
+            - term: desear
+              match: to wish
+              item: es:word:desear
+            - term: descansar
+              match: to rest
+              item: es:word:descansar
+            - term: comprar
+              match: to buy
+              item: es:word:comprar
+            - term: siesta
+              match: nap
+              item: es:word:siesta
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ocio
+              match: leisure
+              item: es:word:ocio
+            - term: ir
+              match: to go
+              item: es:word:ir
+            - term: adónde
+              match: where
+              item: es:word:adónde
+            - term: playa
+              match: beach
+              item: es:word:playa
+            - term: montaña
+              match: mountain
+              item: es:word:montaña

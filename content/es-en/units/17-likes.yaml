@@ -1,0 +1,1351 @@
+# A1 unit 17. Plan: content/es-en/plan/a1.md.
+key: es-en:a1:likes
+section: es-en:a1-2
+title: What do you like?
+status: published
+lessons:
+  - key: es-en:a1:likes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:gustar
+      - es:word:música
+      - es:word:película
+      - es:word:deporte
+      - es:word:fútbol
+      - es:word:baile
+      - es:word:bailar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: trabajo
+              match: work
+              item: es:word:trabajo
+            - term: trabajar
+              match: to work
+              item: es:word:trabajar
+            - term: oficina
+              match: office
+              item: es:word:oficina
+            - term: empresa
+              match: company
+              item: es:word:empresa
+            - term: jefe
+              match: boss
+              item: es:word:jefe
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: profesión
+              match: profession
+              item: es:word:profesión
+            - term: trabajador
+              match: worker
+              item: es:word:trabajador
+            - term: vender
+              match: to sell
+              item: es:word:vender
+            - term: vendedor
+              match: salesperson
+              item: es:word:vendedor
+            - term: con
+              match: with
+              item: es:word:con
+  - key: es-en:a1:likes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:cantar
+      - es:word:canción
+      - es:word:cine
+      - es:word:arte
+      - es:word:figura
+      - es:word:cuadro
+      - es:word:tenis
+      - es:word:tele
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: secretario
+              match: secretary
+              item: es:word:secretario
+            - term: médico
+              match: doctor
+              item: es:word:médico
+            - term: abogado
+              match: lawyer
+              item: es:word:abogado
+            - term: cocinero
+              match: cook
+              item: es:word:cocinero
+            - term: periodista
+              match: journalist
+              item: es:word:periodista
+  - key: es-en:a1:likes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:le
+      - es:word:nos
+      - es:word:nada
+      - es:word:chocolate
+      - es:word:helado
+      - es:word:dulce
+      - es:word:aburrido
+      - es:word:divertido
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ingeniero
+              match: engineer
+              item: es:word:ingeniero
+            - term: actor
+              match: actor
+              item: es:word:actor
+            - term: cantante
+              match: singer
+              item: es:word:cantante
+            - term: policía
+              match: police
+              item: es:word:policía
+            - term: mesero
+              match: waiter
+              item: es:word:mesero
+  - key: es-en:a1:likes:gustar
+    type: grammar
+    title: 'Me gusta: saying what you like'
+    status: published
+    items:
+      - es:grammar:gustar
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like music.”?
+          options:
+            - text: Yo gusto la música.
+            - text: Me gusto la música.
+            - text: Me gusta la música.
+            - text: Me gusta música.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I like dogs.”?
+          options:
+            - text: Me gusta los perros.
+            - text: Yo gusto los perros.
+            - text: Me gustan los perros.
+            - text: Me gustamos los perros.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you like chocolate? (to a friend)”?
+          options:
+            - text: ¿Te gusta el chocolate?
+            - text: ¿Tú gustas el chocolate?
+            - text: ¿Te gustas el chocolate?
+            - text: ¿Le gusta el chocolate?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We do not like tennis.”?
+          options:
+            - text: Nos no gusta el tenis.
+            - text: No gustamos el tenis.
+            - text: No me gusta el tenis.
+            - text: No nos gusta el tenis.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Le gustan las canciones italianas.” mean?
+          options:
+            - text: She likes Italian songs.
+            - text: I like Italian songs.
+            - text: She sings Italian songs.
+            - text: They like Italian songs.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Les gusta el cine?” mean?
+          options:
+            - text: Do you like the movies? (to a group)
+            - text: Do you like the movies? (to a friend)
+            - text: Do we like the movies?
+            - text: Where is the movie theater?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No me gusta nada este cuadro.” mean?
+          options:
+            - text: I do not like this painting at all.
+            - text: I like this painting a lot.
+            - text: There is nothing in this painting.
+            - text: He does not like this painting.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Me ___ las películas.” Which word is missing?
+          options:
+            - text: gusta
+            - text: gustan
+            - text: gusto
+            - text: gustas
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which small word means “we” with gustar?
+          options:
+            - text: me
+            - text: les
+            - text: le
+            - text: nos
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In “Me gusta el fútbol”, what decides the form “gusta”?
+          options:
+            - text: me
+            - text: yo
+            - text: the time of day
+            - text: el fútbol
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like soccer.
+          before: 'Me '
+          after: ' el fútbol.'
+          accept:
+            - text: gusta
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I like your shoes. (to a friend)
+          before: 'Me '
+          after: ' tus zapatos.'
+          accept:
+            - text: gustan
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We like this song.
+          before: ''
+          after: ' gusta esta canción.'
+          accept:
+            - text: Nos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do you like meat? (to a friend)
+          before: ¿
+          after: ' gusta la carne?'
+          accept:
+            - text: Te
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They like sports.
+          before: 'Les gustan '
+          after: ' deportes.'
+          accept:
+            - text: los
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She likes coffee.
+          before: ''
+          after: ' gusta el café.'
+          accept:
+            - text: Le
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not like beer.
+          answer:
+            text: No me gusta la cerveza.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: cerveza
+                base: cerveza
+                reading: cerveza
+                item: es:word:cerveza
+          distractors:
+            - surface: gusto
+              base: gusto
+              reading: gusto
+            - surface: yo
+              base: yo
+              reading: yo
+              item: es:word:yo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We like Mexican movies.
+          answer:
+            text: Nos gustan las películas mexicanas.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: gustan
+                base: gustar
+                reading: gustan
+                item: es:word:gustar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: películas
+                base: película
+                reading: películas
+                item: es:word:película
+              - surface: mexicanas
+                base: mexicano
+                reading: mexicanas
+                item: es:word:mexicano
+          distractors:
+            - surface: gusta
+              base: gustar
+              reading: gusta
+              item: es:word:gustar
+            - surface: somos
+              base: ser
+              reading: somos
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you like my jacket? (to a friend)
+          answer:
+            text: ¿Te gusta mi chaqueta?
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: chaqueta
+                base: chaqueta
+                reading: chaqueta
+                item: es:word:chaqueta
+          distractors:
+            - surface: tú
+              base: tú
+              reading: tú
+              item: es:word:tú
+            - surface: gustas
+              base: gustar
+              reading: gustas
+              item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I like this dance a lot.
+          answer:
+            text: Me gusta mucho este baile.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: baile
+                base: baile
+                reading: baile
+                item: es:word:baile
+          distractors:
+            - surface: gustan
+              base: gustar
+              reading: gustan
+              item: es:word:gustar
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: They like flowers.
+          answer:
+            text: Les gustan las flores.
+            tiles:
+              - surface: les
+                base: le
+                reading: les
+                item: es:word:le
+              - surface: gustan
+                base: gustar
+                reading: gustan
+                item: es:word:gustar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: flores
+                base: flor
+                reading: flores
+                item: es:word:flor
+          distractors:
+            - surface: gusta
+              base: gustar
+              reading: gusta
+              item: es:word:gustar
+            - surface: ellos
+              base: ellos
+              reading: ellos
+              item: es:word:ellos
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He does not like art.
+          answer:
+            text: No le gusta el arte.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: arte
+                base: arte
+                reading: arte
+                item: es:word:arte
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I like the colors of this painting.
+          answer:
+            text: Me gustan los colores de este cuadro.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustan
+                base: gustar
+                reading: gustan
+                item: es:word:gustar
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: colores
+                base: color
+                reading: colores
+                item: es:word:color
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: cuadro
+                base: cuadro
+                reading: cuadro
+                item: es:word:cuadro
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+  - key: es-en:a1:likes:gustar-infinitive
+    type: grammar
+    title: 'Me gusta bailar: liking to do things'
+    status: published
+    items:
+      - es:grammar:gustar-infinitive
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like to dance.”?
+          options:
+            - text: Me gusta bailo.
+            - text: Me gusta bailar.
+            - text: Me gusta a bailar.
+            - text: Me gustan bailar.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I like singing and dancing.”?
+          options:
+            - text: Me gusta cantar y bailar.
+            - text: Me gustan cantar y bailar.
+            - text: Me gusta canto y bailo.
+            - text: Me gusto cantar y bailar.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you like to read? (to a friend)”?
+          options:
+            - text: ¿Te gusta leer?
+            - text: ¿Te gusta lees?
+            - text: ¿Tú gustas leer?
+            - text: ¿Te gusta de leer?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We do not like to work.”?
+          options:
+            - text: No nos gusta trabajamos.
+            - text: No nos gusta trabajar.
+            - text: No nos gustamos trabajar.
+            - text: Nos gusta no trabajo.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Le gusta escribir cuentos.” mean?
+          options:
+            - text: He is writing a story.
+            - text: He likes my stories.
+            - text: He likes to write stories.
+            - text: I like to write stories.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Les gusta vivir en la ciudad?” mean?
+          options:
+            - text: Do you live in the city? (to a group)
+            - text: Do you like living in the city? (to a group)
+            - text: Do they work in the city?
+            - text: Is it a good city?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No me gusta comer sola.” mean?
+          options:
+            - text: I do not eat much.
+            - text: I do not like to eat alone. (a woman)
+            - text: I am eating alone. (a woman)
+            - text: She does not like to eat alone.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Nos ___ leer y escribir.” Which word is missing?
+          options:
+            - text: gustan
+            - text: gusta
+            - text: gustamos
+            - text: gusto
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Me gusta ___ música.” Which form is right?
+          options:
+            - text: escuchar
+            - text: escucho
+            - text: escuchas
+            - text: escucha
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Me ___ los deportes.” Which word is missing?
+          options:
+            - text: gusta
+            - text: gustan
+            - text: gustar
+            - text: gusto
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like to sing.
+          before: 'Me gusta '
+          after: .
+          accept:
+            - text: cantar
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you like to study? (to a friend)
+          before: '¿Te gusta '
+          after: '?'
+          accept:
+            - text: estudiar
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She likes to eat and drink.
+          before: 'Le '
+          after: ' comer y beber.'
+          accept:
+            - text: gusta
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We like to speak Spanish.
+          before: ''
+          after: ' gusta hablar español.'
+          accept:
+            - text: Nos
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They like to learn languages.
+          before: 'Les gusta '
+          after: ' idiomas.'
+          accept:
+            - text: aprender
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like listening to songs in English.
+          answer:
+            text: Me gusta escuchar canciones en inglés.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: escuchar
+                base: escuchar
+                reading: escuchar
+                item: es:word:escuchar
+              - surface: canciones
+                base: canción
+                reading: canciones
+                item: es:word:canción
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: inglés
+                base: inglés
+                reading: inglés
+                item: es:word:inglés
+          distractors:
+            - surface: gustan
+              base: gustar
+              reading: gustan
+              item: es:word:gustar
+            - surface: escucho
+              base: escuchar
+              reading: escucho
+              item: es:word:escuchar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They like to dance with their friends.
+          answer:
+            text: Les gusta bailar con sus amigos.
+            tiles:
+              - surface: les
+                base: le
+                reading: les
+                item: es:word:le
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: bailar
+                base: bailar
+                reading: bailar
+                item: es:word:bailar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+          distractors:
+            - surface: bailan
+              base: bailar
+              reading: bailan
+              item: es:word:bailar
+            - surface: gustan
+              base: gustar
+              reading: gustan
+              item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you like to read novels? (polite)
+          answer:
+            text: ¿Le gusta leer novelas?
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: leer
+                base: leer
+                reading: leer
+                item: es:word:leer
+              - surface: novelas
+                base: novela
+                reading: novelas
+                item: es:word:novela
+          distractors:
+            - surface: lee
+              base: leer
+              reading: lee
+              item: es:word:leer
+            - surface: gustan
+              base: gustar
+              reading: gustan
+              item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I do not like to eat at the office.
+          answer:
+            text: No me gusta comer en la oficina.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: comer
+                base: comer
+                reading: comer
+                item: es:word:comer
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: oficina
+                base: oficina
+                reading: oficina
+                item: es:word:oficina
+          distractors:
+            - surface: como
+              base: como
+              reading: como
+              item: es:word:como
+            - surface: gusto
+              base: gusto
+              reading: gusto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: I like to dance, but I do not like to sing.
+          answer:
+            text: Me gusta bailar, pero no me gusta cantar.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: bailar
+                base: bailar
+                reading: bailar
+                item: es:word:bailar
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: cantar
+                base: cantar
+                reading: cantar
+                item: es:word:cantar
+          distractors:
+            - surface: canto
+              base: canto
+              reading: canto
+            - surface: bailo
+              base: bailar
+              reading: bailo
+              item: es:word:bailar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 0
+              - 1
+              - 7
+              - 3
+              - 5
+              - 6
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We like learning a lot.
+          answer:
+            text: Nos gusta mucho aprender.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: aprender
+                base: aprender
+                reading: aprender
+                item: es:word:aprender
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He does not like to answer questions.
+          answer:
+            text: No le gusta contestar preguntas.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: contestar
+                base: contestar
+                reading: contestar
+                item: es:word:contestar
+              - surface: preguntas
+                base: pregunta
+                reading: preguntas
+                item: es:word:pregunta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Do you like living here? (to a friend)
+          answer:
+            text: ¿Te gusta vivir aquí?
+            tiles:
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: vivir
+                base: vivir
+                reading: vivir
+                item: es:word:vivir
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:a1:likes:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a1:likes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like sports.”?
+          options:
+            - text: Me gusta los deportes.
+            - text: Yo gusto los deportes.
+            - text: Me gustan los deportes.
+            - text: Me gusto deportes.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This movie is very boring.”?
+          options:
+            - text: Esta película es muy aburrido.
+            - text: Este película es muy aburrido.
+            - text: Esta película tiene muy aburrida.
+            - text: Esta película es muy aburrida.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Nos gusta comer helado.” mean?
+          options:
+            - text: We are eating ice cream.
+            - text: They like to eat ice cream.
+            - text: We do not have ice cream.
+            - text: We like to eat ice cream.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where do you go for a movie?
+          options:
+            - text: al baile
+            - text: al tenis
+            - text: al cine
+            - text: al cuadro
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: “Le ___ cantar.” Which word is missing?
+          options:
+            - text: gustan
+            - text: gusta
+            - text: gusto
+            - text: gustar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not like fish.
+          before: 'No '
+          after: ' gusta el pescado.'
+          accept:
+            - text: me
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you like these songs? (to a friend)
+          before: '¿Te '
+          after: ' estas canciones?'
+          accept:
+            - text: gustan
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They like to dance.
+          before: 'Les gusta '
+          after: .
+          accept:
+            - text: bailar
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We like chocolate with milk.
+          answer:
+            text: Nos gusta el chocolate con leche.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: chocolate
+                base: chocolate
+                reading: chocolate
+                item: es:word:chocolate
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: leche
+                base: leche
+                reading: leche
+                item: es:word:leche
+          distractors:
+            - surface: gustan
+              base: gustar
+              reading: gustan
+              item: es:word:gustar
+            - surface: somos
+              base: ser
+              reading: somos
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He likes this song.
+          answer:
+            text: Le gusta esta canción.
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: gusta
+                base: gustar
+                reading: gusta
+                item: es:word:gustar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: canción
+                base: canción
+                reading: canción
+                item: es:word:canción
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: comer
+              match: to eat
+              item: es:word:comer
+            - term: beber
+              match: to drink
+              item: es:word:beber
+            - term: comida
+              match: food
+              item: es:word:comida
+            - term: agua
+              match: water
+              item: es:word:agua
+            - term: pan
+              match: bread
+              item: es:word:pan
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: leche
+              match: milk
+              item: es:word:leche
+            - term: café
+              match: coffee
+              item: es:word:café
+            - term: arroz
+              match: rice
+              item: es:word:arroz
+            - term: carne
+              match: meat
+              item: es:word:carne
+            - term: pollo
+              match: chicken
+              item: es:word:pollo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pescado
+              match: fish
+              item: es:word:pescado
+            - term: huevo
+              match: egg
+              item: es:word:huevo
+            - term: queso
+              match: cheese
+              item: es:word:queso
+            - term: fruta
+              match: fruit
+              item: es:word:fruta
+            - term: té
+              match: tea
+              item: es:word:té
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: azúcar
+              match: sugar
+              item: es:word:azúcar
+            - term: sal
+              match: salt
+              item: es:word:sal
+            - term: jugo
+              match: juice
+              item: es:word:jugo
+            - term: bebida
+              match: drink
+              item: es:word:bebida
+            - term: vino
+              match: wine
+              item: es:word:vino
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cerveza
+              match: beer
+              item: es:word:cerveza
+            - term: contento
+              match: happy
+              item: es:word:contento
+            - term: triste
+              match: sad
+              item: es:word:triste
+            - term: cansado
+              match: tired
+              item: es:word:cansado
+            - term: ocupado
+              match: busy
+              item: es:word:ocupado
