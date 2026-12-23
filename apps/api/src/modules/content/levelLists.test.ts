@@ -8,7 +8,7 @@ import { readPack } from './packFiles';
 
 const ROOT = join(__dirname, '../../../../..');
 // readPack reads the whole pack, which grows with each level.
-jest.setTimeout(30_000);
+jest.setTimeout(120_000);
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 const SPANISH = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];

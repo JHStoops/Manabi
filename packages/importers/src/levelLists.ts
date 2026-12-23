@@ -2,10 +2,15 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 /**
- * The committed level lists by language (FR-233): the JLPT lists for Japanese, ELELex for Spanish.
+ * The committed level lists by language (FR-233): the JLPT lists for Japanese, ELELex for Spanish, the
+ * Kelly list for Russian.
  * A new language's lists are one entry here (FR-244).
  */
-const LEVEL_LISTS: Readonly<Record<string, string>> = { ja: 'tanos', es: 'elelex' };
+const LEVEL_LISTS: Readonly<Record<string, string>> = {
+  ja: 'tanos',
+  es: 'elelex',
+  ru: 'kelly-ru',
+};
 
 /**
  * The folder with a language's committed lists. Resolved through the package, not `__dirname`, so

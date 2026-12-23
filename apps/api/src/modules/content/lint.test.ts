@@ -17,6 +17,7 @@ import { importPack } from './service';
 // FR-228 content lint over small fixture packs: the clean fixture, edited one problem at a time.
 
 const FIXTURE = join(__dirname, '../../test/fixtures/ja-en');
+const CONTENT = join(__dirname, '../../../../../content');
 const tmpDirs: string[] = [];
 
 afterAll(async () => {
@@ -42,6 +43,16 @@ const UNKNOWN_LESSON_ITEM: [string, string, string] = [
   'items: [ja:kana:ん, ja:kana:い]',
 ];
 
+// Reading or checking a whole course takes seconds, more with each level and on a busy machine.
+const WHOLE_PACK = 120_000;
+const read = new Map<string, Promise<ContentPack>>();
+/** A course of this repository, read once for all the tests here. */
+function course(name: string): Promise<ContentPack> {
+  const pack = read.get(name) ?? readPack(join(CONTENT, name));
+  read.set(name, pack);
+  return pack;
+}
+
 /** Runs `fn` while the Japanese plugin voices only `types` (FR-240: the plugin names its voiced item types). */
 async function withVoiced<T>(types: string[], fn: () => Promise<T>): Promise<T> {
   const original = japanese.voicedItemTypes;
@@ -54,42 +65,59 @@ async function withVoiced<T>(types: string[], fn: () => Promise<T>): Promise<T> 
 }
 
 describe('pack lint file checks', () => {
-  it('passes the fixture and content/ja-en', async () => {
-    expect(await lintPack(FIXTURE, null)).toEqual([]);
-    expect(await lintPack(join(__dirname, '../../../../../content/ja-en'), null)).toEqual([]);
-  }, 30_000); // the whole pack, which grows with each level
+  it(
+    'passes the fixture and content/ja-en',
+    async () => {
+      expect(await lintPack(FIXTURE, null)).toEqual([]);
+      expect(await lintPack(join(CONTENT, 'ja-en'), null)).toEqual([]);
+    },
+    WHOLE_PACK,
+  );
 
-  it('passes content/es-en, which has the page its conjugation mode starts from (#528)', async () => {
-    const dir = join(__dirname, '../../../../../content/es-en');
-    expect(await lintPack(dir, null)).toEqual([]);
-    const { items, units } = await readPack(dir);
-    const mode = spanish.practiceModes!.find((m) => m.id === 'conjugation')!;
-    const { teachingItemKey } = mode.options![0]!;
-    expect(items.map((i) => i.key)).toContain(teachingItemKey);
-    const unit = units.filter((u) => u.key.startsWith('es-en:a1:'))[mode.recommendedFrom.unit - 1]!;
-    expect(unit.lessons.flatMap((l) => l.items ?? [])).toContain(teachingItemKey);
-  }, 30_000);
+  it(
+    'passes content/es-en, which has the page its conjugation mode starts from (#528)',
+    async () => {
+      expect(await lintPack(join(CONTENT, 'es-en'), null)).toEqual([]);
+      const { items, units } = await course('es-en');
+      const mode = spanish.practiceModes!.find((m) => m.id === 'conjugation')!;
+      const { teachingItemKey } = mode.options![0]!;
+      expect(items.map((i) => i.key)).toContain(teachingItemKey);
+      const unit = units.filter((u) => u.key.startsWith('es-en:a1:'))[
+        mode.recommendedFrom.unit - 1
+      ]!;
+      expect(unit.lessons.flatMap((l) => l.items ?? [])).toContain(teachingItemKey);
+    },
+    WHOLE_PACK,
+  );
 
   // Tiles are compared exactly, so “es” and “Es” in one exercise would refuse a right answer.
-  it('content/es-en has no two tiles that differ only in a capital letter (#528)', async () => {
-    const { units } = await readPack(join(__dirname, '../../../../../content/es-en'));
-    const clashes = units
-      .flatMap((u) => u.lessons)
-      .flatMap((l) => l.exercises ?? [])
-      .filter((e) => {
-        const { tiles = [] } = e.payload as { tiles?: { surface: string }[] };
-        const surfaces = new Set(tiles.map((t) => t.surface));
-        return new Set([...surfaces].map((x) => x.toLowerCase())).size < surfaces.size;
-      });
-    expect(clashes.map((e) => e.key)).toEqual([]);
-  }, 30_000);
+  it(
+    'content/es-en has no two tiles that differ only in a capital letter (#528)',
+    async () => {
+      const { units } = await course('es-en');
+      const clashes = units
+        .flatMap((u) => u.lessons)
+        .flatMap((l) => l.exercises ?? [])
+        .filter((e) => {
+          const { tiles = [] } = e.payload as { tiles?: { surface: string }[] };
+          const surfaces = new Set(tiles.map((t) => t.surface));
+          return new Set([...surfaces].map((x) => x.toLowerCase())).size < surfaces.size;
+        });
+      expect(clashes.map((e) => e.key)).toEqual([]);
+    },
+    WHOLE_PACK,
+  );
 
-  it('content/ja-en has the grammar point each conjugation form names (#398)', async () => {
-    const { items } = await readPack(join(__dirname, '../../../../../content/ja-en'));
-    const keys = new Set(items.map((i) => i.key));
-    const options = japanese.practiceModes!.find((m) => m.id === 'conjugation')!.options!;
-    expect(options.filter((o) => !keys.has(o.teachingItemKey!))).toEqual([]);
-  }, 30_000); // the whole pack, which grows with each level
+  it(
+    'content/ja-en has the grammar point each conjugation form names (#398)',
+    async () => {
+      const { items } = await course('ja-en');
+      const keys = new Set(items.map((i) => i.key));
+      const options = japanese.practiceModes!.find((m) => m.id === 'conjugation')!.options!;
+      expect(options.filter((o) => !keys.has(o.teachingItemKey!))).toEqual([]);
+    },
+    WHOLE_PACK,
+  );
 
   it("passes the small Spanish pack: a word's audio text comes from its plugin (FR-240, FR-242)", async () => {
     expect(await lintPack(join(__dirname, '../../../../web/e2e/fixtures/es-en'), null)).toEqual([]);
