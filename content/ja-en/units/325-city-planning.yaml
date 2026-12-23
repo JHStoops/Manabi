@@ -1,0 +1,847 @@
+# N1 unit 73 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:city-planning
+section: ja-en:n1-4
+title: Building a town
+status: published
+lessons:
+  - key: ja-en:n1:city-planning:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:着工:ちゃっこう
+      - ja:word:土木:どぼく
+      - ja:word:舗装:ほそう
+      - ja:word:改修:かいしゅう
+      - ja:word:再建:さいけん
+      - ja:word:不動産:ふどうさん
+      - ja:word:工作:こうさく
+      - ja:word:構え:かまえ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軍事
+              match: military affairs
+              item: ja:word:軍事:ぐんじ
+            - term: 軍備
+              match: armaments
+              item: ja:word:軍備:ぐんび
+            - term: 軍艦
+              match: warship
+              item: ja:word:軍艦:ぐんかん
+            - term: 兵器
+              match: weapon
+              item: ja:word:兵器:へいき
+            - term: 兵士
+              match: soldier
+              item: ja:word:兵士:へいし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 征服
+              match: conquest
+              item: ja:word:征服:せいふく
+            - term: 降伏
+              match: surrender
+              item: ja:word:降伏:こうふく
+            - term: 捕虜
+              match: prisoner of war
+              item: ja:word:捕虜:ほりょ
+            - term: 戦災
+              match: war damage
+              item: ja:word:戦災:せんさい
+            - term: 原爆
+              match: atomic bomb
+              item: ja:word:原爆:げんばく
+  - key: ja-en:n1:city-planning:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:構える:かまえる
+      - ja:word:頑丈:がんじょう
+      - ja:word:装備:そうび
+      - ja:word:装飾:そうしょく
+      - ja:word:野外:やがい
+      - ja:word:区:く
+      - ja:word:一帯:いったい
+      - ja:word:道場:どうじょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 武力
+              match: armed force
+              item: ja:word:武力:ぶりょく
+            - term: 武装
+              match: arming, armament
+              item: ja:word:武装:ぶそう
+            - term: 戦闘
+              match: combat
+              item: ja:word:戦闘:せんとう
+            - term: 戦術
+              match: tactics
+              item: ja:word:戦術:せんじゅつ
+            - term: 戦力
+              match: war potential
+              item: ja:word:戦力:せんりょく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 爆弾
+              match: bomb
+              item: ja:word:爆弾:ばくだん
+            - term: 爆破
+              match: blowing up
+              item: ja:word:爆破:ばくは
+            - term: 休戦
+              match: cease-fire
+              item: ja:word:休戦:きゅうせん
+            - term: 全滅
+              match: total destruction
+              item: ja:word:全滅:ぜんめつ
+            - term: 滅亡
+              match: downfall
+              item: ja:word:滅亡:めつぼう
+  - key: ja-en:n1:city-planning:kanji-1
+    type: kanji
+    title: Kanji 舗 疎 堤 墓 棋 欄
+    status: published
+    items:
+      - ja:kanji:舗
+      - ja:kanji:疎
+      - ja:kanji:堤
+      - ja:kanji:墓
+      - ja:kanji:棋
+      - ja:kanji:欄
+  - key: ja-en:n1:city-planning:to-mo-arou
+    type: grammar
+    title: 'How could such a person: ともあろう'
+    status: published
+    items:
+      - ja:grammar:to-mo-arou
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A teacher, of all people, telling a lie!”?
+          options:
+            - text: 教師ともあろうものが、嘘をつくとは。
+            - text: 教師とあろう者が、嘘をつくとは。
+            - text: 教師でもあろう者が、嘘をつくとは。
+            - text: 教師にもあろう者が、嘘をつくとは。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The company president, of all people, forgot the promise.”?
+          options:
+            - text: 社長あっての人が、約束を忘れた。
+            - text: 社長ともあろう人が、約束を忘れた。
+            - text: 社長なくして、約束を忘れた。
+            - text: 社長とあれば、約束を忘れた。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 警官ともあろうものが、町を守っている。
+            - text: 赤ちゃんともあろうものが、泣いている。
+            - text: 泥棒ともあろうものが、お金を盗んだ。
+            - text: 警官ともあろうものが、お金を盗むなんて。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「医者ともあろうものが、たばこを吸いすぎるとは。」mean?
+          options:
+            - text: A doctor, of all people, smoking too much!
+            - text: The doctor told me not to smoke.
+            - text: Someone who smokes became a doctor.
+            - text: Every doctor smokes too much.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「大学ともあろうところが、こんな間違いをするとは。」mean?
+          options:
+            - text: There is a mistake about where the university is.
+            - text: The university corrected the mistake.
+            - text: It is a mistake to go to university.
+            - text: A university, of all places, making such a mistake!
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「あなたともあろう人が、どうしたの？」mean?
+          options:
+            - text: Who are you?
+            - text: What did you do with them?
+            - text: How are you these days?
+            - text: What happened to you, of all people?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of noun goes before it?
+          options:
+            - text: someone one does not know
+            - text: someone in a respected position
+            - text: a small child
+            - text: a thing in a room
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does the speaker feel?
+          options:
+            - text: joy
+            - text: hunger
+            - text: shock and blame
+            - text: thanks
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does the sentence often end in?
+          options:
+            - text: ましょう
+            - text: とは or なんて
+            - text: ください
+            - text: でしょうか
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is たる者 different?
+          options:
+            - text: It is about small children.
+            - text: It is casual.
+            - text: It means the same.
+            - text: It names what such a person ought to do.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A judge, of all people, breaking the law!
+          before: 裁判所の人とも
+          after: ものが、法律を破るとは。
+          accept:
+            - text: あろう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A minister, of all people, said such a thing. (use 大臣)
+          before: ''
+          after: ともあろう人が、そんなことを言った。
+          accept:
+            - text: 大臣
+            - text: だいじん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A professional, of all people, losing to a child!
+          before: プロ
+          after: ものが、子供に負けるとは。
+          accept:
+            - text: ともあろう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: A mother, of all people, forgetting her child! (use 母親)
+          before: ''
+          after: ともあろう人が、子供を忘れるとは。
+          accept:
+            - text: 母親
+            - text: ははおや
+            - text: 母
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A newspaper, of all things, printing a lie! (use 新聞)
+          before: ''
+          after: ともあろうものが、嘘を書くとは。
+          accept:
+            - text: 新聞
+            - text: しんぶん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You, of all people, making such a mistake!
+          before: 君ともあろう人が、こんな
+          after: をするとは。
+          accept:
+            - text: 間違い
+            - text: まちがい
+            - text: ミス
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: A leader, of all people, ran away first.
+          before: 指導者ともあろう
+          after: 、一番先に逃げた。
+          accept:
+            - text: ものが
+            - text: 人が
+            - text: 者が
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: A bank, of all places, losing money! (use 銀行)
+          before: ''
+          after: ともあろうところが、お金をなくすとは。
+          accept:
+            - text: 銀行
+            - text: ぎんこう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A teacher, of all people, was late.
+          answer:
+            text: 先生ともあろう人が遅刻した。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: あろう
+                base: ある
+                reading: あろう
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 遅刻した
+                base: 遅刻する
+                reading: ちこくした
+                item: ja:word:遅刻:ちこく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: A police officer, of all people, stealing!
+          answer:
+            text: 警官ともあろうものが盗むとは。
+            tiles:
+              - surface: 警官
+                base: 警官
+                reading: けいかん
+                item: ja:word:警官:けいかん
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: あろう
+                base: ある
+                reading: あろう
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: 盗む
+                base: 盗む
+                reading: ぬすむ
+                item: ja:word:盗む:ぬすむ
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: A doctor, of all people, did not notice.
+          answer:
+            text: 医者ともあろうものが気付かなかった。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: あろう
+                base: ある
+                reading: あろう
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: 気付かなかった
+                base: 気付く
+                reading: きづかなかった
+                item: ja:word:気付く:きづく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A president, of all people, telling a lie!
+          answer:
+            text: 社長ともあろうものが嘘をつくとは。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: あろう
+                base: ある
+                reading: あろう
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: 嘘
+                base: 嘘
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: を
+                base: を
+                reading: を
+              - surface: つく
+                base: つく
+                reading: つく
+                item: ja:word:着く:つく
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: A parent, of all people, forgot it.
+          answer:
+            text: 親ともあろうものが忘れた。
+            tiles:
+              - surface: 親
+                base: 親
+                reading: おや
+                item: ja:word:親:おや
+              - surface: と
+                base: と
+                reading: と
+              - surface: も
+                base: も
+                reading: も
+              - surface: あろう
+                base: ある
+                reading: あろう
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: 忘れた
+                base: 忘れる
+                reading: わすれた
+                item: ja:word:忘れる:わすれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:city-planning:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:土手:どて
+      - ja:word:堤防:ていぼう
+      - ja:word:墓地:ぼち
+      - ja:word:ホール:ホール
+      - ja:word:タワー:タワー
+      - ja:word:スペース:スペース
+      - ja:word:過密:かみつ
+      - ja:word:過疎:かそ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 作戦
+              match: operation, strategy
+              item: ja:word:作戦:さくせん
+            - term: 出動
+              match: turning out (police, firemen)
+              item: ja:word:出動:しゅつどう
+            - term: 動員
+              match: mobilization
+              item: ja:word:動員:どういん
+            - term: 反撃
+              match: counterattack
+              item: ja:word:反撃:はんげき
+            - term: 占領
+              match: occupation
+              item: ja:word:占領:せんりょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 滅びる
+              match: to perish
+              item: ja:word:滅びる:ほろびる
+            - term: 滅ぼす
+              match: to destroy
+              item: ja:word:滅ぼす:ほろぼす
+            - term: 国連
+              match: United Nations
+              item: ja:word:国連:こくれん
+            - term: 国交
+              match: diplomatic relations
+              item: ja:word:国交:こっこう
+            - term: 連邦
+              match: federation
+              item: ja:word:連邦:れんぽう
+  - key: ja-en:n1:city-planning:kanji-2
+    type: kanji
+    title: Kanji 亘 輔 殉 瑠 莉
+    status: published
+    items:
+      - ja:kanji:亘
+      - ja:kanji:輔
+      - ja:kanji:殉
+      - ja:kanji:瑠
+      - ja:kanji:莉
+  - key: ja-en:n1:city-planning:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:city-planning:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 公立
+              match: public (school)
+              item: ja:word:公立:こうりつ
+            - term: 公用
+              match: official business
+              item: ja:word:公用:こうよう
+            - term: 公認
+              match: official approval
+              item: ja:word:公認:こうにん
+            - term: 公開
+              match: open to the public
+              item: ja:word:公開:こうかい
+            - term: 公然
+              match: openly, in public
+              item: ja:word:公然:こうぜん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What is a「過疎の村」?
+          options:
+            - text: a village that people have left
+            - text: a crowded village
+            - text: a rich village
+            - text: a village by the sea
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「頑丈な机」mean?
+          options:
+            - text: a pretty desk
+            - text: a sturdy desk
+            - text: a cheap desk
+            - text: a broken desk
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 公
+              match: public, official
+              item: ja:word:公:おおやけ
+            - term: 施設
+              match: facility
+              item: ja:word:施設:しせつ
+            - term: 福祉
+              match: welfare
+              item: ja:word:福祉:ふくし
+            - term: 養護
+              match: protective care
+              item: ja:word:養護:ようご
+            - term: 救済
+              match: relief, aid
+              item: ja:word:救済:きゅうさい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do people practice judo?
+          options:
+            - text: 堤防
+            - text: 道場
+            - text: 墓地
+            - text: 区
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A teacher, of all people, telling a lie!
+          before: 教師とも
+          after: ものが、嘘をつくとは。
+          accept:
+            - text: あろう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 救援
+              match: rescue
+              item: ja:word:救援:きゅうえん
+            - term: 保護
+              match: protection
+              item: ja:word:保護:ほご
+            - term: 保険
+              match: insurance
+              item: ja:word:保険:ほけん
+            - term: 保守
+              match: conservative
+              item: ja:word:保守:ほしゅ
+            - term: 保管
+              match: safekeeping
+              item: ja:word:保管:ほかん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A concert is held in the hall. (use ホール)
+          before: ''
+          after: で音楽会が開かれる。
+          accept:
+            - text: ホール
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The tower can be seen from here. (use タワー)
+          before: ここから
+          after: が見える。
+          accept:
+            - text: タワー
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 設置
+              match: installing, setting up
+              item: ja:word:設置:せっち
+            - term: 設定
+              match: setting
+              item: ja:word:設定:せってい
+            - term: 水源
+              match: source of water
+              item: ja:word:水源:すいげん
+            - term: 排水
+              match: drainage
+              item: ja:word:排水:はいすい
+            - term: 電源
+              match: power source
+              item: ja:word:電源:でんげん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The old temple was rebuilt.
+          answer:
+            text: 古い寺が再建された。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 寺
+                base: 寺
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: が
+                base: が
+                reading: が
+              - surface: 再建された
+                base: 再建する
+                reading: さいけんされた
+                item: ja:word:再建:さいけん
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 電線
+              match: electric wire
+              item: ja:word:電線:でんせん
+            - term: 税務署
+              match: tax office
+              item: ja:word:税務署:ぜいむしょ
+            - term: 役場
+              match: town hall
+              item: ja:word:役場:やくば
+            - term: 登校
+              match: going to school
+              item: ja:word:登校:とうこう
+            - term: 徴収
+              match: collection (of fees, taxes)
+              item: ja:word:徴収:ちょうしゅう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is no space to put a bed.
+          answer:
+            text: ベッドを置くスペースがない。
+            tiles:
+              - surface: ベッド
+                base: ベッド
+                reading: べっど
+                item: ja:word:ベッド:ベッド
+              - surface: を
+                base: を
+                reading: を
+              - surface: 置く
+                base: 置く
+                reading: おく
+                item: ja:word:置く:おく
+              - surface: スペース
+                base: スペース
+                reading: すぺーす
+                item: ja:word:スペース:スペース
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 申告
+              match: report, declaration
+              item: ja:word:申告:しんこく
+            - term: 審査
+              match: screening, judging
+              item: ja:word:審査:しんさ
+            - term: 庶民
+              match: ordinary people
+              item: ja:word:庶民:しょみん
+            - term: 人民
+              match: the people
+              item: ja:word:人民:じんみん
+            - term: 大衆
+              match: the masses
+              item: ja:word:大衆:たいしゅう
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “real estate”?
+          answerLanguage: target
+          accept:
+            - text: 不動産
+            - text: ふどうさん

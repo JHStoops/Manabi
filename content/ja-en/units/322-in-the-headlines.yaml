@@ -1,0 +1,779 @@
+# N1 unit 70 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:in-the-headlines
+section: ja-en:n1-4
+title: In the news
+status: published
+lessons:
+  - key: ja-en:n1:in-the-headlines:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:報道:ほうどう
+      - ja:word:取材:しゅざい
+      - ja:word:報じる:ほうじる
+      - ja:word:報ずる:ほうずる
+      - ja:word:世論:よろん
+      - ja:word:声明:せいめい
+      - ja:word:外来:がいらい
+      - ja:word:宣言:せんげん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 犯す
+              match: to commit (a crime)
+              item: ja:word:犯す:おかす
+            - term: 殺人
+              match: murder
+              item: ja:word:殺人:さつじん
+            - term: 暗殺
+              match: assassination
+              item: ja:word:暗殺:あんさつ
+            - term: 詐欺
+              match: fraud
+              item: ja:word:詐欺:さぎ
+            - term: 偽造
+              match: forgery
+              item: ja:word:偽造:ぎぞう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手錠
+              match: handcuffs
+              item: ja:word:手錠:てじょう
+            - term: 逃走
+              match: escape
+              item: ja:word:逃走:とうそう
+            - term: 逃亡
+              match: flight (from justice)
+              item: ja:word:逃亡:とうぼう
+            - term: パトカー
+              match: police car
+              item: ja:word:パトカー:パトカー
+            - term: 非行
+              match: delinquency
+              item: ja:word:非行:ひこう
+  - key: ja-en:n1:in-the-headlines:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:布告:ふこく
+      - ja:word:暴露:ばくろ
+      - ja:word:露骨:ろこつ
+      - ja:word:反響:はんきょう
+      - ja:word:明かす:あかす
+      - ja:word:特集:とくしゅう
+      - ja:word:特派:とくは
+      - ja:word:マスコミ:マスコミ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 脅迫
+              match: threat, blackmail
+              item: ja:word:脅迫:きょうはく
+            - term: 脅す
+              match: to threaten
+              item: ja:word:脅す:おどす
+            - term: 欺く
+              match: to deceive
+              item: ja:word:欺く:あざむく
+            - term: 盗み
+              match: theft
+              item: ja:word:盗み:ぬすみ
+            - term: さらう
+              match: to carry off, to kidnap
+              item: ja:word:さらう:さらう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 密か
+              match: secret
+              item: ja:word:密か:ひそか
+            - term: 監視
+              match: surveillance
+              item: ja:word:監視:かんし
+            - term: 取り調べる
+              match: to question (a suspect)
+              item: ja:word:取り調べる:とりしらべる
+            - term: 訴訟
+              match: lawsuit
+              item: ja:word:訴訟:そしょう
+            - term: 訴え
+              match: complaint, appeal
+              item: ja:word:訴え:うったえ
+  - key: ja-en:n1:in-the-headlines:kanji-1
+    type: kanji
+    title: Kanji 露 響 奈 杉 剣 曙
+    status: published
+    items:
+      - ja:kanji:露
+      - ja:kanji:響
+      - ja:kanji:奈
+      - ja:kanji:杉
+      - ja:kanji:剣
+      - ja:kanji:曙
+  - key: ja-en:n1:in-the-headlines:ka-ina-ka
+    type: grammar
+    title: 'Whether or not: か否か'
+    status: published
+    items:
+      - ja:grammar:ka-ina-ka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please decide soon whether to go or not.”?
+          options:
+            - text: 行くと否か、早く決めてください。
+            - text: 行くも否か、早く決めてください。
+            - text: 行くの否か、早く決めてください。
+            - text: 行くか否か、早く決めてください。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We do not know yet whether it is a fact or not.”?
+          options:
+            - text: それが事実だか否だ、まだ分からない。
+            - text: それが事実や否や、まだ分からない。
+            - text: それが事実を否か、まだ分からない。
+            - text: それが事実か否か、まだ分からない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 必要だか否かを考える。
+            - text: 必要か否かを考える。
+            - text: 必要なか否かを考える。
+            - text: 必要のか否かを考える。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「参加するか否かは自由だ。」mean?
+          options:
+            - text: You must take part.
+            - text: Nobody takes part.
+            - text: Taking part costs nothing.
+            - text: You are free to take part or not.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「成功するか否かは、努力で決まる。」mean?
+          options:
+            - text: Success is decided by chance.
+            - text: One succeeds without effort.
+            - text: Effort decides whether one succeeds.
+            - text: Effort is not needed for success.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼が来るか否かにかかわらず、始めます。」mean?
+          options:
+            - text: We will start when they come.
+            - text: We will not start if they come.
+            - text: We ask them whether we can start.
+            - text: We will start whether they come or not.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: からには
+            - text: かのように
+            - text: かどうか
+            - text: かたがた
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where is it common?
+          options:
+            - text: in reports and the law
+            - text: among small children
+            - text: in songs for babies
+            - text: on menus
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes before it after a noun?
+          options:
+            - text: 'だ: 事実だか否か'
+            - text: 'nothing: 事実か否か'
+            - text: 'の: 事実のか否か'
+            - text: 'な: 事実なか否か'
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is や否や different?
+          options:
+            - text: It means “as soon as”.
+            - text: It is more casual.
+            - text: It is a question.
+            - text: It means the same.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We must check whether it is true or not. (use 本当)
+          before: ''
+          after: か否かを確かめなければならない。
+          accept:
+            - text: 本当
+            - text: ほんとう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Whether it is safe or not is the question. (use 安全)
+          before: ''
+          after: か否かが問題だ。
+          accept:
+            - text: 安全
+            - text: あんぜん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They have not said whether they agree or not. (use 賛成)
+          before: 彼は
+          after: か否かを言っていない。
+          accept:
+            - text: 賛成
+            - text: さんせい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We will discuss whether to build a bridge or not.
+          before: 橋を作るか
+          after: を話し合う。
+          accept:
+            - text: 否か
+            - text: いなか
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The doctor decides whether to operate or not. (use 手術)
+          before: 医者が
+          after: するか否かを決める。
+          accept:
+            - text: 手術
+            - text: しゅじゅつ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whether they win or not is not important. (use 勝つ)
+          before: ''
+          after: か否かは大切ではない。
+          accept:
+            - text: 勝つ
+            - text: かつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please write whether you are married or not.
+          before: 結婚しているか
+          after: を書いてください。
+          accept:
+            - text: 否か
+            - text: いなか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I do not know whether the shop is open or not. (use 店)
+          before: ''
+          after: が開いているか否か、知らない。
+          accept:
+            - text: 店
+            - text: みせ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will decide whether to buy it or not.
+          answer:
+            text: 買うか否かを決める。
+            tiles:
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 否
+                base: 否
+                reading: いな
+              - surface: か
+                base: か
+                reading: か
+              - surface: を
+                base: を
+                reading: を
+              - surface: 決める
+                base: 決める
+                reading: きめる
+                item: ja:word:決める:きめる
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Whether it is possible or not is unknown.
+          answer:
+            text: 可能か否かは分からない。
+            tiles:
+              - surface: 可能
+                base: 可能
+                reading: かのう
+                item: ja:word:可能:かのう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 否
+                base: 否
+                reading: いな
+              - surface: か
+                base: か
+                reading: か
+              - surface: は
+                base: は
+                reading: は
+              - surface: 分からない
+                base: 分かる
+                reading: わからない
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They asked whether it was necessary or not.
+          answer:
+            text: 必要か否かを聞いた。
+            tiles:
+              - surface: 必要
+                base: 必要
+                reading: ひつよう
+                item: ja:word:必要:ひつよう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 否
+                base: 否
+                reading: いな
+              - surface: か
+                base: か
+                reading: か
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞いた
+                base: 聞く
+                reading: きいた
+                item: ja:word:聞く:きく
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whether to go or not is the problem.
+          answer:
+            text: 行くか否かが問題だ。
+            tiles:
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: か
+                base: か
+                reading: か
+              - surface: 否
+                base: 否
+                reading: いな
+              - surface: か
+                base: か
+                reading: か
+              - surface: が
+                base: が
+                reading: が
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I checked whether it was correct or not.
+          answer:
+            text: 正しいか否かを調べた。
+            tiles:
+              - surface: 正しい
+                base: 正しい
+                reading: ただしい
+                item: ja:word:正しい:ただしい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 否
+                base: 否
+                reading: いな
+              - surface: か
+                base: か
+                reading: か
+              - surface: を
+                base: を
+                reading: を
+              - surface: 調べた
+                base: 調べる
+                reading: しらべた
+                item: ja:word:調べる:しらべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:in-the-headlines:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:メディア:メディア
+      - ja:word:チャンネル:チャンネル
+      - ja:word:コマーシャル:コマーシャル
+      - ja:word:コメント:コメント
+      - ja:word:アンケート:アンケート
+      - ja:word:中継:ちゅうけい
+      - ja:word:初耳:はつみみ
+      - ja:word:回覧:かいらん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 乗っ取る
+              match: to take over, to hijack
+              item: ja:word:乗っ取る:のっとる
+            - term: 襲撃
+              match: raid
+              item: ja:word:襲撃:しゅうげき
+            - term: 襲う
+              match: to attack
+              item: ja:word:襲う:おそう
+            - term: 捜査
+              match: (police) investigation
+              item: ja:word:捜査:そうさ
+            - term: 捜索
+              match: search (for a missing person)
+              item: ja:word:捜索:そうさく
+  - key: ja-en:n1:in-the-headlines:kanji-2
+    type: kanji
+    title: Kanji 蛇 茅 窯 萌 爵
+    status: published
+    items:
+      - ja:kanji:蛇
+      - ja:kanji:茅
+      - ja:kanji:窯
+      - ja:kanji:萌
+      - ja:kanji:爵
+  - key: ja-en:n1:in-the-headlines:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:in-the-headlines:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 争い
+              match: quarrel, dispute
+              item: ja:word:争い:あらそい
+            - term: 紛争
+              match: conflict
+              item: ja:word:紛争:ふんそう
+            - term: 抗争
+              match: rivalry, feud
+              item: ja:word:抗争:こうそう
+            - term: 内乱
+              match: civil war
+              item: ja:word:内乱:ないらん
+            - term: 反乱
+              match: revolt
+              item: ja:word:反乱:はんらん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「それは初耳だ」mean?
+          options:
+            - text: That is news to me.
+            - text: My ear hurts.
+            - text: I hear that every day.
+            - text: I do not want to hear it.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「秘密を暴露する」mean?
+          options:
+            - text: to keep a secret
+            - text: to share a secret with a friend
+            - text: to expose a secret
+            - text: to forget a secret
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暴動
+              match: riot
+              item: ja:word:暴動:ぼうどう
+            - term: 暴力
+              match: violence
+              item: ja:word:暴力:ぼうりょく
+            - term: 騒動
+              match: commotion
+              item: ja:word:騒動:そうどう
+            - term: 説得
+              match: persuasion
+              item: ja:word:説得:せっとく
+            - term: 対抗
+              match: opposition, rivalry
+              item: ja:word:対抗:たいこう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is an「アンケート」?
+          options:
+            - text: a kind of advertisement
+            - text: a set of questions for many people
+            - text: a television station
+            - text: a newspaper
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please decide soon whether to go or not.
+          before: 行くか
+          after: 、早く決めてください。
+          accept:
+            - text: 否か
+            - text: いなか
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 反発
+              match: backlash
+              item: ja:word:反発:はんぱつ
+            - term: 反感
+              match: ill feeling
+              item: ja:word:反感:はんかん
+            - term: 反する
+              match: to go against
+              item: ja:word:反する:はんする
+            - term: 背く
+              match: to disobey
+              item: ja:word:背く:そむく
+            - term: 攻め
+              match: attack, offense
+              item: ja:word:攻め:せめ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please change the channel. (use チャンネル)
+          before: ''
+          after: を変えてください。
+          accept:
+            - text: チャンネル
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The match is broadcast live. (use 中継)
+          before: 試合はテレビで
+          after: される。
+          accept:
+            - text: 中継
+            - text: ちゅうけい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 侵す
+              match: to invade, to violate
+              item: ja:word:侵す:おかす
+            - term: 和らげる
+              match: to soften, to ease
+              item: ja:word:和らげる:やわらげる
+            - term: 群集
+              match: crowd
+              item: ja:word:群集:ぐんしゅう
+            - term: 分裂
+              match: split
+              item: ja:word:分裂:ぶんれつ
+            - term: 決断
+              match: decision
+              item: ja:word:決断:けつだん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The newspaper reported the accident.
+          answer:
+            text: 新聞は事故を報じた。
+            tiles:
+              - surface: 新聞
+                base: 新聞
+                reading: しんぶん
+                item: ja:word:新聞:しんぶん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 事故
+                base: 事故
+                reading: じこ
+                item: ja:word:事故:じこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 報じた
+                base: 報じる
+                reading: ほうじた
+                item: ja:word:報じる:ほうじる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 強硬
+              match: firm, hard-line
+              item: ja:word:強硬:きょうこう
+            - term: 強行
+              match: forcing through
+              item: ja:word:強行:きょうこう
+            - term: 打開
+              match: breakthrough
+              item: ja:word:打開:だかい
+            - term: 調停
+              match: mediation
+              item: ja:word:調停:ちょうてい
+            - term: 中立
+              match: neutrality
+              item: ja:word:中立:ちゅうりつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There was a big response.
+          answer:
+            text: 大きな反響があった。
+            tiles:
+              - surface: 大きな
+                base: 大きな
+                reading: おおきな
+                item: ja:word:大きな:おおきな
+              - surface: 反響
+                base: 反響
+                reading: はんきょう
+                item: ja:word:反響:はんきょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 緩和
+              match: relaxation, easing
+              item: ja:word:緩和:かんわ
+            - term: 調和
+              match: harmony
+              item: ja:word:調和:ちょうわ
+            - term: 妨害
+              match: obstruction
+              item: ja:word:妨害:ぼうがい
+            - term: 負かす
+              match: to defeat
+              item: ja:word:負かす:まかす
+            - term: 軍事
+              match: military affairs
+              item: ja:word:軍事:ぐんじ
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “public opinion”?
+          answerLanguage: target
+          accept:
+            - text: 世論
+            - text: よろん
+            - text: せろん

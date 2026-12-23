@@ -1,0 +1,779 @@
+# N1 unit 74 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:campaigns
+section: ja-en:n1-4
+title: A call to action
+status: published
+lessons:
+  - key: ja-en:n1:campaigns:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:要請:ようせい
+      - ja:word:要望:ようぼう
+      - ja:word:要する:ようする
+      - ja:word:勧告:かんこく
+      - ja:word:勧誘:かんゆう
+      - ja:word:勧め:すすめ
+      - ja:word:促す:うながす
+      - ja:word:デモンストレーション:デモンストレーション
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 争い
+              match: quarrel, dispute
+              item: ja:word:争い:あらそい
+            - term: 紛争
+              match: conflict
+              item: ja:word:紛争:ふんそう
+            - term: 抗争
+              match: rivalry, feud
+              item: ja:word:抗争:こうそう
+            - term: 内乱
+              match: civil war
+              item: ja:word:内乱:ないらん
+            - term: 反乱
+              match: revolt
+              item: ja:word:反乱:はんらん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 侵す
+              match: to invade, to violate
+              item: ja:word:侵す:おかす
+            - term: 和らげる
+              match: to soften, to ease
+              item: ja:word:和らげる:やわらげる
+            - term: 群集
+              match: crowd
+              item: ja:word:群集:ぐんしゅう
+            - term: 分裂
+              match: split
+              item: ja:word:分裂:ぶんれつ
+            - term: 決断
+              match: decision
+              item: ja:word:決断:けつだん
+  - key: ja-en:n1:campaigns:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ボイコット:ボイコット
+      - ja:word:ストライキ:ストライキ
+      - ja:word:標語:ひょうご
+      - ja:word:誘導:ゆうどう
+      - ja:word:動向:どうこう
+      - ja:word:開催:かいさい
+      - ja:word:募る:つのる
+      - ja:word:掲げる:かかげる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暴動
+              match: riot
+              item: ja:word:暴動:ぼうどう
+            - term: 暴力
+              match: violence
+              item: ja:word:暴力:ぼうりょく
+            - term: 騒動
+              match: commotion
+              item: ja:word:騒動:そうどう
+            - term: 説得
+              match: persuasion
+              item: ja:word:説得:せっとく
+            - term: 対抗
+              match: opposition, rivalry
+              item: ja:word:対抗:たいこう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 強硬
+              match: firm, hard-line
+              item: ja:word:強硬:きょうこう
+            - term: 強行
+              match: forcing through
+              item: ja:word:強行:きょうこう
+            - term: 打開
+              match: breakthrough
+              item: ja:word:打開:だかい
+            - term: 調停
+              match: mediation
+              item: ja:word:調停:ちょうてい
+            - term: 中立
+              match: neutrality
+              item: ja:word:中立:ちゅうりつ
+  - key: ja-en:n1:campaigns:kanji-1
+    type: kanji
+    title: Kanji 廃 棄 請 勧 恒 逸
+    status: published
+    items:
+      - ja:kanji:廃
+      - ja:kanji:棄
+      - ja:kanji:請
+      - ja:kanji:勧
+      - ja:kanji:恒
+      - ja:kanji:逸
+  - key: ja-en:n1:campaigns:ni-kakotsukete
+    type: grammar
+    title: 'A handy excuse: にかこつけて'
+    status: published
+    items:
+      - ja:grammar:ni-kakotsukete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They went to have fun on the pretext of work.”?
+          options:
+            - text: 彼は仕事にかこつけて、遊びに行った。
+            - text: 彼は仕事をかこつけて、遊びに行った。
+            - text: 彼は仕事がかこつけて、遊びに行った。
+            - text: 彼は仕事でかこつけて、遊びに行った。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They stayed away from the meeting on the pretext of illness.”?
+          options:
+            - text: 病気といえども、会議を休んだ。
+            - text: 病気あっての、会議を休んだ。
+            - text: 病気なくして、会議を休んだ。
+            - text: 病気にかこつけて、会議を休んだ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 誕生日にかこつけて、ごちそうを食べた。
+            - text: 台風にかこつけて、家が壊れた。
+            - text: 朝にかこつけて、日が昇った。
+            - text: 病気にかこつけて、熱が出た。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「出張にかこつけて、友達に会った。」mean?
+          options:
+            - text: They used a business trip as an excuse to meet a friend.
+            - text: They could not meet a friend because of a business trip.
+            - text: They went on a business trip with a friend.
+            - text: They told a friend about the business trip.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「勉強にかこつけて、友達の家に行く。」mean?
+          options:
+            - text: They go home to study alone.
+            - text: They cannot go because they must study.
+            - text: They go to a friend's house, saying that it is to study.
+            - text: They study because their friend does.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お見舞いにかこつけて、彼女に会いに行った。」suggest?
+          options:
+            - text: They were very ill.
+            - text: They really wanted to see her.
+            - text: They did not want to see her.
+            - text: They forgot to visit her.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it name?
+          options:
+            - text: an excuse
+            - text: a place
+            - text: a result
+            - text: a price
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is it often said?
+          options:
+            - text: with deep thanks
+            - text: with criticism or a smile
+            - text: as an order
+            - text: as a sad farewell
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What means nearly the same?
+          options:
+            - text: を皮切りに
+            - text: をもって
+            - text: を口実に
+            - text: を限りに
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A brother says he has homework and does not help at home. What do you say?
+          options:
+            - text: 宿題にかこつけて、手伝わない。
+            - text: 宿題をよそに、手伝わない。
+            - text: 宿題とあれば、手伝わない。
+            - text: 宿題ともあろう、手伝わない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They drank on the pretext of the festival. (use 祭り)
+          before: ''
+          after: にかこつけて、お酒を飲んだ。
+          accept:
+            - text: 祭り
+            - text: まつり
+            - text: お祭り
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They went home early on the pretext of a headache. (use 頭痛)
+          before: ''
+          after: にかこつけて、早く帰った。
+          accept:
+            - text: 頭痛
+            - text: ずつう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They called her on the pretext of a question.
+          before: 質問に
+          after: 、彼女に電話した。
+          accept:
+            - text: かこつけて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They travel on the pretext of research. (use 研究)
+          before: ''
+          after: にかこつけて、旅行している。
+          accept:
+            - text: 研究
+            - text: けんきゅう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They did not come, on the pretext of being busy.
+          before: 忙しいこと
+          after: かこつけて、来なかった。
+          accept:
+            - text: に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They bought a new car on the pretext of their children. (use 子供)
+          before: ''
+          after: にかこつけて、新しい車を買った。
+          accept:
+            - text: 子供
+            - text: こども
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They skipped the lesson on the pretext of the rain. (use 雨)
+          before: ''
+          after: にかこつけて、授業を休んだ。
+          accept:
+            - text: 雨
+            - text: あめ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They asked for money on the pretext of a wedding.
+          before: 結婚
+          after: 、お金を頼んだ。
+          accept:
+            - text: にかこつけて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They went out on the pretext of shopping.
+          answer:
+            text: 買い物にかこつけて出かけた。
+            tiles:
+              - surface: 買い物
+                base: 買い物
+                reading: かいもの
+                item: ja:word:買い物:かいもの
+              - surface: に
+                base: に
+                reading: に
+              - surface: かこつけて
+                base: かこつける
+                reading: かこつけて
+              - surface: 出かけた
+                base: 出かける
+                reading: でかけた
+                item: ja:word:出かける:でかける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They stayed home on the pretext of a cold.
+          answer:
+            text: 風邪にかこつけて家にいた。
+            tiles:
+              - surface: 風邪
+                base: 風邪
+                reading: かぜ
+                item: ja:word:風邪:かぜ
+              - surface: に
+                base: に
+                reading: に
+              - surface: かこつけて
+                base: かこつける
+                reading: かこつけて
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: いた
+                base: いる
+                reading: いた
+                item: ja:word:居る:いる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They ate cake on the pretext of a birthday.
+          answer:
+            text: 誕生日にかこつけてケーキを食べた。
+            tiles:
+              - surface: 誕生日
+                base: 誕生日
+                reading: たんじょうび
+                item: ja:word:誕生日:たんじょうび
+              - surface: に
+                base: に
+                reading: に
+              - surface: かこつけて
+                base: かこつける
+                reading: かこつけて
+              - surface: ケーキ
+                base: ケーキ
+                reading: けーき
+                item: ja:word:ケーキ:ケーキ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べた
+                base: 食べる
+                reading: たべた
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They went to Tokyo on the pretext of work.
+          answer:
+            text: 仕事にかこつけて東京へ行った。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: に
+                base: に
+                reading: に
+              - surface: かこつけて
+                base: かこつける
+                reading: かこつけて
+              - surface: 東京
+                base: 東京
+                reading: とうきょう
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They rested on the pretext of illness.
+          answer:
+            text: 病気にかこつけて休んだ。
+            tiles:
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: に
+                base: に
+                reading: に
+              - surface: かこつけて
+                base: かこつける
+                reading: かこつけて
+              - surface: 休んだ
+                base: 休む
+                reading: やすんだ
+                item: ja:word:休む:やすむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:campaigns:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:放棄:ほうき
+      - ja:word:棄権:きけん
+      - ja:word:廃止:はいし
+      - ja:word:追放:ついほう
+      - ja:word:排除:はいじょ
+      - ja:word:除外:じょがい
+      - ja:word:中断:ちゅうだん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 反発
+              match: backlash
+              item: ja:word:反発:はんぱつ
+            - term: 反感
+              match: ill feeling
+              item: ja:word:反感:はんかん
+            - term: 反する
+              match: to go against
+              item: ja:word:反する:はんする
+            - term: 背く
+              match: to disobey
+              item: ja:word:背く:そむく
+            - term: 攻め
+              match: attack, offense
+              item: ja:word:攻め:せめ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 緩和
+              match: relaxation, easing
+              item: ja:word:緩和:かんわ
+            - term: 調和
+              match: harmony
+              item: ja:word:調和:ちょうわ
+            - term: 妨害
+              match: obstruction
+              item: ja:word:妨害:ぼうがい
+            - term: 負かす
+              match: to defeat
+              item: ja:word:負かす:まかす
+            - term: 軍事
+              match: military affairs
+              item: ja:word:軍事:ぐんじ
+  - key: ja-en:n1:campaigns:kanji-2
+    type: kanji
+    title: Kanji 呉 媒 巴 允 汰
+    status: published
+    items:
+      - ja:kanji:呉
+      - ja:kanji:媒
+      - ja:kanji:巴
+      - ja:kanji:允
+      - ja:kanji:汰
+  - key: ja-en:n1:campaigns:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:campaigns:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 着工
+              match: start of construction
+              item: ja:word:着工:ちゃっこう
+            - term: 土木
+              match: civil engineering
+              item: ja:word:土木:どぼく
+            - term: 舗装
+              match: paving
+              item: ja:word:舗装:ほそう
+            - term: 改修
+              match: repair work
+              item: ja:word:改修:かいしゅう
+            - term: 再建
+              match: rebuilding
+              item: ja:word:再建:さいけん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do workers do in a「ストライキ」?
+          options:
+            - text: start a company
+            - text: work at night
+            - text: stop working
+            - text: take a test
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What is a「標語」?
+          options:
+            - text: a law
+            - text: a language
+            - text: a slogan
+            - text: a price tag
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不動産
+              match: real estate
+              item: ja:word:不動産:ふどうさん
+            - term: 工作
+              match: handicraft, maneuver
+              item: ja:word:工作:こうさく
+            - term: 構え
+              match: posture, appearance
+              item: ja:word:構え:かまえ
+            - term: 構える
+              match: to set up, to take a stance
+              item: ja:word:構える:かまえる
+            - term: 頑丈
+              match: sturdy
+              item: ja:word:頑丈:がんじょう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「棄権する」mean in an election?
+          options:
+            - text: to vote twice
+            - text: to win
+            - text: not to vote
+            - text: to count the votes
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「会員を募る」mean?
+          options:
+            - text: to lose members
+            - text: to count the members
+            - text: to look for new members
+            - text: to thank the members
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 装備
+              match: equipment
+              item: ja:word:装備:そうび
+            - term: 装飾
+              match: ornament
+              item: ja:word:装飾:そうしょく
+            - term: 野外
+              match: outdoors
+              item: ja:word:野外:やがい
+            - term: 区
+              match: ward
+              item: ja:word:区:く
+            - term: 一帯
+              match: whole area
+              item: ja:word:一帯:いったい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They went to have fun on the pretext of work.
+          before: 仕事に
+          after: 、遊びに行った。
+          accept:
+            - text: かこつけて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The meeting is held in spring. (use 開催)
+          before: 会議は春に
+          after: される。
+          accept:
+            - text: 開催
+            - text: かいさい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 道場
+              match: training hall (martial arts)
+              item: ja:word:道場:どうじょう
+            - term: 土手
+              match: embankment
+              item: ja:word:土手:どて
+            - term: 堤防
+              match: dike, levee
+              item: ja:word:堤防:ていぼう
+            - term: 墓地
+              match: graveyard
+              item: ja:word:墓地:ぼち
+            - term: ホール
+              match: hall
+              item: ja:word:ホール:ホール
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The old rule was abolished. (use 廃止)
+          before: 古い規則は
+          after: された。
+          accept:
+            - text: 廃止
+            - text: はいし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The game was interrupted by rain.
+          answer:
+            text: 試合は雨で中断された。
+            tiles:
+              - surface: 試合
+                base: 試合
+                reading: しあい
+                item: ja:word:試合:しあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 中断された
+                base: 中断する
+                reading: ちゅうだんされた
+                item: ja:word:中断:ちゅうだん
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: タワー
+              match: tower
+              item: ja:word:タワー:タワー
+            - term: スペース
+              match: space, room
+              item: ja:word:スペース:スペース
+            - term: 過密
+              match: overcrowded
+              item: ja:word:過密:かみつ
+            - term: 過疎
+              match: depopulation
+              item: ja:word:過疎:かそ
+            - term: 公立
+              match: public (school)
+              item: ja:word:公立:こうりつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They put up a flag on the roof.
+          answer:
+            text: 屋根の上に旗を掲げた。
+            tiles:
+              - surface: 屋根
+                base: 屋根
+                reading: やね
+                item: ja:word:屋根:やね
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 旗
+                base: 旗
+                reading: はた
+                item: ja:word:旗:はた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掲げた
+                base: 掲げる
+                reading: かかげた
+                item: ja:word:掲げる:かかげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “boycott”?
+          answerLanguage: target
+          accept:
+            - text: ボイコット

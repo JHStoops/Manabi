@@ -1,0 +1,806 @@
+# N1 unit 78 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:disaster-strikes
+section: ja-en:n1-4
+title: Disaster strikes
+status: published
+lessons:
+  - key: ja-en:n1:disaster-strikes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:災害:さいがい
+      - ja:word:天災:てんさい
+      - ja:word:津波:つなみ
+      - ja:word:洪水:こうずい
+      - ja:word:氾濫:はんらん
+      - ja:word:雪崩:なだれ
+      - ja:word:暴風:ぼうふう
+      - ja:word:噴出:ふんしゅつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 着工
+              match: start of construction
+              item: ja:word:着工:ちゃっこう
+            - term: 土木
+              match: civil engineering
+              item: ja:word:土木:どぼく
+            - term: 舗装
+              match: paving
+              item: ja:word:舗装:ほそう
+            - term: 改修
+              match: repair work
+              item: ja:word:改修:かいしゅう
+            - term: 再建
+              match: rebuilding
+              item: ja:word:再建:さいけん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 道場
+              match: training hall (martial arts)
+              item: ja:word:道場:どうじょう
+            - term: 土手
+              match: embankment
+              item: ja:word:土手:どて
+            - term: 堤防
+              match: dike, levee
+              item: ja:word:堤防:ていぼう
+            - term: 墓地
+              match: graveyard
+              item: ja:word:墓地:ぼち
+            - term: ホール
+              match: hall
+              item: ja:word:ホール:ホール
+  - key: ja-en:n1:disaster-strikes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:遭難:そうなん
+      - ja:word:避難:ひなん
+      - ja:word:埋まる:うずまる
+      - ja:word:崩壊:ほうかい
+      - ja:word:危機:きき
+      - ja:word:緊急:きんきゅう
+      - ja:word:悲鳴:ひめい
+      - ja:word:悲惨:ひさん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不動産
+              match: real estate
+              item: ja:word:不動産:ふどうさん
+            - term: 工作
+              match: handicraft, maneuver
+              item: ja:word:工作:こうさく
+            - term: 構え
+              match: posture, appearance
+              item: ja:word:構え:かまえ
+            - term: 構える
+              match: to set up, to take a stance
+              item: ja:word:構える:かまえる
+            - term: 頑丈
+              match: sturdy
+              item: ja:word:頑丈:がんじょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: タワー
+              match: tower
+              item: ja:word:タワー:タワー
+            - term: スペース
+              match: space, room
+              item: ja:word:スペース:スペース
+            - term: 過密
+              match: overcrowded
+              item: ja:word:過密:かみつ
+            - term: 過疎
+              match: depopulation
+              item: ja:word:過疎:かそ
+            - term: 公立
+              match: public (school)
+              item: ja:word:公立:こうりつ
+  - key: ja-en:n1:disaster-strikes:kanji-1
+    type: kanji
+    title: Kanji 津 犠 牲 惨 墜 洪
+    status: published
+    items:
+      - ja:kanji:津
+      - ja:kanji:犠
+      - ja:kanji:牲
+      - ja:kanji:惨
+      - ja:kanji:墜
+      - ja:kanji:洪
+  - key: ja-en:n1:disaster-strikes:no-kiwami
+    type: grammar
+    title: 'The very limit: の極み'
+    status: published
+    items:
+      - ja:grammar:no-kiwami
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “To eat out every day is the height of luxury.”?
+          options:
+            - text: 毎日外で食べるとは、ぜいたくを極みだ。
+            - text: 毎日外で食べるとは、ぜいたくの極みだ。
+            - text: 毎日外で食べるとは、ぜいたくな極みだ。
+            - text: 毎日外で食べるとは、ぜいたくに極みだ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “To receive such a prize moves me beyond words.”?
+          options:
+            - text: こんな賞をいただき、感激あってのです。
+            - text: こんな賞をいただき、感激にかこつけてです。
+            - text: こんな賞をいただき、感激なくしてです。
+            - text: こんな賞をいただき、感激の極みです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: こんなところで負けるとは、残念の極みだ。
+            - text: こんなところで会うとは、駅の極みだ。
+            - text: こんなに走るとは、道の極みだ。
+            - text: こんなに食べるとは、ご飯の極みだ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「疲労の極みに達する」mean?
+          options:
+            - text: to be as tired as one can be
+            - text: to rest well
+            - text: to get tired sometimes
+            - text: to be tired of climbing
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「混乱の極み」mean?
+          options:
+            - text: the end of the confusion
+            - text: complete confusion
+            - text: a little confusion
+            - text: a reason for confusion
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「幸せの極みだ。」mean?
+          options:
+            - text: I was once happy.
+            - text: Nothing could make me happier.
+            - text: Happiness has ended.
+            - text: I am looking for happiness.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does 極み mean by itself?
+          options:
+            - text: mountain
+            - text: limit, height
+            - text: start
+            - text: middle
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it follow?
+          options:
+            - text: the て-form
+            - text: a verb stem
+            - text: a noun and の
+            - text: a number
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Is it used for good or bad things?
+          options:
+            - text: for both
+            - text: only for good things
+            - text: only for bad things
+            - text: only for prices
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is の至り different?
+          options:
+            - text: It is for bad things only.
+            - text: It is a question.
+            - text: It is slang.
+            - text: It is for politeness in speeches.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: To sleep in such a bed is the height of luxury.
+          before: こんなベッドで寝るとは、ぜいたくの
+          after: だ。
+          accept:
+            - text: 極み
+            - text: きわみ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: To leave a child alone is utterly foolish. (use 愚か)
+          before: 子供を一人にするとは、
+          after: さの極みだ。
+          accept:
+            - text: 愚か
+            - text: おろか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: To meet the king moved me beyond words. (use 感激)
+          before: 王に会えて、
+          after: の極みだった。
+          accept:
+            - text: 感激
+            - text: かんげき
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a great pity that they died young. (use 残念)
+          before: 若くして死んだのは、
+          after: の極みだ。
+          accept:
+            - text: 残念
+            - text: ざんねん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: After three days without sleep, they were at the limit of exhaustion.
+          before: 三日間寝ず、疲労の
+          after: に達した。
+          accept:
+            - text: 極み
+            - text: きわみ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: 'A house by the sea and a big ship: the height of luxury. (use ぜいたく)'
+          before: 海辺の家と大きな船とは、
+          after: の極みだ。
+          accept:
+            - text: ぜいたく
+            - text: 贅沢
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The station was in utter confusion. (use 混乱)
+          before: 駅は
+          after: の極みだった。
+          accept:
+            - text: 混乱
+            - text: こんらん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It was the most miserable sight.
+          before: 悲惨
+          after: 光景だった。
+          accept:
+            - text: の極みの
+            - text: のきわみの
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This hotel is the height of luxury.
+          answer:
+            text: このホテルはぜいたくの極みだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ホテル
+                base: ホテル
+                reading: ほてる
+                item: ja:word:ホテル:ホテル
+              - surface: は
+                base: は
+                reading: は
+              - surface: ぜいたく
+                base: ぜいたく
+                reading: ぜいたく
+                item: ja:word:ぜいたく:ぜいたく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 極み
+                base: 極み
+                reading: きわみ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: To lose here is the greatest pity.
+          answer:
+            text: ここで負けるのは残念の極みだ。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 負ける
+                base: 負ける
+                reading: まける
+                item: ja:word:負ける:まける
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 残念
+                base: 残念
+                reading: ざんねん
+                item: ja:word:残念:ざんねん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 極み
+                base: 極み
+                reading: きわみ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am moved beyond words.
+          answer:
+            text: 今日は感激の極みです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 感激
+                base: 感激
+                reading: かんげき
+                item: ja:word:感激:かんげき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 極み
+                base: 極み
+                reading: きわみ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It was utter confusion.
+          answer:
+            text: それは混乱の極みだった。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 混乱
+                base: 混乱
+                reading: こんらん
+                item: ja:word:混乱:こんらん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 極み
+                base: 極み
+                reading: きわみ
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: To see you moves me beyond words.
+          answer:
+            text: あなたに会えて感激の極みです。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会えて
+                base: 会える
+                reading: あえて
+                item: ja:word:会う:あう
+              - surface: 感激
+                base: 感激
+                reading: かんげき
+                item: ja:word:感激:かんげき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 極み
+                base: 極み
+                reading: きわみ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:disaster-strikes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:犠牲:ぎせい
+      - ja:word:出血:しゅっけつ
+      - ja:word:沈没:ちんぼつ
+      - ja:word:墜落:ついらく
+      - ja:word:転落:てんらく
+      - ja:word:脱出:だっしゅつ
+      - ja:word:大水:おおみず
+      - ja:word:叫び:さけび
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 装備
+              match: equipment
+              item: ja:word:装備:そうび
+            - term: 装飾
+              match: ornament
+              item: ja:word:装飾:そうしょく
+            - term: 野外
+              match: outdoors
+              item: ja:word:野外:やがい
+            - term: 区
+              match: ward
+              item: ja:word:区:く
+            - term: 一帯
+              match: whole area
+              item: ja:word:一帯:いったい
+  - key: ja-en:n1:disaster-strikes:kanji-2
+    type: kanji
+    title: Kanji 濫 緊 壊 避 崩
+    status: published
+    items:
+      - ja:kanji:濫
+      - ja:kanji:緊
+      - ja:kanji:壊
+      - ja:kanji:避
+      - ja:kanji:崩
+  - key: ja-en:n1:disaster-strikes:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:disaster-strikes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 進出
+              match: moving into (a market)
+              item: ja:word:進出:しんしゅつ
+            - term: 新興
+              match: rising, new
+              item: ja:word:新興:しんこう
+            - term: 振興
+              match: promotion (of trade, arts)
+              item: ja:word:振興:しんこう
+            - term: 達成
+              match: achievement (of a goal)
+              item: ja:word:達成:たっせい
+            - term: 達者
+              match: skillful, in good health
+              item: ja:word:達者:たっしゃ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What comes after a big earthquake under the sea?
+          options:
+            - text: 雪崩
+            - text: 暴風
+            - text: 津波
+            - text: 出血
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「飛行機が墜落した」mean?
+          options:
+            - text: The plane took off.
+            - text: The plane was late.
+            - text: The plane crashed.
+            - text: The plane landed safely.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出世
+              match: success in life
+              item: ja:word:出世:しゅっせ
+            - term: 出品
+              match: exhibiting
+              item: ja:word:出品:しゅっぴん
+            - term: 入賞
+              match: winning a prize
+              item: ja:word:入賞:にゅうしょう
+            - term: 有力
+              match: powerful, leading
+              item: ja:word:有力:ゆうりょく
+            - term: 有望
+              match: promising
+              item: ja:word:有望:ゆうぼう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「船が沈没する」mean?
+          options:
+            - text: The ship leaves.
+            - text: The ship arrives.
+            - text: The ship sinks.
+            - text: The ship is built.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: To eat out every day is the height of luxury.
+          before: 毎日外で食べるとは、ぜいたくの
+          after: だ。
+          accept:
+            - text: 極み
+            - text: きわみ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 有益
+              match: useful, beneficial
+              item: ja:word:有益:ゆうえき
+            - term: 成り立つ
+              match: to consist of, to be valid
+              item: ja:word:成り立つ:なりたつ
+            - term: 成果
+              match: result, fruit
+              item: ja:word:成果:せいか
+            - term: 成熟
+              match: maturity
+              item: ja:word:成熟:せいじゅく
+            - term: 名称
+              match: name, title
+              item: ja:word:名称:めいしょう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The river caused a flood. (use 洪水)
+          before: 川が
+          after: を起こした。
+          accept:
+            - text: 洪水
+            - text: こうずい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I heard a scream at night. (use 悲鳴)
+          before: 夜、
+          after: が聞こえた。
+          accept:
+            - text: 悲鳴
+            - text: ひめい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 盛り上がる
+              match: to get lively, to swell
+              item: ja:word:盛り上がる:もりあがる
+            - term: 賑わう
+              match: to be crowded and lively
+              item: ja:word:賑わう:にぎわう
+            - term: 持ち切り
+              match: being the only topic
+              item: ja:word:持ち切り:もちきり
+            - term: ベストセラー
+              match: bestseller
+              item: ja:word:ベストセラー:ベストセラー
+            - term: ファン
+              match: fan
+              item: ja:word:ファン:ファン
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They got out of the burning house. (use 脱出)
+          before: 彼は燃えている家から
+          after: した。
+          accept:
+            - text: 脱出
+            - text: だっしゅつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Everyone took shelter in the school.
+          answer:
+            text: みんな学校に避難した。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 避難した
+                base: 避難する
+                reading: ひなんした
+                item: ja:word:避難:ひなん
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カムバック
+              match: comeback
+              item: ja:word:カムバック:カムバック
+            - term: 突破
+              match: breaking through
+              item: ja:word:突破:とっぱ
+            - term: 遺跡
+              match: ruins, remains
+              item: ja:word:遺跡:いせき
+            - term: 考古学
+              match: archaeology
+              item: ja:word:考古学:こうこがく
+            - term: 発掘
+              match: excavation
+              item: ja:word:発掘:はっくつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Many people were victims of the war.
+          answer:
+            text: 多くの人が戦争の犠牲になった。
+            tiles:
+              - surface: 多く
+                base: 多く
+                reading: おおく
+                item: ja:word:多く:おおく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 戦争
+                base: 戦争
+                reading: せんそう
+                item: ja:word:戦争:せんそう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 犠牲
+                base: 犠牲
+                reading: ぎせい
+                item: ja:word:犠牲:ぎせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “disaster”?
+          answerLanguage: target
+          accept:
+            - text: 災害
+            - text: さいがい

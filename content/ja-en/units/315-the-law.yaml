@@ -1,0 +1,797 @@
+# N1 unit 63 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:the-law
+section: ja-en:n1-4
+title: The letter of the law
+status: published
+lessons:
+  - key: ja-en:n1:the-law:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:立法:りっぽう
+      - ja:word:司法:しほう
+      - ja:word:法案:ほうあん
+      - ja:word:規制:きせい
+      - ja:word:規範:きはん
+      - ja:word:規約:きやく
+      - ja:word:制定:せいてい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 配布
+              match: handing out
+              item: ja:word:配布:はいふ
+            - term: 配給
+              match: rationing
+              item: ja:word:配給:はいきゅう
+            - term: 配分
+              match: allotment
+              item: ja:word:配分:はいぶん
+            - term: 配置
+              match: arrangement, placing
+              item: ja:word:配置:はいち
+            - term: 分配
+              match: distribution, sharing out
+              item: ja:word:分配:ぶんぱい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 賠償
+              match: reparation
+              item: ja:word:賠償:ばいしょう
+            - term: 弁償
+              match: paying for damage
+              item: ja:word:弁償:べんしょう
+            - term: 報酬
+              match: reward, fee
+              item: ja:word:報酬:ほうしゅう
+            - term: 懸賞
+              match: prize contest
+              item: ja:word:懸賞:けんしょう
+            - term: 奨励
+              match: encouragement
+              item: ja:word:奨励:しょうれい
+  - key: ja-en:n1:the-law:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:改定:かいてい
+      - ja:word:改訂:かいてい
+      - ja:word:施行:しこう
+      - ja:word:制約:せいやく
+      - ja:word:適宜:てきぎ
+      - ja:word:適応:てきおう
+      - ja:word:正規:せいき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 納入
+              match: delivery, payment
+              item: ja:word:納入:のうにゅう
+            - term: 交付
+              match: issuing (a document)
+              item: ja:word:交付:こうふ
+            - term: 割り当て
+              match: quota, share
+              item: ja:word:割り当て:わりあて
+            - term: 進呈
+              match: presenting (a gift)
+              item: ja:word:進呈:しんてい
+            - term: 寄贈
+              match: donation (of things)
+              item: ja:word:寄贈:きぞう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 激励
+              match: cheering on
+              item: ja:word:激励:げきれい
+            - term: 提供
+              match: offering
+              item: ja:word:提供:ていきょう
+            - term: 指図
+              match: directions, orders
+              item: ja:word:指図:さしず
+            - term: 指令
+              match: order, command
+              item: ja:word:指令:しれい
+            - term: 指示
+              match: instructions
+              item: ja:word:指示:しじ
+  - key: ja-en:n1:the-law:kanji-1
+    type: kanji
+    title: Kanji 訂 宜 施 義 慶 勲
+    status: published
+    items:
+      - ja:kanji:訂
+      - ja:kanji:宜
+      - ja:kanji:施
+      - ja:kanji:義
+      - ja:kanji:慶
+      - ja:kanji:勲
+  - key: ja-en:n1:the-law:majiki
+    type: grammar
+    title: 'Not fit for such a person: あるまじき'
+    status: published
+    items:
+      - ja:grammar:majiki
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “That is a thing unworthy of a teacher.”?
+          options:
+            - text: それは教師をあるまじきことだ。
+            - text: それは教師があるまじきことだ。
+            - text: それは教師にあるまじきことだ。
+            - text: それは教師のあるまじきことだ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is an attitude unworthy of a police officer.”?
+          options:
+            - text: 警官に足る態度だ。
+            - text: 警官ならではの態度だ。
+            - text: 警官あっての態度だ。
+            - text: 警官にあるまじき態度だ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: りんごにあるまじき赤い色だ。
+            - text: 学生にあるまじき乱暴な言葉だ。
+            - text: 医者にあるまじき優しい言葉だ。
+            - text: 朝にあるまじき早い時間だ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼は医者としてあるまじきことを言った。」mean?
+          options:
+            - text: They said a thing that no doctor should say.
+            - text: They said what a doctor should say.
+            - text: They said that they were not a doctor.
+            - text: A doctor told them to say it.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「大統領にあるまじき発言」mean?
+          options:
+            - text: the president's best remark
+            - text: a remark about the president
+            - text: a remark that made someone president
+            - text: a remark unworthy of a president
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「親にあるまじきことだ。」say?
+          options:
+            - text: Every parent does such a thing.
+            - text: No parent should do such a thing.
+            - text: Only a parent can do it.
+            - text: It happens to parents.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes before it?
+          options:
+            - text: a number
+            - text: a time of day
+            - text: a word for a position or job
+            - text: a verb
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does the speaker feel?
+          options:
+            - text: very critical
+            - text: proud
+            - text: grateful
+            - text: sleepy
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How often does the form change?
+          options:
+            - text: with the tense
+            - text: with the person
+            - text: with the number
+            - text: 'never: it is always あるまじき'
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone at the court took money from a criminal. What does the news say?
+          options:
+            - text: 裁判所の人に足る行為だ。
+            - text: 裁判官とばかりの行為だ。
+            - text: 裁判所の人にあるまじき行為だ。
+            - text: 裁判官ずくめの行為だ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is conduct unworthy of a nurse. (use 看護婦)
+          before: ''
+          after: にあるまじき行為だ。
+          accept:
+            - text: 看護婦
+            - text: かんごふ
+            - text: 看護師
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: To shout at a customer is unworthy of a clerk.
+          before: 客をどなるとは、店員に
+          after: ことだ。
+          accept:
+            - text: あるまじき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a remark unworthy of a politician. (use 政治家)
+          before: ''
+          after: にあるまじき発言だ。
+          accept:
+            - text: 政治家
+            - text: せいじか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a mistake unworthy of a professional. (use プロ)
+          before: ''
+          after: にあるまじき間違いだ。
+          accept:
+            - text: プロ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is conduct that no human being should show. (use 人間)
+          before: ''
+          after: としてあるまじき行為だ。
+          accept:
+            - text: 人間
+            - text: にんげん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That is an attitude unworthy of a leader.
+          before: それは指導者に
+          after: 態度だ。
+          accept:
+            - text: あるまじき
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: To tell a lie is unworthy of a teacher. (use 先生)
+          before: 嘘をつくとは、
+          after: にあるまじきことだ。
+          accept:
+            - text: 先生
+            - text: せんせい
+            - text: 教師
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is conduct unworthy of an athlete.
+          before: 選手
+          after: あるまじき行為だ。
+          accept:
+            - text: に
+            - text: として
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is a word unworthy of a student.
+          answer:
+            text: 学生にあるまじき言葉だ。
+            tiles:
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: あるまじき
+                base: ある
+                reading: あるまじき
+                item: ja:word:ある:ある
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They did a thing unworthy of a parent.
+          answer:
+            text: 親にあるまじきことをした。
+            tiles:
+              - surface: 親
+                base: 親
+                reading: おや
+                item: ja:word:親:おや
+              - surface: に
+                base: に
+                reading: に
+              - surface: あるまじき
+                base: ある
+                reading: あるまじき
+                item: ja:word:ある:ある
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is an attitude unworthy of a company president.
+          answer:
+            text: 社長にあるまじき態度だ。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: に
+                base: に
+                reading: に
+              - surface: あるまじき
+                base: ある
+                reading: あるまじき
+                item: ja:word:ある:ある
+              - surface: 態度
+                base: 態度
+                reading: たいど
+                item: ja:word:態度:たいど
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is conduct unworthy of a doctor.
+          answer:
+            text: 医者にあるまじき行為だ。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: あるまじき
+                base: ある
+                reading: あるまじき
+                item: ja:word:ある:ある
+              - surface: 行為
+                base: 行為
+                reading: こうい
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is a thing unworthy of a friend.
+          answer:
+            text: 友達にあるまじきことだ。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: あるまじき
+                base: ある
+                reading: あるまじき
+                item: ja:word:ある:ある
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:the-law:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:定義:ていぎ
+      - ja:word:原則:げんそく
+      - ja:word:前例:ぜんれい
+      - ja:word:慣例:かんれい
+      - ja:word:慣習:かんしゅう
+      - ja:word:慣行:かんこう
+      - ja:word:しきたり:しきたり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 募金
+              match: fund-raising
+              item: ja:word:募金:ぼきん
+            - term: 寄与
+              match: contribution
+              item: ja:word:寄与:きよ
+            - term: 基金
+              match: fund
+              item: ja:word:基金:ききん
+            - term: 融資
+              match: financing, loan
+              item: ja:word:融資:ゆうし
+            - term: 補助
+              match: help, subsidy
+              item: ja:word:補助:ほじょ
+  - key: ja-en:n1:the-law:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:禁じる:きんじる
+      - ja:word:禁ずる:きんずる
+      - ja:word:禁物:きんもつ
+      - ja:word:免除:めんじょ
+      - ja:word:特許:とっきょ
+      - ja:word:特権:とっけん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物資
+              match: goods, supplies
+              item: ja:word:物資:ぶっし
+            - term: 補給
+              match: resupply
+              item: ja:word:補給:ほきゅう
+            - term: 補充
+              match: filling up, replacement
+              item: ja:word:補充:ほじゅう
+            - term: 補足
+              match: adding what is missing
+              item: ja:word:補足:ほそく
+            - term: 補償
+              match: compensation
+              item: ja:word:補償:ほしょう
+  - key: ja-en:n1:the-law:kanji-2
+    type: kanji
+    title: Kanji 鵬 蘭 翁 畝 菖
+    status: published
+    items:
+      - ja:kanji:鵬
+      - ja:kanji:蘭
+      - ja:kanji:翁
+      - ja:kanji:畝
+      - ja:kanji:菖
+  - key: ja-en:n1:the-law:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:the-law:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 政権
+              match: political power, administration
+              item: ja:word:政権:せいけん
+            - term: 内閣
+              match: cabinet
+              item: ja:word:内閣:ないかく
+            - term: 与党
+              match: ruling party
+              item: ja:word:与党:よとう
+            - term: 野党
+              match: opposition party
+              item: ja:word:野党:やとう
+            - term: 行政
+              match: administration
+              item: ja:word:行政:ぎょうせい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「油断は禁物だ」mean?
+          options:
+            - text: One may relax now.
+            - text: Oil is forbidden.
+            - text: One must buy oil.
+            - text: One must not let one's guard down.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「しきたりを守る」mean?
+          options:
+            - text: to keep to the old ways
+            - text: to break the rules
+            - text: to protect the house
+            - text: to write a law
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 改革
+              match: reform
+              item: ja:word:改革:かいかく
+            - term: 政策
+              match: policy
+              item: ja:word:政策:せいさく
+            - term: 選挙
+              match: election
+              item: ja:word:選挙:せんきょ
+            - term: 当選
+              match: being elected
+              item: ja:word:当選:とうせん
+            - term: 票
+              match: vote
+              item: ja:word:票:ひょう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「授業料を免除する」mean?
+          options:
+            - text: to raise the school fees
+            - text: to pay the school fees
+            - text: to forget the school fees
+            - text: to let someone off paying school fees
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: That is a thing unworthy of a teacher.
+          before: それは教師に
+          after: ことだ。
+          accept:
+            - text: あるまじき
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 参議院
+              match: Upper House
+              item: ja:word:参議院:さんぎいん
+            - term: 衆議院
+              match: Lower House
+              item: ja:word:衆議院:しゅうぎいん
+            - term: 議事堂
+              match: parliament building
+              item: ja:word:議事堂:ぎじどう
+            - term: 蔵相
+              match: finance minister
+              item: ja:word:蔵相:ぞうしょう
+            - term: 外相
+              match: foreign minister
+              item: ja:word:外相:がいしょう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The law forbids smoking here. (use 禁じる)
+          before: 法律はここでたばこを吸うことを
+          after: いる。
+          accept:
+            - text: 禁じて
+            - text: きんじて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is no precedent for it. (use 前例)
+          before: それには
+          after: がない。
+          accept:
+            - text: 前例
+            - text: ぜんれい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 長官
+              match: director (of an agency)
+              item: ja:word:長官:ちょうかん
+            - term: 官僚
+              match: bureaucrat
+              item: ja:word:官僚:かんりょう
+            - term: 民主
+              match: democratic
+              item: ja:word:民主:みんしゅ
+            - term: 共産
+              match: communism
+              item: ja:word:共産:きょうさん
+            - term: 共和
+              match: republicanism
+              item: ja:word:共和:きょうわ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They obtained a patent. (use 特許)
+          before: 彼は
+          after: を取った。
+          accept:
+            - text: 特許
+            - text: とっきょ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They adapted to life in the city.
+          answer:
+            text: 彼は都会の生活に適応した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 都会
+                base: 都会
+                reading: とかい
+                item: ja:word:都会:とかい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 生活
+                base: 生活
+                reading: せいかつ
+                item: ja:word:生活:せいかつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 適応した
+                base: 適応する
+                reading: てきおうした
+                item: ja:word:適応:てきおう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 独裁
+              match: dictatorship
+              item: ja:word:独裁:どくさい
+            - term: 封建
+              match: feudal
+              item: ja:word:封建:ほうけん
+            - term: 元首
+              match: head of state
+              item: ja:word:元首:げんしゅ
+            - term: 小切手
+              match: (bank) check
+              item: ja:word:小切手:こぎって
+            - term: 抽選
+              match: drawing (of lots)
+              item: ja:word:抽選:ちゅうせん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As a principle, the office is closed on Sunday.
+          answer:
+            text: 日曜日は原則として休みだ。
+            tiles:
+              - surface: 日曜日
+                base: 日曜日
+                reading: にちようび
+                item: ja:word:日曜日:にちようび
+              - surface: は
+                base: は
+                reading: は
+              - surface: 原則
+                base: 原則
+                reading: げんそく
+                item: ja:word:原則:げんそく
+              - surface: として
+                base: として
+                reading: として
+              - surface: 休み
+                base: 休み
+                reading: やすみ
+                item: ja:word:休み:やすみ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “definition”?
+          answerLanguage: target
+          accept:
+            - text: 定義
+            - text: ていぎ

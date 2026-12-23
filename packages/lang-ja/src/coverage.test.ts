@@ -39,6 +39,7 @@ describe('wantedForms (FR-235, #147)', () => {
     expect(wantedForms({ written: '甥', reading: 'おい' })).toEqual(['甥']);
     expect(wantedForms({ written: '腸', reading: 'ちょう' })).toEqual(['腸']);
     expect(wantedForms({ written: '像', reading: 'ぞう' })).toEqual(['像']);
+    expect(wantedForms({ written: '私用', reading: 'しよう' })).toEqual(['私用']);
     const hayaru = { written: 'はやる', reading: 'はやる' };
     const data = { ...hayaru, spellings: ['流行る'], senses: [{ meanings: ['to be popular'] }] };
     expect(wantedForms(hayaru, data)).toEqual(['流行る']);

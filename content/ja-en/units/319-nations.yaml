@@ -1,0 +1,798 @@
+# N1 unit 67 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:nations
+section: ja-en:n1-4
+title: Among nations
+status: published
+lessons:
+  - key: ja-en:n1:nations:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:国連:こくれん
+      - ja:word:国交:こっこう
+      - ja:word:連邦:れんぽう
+      - ja:word:領土:りょうど
+      - ja:word:領地:りょうち
+      - ja:word:域外:いきがい
+      - ja:word:返還:へんかん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 政権
+              match: political power, administration
+              item: ja:word:政権:せいけん
+            - term: 内閣
+              match: cabinet
+              item: ja:word:内閣:ないかく
+            - term: 与党
+              match: ruling party
+              item: ja:word:与党:よとう
+            - term: 野党
+              match: opposition party
+              item: ja:word:野党:やとう
+            - term: 行政
+              match: administration
+              item: ja:word:行政:ぎょうせい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 独裁
+              match: dictatorship
+              item: ja:word:独裁:どくさい
+            - term: 封建
+              match: feudal
+              item: ja:word:封建:ほうけん
+            - term: 元首
+              match: head of state
+              item: ja:word:元首:げんしゅ
+            - term: 小切手
+              match: (bank) check
+              item: ja:word:小切手:こぎって
+            - term: 抽選
+              match: drawing (of lots)
+              item: ja:word:抽選:ちゅうせん
+  - key: ja-en:n1:nations:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:カナダ人:カナダじん
+      - ja:word:アメリカ人:アメリカじん
+      - ja:word:領海:りょうかい
+      - ja:word:領域:りょういき
+      - ja:word:国土:こくど
+      - ja:word:国有:こくゆう
+      - ja:word:国定:こくてい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 改革
+              match: reform
+              item: ja:word:改革:かいかく
+            - term: 政策
+              match: policy
+              item: ja:word:政策:せいさく
+            - term: 選挙
+              match: election
+              item: ja:word:選挙:せんきょ
+            - term: 当選
+              match: being elected
+              item: ja:word:当選:とうせん
+            - term: 票
+              match: vote
+              item: ja:word:票:ひょう
+  - key: ja-en:n1:nations:kanji-1
+    type: kanji
+    title: Kanji 邦 侵 幕 哲 芳 魔
+    status: published
+    items:
+      - ja:kanji:邦
+      - ja:kanji:侵
+      - ja:kanji:幕
+      - ja:kanji:哲
+      - ja:kanji:芳
+      - ja:kanji:魔
+  - key: ja-en:n1:nations:to-iedomo
+    type: grammar
+    title: 'Even so, although: といえども'
+    status: published
+    items:
+      - ja:grammar:to-iedomo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even a child must keep the rules.”?
+          options:
+            - text: 子供といえども、規則は守らなければならない。
+            - text: 子供とあれば、規則は守らなければならない。
+            - text: 子供あっての、規則は守らなければならない。
+            - text: 子供にかこつけて、規則は守らなければならない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even professionals sometimes fail.”?
+          options:
+            - text: プロなくして、失敗することはある。
+            - text: プロをよそに、失敗することはある。
+            - text: プロを皮切りに、失敗することはある。
+            - text: プロといえども、失敗することはある。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 春といえども、朝はまだ寒い。
+            - text: 春といえども、花が咲いて暖かい。
+            - text: 冬といえども、雪が降って寒い。
+            - text: 夜といえども、暗くて見えない。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「社長といえども、一人で決めることはできない。」mean?
+          options:
+            - text: Only the president can decide.
+            - text: Even the president cannot decide alone.
+            - text: The president decides everything.
+            - text: They say that the president decides.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一円といえども、むだにしない。」mean?
+          options:
+            - text: They do not waste even one yen.
+            - text: They waste only one yen.
+            - text: They do not have one yen.
+            - text: They say it costs one yen.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「医者といえども、病気になる。」mean?
+          options:
+            - text: Doctors never fall ill.
+            - text: They fell ill and became a doctor.
+            - text: The doctor said that they were ill.
+            - text: Even doctors fall ill.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: から
+            - text: まで
+            - text: しか
+            - text: でも
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What kind of noun often goes before it?
+          options:
+            - text: any place name
+            - text: a number only
+            - text: an extreme case
+            - text: a color
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: formal
+            - text: casual
+            - text: childish
+            - text: rude
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A law must be kept even by the king. How does the book say it?
+          options:
+            - text: 王とあって、法律を守る。
+            - text: 王といえども、法律を守る。
+            - text: 王ならでは、法律を守る。
+            - text: 王ともなく、法律を守る。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even a teacher does not know everything. (use 先生)
+          before: ''
+          after: といえども、何でも知っているわけではない。
+          accept:
+            - text: 先生
+            - text: せんせい
+            - text: 教師
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Although it is summer, the nights are cold in the mountains.
+          before: 夏と
+          after: 、山の夜は寒い。
+          accept:
+            - text: いえども
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even a parent must not open the letter. (use 親)
+          before: ''
+          after: といえども、手紙を開けてはいけない。
+          accept:
+            - text: 親
+            - text: おや
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even one minute must not be wasted.
+          before: 一分
+          after: 、むだにできない。
+          accept:
+            - text: といえども
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even a friend cannot be forgiven for this. (use 友達)
+          before: ''
+          after: といえども、これは許せない。
+          accept:
+            - text: 友達
+            - text: ともだち
+            - text: 友人
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Although it is a small company, its skill is the best in the world.
+          before: 小さい会社と
+          after: 、技術は世界で一番だ。
+          accept:
+            - text: いえども
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even a strong man cries sometimes. (use 男)
+          before: 強い
+          after: といえども、泣くことがある。
+          accept:
+            - text: 男
+            - text: おとこ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Although it is a holiday, they get up early. (use 休み)
+          before: ''
+          after: といえども、早く起きる。
+          accept:
+            - text: 休み
+            - text: やすみ
+            - text: 休日
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even a computer makes mistakes.
+          answer:
+            text: コンピューターといえども間違えることがある。
+            tiles:
+              - surface: コンピューター
+                base: コンピューター
+                reading: こんぴゅーたー
+                item: ja:word:コンピューター:コンピューター
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: ども
+                base: ども
+                reading: ども
+              - surface: 間違える
+                base: 間違える
+                reading: まちがえる
+                item: ja:word:間違える:まちがえる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even a child knows that.
+          answer:
+            text: 子供といえどもそれは知っている。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: ども
+                base: ども
+                reading: ども
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 知っている
+                base: 知る
+                reading: しっている
+                item: ja:word:知る:しる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even a police officer may not enter.
+          answer:
+            text: 警官といえども入れない。
+            tiles:
+              - surface: 警官
+                base: 警官
+                reading: けいかん
+                item: ja:word:警官:けいかん
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: ども
+                base: ども
+                reading: ども
+              - surface: 入れない
+                base: 入れる
+                reading: いれない
+                item: ja:word:入れる:いれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even professionals make mistakes.
+          answer:
+            text: プロといえども間違える。
+            tiles:
+              - surface: プロ
+                base: プロ
+                reading: ぷろ
+                item: ja:word:プロ:プロ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: ども
+                base: ども
+                reading: ども
+              - surface: 間違える
+                base: 間違える
+                reading: まちがえる
+                item: ja:word:間違える:まちがえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even a doctor cannot cure this.
+          answer:
+            text: 医者といえどもこれは治せない。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: ども
+                base: ども
+                reading: ども
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 治せない
+                base: 治せる
+                reading: なおせない
+                item: ja:word:治す:なおす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:nations:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:国防:こくぼう
+      - ja:word:主権:しゅけん
+      - ja:word:元年:がんねん
+      - ja:word:植民地:しょくみんち
+      - ja:word:侵略:しんりゃく
+      - ja:word:干渉:かんしょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 参議院
+              match: Upper House
+              item: ja:word:参議院:さんぎいん
+            - term: 衆議院
+              match: Lower House
+              item: ja:word:衆議院:しゅうぎいん
+            - term: 議事堂
+              match: parliament building
+              item: ja:word:議事堂:ぎじどう
+            - term: 蔵相
+              match: finance minister
+              item: ja:word:蔵相:ぞうしょう
+            - term: 外相
+              match: foreign minister
+              item: ja:word:外相:がいしょう
+  - key: ja-en:n1:nations:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:介入:かいにゅう
+      - ja:word:移民:いみん
+      - ja:word:混血:こんけつ
+      - ja:word:親善:しんぜん
+      - ja:word:アラブ:アラブ
+      - ja:word:インターナショナル:インターナショナル
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 長官
+              match: director (of an agency)
+              item: ja:word:長官:ちょうかん
+            - term: 官僚
+              match: bureaucrat
+              item: ja:word:官僚:かんりょう
+            - term: 民主
+              match: democratic
+              item: ja:word:民主:みんしゅ
+            - term: 共産
+              match: communism
+              item: ja:word:共産:きょうさん
+            - term: 共和
+              match: republicanism
+              item: ja:word:共和:きょうわ
+  - key: ja-en:n1:nations:kanji-2
+    type: kanji
+    title: Kanji 哀 肖 瞳 惰 胤
+    status: published
+    items:
+      - ja:kanji:哀
+      - ja:kanji:肖
+      - ja:kanji:瞳
+      - ja:kanji:惰
+      - ja:kanji:胤
+  - key: ja-en:n1:nations:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:nations:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 治安
+              match: public safety
+              item: ja:word:治安:ちあん
+            - term: 秩序
+              match: order
+              item: ja:word:秩序:ちつじょ
+            - term: 取り締まり
+              match: control, crackdown
+              item: ja:word:取り締まり:とりしまり
+            - term: 取り締まる
+              match: to control, to police
+              item: ja:word:取り締まる:とりしまる
+            - term: 警戒
+              match: caution, lookout
+              item: ja:word:警戒:けいかい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「国交を結ぶ」mean?
+          options:
+            - text: to cross a border
+            - text: to open diplomatic relations
+            - text: to start a war
+            - text: to build a road
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What is「領海」?
+          options:
+            - text: the sea that belongs to a country
+            - text: the middle of the ocean
+            - text: a big lake
+            - text: a sea voyage
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 護衛
+              match: bodyguard, escort
+              item: ja:word:護衛:ごえい
+            - term: 保障
+              match: guarantee, security
+              item: ja:word:保障:ほしょう
+            - term: 防衛
+              match: defense
+              item: ja:word:防衛:ぼうえい
+            - term: 防火
+              match: fire prevention
+              item: ja:word:防火:ぼうか
+            - term: 阻止
+              match: obstruction, stopping
+              item: ja:word:阻止:そし
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「他人のことに干渉する」mean?
+          options:
+            - text: to help others
+            - text: to meddle in others' affairs
+            - text: to listen to others
+            - text: to forget others
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word means “immigrant”?
+          options:
+            - text: 国連
+            - text: 移民
+            - text: 元年
+            - text: 主権
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 阻む
+              match: to prevent, to block
+              item: ja:word:阻む:はばむ
+            - term: 制する
+              match: to control, to get the better of
+              item: ja:word:制する:せいする
+            - term: 統制
+              match: control, regulation
+              item: ja:word:統制:とうせい
+            - term: 統治
+              match: rule, government
+              item: ja:word:統治:とうち
+            - term: 強制
+              match: compulsion
+              item: ja:word:強制:きょうせい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even a child must keep the rules.
+          before: 子供と
+          after: 、規則は守るべきだ。
+          accept:
+            - text: いえども
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are Canadian. (use カナダ人)
+          before: 彼は
+          after: です。
+          accept:
+            - text: カナダ人
+            - text: カナダじん
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 抑制
+              match: restraint, holding down
+              item: ja:word:抑制:よくせい
+            - term: 抑圧
+              match: oppression
+              item: ja:word:抑圧:よくあつ
+            - term: 解除
+              match: lifting (a ban), canceling
+              item: ja:word:解除:かいじょ
+            - term: 封鎖
+              match: blockade
+              item: ja:word:封鎖:ふうさ
+            - term: 閉鎖
+              match: closing down
+              item: ja:word:閉鎖:へいさ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The island was once a colony. (use 植民地)
+          before: その島は昔、
+          after: だった。
+          accept:
+            - text: 植民地
+            - text: しょくみんち
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The land was returned to Japan.
+          answer:
+            text: その土地は日本に返還された。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 土地
+                base: 土地
+                reading: とち
+                item: ja:word:土地:とち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 返還された
+                base: 返還する
+                reading: へんかんされた
+                item: ja:word:返還:へんかん
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 遮る
+              match: to interrupt, to block (light)
+              item: ja:word:遮る:さえぎる
+            - term: 区画
+              match: division, plot (of land)
+              item: ja:word:区画:くかく
+            - term: 柵
+              match: fence
+              item: ja:word:柵:さく
+            - term: 檻
+              match: cage
+              item: ja:word:檻:おり
+            - term: 犯す
+              match: to commit (a crime)
+              item: ja:word:犯す:おかす
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The forest is owned by the state.
+          answer:
+            text: その森は国有です。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 森
+                base: 森
+                reading: もり
+                item: ja:word:森:もり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 国有
+                base: 国有
+                reading: こくゆう
+                item: ja:word:国有:こくゆう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “invasion”?
+          answerLanguage: target
+          accept:
+            - text: 侵略
+            - text: しんりゃく
