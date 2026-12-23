@@ -38,6 +38,7 @@ detection:
   - - surface: apoyada
 related:
   - es:grammar:gerund-errors
+  - es:grammar:participle-adjective
   - es:grammar:ser-estar-advanced
 ---
 

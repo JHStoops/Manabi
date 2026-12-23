@@ -40,7 +40,8 @@ detection:
     - pos:
         - verb
         - infinitive
-related: []
+related:
+  - es:grammar:al-llegar
 ---
 
 **Al** + infinitive packs "when I did it" into two words, for any person and any time.

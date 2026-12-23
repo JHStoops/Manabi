@@ -1,0 +1,1348 @@
+# C1 unit 227. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:nightmares
+section: es-en:c1-1
+title: A strange night
+status: published
+lessons:
+  - key: es-en:c1:nightmares:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:fantasioso
+      - es:word:monstruo
+      - es:word:espantoso
+      - es:word:tembloroso
+      - es:word:aterrorizar
+      - es:word:invisible
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: yupi
+              match: yay
+              item: es:word:yupi
+            - term: fichar
+              match: to clock in
+              item: es:word:fichar
+            - term: cigarrillo
+              match: cigarette
+              item: es:word:cigarrillo
+            - term: quieto
+              match: still
+              item: es:word:quieto
+            - term: resaca
+              match: hangover
+              item: es:word:resaca
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: foco
+              match: light bulb
+              item: es:word:foco
+            - term: flotar
+              match: to float
+              item: es:word:flotar
+            - term: filo
+              match: edge
+              item: es:word:filo
+            - term: disminución
+              match: decrease
+              item: es:word:disminución
+            - term: para colmo
+              match: to crown it all; to make matters worse
+              item: es:word:para_colmo
+  - key: es-en:c1:nightmares:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:inexplicable
+      - es:word:enigma
+      - es:word:intriga
+      - es:word:intuir
+      - es:word:insinuar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: emborrachar
+              match: to get drunk
+              item: es:word:emborrachar
+            - term: marcador
+              match: scoreboard
+              item: es:word:marcador
+            - term: balonmano
+              match: handball
+              item: es:word:balonmano
+            - term: contragolpe
+              match: counterattack
+              item: es:word:contragolpe
+            - term: derrota
+              match: defeat
+              item: es:word:derrota
+  - key: es-en:c1:nightmares:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:aurora
+      - es:word:bruma
+      - es:word:niebla
+      - es:word:tubo
+      - es:word:ceniza
+      - es:word:cráneo
+      - es:word:cadáver
+      - es:word:roncar
+      - es:word:aliento
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cometa
+              match: comet
+              item: es:word:cometa
+            - term: violinista
+              match: violinist
+              item: es:word:violinista
+            - term: obsesionar
+              match: to obsess
+              item: es:word:obsesionar
+            - term: agrupar
+              match: to group
+              item: es:word:agrupar
+            - term: rapidez
+              match: speed
+              item: es:word:rapidez
+  - key: es-en:c1:nightmares:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:lecho
+      - es:word:entraña
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: monótono
+              match: monotonous
+              item: es:word:monótono
+            - term: tijera
+              match: scissors
+              item: es:word:tijera
+            - term: re
+              match: re
+              item: es:word:re
+            - term: as
+              match: ace
+              item: es:word:as
+            - term: fase
+              match: phase
+              item: es:word:fase
+  - key: es-en:c1:nightmares:indefinite-subject
+    type: grammar
+    title: 'Quienquiera, dondequiera: whoever, wherever'
+    status: published
+    items:
+      - es:grammar:indefinite-subject
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Whoever it is, I'll find him.”?
+          options:
+            - text: Quienquiera que es, lo encontraré.
+            - text: Quienquiera que sea, lo encontraré.
+            - text: Quien que quiera sea, lo encontraré.
+            - text: Quienquiera sea, lo encontraré.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “wherever I go”?
+          options:
+            - text: dondequiera que vaya
+            - text: dondequiera vaya que
+            - text: donde que quiera voy
+            - text: dondequiera de ir
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “A certain Gómez was asking for you. (to a
+            friend)”?
+          options:
+            - text: El tal un Gómez preguntó por ti.
+            - text: Un tal Gómez preguntó por ti.
+            - text: Un cual Gómez preguntó por ti.
+            - text: Cierto de Gómez preguntó por ti.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't know who told me.”?
+          options:
+            - text: Me lo contó no sé quién.
+            - text: No sé me lo contó quien que.
+            - text: Me lo contó no quienquiera.
+            - text: Me lo no sé quién contó.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Comoquiera que sea, el enigma no está resuelto.” mean?
+          options:
+            - text: Whoever it is, he has not solved the mystery.
+            - text: The mystery is as it was solved.
+            - text: He wants to solve the mystery in his own way.
+            - text: However that may be, the mystery is not solved.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Quien tenga miedo, que no entre.” mean?
+          options:
+            - text: Who was afraid to come in?
+            - text: Anyone who is afraid should not come in.
+            - text: He is afraid that they will come in.
+            - text: The one who came in was not afraid.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Dondequiera que esté, piensa en nosotros.” mean?
+          options:
+            - text: Wherever he is, he is thinking of us.
+            - text: We think that he is somewhere.
+            - text: He wants us to think about where he is.
+            - text: He thinks that we are everywhere.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How would a friend say “quienquiera que sea”?
+          options:
+            - text: quien es que sea
+            - text: es quien es
+            - text: sea quien sea
+            - text: que sea quien
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Fulano y Mengano” are…
+          options:
+            - text: two detectives
+            - text: two monsters
+            - text: people whose names do not matter
+            - text: the speaker's cousins
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Dondequiera que ___, lo verás.” (you look) Which form fits?
+          options:
+            - text: miras a
+            - text: mires
+            - text: mirarás
+            - text: mirar
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whoever says that is lying. (use decir)
+          before: 'Quienquiera que '
+          after: ' eso miente.'
+          accept:
+            - text: diga
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She takes her dog wherever she goes. (use ir)
+          before: 'Lleva a su perro dondequiera que '
+          after: .
+          accept:
+            - text: va
+            - text: vaya
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A certain Mr. López has called.
+          before: 'Ha llamado un '
+          after: ' López.'
+          accept:
+            - text: tal
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Wherever they hide, we will find them. (use esconderse)
+          before: 'Dondequiera que se '
+          after: ', los encontraremos.'
+          accept:
+            - text: escondan
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He who does not want to listen should leave. (one word; use querer)
+          before: ''
+          after: ' no quiera escuchar, que se vaya.'
+          accept:
+            - text: Quien
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whoever he is, I am not afraid of him. (the way of everyday talk; use
+            ser)
+          before: 'Sea '
+          after: ' sea, no le tengo miedo.'
+          accept:
+            - text: quien
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Whoever comes in, do not turn on the light. (to a friend; use
+            quienquiera, entrar, encender)
+          answer:
+            text: Quienquiera que entre, no enciendas la luz.
+            tiles:
+              - surface: quienquiera
+                base: quienquiera
+                reading: quienquiera
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: entre
+                base: entre
+                reading: entre
+                item: es:word:entre
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: enciendas
+                base: encender
+                reading: enciendas
+                item: es:word:encender
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: luz
+                base: luz
+                reading: luz
+                item: es:word:luz
+          distractors:
+            - surface: entra
+              base: entrar
+              reading: entra
+              item: es:word:entrar
+            - surface: sea
+              base: ser
+              reading: sea
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: However that may be, I do not want to know it. (use comoquiera, saber,
+            lo)
+          answer:
+            text: Comoquiera que sea, no quiero saberlo.
+            tiles:
+              - surface: comoquiera
+                base: comoquiera
+                reading: comoquiera
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quiero
+                base: querer
+                reading: quiero
+                item: es:word:querer
+              - surface: saberlo
+                base: saber
+                reading: saberlo
+                item: es:word:saber
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: cual
+              base: cual
+              reading: cual
+              item: es:word:cual
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A certain Ana left this for you. (to a friend; use dejar, esto, para)
+          answer:
+            text: Una tal Ana dejó esto para ti.
+            tiles:
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: Ana
+                base: Ana
+                reading: Ana
+              - surface: dejó
+                base: dejar
+                reading: dejó
+                item: es:word:dejar
+              - surface: esto
+                base: esto
+                reading: esto
+                item: es:word:esto
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: ti
+                base: ti
+                reading: ti
+                item: es:word:ti
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Wherever he goes, he makes friends. (use dondequiera, vaya, hacer
+            amigos)
+          answer:
+            text: Dondequiera que vaya, hace amigos.
+            tiles:
+              - surface: dondequiera
+                base: dondequiera
+                reading: dondequiera
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: vaya
+                base: ir
+                reading: vaya
+                item: es:word:ir
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: amigos
+                base: amigo
+                reading: amigos
+                item: es:word:amigo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Somebody or other told me that you had moved. (to a friend; use no sé
+            quién, contar, mudarse)
+          answer:
+            text: No sé quién me contó que te habías mudado.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: sé
+                base: saber
+                reading: sé
+                item: es:word:saber
+              - surface: quién
+                base: quién
+                reading: quién
+                item: es:word:quién
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: contó
+                base: contar
+                reading: contó
+                item: es:word:contar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: habías
+                base: haber
+                reading: habías
+                item: es:word:haber
+              - surface: mudado
+                base: mudar
+                reading: mudado
+                item: es:word:mudar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Whoever did it is very strong. (use quienquiera, haya, hacer, lo,
+            fuerte)
+          answer:
+            text: Quienquiera que lo haya hecho es muy fuerte.
+            tiles:
+              - surface: quienquiera
+                base: quienquiera
+                reading: quienquiera
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: hecho
+                base: hacer
+                reading: hecho
+                item: es:word:hacer
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: fuerte
+                base: fuerte
+                reading: fuerte
+                item: es:word:fuerte
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: Wherever you are, I will think of you. (to a friend; use estés donde
+            estés, pensar)
+          answer:
+            text: Estés donde estés, pensaré en ti.
+            tiles:
+              - surface: estés
+                base: estar
+                reading: estés
+                item: es:word:estar
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: estés
+                base: estar
+                reading: estés
+                item: es:word:estar
+              - surface: pensaré
+                base: pensar
+                reading: pensaré
+                item: es:word:pensar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: ti
+                base: ti
+                reading: ti
+                item: es:word:ti
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:c1:nightmares:como-si-c1
+    type: grammar
+    title: 'Como si nada, hacer como que: acting as if'
+    status: published
+    items:
+      - es:grammar:como-si-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He went on reading as if nothing had happened.”?
+          options:
+            - text: Siguió leyendo como nada si.
+            - text: Siguió leyendo como que nada si.
+            - text: Siguió leyendo que si nada.
+            - text: Siguió leyendo como si nada.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She pretended not to see me. (use hacer como
+            que)”?
+          options:
+            - text: Hizo como que no verme.
+            - text: Hizo que como no me veía.
+            - text: Hizo como que no me veía.
+            - text: Hizo como que no me viera si.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She pretended not to see me. (use hacer como si)”?
+          options:
+            - text: Hizo como si no me ve.
+            - text: Hizo como si no me verá.
+            - text: Hizo como si no me viera.
+            - text: Hizo como si no me vería.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It's nothing to get angry about.”?
+          options:
+            - text: No es como para enojarse.
+            - text: No es como enojarse para.
+            - text: No es para como enojado.
+            - text: No está como enojarse.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “No te hagas el sordo.” mean?
+          options:
+            - text: Do not shout at the deaf man.
+            - text: You are not going deaf.
+            - text: The deaf man did not do it.
+            - text: Do not pretend that you cannot hear.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Es como para volverse loco.” mean?
+          options:
+            - text: It is enough to drive you mad.
+            - text: It looks like a madman.
+            - text: He went mad like the others.
+            - text: It is a way to be less mad.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Me sonrió, como diciendo «tranquila».” mean?
+          options:
+            - text: He told me to smile calmly.
+            - text: He smiled when I said “calm down”.
+            - text: He smiled at me, as if to say “calm down”.
+            - text: He was calm, but he did not smile.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “¡Como si te vas a la luna!” means…
+          options:
+            - text: I do not care what you do
+            - text: I would love to go with you
+            - text: you look strange today
+            - text: do not leave me
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Lo contó como si lo ___ visto.” Which form fits?
+          options:
+            - text: había
+            - text: ha
+            - text: hubiera
+            - text: haya
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Hizo como que ___ la carta.” (he was reading) Which form fits?
+          options:
+            - text: leyera a
+            - text: leía
+            - text: leer
+            - text: leerá
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She behaved as if nothing had happened. (one word after “si”)
+          before: 'Se comportó como si '
+          after: .
+          accept:
+            - text: nada
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The children pretended to be asleep. (use hacerse, dormido)
+          before: 'Los niños se hicieron '
+          after: ' dormidos.'
+          accept:
+            - text: los
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They treat her as if she were invisible. (use ser)
+          before: 'La tratan como si '
+          after: ' invisible.'
+          accept:
+            - text: fuera
+            - text: fuese
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I pretended that I understood. (use hacer como que, entender)
+          before: 'Hice como que '
+          after: .
+          accept:
+            - text: entendía
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He raised his hand, as if to say “enough”. (use decir)
+          before: 'Levantó la mano, como '
+          after: ' «basta».'
+          accept:
+            - text: diciendo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The story is enough to make you laugh. (use reírse)
+          before: 'La historia es como '
+          after: ' reírse.'
+          accept:
+            - text: para
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He came in as if nothing had happened. (use entrar, como si tal cosa)
+          answer:
+            text: Entró como si tal cosa.
+            tiles:
+              - surface: entró
+                base: entrar
+                reading: entró
+                item: es:word:entrar
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: cosa
+                base: cosa
+                reading: cosa
+                item: es:word:cosa
+          distractors:
+            - surface: nada
+              base: nada
+              reading: nada
+              item: es:word:nada
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She pretends that she does not know me. (use hacer como que, conocer)
+          answer:
+            text: Hace como que no me conoce.
+            tiles:
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: conoce
+                base: conocer
+                reading: conoce
+                item: es:word:conocer
+          distractors:
+            - surface: si
+              base: si
+              reading: si
+              item: es:word:si
+            - surface: conozca
+              base: conocer
+              reading: conozca
+              item: es:word:conocer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not play the fool. (to a friend, a man; use hacerse el tonto)
+          answer:
+            text: No te hagas el tonto.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: hagas
+                base: hacer
+                reading: hagas
+                item: es:word:hacer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: tonto
+                base: tonto
+                reading: tonto
+                item: es:word:tonto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He looked at me as if I were a monster. (use mirar, como si)
+          answer:
+            text: Me miró como si fuera un monstruo.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: miró
+                base: mirar
+                reading: miró
+                item: es:word:mirar
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: fuera
+                base: ser
+                reading: fuera
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: monstruo
+                base: monstruo
+                reading: monstruo
+                item: es:word:monstruo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: The noise was enough to scare anybody. (use el ruido, era, asustar a
+            cualquiera)
+          answer:
+            text: El ruido era como para asustar a cualquiera.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ruido
+                base: ruido
+                reading: ruido
+                item: es:word:ruido
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: para
+                base: para
+                reading: para
+                item: es:word:para
+              - surface: asustar
+                base: asustar
+                reading: asustar
+                item: es:word:asustar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: cualquiera
+                base: cualquiera
+                reading: cualquiera
+                item: es:word:cualquiera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: She pretended to be asleep. (use hacerse)
+          answer:
+            text: Se hizo la dormida.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: hizo
+                base: hacer
+                reading: hizo
+                item: es:word:hacer
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: dormida
+                base: dormida
+                reading: dormida
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: They talk as if they knew everything. (use saberlo todo)
+          answer:
+            text: Hablan como si lo supieran todo.
+            tiles:
+              - surface: hablan
+                base: hablar
+                reading: hablan
+                item: es:word:hablar
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: supieran
+                base: saber
+                reading: supieran
+                item: es:word:saber
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: es-en:c1:nightmares:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:nightmares:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Something that nobody can explain is…”?
+          options:
+            - text: inexplicable
+            - text: tembloroso
+            - text: fantasioso
+            - text: invisible
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Dondequiera que miraba, solo había niebla.” mean?
+          options:
+            - text: She looked for a place with no fog.
+            - text: Wherever she looked, there was only fog.
+            - text: The fog was only where she did not look.
+            - text: She wanted to look at the fog.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The light in the sky before the sun comes up is the…
+          options:
+            - text: ceniza
+            - text: aurora
+            - text: bruma
+            - text: entraña
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: The bones of the head are the…
+          options:
+            - text: cadáver
+            - text: cráneo
+            - text: tubo
+            - text: lecho
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He was snoring as if he were a lion. (use ser)
+          before: 'Roncaba como si '
+          after: ' un león.'
+          accept:
+            - text: fuera
+            - text: fuese
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The monster terrified the children. (use aterrorizar)
+          before: 'El monstruo '
+          after: ' a los niños.'
+          accept:
+            - text: aterrorizó
+            - text: aterrorizaba
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She hinted that she knew the truth. (use insinuar)
+          before: ''
+          after: ' que sabía la verdad.'
+          accept:
+            - text: Insinuó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There was a frightful silence. (use espantoso)
+          answer:
+            text: Había un silencio espantoso.
+            tiles:
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: silencio
+                base: silencio
+                reading: silencio
+                item: es:word:silencio
+              - surface: espantoso
+                base: espantoso
+                reading: espantoso
+                item: es:word:espantoso
+          distractors:
+            - surface: hacía
+              base: hacer
+              reading: hacía
+              item: es:word:hacer
+            - surface: espanto
+              base: espantar
+              reading: espanto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whoever left this ash smokes a lot. (use quienquiera, haya, dejar,
+            ceniza, fumar)
+          answer:
+            text: Quienquiera que haya dejado esta ceniza fuma mucho.
+            tiles:
+              - surface: quienquiera
+                base: quienquiera
+                reading: quienquiera
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: dejado
+                base: dejar
+                reading: dejado
+                item: es:word:dejar
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: ceniza
+                base: ceniza
+                reading: ceniza
+                item: es:word:ceniza
+              - surface: fuma
+                base: fumar
+                reading: fuma
+                item: es:word:fumar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: engaño
+              match: deception
+              item: es:word:engaño
+            - term: infidelidad
+              match: infidelity
+              item: es:word:infidelidad
+            - term: fidelidad
+              match: loyalty
+              item: es:word:fidelidad
+            - term: hipocresía
+              match: hypocrisy
+              item: es:word:hipocresía
+            - term: mentiroso
+              match: liar
+              item: es:word:mentiroso
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lealtad
+              match: loyalty
+              item: es:word:lealtad
+            - term: desconfiado
+              match: distrustful
+              item: es:word:desconfiado
+            - term: desprecio
+              match: contempt
+              item: es:word:desprecio
+            - term: repudiar
+              match: to repudiate
+              item: es:word:repudiar
+            - term: desheredar
+              match: to disinherit
+              item: es:word:desheredar
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: retribución
+              match: payment
+              item: es:word:retribución
+            - term: llanto
+              match: crying
+              item: es:word:llanto
+            - term: ternura
+              match: tenderness
+              item: es:word:ternura
+            - term: agrado
+              match: pleasure
+              item: es:word:agrado
+            - term: ansia
+              match: longing
+              item: es:word:ansia
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: afán
+              match: eagerness
+              item: es:word:afán
+            - term: ira
+              match: anger
+              item: es:word:ira
+            - term: perturbar
+              match: to disturb
+              item: es:word:perturbar
+            - term: atormentar
+              match: to torment
+              item: es:word:atormentar
+            - term: humillar
+              match: to humiliate
+              item: es:word:humillar
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sosegar
+              match: to calm down
+              item: es:word:sosegar
+            - term: mama
+              match: breast
+              item: es:word:mama
+            - term: madrina
+              match: godmother
+              item: es:word:madrina
+            - term: progenitor
+              match: parent
+              item: es:word:progenitor
+            - term: cónyuge
+              match: spouse
+              item: es:word:cónyuge

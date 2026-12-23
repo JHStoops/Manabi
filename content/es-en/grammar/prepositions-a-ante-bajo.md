@@ -44,6 +44,7 @@ detection:
         - article
   - - surface: mediante
 related:
+  - es:grammar:prepositions-place
   - es:grammar:place-phrases-b2
   - es:grammar:por-para-review
 ---

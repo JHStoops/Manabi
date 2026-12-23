@@ -43,6 +43,7 @@ detection:
     - surface: través
     - surface: de
 related:
+  - es:grammar:prepositions-place
   - es:grammar:prepositions-a-ante-bajo
 ---
 

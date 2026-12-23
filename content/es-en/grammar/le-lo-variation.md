@@ -41,6 +41,7 @@ detection:
     - pos:
         - verb
 related:
+  - es:grammar:double-object-se
   - es:grammar:vosotros-vos-review
 ---
 

@@ -45,6 +45,7 @@ detection:
         - infinitive
 related:
   - es:grammar:gerund-uses
+  - es:grammar:al-llegar
 ---
 
 A condition can hide in many forms. Look at the second half of the sentence: a conditional or a future gives it away.

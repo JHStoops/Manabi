@@ -1,0 +1,1295 @@
+# C1 unit 243. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:space-c1
+section: es-en:c1-3
+title: Looking up
+status: published
+lessons:
+  - key: es-en:c1:space-c1:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:astronomía
+      - es:word:astronómico
+      - es:word:aterrizaje
+      - es:word:envergadura
+      - es:word:oleada
+      - es:word:instantáneo
+      - es:word:precisión
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bacteria
+              match: bacteria
+              item: es:word:bacteria
+            - term: célula
+              match: cell
+              item: es:word:célula
+            - term: embrión
+              match: embryo
+              item: es:word:embrión
+            - term: núcleo
+              match: nucleus
+              item: es:word:núcleo
+            - term: componente
+              match: component
+              item: es:word:componente
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: parámetro
+              match: parameter
+              item: es:word:parámetro
+            - term: variante
+              match: variant
+              item: es:word:variante
+            - term: incalculable
+              match: incalculable
+              item: es:word:incalculable
+            - term: exhibir
+              match: to exhibit
+              item: es:word:exhibir
+            - term: emisor
+              match: sender
+              item: es:word:emisor
+  - key: es-en:c1:space-c1:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:vertiginoso
+      - es:word:impulso
+      - es:word:inclinación
+      - es:word:soportal
+      - es:word:iris
+      - es:word:nítido
+      - es:word:sincronizar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sustancia
+              match: substance
+              item: es:word:sustancia
+            - term: sustancial
+              match: substantial
+              item: es:word:sustancial
+            - term: nutriente
+              match: nutrient
+              item: es:word:nutriente
+            - term: flujo
+              match: flow
+              item: es:word:flujo
+            - term: fluir
+              match: to flow
+              item: es:word:fluir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: consecutivo
+              match: consecutive
+              item: es:word:consecutivo
+            - term: simultáneo
+              match: simultaneous
+              item: es:word:simultáneo
+            - term: simétrico
+              match: symmetrical
+              item: es:word:simétrico
+            - term: bacteria
+              match: bacteria
+              item: es:word:bacteria
+            - term: célula
+              match: cell
+              item: es:word:célula
+  - key: es-en:c1:space-c1:maybe-words
+    type: grammar
+    title: 'A lo mejor, igual, acaso: maybe and its moods'
+    status: published
+    items:
+      - es:grammar:maybe-words
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Maybe there's life on Mars. (use a lo mejor)”?
+          options:
+            - text: A lo mejor haya vida en Marte.
+            - text: A lo mejor hay vida en Marte.
+            - text: Al mejor hay vida en Marte.
+            - text: A lo mejor que haber vida en Marte.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It may be that they are lost. (use puede que)”?
+          options:
+            - text: Puede que están perdidos.
+            - text: Pueden que estén perdidos.
+            - text: Puede que estén perdidos.
+            - text: Puede ser estén perdidos.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Take water in case you're thirsty. (to a friend)”?
+          options:
+            - text: Lleva agua por si tengas sed.
+            - text: Lleva agua por si tienes sed.
+            - text: Lleva agua para si tienes sed.
+            - text: Lleva agua si por tienes sed.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Am I your mother, by any chance? (a protest)”?
+          options:
+            - text: ¿Quizá que soy yo tu madre?
+            - text: ¿Por acaso soy yo tu madre si?
+            - text: ¿Acaso soy yo tu madre?
+            - text: ¿Puede que soy yo tu madre?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Igual llueve esta tarde.” mean?
+          options:
+            - text: It rains the same every afternoon.
+            - text: It might rain this afternoon.
+            - text: It will rain anyway this afternoon.
+            - text: It rained this afternoon too.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Es una estrella, tal vez.” mean?
+          options:
+            - text: It was once a star.
+            - text: It is such a star!
+            - text: It is a star this time.
+            - text: It is a star, perhaps.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Puede que nunca lo sepamos.” mean?
+          options:
+            - text: We can never know it.
+            - text: We never knew it.
+            - text: We may never know it.
+            - text: He will never let us know.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “A lo mejor ___ razón.” (you are right) Which form fits?
+          options:
+            - text: tengas
+            - text: tuvieras a
+            - text: tienes
+            - text: tener
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Es posible que ___ razón.” (you are right) Which form fits?
+          options:
+            - text: tienes
+            - text: tengas
+            - text: tendrás
+            - text: tener
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Tal vez ___ mañana.” (they come) Which is possible?
+          options:
+            - text: only vienen
+            - text: vengan or vienen
+            - text: only venir
+            - text: only vinieron
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Maybe they do not exist. (use existir)
+          before: 'A lo mejor no '
+          after: .
+          accept:
+            - text: existen
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It may be that they do not exist. (use existir)
+          before: 'Puede que no '
+          after: .
+          accept:
+            - text: existan
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will leave the light on, just in case. (use acaso)
+          before: 'Dejo la luz encendida, por si '
+          after: .
+          accept:
+            - text: acaso
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Perhaps it was a dream. (one word, with z)
+          before: ''
+          after: ' fue un sueño.'
+          accept:
+            - text: Quizá
+            - text: Quizás
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In case you do not know, today is my birthday. (to a friend; use saber)
+          before: 'Por si no lo '
+          after: ', hoy es mi cumpleaños.'
+          accept:
+            - text: sabes
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is possible that they have seen the comet. (use haber)
+          before: 'Es posible que '
+          after: ' visto el cometa.'
+          accept:
+            - text: hayan
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Maybe the ship has already landed. (use a lo mejor, la nave, aterrizar)
+          answer:
+            text: A lo mejor la nave ya ha aterrizado.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: nave
+                base: nave
+                reading: nave
+                item: es:word:nave
+              - surface: ya
+                base: ya
+                reading: ya
+                item: es:word:ya
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: aterrizado
+                base: aterrizar
+                reading: aterrizado
+                item: es:word:aterrizar
+          distractors:
+            - surface: haya
+              base: haber
+              reading: haya
+              item: es:word:haber
+            - surface: ser
+              base: ser
+              reading: ser
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It may be that there is water on the moon. (use puede que, haber, la
+            luna)
+          answer:
+            text: Puede que haya agua en la luna.
+            tiles:
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: luna
+                base: luna
+                reading: luna
+                item: es:word:luna
+          distractors:
+            - surface: hay
+              base: haber
+              reading: hay
+              item: es:word:haber
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Take a coat in case it is cold. (to a friend; use llevar, un abrigo, por
+            si, hacer)
+          answer:
+            text: Lleva un abrigo por si hace frío.
+            tiles:
+              - surface: lleva
+                base: llevar
+                reading: lleva
+                item: es:word:llevar
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: abrigo
+                base: abrigo
+                reading: abrigo
+                item: es:word:abrigo
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: si
+                base: si
+                reading: si
+                item: es:word:si
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Maybe she did not hear you. (to a friend; use a lo mejor, oír)
+          answer:
+            text: A lo mejor no te oyó.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: oyó
+                base: oír
+                reading: oyó
+                item: es:word:oír
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Perhaps it is too late. (use tal vez, ser, subjunctive)
+          answer:
+            text: Tal vez sea demasiado tarde.
+            tiles:
+              - surface: tal
+                base: tal
+                reading: tal
+                item: es:word:tal
+              - surface: vez
+                base: vez
+                reading: vez
+                item: es:word:vez
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: demasiado
+                base: demasiado
+                reading: demasiado
+                item: es:word:demasiado
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Do you know him, by any chance? (a challenge; to a friend; use acaso)
+          answer:
+            text: ¿Acaso lo conoces?
+            tiles:
+              - surface: acaso
+                base: acaso
+                reading: acaso
+                item: es:word:acaso
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: conoces
+                base: conocer
+                reading: conoces
+                item: es:word:conocer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: It may be that I am wrong. (use puede que, equivocarse)
+          answer:
+            text: Puede que me equivoque.
+            tiles:
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: equivoque
+                base: equivocar
+                reading: equivoque
+                item: es:word:equivocar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c1:space-c1:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:hipnotizador
+      - es:word:predestinar
+      - es:word:profecía
+      - es:word:vaticinar
+      - es:word:preferible
+      - es:word:deseable
+      - es:word:existente
+      - es:word:imposibilidad
+      - es:word:incansable
+      - es:word:prescindir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fluidez
+              match: fluency
+              item: es:word:fluidez
+            - term: evaporar
+              match: to evaporate
+              item: es:word:evaporar
+            - term: disolver
+              match: to dissolve
+              item: es:word:disolver
+            - term: experimentación
+              match: experimentation
+              item: es:word:experimentación
+            - term: hallazgo
+              match: discovery
+              item: es:word:hallazgo
+  - key: es-en:c1:space-c1:tense-harmony-c1
+    type: grammar
+    title: 'Dudo que lo supiera: mixing tenses in the subjunctive'
+    status: published
+    items:
+      - es:grammar:tense-harmony-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't think he knew.”?
+          options:
+            - text: No creo que lo sabía.
+            - text: No creía que lo sepa.
+            - text: No creo que lo supiera.
+            - text: No creo que lo supo.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I doubted that there had been life.”?
+          options:
+            - text: Dudaba que hubiera habido vida.
+            - text: Dudaba que haya habido vida.
+            - text: Dudaba que hubo vida habido.
+            - text: Dudo que hubiera de haber vida.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It would be preferable for us to wait.”?
+          options:
+            - text: Sería preferible que esperáramos.
+            - text: Sería preferible que esperemos a.
+            - text: Sería preferible que esperamos.
+            - text: Sería preferible que esperaremos.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I doubt that they have arrived.”?
+          options:
+            - text: Dudo que han llegado.
+            - text: Dudo que hayan llegado.
+            - text: Dudo que hubieron llegado.
+            - text: Dudo que llegarán haber.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Me extraña que no dijera nada.” mean?
+          options:
+            - text: I find it strange that he is saying nothing.
+            - text: I found it strange that he had said nothing.
+            - text: He is strange because he says nothing.
+            - text: I find it strange that he said nothing.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Esperaban que la nave aterrizara al día siguiente.” mean?
+          options:
+            - text: They hoped that the ship would land the next day.
+            - text: They hope that the ship landed the day before.
+            - text: They waited until the ship landed the next day.
+            - text: The ship landed the next day, as they hoped.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Me alegro de que vinieras.” mean?
+          options:
+            - text: I am glad that you came.
+            - text: I am glad that you are coming.
+            - text: I was glad that you would come.
+            - text: I would be glad if you came.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es posible que los antiguos ya lo ___.” (knew) Which form fits?
+          options:
+            - text: sepan a
+            - text: supieron
+            - text: sabían
+            - text: supieran
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Me gustaría que ___ conmigo.” (you come) Which form fits?
+          options:
+            - text: vinieras
+            - text: vengas
+            - text: vienes
+            - text: vendrás
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Temían que la nave se ___.” (had got lost) Which one fits?
+          options:
+            - text: haya perdido
+            - text: ha perdido
+            - text: hubiera perdido
+            - text: perdió
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I doubt that the prophecy will come true. (use la profecía, cumplirse)
+          before: 'Dudo que la profecía se '
+          after: .
+          accept:
+            - text: cumpla
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It was impossible for them to see it. (use ver, -ra or -se)
+          before: 'Era imposible que lo '
+          after: .
+          accept:
+            - text: vieran
+            - text: viesen
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am sorry that you had to wait. (to a friend; now about yesterday; use
+            tener, -ra or -se)
+          before: 'Siento que '
+          after: ' que esperar.'
+          accept:
+            - text: tuvieras
+            - text: tuvieses
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They denied that it had been an error. (use haber)
+          before: 'Negaron que '
+          after: ' sido un error.'
+          accept:
+            - text: hubiera
+            - text: hubiese
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not believe that anybody has been there. (use haber)
+          before: 'No creo que nadie '
+          after: ' estado allí.'
+          accept:
+            - text: haya
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I would prefer you to tell me the truth. (to a friend; use decir, -ra or
+            -se)
+          before: 'Preferiría que me '
+          after: ' la verdad.'
+          accept:
+            - text: dijeras
+            - text: dijeses
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not think that they saw us. (use creer, ver, -ra)
+          answer:
+            text: No creo que nos vieran.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: creo
+                base: creer
+                reading: creo
+                item: es:word:creer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: vieran
+                base: ver
+                reading: vieran
+                item: es:word:ver
+          distractors:
+            - surface: vieron
+              base: ver
+              reading: vieron
+              item: es:word:ver
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It would be better for you to rest. (to a friend; use sería mejor que,
+            descansar)
+          answer:
+            text: Sería mejor que descansaras.
+            tiles:
+              - surface: sería
+                base: ser
+                reading: sería
+                item: es:word:ser
+              - surface: mejor
+                base: mejor
+                reading: mejor
+                item: es:word:mejor
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: descansaras
+                base: descansar
+                reading: descansaras
+                item: es:word:descansar
+          distractors:
+            - surface: descanses
+              base: descansar
+              reading: descanses
+              item: es:word:descansar
+            - surface: fuera
+              base: fuera
+              reading: fuera
+              item: es:word:fuera
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I doubt that he wrote this letter. (use dudar, escribir, -ra)
+          answer:
+            text: Dudo que él escribiera esta carta.
+            tiles:
+              - surface: dudo
+                base: dudar
+                reading: dudo
+                item: es:word:dudar
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: escribiera
+                base: escribir
+                reading: escribiera
+                item: es:word:escribir
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: carta
+                base: carta
+                reading: carta
+                item: es:word:carta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'I was afraid that it was too late. (use temer: temía, ser)'
+          answer:
+            text: Temía que fuera demasiado tarde.
+            tiles:
+              - surface: temía
+                base: temer
+                reading: temía
+                item: es:word:temer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: fuera
+                base: ser
+                reading: fuera
+                item: es:word:ser
+              - surface: demasiado
+                base: demasiado
+                reading: demasiado
+                item: es:word:demasiado
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I am surprised that nobody has called. (use sorprender, haber, llamar)
+          answer:
+            text: Me sorprende que nadie haya llamado.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: sorprende
+                base: sorprender
+                reading: sorprende
+                item: es:word:sorprender
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: nadie
+                base: nadie
+                reading: nadie
+                item: es:word:nadie
+              - surface: haya
+                base: haber
+                reading: haya
+                item: es:word:haber
+              - surface: llamado
+                base: llamar
+                reading: llamado
+                item: es:word:llamar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: They asked us to turn off the lights. (use pedir, apagar, -ra)
+          answer:
+            text: Nos pidieron que apagáramos las luces.
+            tiles:
+              - surface: nos
+                base: nos
+                reading: nos
+                item: es:word:nos
+              - surface: pidieron
+                base: pedir
+                reading: pidieron
+                item: es:word:pedir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: apagáramos
+                base: apagar
+                reading: apagáramos
+                item: es:word:apagar
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: luces
+                base: luz
+                reading: luces
+                item: es:word:luz
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: It is a pity that you did not see it. (to a friend; use ser una pena,
+            ver, -ra)
+          answer:
+            text: Es una pena que no lo vieras.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: pena
+                base: pena
+                reading: pena
+                item: es:word:pena
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: vieras
+                base: ver
+                reading: vieras
+                item: es:word:ver
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:c1:space-c1:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:space-c1:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The study of the stars is…”?
+          options:
+            - text: aterrizaje
+            - text: profecía
+            - text: astronomía
+            - text: oleada
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Puede que la inclinación de la Tierra fuera distinta
+            entonces.” mean?
+          options:
+            - text: The Earth may tilt in a different way tomorrow.
+            - text: The tilt of the Earth is different now.
+            - text: It was possible to tilt the Earth.
+            - text: It may be that the tilt of the Earth was different then.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: To say what is going to happen is to…
+          options:
+            - text: sincronizar
+            - text: prescindir
+            - text: impulsar
+            - text: vaticinar
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'The picture is very clear and sharp: it is…'
+          options:
+            - text: vertiginosa
+            - text: existente
+            - text: incansable
+            - text: nítida
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Maybe the landing will be tomorrow. (use ser: future)'
+          before: 'A lo mejor el aterrizaje '
+          after: ' mañana.'
+          accept:
+            - text: será
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I doubt that the prophecy was real. (use ser, -ra or -se)
+          before: 'Dudo que la profecía '
+          after: ' real.'
+          accept:
+            - text: fuera
+            - text: fuese
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We can do without the car. (use prescindir)
+          before: 'Podemos prescindir '
+          after: ' coche.'
+          accept:
+            - text: del
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is an astronomical price. (use un precio)
+          answer:
+            text: Es un precio astronómico.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: precio
+                base: precio
+                reading: precio
+                item: es:word:precio
+              - surface: astronómico
+                base: astronómico
+                reading: astronómico
+                item: es:word:astronómico
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The astronomers are tireless. (use el astrónomo, incansable)
+          answer:
+            text: Los astrónomos son incansables.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: astrónomos
+                base: astrónomo
+                reading: astrónomos
+              - surface: son
+                base: ser
+                reading: son
+                item: es:word:ser
+              - surface: incansables
+                base: incansable
+                reading: incansables
+                item: es:word:incansable
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sequía
+              match: drought
+              item: es:word:sequía
+            - term: diluvio
+              match: deluge
+              item: es:word:diluvio
+            - term: inundación
+              match: flood
+              item: es:word:inundación
+            - term: huracán
+              match: hurricane
+              item: es:word:huracán
+            - term: tsunami
+              match: tsunami
+              item: es:word:tsunami
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: precipitación
+              match: precipitation
+              item: es:word:precipitación
+            - term: tránsito
+              match: traffic
+              item: es:word:tránsito
+            - term: insostenible
+              match: unsustainable
+              item: es:word:insostenible
+            - term: nocivo
+              match: harmful
+              item: es:word:nocivo
+            - term: desastroso
+              match: disastrous
+              item: es:word:desastroso
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: irrupción
+              match: sudden appearance
+              item: es:word:irrupción
+            - term: cemento
+              match: cement
+              item: es:word:cemento
+            - term: hidráulico
+              match: hydraulic
+              item: es:word:hidráulico
+            - term: alambre
+              match: wire
+              item: es:word:alambre
+            - term: ladrillo
+              match: brick
+              item: es:word:ladrillo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bloquear
+              match: to block
+              item: es:word:bloquear
+            - term: canalizar
+              match: to channel
+              item: es:word:canalizar
+            - term: terrestre
+              match: land
+              item: es:word:terrestre
+            - term: externo
+              match: external
+              item: es:word:externo
+            - term: eliminación
+              match: elimination
+              item: es:word:eliminación
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: reconstrucción
+              match: reconstruction
+              item: es:word:reconstrucción
+            - term: prematuro
+              match: premature
+              item: es:word:prematuro
+            - term: magnitud
+              match: magnitude
+              item: es:word:magnitud
+            - term: minucioso
+              match: thorough
+              item: es:word:minucioso
+            - term: precipitar
+              match: to rush
+              item: es:word:precipitar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: depurar
+              match: to purify
+              item: es:word:depurar
+            - term: fundir
+              match: to melt
+              item: es:word:fundir
+            - term: águila
+              match: eagle
+              item: es:word:águila
+            - term: pantera
+              match: panther
+              item: es:word:pantera
+            - term: zorro
+              match: fox
+              item: es:word:zorro

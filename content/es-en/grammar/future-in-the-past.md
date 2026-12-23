@@ -45,8 +45,8 @@ detection:
         - verb
         - conditional
 related:
-  - es:grammar:conditional-perfect
   - es:grammar:reported-past
+  - es:grammar:conditional-perfect
   - es:grammar:future-perfect
 ---
 

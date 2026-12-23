@@ -30,6 +30,7 @@ formation:
 detection:
   - - surface: según
 related:
+  - es:grammar:a-medida-que
   - es:grammar:preposition-que
   - es:grammar:tanto-si-como
 ---

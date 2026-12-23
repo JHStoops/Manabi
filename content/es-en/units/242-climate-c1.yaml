@@ -1,0 +1,1381 @@
+# C1 unit 242. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:climate-c1
+section: es-en:c1-3
+title: A planet in trouble
+status: published
+lessons:
+  - key: es-en:c1:climate-c1:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:sequía
+      - es:word:diluvio
+      - es:word:inundación
+      - es:word:huracán
+      - es:word:tsunami
+      - es:word:precipitación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: mediático
+              match: media
+              item: es:word:mediático
+            - term: polémica
+              match: controversy
+              item: es:word:polémica
+            - term: controvertir
+              match: to dispute
+              item: es:word:controvertir
+            - term: incidente
+              match: incident
+              item: es:word:incidente
+            - term: incidir
+              match: to influence
+              item: es:word:incidir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: antecedente
+              match: precedent
+              item: es:word:antecedente
+            - term: contribución
+              match: contribution
+              item: es:word:contribución
+            - term: encuestar
+              match: to survey
+              item: es:word:encuestar
+            - term: mediático
+              match: media
+              item: es:word:mediático
+            - term: polémica
+              match: controversy
+              item: es:word:polémica
+  - key: es-en:c1:climate-c1:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:tránsito
+      - es:word:insostenible
+      - es:word:nocivo
+      - es:word:desastroso
+      - es:word:irrupción
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: repercutir
+              match: to affect
+              item: es:word:repercutir
+            - term: propagar
+              match: to spread
+              item: es:word:propagar
+            - term: crucial
+              match: crucial
+              item: es:word:crucial
+            - term: relevancia
+              match: relevance
+              item: es:word:relevancia
+            - term: impactante
+              match: shocking
+              item: es:word:impactante
+  - key: es-en:c1:climate-c1:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:cemento
+      - es:word:hidráulico
+      - es:word:alambre
+      - es:word:ladrillo
+      - es:word:bloquear
+      - es:word:canalizar
+      - es:word:terrestre
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: impactar
+              match: to impact
+              item: es:word:impactar
+            - term: insólito
+              match: unusual
+              item: es:word:insólito
+            - term: imaginable
+              match: imaginable
+              item: es:word:imaginable
+            - term: parcial
+              match: partial
+              item: es:word:parcial
+            - term: ambiguo
+              match: ambiguous
+              item: es:word:ambiguo
+  - key: es-en:c1:climate-c1:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:externo
+      - es:word:eliminación
+      - es:word:reconstrucción
+      - es:word:prematuro
+      - es:word:magnitud
+      - es:word:minucioso
+      - es:word:precipitar
+      - es:word:depurar
+      - es:word:fundir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: contradictorio
+              match: contradictory
+              item: es:word:contradictorio
+            - term: contrastar
+              match: to contrast
+              item: es:word:contrastar
+            - term: enfoque
+              match: approach
+              item: es:word:enfoque
+            - term: enfatizar
+              match: to emphasize
+              item: es:word:enfatizar
+            - term: perspectiva
+              match: perspective
+              item: es:word:perspectiva
+  - key: es-en:c1:climate-c1:cause-effect
+    type: grammar
+    title: 'Provocar, dar lugar a, deberse a: cause and effect'
+    status: published
+    items:
+      - es:grammar:cause-effect
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The rain caused floods.”?
+          options:
+            - text: La lluvia provocó inundaciones.
+            - text: La lluvia se debió inundaciones.
+            - text: La lluvia dio lugar inundaciones.
+            - text: La lluvia provocó a inundaciones de.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The floods are due to the rain.”?
+          options:
+            - text: Las inundaciones se debe a la lluvia.
+            - text: Las inundaciones se deben a la lluvia.
+            - text: Las inundaciones deben la lluvia.
+            - text: Las inundaciones se deben de la lluvia.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The thaw makes the sea level rise.”?
+          options:
+            - text: El deshielo hace que sube el nivel del mar.
+            - text: El deshielo hace que suba el nivel del mar.
+            - text: El deshielo hace subiendo el nivel del mar.
+            - text: El deshielo hace a subir que el nivel del mar.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The heat gave rise to fires.”?
+          options:
+            - text: El calor dio lugar incendios.
+            - text: El calor tomó lugar de incendios.
+            - text: El calor dio lugar a incendios.
+            - text: El calor dio el lugar de incendios.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El desastre es fruto de la especulación.” mean?
+          options:
+            - text: Speculation is a disaster for fruit.
+            - text: The disaster led to speculation.
+            - text: The disaster is the result of speculation.
+            - text: There is speculation about the disaster.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Los árboles impiden que el suelo se pierda.” mean?
+          options:
+            - text: Lost trees prevent the soil from growing.
+            - text: The soil prevents the trees from falling.
+            - text: Trees prevent the soil from being lost.
+            - text: People lose their way among the trees.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “A raíz del huracán, cambiaron la ley.” mean?
+          options:
+            - text: Following the hurricane, they changed the law.
+            - text: The law changed because of a root.
+            - text: The law was changed before the hurricane.
+            - text: The hurricane broke the law.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“El huracán causó daños.” Turn the arrow: “Los daños ___ huracán.”'
+          options:
+            - text: se debió al
+            - text: dieron lugar al
+            - text: se debieron al
+            - text: causaron al
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Esto evitará que ___ más gente.” (die) Which form fits?
+          options:
+            - text: muera
+            - text: muere
+            - text: morirá
+            - text: morir
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “El plástico contribuye ___ problema.” Which word fits?
+          options:
+            - text: del
+            - text: al
+            - text: en el
+            - text: por el
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Global warming leads to drought. (use llevar)
+          before: 'El calentamiento global lleva '
+          after: ' la sequía.'
+          accept:
+            - text: a
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The delay is due to the snow. (use deberse)
+          before: 'El retraso se '
+          after: ' a la nieve.'
+          accept:
+            - text: debe
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The fire caused enormous damage. (use causar)
+          before: 'El fuego '
+          after: ' daños enormes.'
+          accept:
+            - text: causó
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As a consequence of the flood, they moved. (use consecuencia)
+          before: 'A '
+          after: ' de la inundación, se mudaron.'
+          accept:
+            - text: consecuencia
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The wall prevents the water from entering. (use entrar)
+          before: 'El muro impide que '
+          after: ' el agua.'
+          accept:
+            - text: entre
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The smoke made us leave. (use salir, -ra)
+          before: 'El humo hizo que '
+          after: .
+          accept:
+            - text: saliéramos
+            - text: saliésemos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cold brought illnesses with it. (use traer consigo, enfermedad)
+          answer:
+            text: El frío trajo consigo enfermedades.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: trajo
+                base: traer
+                reading: trajo
+                item: es:word:traer
+              - surface: consigo
+                base: consigo
+                reading: consigo
+              - surface: enfermedades
+                base: enfermedad
+                reading: enfermedades
+                item: es:word:enfermedad
+          distractors:
+            - surface: con
+              base: con
+              reading: con
+              item: es:word:con
+            - surface: dio
+              base: dar
+              reading: dio
+              item: es:word:dar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This problem comes from the lack of water. (use proceder de, la falta)
+          answer:
+            text: Este problema procede de la falta de agua.
+            tiles:
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: problema
+                base: problema
+                reading: problema
+                item: es:word:problema
+              - surface: procede
+                base: proceder
+                reading: procede
+                item: es:word:proceder
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: falta
+                base: falta
+                reading: falta
+                item: es:word:falta
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+          distractors:
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+            - surface: para
+              base: para
+              reading: para
+              item: es:word:para
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The success is due to everybody's work. (use el éxito, deberse)
+          answer:
+            text: El éxito se debe al trabajo de todos.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: éxito
+                base: éxito
+                reading: éxito
+                item: es:word:éxito
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: debe
+                base: deber
+                reading: debe
+                item: es:word:deber
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That comment gave rise to an argument. (use comentario, una discusión)
+          answer:
+            text: Ese comentario dio lugar a una discusión.
+            tiles:
+              - surface: ese
+                base: ese
+                reading: ese
+                item: es:word:ese
+              - surface: comentario
+                base: comentario
+                reading: comentario
+                item: es:word:comentario
+              - surface: dio
+                base: dar
+                reading: dio
+                item: es:word:dar
+              - surface: lugar
+                base: lugar
+                reading: lugar
+                item: es:word:lugar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: discusión
+                base: discusión
+                reading: discusión
+                item: es:word:discusión
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Pollution makes many fish die. (use la contaminación, hacer que, morir)
+          answer:
+            text: La contaminación hace que mueran muchos peces.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: contaminación
+                base: contaminación
+                reading: contaminación
+                item: es:word:contaminación
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: mueran
+                base: morir
+                reading: mueran
+                item: es:word:morir
+              - surface: muchos
+                base: mucho
+                reading: muchos
+                item: es:word:mucho
+              - surface: peces
+                base: pez
+                reading: peces
+                item: es:word:pez
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+              - 4
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: The causes of the accident are not known. (use se conocen)
+          answer:
+            text: No se conocen las causas del accidente.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: conocen
+                base: conocer
+                reading: conocen
+                item: es:word:conocer
+              - surface: las
+                base: el
+                reading: las
+                item: es:word:el
+              - surface: causas
+                base: causa
+                reading: causas
+                item: es:word:causa
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: accidente
+                base: accidente
+                reading: accidente
+                item: es:word:accidente
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: They want to avoid another disaster. (use evitar, desastre)
+          answer:
+            text: Quieren evitar otro desastre.
+            tiles:
+              - surface: quieren
+                base: querer
+                reading: quieren
+                item: es:word:querer
+              - surface: evitar
+                base: evitar
+                reading: evitar
+                item: es:word:evitar
+              - surface: otro
+                base: otro
+                reading: otro
+                item: es:word:otro
+              - surface: desastre
+                base: desastre
+                reading: desastre
+                item: es:word:desastre
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c1:climate-c1:lo-c1
+    type: grammar
+    title: 'A lo grande, de lo más, por lo pronto: set phrases with lo'
+    status: published
+    items:
+      - es:grammar:lo-c1
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They celebrated New Year in style.”?
+          options:
+            - text: Celebraron el año nuevo a lo grande.
+            - text: Celebraron el año nuevo al grande.
+            - text: Celebraron el año nuevo de lo gran.
+            - text: Celebraron el año nuevo en lo grandes.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “for the time being”?
+          options:
+            - text: por el pronto de
+            - text: por lo pronto
+            - text: a lo pronto que
+            - text: para lo pronto
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “at most”?
+          options:
+            - text: por el sumo
+            - text: a lo sumo
+            - text: a la suma
+            - text: de lo suma
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “as far as the climate is concerned”?
+          options:
+            - text: en lo que se refiere al clima
+            - text: en lo que refiere el clima
+            - text: en que se refiere lo al clima
+            - text: en lo cual refiere al clima se
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “La noche fue de lo más tranquila.” mean?
+          options:
+            - text: The night was as quiet as can be.
+            - text: The night was the least quiet of all.
+            - text: It was the quietest part of the night.
+            - text: The night was no longer quiet.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Por lo general, llueve en abril.” mean?
+          options:
+            - text: As a rule, it rains in April.
+            - text: The general says that it rains in April.
+            - text: It rained everywhere in April.
+            - text: It must rain in April.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Por lo demás, todo sigue igual.” mean?
+          options:
+            - text: The others are all the same.
+            - text: Because of the others, nothing changes.
+            - text: Apart from that, everything is the same.
+            - text: There is too much of the same.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Tardará dos horas ___.” (at most) Which one fits?
+          options:
+            - text: por lo menos
+            - text: a lo sumo
+            - text: por lo pronto
+            - text: de lo más
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Conduce ___.” (wildly) Which one fits?
+          options:
+            - text: por lo loco
+            - text: de lo loco
+            - text: en loco
+            - text: a lo loco
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “un final a lo Hitchcock” is an end…
+          options:
+            - text: written by Hitchcock
+            - text: for Hitchcock
+            - text: in the style of Hitchcock
+            - text: worse than Hitchcock
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There were at least a hundred dead birds. (use menos)
+          before: 'Había por lo '
+          after: ' cien pájaros muertos.'
+          accept:
+            - text: menos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As a rule, tsunamis come after an earthquake. (use general)
+          before: 'Por lo '
+          after: ', los tsunamis llegan después de un terremoto.'
+          accept:
+            - text: general
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As far as I am concerned, there is no problem. (use respectar)
+          before: 'Por lo que '
+          after: ' a mí, no hay problema.'
+          accept:
+            - text: respecta
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They married in style. (use grande)
+          before: 'Se casaron a lo '
+          after: .
+          accept:
+            - text: grande
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It was a most unpleasant scene. (use desagradable)
+          before: 'Fue una escena de '
+          after: ' más desagradable.'
+          accept:
+            - text: lo
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: For the time being, we will stay here. (use pronto)
+          before: 'Por lo '
+          after: ', nos quedaremos aquí.'
+          accept:
+            - text: pronto
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As far as possible, use less water. (polite; use en lo posible)
+          answer:
+            text: En lo posible, use menos agua.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: posible
+                base: posible
+                reading: posible
+                item: es:word:posible
+              - surface: use
+                base: usar
+                reading: use
+                item: es:word:usar
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: agua
+                base: agua
+                reading: agua
+                item: es:word:agua
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: que
+              base: que
+              reading: que
+              item: es:word:que
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The trip was most interesting. (use de lo más)
+          answer:
+            text: El viaje fue de lo más interesante.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: viaje
+                base: viaje
+                reading: viaje
+                item: es:word:viaje
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: interesante
+                base: interesante
+                reading: interesante
+                item: es:word:interesante
+          distractors:
+            - surface: muy
+              base: muy
+              reading: muy
+              item: es:word:muy
+            - surface: del
+              base: de
+              reading: del
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: At most there will be ten people. (use a lo sumo, haber)
+          answer:
+            text: A lo sumo habrá diez personas.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: sumo
+                base: sumo
+                reading: sumo
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: diez
+                base: diez
+                reading: diez
+                item: es:word:diez
+              - surface: personas
+                base: persona
+                reading: personas
+                item: es:word:persona
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He spends money wildly. (use gastar, a lo loco)
+          answer:
+            text: Gasta dinero a lo loco.
+            tiles:
+              - surface: gasta
+                base: gastar
+                reading: gasta
+                item: es:word:gastar
+              - surface: dinero
+                base: dinero
+                reading: dinero
+                item: es:word:dinero
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: loco
+                base: loco
+                reading: loco
+                item: es:word:loco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Apart from that, I liked the film. (use por lo demás, gustar)
+          answer:
+            text: Por lo demás, me gustó la película.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: demás
+                base: demás
+                reading: demás
+                item: es:word:demás
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustó
+                base: gustar
+                reading: gustó
+                item: es:word:gustar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: As a rule, I get up early. (use por lo general)
+          answer:
+            text: Por lo general, me levanto temprano.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: lo
+                base: el
+                reading: lo
+                item: es:word:el
+              - surface: general
+                base: general
+                reading: general
+                item: es:word:general
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: levanto
+                base: levantar
+                reading: levanto
+                item: es:word:levantar
+              - surface: temprano
+                base: temprano
+                reading: temprano
+                item: es:word:temprano
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: At least try it. (to a friend; use por lo menos, probar, lo)
+          answer:
+            text: Por lo menos pruébalo.
+            tiles:
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: menos
+                base: menos
+                reading: menos
+                item: es:word:menos
+              - surface: pruébalo
+                base: probar
+                reading: pruébalo
+                item: es:word:probar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: es-en:c1:climate-c1:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:climate-c1:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It has not rained for months. There is a…”?
+          options:
+            - text: inundación
+            - text: precipitación
+            - text: sequía
+            - text: irrupción
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Las inundaciones se debieron, por lo general, a las obras
+            hidráulicas.” mean?
+          options:
+            - text: The waterworks were built because of the floods.
+            - text: The general had to stop the floods.
+            - text: The waterworks stopped all the floods.
+            - text: The floods were, as a rule, due to the waterworks.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Rain, snow and hail are…
+          options:
+            - text: ladrillos
+            - text: tránsitos
+            - text: precipitaciones
+            - text: alambres
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something that hurts your health is…
+          options:
+            - text: externo
+            - text: nocivo
+            - text: hidráulico
+            - text: minucioso
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The hurricane caused a disaster. (use provocar)
+          before: 'El huracán '
+          after: ' un desastre.'
+          accept:
+            - text: provocó
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The ice melts in spring. (use fundirse)
+          before: 'El hielo se '
+          after: ' en primavera.'
+          accept:
+            - text: funde
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The situation is unsustainable; at least, that is what they say. (use
+            menos)
+          before: 'La situación es insostenible; por lo '
+          after: ', eso dicen.'
+          accept:
+            - text: menos
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The fall of a tree blocked the road. (use la caída, bloquear)
+          answer:
+            text: La caída de un árbol bloqueó la carretera.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: caída
+                base: caída
+                reading: caída
+                item: es:word:caída
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: árbol
+                base: árbol
+                reading: árbol
+                item: es:word:árbol
+              - surface: bloqueó
+                base: bloquear
+                reading: bloqueó
+                item: es:word:bloquear
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: carretera
+                base: carretera
+                reading: carretera
+                item: es:word:carretera
+          distractors:
+            - surface: caer
+              base: caer
+              reading: caer
+              item: es:word:caer
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 0
+              - 7
+              - 6
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The reconstruction will be slow. (use la reconstrucción)
+          answer:
+            text: La reconstrucción será lenta.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: reconstrucción
+                base: reconstrucción
+                reading: reconstrucción
+                item: es:word:reconstrucción
+              - surface: será
+                base: ser
+                reading: será
+                item: es:word:ser
+              - surface: lenta
+                base: lento
+                reading: lenta
+                item: es:word:lento
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: águila
+              match: eagle
+              item: es:word:águila
+            - term: pantera
+              match: panther
+              item: es:word:pantera
+            - term: zorro
+              match: fox
+              item: es:word:zorro
+            - term: jirafa
+              match: giraffe
+              item: es:word:jirafa
+            - term: armadillo
+              match: armadillo
+              item: es:word:armadillo
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lombriz
+              match: earthworm
+              item: es:word:lombriz
+            - term: hormiguero
+              match: anthill
+              item: es:word:hormiguero
+            - term: hocico
+              match: snout
+              item: es:word:hocico
+            - term: aleta
+              match: fin
+              item: es:word:aleta
+            - term: maullido
+              match: meow
+              item: es:word:maullido
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: zoólogo
+              match: zoologist
+              item: es:word:zoólogo
+            - term: feroz
+              match: fierce
+              item: es:word:feroz
+            - term: jinete
+              match: rider
+              item: es:word:jinete
+            - term: matadero
+              match: slaughterhouse
+              item: es:word:matadero
+            - term: labrar
+              match: to plow
+              item: es:word:labrar
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cera
+              match: wax
+              item: es:word:cera
+            - term: alga
+              match: seaweed
+              item: es:word:alga
+            - term: vega
+              match: fertile plain
+              item: es:word:vega
+            - term: ciprés
+              match: cypress
+              item: es:word:ciprés
+            - term: comarca
+              match: region
+              item: es:word:comarca
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: dócil
+              match: docile
+              item: es:word:dócil
+            - term: garra
+              match: claw
+              item: es:word:garra
+            - term: mata
+              match: bush
+              item: es:word:mata
+            - term: estercolero
+              match: dunghill
+              item: es:word:estercolero
+            - term: visón
+              match: mink
+              item: es:word:visón
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cría
+              match: young animal
+              item: es:word:cría
+            - term: capilar
+              match: hair
+              item: es:word:capilar
+            - term: gomina
+              match: hair gel
+              item: es:word:gomina
+            - term: peluca
+              match: wig
+              item: es:word:peluca
+            - term: peluquero
+              match: hairdresser
+              item: es:word:peluquero

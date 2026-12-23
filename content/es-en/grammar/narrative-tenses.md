@@ -42,6 +42,7 @@ detection:
         - verb
         - preterite
 related:
+  - es:grammar:narrative-present
   - es:grammar:participle-absolute
 ---
 

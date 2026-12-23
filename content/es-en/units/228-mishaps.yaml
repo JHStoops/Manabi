@@ -1,0 +1,1348 @@
+# C1 unit 228. Plan: content/es-en/plan/c1.md.
+key: es-en:c1:mishaps
+section: es-en:c1-1
+title: One thing after another
+status: published
+lessons:
+  - key: es-en:c1:mishaps:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:apuro
+      - es:word:azotea
+      - es:word:despegar
+      - es:word:anegar
+      - es:word:deshacer
+      - es:word:desembocar
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pololo
+              match: boyfriend
+              item: es:word:pololo
+            - term: morar
+              match: to dwell
+              item: es:word:morar
+            - term: entidad
+              match: entity
+              item: es:word:entidad
+            - term: brevedad
+              match: brevity
+              item: es:word:brevedad
+            - term: consultor
+              match: consultant
+              item: es:word:consultor
+  - key: es-en:c1:mishaps:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:travesura
+      - es:word:trampa
+      - es:word:atropellar
+      - es:word:lesión
+      - es:word:torcer
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: practicante
+              match: intern
+              item: es:word:practicante
+            - term: tratado
+              match: treaty
+              item: es:word:tratado
+            - term: acentuar
+              match: to emphasize
+              item: es:word:acentuar
+            - term: originar
+              match: to cause
+              item: es:word:originar
+            - term: enriquecedor
+              match: enriching
+              item: es:word:enriquecedor
+  - key: es-en:c1:mishaps:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:lentitud
+      - es:word:fogón
+      - es:word:quema
+      - es:word:trasplante
+      - es:word:pica
+      - es:word:púa
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rígido
+              match: rigid
+              item: es:word:rígido
+            - term: duplicar
+              match: to double
+              item: es:word:duplicar
+            - term: curva
+              match: curve
+              item: es:word:curva
+            - term: repleto
+              match: full
+              item: es:word:repleto
+            - term: alucinar
+              match: to hallucinate
+              item: es:word:alucinar
+  - key: es-en:c1:mishaps:aspect-choice
+    type: grammar
+    title: 'Estuvo lloviendo, llovía, ha llovido: choosing the past'
+    status: published
+    items:
+      - es:grammar:aspect-choice
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It rained all night. (and we watched it go on and
+            on)”?
+          options:
+            - text: Estaba lloviendo toda la noche entera de.
+            - text: Estuvo llovido toda la noche.
+            - text: Ha lloviendo toda la noche.
+            - text: Estuvo lloviendo toda la noche.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I was waiting for the bus when I saw her.”?
+          options:
+            - text: Estaba esperando el bus cuando la vi.
+            - text: Estuve esperando el bus cuando la veía.
+            - text: He esperado el bus cuando la vi.
+            - text: Esperé el bus cuando la he visto.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I waited for two hours. (use estar)”?
+          options:
+            - text: Estaba esperado dos horas.
+            - text: Estuve esperando dos horas.
+            - text: Estuve esperar dos horas.
+            - text: Era esperando dos horas.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I wanted to ask you a favor. (polite)”?
+          options:
+            - text: Quise pedirle un favor ya.
+            - text: Quería pedirle un favor.
+            - text: He querido a pedirle un favor.
+            - text: Querré pedirle un favor.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Quise abrir la puerta, pero no pude.” mean?
+          options:
+            - text: I did not want to open the door.
+            - text: I wanted to open the door, and I did.
+            - text: I could open the door, but I did not try.
+            - text: I tried to open the door, but I could not.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Cuando llegamos, había llovido.” mean?
+          options:
+            - text: It rained while we were arriving.
+            - text: It began to rain when we arrived.
+            - text: It had rained when we arrived.
+            - text: It has not rained since we arrived.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Iba a llamarte, pero me dormí.” mean?
+          options:
+            - text: I called you before I fell asleep.
+            - text: I was going to call you, but I fell asleep.
+            - text: I went to call you while you slept.
+            - text: You called me, but I was asleep.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: The street is wet this morning. What do you say in Spain?
+          options:
+            - text: Llovía.
+            - text: Estaba lloviendo.
+            - text: Lloviera.
+            - text: Ha llovido.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ayer ___ hablando una hora con mi jefe.” Which form fits?
+          options:
+            - text: estuve
+            - text: estaba
+            - text: he estado
+            - text: era
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mientras ___, se cayó por la azotea.” (he was running) Which form fits?
+          options:
+            - text: corrió
+            - text: ha corrido
+            - text: corriera
+            - text: corría
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We were having dinner when the lights went out. (use cenar)
+          before: ''
+          after: ' cuando se fue la luz.'
+          accept:
+            - text: Cenábamos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They were arguing for an hour, and then they left. (use estar)
+          before: ''
+          after: ' discutiendo una hora y luego se fueron.'
+          accept:
+            - text: Estuvieron
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He was ill for a week. (it is over; use estar)
+          before: ''
+          after: ' enfermo una semana.'
+          accept:
+            - text: Estuvo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I could not lift it: I tried, and it was too heavy. (use poder)'
+          before: 'No '
+          after: ' levantarlo.'
+          accept:
+            - text: pude
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What were you doing on the roof? (to a friend; use hacer)
+          before: '¿Qué '
+          after: ' en la azotea?'
+          accept:
+            - text: hacías
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I met my husband in Lima. (use conocer)
+          before: ''
+          after: ' a mi marido en Lima.'
+          accept:
+            - text: Conocí
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was sleeping when the plane took off. (use dormir, despegar)
+          answer:
+            text: Dormía cuando el avión despegó.
+            tiles:
+              - surface: dormía
+                base: dormir
+                reading: dormía
+                item: es:word:dormir
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: avión
+                base: avión
+                reading: avión
+                item: es:word:avión
+              - surface: despegó
+                base: despegar
+                reading: despegó
+                item: es:word:despegar
+          distractors:
+            - surface: dormí
+              base: dormir
+              reading: dormí
+              item: es:word:dormir
+            - surface: despegaba
+              base: despegar
+              reading: despegaba
+              item: es:word:despegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It snowed for three days. (use estar, nevar)
+          answer:
+            text: Estuvo nevando tres días.
+            tiles:
+              - surface: estuvo
+                base: estar
+                reading: estuvo
+                item: es:word:estar
+              - surface: nevando
+                base: nevar
+                reading: nevando
+                item: es:word:nevar
+              - surface: tres
+                base: tres
+                reading: tres
+                item: es:word:tres
+              - surface: días
+                base: día
+                reading: días
+                item: es:word:día
+          distractors:
+            - surface: estaba
+              base: estar
+              reading: estaba
+              item: es:word:estar
+            - surface: nevado
+              base: nevar
+              reading: nevado
+              item: es:word:nevar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I was thinking about you all afternoon. (it is over; to a friend; use
+            estar, pensar)
+          answer:
+            text: Estuve pensando en ti toda la tarde.
+            tiles:
+              - surface: estuve
+                base: estar
+                reading: estuve
+                item: es:word:estar
+              - surface: pensando
+                base: pensar
+                reading: pensando
+                item: es:word:pensar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: ti
+                base: ti
+                reading: ti
+                item: es:word:ti
+              - surface: toda
+                base: todo
+                reading: toda
+                item: es:word:todo
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: When I was a child, there was a tree here. (use ser niño, haber)
+          answer:
+            text: Cuando era niño, aquí había un árbol.
+            tiles:
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+              - surface: había
+                base: haber
+                reading: había
+                item: es:word:haber
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: árbol
+                base: árbol
+                reading: árbol
+                item: es:word:árbol
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+              - 3
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She did not want to go, and she did not go. (use querer ir, ir)
+          answer:
+            text: No quería ir y no fue.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: quería
+                base: querer
+                reading: quería
+                item: es:word:querer
+              - surface: ir
+                base: ir
+                reading: ir
+                item: es:word:ir
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: We were walking along the beach when it began to rain. (use caminar,
+            por, empezar)
+          answer:
+            text: Caminábamos por la playa cuando empezó a llover.
+            tiles:
+              - surface: caminábamos
+                base: caminar
+                reading: caminábamos
+                item: es:word:caminar
+              - surface: por
+                base: por
+                reading: por
+                item: es:word:por
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: playa
+                base: playa
+                reading: playa
+                item: es:word:playa
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: empezó
+                base: empezar
+                reading: empezó
+                item: es:word:empezar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: llover
+                base: llover
+                reading: llover
+                item: es:word:llover
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: 'I had been waiting for an hour when he arrived. (use llevar: llevaba,
+            esperar)'
+          answer:
+            text: Llevaba una hora esperando cuando llegó.
+            tiles:
+              - surface: llevaba
+                base: llevar
+                reading: llevaba
+                item: es:word:llevar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: hora
+                base: hora
+                reading: hora
+                item: es:word:hora
+              - surface: esperando
+                base: esperar
+                reading: esperando
+                item: es:word:esperar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: llegó
+                base: llegar
+                reading: llegó
+                item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:c1:mishaps:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:pulga
+      - es:word:asqueroso
+      - es:word:pudrir
+      - es:word:sacudir
+      - es:word:fulminar
+      - es:word:cosquillas
+      - es:word:oxidar
+      - es:word:diminuto
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: meta
+              match: goal
+              item: es:word:meta
+            - term: teórico
+              match: theoretical
+              item: es:word:teórico
+            - term: referente
+              match: role model
+              item: es:word:referente
+            - term: notable
+              match: remarkable
+              item: es:word:notable
+            - term: pololo
+              match: boyfriend
+              item: es:word:pololo
+  - key: es-en:c1:mishaps:acabar-de-past
+    type: grammar
+    title: 'Acababa de salir, no acabo de entender: had just, not quite'
+    status: published
+    items:
+      - es:grammar:acabar-de-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I had just gone out when you rang. (to a friend)”?
+          options:
+            - text: Acabé de salir cuando llamabas.
+            - text: Acabo de salir cuando llamaste.
+            - text: Acababa de salir cuando llamaste.
+            - text: Había acabado saliendo cuando llamaste.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't quite get it.”?
+          options:
+            - text: No acabo entenderlo.
+            - text: No acabo de entenderlo.
+            - text: No acababa entendiéndolo.
+            - text: No me acabo de entender lo.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “fresh bread”?
+          options:
+            - text: pan recién haciendo
+            - text: pan reciente de hecho
+            - text: pan acaba de hecho
+            - text: pan recién hecho
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The bread has run out.”?
+          options:
+            - text: Se acabó el pan.
+            - text: Acabó de pan.
+            - text: Se acabó de el pan.
+            - text: El pan acabó con.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Acabé de pintar la puerta el lunes.” mean?
+          options:
+            - text: I finished painting the door on Monday.
+            - text: I had just painted the door on Monday.
+            - text: I will finish painting the door on Monday.
+            - text: I started to paint the door on Monday.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Acabaron con las pulgas del perro.” mean?
+          options:
+            - text: They have just seen the dog's fleas.
+            - text: They ended up with the dog's fleas.
+            - text: The dog's fleas have just arrived.
+            - text: They got rid of the dog's fleas.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “No me acaba de convencer.” mean?
+          options:
+            - text: He has just convinced me.
+            - text: I am not entirely convinced.
+            - text: He will never convince me.
+            - text: I have finished convincing him.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Los recién ___ se fueron a París.” (newlyweds) Which form fits?
+          options:
+            - text: casar
+            - text: casando
+            - text: casaron
+            - text: casados
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Cuando la conocí, ___ de cumplir veinte años.” Which form fits?
+          options:
+            - text: acabó
+            - text: acaba
+            - text: acabará
+            - text: acababa
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “¡Se acabó!” means…
+          options:
+            - text: I have just arrived!
+            - text: That is enough!
+            - text: Start now!
+            - text: Who has finished?
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We had just sat down when the fire started. (use acabar)
+          before: ''
+          after: ' de sentarnos cuando empezó el fuego.'
+          accept:
+            - text: Acabábamos
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Careful, it is freshly painted. (use pintar)
+          before: 'Cuidado, está '
+          after: ' pintado.'
+          accept:
+            - text: recién
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This heat will finish me off. (use acabar)
+          before: 'Este calor va a acabar '
+          after: .
+          accept:
+            - text: conmigo
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My patience has run out. (use acabarse, preterite)
+          before: 'Se me '
+          after: ' la paciencia.'
+          accept:
+            - text: acabó
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The wound does not quite heal. (use curarse)
+          before: 'La herida no acaba '
+          after: ' curarse.'
+          accept:
+            - text: de
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They had just got married. (use casarse)
+          before: 'Acababan de '
+          after: .
+          accept:
+            - text: casarse
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The baby had just fallen asleep. (use el bebé, dormirse)
+          answer:
+            text: El bebé acababa de dormirse.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: bebé
+                base: bebé
+                reading: bebé
+                item: es:word:bebé
+              - surface: acababa
+                base: acabar
+                reading: acababa
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: dormirse
+                base: dormir
+                reading: dormirse
+                item: es:word:dormir
+          distractors:
+            - surface: acabó
+              base: acabar
+              reading: acabó
+              item: es:word:acabar
+            - surface: dormido
+              base: dormir
+              reading: dormido
+              item: es:word:dormir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not quite like this color. (use gustar, este color)
+          answer:
+            text: No me acaba de gustar este color.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: acaba
+                base: acabar
+                reading: acaba
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: gustar
+                base: gustar
+                reading: gustar
+                item: es:word:gustar
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: color
+                base: color
+                reading: color
+                item: es:word:color
+          distractors:
+            - surface: con
+              base: con
+              reading: con
+              item: es:word:con
+            - surface: gusta
+              base: gustar
+              reading: gusta
+              item: es:word:gustar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have just twisted my foot. (use torcerse el pie)
+          answer:
+            text: Acabo de torcerme el pie.
+            tiles:
+              - surface: acabo
+                base: acabar
+                reading: acabo
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: torcerme
+                base: torcer
+                reading: torcerme
+                item: es:word:torcer
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: pie
+                base: pie
+                reading: pie
+                item: es:word:pie
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The film had just started when we arrived. (use la película, empezar,
+            llegar)
+          answer:
+            text: La película acababa de empezar cuando llegamos.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: película
+                base: película
+                reading: película
+                item: es:word:película
+              - surface: acababa
+                base: acabar
+                reading: acababa
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: empezar
+                base: empezar
+                reading: empezar
+                item: es:word:empezar
+              - surface: cuando
+                base: cuando
+                reading: cuando
+                item: es:word:cuando
+              - surface: llegamos
+                base: llegar
+                reading: llegamos
+                item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Do you want fresh coffee? (to a friend; use café recién hecho)
+          answer:
+            text: ¿Quieres café recién hecho?
+            tiles:
+              - surface: quieres
+                base: querer
+                reading: quieres
+                item: es:word:querer
+              - surface: café
+                base: café
+                reading: café
+                item: es:word:café
+              - surface: recién
+                base: recién
+                reading: recién
+                item: es:word:recién
+              - surface: hecho
+                base: hacer
+                reading: hecho
+                item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: War puts an end to everything. (use la guerra, acabar con)
+          answer:
+            text: La guerra acaba con todo.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: guerra
+                base: guerra
+                reading: guerra
+                item: es:word:guerra
+              - surface: acaba
+                base: acabar
+                reading: acaba
+                item: es:word:acabar
+              - surface: con
+                base: con
+                reading: con
+                item: es:word:con
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-5
+        type: reorder
+        payload:
+          prompt: She does not quite understand what happened. (use acabar de, entender,
+            lo que pasó)
+          answer:
+            text: No acaba de entender lo que pasó.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: acaba
+                base: acabar
+                reading: acaba
+                item: es:word:acabar
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: entender
+                base: entender
+                reading: entender
+                item: es:word:entender
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: pasó
+                base: pasar
+                reading: pasó
+                item: es:word:pasar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: es-en:c1:mishaps:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:c1:mishaps:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A flat roof where you can hang clothes is an…”?
+          options:
+            - text: fogón
+            - text: púa
+            - text: quema
+            - text: azotea
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Acababa de despegar cuando se oyó una explosión.” mean?
+          options:
+            - text: It had just taken off when an explosion was heard.
+            - text: It took off after the explosion.
+            - text: An explosion was heard before it took off.
+            - text: The explosion stopped it from taking off.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: When milk is very old, it is…
+          options:
+            - text: diminuta
+            - text: oxidada
+            - text: torcida
+            - text: podrida
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: A small child's joke that causes trouble is a…
+          options:
+            - text: lesión
+            - text: travesura
+            - text: pulga
+            - text: trampa
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A car ran over the cat. (use atropellar)
+          before: 'Un coche '
+          after: ' al gato.'
+          accept:
+            - text: atropelló
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The bicycle rusted in the rain. (use oxidarse)
+          before: 'La bicicleta se '
+          after: ' bajo la lluvia.'
+          accept:
+            - text: oxidó
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was shaking the carpet when it fell. (use sacudir)
+          before: ''
+          after: ' la alfombra cuando se me cayó.'
+          accept:
+            - text: Sacudía
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The flea is a tiny insect. (use pulga, diminuto)
+          answer:
+            text: La pulga es un insecto diminuto.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: pulga
+                base: pulga
+                reading: pulga
+                item: es:word:pulga
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: insecto
+                base: insecto
+                reading: insecto
+                item: es:word:insecto
+              - surface: diminuto
+                base: diminuto
+                reading: diminuto
+                item: es:word:diminuto
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The river flows into the sea. (use desembocar)
+          answer:
+            text: El río desemboca en el mar.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: río
+                base: río
+                reading: río
+                item: es:word:río
+              - surface: desemboca
+                base: desembocar
+                reading: desemboca
+                item: es:word:desembocar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: mar
+                base: mar
+                reading: mar
+                item: es:word:mar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 0
+              - 5
+              - 2
+              - 4
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fantasioso
+              match: imaginative
+              item: es:word:fantasioso
+            - term: monstruo
+              match: monster
+              item: es:word:monstruo
+            - term: espantoso
+              match: dreadful
+              item: es:word:espantoso
+            - term: tembloroso
+              match: trembling
+              item: es:word:tembloroso
+            - term: aterrorizar
+              match: to terrify
+              item: es:word:aterrorizar
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: invisible
+              match: invisible
+              item: es:word:invisible
+            - term: inexplicable
+              match: inexplicable
+              item: es:word:inexplicable
+            - term: enigma
+              match: enigma
+              item: es:word:enigma
+            - term: intriga
+              match: intrigue
+              item: es:word:intriga
+            - term: intuir
+              match: to sense
+              item: es:word:intuir
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: insinuar
+              match: to hint
+              item: es:word:insinuar
+            - term: aurora
+              match: dawn
+              item: es:word:aurora
+            - term: bruma
+              match: mist
+              item: es:word:bruma
+            - term: niebla
+              match: fog
+              item: es:word:niebla
+            - term: tubo
+              match: tube
+              item: es:word:tubo
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ceniza
+              match: ash
+              item: es:word:ceniza
+            - term: cráneo
+              match: skull
+              item: es:word:cráneo
+            - term: cadáver
+              match: corpse
+              item: es:word:cadáver
+            - term: roncar
+              match: to snore
+              item: es:word:roncar
+            - term: aliento
+              match: breath
+              item: es:word:aliento
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lecho
+              match: bed
+              item: es:word:lecho
+            - term: entraña
+              match: insides
+              item: es:word:entraña
+            - term: engaño
+              match: deception
+              item: es:word:engaño
+            - term: infidelidad
+              match: infidelity
+              item: es:word:infidelidad
+            - term: fidelidad
+              match: loyalty
+              item: es:word:fidelidad

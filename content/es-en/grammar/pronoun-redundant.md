@@ -40,6 +40,7 @@ detection:
   - - surface: a
     - surface: mí
 related:
+  - es:grammar:double-object-se
   - es:grammar:cleft-ser
   - es:grammar:subject-dropped
 ---
