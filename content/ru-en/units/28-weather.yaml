@@ -1,0 +1,1043 @@
+# A1 unit 28. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:weather
+section: ru-en:a1-3
+title: The weather
+status: published
+lessons:
+  - key: ru-en:a1:weather:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:погода
+      - ru:word:дождь
+      - ru:word:снег
+      - ru:word:солнце
+      - ru:word:холодно
+      - ru:word:тепло
+      - ru:word:жарко
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: из
+              match: from
+              item: ru:word:из
+            - term: с
+              match: with
+              item: ru:word:с
+            - term: отку́да
+              match: where from
+              item: ru:word:откуда
+            - term: отсю́да
+              match: from here
+              item: ru:word:отсюда
+            - term: отту́да
+              match: from there
+              item: ru:word:оттуда
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: европе́йский
+              match: European
+              item: ru:word:европейский
+            - term: брита́нский
+              match: British
+              item: ru:word:британский
+            - term: по́льский
+              match: Polish
+              item: ru:word:польский
+            - term: фи́нский
+              match: Finnish
+              item: ru:word:финский
+            - term: африка́нский
+              match: African
+              item: ru:word:африканский
+  - key: ru-en:a1:weather:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:идёт_дождь
+      - ru:word:идёт_снег
+      - ru:word:холод
+      - ru:word:тёмный
+      - ru:word:светлый
+      - ru:word:темно
+      - ru:word:светло
+      - ru:word:холодный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: се́вер
+              match: north
+              item: ru:word:север
+            - term: юг
+              match: south
+              item: ru:word:юг
+            - term: за́пад
+              match: west
+              item: ru:word:запад
+            - term: восто́к
+              match: east
+              item: ru:word:восток
+            - term: Евро́па
+              match: Europe
+              item: ru:word:Европа
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: азиа́тский
+              match: Asian
+              item: ru:word:азиатский
+            - term: инди́йский
+              match: Indian
+              item: ru:word:индийский
+            - term: голла́ндский
+              match: Dutch
+              item: ru:word:голландский
+            - term: белору́сский
+              match: Belarusian
+              item: ru:word:белорусский
+            - term: иностра́нный
+              match: foreign
+              item: ru:word:иностранный
+  - key: ru-en:a1:weather:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:горячий
+      - ru:word:метр
+      - ru:word:километр
+      - ru:word:тихо
+      - ru:word:громко
+      - ru:word:звук
+      - ru:word:цветок
+      - ru:word:дерево
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: А́зия
+              match: Asia
+              item: ru:word:Азия
+            - term: А́фрика
+              match: Africa
+              item: ru:word:Африка
+            - term: ро́дина
+              match: homeland
+              item: ru:word:родина
+            - term: украи́нский
+              match: Ukrainian
+              item: ru:word:украинский
+            - term: америка́нский
+              match: American
+              item: ru:word:американский
+  - key: ru-en:a1:weather:impersonal
+    type: grammar
+    title: It is cold, it is warm
+    status: published
+    items:
+      - ru:grammar:impersonal
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cold today.”?
+          options:
+            - text: Сего́дня холо́дный.
+            - text: Сего́дня э́то хо́лодно есть.
+            - text: Сего́дня холо́дная.
+            - text: Сего́дня хо́лодно.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is dark in the room.”?
+          options:
+            - text: В ко́мнате темно́.
+            - text: В ко́мнате тёмный.
+            - text: Ко́мната темно́.
+            - text: В ко́мнату темно́.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is raining.”?
+          options:
+            - text: Е́дет дождь.
+            - text: Идёт дождь.
+            - text: Дождь хо́дит.
+            - text: Э́то дождь идёт на.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is hot in Africa.”?
+          options:
+            - text: В А́фрике жа́рко.
+            - text: В А́фрике горя́чий.
+            - text: А́фрика жа́рко.
+            - text: В А́фрику жа́рко.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У́тром светло́, а но́чью темно́.” mean?
+          options:
+            - text: It is light in the morning and dark at night.
+            - text: It is dark in the morning and light at night.
+            - text: It is warm in the morning and cold at night.
+            - text: The morning is long and the night is short.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “На у́лице ти́хо, идёт снег.” mean?
+          options:
+            - text: It is quiet outside, it is raining.
+            - text: It is quiet outside, it is snowing.
+            - text: It is cold outside, it is snowing.
+            - text: The street is dark, it is snowing.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“___ вода́”: which word fits?'
+          options:
+            - text: хо́лодно
+            - text: холо́дный
+            - text: хо́лод
+            - text: холо́дная
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Зимо́й здесь ___.” Which word fits?
+          options:
+            - text: холо́дный
+            - text: холо́дная
+            - text: горя́чий
+            - text: хо́лодно
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Tea that burns your tongue is…
+          options:
+            - text: жа́рко
+            - text: тепло́
+            - text: горя́чий
+            - text: све́тлый
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the opposite of “темно́”?
+          options:
+            - text: тепло́
+            - text: ти́хо
+            - text: гро́мко
+            - text: светло́
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is warm here.
+          before: 'Здесь '
+          after: .
+          accept:
+            - text: тепло́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In July it is hot.
+          before: 'В ию́ле '
+          after: .
+          accept:
+            - text: жа́рко
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is snowing.
+          before: ''
+          after: ' снег.'
+          accept:
+            - text: Идёт
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is a cold month.
+          before: 'Э́то '
+          after: ' ме́сяц.'
+          accept:
+            - text: холо́дный
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is quiet in the forest.
+          before: 'В лесу́ '
+          after: .
+          accept:
+            - text: ти́хо
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The weather is bad today.
+          before: 'Сего́дня плоха́я '
+          after: .
+          accept:
+            - text: пого́да
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (It is …)
+          word: холо́дный
+          accept:
+            - text: хо́лодно
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (It is …)
+          word: тёмный
+          accept:
+            - text: темно́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (It is …)
+          word: ти́хий
+          accept:
+            - text: ти́хо
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is very cold here in winter.
+          answer:
+            text: Зимой здесь очень холодно.
+            tiles:
+              - surface: зимой
+                base: зимой
+                reading: зимо́й
+                item: ru:word:зимой
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: холодно
+                base: холодно
+                reading: хо́лодно
+                item: ru:word:холодно
+          distractors:
+            - surface: холодный
+              base: холодный
+              reading: холо́дный
+              item: ru:word:холодный
+            - surface: зима
+              base: зима
+              reading: зима́
+              item: ru:word:зима
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In spring it often rains.
+          answer:
+            text: Весной часто идёт дождь.
+            tiles:
+              - surface: весной
+                base: весной
+                reading: весно́й
+                item: ru:word:весной
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: идёт дождь
+                base: идёт дождь
+                reading: идёт дождь
+                item: ru:word:идёт_дождь
+          distractors:
+            - surface: весна
+              base: весна
+              reading: весна́
+              item: ru:word:весна
+            - surface: ходит
+              base: ходить
+              reading: хо́дит
+              item: ru:word:ходить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is dark, but it is warm.
+          answer:
+            text: Темно, но тепло.
+            tiles:
+              - surface: темно
+                base: темно
+                reading: темно́
+                item: ru:word:темно
+              - surface: но
+                base: но
+                reading: но
+                item: ru:word:но
+              - surface: тепло
+                base: тепло
+                reading: тепло́
+                item: ru:word:тепло
+          distractors:
+            - surface: тёплый
+              base: тёплый
+              reading: тёплый
+              item: ru:word:тёплый
+            - surface: холодно
+              base: холодно
+              reading: хо́лодно
+              item: ru:word:холодно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: It is light in our apartment.
+          answer:
+            text: В нашей квартире светло.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: нашей
+                base: наш
+                reading: на́шей
+                item: ru:word:наш
+              - surface: квартире
+                base: квартира
+                reading: кварти́ре
+                item: ru:word:квартира
+              - surface: светло
+                base: светло
+                reading: светло́
+                item: ru:word:светло
+          distractors:
+            - surface: светлая
+              base: светлый
+              reading: све́тлая
+              item: ru:word:светлый
+            - surface: темно
+              base: темно
+              reading: темно́
+              item: ru:word:темно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:weather:mne-kholodno
+    type: grammar
+    title: I am cold
+    status: published
+    items:
+      - ru:grammar:mne-kholodno
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am cold.”?
+          options:
+            - text: Мне хо́лодно.
+            - text: Я хо́лодно.
+            - text: Я холо́дный.
+            - text: Меня́ хо́лодно.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Are you cold? (polite)”?
+          options:
+            - text: Вы хо́лодно?
+            - text: Вас хо́лодно?
+            - text: Вам хо́лодно?
+            - text: Вы холо́дный?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is hot.”?
+          options:
+            - text: Она́ жа́рко.
+            - text: Её жа́рко.
+            - text: Она́ горя́чая.
+            - text: Ей жа́рко.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are warm.”?
+          options:
+            - text: Мы тепло́.
+            - text: Нас тепло́.
+            - text: Нам тепло́.
+            - text: Мы тёплые.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ему́ хо́лодно без ша́пки.” mean?
+          options:
+            - text: He is cold without a hat.
+            - text: It is cold, and he has a hat.
+            - text: His hat is cold.
+            - text: She is cold without a hat.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Тебе́ не жа́рко в пальто́?” mean?
+          options:
+            - text: Isn't your coat warm?
+            - text: Don't you have a coat?
+            - text: Aren't you hot in your coat?
+            - text: Are you cold without a coat?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 'Which word goes with “я” in this sentence: “___ хо́лодно”?'
+          options:
+            - text: мне
+            - text: меня́
+            - text: мой
+            - text: мно́ю
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Де́ти на у́лице. ___ хо́лодно.” Which word fits?
+          options:
+            - text: Их
+            - text: Они́
+            - text: Им
+            - text: Ей
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Я холо́дный” say?
+          options:
+            - text: You feel cold.
+            - text: The weather is cold.
+            - text: Your skin or character is cold.
+            - text: You like the cold.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “___ тепло́?” (to a friend) Which word fits?
+          options:
+            - text: Тебя́
+            - text: Тебе́
+            - text: Ты
+            - text: Твой
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am hot.
+          before: ''
+          after: ' жа́рко.'
+          accept:
+            - text: Мне
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He is cold.
+          before: ''
+          after: ' хо́лодно.'
+          accept:
+            - text: Ему́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Are you warm? (polite)
+          before: ''
+          after: ' тепло́?'
+          accept:
+            - text: Вам
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are cold here.
+          before: ''
+          after: ' здесь хо́лодно.'
+          accept:
+            - text: Нам
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She is hot in her coat.
+          before: ''
+          after: ' жа́рко в пальто́.'
+          accept:
+            - text: Ей
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They are not cold.
+          before: ''
+          after: ' не хо́лодно.'
+          accept:
+            - text: Им
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (… хо́лодно)
+          word: я
+          accept:
+            - text: мне
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (… хо́лодно)
+          word: ты
+          accept:
+            - text: тебе́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (… хо́лодно)
+          word: мы
+          accept:
+            - text: нам
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am very cold today.
+          answer:
+            text: Мне сегодня очень холодно.
+            tiles:
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: сегодня
+                base: сегодня
+                reading: сего́дня
+                item: ru:word:сегодня
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: холодно
+                base: холодно
+                reading: хо́лодно
+                item: ru:word:холодно
+          distractors:
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+            - surface: холодный
+              base: холодный
+              reading: холо́дный
+              item: ru:word:холодный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Aren't you cold in this jacket? (to a friend)
+          answer:
+            text: Тебе не холодно в этой куртке?
+            tiles:
+              - surface: тебе
+                base: ты
+                reading: тебе́
+                item: ru:word:ты
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: холодно
+                base: холодно
+                reading: хо́лодно
+                item: ru:word:холодно
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: этой
+                base: этот
+                reading: э́той
+                item: ru:word:этот
+              - surface: куртке
+                base: куртка
+                reading: ку́ртке
+                item: ru:word:куртка
+          distractors:
+            - surface: тебя
+              base: ты
+              reading: тебя́
+              item: ru:word:ты
+            - surface: холодная
+              base: холодный
+              reading: холо́дная
+              item: ru:word:холодный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are hot in summer.
+          answer:
+            text: Летом им жарко.
+            tiles:
+              - surface: летом
+                base: летом
+                reading: ле́том
+                item: ru:word:летом
+              - surface: им
+                base: они
+                reading: им
+                item: ru:word:они
+              - surface: жарко
+                base: жарко
+                reading: жа́рко
+                item: ru:word:жарко
+          distractors:
+            - surface: они
+              base: они
+              reading: они́
+              item: ru:word:они
+            - surface: лето
+              base: лето
+              reading: ле́то
+              item: ru:word:лето
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am warm at home.
+          answer:
+            text: Мне дома тепло.
+            tiles:
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: дома
+                base: дома
+                reading: до́ма
+                item: ru:word:дома
+              - surface: тепло
+                base: тепло
+                reading: тепло́
+                item: ru:word:тепло
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+            - - 0
+              - 2
+              - 1
+  - key: ru-en:a1:weather:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:weather:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What is the weather like today?”?
+          options:
+            - text: Како́й сего́дня пого́да?
+            - text: Кака́я сего́дня пого́да?
+            - text: Как сего́дня пого́ду?
+            - text: Кака́я сего́дня пого́ду?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is warm outside, and I am hot.”?
+          options:
+            - text: На у́лице тепло́, и я жа́рко.
+            - text: На у́лице тепло́, и мне жа́рко.
+            - text: На у́лице тёплый, и меня́ жа́рко.
+            - text: На у́лицу тепло́, и мне жа́рко.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a thing you can hear?
+          options:
+            - text: цвето́к
+            - text: со́лнце
+            - text: де́рево
+            - text: звук
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is the longest?
+          options:
+            - text: метр
+            - text: мину́та
+            - text: ме́сяц
+            - text: киломе́тр
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Они́ говоря́т гро́мко, а мы ти́хо.” mean?
+          options:
+            - text: They speak quietly, and we speak loudly.
+            - text: They speak loudly, and we speak quietly.
+            - text: They and we speak loudly.
+            - text: They are loud, and we don't speak.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is dark and cold.
+          before: ''
+          after: ' и хо́лодно.'
+          accept:
+            - text: Темно́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In December it often snows.
+          before: 'В декабре́ ча́сто '
+          after: ' снег.'
+          accept:
+            - text: идёт
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a red flower.
+          before: 'Э́то кра́сный '
+          after: .
+          accept:
+            - text: цвето́к
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Is he cold?
+          answer:
+            text: Ему холодно?
+            tiles:
+              - surface: ему
+                base: он
+                reading: ему́
+                item: ru:word:он
+              - surface: холодно
+                base: холодно
+                reading: хо́лодно
+                item: ru:word:холодно
+          distractors:
+            - surface: его
+              base: он
+              reading: его́
+              item: ru:word:он
+            - surface: холодный
+              base: холодный
+              reading: холо́дный
+              item: ru:word:холодный
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is an old tree in the park.
+          answer:
+            text: В парке старое дерево.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: парке
+                base: парк
+                reading: па́рке
+                item: ru:word:парк
+              - surface: старое
+                base: старый
+                reading: ста́рое
+                item: ru:word:старый
+              - surface: дерево
+                base: дерево
+                reading: де́рево
+                item: ru:word:дерево
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ме́сяц
+              match: month
+              item: ru:word:месяц
+            - term: янва́рь
+              match: January
+              item: ru:word:январь
+            - term: февра́ль
+              match: February
+              item: ru:word:февраль
+            - term: март
+              match: March
+              item: ru:word:март
+            - term: апре́ль
+              match: April
+              item: ru:word:апрель
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: май
+              match: May
+              item: ru:word:май
+            - term: ию́нь
+              match: June
+              item: ru:word:июнь
+            - term: ию́ль
+              match: July
+              item: ru:word:июль
+            - term: а́вгуст
+              match: August
+              item: ru:word:август
+            - term: сентя́брь
+              match: September
+              item: ru:word:сентябрь
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: октя́брь
+              match: October
+              item: ru:word:октябрь
+            - term: ноя́брь
+              match: November
+              item: ru:word:ноябрь
+            - term: дека́брь
+              match: December
+              item: ru:word:декабрь
+            - term: год
+              match: year
+              item: ru:word:год
+            - term: вре́мя го́да
+              match: season
+              item: ru:word:время_года
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: весна́
+              match: spring
+              item: ru:word:весна
+            - term: ле́то
+              match: summer
+              item: ru:word:лето
+            - term: о́сень
+              match: fall
+              item: ru:word:осень
+            - term: зима́
+              match: winter
+              item: ru:word:зима
+            - term: весно́й
+              match: in spring
+              item: ru:word:весной
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ле́том
+              match: in summer
+              item: ru:word:летом
+            - term: о́сенью
+              match: in the fall
+              item: ru:word:осенью
+            - term: зимо́й
+              match: in winter
+              item: ru:word:зимой
+            - term: полго́да
+              match: half a year
+              item: ru:word:полгода
+            - term: сто́ить
+              match: to cost
+              item: ru:word:стоить

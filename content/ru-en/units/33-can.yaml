@@ -1,0 +1,1119 @@
+# A1 unit 33. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:can
+section: ru-en:a1-3
+title: Can you do it?
+status: published
+lessons:
+  - key: ru-en:a1:can:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:мочь
+      - ru:word:уметь
+      - ru:word:можно
+      - ru:word:нельзя
+      - ru:word:плавать
+      - ru:word:бегать
+      - ru:word:летать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пого́да
+              match: weather
+              item: ru:word:погода
+            - term: дождь
+              match: rain
+              item: ru:word:дождь
+            - term: снег
+              match: snow
+              item: ru:word:снег
+            - term: со́лнце
+              match: sun
+              item: ru:word:солнце
+            - term: хо́лодно
+              match: it is cold
+              item: ru:word:холодно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: горя́чий
+              match: hot
+              item: ru:word:горячий
+            - term: метр
+              match: meter
+              item: ru:word:метр
+            - term: киломе́тр
+              match: kilometer
+              item: ru:word:километр
+            - term: ти́хо
+              match: quietly
+              item: ru:word:тихо
+            - term: гро́мко
+              match: loudly
+              item: ru:word:громко
+  - key: ru-en:a1:can:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:может_быть
+      - ru:word:водительские_права
+      - ru:word:вид_спорта
+      - ru:word:стоп
+      - ru:word:сигарета
+      - ru:word:спичка
+      - ru:word:легко
+      - ru:word:трудно
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тепло́
+              match: it is warm
+              item: ru:word:тепло
+            - term: жа́рко
+              match: it is hot
+              item: ru:word:жарко
+            - term: идёт дождь
+              match: it is raining
+              item: ru:word:идёт_дождь
+            - term: идёт снег
+              match: it is snowing
+              item: ru:word:идёт_снег
+            - term: хо́лод
+              match: cold
+              item: ru:word:холод
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: звук
+              match: sound
+              item: ru:word:звук
+            - term: цвето́к
+              match: flower
+              item: ru:word:цветок
+            - term: де́рево
+              match: tree
+              item: ru:word:дерево
+            - term: пого́да
+              match: weather
+              item: ru:word:погода
+            - term: дождь
+              match: rain
+              item: ru:word:дождь
+  - key: ru-en:a1:can:moch-umet
+    type: grammar
+    title: 'I can: мочь and уме́ть'
+    status: published
+    items:
+      - ru:grammar:moch-umet
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I can swim. (I have learned it.)”?
+          options:
+            - text: Я уме́ю пла́ваю.
+            - text: Я уме́ю пла́вать.
+            - text: Я уме́ть пла́вать.
+            - text: Я можу пла́вать.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Can you help me? (polite)”?
+          options:
+            - text: Вы уме́ете мне помо́чь?
+            - text: Вы мо́жете меня́ помо́чь?
+            - text: Вы мо́жет мне помо́чь?
+            - text: Вы мо́жете мне помо́чь?
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They cannot work today.”?
+          options:
+            - text: Сего́дня они́ не мо́жут рабо́тать.
+            - text: Сего́дня они́ не мо́гут рабо́тать.
+            - text: Сего́дня они́ не уме́ют рабо́тают.
+            - text: Сего́дня они́ не мо́жет рабо́тать.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She couldn't sleep.”?
+          options:
+            - text: Она́ не могла́ спать.
+            - text: Она́ не мог спать.
+            - text: Она́ не мо́жет спала́.
+            - text: Она́ не могли́ спать.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мой брат не уме́ет танцева́ть.” mean?
+          options:
+            - text: My brother can't dance.
+            - text: My brother can't dance today.
+            - text: My brother doesn't want to dance.
+            - text: My brother doesn't like to dance.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Мо́жет быть, она́ сейча́с до́ма.” mean?
+          options:
+            - text: Maybe she is at home now.
+            - text: She can be at home now.
+            - text: She is at home now.
+            - text: She must be home soon.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: A baby learns to walk. Now he…
+          options:
+            - text: мо́жет ходи́л
+            - text: уме́ет хо́дит
+            - text: уме́ет ходи́ть
+            - text: мо́жно ходи́ть
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You hurt your hand. You … write today.
+          options:
+            - text: не уме́ешь
+            - text: не хо́чешь
+            - text: не мо́жешь
+            - text: не лю́бишь
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes with “я”?
+          options:
+            - text: мо́жу
+            - text: могу́
+            - text: мо́жет
+            - text: мог
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What comes after “уме́ть”?
+          options:
+            - text: a perfective verb
+            - text: the past
+            - text: an imperfective verb
+            - text: the dative
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I can't sleep today.
+          before: 'Сего́дня я не '
+          after: ' спать.'
+          accept:
+            - text: могу́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you know how to cook? (to a friend)
+          before: 'Ты '
+          after: ' гото́вить?'
+          accept:
+            - text: уме́ешь
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We can wait.
+          before: 'Мы '
+          after: ' ждать.'
+          accept:
+            - text: мо́жем
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Can you see me? (polite)
+          before: 'Вы '
+          after: ' меня́ ви́деть?'
+          accept:
+            - text: мо́жете
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My grandma can't fly. (She has never learned.)
+          before: 'Моя́ ба́бушка не '
+          after: ' лета́ть.'
+          accept:
+            - text: уме́ет
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He could not answer.
+          before: 'Он не '
+          after: ' отве́тить.'
+          accept:
+            - text: мог
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: они́
+          word: мочь
+          accept:
+            - text: мо́гут
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: он
+          word: мочь
+          accept:
+            - text: мо́жет
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: она́ (past)
+          word: мочь
+          accept:
+            - text: могла́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Can you buy bread? (to a friend)
+          answer:
+            text: Ты можешь купить хлеб?
+            tiles:
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: можешь
+                base: мочь
+                reading: мо́жешь
+                item: ru:word:мочь
+              - surface: купить
+                base: купить
+                reading: купи́ть
+                item: ru:word:купить
+              - surface: хлеб
+                base: хлеб
+                reading: хлеб
+                item: ru:word:хлеб
+          distractors:
+            - surface: могу
+              base: мочь
+              reading: могу́
+              item: ru:word:мочь
+            - surface: хлеба
+              base: хлеб
+              reading: хле́ба
+              item: ru:word:хлеб
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The children already know how to write.
+          answer:
+            text: Дети уже умеют писать.
+            tiles:
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: умеют
+                base: уметь
+                reading: уме́ют
+                item: ru:word:уметь
+              - surface: писать
+                base: писать
+                reading: писа́ть
+                item: ru:word:писать
+          distractors:
+            - surface: могут
+              base: мочь
+              reading: мо́гут
+              item: ru:word:мочь
+            - surface: пишут
+              base: писать
+              reading: пи́шут
+              item: ru:word:писать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I can't understand this word.
+          answer:
+            text: Я не могу понять это слово.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: могу
+                base: мочь
+                reading: могу́
+                item: ru:word:мочь
+              - surface: понять
+                base: понять
+                reading: поня́ть
+                item: ru:word:понять
+              - surface: это
+                base: этот
+                reading: э́то
+                item: ru:word:этот
+              - surface: слово
+                base: слово
+                reading: сло́во
+                item: ru:word:слово
+          distractors:
+            - surface: умею
+              base: уметь
+              reading: уме́ю
+              item: ru:word:уметь
+            - surface: понял
+              base: понять
+              reading: по́нял
+              item: ru:word:понять
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Maybe he likes sports.
+          answer:
+            text: Может быть, он любит спорт.
+            tiles:
+              - surface: может быть
+                base: может быть
+                reading: мо́жет быть
+                item: ru:word:может_быть
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: любит
+                base: любить
+                reading: лю́бит
+                item: ru:word:любить
+              - surface: спорт
+                base: спорт
+                reading: спорт
+                item: ru:word:спорт
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+  - key: ru-en:a1:can:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:открыто
+      - ru:word:закрывать
+      - ru:word:открывать
+      - ru:word:садиться
+      - ru:word:включать
+      - ru:word:выключать
+      - ru:word:штраф
+      - ru:word:опасный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тёмный
+              match: dark
+              item: ru:word:тёмный
+            - term: све́тлый
+              match: light
+              item: ru:word:светлый
+            - term: темно́
+              match: it is dark
+              item: ru:word:темно
+            - term: светло́
+              match: it is light
+              item: ru:word:светло
+            - term: холо́дный
+              match: cold
+              item: ru:word:холодный
+  - key: ru-en:a1:can:mozhno-nelzya
+    type: grammar
+    title: May I? You must not
+    status: published
+    items:
+      - ru:grammar:mozhno-nelzya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You can buy a ticket here.”?
+          options:
+            - text: Здесь мо́жно купи́ть биле́т.
+            - text: Здесь мо́жно купи́л биле́т.
+            - text: Здесь мо́жет купи́ть биле́т.
+            - text: Здесь мо́жно куплю́ биле́т.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You must not swim here.”?
+          options:
+            - text: Здесь нельзя́ пла́вать.
+            - text: Здесь не мо́жно пла́вать.
+            - text: Здесь нельзя́ пла́ваешь.
+            - text: Здесь не уме́ет пла́вать.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “May I take this pen?”?
+          options:
+            - text: Мо́жно взял э́ту ру́чку?
+            - text: Мо́жно возьму́ э́ту ру́чку?
+            - text: Мо́жно взять э́ту ру́чку?
+            - text: Мо́жно я э́ту ру́чка?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He must not drink wine.”?
+          options:
+            - text: Он нельзя́ пить вино́.
+            - text: Его́ нельзя́ пить вино́.
+            - text: Ему́ не мо́жно пить вино́.
+            - text: Ему́ нельзя́ пить вино́.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Де́тям здесь нельзя́ бе́гать.” mean?
+          options:
+            - text: Children can't walk here.
+            - text: Children may run here.
+            - text: Children like to run here.
+            - text: Children must not run here.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Мо́жно сюда́ сади́ться? Нет, нельзя́.” mean?
+          options:
+            - text: May I sit here? No, you may not.
+            - text: Can you sit here? Yes, please.
+            - text: Is he sitting here? No, he isn't.
+            - text: May I come here? No, you may not.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the opposite of “мо́жно”?
+          options:
+            - text: не мо́жно
+            - text: нет
+            - text: никогда́
+            - text: нельзя́
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ нельзя́ сигаре́ты.” (you, polite) Which word fits?
+          options:
+            - text: Вас
+            - text: Вы
+            - text: Ваш
+            - text: Вам
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: The door of a store says “Откры́то”. What can you do?
+          options:
+            - text: go in
+            - text: go home and wait
+            - text: only look through the window
+            - text: push the bell
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form stands after “мо́жно”?
+          options:
+            - text: the past
+            - text: the present
+            - text: the -ть form
+            - text: a noun in the genitive
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You can rest here.
+          before: 'Здесь '
+          after: ' отдыха́ть.'
+          accept:
+            - text: мо́жно
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You must not talk loudly in the library.
+          before: 'В библиоте́ке '
+          after: ' гро́мко говори́ть.'
+          accept:
+            - text: нельзя́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: May I ask?
+          before: 'Мо́жно '
+          after: '?'
+          accept:
+            - text: спроси́ть
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Children must not turn this on.
+          before: 'Де́тям нельзя́ э́то '
+          after: .
+          accept:
+            - text: включа́ть
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I must not eat sugar.
+          before: ''
+          after: ' нельзя́ есть са́хар.'
+          accept:
+            - text: Мне
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: May I take this chair?
+          before: 'Мо́жно '
+          after: ' э́тот стул?'
+          accept:
+            - text: взять
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (нельзя́ …)
+          word: откры́ть
+          accept:
+            - text: открыва́ть
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (мо́жно …)
+          word: купи́л
+          accept:
+            - text: купи́ть
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You mustn't stand here.
+          answer:
+            text: Здесь нельзя стоять.
+            tiles:
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: нельзя
+                base: нельзя
+                reading: нельзя́
+                item: ru:word:нельзя
+              - surface: стоять
+                base: стоять
+                reading: стоя́ть
+                item: ru:word:стоять
+          distractors:
+            - surface: можно
+              base: можно
+              reading: мо́жно
+              item: ru:word:можно
+            - surface: стоит
+              base: стоить
+              reading: сто́ит
+              item: ru:word:стоить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'May I see your ticket? (polite: watch, one time)'
+          answer:
+            text: Можно посмотреть ваш билет?
+            tiles:
+              - surface: можно
+                base: можно
+                reading: мо́жно
+                item: ru:word:можно
+              - surface: посмотреть
+                base: посмотреть
+                reading: посмотре́ть
+                item: ru:word:посмотреть
+              - surface: ваш
+                base: ваш
+                reading: ваш
+                item: ru:word:ваш
+              - surface: билет
+                base: билет
+                reading: биле́т
+                item: ru:word:билет
+          distractors:
+            - surface: нельзя
+              base: нельзя
+              reading: нельзя́
+              item: ru:word:нельзя
+            - surface: билета
+              base: билет
+              reading: биле́та
+              item: ru:word:билет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Can you buy vegetables at this store?
+          answer:
+            text: В этом магазине можно купить овощи?
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: этом
+                base: этот
+                reading: э́том
+                item: ru:word:этот
+              - surface: магазине
+                base: магазин
+                reading: магази́не
+                item: ru:word:магазин
+              - surface: можно
+                base: можно
+                reading: мо́жно
+                item: ru:word:можно
+              - surface: купить
+                base: купить
+                reading: купи́ть
+                item: ru:word:купить
+              - surface: овощи
+                base: овощи
+                reading: о́вощи
+                item: ru:word:овощи
+          distractors:
+            - surface: нельзя
+              base: нельзя
+              reading: нельзя́
+              item: ru:word:нельзя
+            - surface: купил
+              base: купить
+              reading: купи́л
+              item: ru:word:купить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 5
+              - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: You mustn't open this door.
+          answer:
+            text: Эту дверь нельзя открывать.
+            tiles:
+              - surface: эту
+                base: этот
+                reading: э́ту
+                item: ru:word:этот
+              - surface: дверь
+                base: дверь
+                reading: дверь
+                item: ru:word:дверь
+              - surface: нельзя
+                base: нельзя
+                reading: нельзя́
+                item: ru:word:нельзя
+              - surface: открывать
+                base: открывать
+                reading: открыва́ть
+                item: ru:word:открывать
+          distractors:
+            - surface: можно
+              base: можно
+              reading: мо́жно
+              item: ru:word:можно
+            - surface: открыто
+              base: открыто
+              reading: откры́то
+              item: ru:word:открыто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Can one live without the sun?
+          answer:
+            text: Можно жить без солнца?
+            tiles:
+              - surface: можно
+                base: можно
+                reading: мо́жно
+                item: ru:word:можно
+              - surface: жить
+                base: жить
+                reading: жить
+                item: ru:word:жить
+              - surface: без
+                base: без
+                reading: без
+                item: ru:word:без
+              - surface: солнца
+                base: солнце
+                reading: со́лнца
+                item: ru:word:солнце
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: ru-en:a1:can:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:can:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I can't dance. (I never learned.)”?
+          options:
+            - text: Я не могу́ танцу́ю.
+            - text: Я нельзя́ танцева́ть.
+            - text: Мне не уме́ю танцева́ть.
+            - text: Я не уме́ю танцева́ть.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Maybe you can buy cigarettes here.”?
+          options:
+            - text: Мо́жет быть, здесь нельзя́ купи́ть сигаре́ты.
+            - text: Мо́жет, здесь ку́пит сигаре́ты.
+            - text: Мо́жет быть, здесь мо́жно купи́ть сигаре́ты.
+            - text: Мо́жно быть, здесь купи́ть сигаре́ты.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You drive too fast. What do you get?
+          options:
+            - text: побе́да
+            - text: штраф
+            - text: спи́чка
+            - text: пода́рок
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is a document?
+          options:
+            - text: вид спо́рта
+            - text: сигаре́та
+            - text: води́тельские права́
+            - text: стоп
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Здесь опа́сно, здесь нельзя́ пла́вать.” mean?
+          options:
+            - text: It is dangerous here, you must not swim here.
+            - text: It is quiet here, you can swim here.
+            - text: It is dangerous here, he can't swim.
+            - text: It is not dangerous here, you may swim here.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My favorite sport is tennis.
+          before: 'Мой люби́мый '
+          after: ' спо́рта — те́ннис.'
+          accept:
+            - text: вид
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is a dangerous street.
+          before: 'Э́то '
+          after: ' у́лица.'
+          accept:
+            - text: опа́сная
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They can wait.
+          before: 'Они́ '
+          after: ' ждать.'
+          accept:
+            - text: мо́гут
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is easy to turn on the television.
+          answer:
+            text: Включать телевизор легко.
+            tiles:
+              - surface: включать
+                base: включать
+                reading: включа́ть
+                item: ru:word:включать
+              - surface: телевизор
+                base: телевизор
+                reading: телеви́зор
+                item: ru:word:телевизор
+              - surface: легко
+                base: легко
+                reading: легко́
+                item: ru:word:легко
+          distractors:
+            - surface: трудно
+              base: трудно
+              reading: тру́дно
+              item: ru:word:трудно
+            - surface: включал
+              base: включать
+              reading: включа́л
+              item: ru:word:включать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is difficult to learn Chinese.
+          answer:
+            text: Трудно учить китайский язык.
+            tiles:
+              - surface: трудно
+                base: трудно
+                reading: тру́дно
+                item: ru:word:трудно
+              - surface: учить
+                base: учить
+                reading: учи́ть
+                item: ru:word:учить
+              - surface: китайский
+                base: китайский
+                reading: кита́йский
+                item: ru:word:китайский
+              - surface: язык
+                base: язык
+                reading: язы́к
+                item: ru:word:язык
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+            - - 2
+              - 3
+              - 1
+              - 0
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нра́виться
+              match: to be liked
+              item: ru:word:нравиться
+            - term: бале́т
+              match: ballet
+              item: ru:word:балет
+            - term: чте́ние
+              match: reading
+              item: ru:word:чтение
+            - term: рису́нок
+              match: drawing
+              item: ru:word:рисунок
+            - term: фотогра́фия
+              match: photograph
+              item: ru:word:фотография
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: понра́виться
+              match: to be liked
+              item: ru:word:понравиться
+            - term: музыка́льный
+              match: musical
+              item: ru:word:музыкальный
+            - term: спорти́вный
+              match: athletic
+              item: ru:word:спортивный
+            - term: гру́ппа
+              match: group
+              item: ru:word:группа
+            - term: са́мый
+              match: the most
+              item: ru:word:самый
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кома́нда
+              match: team
+              item: ru:word:команда
+            - term: чемпио́н
+              match: champion
+              item: ru:word:чемпион
+            - term: побе́да
+              match: victory
+              item: ru:word:победа
+            - term: сыгра́ть
+              match: to play
+              item: ru:word:сыграть
+            - term: выбира́ть
+              match: to choose
+              item: ru:word:выбирать
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: во́зраст
+              match: age
+              item: ru:word:возраст
+            - term: пожило́й
+              match: elderly
+              item: ru:word:пожилой
+            - term: вку́сно
+              match: tasty
+              item: ru:word:вкусно
+            - term: краси́во
+              match: beautifully
+              item: ru:word:красиво
+            - term: интере́сно
+              match: it is interesting
+              item: ru:word:интересно
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: прекра́сно
+              match: wonderfully
+              item: ru:word:прекрасно
+            - term: ви́ски
+              match: whiskey
+              item: ru:word:виски
+            - term: молоде́ц
+              match: well done
+              item: ru:word:молодец
+            - term: дать
+              match: to give
+              item: ru:word:дать
+            - term: помога́ть
+              match: to help
+              item: ru:word:помогать

@@ -1,0 +1,1116 @@
+# A1 unit 34. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:must
+section: ru-en:a1-3
+title: What must be done
+status: published
+lessons:
+  - key: ru-en:a1:must:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:нужно
+      - ru:word:надо
+      - ru:word:должен
+      - ru:word:важно
+      - ru:word:мыть
+      - ru:word:заниматься
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: де́лать
+              match: to do
+              item: ru:word:делать
+            - term: ду́мать
+              match: to think
+              item: ru:word:думать
+            - term: про́шлый
+              match: last
+              item: ru:word:прошлый
+            - term: стоя́ть
+              match: to stand
+              item: ru:word:стоять
+            - term: сиде́ть
+              match: to sit
+              item: ru:word:сидеть
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: петь
+              match: to sing
+              item: ru:word:петь
+            - term: танцева́ть
+              match: to dance
+              item: ru:word:танцевать
+            - term: торт
+              match: cake
+              item: ru:word:торт
+            - term: вино́
+              match: wine
+              item: ru:word:вино
+            - term: пи́во
+              match: beer
+              item: ru:word:пиво
+  - key: ru-en:a1:must:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:зачем
+      - ru:word:заполнять
+      - ru:word:заполнить
+      - ru:word:подпись
+      - ru:word:подписать
+      - ru:word:подписывать
+      - ru:word:регистрация
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: лежа́ть
+              match: to lie
+              item: ru:word:лежать
+            - term: ко́нчиться
+              match: to end
+              item: ru:word:кончиться
+            - term: гость
+              match: guest
+              item: ru:word:гость
+            - term: пра́здник
+              match: holiday
+              item: ru:word:праздник
+            - term: вме́сте
+              match: together
+              item: ru:word:вместе
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: во́дка
+              match: vodka
+              item: ru:word:водка
+            - term: конья́к
+              match: cognac
+              item: ru:word:коньяк
+            - term: де́лать
+              match: to do
+              item: ru:word:делать
+            - term: ду́мать
+              match: to think
+              item: ru:word:думать
+            - term: про́шлый
+              match: last
+              item: ru:word:прошлый
+  - key: ru-en:a1:must:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:экзамен
+      - ru:word:тест
+      - ru:word:перевод
+      - ru:word:перевести
+      - ru:word:переводить
+      - ru:word:правильный
+      - ru:word:неправильный
+      - ru:word:правильно
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: то́лько
+              match: only
+              item: ru:word:только
+            - term: моби́льник
+              match: cell phone
+              item: ru:word:мобильник
+            - term: день рожде́ния
+              match: birthday
+              item: ru:word:день_рождения
+            - term: Но́вый год
+              match: New Year
+              item: ru:word:Новый_год
+            - term: весёлый
+              match: cheerful
+              item: ru:word:весёлый
+  - key: ru-en:a1:must:nuzhno-nado
+    type: grammar
+    title: I need to, I have to
+    status: published
+    items:
+      - ru:grammar:nuzhno-nado
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I need to buy bread.”?
+          options:
+            - text: Мне ну́жно купи́ть хлеб.
+            - text: Я ну́жно купи́ть хлеб.
+            - text: Мне ну́жно куплю́ хлеб.
+            - text: Меня́ ну́жно купи́ть хлеб.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Ivan has to work today.”?
+          options:
+            - text: Ива́н на́до сего́дня рабо́тать.
+            - text: Ива́ну на́до сего́дня рабо́тать.
+            - text: Ива́на на́до сего́дня рабо́тать.
+            - text: Ива́ну на́до сего́дня рабо́тает.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You don't need to wait. (polite)”?
+          options:
+            - text: Вы не ну́жно ждать.
+            - text: Вам нельзя́ ну́жно ждать.
+            - text: Вам не ну́жно ждать.
+            - text: Вас не ну́жно ждать.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday I had to write a test.”?
+          options:
+            - text: Вчера́ я на́до бы́ло писа́ть тест.
+            - text: Вчера́ мне на́до бы́ло писа́ть тест.
+            - text: Вчера́ мне на́до писа́л тест.
+            - text: Вчера́ мне был на́до писа́ть тест.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Нам на́до запо́лнить анке́ту.” mean?
+          options:
+            - text: We have filled in the form.
+            - text: We have to fill in the form.
+            - text: We want to fill in the form.
+            - text: We must not fill in the form.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Заче́м тебе́ две ша́пки?” mean?
+          options:
+            - text: What do you need two hats for?
+            - text: Where are your two hats?
+            - text: How much do two hats cost?
+            - text: When did you buy two hats?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “___ ну́жно отдыха́ть.” (she) Which word fits?
+          options:
+            - text: Ей
+            - text: Её
+            - text: Она́
+            - text: Он
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Мое́й сестре́ на́до ___.” Which form fits?
+          options:
+            - text: рабо́тает
+            - text: рабо́тать
+            - text: рабо́тала
+            - text: рабо́ту
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Someone offers you more soup. You are full.
+          options:
+            - text: Не на́до, спаси́бо.
+            - text: Не мо́жно, спаси́бо.
+            - text: Заче́м, спаси́бо?
+            - text: Нельзя́, спаси́бо.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word can replace “ну́жно”?
+          options:
+            - text: мо́жно
+            - text: легко́
+            - text: ва́жно
+            - text: на́до
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have to call the doctor.
+          before: 'Мне '
+          after: ' позвони́ть врачу́.'
+          accept:
+            - text: на́до
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We need to translate this text.
+          before: 'Нам ну́жно '
+          after: ' э́тот текст.'
+          accept:
+            - text: перевести́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You need to rest. (to a friend)
+          before: ''
+          after: ' ну́жно отдыха́ть.'
+          accept:
+            - text: Тебе́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What do you need this for? (polite)
+          before: ''
+          after: ' вам э́то?'
+          accept:
+            - text: Заче́м
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do I have to sign here?
+          before: 'Мне ну́жно здесь '
+          after: '?'
+          accept:
+            - text: подписа́ть
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Yesterday he had to go to the bank.
+          before: 'Вчера́ ему́ на́до '
+          after: ' быть в ба́нке.'
+          accept:
+            - text: бы́ло
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (… на́до)
+          word: они́
+          accept:
+            - text: им
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (… на́до)
+          word: А́нна
+          accept:
+            - text: А́нне
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (… на́до)
+          word: вы
+          accept:
+            - text: вам
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I need to know the right answer.
+          answer:
+            text: Мне нужно знать правильный ответ.
+            tiles:
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: нужно
+                base: нужно
+                reading: ну́жно
+                item: ru:word:нужно
+              - surface: знать
+                base: знать
+                reading: знать
+                item: ru:word:знать
+              - surface: правильный
+                base: правильный
+                reading: пра́вильный
+                item: ru:word:правильный
+              - surface: ответ
+                base: ответ
+                reading: отве́т
+                item: ru:word:ответ
+          distractors:
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+            - surface: правильно
+              base: правильно
+              reading: пра́вильно
+              item: ru:word:правильно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You have to wash the vegetables.
+          answer:
+            text: Надо мыть овощи.
+            tiles:
+              - surface: надо
+                base: надо
+                reading: на́до
+                item: ru:word:надо
+              - surface: мыть
+                base: мыть
+                reading: мыть
+                item: ru:word:мыть
+              - surface: овощи
+                base: овощи
+                reading: о́вощи
+                item: ru:word:овощи
+          distractors:
+            - surface: моет
+              base: мыть
+              reading: мо́ет
+              item: ru:word:мыть
+            - surface: нельзя
+              base: нельзя
+              reading: нельзя́
+              item: ru:word:нельзя
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do we have to do this exercise?
+          answer:
+            text: Нам надо делать это задание?
+            tiles:
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: надо
+                base: надо
+                reading: на́до
+                item: ru:word:надо
+              - surface: делать
+                base: делать
+                reading: де́лать
+                item: ru:word:делать
+              - surface: это
+                base: этот
+                reading: э́то
+                item: ru:word:этот
+              - surface: задание
+                base: задание
+                reading: зада́ние
+                item: ru:word:задание
+          distractors:
+            - surface: мы
+              base: мы
+              reading: мы
+              item: ru:word:мы
+            - surface: делаем
+              base: делать
+              reading: де́лаем
+              item: ru:word:делать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He doesn't need to learn French.
+          answer:
+            text: Ему не нужно учить французский язык.
+            tiles:
+              - surface: ему
+                base: он
+                reading: ему́
+                item: ru:word:он
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: нужно
+                base: нужно
+                reading: ну́жно
+                item: ru:word:нужно
+              - surface: учить
+                base: учить
+                reading: учи́ть
+                item: ru:word:учить
+              - surface: французский
+                base: французский
+                reading: францу́зский
+                item: ru:word:французский
+              - surface: язык
+                base: язык
+                reading: язы́к
+                item: ru:word:язык
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+  - key: ru-en:a1:must:dolzhen
+    type: grammar
+    title: I must, I am supposed to
+    status: published
+    items:
+      - ru:grammar:dolzhen
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I must work. (a woman)”?
+          options:
+            - text: Я до́лжен рабо́тать.
+            - text: Я должна́ рабо́тать.
+            - text: Мне должна́ рабо́тать.
+            - text: Я должна́ рабо́таю.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He must know this.”?
+          options:
+            - text: Ему́ до́лжен э́то знать.
+            - text: Он до́лжен э́то зна́ет.
+            - text: Он должна́ э́то знать.
+            - text: Он до́лжен э́то знать.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You must fill in the form. (polite)”?
+          options:
+            - text: Вы должны́ запо́лнить анке́ту.
+            - text: Вы до́лжен запо́лнить анке́ту.
+            - text: Вам должны́ запо́лнить анке́ту.
+            - text: Вы должны́ запо́лнили анке́ту.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “She was supposed to call.”?
+          options:
+            - text: Она́ должна́ была́ позвони́ть.
+            - text: Она́ должна́ позвони́ла.
+            - text: Она́ был до́лжен позвони́ть.
+            - text: Ей должна́ была́ позвони́ть.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Студе́нты должны́ мно́го занима́ться.” mean?
+          options:
+            - text: Students have studied a lot.
+            - text: The student must study a lot.
+            - text: Students must study a lot.
+            - text: Students don't have to study a lot.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Регистра́ция должна́ быть здесь.” mean?
+          options:
+            - text: Registration was here.
+            - text: Registration must not be here.
+            - text: Registration is supposed to be here.
+            - text: Registration is here at nine.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Мои́ роди́тели ___ отдыха́ть.” Which form fits?
+          options:
+            - text: до́лжен
+            - text: должны́
+            - text: должна́
+            - text: должно́
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence is right?
+          options:
+            - text: Мне до́лжен идти́.
+            - text: Я на́до идти́.
+            - text: Я должно́ идти́.
+            - text: Мне на́до идти́.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is the strongest duty?
+          options:
+            - text: Я могу́ помо́чь.
+            - text: Я до́лжен помо́чь.
+            - text: Я хочу́ помо́чь.
+            - text: Мне мо́жно помо́чь.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word agrees with the person?
+          options:
+            - text: до́лжен
+            - text: на́до
+            - text: ну́жно
+            - text: мо́жно
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I must write a letter. (a man)
+          before: 'Я '
+          after: ' написа́ть письмо́.'
+          accept:
+            - text: до́лжен
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Anna must be here.
+          before: 'А́нна '
+          after: ' быть здесь.'
+          accept:
+            - text: должна́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We must answer today.
+          before: 'Мы '
+          after: ' отве́тить сего́дня.'
+          accept:
+            - text: должны́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He was supposed to be at home.
+          before: 'Он до́лжен '
+          after: ' быть до́ма.'
+          accept:
+            - text: был
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You must study every day. (to a friend, a man)
+          before: 'Ты до́лжен '
+          after: ' ка́ждый день.'
+          accept:
+            - text: занима́ться
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This is the right translation.
+          before: 'Э́то '
+          after: ' перево́д.'
+          accept:
+            - text: пра́вильный
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: она́
+          word: до́лжен
+          accept:
+            - text: должна́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: они́
+          word: до́лжен
+          accept:
+            - text: должны́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: письмо́
+          word: до́лжен
+          accept:
+            - text: должно́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I must sign this document. (a woman)
+          answer:
+            text: Я должна подписать этот документ.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: должна
+                base: должен
+                reading: должна́
+                item: ru:word:должен
+              - surface: подписать
+                base: подписать
+                reading: подписа́ть
+                item: ru:word:подписать
+              - surface: этот
+                base: этот
+                reading: э́тот
+                item: ru:word:этот
+              - surface: документ
+                base: документ
+                reading: докуме́нт
+                item: ru:word:документ
+          distractors:
+            - surface: должен
+              base: должен
+              reading: до́лжен
+              item: ru:word:должен
+            - surface: мне
+              base: я
+              reading: мне
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The children must sleep at night.
+          answer:
+            text: Ночью дети должны спать.
+            tiles:
+              - surface: ночью
+                base: ночью
+                reading: но́чью
+                item: ru:word:ночью
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: должны
+                base: должен
+                reading: должны́
+                item: ru:word:должен
+              - surface: спать
+                base: спать
+                reading: спать
+                item: ru:word:спать
+          distractors:
+            - surface: должен
+              base: должен
+              reading: до́лжен
+              item: ru:word:должен
+            - surface: спят
+              base: спать
+              reading: спят
+              item: ru:word:спать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The exam is supposed to be in June.
+          answer:
+            text: Экзамен должен быть в июне.
+            tiles:
+              - surface: экзамен
+                base: экзамен
+                reading: экза́мен
+                item: ru:word:экзамен
+              - surface: должен
+                base: должен
+                reading: до́лжен
+                item: ru:word:должен
+              - surface: быть
+                base: быть
+                reading: быть
+                item: ru:word:быть
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: июне
+                base: июнь
+                reading: ию́не
+                item: ru:word:июнь
+          distractors:
+            - surface: должна
+              base: должен
+              reading: должна́
+              item: ru:word:должен
+            - surface: июнь
+              base: июнь
+              reading: ию́нь
+              item: ru:word:июнь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 1
+              - 2
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You must translate this word correctly. (polite)
+          answer:
+            text: Вы должны правильно перевести это слово.
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: должны
+                base: должен
+                reading: должны́
+                item: ru:word:должен
+              - surface: правильно
+                base: правильно
+                reading: пра́вильно
+                item: ru:word:правильно
+              - surface: перевести
+                base: перевести
+                reading: перевести́
+                item: ru:word:перевести
+              - surface: это
+                base: этот
+                reading: э́то
+                item: ru:word:этот
+              - surface: слово
+                base: слово
+                reading: сло́во
+                item: ru:word:слово
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 2
+  - key: ru-en:a1:must:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:must:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I need to study. (a man)”?
+          options:
+            - text: Я ну́жно занима́ться.
+            - text: Мне ну́жно занима́юсь.
+            - text: Мне ну́жно занима́ться.
+            - text: Мне ну́жен занима́ться.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Olga must translate the text.”?
+          options:
+            - text: О́льге должна́ перевести́ текст.
+            - text: О́льга должна́ перевести́ текст.
+            - text: О́льга до́лжен перевести́ текст.
+            - text: О́льга должна́ перевела́ текст.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you write at the end of a document?
+          options:
+            - text: по́дпись
+            - text: экза́мен
+            - text: тест
+            - text: перево́д
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “___ вы у́чите ру́сский язы́к?” “Я хочу́ жить в Росси́и.” Which word
+            fits?
+          options:
+            - text: Где
+            - text: Куда́
+            - text: Чей
+            - text: Заче́м
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Э́то о́чень ва́жно, вы должны́ э́то знать.” mean?
+          options:
+            - text: This is not important, but you know it.
+            - text: It is very easy, you must know it.
+            - text: You know that this is very important.
+            - text: This is very important, you must know it.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is a wrong answer.
+          before: 'Э́то '
+          after: ' отве́т.'
+          accept:
+            - text: непра́вильный
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We need to wash the window.
+          before: 'Нам ну́жно '
+          after: ' окно́.'
+          accept:
+            - text: мыть
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have an exam on Monday.
+          before: 'У меня́ '
+          after: ' в понеде́льник.'
+          accept:
+            - text: экза́мен
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He speaks Russian correctly.
+          answer:
+            text: Он правильно говорит по-русски.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: правильно
+                base: правильно
+                reading: пра́вильно
+                item: ru:word:правильно
+              - surface: говорит
+                base: говорить
+                reading: говори́т
+                item: ru:word:говорить
+              - surface: по-русски
+                base: по-русски
+                reading: по-ру́сски
+                item: ru:word:по-русски
+          distractors:
+            - surface: правильный
+              base: правильный
+              reading: пра́вильный
+              item: ru:word:правильный
+            - surface: русский
+              base: русский
+              reading: ру́сский
+              item: ru:word:русский
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do I need to fill this in?
+          answer:
+            text: Мне нужно это заполнить?
+            tiles:
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: нужно
+                base: нужно
+                reading: ну́жно
+                item: ru:word:нужно
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: заполнить
+                base: заполнить
+                reading: запо́лнить
+                item: ru:word:заполнить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мочь
+              match: can
+              item: ru:word:мочь
+            - term: уме́ть
+              match: to know how to
+              item: ru:word:уметь
+            - term: мо́жно
+              match: it is possible
+              item: ru:word:можно
+            - term: нельзя́
+              match: it is not allowed
+              item: ru:word:нельзя
+            - term: пла́вать
+              match: to swim
+              item: ru:word:плавать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: бе́гать
+              match: to run
+              item: ru:word:бегать
+            - term: лета́ть
+              match: to fly
+              item: ru:word:летать
+            - term: мо́жет быть
+              match: maybe
+              item: ru:word:может_быть
+            - term: води́тельские права́
+              match: driver's license
+              item: ru:word:водительские_права
+            - term: вид спо́рта
+              match: sport
+              item: ru:word:вид_спорта
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: стоп
+              match: stop!
+              item: ru:word:стоп
+            - term: сигаре́та
+              match: cigarette
+              item: ru:word:сигарета
+            - term: спи́чка
+              match: match
+              item: ru:word:спичка
+            - term: легко́
+              match: easily
+              item: ru:word:легко
+            - term: тру́дно
+              match: it is difficult
+              item: ru:word:трудно
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: откры́то
+              match: it is open
+              item: ru:word:открыто
+            - term: закрыва́ть
+              match: to close
+              item: ru:word:закрывать
+            - term: открыва́ть
+              match: to open
+              item: ru:word:открывать
+            - term: сади́ться
+              match: to sit down
+              item: ru:word:садиться
+            - term: включа́ть
+              match: to turn on
+              item: ru:word:включать
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: выключа́ть
+              match: to turn off
+              item: ru:word:выключать
+            - term: штраф
+              match: fine
+              item: ru:word:штраф
+            - term: опа́сный
+              match: dangerous
+              item: ru:word:опасный
+            - term: нра́виться
+              match: to be liked
+              item: ru:word:нравиться
+            - term: бале́т
+              match: ballet
+              item: ru:word:балет

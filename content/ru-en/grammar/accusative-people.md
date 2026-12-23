@@ -20,7 +20,7 @@ formation:
     form: no change
     example: стол, стол
   - wordType: adjective, for a man
-    form: -ого, -его́
+    form: -ого, -его
     example: но́вого сосе́да
 detection:
   - - pos:
@@ -39,6 +39,6 @@ In the accusative, masculine words for people and animals get an ending: **бр�
 
 Words in **-а** and **-я** take **-у** and **-ю** as always, men too: **па́па, па́пу**; **де́душка, де́душку**.
 
-An adjective or "my" with a man takes **-ого** or **-его́**, said with a v: **моего́ бра́та, ста́рого дру́га**. With a woman it is **мою́ сестру́, ста́рую подру́гу**.
+An adjective or "my" with a man takes **-ого** or **-его**, said with a v: **моего́ бра́та, ста́рого дру́га**. With a woman it is **мою́ сестру́, ста́рую подру́гу**.
 
 **Мать** and **дочь** do not change here. **Оте́ц** drops its **е**: **отца́**.

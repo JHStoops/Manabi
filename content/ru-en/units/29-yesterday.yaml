@@ -1,0 +1,1100 @@
+# A1 unit 29. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:yesterday
+section: ru-en:a1-3
+title: Yesterday
+status: published
+lessons:
+  - key: ru-en:a1:yesterday:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:делать
+      - ru:word:думать
+      - ru:word:прошлый
+      - ru:word:стоять
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: у
+              match: at
+              item: ru:word:у
+            - term: быть
+              match: to be
+              item: ru:word:быть
+            - term: име́ть
+              match: to have
+              item: ru:word:иметь
+            - term: ко́шка
+              match: cat
+              item: ru:word:кошка
+            - term: мы́шка
+              match: mouse
+              item: ru:word:мышка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пода́рок
+              match: present
+              item: ru:word:подарок
+            - term: жена́тый
+              match: married
+              item: ru:word:женатый
+            - term: не за́мужем
+              match: not married
+              item: ru:word:не_замужем
+            - term: разведённый
+              match: divorced
+              item: ru:word:разведённый
+            - term: вдова́
+              match: widow
+              item: ru:word:вдова
+  - key: ru-en:a1:yesterday:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:сидеть
+      - ru:word:лежать
+      - ru:word:кончиться
+      - ru:word:гость
+      - ru:word:праздник
+      - ru:word:вместе
+      - ru:word:только
+      - ru:word:мобильник
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: игра́
+              match: game
+              item: ru:word:игра
+            - term: ка́рточка
+              match: card
+              item: ru:word:карточка
+            - term: мяч
+              match: ball
+              item: ru:word:мяч
+            - term: па́спорт
+              match: passport
+              item: ru:word:паспорт
+            - term: докуме́нт
+              match: document
+              item: ru:word:документ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: за́мужем
+              match: married
+              item: ru:word:замужем
+            - term: вдове́ц
+              match: widower
+              item: ru:word:вдовец
+            - term: взро́слый
+              match: adult
+              item: ru:word:взрослый
+            - term: пробле́ма
+              match: problem
+              item: ru:word:проблема
+            - term: у
+              match: at
+              item: ru:word:у
+  - key: ru-en:a1:yesterday:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:день_рождения
+      - ru:word:Новый_год
+      - ru:word:весёлый
+      - ru:word:петь
+      - ru:word:танцевать
+      - ru:word:торт
+      - ru:word:вино
+      - ru:word:пиво
+      - ru:word:водка
+      - ru:word:коньяк
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ви́за
+              match: visa
+              item: ru:word:виза
+            - term: анке́та
+              match: questionnaire
+              item: ru:word:анкета
+            - term: моби́льный
+              match: mobile
+              item: ru:word:мобильный
+            - term: моби́льный телефо́н
+              match: mobile phone
+              item: ru:word:мобильный_телефон
+            - term: де́ньги
+              match: money
+              item: ru:word:деньги
+  - key: ru-en:a1:yesterday:past-tense
+    type: grammar
+    title: What did you do? The past
+    status: published
+    items:
+      - ru:grammar:past-tense
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday Ivan worked.”?
+          options:
+            - text: Вчера́ Ива́н рабо́тала.
+            - text: Вчера́ Ива́н рабо́тает.
+            - text: Вчера́ Ива́н рабо́тал.
+            - text: Вчера́ Ива́н рабо́тали.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Anna was watching a movie.”?
+          options:
+            - text: А́нна смотре́л фильм.
+            - text: А́нна смо́трит фильм.
+            - text: А́нна смотре́ли фильм.
+            - text: А́нна смотре́ла фильм.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What did you do yesterday? (polite)”?
+          options:
+            - text: Что вы де́лал вчера́?
+            - text: Что вы де́лаете вчера́?
+            - text: Что вы де́лала вчера́?
+            - text: Что вы де́лали вчера́?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We lived in Moscow.”?
+          options:
+            - text: Мы жи́ли в Москве́.
+            - text: Мы жил в Москве́.
+            - text: Мы живём в Москве́.
+            - text: Мы жи́ла в Москве́.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Моя́ сестра́ учи́лась в Пари́же.” mean?
+          options:
+            - text: My sister studies in Paris.
+            - text: My sister taught in Paris.
+            - text: My sister studied in Paris.
+            - text: My sister wants to study in Paris.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Де́ти сиде́ли и слу́шали де́душку.” mean?
+          options:
+            - text: The children sit and listen to grandpa.
+            - text: The children were sitting and listening to grandpa.
+            - text: Grandpa was sitting and listening to the children.
+            - text: The child was sitting and listening to grandpa.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: A woman says “I was cooking.” Which one fits?
+          options:
+            - text: Я гото́вила.
+            - text: Я гото́вил.
+            - text: Я гото́вили.
+            - text: Я гото́влю.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Окно́” is neuter. Which one is right?
+          options:
+            - text: Письмо́ лежа́л на столе́.
+            - text: Письмо́ лежа́ла на столе́.
+            - text: Письмо́ лежа́ли на столе́.
+            - text: Письмо́ лежа́ло на столе́.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Вы ___, А́нна?” (polite, to one woman) Which form fits?
+          options:
+            - text: танцева́ла
+            - text: танцева́ли
+            - text: танцева́л
+            - text: танцу́ет
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does the ending of the past show?
+          options:
+            - text: the person
+            - text: the time of day
+            - text: the case
+            - text: gender and number
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Oleg was drinking coffee.
+          before: 'Оле́г '
+          after: ' ко́фе.'
+          accept:
+            - text: пил
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Mom was talking.
+          before: 'Ма́ма '
+          after: .
+          accept:
+            - text: говори́ла
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My parents worked at a school.
+          before: 'Мои́ роди́тели '
+          after: ' в шко́ле.'
+          accept:
+            - text: рабо́тали
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Yesterday she thought a lot.
+          before: 'Вчера́ она́ мно́го '
+          after: .
+          accept:
+            - text: ду́мала
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He stood here.
+          before: 'Он '
+          after: ' здесь.'
+          accept:
+            - text: стоя́л
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The movie ended at eight.
+          before: 'Фильм '
+          after: ' в во́семь часо́в.'
+          accept:
+            - text: ко́нчился
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: она́
+          word: чита́ть
+          accept:
+            - text: чита́ла
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: они́
+          word: игра́ть
+          accept:
+            - text: игра́ли
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: он
+          word: спать
+          accept:
+            - text: спал
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Last year Ivan lived in Italy.
+          answer:
+            text: В прошлом году Иван жил в Италии.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: прошлом
+                base: прошлый
+                reading: про́шлом
+                item: ru:word:прошлый
+              - surface: году
+                base: год
+                reading: году́
+                item: ru:word:год
+              - surface: Иван
+                base: Иван
+                reading: Ива́н
+              - surface: жил
+                base: жить
+                reading: жил
+                item: ru:word:жить
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: Италии
+                base: Италия
+                reading: Ита́лии
+          distractors:
+            - surface: жила
+              base: жить
+              reading: жила́
+              item: ru:word:жить
+            - surface: прошлый
+              base: прошлый
+              reading: про́шлый
+              item: ru:word:прошлый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 0
+              - 6
+              - 5
+              - 1
+              - 2
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We were singing and dancing.
+          answer:
+            text: Мы пели и танцевали.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: пели
+                base: петь
+                reading: пе́ли
+                item: ru:word:петь
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: танцевали
+                base: танцевать
+                reading: танцева́ли
+                item: ru:word:танцевать
+          distractors:
+            - surface: пел
+              base: петь
+              reading: пел
+              item: ru:word:петь
+            - surface: танцевала
+              base: танцевать
+              reading: танцева́ла
+              item: ru:word:танцевать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Lena was having lunch at one.
+          answer:
+            text: Лена обедала в час.
+            tiles:
+              - surface: Лена
+                base: Лена
+                reading: Ле́на
+              - surface: обедала
+                base: обедать
+                reading: обе́дала
+                item: ru:word:обедать
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: час
+                base: час
+                reading: час
+                item: ru:word:час
+          distractors:
+            - surface: обедал
+              base: обедать
+              reading: обе́дал
+              item: ru:word:обедать
+            - surface: часа
+              base: час
+              reading: ча́са
+              item: ru:word:час
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Olga was waiting for you yesterday. (polite)
+          answer:
+            text: Ольга ждала вас вчера.
+            tiles:
+              - surface: Ольга
+                base: Ольга
+                reading: О́льга
+              - surface: ждала
+                base: ждать
+                reading: ждала́
+                item: ru:word:ждать
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 0
+              - 2
+              - 1
+            - - 0
+              - 3
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 3
+              - 1
+  - key: ru-en:a1:yesterday:byl-byla
+    type: grammar
+    title: Was, were, had
+    status: published
+    items:
+      - ru:grammar:byl-byla
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday Lena was at home.”?
+          options:
+            - text: Вчера́ Ле́на была́ до́ма.
+            - text: Вчера́ Ле́на был до́ма.
+            - text: Вчера́ Ле́на бы́ло до́ма.
+            - text: Вчера́ Ле́на есть до́ма.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It was cold yesterday.”?
+          options:
+            - text: Вчера́ бы́ло хо́лодно.
+            - text: Вчера́ был хо́лодно.
+            - text: Вчера́ была́ хо́лодно.
+            - text: Вчера́ бы́ли холо́дный.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We had a dog.”?
+          options:
+            - text: У нас была́ соба́ка.
+            - text: У нас был соба́ка.
+            - text: Мы бы́ли соба́ка.
+            - text: У нас бы́ло соба́ку.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I had no time.”?
+          options:
+            - text: У меня́ не бы́ло вре́мя.
+            - text: У меня́ нет был вре́мени.
+            - text: У меня́ не был вре́мени.
+            - text: У меня́ не бы́ло вре́мени.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Где вы бы́ли в суббо́ту?” mean?
+          options:
+            - text: Where are you on Saturday?
+            - text: Where are you going on Saturday?
+            - text: What did you do on Saturday?
+            - text: Where were you on Saturday?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “У ба́бушки был день рожде́ния.” mean?
+          options:
+            - text: Grandma was born today.
+            - text: It was Grandma's birthday.
+            - text: Grandma had a good day.
+            - text: Grandma has a birthday present.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: A man says “I was at the theater.” Which one fits?
+          options:
+            - text: Я была́ в теа́тре.
+            - text: Я был в теа́тр.
+            - text: Я был в теа́тре.
+            - text: Я бы́ли в теа́тре.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “У меня́ ___ де́ньги.” Which form fits?
+          options:
+            - text: бы́ли
+            - text: был
+            - text: была́
+            - text: бы́ло
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “У него́ не ___ маши́ны.” Which form fits?
+          options:
+            - text: была́
+            - text: бы́ло
+            - text: был
+            - text: бы́ли
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Вы ___ в Москве́?” Which form fits?
+          options:
+            - text: был
+            - text: бы́ли
+            - text: бы́ло
+            - text: бу́дет
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My brother was in Africa.
+          before: 'Мой брат '
+          after: ' в А́фрике.'
+          accept:
+            - text: был
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They were at the movies.
+          before: 'Они́ '
+          after: ' в кино́.'
+          accept:
+            - text: бы́ли
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It was very hot in July.
+          before: 'В ию́ле '
+          after: ' о́чень жа́рко.'
+          accept:
+            - text: бы́ло
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She had a red car.
+          before: 'У неё '
+          after: ' кра́сная маши́на.'
+          accept:
+            - text: была́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There was no bread.
+          before: 'Не бы́ло '
+          after: .
+          accept:
+            - text: хле́ба
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The holiday was fun.
+          before: 'Пра́здник '
+          after: ' весёлый.'
+          accept:
+            - text: был
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: она́
+          word: быть
+          accept:
+            - text: была́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: мы
+          word: быть
+          accept:
+            - text: бы́ли
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: оно́
+          word: быть
+          accept:
+            - text: бы́ло
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Yesterday we were at Anton's.
+          answer:
+            text: Вчера мы были у Антона.
+            tiles:
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: были
+                base: быть
+                reading: бы́ли
+                item: ru:word:быть
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: Антона
+                base: Антон
+                reading: Анто́на
+          distractors:
+            - surface: был
+              base: быть
+              reading: был
+              item: ru:word:быть
+            - surface: Антон
+              base: Антон
+              reading: Анто́н
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I had an old cell phone.
+          answer:
+            text: У меня был старый мобильник.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: был
+                base: быть
+                reading: был
+                item: ru:word:быть
+              - surface: старый
+                base: старый
+                reading: ста́рый
+                item: ru:word:старый
+              - surface: мобильник
+                base: мобильник
+                reading: моби́льник
+                item: ru:word:мобильник
+          distractors:
+            - surface: была
+              base: быть
+              reading: была́
+              item: ru:word:быть
+            - surface: старая
+              base: старый
+              reading: ста́рая
+              item: ru:word:старый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There was a cake on the table.
+          answer:
+            text: На столе был торт.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: столе
+                base: стол
+                reading: столе́
+                item: ru:word:стол
+              - surface: был
+                base: быть
+                reading: был
+                item: ru:word:быть
+              - surface: торт
+                base: торт
+                reading: торт
+                item: ru:word:торт
+          distractors:
+            - surface: была
+              base: быть
+              reading: была́
+              item: ru:word:быть
+            - surface: стол
+              base: стол
+              reading: стол
+              item: ru:word:стол
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The weather was bad.
+          answer:
+            text: Погода была плохая.
+            tiles:
+              - surface: погода
+                base: погода
+                reading: пого́да
+                item: ru:word:погода
+              - surface: была
+                base: быть
+                reading: была́
+                item: ru:word:быть
+              - surface: плохая
+                base: плохой
+                reading: плоха́я
+                item: ru:word:плохой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+            - - 2
+              - 1
+              - 0
+  - key: ru-en:a1:yesterday:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:yesterday:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “On Sunday we were together.”?
+          options:
+            - text: В воскресе́нье мы бы́ли вме́сте.
+            - text: В воскресе́нье мы был вме́сте.
+            - text: В воскресе́нье мы вме́сте есть.
+            - text: В воскресе́нье мы была́ вме́сте.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What was Olga doing in the evening?”?
+          options:
+            - text: Что О́льга де́лал ве́чером?
+            - text: Что О́льга де́лает ве́чером вчера́?
+            - text: Что О́льга де́лала ве́чером?
+            - text: Что О́льга де́лали ве́чер?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is not a drink?
+          options:
+            - text: пи́во
+            - text: во́дка
+            - text: торт
+            - text: вино́
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Но́вый год” is…
+          options:
+            - text: a birthday
+            - text: a holiday
+            - text: a season
+            - text: a guest
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У нас бы́ли го́сти, и мы мно́го танцева́ли.” mean?
+          options:
+            - text: We were guests, and we danced a lot.
+            - text: We have guests, and we are dancing a lot.
+            - text: We had many guests, but we didn't dance.
+            - text: We had guests, and we danced a lot.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The children were lying on the sofa.
+          before: 'Де́ти '
+          after: ' на дива́не.'
+          accept:
+            - text: лежа́ли
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Last week it was warm.
+          before: 'На '
+          after: ' неде́ле бы́ло тепло́.'
+          accept:
+            - text: про́шлой
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I had only ten rubles.
+          before: 'У меня́ бы́ло '
+          after: ' де́сять рубле́й.'
+          accept:
+            - text: то́лько
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She sang very well.
+          answer:
+            text: Она очень хорошо пела.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: хорошо
+                base: хорошо
+                reading: хорошо́
+                item: ru:word:хорошо
+              - surface: пела
+                base: петь
+                reading: пе́ла
+                item: ru:word:петь
+          distractors:
+            - surface: пел
+              base: петь
+              reading: пел
+              item: ru:word:петь
+            - surface: поёт
+              base: петь
+              reading: поёт
+              item: ru:word:петь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Yesterday it was my birthday.
+          answer:
+            text: Вчера у меня был день рождения.
+            tiles:
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: был
+                base: быть
+                reading: был
+                item: ru:word:быть
+              - surface: день рождения
+                base: день рождения
+                reading: день рожде́ния
+                item: ru:word:день_рождения
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пого́да
+              match: weather
+              item: ru:word:погода
+            - term: дождь
+              match: rain
+              item: ru:word:дождь
+            - term: снег
+              match: snow
+              item: ru:word:снег
+            - term: со́лнце
+              match: sun
+              item: ru:word:солнце
+            - term: хо́лодно
+              match: it is cold
+              item: ru:word:холодно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тепло́
+              match: it is warm
+              item: ru:word:тепло
+            - term: жа́рко
+              match: it is hot
+              item: ru:word:жарко
+            - term: идёт дождь
+              match: it is raining
+              item: ru:word:идёт_дождь
+            - term: идёт снег
+              match: it is snowing
+              item: ru:word:идёт_снег
+            - term: хо́лод
+              match: cold
+              item: ru:word:холод
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тёмный
+              match: dark
+              item: ru:word:тёмный
+            - term: све́тлый
+              match: light
+              item: ru:word:светлый
+            - term: темно́
+              match: it is dark
+              item: ru:word:темно
+            - term: светло́
+              match: it is light
+              item: ru:word:светло
+            - term: холо́дный
+              match: cold
+              item: ru:word:холодный
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: горя́чий
+              match: hot
+              item: ru:word:горячий
+            - term: метр
+              match: meter
+              item: ru:word:метр
+            - term: киломе́тр
+              match: kilometer
+              item: ru:word:километр
+            - term: ти́хо
+              match: quietly
+              item: ru:word:тихо
+            - term: гро́мко
+              match: loudly
+              item: ru:word:громко
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: звук
+              match: sound
+              item: ru:word:звук
+            - term: цвето́к
+              match: flower
+              item: ru:word:цветок
+            - term: де́рево
+              match: tree
+              item: ru:word:дерево
+            - term: ме́сяц
+              match: month
+              item: ru:word:месяц
+            - term: янва́рь
+              match: January
+              item: ru:word:январь

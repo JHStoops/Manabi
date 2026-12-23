@@ -17,7 +17,7 @@ formation:
     form: no change
     example: хлеб, молоко́
   - wordType: with an adjective
-    form: -у́ю
+    form: -ую
     example: вку́сную гру́шу
 detection:
   - - pos:
@@ -36,6 +36,6 @@ For things, only the feminine words in **-а** and **-я** change: **-а** becom
 - Я хочу́ сок и молоко́. I want juice and milk.
 - Мы у́чим но́вую бу́кву. We are learning a new letter.
 
-An adjective with a feminine noun takes **-у́ю**, and **э́та, моя́** become **э́ту, мою́**: **Я зна́ю э́ту пе́сню.**
+An adjective with a feminine noun takes **-ую**, and **э́та, моя́** become **э́ту, мою́**: **Я зна́ю э́ту пе́сню.**
 
 Because the ending shows the object, the order can change: **Кни́гу я зна́ю** still means "I know the book".
