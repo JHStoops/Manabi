@@ -1,0 +1,1716 @@
+# A1 unit 44. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:reasons
+section: ru-en:a1-4
+title: Why?
+status: published
+lessons:
+  - key: ru-en:a1:reasons:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:почему
+      - ru:word:потому_что
+      - ru:word:поэтому
+      - ru:word:если
+      - ru:word:например
+      - ru:word:означать
+      - ru:word:значить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: о
+              match: about
+              item: ru:word:о
+            - term: интерне́т
+              match: Internet
+              item: ru:word:интернет
+            - term: экра́н
+              match: screen
+              item: ru:word:экран
+            - term: пульт
+              match: remote control
+              item: ru:word:пульт
+            - term: со́товый
+              match: mobile
+              item: ru:word:сотовый
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: отправи́тель
+              match: sender
+              item: ru:word:отправитель
+            - term: банкома́т
+              match: ATM
+              item: ru:word:банкомат
+            - term: креди́тная ка́рта
+              match: credit card
+              item: ru:word:кредитная_карта
+            - term: выключа́тель
+              match: switch
+              item: ru:word:выключатель
+            - term: счёт
+              match: bill
+              item: ru:word:счёт
+  - key: ru-en:a1:reasons:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:верно
+      - ru:word:то
+      - ru:word:ничего
+      - ru:word:никто
+      - ru:word:опять
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: со́товый телефо́н
+              match: cell phone
+              item: ru:word:сотовый_телефон
+            - term: по телефо́ну
+              match: by phone
+              item: ru:word:по_телефону
+            - term: объясня́ть
+              match: to explain
+              item: ru:word:объяснять
+            - term: сон
+              match: dream
+              item: ru:word:сон
+            - term: жизнь
+              match: life
+              item: ru:word:жизнь
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ма́рка
+              match: stamp
+              item: ru:word:марка
+            - term: о
+              match: about
+              item: ru:word:о
+            - term: интерне́т
+              match: Internet
+              item: ru:word:интернет
+            - term: экра́н
+              match: screen
+              item: ru:word:экран
+            - term: пульт
+              match: remote control
+              item: ru:word:пульт
+  - key: ru-en:a1:reasons:potomu-chto
+    type: grammar
+    title: Why? Because
+    status: published
+    items:
+      - ru:grammar:potomu-chto
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Why aren't you eating? (to a friend)”?
+          options:
+            - text: Потому́ ты не ешь?
+            - text: Поэ́тому ты не ешь?
+            - text: Почему́ ты не ест?
+            - text: Почему́ ты не ешь?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am at home because I'm ill.”?
+          options:
+            - text: Я до́ма, поэ́тому я боле́ю.
+            - text: Я до́ма, почему́ я боле́ю.
+            - text: Я до́ма, потому́ я что боле́ю.
+            - text: Я до́ма, потому́ что я боле́ю.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cold, so I'm closing the window.”?
+          options:
+            - text: Хо́лодно, потому́ что я закрыва́ю окно́.
+            - text: Хо́лодно, почему́ я закрыва́ю окно́.
+            - text: Хо́лодно, поэ́тому я закрыва́ю окно́.
+            - text: Хо́лодно, поэ́тому я закрыва́ю окна́м.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Because I don't have time.”?
+          options:
+            - text: Потому́ что у меня́ нет вре́мени.
+            - text: Почему́ у меня́ нет вре́мени.
+            - text: Поэ́тому что у меня́ нет вре́мени.
+            - text: Потому́ что у меня́ нет вре́мя.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мне нра́вится зима́, потому́ что я люблю́ снег.” mean?
+          options:
+            - text: I like winter, so I love snow.
+            - text: I like winter because I love snow.
+            - text: I love snow, but I don't like winter.
+            - text: Why do I like winter and snow?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “У неё экза́мен, поэ́тому она́ занима́ется.” mean?
+          options:
+            - text: She is studying, so she has an exam.
+            - text: She has an exam because she is studying.
+            - text: She has an exam, so she is studying.
+            - text: Why is she studying for the exam?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Он ушёл, ___ у него́ уро́к.” Which word fits?
+          options:
+            - text: потому́ что
+            - text: поэ́тому
+            - text: почему́
+            - text: заче́м
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “У него́ уро́к, ___ он ушёл.” Which word fits?
+          options:
+            - text: потому́ что
+            - text: поэ́тому
+            - text: почему́
+            - text: что
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ ты не спишь?” “Потому́ что жа́рко.” Which word fits?
+          options:
+            - text: Потому́
+            - text: Поэ́тому
+            - text: Почему́
+            - text: Ско́лько
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What do you always write before “потому́ что” inside a sentence?
+          options:
+            - text: nothing
+            - text: a dot
+            - text: и
+            - text: a comma
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Why don't you answer? (polite)
+          before: ''
+          after: ' вы не отвеча́ете?'
+          accept:
+            - text: Почему́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am not working because today is Sunday.
+          before: 'Я не рабо́таю, '
+          after: ' что сего́дня воскресе́нье.'
+          accept:
+            - text: потому́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I don't like fish, so I don't eat it.
+          before: 'Я не люблю́ ры́бу, '
+          after: ' я её не ем.'
+          accept:
+            - text: поэ́тому
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He is sleeping because he worked a lot.
+          before: 'Он спит, потому́ '
+          after: ' мно́го рабо́тал.'
+          accept:
+            - text: что
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have a headache, so I'm going home.
+          before: 'У меня́ боли́т голова́, '
+          after: ' я иду́ домо́й.'
+          accept:
+            - text: поэ́тому
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I'm cold, so I want hot tea.
+          before: 'Мне хо́лодно, '
+          after: ' я хочу́ горя́чий чай.'
+          accept:
+            - text: поэ́тому
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Why is it so dark here?
+          before: ''
+          after: ' здесь так темно́?'
+          accept:
+            - text: Почему́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The child isn't sleeping because he is hungry.
+          answer:
+            text: Ребёнок не спит, потому что он голодный.
+            tiles:
+              - surface: ребёнок
+                base: ребёнок
+                reading: ребёнок
+                item: ru:word:ребёнок
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: спит
+                base: спать
+                reading: спит
+                item: ru:word:спать
+              - surface: потому что
+                base: потому что
+                reading: потому́ что
+                item: ru:word:потому_что
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: голодный
+                base: голодный
+                reading: голо́дный
+                item: ru:word:голодный
+          distractors:
+            - surface: поэтому
+              base: поэтому
+              reading: поэ́тому
+              item: ru:word:поэтому
+            - surface: голодная
+              base: голодный
+              reading: голо́дная
+              item: ru:word:голодный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Why did Anna leave? (on foot)
+          answer:
+            text: Почему ушла Анна?
+            tiles:
+              - surface: почему
+                base: почему
+                reading: почему́
+                item: ru:word:почему
+              - surface: ушла
+                base: уйти
+                reading: ушла́
+                item: ru:word:уйти
+              - surface: Анна
+                base: Анна
+                reading: А́нна
+          distractors:
+            - surface: потому
+              base: потому
+              reading: потому́
+            - surface: ушёл
+              base: уйти
+              reading: ушёл
+              item: ru:word:уйти
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It's raining, so we'll go by car.
+          answer:
+            text: Идёт дождь, поэтому мы поедем на машине.
+            tiles:
+              - surface: идёт дождь
+                base: идёт дождь
+                reading: идёт дождь
+                item: ru:word:идёт_дождь
+              - surface: поэтому
+                base: поэтому
+                reading: поэ́тому
+                item: ru:word:поэтому
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: поедем
+                base: поехать
+                reading: пое́дем
+                item: ru:word:поехать
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: машине
+                base: машина
+                reading: маши́не
+                item: ru:word:машина
+          distractors:
+            - surface: потому
+              base: потому
+              reading: потому́
+            - surface: машину
+              base: машина
+              reading: маши́ну
+              item: ru:word:машина
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I love you because you are good. (to a man, close)
+          answer:
+            text: Я люблю тебя, потому что ты хороший.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: люблю
+                base: любить
+                reading: люблю́
+                item: ru:word:любить
+              - surface: тебя
+                base: ты
+                reading: тебя́
+                item: ru:word:ты
+              - surface: потому что
+                base: потому что
+                reading: потому́ что
+                item: ru:word:потому_что
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: хороший
+                base: хороший
+                reading: хоро́ший
+                item: ru:word:хороший
+          distractors:
+            - surface: поэтому
+              base: поэтому
+              reading: поэ́тому
+              item: ru:word:поэтому
+            - surface: хорошая
+              base: хороший
+              reading: хоро́шая
+              item: ru:word:хороший
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Why is the store closed? ("isn't working")
+          answer:
+            text: Почему магазин не работает?
+            tiles:
+              - surface: почему
+                base: почему
+                reading: почему́
+                item: ru:word:почему
+              - surface: магазин
+                base: магазин
+                reading: магази́н
+                item: ru:word:магазин
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: работает
+                base: работать
+                reading: рабо́тает
+                item: ru:word:работать
+          distractors:
+            - surface: потому
+              base: потому
+              reading: потому́
+            - surface: работают
+              base: работать
+              reading: рабо́тают
+              item: ru:word:работать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She came because it is important. (on foot)
+          answer:
+            text: Она пришла, потому что это важно.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: пришла
+                base: прийти
+                reading: пришла́
+                item: ru:word:прийти
+              - surface: потому что
+                base: потому что
+                reading: потому́ что
+                item: ru:word:потому_что
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: важно
+                base: важно
+                reading: ва́жно
+                item: ru:word:важно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ru-en:a1:reasons:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:внимание
+      - ru:word:ошибаться
+      - ru:word:ошибиться
+      - ru:word:падать
+      - ru:word:ломать
+      - ru:word:воровать
+      - ru:word:шутка
+      - ru:word:нехорошо
+      - ru:word:печь
+      - ru:word:кожа
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: объясни́ть
+              match: to explain
+              item: ru:word:объяснить
+            - term: объявле́ние
+              match: announcement
+              item: ru:word:объявление
+            - term: почто́вый и́ндекс
+              match: zip code
+              item: ru:word:почтовый_индекс
+            - term: и́ндекс
+              match: index
+              item: ru:word:индекс
+            - term: конве́рт
+              match: envelope
+              item: ru:word:конверт
+  - key: ru-en:a1:reasons:esli-kogda
+    type: grammar
+    title: If and when
+    status: published
+    items:
+      - ru:grammar:esli-kogda
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you want, I'll help you. (to a friend)”?
+          options:
+            - text: Е́сли ты хо́чешь, я тебе́ помогу́.
+            - text: Когда́ ты хочу́, я тебе́ помогу́.
+            - text: Е́сли ты хо́чешь, я тебя́ помогу́.
+            - text: Е́сли ты хо́чет, я тебе́ помогла́.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When he comes, we'll have lunch. (on foot)”?
+          options:
+            - text: Когда́ он прихо́дит, мы обе́дали.
+            - text: Когда́ он придёт, мы бу́дем обе́дать.
+            - text: Когда́ он пришёл, мы бу́дем обе́даем.
+            - text: Е́сли он прийти́, мы бу́дем обе́дать.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What does this word mean?”?
+          options:
+            - text: Кто зна́чит э́то сло́во?
+            - text: Что э́то сло́во зна́чу?
+            - text: Как зна́чит э́тому сло́ву?
+            - text: Что зна́чит э́то сло́во?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “When I was little, I lived in the village. (a
+            woman)”?
+          options:
+            - text: Е́сли я была́ ма́ленькая, я живу́ в дере́вне.
+            - text: Когда́ я была́ ма́ленькая, я жила́ в дере́вне.
+            - text: Когда́ я был ма́ленькая, я жил в дере́вне.
+            - text: Когда́ я бу́ду ма́ленькая, я жила́ в дере́вне.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Е́сли за́втра бу́дет дождь, мы не пойдём в парк.” mean?
+          options:
+            - text: It rained yesterday, so we didn't go to the park.
+            - text: When it rains, we go to the park.
+            - text: If it rains tomorrow, we won't go to the park.
+            - text: If it doesn't rain, we won't go to the park.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Когда́ я слу́шаю му́зыку, я танцу́ю.” mean?
+          options:
+            - text: When I listen to music, I dance.
+            - text: If you listen to music, I'll dance.
+            - text: I listened to music and danced.
+            - text: When I dance, I sing.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “___ у вас есть вопро́сы, спра́шивайте!” Which word fits?
+          options:
+            - text: Потому́ что
+            - text: Е́сли
+            - text: Поэ́тому
+            - text: Почему́
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Когда́ она́ ___, мы пойдём гуля́ть.” (will come) Which form fits?
+          options:
+            - text: прихо́дит
+            - text: пришла́
+            - text: прийти́
+            - text: придёт
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word gives an example?
+          options:
+            - text: наизу́сть
+            - text: опя́ть
+            - text: наприме́р
+            - text: поэ́тому
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What separates the two halves of such a sentence?
+          options:
+            - text: “и”
+            - text: nothing
+            - text: a question mark
+            - text: a comma
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it is hot, open the window. (polite)
+          before: ''
+          after: ' жа́рко, откро́йте окно́.'
+          accept:
+            - text: Е́сли
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If he calls, tell me. (to a friend)
+          before: 'Е́сли он '
+          after: ', скажи́ мне.'
+          accept:
+            - text: позвони́т
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What does this mean?
+          before: 'Что э́то '
+          after: '?'
+          accept:
+            - text: зна́чит
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I like sports, for example tennis.
+          before: 'Я люблю́ спорт, '
+          after: ' те́ннис.'
+          accept:
+            - text: наприме́р
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When Grandpa is sleeping, we speak quietly.
+          before: ''
+          after: ' де́душка спит, мы говори́м ти́хо.'
+          accept:
+            - text: Когда́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If you have time, come to us! (on foot, to a friend)
+          before: 'Е́сли у тебя́ '
+          after: ' вре́мя, приходи́ к нам!'
+          accept:
+            - text: бу́дет
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you are cold, take my jacket. (to a friend)
+          answer:
+            text: Если тебе холодно, возьми мою куртку.
+            tiles:
+              - surface: если
+                base: если
+                reading: е́сли
+                item: ru:word:если
+              - surface: тебе
+                base: ты
+                reading: тебе́
+                item: ru:word:ты
+              - surface: холодно
+                base: холодно
+                reading: хо́лодно
+                item: ru:word:холодно
+              - surface: возьми
+                base: взять
+                reading: возьми́
+                item: ru:word:взять
+              - surface: мою
+                base: мой
+                reading: мою́
+                item: ru:word:мой
+              - surface: куртку
+                base: куртка
+                reading: ку́ртку
+                item: ru:word:куртка
+          distractors:
+            - surface: когда
+              base: когда
+              reading: когда́
+              item: ru:word:когда
+            - surface: моя
+              base: мой
+              reading: моя́
+              item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When I read, I forget the time.
+          answer:
+            text: Когда я читаю, я забываю о времени.
+            tiles:
+              - surface: когда
+                base: когда
+                reading: когда́
+                item: ru:word:когда
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: читаю
+                base: читать
+                reading: чита́ю
+                item: ru:word:читать
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: забываю
+                base: забывать
+                reading: забыва́ю
+                item: ru:word:забывать
+              - surface: о
+                base: о
+                reading: о
+                item: ru:word:о
+              - surface: времени
+                base: время
+                reading: вре́мени
+                item: ru:word:время
+          distractors:
+            - surface: если
+              base: если
+              reading: е́сли
+              item: ru:word:если
+            - surface: время
+              base: время
+              reading: вре́мя
+              item: ru:word:время
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 4
+              - 5
+              - 6
+              - 0
+              - 3
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If you know, tell us! (polite)
+          answer:
+            text: Если знаете, скажите нам!
+            tiles:
+              - surface: если
+                base: если
+                reading: е́сли
+                item: ru:word:если
+              - surface: знаете
+                base: знать
+                reading: зна́ете
+                item: ru:word:знать
+              - surface: скажите
+                base: сказать
+                reading: скажи́те
+                item: ru:word:сказать
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+          distractors:
+            - surface: когда
+              base: когда
+              reading: когда́
+              item: ru:word:когда
+            - surface: нас
+              base: мы
+              reading: нас
+              item: ru:word:мы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If you don't know, ask! (polite)
+          before: 'Е́сли вы не зна́ете, '
+          after: '!'
+          accept:
+            - text: спроси́те
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: When Mom comes, we'll have dinner. (on foot)
+          answer:
+            text: Когда придёт мама, мы будем ужинать.
+            tiles:
+              - surface: когда
+                base: когда
+                reading: когда́
+                item: ru:word:когда
+              - surface: придёт
+                base: прийти
+                reading: придёт
+                item: ru:word:прийти
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: будем
+                base: быть
+                reading: бу́дем
+                item: ru:word:быть
+              - surface: ужинать
+                base: ужинать
+                reading: у́жинать
+                item: ru:word:ужинать
+          distractors:
+            - surface: если
+              base: если
+              reading: е́сли
+              item: ru:word:если
+            - surface: приходит
+              base: приходить
+              reading: прихо́дит
+              item: ru:word:приходить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 2
+              - 1
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: If it is dark, turn on the light. (to a friend)
+          answer:
+            text: Если темно, включи свет.
+            tiles:
+              - surface: если
+                base: если
+                reading: е́сли
+                item: ru:word:если
+              - surface: темно
+                base: темно
+                reading: темно́
+                item: ru:word:темно
+              - surface: включи
+                base: включить
+                reading: включи́
+                item: ru:word:включить
+              - surface: свет
+                base: свет
+                reading: свет
+                item: ru:word:свет
+          distractors:
+            - surface: когда
+              base: когда
+              reading: когда́
+              item: ru:word:когда
+            - surface: света
+              base: свет
+              reading: све́та
+              item: ru:word:свет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When the lesson ended, the children went home. (on foot)
+          answer:
+            text: Когда кончился урок, дети пошли домой.
+            tiles:
+              - surface: когда
+                base: когда
+                reading: когда́
+                item: ru:word:когда
+              - surface: кончился
+                base: кончиться
+                reading: ко́нчился
+                item: ru:word:кончиться
+              - surface: урок
+                base: урок
+                reading: уро́к
+                item: ru:word:урок
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: пошли
+                base: пойти
+                reading: пошли́
+                item: ru:word:пойти
+              - surface: домой
+                base: домой
+                reading: домо́й
+                item: ru:word:домой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+              - 5
+  - key: ru-en:a1:reasons:double-negation
+    type: grammar
+    title: 'Nobody knows: two negatives'
+    status: published
+    items:
+      - ru:grammar:double-negation
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Nobody knows.”?
+          options:
+            - text: Никто́ не зна́ет.
+            - text: Никто́ зна́ет.
+            - text: Кто не зна́ет.
+            - text: Никого́ не зна́ет.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't understand anything.”?
+          options:
+            - text: Я ничего́ понима́ю.
+            - text: Я никто́ не понима́ю.
+            - text: Я не что понима́ю.
+            - text: Я ничего́ не понима́ю.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is nobody at home.”?
+          options:
+            - text: До́ма никто́ есть.
+            - text: До́ма нет никто́.
+            - text: До́ма никого́ нет.
+            - text: До́ма кого́ нет.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He never eats anything in the morning.”?
+          options:
+            - text: У́тром он всегда́ ничего́ ест.
+            - text: У́тром он никогда́ ничего́ не ест.
+            - text: У́тром он никогда́ ест.
+            - text: У́тром он никогда́ что ест.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мне никто́ не помога́ет.” mean?
+          options:
+            - text: I don't help anybody.
+            - text: Nobody helps me.
+            - text: Everybody helps me.
+            - text: Who doesn't help me?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Она́ никому́ не звони́ла.” mean?
+          options:
+            - text: Nobody called her.
+            - text: She called somebody.
+            - text: She never called me.
+            - text: She didn't call anybody.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 'Someone steps on your foot and says “Извини́те!” You say:'
+          options:
+            - text: Никто́!
+            - text: Никогда́!
+            - text: Нельзя́!
+            - text: Ничего́!
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Я ___ не ви́дел.” (anybody) Which form fits?
+          options:
+            - text: никто́
+            - text: никого́
+            - text: никому́
+            - text: ничего́
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Никто́ ___ ошиба́ется?” Which word is missing?
+          options:
+            - text: нет
+            - text: ни
+            - text: и
+            - text: не
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How many negatives can one Russian sentence have?
+          options:
+            - text: as many as it needs
+            - text: only one
+            - text: two at most
+            - text: none after a question
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Nobody answered.
+          before: ''
+          after: ' не отве́тил.'
+          accept:
+            - text: Никто́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I didn't buy anything. (a woman)
+          before: 'Я '
+          after: ' не купи́ла.'
+          accept:
+            - text: ничего́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We never go there. (on foot)
+          before: 'Мы '
+          after: ' не хо́дим туда́.'
+          accept:
+            - text: никогда́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He told nobody about it.
+          before: 'Он '
+          after: ' об э́том не сказа́л.'
+          accept:
+            - text: никому́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I don't want anything.
+          before: 'Я ничего́ '
+          after: ' хочу́.'
+          accept:
+            - text: не
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is raining again!
+          before: ''
+          after: ' идёт дождь!'
+          accept:
+            - text: Опя́ть
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Nobody wants to work.
+          answer:
+            text: Никто не хочет работать.
+            tiles:
+              - surface: никто
+                base: никто
+                reading: никто́
+                item: ru:word:никто
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: хочет
+                base: хотеть
+                reading: хо́чет
+                item: ru:word:хотеть
+              - surface: работать
+                base: работать
+                reading: рабо́тать
+                item: ru:word:работать
+          distractors:
+            - surface: ничего
+              base: ничего
+              reading: ничего́
+              item: ru:word:ничего
+            - surface: хотят
+              base: хотеть
+              reading: хотя́т
+              item: ru:word:хотеть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I don't know anything about them.
+          answer:
+            text: Я ничего о них не знаю.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: ничего
+                base: ничего
+                reading: ничего́
+                item: ru:word:ничего
+              - surface: о
+                base: о
+                reading: о
+                item: ru:word:о
+              - surface: них
+                base: они
+                reading: них
+                item: ru:word:они
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: знаю
+                base: знать
+                reading: зна́ю
+                item: ru:word:знать
+          distractors:
+            - surface: никто
+              base: никто
+              reading: никто́
+              item: ru:word:никто
+            - surface: им
+              base: они
+              reading: им
+              item: ru:word:они
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He never makes mistakes.
+          answer:
+            text: Он никогда не ошибается.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: никогда
+                base: никогда
+                reading: никогда́
+                item: ru:word:никогда
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: ошибается
+                base: ошибаться
+                reading: ошиба́ется
+                item: ru:word:ошибаться
+          distractors:
+            - surface: никто
+              base: никто
+              reading: никто́
+              item: ru:word:никто
+            - surface: ошибка
+              base: ошибка
+              reading: оши́бка
+              item: ru:word:ошибка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I don't see anybody here.
+          answer:
+            text: Я здесь никого не вижу.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: никого
+                base: никто
+                reading: никого́
+                item: ru:word:никто
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: вижу
+                base: видеть
+                reading: ви́жу
+                item: ru:word:видеть
+          distractors:
+            - surface: никто
+              base: никто
+              reading: никто́
+              item: ru:word:никто
+            - surface: видит
+              base: видеть
+              reading: ви́дит
+              item: ru:word:видеть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: He doesn't love anybody.
+          before: 'Он '
+          after: ' не лю́бит.'
+          accept:
+            - text: никого́
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Nobody called me yesterday.
+          answer:
+            text: Вчера мне никто не звонил.
+            tiles:
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: никто
+                base: никто
+                reading: никто́
+                item: ru:word:никто
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: звонил
+                base: звонить
+                reading: звони́л
+                item: ru:word:звонить
+          distractors:
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+            - surface: ничего
+              base: ничего
+              reading: ничего́
+              item: ru:word:ничего
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Nobody understood the joke.
+          answer:
+            text: Никто не понял шутку.
+            tiles:
+              - surface: никто
+                base: никто
+                reading: никто́
+                item: ru:word:никто
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: понял
+                base: понять
+                reading: по́нял
+                item: ru:word:понять
+              - surface: шутку
+                base: шутка
+                reading: шу́тку
+                item: ru:word:шутка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:reasons:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:reasons:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Attention! Don't open the doors! (polite)”?
+          options:
+            - text: Внима́ние! Не откры́ть две́ри!
+            - text: Внима́ния! Не открыва́ет две́ри!
+            - text: Внима́ние! Нет открыва́ть дверя́м!
+            - text: Внима́ние! Не открыва́йте две́ри!
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Why are you hungry? (to a man, a friend)”?
+          options:
+            - text: Поэ́тому ты голо́дный?
+            - text: Потому́ что ты голо́дный?
+            - text: Почему́ ты голо́дный?
+            - text: Почему́ ты го́лодно?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one makes people laugh?
+          options:
+            - text: внима́ние
+            - text: ко́жа
+            - text: оши́бка
+            - text: шу́тка
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Ве́рно” means the same as…
+          options:
+            - text: опя́ть
+            - text: пра́вильно
+            - text: коне́чно
+            - text: нехорошо́
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Е́сли ты ничего́ не сде́лаешь, никто́ тебе́ не помо́жет.”
+            mean?
+          options:
+            - text: If you help nobody, you'll do nothing.
+            - text: Nobody helps you, so you do nothing.
+            - text: If you do nothing, nobody will help you.
+            - text: If you do it, everybody will help you.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Stealing is bad.
+          before: ''
+          after: ' нехорошо́.'
+          accept:
+            - text: Ворова́ть
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What does this mean? (another word for “зна́чит”)
+          before: 'Что э́то '
+          after: '?'
+          accept:
+            - text: означа́ет
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I didn't sleep, so I have a headache. (a man)
+          before: 'Я не спал, '
+          after: ' у меня́ боли́т голова́.'
+          accept:
+            - text: поэ́тому
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Grandma likes to bake.
+          answer:
+            text: Бабушка любит печь.
+            tiles:
+              - surface: бабушка
+                base: бабушка
+                reading: ба́бушка
+                item: ru:word:бабушка
+              - surface: любит
+                base: любить
+                reading: лю́бит
+                item: ru:word:любить
+              - surface: печь
+                base: печь
+                reading: печь
+                item: ru:word:печь
+          distractors:
+            - surface: пирог
+              base: пирог
+              reading: пиро́г
+              item: ru:word:пирог
+            - surface: любят
+              base: любить
+              reading: лю́бят
+              item: ru:word:любить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He makes mistakes because he doesn't listen.
+          answer:
+            text: Он ошибается, потому что не слушает.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: ошибается
+                base: ошибаться
+                reading: ошиба́ется
+                item: ru:word:ошибаться
+              - surface: потому что
+                base: потому что
+                reading: потому́ что
+                item: ru:word:потому_что
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: слушает
+                base: слушать
+                reading: слу́шает
+                item: ru:word:слушать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тако́й
+              match: such
+              item: ru:word:такой
+            - term: бы́стрый
+              match: fast
+              item: ru:word:быстрый
+            - term: пра́вый
+              match: right
+              item: ru:word:правый
+            - term: ле́вый
+              match: left
+              item: ru:word:левый
+            - term: бли́зкий
+              match: close
+              item: ru:word:близкий
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: друго́й
+              match: other
+              item: ru:word:другой
+            - term: коне́чно
+              match: of course
+              item: ru:word:конечно
+            - term: про́сто
+              match: simply
+              item: ru:word:просто
+            - term: мя́гкий
+              match: soft
+              item: ru:word:мягкий
+            - term: твёрдый
+              match: hard
+              item: ru:word:твёрдый
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ве́жливый
+              match: polite
+              item: ru:word:вежливый
+            - term: ве́жливо
+              match: politely
+              item: ru:word:вежливо
+            - term: пе́рвый
+              match: first
+              item: ru:word:первый
+            - term: второ́й
+              match: second
+              item: ru:word:второй
+            - term: тре́тий
+              match: third
+              item: ru:word:третий
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: невысо́кий
+              match: short
+              item: ru:word:невысокий
+            - term: непросто́й
+              match: not easy
+              item: ru:word:непростой
+            - term: поня́тный
+              match: clear
+              item: ru:word:понятный
+            - term: непоня́тный
+              match: unclear
+              item: ru:word:непонятный
+            - term: поня́тно
+              match: I see
+              item: ru:word:понятно
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сло́жно
+              match: it is difficult
+              item: ru:word:сложно
+            - term: тяжело́
+              match: it is hard
+              item: ru:word:тяжело
+            - term: голо́дный
+              match: hungry
+              item: ru:word:голодный
+            - term: уезжа́ть
+              match: to leave
+              item: ru:word:уезжать
+            - term: прие́хать
+              match: to arrive
+              item: ru:word:приехать

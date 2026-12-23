@@ -44,6 +44,6 @@ The last sound letters. **Ж** is the s of "measure", **Ц** is ts, **Ч** is ch
 - чай. tea
 - журна́л. magazine
 
-Most books and web pages write **е** where they mean **ё**: **ещё** for **ещё**. This course always shows the dots, and accepts your answer without them.
+Most books and web pages write **е** where they mean **ё**: **еще** for **ещё**. This course always shows the dots, and accepts your answer without them.
 
 **Что** (what) is an exception: say "shto".

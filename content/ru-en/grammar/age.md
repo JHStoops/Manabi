@@ -12,7 +12,7 @@ formation:
     example: мне, тебе́, Ива́ну, мое́й сестре́
   - wordType: the years
     form: год, года́, лет
-    example: два́дцать оди́н год, три года́, со́рок лет
+    example: два́дцать оди́н год, три го́да, со́рок лет
   - wordType: the question
     form: Ско́лько … лет?
     example: Ско́лько тебе́ лет?
@@ -31,7 +31,7 @@ For age, too, the person is in the dative. Literally: "To me are twenty years."
 
 - Ско́лько вам лет? How old are you?
 - Мне два́дцать пять лет. I am twenty-five.
-- Мое́й до́чери три года́. My daughter is three.
+- Мое́й до́чери три го́да. My daughter is three.
 
 **Год, года́, лет** follow the number, as always.
 

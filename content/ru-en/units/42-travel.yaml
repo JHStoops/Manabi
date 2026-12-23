@@ -1,0 +1,1097 @@
+# A1 unit 42. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:travel
+section: ru-en:a1-4
+title: A trip
+status: published
+lessons:
+  - key: ru-en:a1:travel:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:уезжать
+      - ru:word:уехать
+      - ru:word:приехать
+      - ru:word:приходить
+      - ru:word:уходить
+      - ru:word:уйти
+      - ru:word:переходить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: боле́ть
+              match: to be ill
+              item: ru:word:болеть
+            - term: голова́
+              match: head
+              item: ru:word:голова
+            - term: живо́т
+              match: belly
+              item: ru:word:живот
+            - term: зуб
+              match: tooth
+              item: ru:word:зуб
+            - term: нога́
+              match: leg
+              item: ru:word:нога
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: боль
+              match: pain
+              item: ru:word:боль
+            - term: головна́я боль
+              match: headache
+              item: ru:word:головная_боль
+            - term: ско́рая по́мощь
+              match: ambulance
+              item: ru:word:скорая_помощь
+            - term: здоро́вый
+              match: healthy
+              item: ru:word:здоровый
+            - term: бо́льно
+              match: it hurts
+              item: ru:word:больно
+  - key: ru-en:a1:travel:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:чемодан
+      - ru:word:въезд
+      - ru:word:выезд
+      - ru:word:перейти
+      - ru:word:выйти
+      - ru:word:лететь
+      - ru:word:перемена
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: спина́
+              match: back
+              item: ru:word:спина
+            - term: па́лец
+              match: finger
+              item: ru:word:палец
+            - term: глаз
+              match: eye
+              item: ru:word:глаз
+            - term: у́хо
+              match: ear
+              item: ru:word:ухо
+            - term: лицо́
+              match: face
+              item: ru:word:лицо
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: аллерги́я
+              match: allergy
+              item: ru:word:аллергия
+            - term: уста́лый
+              match: tired
+              item: ru:word:усталый
+            - term: боле́ть
+              match: to be ill
+              item: ru:word:болеть
+            - term: голова́
+              match: head
+              item: ru:word:голова
+            - term: живо́т
+              match: belly
+              item: ru:word:живот
+  - key: ru-en:a1:travel:motion-prefixes
+    type: grammar
+    title: To arrive, to leave
+    status: published
+    items:
+      - ru:grammar:motion-prefixes
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He came home at six. (on foot)”?
+          options:
+            - text: Он пришла́ домо́й в шесть часо́в.
+            - text: Он ушёл домо́й в шести́ часо́в.
+            - text: Он пришёл до́ма в шесть часо́в.
+            - text: Он пришёл домо́й в шесть часо́в.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My friends have left for Germany.”?
+          options:
+            - text: Мои́ друзья́ прие́хали в Герма́нии.
+            - text: Мои́ друзья́ уе́хали в Герма́нии.
+            - text: Мои́ друзья́ уезжа́л в Герма́нию.
+            - text: Мои́ друзья́ уе́хали в Герма́нию.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She left the house. (went out)”?
+          options:
+            - text: Она́ вы́шла из до́ма.
+            - text: Она́ вы́шла с до́ма.
+            - text: Она́ вошла́ из до́ма.
+            - text: Она́ вы́шел из до́ма.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The train leaves in an hour.”?
+          options:
+            - text: По́езд ушёл че́рез час.
+            - text: По́езд ухо́дит че́рез час.
+            - text: По́езд прихо́дит час.
+            - text: По́езд уйти́ час.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Го́сти пришли́, но де́душка уже́ ушёл.” mean?
+          options:
+            - text: The guests left, but Grandpa came.
+            - text: The guests came with Grandpa.
+            - text: The guests came, but Grandpa had already left.
+            - text: Grandpa came, but the guests had already left.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ба́бушка прие́хала из дере́вни.” mean?
+          options:
+            - text: Grandma left for the village.
+            - text: Grandma lives in the village.
+            - text: Grandma came from the village.
+            - text: Grandma walked to the village.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which prefix means “to arrive”?
+          options:
+            - text: у-
+            - text: при-
+            - text: вы-
+            - text: пере-
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Мы ___ у́лицу.” Which verb fits?
+          options:
+            - text: вошли́
+            - text: ушли́
+            - text: перешли́
+            - text: пришли́
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Он всегда́ ___ на рабо́ту в де́вять часо́в.” Which form fits?
+          options:
+            - text: прихо́дит
+            - text: придёт
+            - text: пришёл
+            - text: прийти́
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the partner of “уе́хать”?
+          options:
+            - text: уезжа́ть
+            - text: е́хать
+            - text: уходи́ть
+            - text: прие́хать
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When did you come? (on foot, polite)
+          before: 'Когда́ вы '
+          after: '?'
+          accept:
+            - text: пришли́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Anna has already left. (on foot)
+          before: 'А́нна уже́ '
+          after: .
+          accept:
+            - text: ушла́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My brother came from London yesterday.
+          before: 'Вчера́ мой брат '
+          after: ' из Ло́ндона.'
+          accept:
+            - text: прие́хал
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They went into the room.
+          before: 'Они́ '
+          after: ' в ко́мнату.'
+          accept:
+            - text: вошли́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am leaving tomorrow. (by transport)
+          before: 'За́втра я '
+          after: .
+          accept:
+            - text: уезжа́ю
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Come in, please! (polite, one time)
+          before: ''
+          after: ', пожа́луйста!'
+          accept:
+            - text: Войди́те
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: он
+          word: прийти́
+          accept:
+            - text: пришёл
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: она́
+          word: уе́хать
+          accept:
+            - text: уе́хала
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: они́
+          word: вы́йти
+          accept:
+            - text: вы́шли
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bus has already left.
+          answer:
+            text: Автобус уже ушёл.
+            tiles:
+              - surface: автобус
+                base: автобус
+                reading: авто́бус
+                item: ru:word:автобус
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: ушёл
+                base: уйти
+                reading: ушёл
+                item: ru:word:уйти
+          distractors:
+            - surface: ушла
+              base: уйти
+              reading: ушла́
+              item: ru:word:уйти
+            - surface: уходит
+              base: уходить
+              reading: ухо́дит
+              item: ru:word:уходить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In a week I will come to Moscow. (by transport)
+          answer:
+            text: Через неделю я приеду в Москву.
+            tiles:
+              - surface: через
+                base: через
+                reading: че́рез
+                item: ru:word:через
+              - surface: неделю
+                base: неделя
+                reading: неде́лю
+                item: ru:word:неделя
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: приеду
+                base: приехать
+                reading: прие́ду
+                item: ru:word:приехать
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: Москву
+                base: Москва
+                reading: Москву́
+          distractors:
+            - surface: Москве
+              base: Москва
+              reading: Москве́
+            - surface: приехал
+              base: приехать
+              reading: прие́хал
+              item: ru:word:приехать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My husband comes home at nine o'clock.
+          answer:
+            text: Мой муж приходит домой в девять часов.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: муж
+                base: муж
+                reading: муж
+                item: ru:word:муж
+              - surface: приходит
+                base: приходить
+                reading: прихо́дит
+                item: ru:word:приходить
+              - surface: домой
+                base: домой
+                reading: домо́й
+                item: ru:word:домой
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: девять
+                base: девять
+                reading: де́вять
+                item: ru:word:девять
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: пришёл
+              base: прийти
+              reading: пришёл
+              item: ru:word:прийти
+            - surface: дома
+              base: дома
+              reading: до́ма
+              item: ru:word:дома
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The tourists came out of the museum.
+          answer:
+            text: Туристы вышли из музея.
+            tiles:
+              - surface: туристы
+                base: турист
+                reading: тури́сты
+                item: ru:word:турист
+              - surface: вышли
+                base: выйти
+                reading: вы́шли
+                item: ru:word:выйти
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: музея
+                base: музей
+                reading: музе́я
+                item: ru:word:музей
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+  - key: ru-en:a1:travel:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:по
+      - ru:word:к
+      - ru:word:от
+      - ru:word:бежать
+      - ru:word:сантиметр
+      - ru:word:длина
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: во́лос
+              match: hair
+              item: ru:word:волос
+            - term: рот
+              match: mouth
+              item: ru:word:рот
+            - term: се́рдце
+              match: heart
+              item: ru:word:сердце
+            - term: больно́й
+              match: sick
+              item: ru:word:больной
+            - term: лека́рство
+              match: medicine
+              item: ru:word:лекарство
+  - key: ru-en:a1:travel:k-ot
+    type: grammar
+    title: To a person, from a person
+    status: published
+    items:
+      - ru:grammar:k-ot
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to the doctor. (on foot)”?
+          options:
+            - text: Я иду́ в врача́.
+            - text: Я иду́ к врача́.
+            - text: Я иду́ на врач.
+            - text: Я иду́ к врачу́.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This letter is from a friend.”?
+          options:
+            - text: Э́то письмо́ из дру́га.
+            - text: Э́то письмо́ от дру́гу.
+            - text: Э́то письмо́ от дру́га.
+            - text: Э́то письмо́ с дру́гом.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Come to my place! (to a friend)”?
+          options:
+            - text: Приходи́ к меня́!
+            - text: Приходи́ у меня́!
+            - text: Приходи́ в меня́!
+            - text: Приходи́ ко мне!
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We walked around the city.”?
+          options:
+            - text: Мы гуля́ли по го́род.
+            - text: Мы гуля́ли по го́роду.
+            - text: Мы гуля́ли по города́.
+            - text: Мы гуля́ли к го́роду.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ле́том мы пое́дем к ба́бушке.” mean?
+          options:
+            - text: In summer we were at Grandma's.
+            - text: In summer Grandma will come to us.
+            - text: In summer we'll go to Grandma's.
+            - text: We are coming from Grandma's.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “От кого́ э́тот пода́рок?” mean?
+          options:
+            - text: Who is this present for?
+            - text: Whose present did you buy?
+            - text: Who is this present from?
+            - text: Who has this present?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: в теа́тр, к врачу́. Which one takes “к”?
+          options:
+            - text: a building
+            - text: a country
+            - text: a room
+            - text: a person
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Мы идём от ___.” Which form fits?
+          options:
+            - text: А́нны
+            - text: А́нне
+            - text: А́нну
+            - text: А́нна
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Соба́ка бежи́т ко ___.” Which word fits?
+          options:
+            - text: меня́
+            - text: мной
+            - text: я
+            - text: мне
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “У врача́” answers which question?
+          options:
+            - text: куда́?
+            - text: отку́да?
+            - text: когда́?
+            - text: где?
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The boy is running to Mom.
+          before: 'Ма́льчик бежи́т '
+          after: ' ма́ме.'
+          accept:
+            - text: к
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I got a postcard from Olga. (a man)
+          before: 'Я получи́л откры́тку '
+          after: ' О́льги.'
+          accept:
+            - text: от
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We'll go to Ivan's tomorrow. (on foot)
+          before: 'За́втра мы пойдём к '
+          after: .
+          accept:
+            - text: Ива́ну
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is walking down the street.
+          before: 'Она́ идёт '
+          after: ' у́лице.'
+          accept:
+            - text: по
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This medicine is for headache.
+          before: 'Э́то лека́рство '
+          after: ' головно́й бо́ли.'
+          accept:
+            - text: от
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Guests are coming to us. (on foot)
+          before: 'К '
+          after: ' иду́т го́сти.'
+          accept:
+            - text: нам
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (к …)
+          word: сестра́
+          accept:
+            - text: сестре́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (от …)
+          word: брат
+          accept:
+            - text: бра́та
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (по …)
+          word: парк
+          accept:
+            - text: па́рку
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to go to my friend's. (on foot)
+          answer:
+            text: Я хочу пойти к другу.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: пойти
+                base: пойти
+                reading: пойти́
+                item: ru:word:пойти
+              - surface: к
+                base: к
+                reading: к
+                item: ru:word:к
+              - surface: другу
+                base: друг
+                reading: дру́гу
+                item: ru:word:друг
+          distractors:
+            - surface: друга
+              base: друг
+              reading: дру́га
+              item: ru:word:друг
+            - surface: от
+              base: от
+              reading: от
+              item: ru:word:от
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He came to us from the doctor. (on foot)
+          answer:
+            text: Он пришёл к нам от врача.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: пришёл
+                base: прийти
+                reading: пришёл
+                item: ru:word:прийти
+              - surface: к
+                base: к
+                reading: к
+                item: ru:word:к
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: от
+                base: от
+                reading: от
+                item: ru:word:от
+              - surface: врача
+                base: врач
+                reading: врача́
+                item: ru:word:врач
+          distractors:
+            - surface: врачу
+              base: врач
+              reading: врачу́
+              item: ru:word:врач
+            - surface: из
+              base: из
+              reading: из
+              item: ru:word:из
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Tourists love to walk around Moscow.
+          answer:
+            text: Туристы любят гулять по Москве.
+            tiles:
+              - surface: туристы
+                base: турист
+                reading: тури́сты
+                item: ru:word:турист
+              - surface: любят
+                base: любить
+                reading: лю́бят
+                item: ru:word:любить
+              - surface: гулять
+                base: гулять
+                reading: гуля́ть
+                item: ru:word:гулять
+              - surface: по
+                base: по
+                reading: по
+                item: ru:word:по
+              - surface: Москве
+                base: Москва
+                reading: Москве́
+          distractors:
+            - surface: Москву
+              base: Москва
+              reading: Москву́
+            - surface: в
+              base: в
+              reading: в
+              item: ru:word:в
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 1
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Yesterday my brother came to see me. (by transport)
+          answer:
+            text: Вчера ко мне приехал брат.
+            tiles:
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: ко
+                base: к
+                reading: ко
+                item: ru:word:к
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: приехал
+                base: приехать
+                reading: прие́хал
+                item: ru:word:приехать
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 3
+              - 1
+              - 2
+            - - 0
+              - 4
+              - 3
+              - 1
+              - 2
+            - - 4
+              - 3
+              - 1
+              - 2
+              - 0
+  - key: ru-en:a1:travel:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:travel:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The plane is flying to Paris.”?
+          options:
+            - text: Самолёт лети́т в Пари́же.
+            - text: Самолёт лети́т в Пари́ж.
+            - text: Самолёт лете́ть в Пари́ж.
+            - text: Самолёт летя́т в Пари́ж.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When will your parents arrive? (by transport, to a
+            friend)”?
+          options:
+            - text: Когда́ прие́дет твои́ роди́тели?
+            - text: Когда́ прие́дут твои́ роди́тели?
+            - text: Когда́ прие́хали твои́х роди́телей?
+            - text: Когда́ прие́дут твои́м роди́телям?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you put your clothes in for a trip?
+          options:
+            - text: конве́рт
+            - text: въезд
+            - text: чемода́н
+            - text: сантиме́тр
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sign do drivers follow to leave?
+          options:
+            - text: вы́езд
+            - text: въезд
+            - text: переме́на
+            - text: вход
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ ушла́ от му́жа и уе́хала в А́фрику.” mean?
+          options:
+            - text: She came with her husband from Africa.
+            - text: Her husband left her and went to Africa.
+            - text: She left her husband and went to Africa.
+            - text: She went to Africa with her husband.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The children are running to the sea.
+          before: 'Де́ти '
+          after: ' к мо́рю.'
+          accept:
+            - text: бегу́т
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The length of the table is ninety centimeters.
+          before: ''
+          after: ' стола́ — девяно́сто сантиме́тров.'
+          accept:
+            - text: Длина́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You can't cross the street here.
+          before: 'Здесь нельзя́ '
+          after: ' у́лицу.'
+          accept:
+            - text: переходи́ть
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We came out of the subway.
+          answer:
+            text: Мы вышли из метро.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: вышли
+                base: выйти
+                reading: вы́шли
+                item: ru:word:выйти
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: метро
+                base: метро
+                reading: метро́
+                item: ru:word:метро
+          distractors:
+            - surface: вышел
+              base: выйти
+              reading: вы́шел
+              item: ru:word:выйти
+            - surface: от
+              base: от
+              reading: от
+              item: ru:word:от
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In the break the children go outside. ("to the street")
+          answer:
+            text: На перемене дети выходят на улицу.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: перемене
+                base: перемена
+                reading: переме́не
+                item: ru:word:перемена
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: выходят
+                base: выходить
+                reading: выхо́дят
+                item: ru:word:выходить
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: улицу
+                base: улица
+                reading: у́лицу
+                item: ru:word:улица
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 5
+              - 4
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мужско́й
+              match: men's
+              item: ru:word:мужской
+            - term: же́нский
+              match: women's
+              item: ru:word:женский
+            - term: настоя́щий
+              match: real
+              item: ru:word:настоящий
+            - term: настоя́щее
+              match: present
+              item: ru:word:настоящее
+            - term: называ́ть
+              match: to call
+              item: ru:word:называть
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: называ́ться
+              match: to be called
+              item: ru:word:называться
+            - term: назва́ть
+              match: to call
+              item: ru:word:назвать
+            - term: ва́жный
+              match: important
+              item: ru:word:важный
+            - term: часть
+              match: part
+              item: ru:word:часть
+            - term: росси́йский
+              match: Russian
+              item: ru:word:российский
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: выходи́ть
+              match: to go out
+              item: ru:word:выходить
+            - term: посо́л
+              match: ambassador
+              item: ru:word:посол
+            - term: ко́нсул
+              match: consul
+              item: ru:word:консул
+            - term: ко́нсульство
+              match: consulate
+              item: ru:word:консульство
+            - term: напи́ток
+              match: drink
+              item: ru:word:напиток

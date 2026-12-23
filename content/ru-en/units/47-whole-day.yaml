@@ -1,0 +1,1442 @@
+# A1 unit 47. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:whole-day
+section: ru-en:a1-4
+title: The whole day
+status: published
+lessons:
+  - key: ru-en:a1:whole-day:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:свой
+      - ru:word:выбрать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уезжа́ть
+              match: to leave
+              item: ru:word:уезжать
+            - term: прие́хать
+              match: to arrive
+              item: ru:word:приехать
+            - term: приходи́ть
+              match: to come
+              item: ru:word:приходить
+            - term: переходи́ть
+              match: to cross
+              item: ru:word:переходить
+            - term: чемода́н
+              match: suitcase
+              item: ru:word:чемодан
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уходи́ть
+              match: to leave
+              item: ru:word:уходить
+            - term: лете́ть
+              match: to fly
+              item: ru:word:лететь
+            - term: переме́на
+              match: break
+              item: ru:word:перемена
+            - term: по
+              match: along
+              item: ru:word:по
+            - term: к
+              match: to
+              item: ru:word:к
+  - key: ru-en:a1:whole-day:svoy
+    type: grammar
+    title: "One's own: свой"
+    status: published
+    items:
+      - ru:grammar:svoy
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She took her own bag.”?
+          options:
+            - text: Она́ взяла́ её су́мку свою́.
+            - text: Она́ взяла́ своя́ су́мка.
+            - text: Она́ взяла́ свой су́мку.
+            - text: Она́ взяла́ свою́ су́мку.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Ivan loves his (own) wife.”?
+          options:
+            - text: Ива́н лю́бит его́ жену́.
+            - text: Ива́н лю́бит своя́ жена́.
+            - text: Ива́н лю́бит своего́ жену́.
+            - text: Ива́н лю́бит свою́ жену́.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “His brother works here.”?
+          options:
+            - text: Свой брат рабо́тает здесь.
+            - text: Его́ брат рабо́тает здесь.
+            - text: Своего́ бра́та рабо́тает здесь.
+            - text: Ему́ брат рабо́тает здесь.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I have my own room.”?
+          options:
+            - text: У меня́ есть свою́ ко́мнату.
+            - text: У меня́ есть своя́ ко́мната.
+            - text: Я есть своя́ ко́мната.
+            - text: У меня́ есть свой ко́мната.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Они́ живу́т в своём до́ме.” mean?
+          options:
+            - text: They live in somebody else's house.
+            - text: They bought their own house.
+            - text: Their house is not here.
+            - text: They live in their own house.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “А́нна ду́мает о свое́й рабо́те.” mean?
+          options:
+            - text: Anna is thinking about another woman's work.
+            - text: Anna's work is thinking.
+            - text: Anna is thinking about her (own) work.
+            - text: Anna likes her own work.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Оле́г чита́ет его́ письмо́.” Whose letter is it?
+          options:
+            - text: another man's
+            - text: Oleg's own
+            - text: mine
+            - text: nobody's
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Мы лю́бим ___ го́род.” Which form fits best?
+          options:
+            - text: своя́
+            - text: свой
+            - text: своё
+            - text: свои́
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: To which word does “свой” point?
+          options:
+            - text: the object
+            - text: the last noun
+            - text: the listener
+            - text: the subject
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Она́ говори́т со ___ сестро́й.” Which form fits?
+          options:
+            - text: свою́
+            - text: своя́
+            - text: своём
+            - text: свое́й
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I forgot my phone. (a woman)
+          before: 'Я забы́ла '
+          after: ' телефо́н.'
+          accept:
+            - text: свой
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The children love their grandma.
+          before: 'Де́ти лю́бят '
+          after: ' ба́бушку.'
+          accept:
+            - text: свою́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Write your name. (to a friend)
+          before: 'Напиши́ '
+          after: ' и́мя.'
+          accept:
+            - text: своё
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He told us about his life.
+          before: 'Он рассказа́л нам о '
+          after: ' жи́зни.'
+          accept:
+            - text: свое́й
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Her husband is a doctor.
+          before: ''
+          after: ' муж врач.'
+          accept:
+            - text: Её
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Take your things! (polite, one time)
+          before: 'Возьми́те '
+          after: ' ве́щи!'
+          accept:
+            - text: свои́
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (ко́мната)
+          word: свой
+          accept:
+            - text: своя́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (ме́сто)
+          word: свой
+          accept:
+            - text: своё
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (друзья́)
+          word: свой
+          accept:
+            - text: свои́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do you have a car of your own? (polite)
+          answer:
+            text: У вас есть своя машина?
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: своя
+                base: свой
+                reading: своя́
+                item: ru:word:свой
+              - surface: машина
+                base: машина
+                reading: маши́на
+                item: ru:word:машина
+          distractors:
+            - surface: свою
+              base: свой
+              reading: свою́
+              item: ru:word:свой
+            - surface: вы
+              base: вы
+              reading: вы
+              item: ru:word:вы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Mom likes her work.
+          answer:
+            text: Мама любит свою работу.
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: любит
+                base: любить
+                reading: лю́бит
+                item: ru:word:любить
+              - surface: свою
+                base: свой
+                reading: свою́
+                item: ru:word:свой
+              - surface: работу
+                base: работа
+                reading: рабо́ту
+                item: ru:word:работа
+          distractors:
+            - surface: своя
+              base: свой
+              reading: своя́
+              item: ru:word:свой
+            - surface: работа
+              base: работа
+              reading: рабо́та
+              item: ru:word:работа
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Every person has his own problems.
+          answer:
+            text: У каждого человека свои проблемы.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: каждого
+                base: каждый
+                reading: ка́ждого
+                item: ru:word:каждый
+              - surface: человека
+                base: человек
+                reading: челове́ка
+                item: ru:word:человек
+              - surface: свои
+                base: свой
+                reading: свои́
+                item: ru:word:свой
+              - surface: проблемы
+                base: проблема
+                reading: пробле́мы
+                item: ru:word:проблема
+          distractors:
+            - surface: свой
+              base: свой
+              reading: свой
+              item: ru:word:свой
+            - surface: каждый
+              base: каждый
+              reading: ка́ждый
+              item: ru:word:каждый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He put his key on the table.
+          answer:
+            text: Он положил свой ключ на стол.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: положил
+                base: положить
+                reading: положи́л
+                item: ru:word:положить
+              - surface: свой
+                base: свой
+                reading: свой
+                item: ru:word:свой
+              - surface: ключ
+                base: ключ
+                reading: ключ
+                item: ru:word:ключ
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: стол
+                base: стол
+                reading: стол
+                item: ru:word:стол
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ru-en:a1:whole-day:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:класть
+      - ru:word:ставить
+      - ru:word:электрический
+      - ru:word:головной
+      - ru:word:зубной
+      - ru:word:трусы
+      - ru:word:лифчик
+      - ru:word:пижама
+      - ru:word:прокладка
+      - ru:word:субъект
+      - ru:word:для
+      - ru:word:рад
+      - ru:word:родитель
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уе́хать
+              match: to leave
+              item: ru:word:уехать
+            - term: въезд
+              match: entrance
+              item: ru:word:въезд
+            - term: вы́езд
+              match: exit
+              item: ru:word:выезд
+            - term: перейти́
+              match: to cross
+              item: ru:word:перейти
+            - term: вы́йти
+              match: to go out
+              item: ru:word:выйти
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уйти́
+              match: to leave
+              item: ru:word:уйти
+            - term: от
+              match: from
+              item: ru:word:от
+            - term: бежа́ть
+              match: to run
+              item: ru:word:бежать
+            - term: сантиме́тр
+              match: centimeter
+              item: ru:word:сантиметр
+            - term: длина́
+              match: length
+              item: ru:word:длина
+  - key: ru-en:a1:whole-day:all-day
+    type: grammar
+    title: All day, every week
+    status: published
+    items:
+      - ru:grammar:all-day
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He slept all day.”?
+          options:
+            - text: Он спал для весь день.
+            - text: Он спал всё день.
+            - text: Он спал весь день.
+            - text: Он спал в весь день.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I call her every Saturday.”?
+          options:
+            - text: Я звоню́ ей ка́ждая суббо́та.
+            - text: Я звоню́ ей в ка́ждой суббо́те.
+            - text: Я звоню́ её ка́ждую суббо́ту.
+            - text: Я звоню́ ей ка́ждую суббо́ту.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “three times a week”?
+          options:
+            - text: три раз в неде́ле
+            - text: три ра́за для неде́ли
+            - text: тре́тий раз в неде́ля
+            - text: три ра́за в неде́лю
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a present for Mom.”?
+          options:
+            - text: Э́то пода́рок для ма́ме.
+            - text: Э́то пода́рок для ма́му.
+            - text: Э́то пода́рок для ма́ма.
+            - text: Э́то пода́рок для ма́мы.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мы жда́ли авто́бус полчаса́.” mean?
+          options:
+            - text: We'll wait for the bus in half an hour.
+            - text: The bus came half an hour ago.
+            - text: We waited for the bus for half an hour.
+            - text: We took the bus for half an hour.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он бре́ется два ра́за в день.” mean?
+          options:
+            - text: He shaves twice a day.
+            - text: He shaves every two days.
+            - text: He shaved for two days.
+            - text: He gets up twice a night.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Мы бы́ли там ___.” (one week) Which form fits?
+          options:
+            - text: неде́ля
+            - text: неде́лю
+            - text: неде́ли
+            - text: неде́ле
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Э́то шампу́нь для ___.” Which form fits?
+          options:
+            - text: де́ти
+            - text: де́тям
+            - text: детьми́
+            - text: дете́й
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “for two hours” (how long you read) is…
+          options:
+            - text: для двух часо́в
+            - text: два часа́
+            - text: в два часа́
+            - text: че́рез два часа́
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You put a cup on the table. Which verb fits?
+          options:
+            - text: класть
+            - text: брать
+            - text: ста́вить
+            - text: снима́ть
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I read the whole evening. (a woman)
+          before: 'Я чита́ла '
+          after: ' ве́чер.'
+          accept:
+            - text: весь
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We go to the pool every Tuesday.
+          before: 'Мы хо́дим в бассе́йн '
+          after: ' вто́рник.'
+          accept:
+            - text: ка́ждый
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I take the medicine once a day.
+          before: 'Я пью лека́рство оди́н раз в '
+          after: .
+          accept:
+            - text: день
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This letter is for my father.
+          before: 'Э́то письмо́ '
+          after: ' отца́.'
+          accept:
+            - text: для
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They sang the whole night.
+          before: 'Они́ пе́ли всю '
+          after: .
+          accept:
+            - text: ночь
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The tourist lived here for a week.
+          before: 'Тури́ст жил здесь '
+          after: .
+          accept:
+            - text: неде́лю
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (ка́ждый …)
+          word: среда́
+          accept:
+            - text: сре́ду
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (для …)
+          word: сестра́
+          accept:
+            - text: сестры́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (весь …)
+          word: зима́
+          accept:
+            - text: зи́му
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She does her homework for two hours.
+          answer:
+            text: Она делает домашнее задание два часа.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: делает
+                base: делать
+                reading: де́лает
+                item: ru:word:делать
+              - surface: домашнее задание
+                base: домашнее задание
+                reading: дома́шнее зада́ние
+                item: ru:word:домашнее_задание
+              - surface: два
+                base: два
+                reading: два
+                item: ru:word:два
+              - surface: часа
+                base: час
+                reading: часа́
+                item: ru:word:час
+          distractors:
+            - surface: часов
+              base: час
+              reading: часо́в
+              item: ru:word:час
+            - surface: для
+              base: для
+              reading: для
+              item: ru:word:для
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is an electric kettle.
+          answer:
+            text: Это электрический чайник.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: электрический
+                base: электрический
+                reading: электри́ческий
+                item: ru:word:электрический
+              - surface: чайник
+                base: чайник
+                reading: ча́йник
+                item: ru:word:чайник
+          distractors:
+            - surface: электрическая
+              base: электрический
+              reading: электри́ческая
+              item: ru:word:электрический
+            - surface: эта
+              base: этот
+              reading: э́та
+              item: ru:word:этот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We bought pajamas for our daughter.
+          answer:
+            text: Мы купили пижаму для дочери.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: купили
+                base: купить
+                reading: купи́ли
+                item: ru:word:купить
+              - surface: пижаму
+                base: пижама
+                reading: пижа́му
+                item: ru:word:пижама
+              - surface: для
+                base: для
+                reading: для
+                item: ru:word:для
+              - surface: дочери
+                base: дочь
+                reading: до́чери
+                item: ru:word:дочь
+          distractors:
+            - surface: дочь
+              base: дочь
+              reading: дочь
+              item: ru:word:дочь
+            - surface: пижама
+              base: пижама
+              reading: пижа́ма
+              item: ru:word:пижама
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am glad to see you every day. (a man, polite)
+          answer:
+            text: Я рад видеть вас каждый день.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: рад
+                base: рад
+                reading: рад
+                item: ru:word:рад
+              - surface: видеть
+                base: видеть
+                reading: ви́деть
+                item: ru:word:видеть
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+              - surface: каждый
+                base: каждый
+                reading: ка́ждый
+                item: ru:word:каждый
+              - surface: день
+                base: день
+                reading: день
+                item: ru:word:день
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 4
+              - 5
+              - 1
+              - 3
+              - 2
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 3
+              - 2
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: ru-en:a1:whole-day:plural-cases
+    type: grammar
+    title: 'In houses, with friends: the other plural cases'
+    status: published
+    items:
+      - ru:grammar:plural-cases
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I help my parents.”?
+          options:
+            - text: Я помога́ю роди́телям.
+            - text: Я помога́ю роди́телей.
+            - text: Я помога́ю роди́тели.
+            - text: Я помога́ю роди́телями.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He is playing with friends.”?
+          options:
+            - text: Он игра́ет с друзья́ми.
+            - text: Он игра́ет с друзья́м.
+            - text: Он игра́ет с друзе́й.
+            - text: Он игра́ет с друзья́х.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We were talking about movies.”?
+          options:
+            - text: Мы говори́ли о фи́льмам.
+            - text: Мы говори́ли о фи́льмах.
+            - text: Мы говори́ли о фи́льмов.
+            - text: Мы говори́ли о фи́льмами.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I love dogs.”?
+          options:
+            - text: Я люблю́ соба́ки.
+            - text: Я люблю́ соба́к.
+            - text: Я люблю́ соба́кам.
+            - text: Я люблю́ собаку́.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “В больши́х города́х мно́го маши́н.” mean?
+          options:
+            - text: There are many big cars in the city.
+            - text: There are many cars in big cities.
+            - text: There is a big car in many cities.
+            - text: Many cities have big streets.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Она́ купи́ла пода́рки де́тям.” mean?
+          options:
+            - text: She bought the children's presents.
+            - text: The children bought her presents.
+            - text: She bought presents with the children.
+            - text: She bought presents for the children.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Мы живём с ___.” Which form fits?
+          options:
+            - text: роди́телям
+            - text: роди́телей
+            - text: роди́телях
+            - text: роди́телями
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Он дал кни́ги ___.” Which form fits?
+          options:
+            - text: студе́нтами
+            - text: студе́нтов
+            - text: студе́нтам
+            - text: студе́нтах
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“в ___”: which form fits?'
+          options:
+            - text: магази́нам
+            - text: магази́нами
+            - text: магази́нов
+            - text: магази́нах
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Я ви́жу ___.” Which form fits?
+          options:
+            - text: врачи́
+            - text: врача́м
+            - text: враче́й
+            - text: врача́х
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The keys are in the bags.
+          before: 'Ключи́ в '
+          after: .
+          accept:
+            - text: су́мках
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She works with children.
+          before: 'Она́ рабо́тает с '
+          after: .
+          accept:
+            - text: детьми́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I wrote to my friends. (a man)
+          before: 'Я написа́л '
+          after: .
+          accept:
+            - text: друзья́м
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In these houses live students.
+          before: 'В э́тих '
+          after: ' живу́т студе́нты.'
+          accept:
+            - text: дома́х
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Teachers were talking with the parents.
+          before: 'Учителя́ говори́ли с '
+          after: .
+          accept:
+            - text: роди́телями
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am waiting for the guests.
+          before: 'Я жду '
+          after: .
+          accept:
+            - text: госте́й
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: '(в …: several)'
+          word: шко́ла
+          accept:
+            - text: шко́лах
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(с …: several)'
+          word: подру́га
+          accept:
+            - text: подру́гами
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: '(к …: several)'
+          word: брат
+          accept:
+            - text: бра́тьям
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like to talk with old people.
+          answer:
+            text: Я люблю говорить с пожилыми людьми.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: люблю
+                base: любить
+                reading: люблю́
+                item: ru:word:любить
+              - surface: говорить
+                base: говорить
+                reading: говори́ть
+                item: ru:word:говорить
+              - surface: с
+                base: с
+                reading: с
+                item: ru:word:с
+              - surface: пожилыми
+                base: пожилой
+                reading: пожилы́ми
+                item: ru:word:пожилой
+              - surface: людьми
+                base: люди
+                reading: людьми́
+                item: ru:word:люди
+          distractors:
+            - surface: людей
+              base: люди
+              reading: люде́й
+              item: ru:word:люди
+            - surface: пожилой
+              base: пожилой
+              reading: пожило́й
+              item: ru:word:пожилой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Books are lying on the tables.
+          answer:
+            text: На столах лежат книги.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: столах
+                base: стол
+                reading: стола́х
+                item: ru:word:стол
+              - surface: лежат
+                base: лежать
+                reading: лежа́т
+                item: ru:word:лежать
+              - surface: книги
+                base: книга
+                reading: кни́ги
+                item: ru:word:книга
+          distractors:
+            - surface: столам
+              base: стол
+              reading: стола́м
+              item: ru:word:стол
+            - surface: лежит
+              base: лежать
+              reading: лежи́т
+              item: ru:word:лежать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The teacher is explaining the exercise to the students.
+          answer:
+            text: Учитель объясняет задание студентам.
+            tiles:
+              - surface: учитель
+                base: учитель
+                reading: учи́тель
+                item: ru:word:учитель
+              - surface: объясняет
+                base: объяснять
+                reading: объясня́ет
+                item: ru:word:объяснять
+              - surface: задание
+                base: задание
+                reading: зада́ние
+                item: ru:word:задание
+              - surface: студентам
+                base: студент
+                reading: студе́нтам
+                item: ru:word:студент
+          distractors:
+            - surface: студентов
+              base: студент
+              reading: студе́нтов
+              item: ru:word:студент
+            - surface: объяснять
+              base: объяснять
+              reading: объясня́ть
+              item: ru:word:объяснять
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We often think about our friends.
+          answer:
+            text: Мы часто думаем о наших друзьях.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: думаем
+                base: думать
+                reading: ду́маем
+                item: ru:word:думать
+              - surface: о
+                base: о
+                reading: о
+                item: ru:word:о
+              - surface: наших
+                base: наш
+                reading: на́ших
+                item: ru:word:наш
+              - surface: друзьях
+                base: друг
+                reading: друзья́х
+                item: ru:word:друг
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 3
+              - 4
+              - 5
+              - 1
+              - 2
+  - key: ru-en:a1:whole-day:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:whole-day:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He goes to his friends every evening. (on foot)”?
+          options:
+            - text: Он хо́дит к свои́м друзе́й ка́ждый ве́чер.
+            - text: Он хо́дит к свои́х друзья́х ка́ждый ве́чер.
+            - text: Он хо́дит к свои́м друзья́м ка́ждый ве́чер.
+            - text: Он хо́дит к его́ друзья́ми ка́ждым ве́чером.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The parents were with the children all day.”?
+          options:
+            - text: Роди́тели бы́ли с дете́й весь день.
+            - text: Роди́тели бы́ли с детьми́ весь день.
+            - text: Роди́тели бы́ли с детьми́ всего́ дня.
+            - text: Роди́тели был с де́тям весь день.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you wear to bed?
+          options:
+            - text: пижа́ма
+            - text: сапоги́
+            - text: пиджа́к
+            - text: перча́тки
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Я ___ кни́гу на стол.” (put it down flat) Which verb fits?
+          options:
+            - text: ста́влю
+            - text: беру́
+            - text: снима́ю
+            - text: кладу́
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Для меня́ э́то о́чень ва́жно.” mean?
+          options:
+            - text: This is very important for me.
+            - text: This is not important for me.
+            - text: I'm very important.
+            - text: This is very easy for me.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Choose a color! (polite, one time)
+          before: ''
+          after: ' цвет!'
+          accept:
+            - text: Вы́берите
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I'm glad that you came. (a man, polite)
+          before: 'Я '
+          after: ', что вы пришли́.'
+          accept:
+            - text: рад
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Children are playing in the streets.
+          before: 'На '
+          after: ' игра́ют де́ти.'
+          accept:
+            - text: у́лицах
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is a book for parents.
+          answer:
+            text: Это книга для родителей.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: книга
+                base: книга
+                reading: кни́га
+                item: ru:word:книга
+              - surface: для
+                base: для
+                reading: для
+                item: ru:word:для
+              - surface: родителей
+                base: родители
+                reading: роди́телей
+                item: ru:word:родители
+          distractors:
+            - surface: родителям
+              base: родители
+              reading: роди́телям
+              item: ru:word:родители
+            - surface: родители
+              base: родители
+              reading: роди́тели
+              item: ru:word:родители
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She washes her hair twice a week.
+          answer:
+            text: Она моет волосы два раза в неделю.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: моет
+                base: мыть
+                reading: мо́ет
+                item: ru:word:мыть
+              - surface: волосы
+                base: волос
+                reading: во́лосы
+                item: ru:word:волос
+              - surface: два
+                base: два
+                reading: два
+                item: ru:word:два
+              - surface: раза
+                base: раз
+                reading: ра́за
+                item: ru:word:раз
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: неделю
+                base: неделя
+                reading: неде́лю
+                item: ru:word:неделя
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: весь
+              match: all
+              item: ru:word:весь
+            - term: все
+              match: everyone
+              item: ru:word:все
+            - term: всё
+              match: everything
+              item: ru:word:всё
+            - term: наро́д
+              match: people
+              item: ru:word:народ
+            - term: респу́блика
+              match: republic
+              item: ru:word:республика
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: Украи́на
+              match: Ukraine
+              item: ru:word:Украина
+            - term: Белару́сь
+              match: Belarus
+              item: ru:word:Беларусь
+            - term: олимпиа́да
+              match: the Olympics
+              item: ru:word:олимпиада
+            - term: мо́жет
+              match: maybe
+              item: ru:word:может
+            - term: сам
+              match: oneself
+              item: ru:word:сам
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: роди́ться
+              match: to be born
+              item: ru:word:родиться
+            - term: рожде́ние
+              match: birth
+              item: ru:word:рождение
+            - term: ме́сто рожде́ния
+              match: place of birth
+              item: ru:word:место_рождения
+            - term: умере́ть
+              match: to die
+              item: ru:word:умереть
+            - term: да́та
+              match: date
+              item: ru:word:дата
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: умира́ть
+              match: to die
+              item: ru:word:умирать
+            - term: про́шлое
+              match: past
+              item: ru:word:прошлое
+            - term: круг
+              match: circle
+              item: ru:word:круг
+            - term: род
+              match: generation
+              item: ru:word:род
+            - term: бок
+              match: side
+              item: ru:word:бок

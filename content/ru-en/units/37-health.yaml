@@ -1,0 +1,1090 @@
+# A1 unit 37. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:health
+section: ru-en:a1-4
+title: At the doctor's
+status: published
+lessons:
+  - key: ru-en:a1:health:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:болеть
+      - ru:word:голова
+      - ru:word:живот
+      - ru:word:зуб
+      - ru:word:нога
+      - ru:word:спина
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нра́виться
+              match: to be liked
+              item: ru:word:нравиться
+            - term: бале́т
+              match: ballet
+              item: ru:word:балет
+            - term: чте́ние
+              match: reading
+              item: ru:word:чтение
+            - term: рису́нок
+              match: drawing
+              item: ru:word:рисунок
+            - term: фотогра́фия
+              match: photograph
+              item: ru:word:фотография
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: во́зраст
+              match: age
+              item: ru:word:возраст
+            - term: пожило́й
+              match: elderly
+              item: ru:word:пожилой
+            - term: вку́сно
+              match: tasty
+              item: ru:word:вкусно
+            - term: краси́во
+              match: beautifully
+              item: ru:word:красиво
+            - term: интере́сно
+              match: it is interesting
+              item: ru:word:интересно
+  - key: ru-en:a1:health:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:палец
+      - ru:word:глаз
+      - ru:word:ухо
+      - ru:word:лицо
+      - ru:word:волос
+      - ru:word:рот
+      - ru:word:сердце
+      - ru:word:больной
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: понра́виться
+              match: to be liked
+              item: ru:word:понравиться
+            - term: музыка́льный
+              match: musical
+              item: ru:word:музыкальный
+            - term: спорти́вный
+              match: athletic
+              item: ru:word:спортивный
+            - term: гру́ппа
+              match: group
+              item: ru:word:группа
+            - term: са́мый
+              match: the most
+              item: ru:word:самый
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: прекра́сно
+              match: wonderfully
+              item: ru:word:прекрасно
+            - term: ви́ски
+              match: whiskey
+              item: ru:word:виски
+            - term: молоде́ц
+              match: well done
+              item: ru:word:молодец
+            - term: нра́виться
+              match: to be liked
+              item: ru:word:нравиться
+            - term: бале́т
+              match: ballet
+              item: ru:word:балет
+  - key: ru-en:a1:health:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:лекарство
+      - ru:word:боль
+      - ru:word:головная_боль
+      - ru:word:скорая_помощь
+      - ru:word:здоровый
+      - ru:word:больно
+      - ru:word:аллергия
+      - ru:word:усталый
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кома́нда
+              match: team
+              item: ru:word:команда
+            - term: чемпио́н
+              match: champion
+              item: ru:word:чемпион
+            - term: побе́да
+              match: victory
+              item: ru:word:победа
+            - term: сыгра́ть
+              match: to play
+              item: ru:word:сыграть
+            - term: выбира́ть
+              match: to choose
+              item: ru:word:выбирать
+  - key: ru-en:a1:health:bolit
+    type: grammar
+    title: My head hurts
+    status: published
+    items:
+      - ru:grammar:bolit
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My head hurts.”?
+          options:
+            - text: У меня́ боли́т голова́.
+            - text: Я боли́т голова́.
+            - text: Мне боли́т голова́.
+            - text: У меня́ боля́т голова́.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Her legs hurt.”?
+          options:
+            - text: У неё боли́т но́ги.
+            - text: У неё боля́т но́ги.
+            - text: Она́ боли́т но́ги.
+            - text: Ей боля́т но́ги.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Does it hurt? (polite)”?
+          options:
+            - text: Вы бо́льно?
+            - text: Вам бо́льно?
+            - text: Вас бо́льно?
+            - text: У вас больно́й?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Grandpa's back hurt yesterday.”?
+          options:
+            - text: Вчера́ у де́душки боле́л спина́.
+            - text: Вчера́ де́душка боле́л спина́.
+            - text: Вчера́ у де́душки боле́ла спина́.
+            - text: Вчера́ де́душке боле́ла спи́ну.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У ма́льчика боли́т живо́т.” mean?
+          options:
+            - text: The boy has a headache.
+            - text: The boy is hungry.
+            - text: The boy has a stomachache.
+            - text: The boy hurt his back.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он ча́сто боле́ет зимо́й.” mean?
+          options:
+            - text: His head often hurts in winter.
+            - text: He is often cold in winter.
+            - text: He is often ill in winter.
+            - text: He was ill last winter.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “У меня́ ___ зуб.” Which form fits?
+          options:
+            - text: боля́т
+            - text: боли́т
+            - text: боле́ю
+            - text: бо́льно
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “У Оле́га ___ глаза́.” Which form fits?
+          options:
+            - text: боли́т
+            - text: боле́ет
+            - text: боле́л
+            - text: боля́т
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does a doctor ask?
+          options:
+            - text: Что вы боли́т?
+            - text: Кто вас боли́т?
+            - text: Что у вас боли́т?
+            - text: Что вам боли́т?
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one takes you to the hospital fast?
+          options:
+            - text: лека́рство
+            - text: аллерги́я
+            - text: боль
+            - text: ско́рая по́мощь
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My tooth hurts.
+          before: 'У меня́ '
+          after: ' зуб.'
+          accept:
+            - text: боли́т
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Does your back hurt? (to a friend)
+          before: ''
+          after: ' тебя́ боли́т спина́?'
+          accept:
+            - text: У
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It hurts me.
+          before: 'Мне '
+          after: .
+          accept:
+            - text: бо́льно
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Mom's hand hurts.
+          before: 'У '
+          after: ' боли́т рука́.'
+          accept:
+            - text: ма́мы
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My heart hurts.
+          before: 'У меня́ боли́т '
+          after: .
+          accept:
+            - text: се́рдце
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My sister has an allergy.
+          before: 'У мое́й сестры́ '
+          after: .
+          accept:
+            - text: аллерги́я
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (У меня́ … рука́)
+          word: боле́ть
+          accept:
+            - text: боли́т
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (У меня́ … ру́ки)
+          word: боле́ть
+          accept:
+            - text: боля́т
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (У меня́ … спина́, вчера́)
+          word: боле́ть
+          accept:
+            - text: боле́ла
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My finger hurts.
+          answer:
+            text: У меня болит палец.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: болит
+                base: болеть
+                reading: боли́т
+                item: ru:word:болеть
+              - surface: палец
+                base: палец
+                reading: па́лец
+                item: ru:word:палец
+          distractors:
+            - surface: болят
+              base: болеть
+              reading: боля́т
+              item: ru:word:болеть
+            - surface: мне
+              base: я
+              reading: мне
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The doctor gave me medicine.
+          answer:
+            text: Врач дал мне лекарство.
+            tiles:
+              - surface: врач
+                base: врач
+                reading: врач
+                item: ru:word:врач
+              - surface: дал
+                base: дать
+                reading: дал
+                item: ru:word:дать
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: лекарство
+                base: лекарство
+                reading: лека́рство
+                item: ru:word:лекарство
+          distractors:
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+            - surface: врачу
+              base: врач
+              reading: врачу́
+              item: ru:word:врач
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My daughter had a stomachache.
+          answer:
+            text: У моей дочери болел живот.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: моей
+                base: мой
+                reading: мое́й
+                item: ru:word:мой
+              - surface: дочери
+                base: дочь
+                reading: до́чери
+                item: ru:word:дочь
+              - surface: болел
+                base: болеть
+                reading: боле́л
+                item: ru:word:болеть
+              - surface: живот
+                base: живот
+                reading: живо́т
+                item: ru:word:живот
+          distractors:
+            - surface: болит
+              base: болеть
+              reading: боли́т
+              item: ru:word:болеть
+            - surface: дочь
+              base: дочь
+              reading: дочь
+              item: ru:word:дочь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I had a headache in the morning.
+          answer:
+            text: Утром у меня болела голова.
+            tiles:
+              - surface: утром
+                base: утром
+                reading: у́тром
+                item: ru:word:утром
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: болела
+                base: болеть
+                reading: боле́ла
+                item: ru:word:болеть
+              - surface: голова
+                base: голова
+                reading: голова́
+                item: ru:word:голова
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+  - key: ru-en:a1:health:body-plurals
+    type: grammar
+    title: Eyes, ears, teeth
+    status: published
+    items:
+      - ru:grammar:body-plurals
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She has blue eyes.”?
+          options:
+            - text: У неё голубы́е гла́зы.
+            - text: У неё голубо́й гла́за.
+            - text: У неё голубы́е глаз.
+            - text: У неё голубы́е глаза́.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog has big ears.”?
+          options:
+            - text: У соба́ки бо́льшие ухи́.
+            - text: У соба́ки бо́льшие у́хо.
+            - text: У соба́ки большо́й у́ши.
+            - text: У соба́ки больши́е у́ши.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My hair is short.”?
+          options:
+            - text: У меня́ коро́ткий во́лос.
+            - text: У меня́ коро́ткие во́лоса.
+            - text: У меня́ коро́ткие во́лосы.
+            - text: Я коро́ткие во́лосы.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “One has to wash one's hands.”?
+          options:
+            - text: На́до мыть рукы́.
+            - text: На́до мыть рука́.
+            - text: На́до мо́ет ру́ки.
+            - text: На́до мыть ру́ки.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У ребёнка то́лько два зу́ба.” mean?
+          options:
+            - text: The child has only twelve teeth.
+            - text: The child's two teeth hurt.
+            - text: The child has only two teeth.
+            - text: The child has no teeth.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “У него́ здоро́вые бе́лые зу́бы.” mean?
+          options:
+            - text: He has a healthy white face.
+            - text: His white teeth hurt.
+            - text: He has healthy white teeth.
+            - text: He has healthy white hair.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the plural of “глаз”?
+          options:
+            - text: глазы́
+            - text: глази́
+            - text: глаза́
+            - text: глаз
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the plural of “у́хо”?
+          options:
+            - text: ухи́
+            - text: уха́
+            - text: у́ши
+            - text: у́хо
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the plural of “па́лец”?
+          options:
+            - text: па́лецы
+            - text: па́льцы
+            - text: па́льца
+            - text: па́лец
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How many па́льцев do you have on one hand?
+          options:
+            - text: де́сять
+            - text: две
+            - text: пять
+            - text: два́дцать
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My ears hurt.
+          before: 'У меня́ боля́т '
+          after: .
+          accept:
+            - text: у́ши
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He has black hair.
+          before: 'У него́ чёрные '
+          after: .
+          accept:
+            - text: во́лосы
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She has a beautiful face.
+          before: 'У неё краси́вое '
+          after: .
+          accept:
+            - text: лицо́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The child has little hands.
+          before: 'У ребёнка ма́ленькие '
+          after: .
+          accept:
+            - text: ру́ки
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The doctor looks at my teeth.
+          before: 'Врач смо́трит мои́ '
+          after: .
+          accept:
+            - text: зу́бы
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: A dog has four legs. (нога́)
+          before: 'У соба́ки четы́ре '
+          after: .
+          accept:
+            - text: ноги́
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (several)
+          word: зуб
+          accept:
+            - text: зу́бы
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (several)
+          word: нога́
+          accept:
+            - text: но́ги
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (several)
+          word: глаз
+          accept:
+            - text: глаза́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Olga has long, beautiful hair.
+          answer:
+            text: У Ольги длинные красивые волосы.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: Ольги
+                base: Ольга
+                reading: О́льги
+              - surface: длинные
+                base: длинный
+                reading: дли́нные
+                item: ru:word:длинный
+              - surface: красивые
+                base: красивый
+                reading: краси́вые
+                item: ru:word:красивый
+              - surface: волосы
+                base: волос
+                reading: во́лосы
+                item: ru:word:волос
+          distractors:
+            - surface: волос
+              base: волос
+              reading: во́лос
+              item: ru:word:волос
+            - surface: длинный
+              base: длинный
+              reading: дли́нный
+              item: ru:word:длинный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have ten fingers.
+          answer:
+            text: У меня десять пальцев.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: десять
+                base: десять
+                reading: де́сять
+                item: ru:word:десять
+              - surface: пальцев
+                base: палец
+                reading: па́льцев
+                item: ru:word:палец
+          distractors:
+            - surface: пальца
+              base: палец
+              reading: па́льца
+              item: ru:word:палец
+            - surface: мне
+              base: я
+              reading: мне
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My eyes hurt.
+          answer:
+            text: У меня болят глаза.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: болят
+                base: болеть
+                reading: боля́т
+                item: ru:word:болеть
+              - surface: глаза
+                base: глаз
+                reading: глаза́
+                item: ru:word:глаз
+          distractors:
+            - surface: болит
+              base: болеть
+              reading: боли́т
+              item: ru:word:болеть
+            - surface: глаз
+              base: глаз
+              reading: глаз
+              item: ru:word:глаз
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Grandma has gray eyes.
+          answer:
+            text: У бабушки серые глаза.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: бабушки
+                base: бабушка
+                reading: ба́бушки
+                item: ru:word:бабушка
+              - surface: серые
+                base: серый
+                reading: се́рые
+                item: ru:word:серый
+              - surface: глаза
+                base: глаз
+                reading: глаза́
+                item: ru:word:глаз
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:health:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:health:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What hurts? (to a friend)”?
+          options:
+            - text: Что ты боли́т?
+            - text: Что у тебя́ боли́т?
+            - text: Что тебе́ боля́т?
+            - text: Кто у тебя́ боле́ет?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He is ill, he needs to call the doctor.”?
+          options:
+            - text: Он бо́льно, ему́ ну́жно позвони́ть врачу́.
+            - text: Он боле́ет, он ну́жно позвони́ть врач.
+            - text: Он боли́т, ему́ ну́жно позвони́ть врача́.
+            - text: Он боле́ет, ему́ ну́жно позвони́ть врачу́.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you see with?
+          options:
+            - text: у́ши
+            - text: рот
+            - text: глаза́
+            - text: во́лосы
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you eat with?
+          options:
+            - text: нос
+            - text: у́хо
+            - text: рот
+            - text: живо́т
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У ма́мы уста́лые глаза́, она́ ма́ло спала́.” mean?
+          options:
+            - text: "Mom's eyes hurt: she worked a lot."
+            - text: Mom has beautiful eyes, but she is tired.
+            - text: 'Mom is sleeping: her eyes are tired.'
+            - text: "Mom's eyes are tired: she slept little."
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do you have a headache? (polite)
+          before: 'У вас боли́т '
+          after: '?'
+          accept:
+            - text: голова́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I must buy medicine. (a man)
+          before: 'Я до́лжен купи́ть '
+          after: .
+          accept:
+            - text: лека́рство
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The boy is healthy.
+          before: 'Ма́льчик '
+          after: .
+          accept:
+            - text: здоро́вый
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My legs hurt after work.
+          answer:
+            text: После работы у меня болят ноги.
+            tiles:
+              - surface: после
+                base: после
+                reading: по́сле
+                item: ru:word:после
+              - surface: работы
+                base: работа
+                reading: рабо́ты
+                item: ru:word:работа
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: болят
+                base: болеть
+                reading: боля́т
+                item: ru:word:болеть
+              - surface: ноги
+                base: нога
+                reading: но́ги
+                item: ru:word:нога
+          distractors:
+            - surface: болит
+              base: болеть
+              reading: боли́т
+              item: ru:word:болеть
+            - surface: нога
+              base: нога
+              reading: нога́
+              item: ru:word:нога
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The patient is lying in the hospital.
+          answer:
+            text: Больной лежит в больнице.
+            tiles:
+              - surface: больной
+                base: больной
+                reading: больно́й
+                item: ru:word:больной
+              - surface: лежит
+                base: лежать
+                reading: лежи́т
+                item: ru:word:лежать
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: больнице
+                base: больница
+                reading: больни́це
+                item: ru:word:больница
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: узна́ть
+              match: to find out
+              item: ru:word:узнать
+            - term: откры́ть
+              match: to open
+              item: ru:word:открыть
+            - term: закры́ть
+              match: to close
+              item: ru:word:закрыть
+            - term: заплати́ть
+              match: to pay
+              item: ru:word:заплатить
+            - term: снять
+              match: to take off
+              item: ru:word:снять
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: положи́ть
+              match: to put
+              item: ru:word:положить
+            - term: включи́ть
+              match: to turn on
+              item: ru:word:включить
+            - term: вы́ключить
+              match: to turn off
+              item: ru:word:выключить
+            - term: захоте́ть
+              match: to want
+              item: ru:word:захотеть
+            - term: заня́ться
+              match: to take up
+              item: ru:word:заняться
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: встать
+              match: to get up
+              item: ru:word:встать
+            - term: оде́ться
+              match: to get dressed
+              item: ru:word:одеться
+            - term: сесть
+              match: to sit down
+              item: ru:word:сесть
+            - term: позва́ть
+              match: to call
+              item: ru:word:позвать
+            - term: побежа́ть
+              match: to run
+              item: ru:word:побежать
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: полете́ть
+              match: to fly
+              item: ru:word:полететь
+            - term: прийти́
+              match: to come
+              item: ru:word:прийти
+            - term: засну́ть
+              match: to fall asleep
+              item: ru:word:заснуть
+            - term: забыва́ть
+              match: to forget
+              item: ru:word:забывать
+            - term: приноси́ть
+              match: to bring
+              item: ru:word:приносить
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: запо́мнить
+              match: to remember
+              item: ru:word:запомнить
+            - term: запомина́ть
+              match: to memorize
+              item: ru:word:запоминать
+            - term: сле́дующий
+              match: next
+              item: ru:word:следующий
+            - term: приглаша́ть
+              match: to invite
+              item: ru:word:приглашать
+            - term: проси́ть
+              match: to ask for
+              item: ru:word:просить

@@ -1,0 +1,1073 @@
+# A1 unit 41. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:work
+section: ru-en:a1-4
+title: Work
+status: published
+lessons:
+  - key: ru-en:a1:work:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:мужской
+      - ru:word:женский
+      - ru:word:настоящий
+      - ru:word:настоящее
+      - ru:word:называть
+      - ru:word:называться
+      - ru:word:назвать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: узна́ть
+              match: to find out
+              item: ru:word:узнать
+            - term: откры́ть
+              match: to open
+              item: ru:word:открыть
+            - term: закры́ть
+              match: to close
+              item: ru:word:закрыть
+            - term: заплати́ть
+              match: to pay
+              item: ru:word:заплатить
+            - term: снять
+              match: to take off
+              item: ru:word:снять
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: встать
+              match: to get up
+              item: ru:word:встать
+            - term: оде́ться
+              match: to get dressed
+              item: ru:word:одеться
+            - term: сесть
+              match: to sit down
+              item: ru:word:сесть
+            - term: позва́ть
+              match: to call
+              item: ru:word:позвать
+            - term: побежа́ть
+              match: to run
+              item: ru:word:побежать
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: запо́мнить
+              match: to remember
+              item: ru:word:запомнить
+            - term: запомина́ть
+              match: to memorize
+              item: ru:word:запоминать
+            - term: узна́ть
+              match: to find out
+              item: ru:word:узнать
+            - term: откры́ть
+              match: to open
+              item: ru:word:открыть
+            - term: закры́ть
+              match: to close
+              item: ru:word:закрыть
+  - key: ru-en:a1:work:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:важный
+      - ru:word:часть
+      - ru:word:российский
+      - ru:word:выходить
+      - ru:word:посол
+      - ru:word:консул
+      - ru:word:консульство
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: положи́ть
+              match: to put
+              item: ru:word:положить
+            - term: включи́ть
+              match: to turn on
+              item: ru:word:включить
+            - term: вы́ключить
+              match: to turn off
+              item: ru:word:выключить
+            - term: захоте́ть
+              match: to want
+              item: ru:word:захотеть
+            - term: заня́ться
+              match: to take up
+              item: ru:word:заняться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: полете́ть
+              match: to fly
+              item: ru:word:полететь
+            - term: прийти́
+              match: to come
+              item: ru:word:прийти
+            - term: засну́ть
+              match: to fall asleep
+              item: ru:word:заснуть
+            - term: забыва́ть
+              match: to forget
+              item: ru:word:забывать
+            - term: приноси́ть
+              match: to bring
+              item: ru:word:приносить
+  - key: ru-en:a1:work:work-as
+    type: grammar
+    title: To work as a doctor, to be a doctor
+    status: published
+    items:
+      - ru:grammar:work-as
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My mom works as a doctor.”?
+          options:
+            - text: Моя́ ма́ма рабо́тает врач.
+            - text: Моя́ ма́ма рабо́тает врачо́м.
+            - text: Моя́ ма́ма рабо́тает врача́.
+            - text: Моя́ ма́ма рабо́тает как врачу́.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He was a teacher.”?
+          options:
+            - text: Он был учи́телем.
+            - text: Он был учи́теля.
+            - text: Он был учи́телю.
+            - text: Он был с учи́телем.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you want to be? (to a friend)”?
+          options:
+            - text: Кто ты хо́чешь быть?
+            - text: Кем ты хо́чешь быть?
+            - text: Кого́ ты хо́чешь быть?
+            - text: Кому́ ты хо́чешь быть?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What is this street called?”?
+          options:
+            - text: Как зову́т э́та у́лица?
+            - text: Как называ́ет э́та у́лица?
+            - text: Что называ́ется э́ту у́лицу?
+            - text: Как называ́ется э́та у́лица?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мой сын бу́дет музыка́нтом.” mean?
+          options:
+            - text: My son will be a musician.
+            - text: My son was a musician.
+            - text: My son knows a musician.
+            - text: My son will play with a musician.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Она́ рабо́тает ко́нсулом в А́фрике.” mean?
+          options:
+            - text: She works with the consul in Africa.
+            - text: The consul in Africa works for her.
+            - text: She works as a consul in Africa.
+            - text: She wrote to the consul in Africa.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence is right?
+          options:
+            - text: Он врач.
+            - text: Он врачо́м.
+            - text: Он рабо́тает врач.
+            - text: Он бу́дет врач врачо́м.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Моя́ сестра́ была́ ___.” Which form fits?
+          options:
+            - text: актри́су
+            - text: актри́се
+            - text: актри́сой
+            - text: актри́сы
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You ask the name of a river. What do you say?
+          options:
+            - text: Как зову́т э́ту ре́ку?
+            - text: Кем называ́ется э́та река́?
+            - text: Кто э́та река́?
+            - text: Как называ́ется э́та река́?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “настоя́щий друг” is…
+          options:
+            - text: a new friend
+            - text: a real friend
+            - text: a best friend
+            - text: a friend from work
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He works as a driver.
+          before: 'Он рабо́тает '
+          after: .
+          accept:
+            - text: води́телем
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She was a good student.
+          before: 'Она́ '
+          after: ' хоро́шей студе́нткой.'
+          accept:
+            - text: была́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I want to be a translator.
+          before: 'Я хочу́ быть '
+          after: .
+          accept:
+            - text: перево́дчиком
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What is this city called?
+          before: 'Как '
+          after: ' э́тот го́род?'
+          accept:
+            - text: называ́ется
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My father works as a teacher at the university. (преподава́тель)
+          before: 'Мой оте́ц рабо́тает '
+          after: ' в университе́те.'
+          accept:
+            - text: преподава́телем
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: In ten years he will be ambassador.
+          before: 'Че́рез де́сять лет он '
+          after: ' посло́м.'
+          accept:
+            - text: бу́дет
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (рабо́тать …)
+          word: продаве́ц
+          accept:
+            - text: продавцо́м
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (рабо́тать …)
+          word: учи́тельница
+          accept:
+            - text: учи́тельницей
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (быть …)
+          word: чемпио́н
+          accept:
+            - text: чемпио́ном
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Lena works as a saleswoman.
+          answer:
+            text: Лена работает продавщицей.
+            tiles:
+              - surface: Лена
+                base: Лена
+                reading: Ле́на
+              - surface: работает
+                base: работать
+                reading: рабо́тает
+                item: ru:word:работать
+              - surface: продавщицей
+                base: продавщица
+                reading: продавщи́цей
+                item: ru:word:продавщица
+          distractors:
+            - surface: продавщица
+              base: продавщица
+              reading: продавщи́ца
+              item: ru:word:продавщица
+            - surface: продавщицу
+              base: продавщица
+              reading: продавщи́цу
+              item: ru:word:продавщица
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 1
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I don't want to be a police officer.
+          answer:
+            text: Я не хочу быть полицейским.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: быть
+                base: быть
+                reading: быть
+                item: ru:word:быть
+              - surface: полицейским
+                base: полицейский
+                reading: полице́йским
+                item: ru:word:полицейский
+          distractors:
+            - surface: полицейский
+              base: полицейский
+              reading: полице́йский
+              item: ru:word:полицейский
+            - surface: буду
+              base: быть
+              reading: бу́ду
+              item: ru:word:быть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 3
+              - 1
+              - 2
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: What is this dish called?
+          answer:
+            text: Как называется это блюдо?
+            tiles:
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: называется
+                base: называться
+                reading: называ́ется
+                item: ru:word:называться
+              - surface: это
+                base: этот
+                reading: э́то
+                item: ru:word:этот
+              - surface: блюдо
+                base: блюдо
+                reading: блю́до
+                item: ru:word:блюдо
+          distractors:
+            - surface: зовут
+              base: звать
+              reading: зову́т
+              item: ru:word:звать
+            - surface: эта
+              base: этот
+              reading: э́та
+              item: ru:word:этот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He was a good actor.
+          answer:
+            text: Он был хорошим актёром.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: был
+                base: быть
+                reading: был
+                item: ru:word:быть
+              - surface: хорошим
+                base: хороший
+                reading: хоро́шим
+                item: ru:word:хороший
+              - surface: актёром
+                base: актёр
+                reading: актёром
+                item: ru:word:актёр
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+  - key: ru-en:a1:work:zanimatsya
+    type: grammar
+    title: To do sports, to study
+    status: published
+    items:
+      - ru:grammar:zanimatsya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She does music.”?
+          options:
+            - text: Она́ занима́ется му́зыкой.
+            - text: Она́ занима́ется му́зыку.
+            - text: Она́ занима́ет му́зыкой.
+            - text: Она́ занима́ется му́зыка.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you do? (polite)”?
+          options:
+            - text: Что вы занима́етесь?
+            - text: Чем вы занима́етесь?
+            - text: Кем вы занима́етесь?
+            - text: Чем вы занима́ете?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My children do sports.”?
+          options:
+            - text: Мои́ де́ти занима́ются спорт.
+            - text: Мои́ де́ти занима́ется спо́ртом.
+            - text: Мои́ де́ти занима́ются спо́ртом.
+            - text: Мои́ де́ти игра́ют спо́ртом.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I study every evening.”?
+          options:
+            - text: Я занима́ю ка́ждый ве́чер.
+            - text: Я занима́юсь ка́ждым ве́чером час.
+            - text: Я занима́ются ка́ждый ве́чер.
+            - text: Я занима́юсь ка́ждый ве́чер.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мы занима́емся ру́сским языко́м два ра́за в неде́лю.” mean?
+          options:
+            - text: We studied Russian for two weeks.
+            - text: We speak Russian two days a week.
+            - text: We study Russian twice a week.
+            - text: We want to study Russian twice a week.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он хо́чет заня́ться те́ннисом.” mean?
+          options:
+            - text: He plays tennis well.
+            - text: He wants to take up tennis.
+            - text: He wants to watch tennis.
+            - text: He doesn't want to play tennis.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “А́нна занима́ется ___.” Which form fits?
+          options:
+            - text: бале́т
+            - text: бале́та
+            - text: бале́том
+            - text: бале́ту
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Я ___ но́вые слова́.” Which verb fits?
+          options:
+            - text: учу́сь
+            - text: учу́
+            - text: занима́юсь
+            - text: занима́ю
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Мой брат ___ в институ́те.” Which verb fits?
+          options:
+            - text: у́чит
+            - text: у́чится
+            - text: занима́ет
+            - text: начина́ет
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where do you find a skirt?
+          options:
+            - text: в мужско́й оде́жде
+            - text: в росси́йской ча́сти
+            - text: в же́нской оде́жде
+            - text: в ко́нсульстве
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My husband does sports.
+          before: 'Мой муж занима́ется '
+          after: .
+          accept:
+            - text: спо́ртом
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I study Chinese.
+          before: 'Я занима́юсь '
+          after: ' языко́м.'
+          accept:
+            - text: кита́йским
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What does your brother do? (polite)
+          before: ''
+          after: ' занима́ется ваш брат?'
+          accept:
+            - text: Чем
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We study in the library.
+          before: 'Мы '
+          after: ' в библиоте́ке.'
+          accept:
+            - text: занима́емся
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In winter they do hockey.
+          before: 'Зимо́й они́ занима́ются '
+          after: .
+          accept:
+            - text: хокке́ем
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You must study more. (to a friend, a man)
+          before: 'Ты до́лжен бо́льше '
+          after: .
+          accept:
+            - text: занима́ться
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: я
+          word: занима́ться
+          accept:
+            - text: занима́юсь
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: они́
+          word: занима́ться
+          accept:
+            - text: занима́ются
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (занима́ться …)
+          word: му́зыка
+          accept:
+            - text: му́зыкой
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: On Saturday my daughter does ballet.
+          answer:
+            text: В субботу моя дочь занимается балетом.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: субботу
+                base: суббота
+                reading: суббо́ту
+                item: ru:word:суббота
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: дочь
+                base: дочь
+                reading: дочь
+                item: ru:word:дочь
+              - surface: занимается
+                base: заниматься
+                reading: занима́ется
+                item: ru:word:заниматься
+              - surface: балетом
+                base: балет
+                reading: бале́том
+                item: ru:word:балет
+          distractors:
+            - surface: балет
+              base: балет
+              reading: бале́т
+              item: ru:word:балет
+            - surface: суббота
+              base: суббота
+              reading: суббо́та
+              item: ru:word:суббота
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I don't do sports.
+          answer:
+            text: Я не занимаюсь спортом.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: занимаюсь
+                base: заниматься
+                reading: занима́юсь
+                item: ru:word:заниматься
+              - surface: спортом
+                base: спорт
+                reading: спо́ртом
+                item: ru:word:спорт
+          distractors:
+            - surface: спорт
+              base: спорт
+              reading: спорт
+              item: ru:word:спорт
+            - surface: занимается
+              base: заниматься
+              reading: занима́ется
+              item: ru:word:заниматься
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This is a men's coat.
+          answer:
+            text: Это мужское пальто.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: мужское
+                base: мужской
+                reading: мужско́е
+                item: ru:word:мужской
+              - surface: пальто
+                base: пальто
+                reading: пальто́
+                item: ru:word:пальто
+          distractors:
+            - surface: мужской
+              base: мужской
+              reading: мужско́й
+              item: ru:word:мужской
+            - surface: женская
+              base: женский
+              reading: же́нская
+              item: ru:word:женский
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you often study at home? (to a friend)
+          answer:
+            text: Ты часто занимаешься дома?
+            tiles:
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: занимаешься
+                base: заниматься
+                reading: занима́ешься
+                item: ru:word:заниматься
+              - surface: дома
+                base: дома
+                reading: до́ма
+                item: ru:word:дома
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:work:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:work:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What does your wife do? (polite)”?
+          options:
+            - text: Что занима́ется ва́ша жена́?
+            - text: Чем занима́ет ва́ша жена́?
+            - text: Кем занима́ется ва́шу жену́?
+            - text: Чем занима́ется ва́ша жена́?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He works as a musician.”?
+          options:
+            - text: Он рабо́тает музыка́нтом.
+            - text: Он рабо́тает музыка́нт.
+            - text: Он рабо́тает музыка́нта.
+            - text: Он рабо́тает о музыка́нте.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do you go when you lose your passport abroad?
+          options:
+            - text: столо́вая
+            - text: апте́ка
+            - text: ко́нсульство
+            - text: часть
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is the opposite of “же́нский”?
+          options:
+            - text: ва́жный
+            - text: мужско́й
+            - text: росси́йский
+            - text: настоя́щий
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Э́то ва́жная часть на́шей жи́зни.” mean?
+          options:
+            - text: This is an important part of our life.
+            - text: This is the most important day of our life.
+            - text: Our life is very important.
+            - text: This is a small part of our life.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They named their son Maksim.
+          before: 'Они́ '
+          after: ' сы́на Макси́мом.'
+          accept:
+            - text: назва́ли
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Is this a real flower?
+          before: 'Э́то '
+          after: ' цвето́к?'
+          accept:
+            - text: настоя́щий
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She was an actress.
+          before: 'Она́ была́ '
+          after: .
+          accept:
+            - text: актри́сой
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I leave the house at eight o'clock.
+          answer:
+            text: Я выхожу из дома в восемь часов.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: выхожу
+                base: выходить
+                reading: выхожу́
+                item: ru:word:выходить
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: дома
+                base: дом
+                reading: до́ма
+                item: ru:word:дом
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: восемь
+                base: восемь
+                reading: во́семь
+                item: ru:word:восемь
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: дом
+              base: дом
+              reading: дом
+              item: ru:word:дом
+            - surface: часа
+              base: час
+              reading: ча́са
+              item: ru:word:час
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The ambassador was in Moscow yesterday.
+          answer:
+            text: Посол был вчера в Москве.
+            tiles:
+              - surface: посол
+                base: посол
+                reading: посо́л
+                item: ru:word:посол
+              - surface: был
+                base: быть
+                reading: был
+                item: ru:word:быть
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: Москве
+                base: Москва
+                reading: Москве́
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: напи́ток
+              match: drink
+              item: ru:word:напиток
+            - term: ча́йный
+              match: tea
+              item: ru:word:чайный
+            - term: ча́йник
+              match: kettle
+              item: ru:word:чайник
+            - term: столо́вая
+              match: cafeteria
+              item: ru:word:столовая
+            - term: ме́жду
+              match: between
+              item: ru:word:между
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пе́ред
+              match: in front of
+              item: ru:word:перед
+            - term: над
+              match: above
+              item: ru:word:над
+            - term: под
+              match: under
+              item: ru:word:под
+            - term: за
+              match: behind
+              item: ru:word:за
+            - term: дру́жба
+              match: friendship
+              item: ru:word:дружба
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: доска́
+              match: board
+              item: ru:word:доска
+            - term: сапо́г
+              match: boot
+              item: ru:word:сапог
+            - term: сапоги́
+              match: boots
+              item: ru:word:сапоги
+            - term: носо́к
+              match: sock
+              item: ru:word:носок
+            - term: сви́тер
+              match: sweater
+              item: ru:word:свитер
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пиджа́к
+              match: jacket
+              item: ru:word:пиджак
+            - term: перча́тка
+              match: glove
+              item: ru:word:перчатка
+            - term: снима́ть
+              match: to take off
+              item: ru:word:снимать
+            - term: о
+              match: about
+              item: ru:word:о
+            - term: интерне́т
+              match: Internet
+              item: ru:word:интернет
