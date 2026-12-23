@@ -1,0 +1,1424 @@
+# B1 unit 175. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:beliefs
+section: es-en:b1-5
+title: Beliefs
+status: published
+lessons:
+  - key: es-en:b1:beliefs:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:fe
+      - es:word:rezar
+      - es:word:misa
+      - es:word:sacerdote
+      - es:word:convento
+      - es:word:catolicismo
+      - es:word:protestante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: editorial
+              match: publishing house
+              item: es:word:editorial
+            - term: editor
+              match: editor
+              item: es:word:editor
+            - term: redactor
+              match: writer
+              item: es:word:redactor
+            - term: ensayista
+              match: essayist
+              item: es:word:ensayista
+            - term: crónica
+              match: chronicle
+              item: es:word:crónica
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: subjetivo
+              match: subjective
+              item: es:word:subjetivo
+            - term: confirmación
+              match: confirmation
+              item: es:word:confirmación
+            - term: detallar
+              match: to detail
+              item: es:word:detallar
+            - term: fiable
+              match: reliable
+              item: es:word:fiable
+            - term: referencia
+              match: reference
+              item: es:word:referencia
+  - key: es-en:b1:beliefs:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:sagrado
+      - es:word:devoto
+      - es:word:rito
+      - es:word:judo
+      - es:word:santería
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: portada
+              match: cover
+              item: es:word:portada
+            - term: folleto
+              match: brochure
+              item: es:word:folleto
+            - term: emisora
+              match: radio station
+              item: es:word:emisora
+            - term: emisión
+              match: broadcast
+              item: es:word:emisión
+            - term: radiofónico
+              match: radio
+              item: es:word:radiofónico
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: exponer
+              match: to exhibit
+              item: es:word:exponer
+            - term: difunto
+              match: deceased
+              item: es:word:difunto
+            - term: editorial
+              match: publishing house
+              item: es:word:editorial
+            - term: editor
+              match: editor
+              item: es:word:editor
+            - term: redactor
+              match: writer
+              item: es:word:redactor
+  - key: es-en:b1:beliefs:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:misionero
+      - es:word:cofrade
+      - es:word:cofradía
+      - es:word:salvador
+      - es:word:yoruba
+      - es:word:clandestino
+      - es:word:iniciación
+      - es:word:tabú
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: audiovisual
+              match: audiovisual
+              item: es:word:audiovisual
+            - term: mediante
+              match: by means of
+              item: es:word:mediante
+            - term: impacto
+              match: impact
+              item: es:word:impacto
+            - term: escándalo
+              match: scandal
+              item: es:word:escándalo
+            - term: entrevistar
+              match: to interview
+              item: es:word:entrevistar
+  - key: es-en:b1:beliefs:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:ancestral
+      - es:word:conciencia
+      - es:word:merced
+      - es:word:tolerante
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: exclamación
+              match: exclamation
+              item: es:word:exclamación
+            - term: citar
+              match: to quote
+              item: es:word:citar
+            - term: asociar
+              match: to associate
+              item: es:word:asociar
+            - term: atribuir
+              match: to attribute
+              item: es:word:atribuir
+            - term: conclusión
+              match: conclusion
+              item: es:word:conclusión
+  - key: es-en:b1:beliefs:es-verdad-vs-es-posible
+    type: grammar
+    title: 'Es verdad que, es posible que: true or only possible'
+    status: published
+    items:
+      - es:grammar:es-verdad-vs-es-posible
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It's true that they go to mass.”?
+          options:
+            - text: Es verdad que vayan a misa.
+            - text: Es verdad ir que a misa.
+            - text: Es verdad que van a misa.
+            - text: Es verdad que irían a misa que.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They have probably gone out.”?
+          options:
+            - text: Es probable que han salido.
+            - text: Es probable que hayan salir.
+            - text: Es probable haber que salido.
+            - text: Es probable que hayan salido.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It's unlikely that he will come back.”?
+          options:
+            - text: Es difícil que vuelva.
+            - text: Es difícil que vuelve.
+            - text: Es difícil que volverá.
+            - text: Es difícil de vuelva.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It's not true that they pray every day.”?
+          options:
+            - text: No es verdad que rezan todos los días.
+            - text: No es verdad que recen todos los días.
+            - text: No es verdad que rezar todos los días.
+            - text: Es verdad que no recen todos los días.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Es posible que el rito sea muy antiguo.” mean?
+          options:
+            - text: The rite may be very old.
+            - text: The rite cannot be very old.
+            - text: It is true that the rite is very old.
+            - text: It is good that the rite is old.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Está demostrado que el convento es del siglo X.” mean?
+          options:
+            - text: They may prove that the convent is old.
+            - text: The convent was closed in the tenth century.
+            - text: It has been proven that the convent is from the tenth century.
+            - text: It is possible that the convent is from the tenth century.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Es raro que no haya nadie en la misa.” mean?
+          options:
+            - text: There is hardly ever anybody at mass.
+            - text: It is strange that there is nobody at mass.
+            - text: Nobody at mass is strange.
+            - text: It is not strange that nobody goes to mass.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es evidente que ___ fe.” (she) Which form fits?
+          options:
+            - text: tenga
+            - text: tiene
+            - text: tener
+            - text: tuviera
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Es imposible que lo ___ solo.” (he, did it) Which one fits?
+          options:
+            - text: ha hecho
+            - text: haya hecho
+            - text: había hecho
+            - text: hizo
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one belongs to the other group?
+          options:
+            - text: es seguro que
+            - text: es posible que
+            - text: es normal que
+            - text: es probable que
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is true that he is very religious. (use ser)
+          before: 'Es verdad que '
+          after: ' muy religioso.'
+          accept:
+            - text: es
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is possible that they believe in another god. (use creer)
+          before: 'Es posible que '
+          after: ' en otro dios.'
+          accept:
+            - text: crean
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is probable that he was a priest. (use ser; use haber)
+          before: 'Es probable que '
+          after: ' sido sacerdote.'
+          accept:
+            - text: haya
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is obvious that nobody lives here. (use vivir)
+          before: 'Es evidente que nadie '
+          after: ' aquí.'
+          accept:
+            - text: vive
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is unlikely that we will arrive on time. (use llegar)
+          before: 'Es difícil que '
+          after: ' a tiempo.'
+          accept:
+            - text: lleguemos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is certain that the ceremony is tomorrow. (use ser)
+          before: 'Es seguro que la ceremonia '
+          after: ' mañana.'
+          accept:
+            - text: es
+            - text: será
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is possible that they have closed the convent.
+          answer:
+            text: Es posible que hayan cerrado el convento.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: posible
+                base: posible
+                reading: posible
+                item: es:word:posible
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: hayan
+                base: haber
+                reading: hayan
+                item: es:word:haber
+              - surface: cerrado
+                base: cerrar
+                reading: cerrado
+                item: es:word:cerrar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: convento
+                base: convento
+                reading: convento
+                item: es:word:convento
+          distractors:
+            - surface: han
+              base: haber
+              reading: han
+              item: es:word:haber
+            - surface: cerrar
+              base: cerrar
+              reading: cerrar
+              item: es:word:cerrar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is true that the rite has changed.
+          answer:
+            text: Es verdad que el rito ha cambiado.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: verdad
+                base: verdad
+                reading: verdad
+                item: es:word:verdad
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: rito
+                base: rito
+                reading: rito
+                item: es:word:rito
+              - surface: ha
+                base: haber
+                reading: ha
+                item: es:word:haber
+              - surface: cambiado
+                base: cambiar
+                reading: cambiado
+                item: es:word:cambiar
+          distractors:
+            - surface: haya
+              base: haber
+              reading: haya
+              item: es:word:haber
+            - surface: cambie
+              base: cambiar
+              reading: cambie
+              item: es:word:cambiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is not certain that the document is authentic. (use verdadero)
+          answer:
+            text: No es seguro que el documento sea verdadero.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: seguro
+                base: seguro
+                reading: seguro
+                item: es:word:seguro
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: documento
+                base: documento
+                reading: documento
+                item: es:word:documento
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: verdadero
+                base: verdadero
+                reading: verdadero
+                item: es:word:verdadero
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: será
+              base: ser
+              reading: será
+              item: es:word:ser
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is probable that it will rain during the procession.
+          answer:
+            text: Es probable que llueva durante la procesión.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: probable
+                base: probable
+                reading: probable
+                item: es:word:probable
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: llueva
+                base: llover
+                reading: llueva
+                item: es:word:llover
+              - surface: durante
+                base: durante
+                reading: durante
+                item: es:word:durante
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: procesión
+                base: procesión
+                reading: procesión
+                item: es:word:procesión
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is evident that they do not agree. (use estar de acuerdo)
+          answer:
+            text: Es evidente que no están de acuerdo.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: evidente
+                base: evidente
+                reading: evidente
+                item: es:word:evidente
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: de acuerdo
+                base: de acuerdo
+                reading: de acuerdo
+                item: es:word:de_acuerdo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: It is impossible that you do not remember. (to a friend; use acordarse)
+          answer:
+            text: Es imposible que no te acuerdes.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: imposible
+                base: imposible
+                reading: imposible
+                item: es:word:imposible
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: te
+                base: te
+                reading: te
+                item: es:word:te
+              - surface: acuerdes
+                base: acordar
+                reading: acuerdes
+                item: es:word:acordar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: It is good that they are tolerant. (men and women; use ser)
+          answer:
+            text: Es bueno que sean tolerantes.
+            tiles:
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: bueno
+                base: bueno
+                reading: bueno
+                item: es:word:bueno
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: sean
+                base: ser
+                reading: sean
+                item: es:word:ser
+              - surface: tolerantes
+                base: tolerante
+                reading: tolerantes
+                item: es:word:tolerante
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b1:beliefs:sea-lo-que-sea
+    type: grammar
+    title: 'Sea como sea, pase lo que pase: no matter what'
+    status: published
+    items:
+      - es:grammar:sea-lo-que-sea
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Whatever happens, I'll be with you. (to a
+            friend)”?
+          options:
+            - text: Pasa lo que pasa, estaré contigo.
+            - text: Pase lo que pase, estaré contigo.
+            - text: Pase que lo pase, estaré contigo.
+            - text: Pasará lo que pase, estaré contigo.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Whoever it is, don't open. (to a friend)”?
+          options:
+            - text: Sea quien sea, no abras.
+            - text: Sea lo quien sea, no abras.
+            - text: Es quien es, no abras.
+            - text: Sea que sea, no abras.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Whatever they say, I won't change.”?
+          options:
+            - text: Dicen lo que dicen, no cambiaré.
+            - text: Digan lo que digan, no cambiaré.
+            - text: Digan que digan, no cambiaré.
+            - text: Digan lo que dicen, no cambiaré.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether you like it or not, he's your brother. (to
+            a friend)”?
+          options:
+            - text: Te gusta o no, es tu hermano.
+            - text: Te guste o no, es tu hermano.
+            - text: Gustes o no, es tu hermano.
+            - text: Te guste si no, es tu hermano.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Lo haré cueste lo que cueste.” mean?
+          options:
+            - text: I will do it no matter what it costs.
+            - text: I will do it if it does not cost much.
+            - text: I will find out what it costs.
+            - text: It cost me a lot to do it.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Hagas lo que hagas, no se lo digas.” mean?
+          options:
+            - text: Do what I do and do not talk.
+            - text: Do not do what she tells you.
+            - text: Whatever you do, do not tell her.
+            - text: Tell her what you are doing.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Vayamos donde vayamos, hay iglesias.” mean?
+          options:
+            - text: We are going where the churches are.
+            - text: Let's go to a church.
+            - text: There are churches where we used to go.
+            - text: Wherever we go, there are churches.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ como sea, lo terminaremos hoy.” Which form fits?
+          options:
+            - text: Es
+            - text: Será
+            - text: Sea
+            - text: Ser
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ quien llame, no estoy en casa.” Which form fits?
+          options:
+            - text: Llama
+            - text: Llame
+            - text: Llamará
+            - text: Llamar
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “even if you do not want to”?
+          options:
+            - text: cuando quieras
+            - text: quieras o no
+            - text: como quieras
+            - text: lo que quieras
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whatever happens, do not cry. (to a friend)
+          before: ''
+          after: ' lo que pase, no llores.'
+          accept:
+            - text: Pase
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Wherever they live, they keep their customs. (use vivir)
+          before: 'Vivan donde '
+          after: ', conservan sus costumbres.'
+          accept:
+            - text: vivan
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Whatever it is, it does not matter to me. (use ser)
+          before: 'Sea lo que '
+          after: ', no me importa.'
+          accept:
+            - text: sea
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Whether they want to or not, they have to come. (use querer)
+          before: ''
+          after: ' o no, tienen que venir.'
+          accept:
+            - text: Quieran
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Whatever you say, she will not listen to you. (to a friend; use decir)
+          before: 'Digas lo que '
+          after: ', no te escuchará.'
+          accept:
+            - text: digas
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whoever comes, the door will be open. (use venir)
+          before: 'Venga '
+          after: ' venga, la puerta estará abierta.'
+          accept:
+            - text: quien
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: However it is, we have to decide. (use ser, decidir)
+          answer:
+            text: Sea como sea, tenemos que decidir.
+            tiles:
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: como
+                base: como
+                reading: como
+                item: es:word:como
+              - surface: sea
+                base: ser
+                reading: sea
+                item: es:word:ser
+              - surface: tenemos
+                base: tener
+                reading: tenemos
+                item: es:word:tener
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: decidir
+                base: decidir
+                reading: decidir
+                item: es:word:decidir
+          distractors:
+            - surface: es
+              base: ser
+              reading: es
+              item: es:word:ser
+            - surface: cómo
+              base: cómo
+              reading: cómo
+              item: es:word:cómo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Whatever I do, my father is never happy. (use hacer, estar contento)
+          answer:
+            text: Haga lo que haga, mi padre nunca está contento.
+            tiles:
+              - surface: haga
+                base: hacer
+                reading: haga
+                item: es:word:hacer
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: haga
+                base: hacer
+                reading: haga
+                item: es:word:hacer
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: padre
+                base: padre
+                reading: padre
+                item: es:word:padre
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: contento
+                base: contento
+                reading: contento
+                item: es:word:contento
+          distractors:
+            - surface: hago
+              base: hacer
+              reading: hago
+              item: es:word:hacer
+            - surface: hace
+              base: hacer
+              reading: hace
+              item: es:word:hacer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Wherever you live, take this with you. (to a friend; use vivir,
+            llevarse)
+          answer:
+            text: Vivas donde vivas, llévate esto.
+            tiles:
+              - surface: vivas
+                base: vivo
+                reading: vivas
+                item: es:word:vivo
+              - surface: donde
+                base: donde
+                reading: donde
+                item: es:word:donde
+              - surface: vivas
+                base: vivir
+                reading: vivas
+                item: es:word:vivir
+              - surface: llévate
+                base: llevar
+                reading: llévate
+                item: es:word:llevar
+              - surface: esto
+                base: esto
+                reading: esto
+                item: es:word:esto
+          distractors:
+            - surface: vives
+              base: vivir
+              reading: vives
+              item: es:word:vivir
+            - surface: dónde
+              base: dónde
+              reading: dónde
+              item: es:word:dónde
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whatever happens tomorrow, we will be together. (men and women)
+          answer:
+            text: Pase lo que pase mañana, estaremos juntos.
+            tiles:
+              - surface: pase
+                base: pasar
+                reading: pase
+                item: es:word:pasar
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: pase
+                base: pasar
+                reading: pase
+                item: es:word:pasar
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+              - surface: estaremos
+                base: estar
+                reading: estaremos
+                item: es:word:estar
+              - surface: juntos
+                base: junto
+                reading: juntos
+                item: es:word:junto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Whether it rains or not, the procession will go out. (use llover, salir)
+          answer:
+            text: Llueva o no, la procesión saldrá.
+            tiles:
+              - surface: llueva
+                base: llover
+                reading: llueva
+                item: es:word:llover
+              - surface: o
+                base: o
+                reading: o
+                item: es:word:o
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: procesión
+                base: procesión
+                reading: procesión
+                item: es:word:procesión
+              - surface: saldrá
+                base: salir
+                reading: saldrá
+                item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Whatever they pay me, I will not accept. (use pagar)
+          answer:
+            text: Me paguen lo que me paguen, no aceptaré.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: paguen
+                base: pagar
+                reading: paguen
+                item: es:word:pagar
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: paguen
+                base: pagar
+                reading: paguen
+                item: es:word:pagar
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: aceptaré
+                base: aceptar
+                reading: aceptaré
+                item: es:word:aceptar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Whoever wins, nothing will change. (use ganar)
+          answer:
+            text: Gane quien gane, nada cambiará.
+            tiles:
+              - surface: gane
+                base: ganar
+                reading: gane
+                item: es:word:ganar
+              - surface: quien
+                base: quien
+                reading: quien
+                item: es:word:quien
+              - surface: gane
+                base: ganar
+                reading: gane
+                item: es:word:ganar
+              - surface: nada
+                base: nada
+                reading: nada
+                item: es:word:nada
+              - surface: cambiará
+                base: cambiar
+                reading: cambiará
+                item: es:word:cambiar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:b1:beliefs:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:beliefs:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Catholics go to… on Sundays.”?
+          options:
+            - text: rito
+            - text: misa
+            - text: clandestino
+            - text: tabú
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Digan lo que digan, su fe no ha cambiado.” mean?
+          options:
+            - text: They say that her faith has changed.
+            - text: Whatever they say, her faith has not changed.
+            - text: Her faith has changed what they say.
+            - text: She says what they believe.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who lives in a convent?
+          options:
+            - text: un pagano
+            - text: un colono
+            - text: un misionero judo
+            - text: una monja
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Something that nobody may talk about is a…
+          options:
+            - text: rito
+            - text: convento
+            - text: tabú
+            - text: salvador
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is true that he prays every night. (use rezar)
+          before: 'Es verdad que '
+          after: ' cada noche.'
+          accept:
+            - text: reza
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is possible that the rite is sacred. (use ser)
+          before: 'Es posible que el rito '
+          after: ' sagrado.'
+          accept:
+            - text: sea
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My conscience is clear. (use conciencia, tranquila)
+          before: 'Tengo la '
+          after: ' tranquila.'
+          accept:
+            - text: conciencia
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'They celebrated mass in secret. (use en secreto: clandestine)'
+          answer:
+            text: Celebraban una misa clandestina.
+            tiles:
+              - surface: celebraban
+                base: celebrar
+                reading: celebraban
+                item: es:word:celebrar
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: misa
+                base: misa
+                reading: misa
+                item: es:word:misa
+              - surface: clandestina
+                base: clandestino
+                reading: clandestina
+                item: es:word:clandestino
+          distractors:
+            - surface: celebren
+              base: celebrar
+              reading: celebren
+              item: es:word:celebrar
+            - surface: clandestino
+              base: clandestino
+              reading: clandestino
+              item: es:word:clandestino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The missionaries arrived in the sixteenth century. (use siglo dieciséis)
+          answer:
+            text: Los misioneros llegaron en el siglo dieciséis.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: misioneros
+                base: misionero
+                reading: misioneros
+                item: es:word:misionero
+              - surface: llegaron
+                base: llegar
+                reading: llegaron
+                item: es:word:llegar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: siglo
+                base: siglo
+                reading: siglo
+                item: es:word:siglo
+              - surface: dieciséis
+                base: dieciséis
+                reading: dieciséis
+                item: es:word:dieciséis
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: urbanístico
+              match: town planning
+              item: es:word:urbanístico
+            - term: inaugurar
+              match: to inaugurate
+              item: es:word:inaugurar
+            - term: fundador
+              match: founder
+              item: es:word:fundador
+            - term: expansión
+              match: expansion
+              item: es:word:expansión
+            - term: transición
+              match: transition
+              item: es:word:transición
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: utilización
+              match: use
+              item: es:word:utilización
+            - term: petróleo
+              match: oil
+              item: es:word:petróleo
+            - term: explotar
+              match: to explode
+              item: es:word:explotar
+            - term: labor
+              match: work
+              item: es:word:labor
+            - term: masía
+              match: country house
+              item: es:word:masía
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: doméstico
+              match: domestic
+              item: es:word:doméstico
+            - term: ámbito
+              match: field
+              item: es:word:ámbito
+            - term: élite
+              match: elite
+              item: es:word:élite
+            - term: dominio
+              match: domain
+              item: es:word:dominio
+            - term: cálido
+              match: warm
+              item: es:word:cálido
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: soroche
+              match: altitude sickness
+              item: es:word:soroche
+            - term: termal
+              match: thermal
+              item: es:word:termal
+            - term: pastor
+              match: shepherd
+              item: es:word:pastor
+            - term: pagano
+              match: pagan
+              item: es:word:pagano
+            - term: antropología
+              match: anthropology
+              item: es:word:antropología
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ciclo
+              match: cycle
+              item: es:word:ciclo
+            - term: a medida que
+              match: as
+              item: es:word:a_medida_que
+            - term: a través de
+              match: through
+              item: es:word:a_través_de
+            - term: autorretrato
+              match: self-portrait
+              item: es:word:autorretrato
+            - term: retrato
+              match: portrait
+              item: es:word:retrato

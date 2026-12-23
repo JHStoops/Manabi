@@ -38,6 +38,7 @@ detection:
         - noun
 related:
   - es:grammar:cuyo-de-quien
+  - es:grammar:quien-relative
   - es:grammar:relative-que-prep
 ---
 

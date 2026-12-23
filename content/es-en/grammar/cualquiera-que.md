@@ -39,6 +39,7 @@ detection:
 related:
   - es:grammar:indefinite-cualquier
   - es:grammar:donde-como-quieras
+  - es:grammar:sea-lo-que-sea
 ---
 
 You know **cualquier** before a noun: **cualquier talla**, "any size". Without the noun, it gets its **-a** back: **—¿Cuál quieres? —Cualquiera**.

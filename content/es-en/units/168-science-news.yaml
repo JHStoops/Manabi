@@ -1,0 +1,1421 @@
+# B1 unit 168. Plan: content/es-en/plan/b1.md.
+key: es-en:b1:science-news
+section: es-en:b1-4
+title: Science news
+status: published
+lessons:
+  - key: es-en:b1:science-news:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:químico
+      - es:word:física
+      - es:word:investigador
+      - es:word:experimental
+      - es:word:experimento
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: lamentable
+              match: lamentable
+              item: es:word:lamentable
+            - term: lágrima
+              match: tear
+              item: es:word:lágrima
+            - term: apartar
+              match: to move aside
+              item: es:word:apartar
+            - term: oración
+              match: sentence
+              item: es:word:oración
+            - term: distante
+              match: distant
+              item: es:word:distante
+  - key: es-en:b1:science-news:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:partícula
+      - es:word:nuclear
+      - es:word:oxígeno
+      - es:word:carbón
+      - es:word:materia
+      - es:word:masa
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: seducir
+              match: to seduce
+              item: es:word:seducir
+            - term: seductor
+              match: seductive
+              item: es:word:seductor
+            - term: engañar
+              match: to deceive
+              item: es:word:engañar
+            - term: tender
+              match: to hang out
+              item: es:word:tender
+            - term: voluntad
+              match: will
+              item: es:word:voluntad
+  - key: es-en:b1:science-news:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:genético
+      - es:word:digestión
+      - es:word:antioxidante
+      - es:word:biología
+      - es:word:dimensión
+      - es:word:densidad
+      - es:word:milímetro
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: rendir
+              match: to perform well
+              item: es:word:rendir
+            - term: trato
+              match: deal
+              item: es:word:trato
+            - term: sensual
+              match: sensual
+              item: es:word:sensual
+            - term: sexo
+              match: sex
+              item: es:word:sexo
+            - term: plantear
+              match: to raise
+              item: es:word:plantear
+  - key: es-en:b1:science-news:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:litro
+      - es:word:potencia
+      - es:word:potente
+      - es:word:energético
+      - es:word:percibir
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: pretender
+              match: to intend
+              item: es:word:pretender
+            - term: intención
+              match: intention
+              item: es:word:intención
+            - term: intento
+              match: attempt
+              item: es:word:intento
+            - term: satisfacer
+              match: to satisfy
+              item: es:word:satisfacer
+            - term: disfrute
+              match: enjoyment
+              item: es:word:disfrute
+  - key: es-en:b1:science-news:words-5
+    type: vocabulary
+    title: Words 5
+    status: published
+    items:
+      - es:word:sujeto
+      - es:word:incidencia
+      - es:word:evolución
+      - es:word:evolucionar
+      - es:word:innovación
+      - es:word:innovador
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: recompensa
+              match: reward
+              item: es:word:recompensa
+            - term: lamentable
+              match: lamentable
+              item: es:word:lamentable
+            - term: lágrima
+              match: tear
+              item: es:word:lágrima
+            - term: apartar
+              match: to move aside
+              item: es:word:apartar
+            - term: oración
+              match: sentence
+              item: es:word:oración
+  - key: es-en:b1:science-news:impersonal-uno
+    type: grammar
+    title: 'Uno nunca sabe: one, you, people in general'
+    status: published
+    items:
+      - es:grammar:impersonal-uno
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “One never knows.”?
+          options:
+            - text: Uno nunca se saben.
+            - text: Un nunca sabe.
+            - text: Uno nunca sabe.
+            - text: Los unos nunca sabe.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You get used to everything. (people in general)”?
+          options:
+            - text: Se se acostumbra a todo.
+            - text: Uno acostumbra todo se.
+            - text: Se acostumbran uno a todo.
+            - text: Uno se acostumbra a todo.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They say that it is dangerous.”?
+          options:
+            - text: Dicen que es peligroso.
+            - text: Uno dicen que es peligroso.
+            - text: Se dicen que son peligroso.
+            - text: Dice la gente que son peligroso.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “People think that it is easy.”?
+          options:
+            - text: La gente piensan que es fácil.
+            - text: Gentes piensa que es fácil.
+            - text: La gente piensa que es fácil.
+            - text: Uno gente piensa que es fácil.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Una se cansa de esperar.” mean?
+          options:
+            - text: One woman is waiting.
+            - text: She got tired of waiting for one of them.
+            - text: Nobody gets tired of waiting.
+            - text: One gets tired of waiting, says a woman.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Aquí se aprende mucho.” mean?
+          options:
+            - text: He learned a lot here.
+            - text: You learn a lot here.
+            - text: I have to learn a lot here.
+            - text: Learn a lot here!
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Cuando uno es joven, no piensa en la muerte.” mean?
+          options:
+            - text: When he was young, he did not think about death.
+            - text: One young man did not think about death.
+            - text: When you are young, you do not think about death.
+            - text: Think about death when you are young.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Why not “se se levanta temprano”?
+          options:
+            - text: It is too formal.
+            - text: It is only for women.
+            - text: “Levantarse” has no “se”.
+            - text: Two “se” cannot stand together.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “En este laboratorio ___ trabaja de noche.” Which word fits?
+          options:
+            - text: uno se
+            - text: se
+            - text: la gente se
+            - text: tú
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which speaker leaves themselves out?
+          options:
+            - text: Uno se preocupa por la crisis.
+            - text: Dicen que habrá crisis.
+            - text: Una hace lo que puede.
+            - text: Uno sufre con la crisis.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: One does what one can. (use uno)
+          before: ''
+          after: ' hace lo que puede.'
+          accept:
+            - text: Uno
+            - text: Una
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In this country you eat very late. (use se)
+          before: 'En este país '
+          after: ' come muy tarde.'
+          accept:
+            - text: se
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: People do not read the instructions. (use leer)
+          before: 'La gente no '
+          after: ' las instrucciones.'
+          accept:
+            - text: lee
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: One gets bored alone. (use aburrirse)
+          before: 'Uno se '
+          after: ' solo.'
+          accept:
+            - text: aburre
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They have found oxygen on another planet. (use encontrar)
+          before: ''
+          after: ' encontrado oxígeno en otro planeta.'
+          accept:
+            - text: Han
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When one is a scientist, one asks questions.
+          before: 'Cuando '
+          after: ' es científico, hace preguntas.'
+          accept:
+            - text: uno
+            - text: una
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: One never knows what may happen. (use uno, poder pasar)
+          answer:
+            text: Uno nunca sabe qué puede pasar.
+            tiles:
+              - surface: uno
+                base: uno
+                reading: uno
+                item: es:word:uno
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: qué
+                base: qué
+                reading: qué
+                item: es:word:qué
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: pasar
+                base: pasar
+                reading: pasar
+                item: es:word:pasar
+          distractors:
+            - surface: saben
+              base: saber
+              reading: saben
+              item: es:word:saber
+            - surface: cual
+              base: cual
+              reading: cual
+              item: es:word:cual
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You cannot live without oxygen. (use se)
+          answer:
+            text: No se puede vivir sin oxígeno.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: puede
+                base: poder
+                reading: puede
+                item: es:word:poder
+              - surface: vivir
+                base: vivir
+                reading: vivir
+                item: es:word:vivir
+              - surface: sin
+                base: sin
+                reading: sin
+                item: es:word:sin
+              - surface: oxígeno
+                base: oxígeno
+                reading: oxígeno
+                item: es:word:oxígeno
+          distractors:
+            - surface: uno
+              base: uno
+              reading: uno
+              item: es:word:uno
+            - surface: vive
+              base: vivir
+              reading: vive
+              item: es:word:vivir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: One gets up early and works all day. (use uno)
+          answer:
+            text: Uno se levanta temprano y trabaja todo el día.
+            tiles:
+              - surface: uno
+                base: uno
+                reading: uno
+                item: es:word:uno
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: levanta
+                base: levantar
+                reading: levanta
+                item: es:word:levantar
+              - surface: temprano
+                base: temprano
+                reading: temprano
+                item: es:word:temprano
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: todo
+                base: todo
+                reading: todo
+                item: es:word:todo
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: día
+                base: día
+                reading: día
+                item: es:word:día
+          distractors:
+            - surface: nos
+              base: nos
+              reading: nos
+              item: es:word:nos
+            - surface: levantan
+              base: levantar
+              reading: levantan
+              item: es:word:levantar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They say that coal will run out. (use el carbón, acabarse)
+          answer:
+            text: Dicen que se acabará el carbón.
+            tiles:
+              - surface: dicen
+                base: decir
+                reading: dicen
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: acabará
+                base: acabar
+                reading: acabará
+                item: es:word:acabar
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: carbón
+                base: carbón
+                reading: carbón
+                item: es:word:carbón
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: One learns from one's mistakes. (use uno, de sus errores)
+          answer:
+            text: Uno aprende de sus errores.
+            tiles:
+              - surface: uno
+                base: uno
+                reading: uno
+                item: es:word:uno
+              - surface: aprende
+                base: aprender
+                reading: aprende
+                item: es:word:aprender
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: sus
+                base: su
+                reading: sus
+                item: es:word:su
+              - surface: errores
+                base: error
+                reading: errores
+                item: es:word:error
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 1
+              - 0
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: People want answers.
+          answer:
+            text: La gente quiere respuestas.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: gente
+                base: gente
+                reading: gente
+                item: es:word:gente
+              - surface: quiere
+                base: querer
+                reading: quiere
+                item: es:word:querer
+              - surface: respuestas
+                base: respuesta
+                reading: respuestas
+                item: es:word:respuesta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: At my age, one sleeps little. (use uno)
+          answer:
+            text: A mi edad uno duerme poco.
+            tiles:
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: edad
+                base: edad
+                reading: edad
+                item: es:word:edad
+              - surface: uno
+                base: uno
+                reading: uno
+                item: es:word:uno
+              - surface: duerme
+                base: dormir
+                reading: duerme
+                item: es:word:dormir
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:b1:science-news:words-6
+    type: vocabulary
+    title: Words 6
+    status: published
+    items:
+      - es:word:avance
+      - es:word:característico
+      - es:word:caracterizar
+      - es:word:determinante
+      - es:word:órgano
+  - key: es-en:b1:science-news:passive-se-vs-impersonal
+    type: grammar
+    title: 'Se buscan casas, se busca a los niños: two uses of se'
+    status: published
+    items:
+      - es:grammar:passive-se-vs-impersonal
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Two bicycles for sale.”?
+          options:
+            - text: Se vende a dos bicicletas.
+            - text: Se venden dos bicicletas.
+            - text: Se venden a dos bicicletas.
+            - text: Se vendes dos bicicletas.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They are looking for the culprits. (particular
+            people; use se)”?
+          options:
+            - text: Se busca a los culpables.
+            - text: Se buscan a los culpables.
+            - text: Se buscan los culpables a.
+            - text: Se busca los culpables a ellos.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Researchers wanted. (any)”?
+          options:
+            - text: Se busca a investigadores.
+            - text: Se buscan investigadores.
+            - text: Se buscan a investigadores.
+            - text: Se investigadores buscan.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “You sleep well here.”?
+          options:
+            - text: Aquí se duerme bien.
+            - text: Aquí se duermen bien uno.
+            - text: Aquí se bien duerme a.
+            - text: Aquí duerme se bien.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Se ha descubierto una partícula nueva.” mean?
+          options:
+            - text: They will discover a new particle.
+            - text: A new particle has been discovered.
+            - text: The particle has been covered again.
+            - text: Nobody has discovered a new particle.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Se admira a los investigadores.” mean?
+          options:
+            - text: The researchers admire each other.
+            - text: Researchers admire themselves.
+            - text: The researcher admires us.
+            - text: Researchers are admired.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Se necesita personal con experiencia.” mean?
+          options:
+            - text: The staff need experience.
+            - text: Staff with experience needed.
+            - text: You need experience to manage the staff.
+            - text: Experience is not necessary.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “En la feria se ___ experimentos.” Which form fits?
+          options:
+            - text: hacen
+            - text: hace a
+            - text: hace
+            - text: hacen a
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Se ___ a los pacientes de noche.” Which form fits?
+          options:
+            - text: visita
+            - text: visitan
+            - text: visitas
+            - text: visitar
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Los científicos se admiran.” What does it mean?
+          options:
+            - text: Scientists are admired by everybody.
+            - text: They admire themselves or each other.
+            - text: You admire scientists.
+            - text: Nobody admires scientists.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Many languages are spoken in this laboratory.
+          before: 'En este laboratorio se '
+          after: ' muchas lenguas.'
+          accept:
+            - text: hablan
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They chose the president yesterday. (particular person; use se)
+          before: 'Ayer se eligió '
+          after: ' presidente.'
+          accept:
+            - text: al
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Coal is used less every year. (use usar)
+          before: 'El carbón se '
+          after: ' menos cada año.'
+          accept:
+            - text: usa
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The results will be published in May. (use publicar)
+          before: 'Los resultados se '
+          after: ' en mayo.'
+          accept:
+            - text: publicarán
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Photos are not allowed. (use permitir)
+          before: 'No se '
+          after: ' fotos.'
+          accept:
+            - text: permiten
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They helped the victims. (use se; ayudar)
+          before: 'Se '
+          after: ' a las víctimas.'
+          accept:
+            - text: ayudó
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: How many liters are needed? (use se necesitar)
+          answer:
+            text: ¿Cuántos litros se necesitan?
+            tiles:
+              - surface: cuántos
+                base: cuánto
+                reading: cuántos
+                item: es:word:cuánto
+              - surface: litros
+                base: litro
+                reading: litros
+                item: es:word:litro
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: necesitan
+                base: necesitar
+                reading: necesitan
+                item: es:word:necesitar
+          distractors:
+            - surface: necesita
+              base: necesitar
+              reading: necesita
+              item: es:word:necesitar
+            - surface: cuánto
+              base: cuánto
+              reading: cuánto
+              item: es:word:cuánto
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The matter is studied in the laboratory. (use la materia)
+          answer:
+            text: La materia se estudia en el laboratorio.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: materia
+                base: materia
+                reading: materia
+                item: es:word:materia
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: estudia
+                base: estudiar
+                reading: estudia
+                item: es:word:estudiar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: laboratorio
+                base: laboratorio
+                reading: laboratorio
+                item: es:word:laboratorio
+          distractors:
+            - surface: estudian
+              base: estudiar
+              reading: estudian
+              item: es:word:estudiar
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They remember the writer in this museum. (a man; use se, recordar)
+          answer:
+            text: En este museo se recuerda al escritor.
+            tiles:
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: este
+                base: este
+                reading: este
+                item: es:word:este
+              - surface: museo
+                base: museo
+                reading: museo
+                item: es:word:museo
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: recuerda
+                base: recordar
+                reading: recuerda
+                item: es:word:recordar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: escritor
+                base: escritor
+                reading: escritor
+                item: es:word:escritor
+          distractors:
+            - surface: recuerdan
+              base: recordar
+              reading: recuerdan
+              item: es:word:recordar
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: New organs have been created in the laboratory. (use se, crear)
+          answer:
+            text: Se han creado órganos nuevos en el laboratorio.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: han
+                base: haber
+                reading: han
+                item: es:word:haber
+              - surface: creado
+                base: crear
+                reading: creado
+                item: es:word:crear
+              - surface: órganos
+                base: órgano
+                reading: órganos
+                item: es:word:órgano
+              - surface: nuevos
+                base: nuevo
+                reading: nuevos
+                item: es:word:nuevo
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: laboratorio
+                base: laboratorio
+                reading: laboratorio
+                item: es:word:laboratorio
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 7
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Drivers wanted. (use buscar)
+          answer:
+            text: Se buscan conductores.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: buscan
+                base: buscar
+                reading: buscan
+                item: es:word:buscar
+              - surface: conductores
+                base: conductor
+                reading: conductores
+                item: es:word:conductor
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: This is not done like that.
+          answer:
+            text: Esto no se hace así.
+            tiles:
+              - surface: esto
+                base: esto
+                reading: esto
+                item: es:word:esto
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: así
+                base: así
+                reading: así
+                item: es:word:así
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: They looked for the child all night. (use se, el niño)
+          answer:
+            text: Se buscó al niño toda la noche.
+            tiles:
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: buscó
+                base: buscar
+                reading: buscó
+                item: es:word:buscar
+              - surface: al
+                base: a
+                reading: al
+                item: es:word:a
+              - surface: niño
+                base: niño
+                reading: niño
+                item: es:word:niño
+              - surface: toda
+                base: todo
+                reading: toda
+                item: es:word:todo
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: noche
+                base: noche
+                reading: noche
+                item: es:word:noche
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+  - key: es-en:b1:science-news:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:b1:science-news:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What do we breathe?”?
+          options:
+            - text: oxígeno
+            - text: carbón
+            - text: masa
+            - text: un milímetro
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Se han hecho muchos avances en biología.” mean?
+          options:
+            - text: Biology was not very advanced.
+            - text: Biologists have made one advance.
+            - text: Many advances have been made in biology.
+            - text: Biology has many experts.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Somebody who looks for new knowledge is an…
+          options:
+            - text: sujeto
+            - text: experimento
+            - text: investigador
+            - text: antioxidante
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: One never knows how an experiment will end.
+          before: ''
+          after: ' nunca sabe cómo terminará un experimento.'
+          accept:
+            - text: Uno
+            - text: Una
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Two new particles were discovered. (use se, descubrir)
+          before: 'Se '
+          after: ' dos partículas nuevas.'
+          accept:
+            - text: descubrieron
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Species evolve slowly. (use evolucionar)
+          before: 'Las especies '
+          after: ' despacio.'
+          accept:
+            - text: evolucionan
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Nuclear energy is very powerful. (use potente)
+          answer:
+            text: La energía nuclear es muy potente.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: energía
+                base: energía
+                reading: energía
+                item: es:word:energía
+              - surface: nuclear
+                base: nuclear
+                reading: nuclear
+                item: es:word:nuclear
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: potente
+                base: potente
+                reading: potente
+                item: es:word:potente
+          distractors:
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+            - surface: potencia
+              base: potencia
+              reading: potencia
+              item: es:word:potencia
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The human eye does not perceive these particles. (use percibir)
+          answer:
+            text: El ojo humano no percibe estas partículas.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: ojo
+                base: ojo
+                reading: ojo
+                item: es:word:ojo
+              - surface: humano
+                base: humano
+                reading: humano
+                item: es:word:humano
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: percibe
+                base: percibir
+                reading: percibe
+                item: es:word:percibir
+              - surface: estas
+                base: este
+                reading: estas
+                item: es:word:este
+              - surface: partículas
+                base: partícula
+                reading: partículas
+                item: es:word:partícula
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aula
+              match: classroom
+              item: es:word:aula
+            - term: asignatura
+              match: school subject
+              item: es:word:asignatura
+            - term: apunte
+              match: note
+              item: es:word:apunte
+            - term: apuntar
+              match: to point
+              item: es:word:apuntar
+            - term: sobresaliente
+              match: outstanding
+              item: es:word:sobresaliente
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: tesis
+              match: thesis
+              item: es:word:tesis
+            - term: doctorado
+              match: doctorate
+              item: es:word:doctorado
+            - term: máster
+              match: master's degree
+              item: es:word:máster
+            - term: pedagogía
+              match: pedagogy
+              item: es:word:pedagogía
+            - term: pedagogo
+              match: educator
+              item: es:word:pedagogo
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sociología
+              match: sociology
+              item: es:word:sociología
+            - term: filología
+              match: philology
+              item: es:word:filología
+            - term: filósofo
+              match: philosopher
+              item: es:word:filósofo
+            - term: historiador
+              match: historian
+              item: es:word:historiador
+            - term: intelectual
+              match: intellectual
+              item: es:word:intelectual
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inteligencia
+              match: intelligence
+              item: es:word:inteligencia
+            - term: lingüístico
+              match: linguistic
+              item: es:word:lingüístico
+            - term: prefijo
+              match: prefix
+              item: es:word:prefijo
+            - term: sufijo
+              match: suffix
+              item: es:word:sufijo
+            - term: sigla
+              match: acronym
+              item: es:word:sigla
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: abreviatura
+              match: abbreviation
+              item: es:word:abreviatura
+            - term: gramatical
+              match: grammar
+              item: es:word:gramatical
+            - term: conjugar
+              match: to conjugate
+              item: es:word:conjugar
+            - term: imperativo
+              match: imperative
+              item: es:word:imperativo
+            - term: bilingüe
+              match: bilingual
+              item: es:word:bilingüe
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: hispanohablante
+              match: Spanish-speaking
+              item: es:word:hispanohablante
+            - term: intérprete
+              match: interpreter
+              item: es:word:intérprete
+            - term: percepción
+              match: perception
+              item: es:word:percepción
+            - term: concentración
+              match: concentration
+              item: es:word:concentración
+            - term: distraer
+              match: to distract
+              item: es:word:distraer
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: clasificar
+              match: to classify
+              item: es:word:clasificar
+            - term: estudioso
+              match: studious
+              item: es:word:estudioso
+            - term: esfuerzo
+              match: effort
+              item: es:word:esfuerzo
+            - term: ceder
+              match: to give up
+              item: es:word:ceder
+            - term: comprometer
+              match: to commit
+              item: es:word:comprometer
