@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import type { AnalyzerToken, PackLesson } from '@manabi/core';
 import { loadAnalyzer } from '@manabi/importers';
 import { spanish } from '@manabi/lang-es';
+import { russian } from '@manabi/lang-ru';
 import { readPack } from './packFiles';
 
 // The repetition targets of the level plans (#449, #528, content/<course>/plan): every word
@@ -46,6 +47,13 @@ const spanishCourse: Course = {
   analyzer: 'lexicon-es',
   words: (tokens) => spanish.segment(tokens).flatMap((t) => (t.counted ? [[t.base]] : [])),
 };
+const russianCourse: Course = {
+  pack: 'content/ru-en',
+  planned: ['ru-en:a1:'],
+  complete: {},
+  analyzer: 'lexicon-ru',
+  words: (tokens) => russian.segment(tokens).flatMap((t) => (t.counted ? [[t.base]] : [])),
+};
 const packPath = (name: string) => join(__dirname, '../../../../..', name);
 // These read the whole pack, which grows with each level.
 jest.setTimeout(120_000);
@@ -74,7 +82,7 @@ function texts(payload: Payload): string[] {
   ];
 }
 
-describe.each([japanese, spanishCourse])(
+describe.each([japanese, spanishCourse, russianCourse])(
   '$pack',
   ({ pack: name, planned, complete, analyzer, words }) => {
     let pack: Awaited<ReturnType<typeof readPack>>;
@@ -115,7 +123,8 @@ describe.each([japanese, spanishCourse])(
         const linked = [...JSON.stringify(exercises).matchAll(/"item":"([a-z]+:word:[^"]+)"/g)];
         const read = exercises
           .flatMap((e) => texts(e.payload as Payload))
-          .flatMap((text) => words(analyze(text)))
+          // Russian lessons show the stress (во́ду), which the analyzer's words lack.
+          .flatMap((text) => words(analyze(text.replaceAll('\u0301', ''))))
           .flatMap((forms) => forms.map((f) => known(f ?? '', n)).find((keys) => keys) ?? []);
         return [...linked.map((m) => m[1]!), ...read];
       };

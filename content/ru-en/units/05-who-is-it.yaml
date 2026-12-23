@@ -1,0 +1,1201 @@
+# A1 unit 5. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:who-is-it
+section: ru-en:a1-1
+title: Who is it?
+status: published
+lessons:
+  - key: ru-en:a1:who-is-it:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:не
+      - ru:word:или
+      - ru:word:тоже
+      - ru:word:но
+      - ru:word:актёр
+      - ru:word:актриса
+      - ru:word:певец
+      - ru:word:певица
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама
+            - term: кто
+              match: who
+              item: ru:word:кто
+            - term: там
+              match: there
+              item: ru:word:там
+            - term: как
+              match: how
+              item: ru:word:как
+            - term: так
+              match: so
+              item: ru:word:так
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нос
+              match: nose
+              item: ru:word:нос
+            - term: рука́
+              match: hand
+              item: ru:word:рука
+            - term: река́
+              match: river
+              item: ru:word:река
+            - term: уро́к
+              match: lesson
+              item: ru:word:урок
+            - term: теа́тр
+              match: theater
+              item: ru:word:театр
+  - key: ru-en:a1:who-is-it:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:спортсмен
+      - ru:word:музыкант
+      - ru:word:артист
+      - ru:word:водитель
+      - ru:word:продавец
+      - ru:word:продавщица
+      - ru:word:преподаватель
+      - ru:word:ученик
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: а
+              match: and
+              item: ru:word:а
+            - term: тот
+              match: that
+              item: ru:word:тот
+            - term: он
+              match: he
+              item: ru:word:он
+            - term: она́
+              match: she
+              item: ru:word:она
+            - term: оно́
+              match: it
+              item: ru:word:оно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: рестора́н
+              match: restaurant
+              item: ru:word:ресторан
+            - term: метро́
+              match: subway
+              item: ru:word:метро
+            - term: ка́рта
+              match: map
+              item: ru:word:карта
+            - term: у́тро
+              match: morning
+              item: ru:word:утро
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама
+  - key: ru-en:a1:who-is-it:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:полицейский
+      - ru:word:милиционер
+      - ru:word:кассир
+      - ru:word:турист
+      - ru:word:пассажир
+      - ru:word:переводчик
+      - ru:word:автор
+      - ru:word:человек
+      - ru:word:люди
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нет
+              match: no
+              item: ru:word:нет
+            - term: вот
+              match: here is
+              item: ru:word:вот
+            - term: тут
+              match: here
+              item: ru:word:тут
+            - term: сестра́
+              match: sister
+              item: ru:word:сестра
+            - term: сок
+              match: juice
+              item: ru:word:сок
+  - key: ru-en:a1:who-is-it:ne-negation
+    type: grammar
+    title: 'Not: не'
+    status: published
+    items:
+      - ru:grammar:ne-negation
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am not a doctor.”?
+          options:
+            - text: Я не врач.
+            - text: Я нет врач.
+            - text: Не я врач.
+            - text: Я врач не.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “No, he is not a tourist.”?
+          options:
+            - text: Не, он нет тури́ст.
+            - text: Нет, он тури́ст.
+            - text: Нет, не тури́ст она́.
+            - text: Нет, он не тури́ст.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is not an actress but a singer.”?
+          options:
+            - text: Она́ актри́са, а не певи́ца.
+            - text: Она́ не актри́са, но нет певи́ца.
+            - text: Она́ нет актри́са, а певи́ца.
+            - text: Она́ не актри́са, а певи́ца.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Э́то не продаве́ц.” mean?
+          options:
+            - text: No, a salesman.
+            - text: There is no salesman.
+            - text: This is not a salesman.
+            - text: Is this a salesman?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Нет, она́ не студе́нтка.” mean?
+          options:
+            - text: No, she is not a student.
+            - text: She is a student.
+            - text: No, she is a student.
+            - text: She is no longer here.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Я не арти́ст, а води́тель.” mean?
+          options:
+            - text: I am a performer, not a driver.
+            - text: I am not a performer but a driver.
+            - text: I am a performer and a driver.
+            - text: I am neither a performer nor a driver.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where does “не” go?
+          options:
+            - text: at the end
+            - text: right before the word it denies
+            - text: always first
+            - text: after the noun
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ты музыка́нт?” You are not. What do you say?
+          options:
+            - text: Нет, я музыка́нт.
+            - text: Не, музыка́нт.
+            - text: Нет, я не музыка́нт.
+            - text: Да, я не музыка́нт.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Он не учи́тель, ___ врач.” Which word is missing?
+          options:
+            - text: и
+            - text: да
+            - text: а
+            - text: нет
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word is the short answer “no”?
+          options:
+            - text: нет
+            - text: не
+            - text: но
+            - text: ну
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am not a student. (a man)
+          before: 'Я '
+          after: ' студе́нт.'
+          accept:
+            - text: не
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: No, this is not my friend.
+          before: ''
+          after: ', э́то не друг.'
+          accept:
+            - text: Нет
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He is not a doctor but a teacher.
+          before: 'Он не врач, '
+          after: ' учи́тель.'
+          accept:
+            - text: а
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is not dad.
+          before: 'Э́то '
+          after: ' па́па.'
+          accept:
+            - text: не
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She is not a teacher but a doctor.
+          before: 'Она́ '
+          after: ' учи́тельница, а врач.'
+          accept:
+            - text: не
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They are not here.
+          before: 'Они́ '
+          after: ' тут.'
+          accept:
+            - text: не
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am not a musician.
+          answer:
+            text: Я не музыкант.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: музыкант
+                base: музыкант
+                reading: музыка́нт
+                item: ru:word:музыкант
+          distractors:
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+            - surface: но
+              base: но
+              reading: но
+              item: ru:word:но
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: No, he is not a singer.
+          answer:
+            text: Нет, он не певец.
+            tiles:
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: певец
+                base: певец
+                reading: певе́ц
+                item: ru:word:певец
+          distractors:
+            - surface: но
+              base: но
+              reading: но
+              item: ru:word:но
+            - surface: она
+              base: она
+              reading: она́
+              item: ru:word:она
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This is not a car but a bank.
+          answer:
+            text: Это не машина, а банк.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: машина
+                base: машина
+                reading: маши́на
+                item: ru:word:машина
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: банк
+                base: банк
+                reading: банк
+                item: ru:word:банк
+          distractors:
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+            - surface: но
+              base: но
+              reading: но
+              item: ru:word:но
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: She is not a singer but an actress.
+          answer:
+            text: Она не певица, а актриса.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: певица
+                base: певица
+                reading: певи́ца
+                item: ru:word:певица
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: актриса
+                base: актриса
+                reading: актри́са
+                item: ru:word:актриса
+          distractors:
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+            - surface: но
+              base: но
+              reading: но
+              item: ru:word:но
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: We are not here.
+          answer:
+            text: Мы не тут.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+          distractors:
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+            - surface: вы
+              base: вы
+              reading: вы
+              item: ru:word:вы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: No, I am not a driver.
+          answer:
+            text: Нет, я не водитель.
+            tiles:
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: водитель
+                base: водитель
+                reading: води́тель
+                item: ru:word:водитель
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He is not there but here.
+          answer:
+            text: Он не там, а тут.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+  - key: ru-en:a1:who-is-it:yes-no-questions
+    type: grammar
+    title: Questions without any new word
+    status: published
+    items:
+      - ru:grammar:yes-no-questions
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Is he a driver?”?
+          options:
+            - text: Води́тель он кто?
+            - text: Он вот води́тель?
+            - text: Кто води́тель?
+            - text: Он води́тель?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Are you a performer too? (to a friend)”?
+          options:
+            - text: Ты арти́ст и́ли?
+            - text: Вы то́же арти́ст?
+            - text: Ты то́же арти́ст?
+            - text: То́же ты?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Is this a salesman or a cashier?”?
+          options:
+            - text: Э́то продаве́ц и касси́р?
+            - text: Э́то продаве́ц, а касси́р?
+            - text: Э́то не продаве́ц, а касси́р?
+            - text: Э́то продаве́ц и́ли касси́р?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Он полице́йский и́ли милиционе́р?” mean?
+          options:
+            - text: Is he a police officer or a militia officer?
+            - text: He is a police officer, not a militia officer.
+            - text: Are they police officers?
+            - text: Is he not a police officer?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Я то́же перево́дчик.” mean?
+          options:
+            - text: I am only a translator.
+            - text: I am a translator too.
+            - text: Am I a translator?
+            - text: I am not a translator.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: “Ты спортсме́н?” You are. What do you say?
+          options:
+            - text: Да, ты спортсме́н.
+            - text: Да, есть.
+            - text: Да, спортсме́н.
+            - text: Нет, спортсме́н.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What turns “Он а́втор” into a question?
+          options:
+            - text: a new word order
+            - text: the voice
+            - text: the word и́ли
+            - text: the word нет
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means “or”?
+          options:
+            - text: и
+            - text: то́же
+            - text: но
+            - text: и́ли
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Я музыка́нт. А ты?” You are one too. What do you say?
+          options:
+            - text: Я то́же музыка́нт.
+            - text: Я не музыка́нт.
+            - text: Ты то́же музыка́нт.
+            - text: Я и́ли музыка́нт.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where does the voice jump up in “Она́ актри́са?”, when you ask about the
+            job?
+          options:
+            - text: on она́
+            - text: on актри́са
+            - text: nowhere
+            - text: after the end
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Is this a man or a woman?
+          before: 'Э́то мужчи́на '
+          after: ' же́нщина?'
+          accept:
+            - text: и́ли
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am a pupil too.
+          before: 'Я '
+          after: ' учени́к.'
+          accept:
+            - text: то́же
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Are you a passenger? (polite)
+          before: ''
+          after: ' пассажи́р?'
+          accept:
+            - text: Вы
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Is he a singer? Yes, a singer.
+          before: 'Он певе́ц? Да, '
+          after: .
+          accept:
+            - text: певе́ц
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Is she an actress?
+          before: ''
+          after: ' актри́са?'
+          accept:
+            - text: Она́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Is he the author or the translator?
+          before: 'Он а́втор '
+          after: ' перево́дчик?'
+          accept:
+            - text: и́ли
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Are you a tourist too? (polite)
+          answer:
+            text: Вы тоже турист?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: тоже
+                base: тоже
+                reading: то́же
+                item: ru:word:тоже
+              - surface: турист
+                base: турист
+                reading: тури́ст
+                item: ru:word:турист
+          distractors:
+            - surface: или
+              base: или
+              reading: и́ли
+              item: ru:word:или
+            - surface: ты
+              base: ты
+              reading: ты
+              item: ru:word:ты
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Is he a teacher or a pupil?
+          answer:
+            text: Он учитель или ученик?
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: учитель
+                base: учитель
+                reading: учи́тель
+                item: ru:word:учитель
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: ученик
+                base: ученик
+                reading: учени́к
+                item: ru:word:ученик
+          distractors:
+            - surface: тоже
+              base: тоже
+              reading: то́же
+              item: ru:word:тоже
+            - surface: не
+              base: не
+              reading: не
+              item: ru:word:не
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Is this the driver?
+          answer:
+            text: Это водитель?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: водитель
+                base: водитель
+                reading: води́тель
+                item: ru:word:водитель
+          distractors:
+            - surface: или
+              base: или
+              reading: и́ли
+              item: ru:word:или
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I am a person too!
+          answer:
+            text: Я тоже человек!
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: тоже
+                base: тоже
+                reading: то́же
+                item: ru:word:тоже
+              - surface: человек
+                base: человек
+                reading: челове́к
+                item: ru:word:человек
+          distractors:
+            - surface: или
+              base: или
+              reading: и́ли
+              item: ru:word:или
+            - surface: не
+              base: не
+              reading: не
+              item: ru:word:не
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Yes, he is a salesman too.
+          answer:
+            text: Да, он тоже продавец.
+            tiles:
+              - surface: да
+                base: да
+                reading: да
+                item: ru:word:да
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: тоже
+                base: тоже
+                reading: то́же
+                item: ru:word:тоже
+              - surface: продавец
+                base: продавец
+                reading: продаве́ц
+                item: ru:word:продавец
+          distractors:
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+            - surface: или
+              base: или
+              reading: и́ли
+              item: ru:word:или
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is she a singer or an actress?
+          answer:
+            text: Она певица или актриса?
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: певица
+                base: певица
+                reading: певи́ца
+                item: ru:word:певица
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: актриса
+                base: актриса
+                reading: актри́са
+                item: ru:word:актриса
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Is this tea or coffee?
+          answer:
+            text: Это чай или кофе?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: чай
+                base: чай
+                reading: чай
+                item: ru:word:чай
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: кофе
+                base: кофе
+                reading: ко́фе
+                item: ru:word:кофе
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+  - key: ru-en:a1:who-is-it:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:who-is-it:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He is not a doctor. Is he a driver?”?
+          options:
+            - text: Он врач. Он води́тель?
+            - text: Он не врач и́ли води́тель.
+            - text: Он не води́тель. Он врач?
+            - text: Он не врач. Он води́тель?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My name is Ivan, I am a driver.”?
+          options:
+            - text: Меня́ зову́т Ива́н, я води́тель.
+            - text: Его́ зову́т Ива́н, я води́тель.
+            - text: Я зову́т Ива́н, води́тель.
+            - text: Меня́ зову́т Ива́н, он води́тель.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word means a woman who sings?
+          options:
+            - text: певе́ц
+            - text: певи́ца
+            - text: актри́са
+            - text: продавщи́ца
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Вы врач?” “Нет, я ___ врач.” Which word is missing?
+          options:
+            - text: не
+            - text: нет
+            - text: но
+            - text: и́ли
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ продавщи́ца, а он касси́р.” mean?
+          options:
+            - text: He is a salesman, and she is a cashier.
+            - text: She is a saleswoman, and he is a cashier.
+            - text: They are cashiers.
+            - text: She is not a saleswoman but a cashier.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What is your name? Are you a tourist? (polite)
+          before: 'Как '
+          after: ' зову́т? Вы тури́ст?'
+          accept:
+            - text: вас
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: No, I am not an athlete.
+          before: 'Нет, я '
+          after: ' спортсме́н.'
+          accept:
+            - text: не
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am a passenger too.
+          before: 'Я '
+          after: ' пассажи́р.'
+          accept:
+            - text: то́же
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Who is this? An actor or a singer?
+          answer:
+            text: Кто это? Актёр или певец?
+            tiles:
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: актёр
+                base: актёр
+                reading: актёр
+                item: ru:word:актёр
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: певец
+                base: певец
+                reading: певе́ц
+                item: ru:word:певец
+          distractors:
+            - surface: не
+              base: не
+              reading: не
+              item: ru:word:не
+            - surface: тоже
+              base: тоже
+              reading: то́же
+              item: ru:word:тоже
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He is not a teacher but a pupil.
+          answer:
+            text: Он не учитель, а ученик.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: учитель
+                base: учитель
+                reading: учи́тель
+                item: ru:word:учитель
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: ученик
+                base: ученик
+                reading: учени́к
+                item: ru:word:ученик
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: здра́вствуйте
+              match: hello
+              item: ru:word:здравствуйте
+            - term: до свида́ния
+              match: goodbye
+              item: ru:word:до_свидания
+            - term: пожа́луйста
+              match: please
+              item: ru:word:пожалуйста
+            - term: о́чень
+              match: very
+              item: ru:word:очень
+            - term: прия́тно
+              match: nice
+              item: ru:word:приятно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: и́мя
+              match: name
+              item: ru:word:имя
+            - term: звать
+              match: to call
+              item: ru:word:звать
+            - term: студе́нт
+              match: student
+              item: ru:word:студент
+            - term: учи́тель
+              match: teacher
+              item: ru:word:учитель
+            - term: врач
+              match: doctor
+              item: ru:word:врач
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: студе́нтка
+              match: student
+              item: ru:word:студентка
+            - term: учи́тельница
+              match: teacher
+              item: ru:word:учительница
+            - term: до́ктор
+              match: doctor
+              item: ru:word:доктор
+            - term: господи́н
+              match: Mr.
+              item: ru:word:господин
+            - term: госпожа́
+              match: Ms.
+              item: ru:word:госпожа
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: как дела́
+              match: how are you?
+              item: ru:word:как_дела
+            - term: извини́те
+              match: excuse me
+              item: ru:word:извините
+            - term: пло́хо
+              match: badly
+              item: ru:word:плохо
+            - term: норма́льно
+              match: fine
+              item: ru:word:нормально
+            - term: фами́лия
+              match: last name
+              item: ru:word:фамилия
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: о́тчество
+              match: patronymic
+              item: ru:word:отчество
+            - term: добро́ пожа́ловать
+              match: welcome!
+              item: ru:word:добро_пожаловать
+            - term: я
+              match: I
+              item: ru:word:я
+            - term: ты
+              match: you
+              item: ru:word:ты
+            - term: мы
+              match: we
+              item: ru:word:мы

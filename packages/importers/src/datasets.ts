@@ -49,6 +49,8 @@ export const datasets = {
       `${TATOEBA}/per_language/jpn/jpn-eng_links.tsv.bz2`,
       `${TATOEBA}/per_language/spa/spa_sentences_detailed.tsv.bz2`,
       `${TATOEBA}/per_language/spa/spa-eng_links.tsv.bz2`,
+      `${TATOEBA}/per_language/rus/rus_sentences_detailed.tsv.bz2`,
+      `${TATOEBA}/per_language/rus/rus-eng_links.tsv.bz2`,
       `${TATOEBA}/user_languages.tar.bz2`,
     ],
   },

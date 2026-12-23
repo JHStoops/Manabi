@@ -1,0 +1,1183 @@
+# A1 unit 4. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:hello
+section: ru-en:a1-1
+title: Hello!
+status: published
+lessons:
+  - key: ru-en:a1:hello:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:здравствуйте
+      - ru:word:до_свидания
+      - ru:word:пожалуйста
+      - ru:word:очень
+      - ru:word:приятно
+      - ru:word:имя
+      - ru:word:звать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама
+            - term: кто
+              match: who
+              item: ru:word:кто
+            - term: там
+              match: there
+              item: ru:word:там
+            - term: как
+              match: how
+              item: ru:word:как
+            - term: так
+              match: so
+              item: ru:word:так
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нос
+              match: nose
+              item: ru:word:нос
+            - term: рука́
+              match: hand
+              item: ru:word:рука
+            - term: река́
+              match: river
+              item: ru:word:река
+            - term: уро́к
+              match: lesson
+              item: ru:word:урок
+            - term: теа́тр
+              match: theater
+              item: ru:word:театр
+  - key: ru-en:a1:hello:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:студент
+      - ru:word:студентка
+      - ru:word:учитель
+      - ru:word:учительница
+      - ru:word:врач
+      - ru:word:доктор
+      - ru:word:господин
+      - ru:word:госпожа
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: а
+              match: and
+              item: ru:word:а
+            - term: тот
+              match: that
+              item: ru:word:тот
+            - term: он
+              match: he
+              item: ru:word:он
+            - term: она́
+              match: she
+              item: ru:word:она
+            - term: оно́
+              match: it
+              item: ru:word:оно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: рестора́н
+              match: restaurant
+              item: ru:word:ресторан
+            - term: метро́
+              match: subway
+              item: ru:word:метро
+            - term: ка́рта
+              match: map
+              item: ru:word:карта
+            - term: у́тро
+              match: morning
+              item: ru:word:утро
+            - term: ма́ма
+              match: mom
+              item: ru:word:мама
+  - key: ru-en:a1:hello:ty-vy
+    type: grammar
+    title: 'Two words for “you”: ты and вы'
+    status: published
+    items:
+      - ru:grammar:ty-vy
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You are talking to a friend. Which word is “you”?
+          options:
+            - text: ты
+            - text: вы
+            - text: мы
+            - text: он
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You are talking to a doctor you do not know. Which word is “you”?
+          options:
+            - text: ты
+            - text: вы
+            - text: они́
+            - text: я
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You are talking to two friends at once. Which word is “you”?
+          options:
+            - text: вы
+            - text: ты
+            - text: он
+            - text: она́
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: You meet your teacher in the street. What do you say?
+          options:
+            - text: Приве́т!
+            - text: Пока́!
+            - text: Здра́вствуйте!
+            - text: Нет!
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: You are leaving a bank. What do you say?
+          options:
+            - text: Пока́!
+            - text: Приве́т!
+            - text: Как дела́?
+            - text: До свида́ния!
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Hello! Are you a doctor?”?
+          options:
+            - text: Здра́вствуйте! Вы врач?
+            - text: Приве́т! Ты врач?
+            - text: До свида́ния! Вы врач?
+            - text: Здра́вствуйте! Он врач?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Hi! Are you a student?”?
+          options:
+            - text: Приве́т! Ты студе́нт?
+            - text: Здра́вствуйте! Вы студе́нт?
+            - text: Пока́! Ты студе́нт?
+            - text: Приве́т! Он студе́нт?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “Goodbye, and thank you! (to a stranger)”?
+          options:
+            - text: Пока́, спаси́бо!
+            - text: До свида́ния, спаси́бо!
+            - text: Приве́т, спаси́бо!
+            - text: Здра́вствуйте, спаси́бо!
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Вы студе́нт?” mean?
+          options:
+            - text: Are you a student? (polite)
+            - text: Are you a student? (to a friend)
+            - text: Is he a student?
+            - text: We are students.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “Кто ты?” mean?
+          options:
+            - text: Who are you? (to a stranger)
+            - text: Who are you? (to a child)
+            - text: Who is he?
+            - text: Who are they?
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Hi! Who are you? (to a boy)
+          before: 'Приве́т! Кто '
+          after: '?'
+          accept:
+            - text: ты
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Hello! Are you a teacher? (polite)
+          before: 'Здра́вствуйте! '
+          after: ' учи́тель?'
+          accept:
+            - text: Вы
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Hello, doctor!
+          before: ''
+          after: ', до́ктор!'
+          accept:
+            - text: Здра́вствуйте
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Goodbye, doctor!
+          before: ''
+          after: ', до́ктор!'
+          accept:
+            - text: До свида́ния
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am here. And you? (to two friends)
+          before: 'Я тут. А '
+          after: '?'
+          accept:
+            - text: вы
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please, this is tea.
+          before: ''
+          after: ', э́то чай.'
+          accept:
+            - text: Пожа́луйста
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Hello! Who are you? (polite)
+          answer:
+            text: Здравствуйте! Кто вы?
+            tiles:
+              - surface: здравствуйте
+                base: здравствуйте
+                reading: здра́вствуйте
+                item: ru:word:здравствуйте
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+          distractors:
+            - surface: ты
+              base: ты
+              reading: ты
+              item: ru:word:ты
+            - surface: привет
+              base: привет
+              reading: приве́т
+              item: ru:word:привет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Hi! Are you a student? (to a young woman)
+          answer:
+            text: Привет! Ты студентка?
+            tiles:
+              - surface: привет
+                base: привет
+                reading: приве́т
+                item: ru:word:привет
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: студентка
+                base: студентка
+                reading: студе́нтка
+                item: ru:word:студентка
+          distractors:
+            - surface: вы
+              base: вы
+              reading: вы
+              item: ru:word:вы
+            - surface: студент
+              base: студент
+              reading: студе́нт
+              item: ru:word:студент
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am a student, and you? (to a friend)
+          answer:
+            text: Я студент, а ты?
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: студент
+                base: студент
+                reading: студе́нт
+                item: ru:word:студент
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+          distractors:
+            - surface: вы
+              base: вы
+              reading: вы
+              item: ru:word:вы
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: I am a student, and you? (polite)
+          answer:
+            text: Я студент, а вы?
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: студент
+                base: студент
+                reading: студе́нт
+                item: ru:word:студент
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+          distractors:
+            - surface: ты
+              base: ты
+              reading: ты
+              item: ru:word:ты
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Are you a doctor or not? No? Goodbye!
+          answer:
+            text: Вы врач? Нет? До свидания!
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: врач
+                base: врач
+                reading: врач
+                item: ru:word:врач
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: до свидания
+                base: до свидания
+                reading: до свида́ния
+                item: ru:word:до_свидания
+          distractors:
+            - surface: ты
+              base: ты
+              reading: ты
+              item: ru:word:ты
+            - surface: пока
+              base: пока
+              reading: пока́
+              item: ru:word:пока
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Hello! Are you the doctor? (polite)
+          answer:
+            text: Здравствуйте! Вы доктор?
+            tiles:
+              - surface: здравствуйте
+                base: здравствуйте
+                reading: здра́вствуйте
+                item: ru:word:здравствуйте
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: доктор
+                base: доктор
+                reading: до́ктор
+                item: ru:word:доктор
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Hi! And who are you? (to a child)
+          answer:
+            text: Привет! А ты кто?
+            tiles:
+              - surface: привет
+                base: привет
+                reading: приве́т
+                item: ru:word:привет
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+  - key: ru-en:a1:hello:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:как_дела
+      - ru:word:извините
+      - ru:word:плохо
+      - ru:word:нормально
+      - ru:word:фамилия
+      - ru:word:отчество
+      - ru:word:добро_пожаловать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нет
+              match: no
+              item: ru:word:нет
+            - term: вот
+              match: here is
+              item: ru:word:вот
+            - term: тут
+              match: here
+              item: ru:word:тут
+            - term: сестра́
+              match: sister
+              item: ru:word:сестра
+            - term: сок
+              match: juice
+              item: ru:word:сок
+  - key: ru-en:a1:hello:menya-zovut
+    type: grammar
+    title: My name is…
+    status: published
+    items:
+      - ru:grammar:menya-zovut
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My name is Anna.”?
+          options:
+            - text: Тебя́ зову́т А́нна.
+            - text: Я зову́т А́нна.
+            - text: Её зову́т А́нна.
+            - text: Меня́ зову́т А́нна.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What's your name? (to a child)”?
+          options:
+            - text: Как вас зову́т?
+            - text: Как тебя́ зову́т?
+            - text: Кто тебя́ зову́т?
+            - text: Как меня́ зову́т?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What's your name? (to a stranger)”?
+          options:
+            - text: Как тебя́ зову́т?
+            - text: Как вы зову́т?
+            - text: Как вас зову́т?
+            - text: Как их зову́т?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “His name is Oleg.”?
+          options:
+            - text: Её зову́т Оле́г.
+            - text: Он зову́т Оле́г.
+            - text: Меня́ зову́т Оле́г.
+            - text: Его́ зову́т Оле́г.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Её зову́т О́льга.” mean?
+          options:
+            - text: His name is Olga.
+            - text: My name is Olga.
+            - text: Her name is Olga.
+            - text: Olga is calling her.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Как их зову́т?” mean?
+          options:
+            - text: What is his name?
+            - text: What are their names?
+            - text: What is your name?
+            - text: How are they?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Someone says “Меня́ зову́т Ива́н”. What do you answer?
+          options:
+            - text: До свида́ния!
+            - text: Норма́льно.
+            - text: О́чень прия́тно!
+            - text: Пожа́луйста.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 'Which word do you use to ask for a name: “___ вас зову́т?”'
+          options:
+            - text: Как
+            - text: Кто
+            - text: Что
+            - text: Вот
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is “фами́лия”?
+          options:
+            - text: the family
+            - text: the last name
+            - text: the first name
+            - text: the wife
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does the г in “его́” sound?
+          options:
+            - text: like g
+            - text: like h
+            - text: like v
+            - text: It is silent
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My name is Maksim.
+          before: ''
+          after: ' зову́т Макси́м.'
+          accept:
+            - text: Меня́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My name is Lena.
+          before: 'Меня́ '
+          after: ' Ле́на.'
+          accept:
+            - text: зову́т
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What's your name? (to a friend)
+          before: 'Как '
+          after: ' зову́т?'
+          accept:
+            - text: тебя́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What's your name? (polite)
+          before: 'Как '
+          after: ' зову́т?'
+          accept:
+            - text: вас
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What's her name?
+          before: 'Как '
+          after: ' зову́т?'
+          accept:
+            - text: её
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Nice to meet you! My name is Ivan.
+          before: 'О́чень '
+          after: '! Меня́ зову́т Ива́н.'
+          accept:
+            - text: прия́тно
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Hello! My name is Olga.
+          answer:
+            text: Здравствуйте! Меня зовут Ольга.
+            tiles:
+              - surface: здравствуйте
+                base: здравствуйте
+                reading: здра́вствуйте
+                item: ru:word:здравствуйте
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+              - surface: Ольга
+                base: Ольга
+                reading: О́льга
+          distractors:
+            - surface: я
+              base: я
+              reading: я
+              item: ru:word:я
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Hi! What's your name? (to a child)
+          answer:
+            text: Привет! Как тебя зовут?
+            tiles:
+              - surface: привет
+                base: привет
+                reading: приве́т
+                item: ru:word:привет
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: тебя
+                base: ты
+                reading: тебя́
+                item: ru:word:ты
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+          distractors:
+            - surface: вас
+              base: вы
+              reading: вас
+              item: ru:word:вы
+            - surface: что
+              base: что
+              reading: что
+              item: ru:word:что
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: What is his name?
+          answer:
+            text: Как его зовут?
+            tiles:
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: его
+                base: он
+                reading: его́
+                item: ru:word:он
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My name is Oleg, and you? (polite)
+          answer:
+            text: Меня зовут Олег, а вас?
+            tiles:
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+              - surface: Олег
+                base: Олег
+                reading: Оле́г
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+          distractors:
+            - surface: вы
+              base: вы
+              reading: вы
+              item: ru:word:вы
+            - surface: я
+              base: я
+              reading: я
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: Her name is Anna, she is a doctor.
+          answer:
+            text: Её зовут Анна, она врач.
+            tiles:
+              - surface: её
+                base: она
+                reading: её
+                item: ru:word:она
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+              - surface: Анна
+                base: Анна
+                reading: А́нна
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: врач
+                base: врач
+                reading: врач
+                item: ru:word:врач
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Excuse me, what is your name? (polite)
+          answer:
+            text: Извините, как вас зовут?
+            tiles:
+              - surface: извините
+                base: извините
+                reading: извини́те
+                item: ru:word:извините
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: And what is your name? (to a friend)
+          answer:
+            text: А как тебя зовут?
+            tiles:
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: тебя
+                base: ты
+                reading: тебя́
+                item: ru:word:ты
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+  - key: ru-en:a1:hello:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:hello:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How are things? Fine, thank you.”?
+          options:
+            - text: Как дела́? Пло́хо, спаси́бо.
+            - text: Как дела́? Норма́льно, спаси́бо.
+            - text: Как зову́т? Норма́льно, спаси́бо.
+            - text: Кто там? Хорошо́, спаси́бо.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: A friend asks “Как дела́?”. What can you answer?
+          options:
+            - text: Меня́ зову́т А́нна.
+            - text: О́чень прия́тно.
+            - text: До свида́ния.
+            - text: Хорошо́, спаси́бо!
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You step on someone's foot. What do you say?
+          options:
+            - text: Извини́те!
+            - text: Пожа́луйста!
+            - text: Спаси́бо!
+            - text: Добро́ пожа́ловать!
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Добро́ пожа́ловать!” mean?
+          options:
+            - text: You are welcome!
+            - text: Welcome!
+            - text: Please come back!
+            - text: Goodbye!
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ врач, а он учи́тель.” mean?
+          options:
+            - text: He is a doctor, and she is a teacher.
+            - text: She is a doctor, and he is a teacher.
+            - text: She is a teacher, and he is a doctor.
+            - text: They are doctors.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Hello! How are things?
+          before: 'Здра́вствуйте! '
+          after: '?'
+          accept:
+            - text: Как дела́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Her name is Olga.
+          before: ''
+          after: ' зову́т О́льга.'
+          accept:
+            - text: Её
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is tea. Please!
+          before: 'Э́то чай. '
+          after: '!'
+          accept:
+            - text: Пожа́луйста
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My name is Maksim, I am a student.
+          answer:
+            text: Меня зовут Максим, я студент.
+            tiles:
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: зовут
+                base: звать
+                reading: зову́т
+                item: ru:word:звать
+              - surface: Максим
+                base: максима
+                reading: Макси́м
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: студент
+                base: студент
+                reading: студе́нт
+                item: ru:word:студент
+          distractors:
+            - surface: его
+              base: он
+              reading: его́
+              item: ru:word:он
+            - surface: ты
+              base: ты
+              reading: ты
+              item: ru:word:ты
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Excuse me, are you a teacher? (to a woman)
+          answer:
+            text: Извините, вы учительница?
+            tiles:
+              - surface: извините
+                base: извините
+                reading: извини́те
+                item: ru:word:извините
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: учительница
+                base: учительница
+                reading: учи́тельница
+                item: ru:word:учительница
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: я
+              match: I
+              item: ru:word:я
+            - term: ты
+              match: you
+              item: ru:word:ты
+            - term: мы
+              match: we
+              item: ru:word:мы
+            - term: они́
+              match: they
+              item: ru:word:они
+            - term: что
+              match: what
+              item: ru:word:что
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: вы
+              match: you
+              item: ru:word:вы
+            - term: чай
+              match: tea
+              item: ru:word:чай
+            - term: сын
+              match: son
+              item: ru:word:сын
+            - term: ещё
+              match: more
+              item: ru:word:ещё
+            - term: муж
+              match: husband
+              item: ru:word:муж
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: жена́
+              match: wife
+              item: ru:word:жена
+            - term: центр
+              match: center
+              item: ru:word:центр
+            - term: пло́щадь
+              match: square
+              item: ru:word:площадь
+            - term: шко́ла
+              match: school
+              item: ru:word:школа
+            - term: маши́на
+              match: car
+              item: ru:word:машина
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: семья́
+              match: family
+              item: ru:word:семья
+            - term: день
+              match: day
+              item: ru:word:день
+            - term: журна́л
+              match: magazine
+              item: ru:word:журнал
+            - term: я́блоко
+              match: apple
+              item: ru:word:яблоко
+            - term: же́нщина
+              match: woman
+              item: ru:word:женщина
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мужчи́на
+              match: man
+              item: ru:word:мужчина
+            - term: де́вушка
+              match: young woman
+              item: ru:word:девушка
+            - term: хорошо́
+              match: well
+              item: ru:word:хорошо
+            - term: спаси́бо
+              match: thank you
+              item: ru:word:спасибо
+            - term: па́па
+              match: dad
+              item: ru:word:папа

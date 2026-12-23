@@ -1,0 +1,1198 @@
+# A1 unit 10. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:languages
+section: ru-en:a1-1
+title: Languages
+status: published
+lessons:
+  - key: ru-en:a1:languages:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:говорить
+      - ru:word:понимать
+      - ru:word:знать
+      - ru:word:язык
+      - ru:word:русский
+      - ru:word:по-русски
+      - ru:word:по-английски
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: не
+              match: not
+              item: ru:word:не
+            - term: и́ли
+              match: or
+              item: ru:word:или
+            - term: то́же
+              match: also
+              item: ru:word:тоже
+            - term: но
+              match: but
+              item: ru:word:но
+            - term: актёр
+              match: actor
+              item: ru:word:актёр
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: учени́к
+              match: pupil
+              item: ru:word:ученик
+            - term: полице́йский
+              match: police officer
+              item: ru:word:полицейский
+            - term: милиционе́р
+              match: militia officer
+              item: ru:word:милиционер
+            - term: касси́р
+              match: cashier
+              item: ru:word:кассир
+            - term: тури́ст
+              match: tourist
+              item: ru:word:турист
+  - key: ru-en:a1:languages:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:английский
+      - ru:word:немецкий
+      - ru:word:французский
+      - ru:word:испанский
+      - ru:word:итальянский
+      - ru:word:китайский
+      - ru:word:японский
+      - ru:word:арабский
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: актри́са
+              match: actress
+              item: ru:word:актриса
+            - term: певе́ц
+              match: singer
+              item: ru:word:певец
+            - term: спортсме́н
+              match: athlete
+              item: ru:word:спортсмен
+            - term: музыка́нт
+              match: musician
+              item: ru:word:музыкант
+            - term: арти́ст
+              match: performer
+              item: ru:word:артист
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пассажи́р
+              match: passenger
+              item: ru:word:пассажир
+            - term: перево́дчик
+              match: translator
+              item: ru:word:переводчик
+            - term: а́втор
+              match: author
+              item: ru:word:автор
+            - term: челове́к
+              match: person
+              item: ru:word:человек
+            - term: лю́ди
+              match: people
+              item: ru:word:люди
+  - key: ru-en:a1:languages:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:слово
+      - ru:word:русский_язык
+      - ru:word:немного
+      - ru:word:быстро
+      - ru:word:по-французски
+      - ru:word:по-испански
+      - ru:word:хороший
+      - ru:word:учить
+      - ru:word:словарь
+      - ru:word:буква
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: певи́ца
+              match: singer
+              item: ru:word:певица
+            - term: води́тель
+              match: driver
+              item: ru:word:водитель
+            - term: продаве́ц
+              match: salesman
+              item: ru:word:продавец
+            - term: продавщи́ца
+              match: saleswoman
+              item: ru:word:продавщица
+            - term: преподава́тель
+              match: teacher
+              item: ru:word:преподаватель
+  - key: ru-en:a1:languages:second-conjugation
+    type: grammar
+    title: 'I speak, you speak: verbs like говори́ть'
+    status: published
+    items:
+      - ru:grammar:second-conjugation
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I speak Russian.”?
+          options:
+            - text: Я говори́т по-ру́сски.
+            - text: Я говорю́ по-ру́сски.
+            - text: Я говорю́ ру́сский.
+            - text: Я говори́ть по-ру́сски.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you speak English? (polite)”?
+          options:
+            - text: Вы говоре́те по-англи́йски?
+            - text: Вы говоря́т по-англи́йски?
+            - text: Вы говори́те по-англи́йски?
+            - text: Ты говори́те по-англи́йски?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They speak fast.”?
+          options:
+            - text: Они́ говорю́т бы́стро.
+            - text: Они́ говори́т бы́стро.
+            - text: Они́ говори́м бы́стро.
+            - text: Они́ говоря́т бы́стро.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't understand.”?
+          options:
+            - text: Я не понима́ешь.
+            - text: Я нет понима́ю.
+            - text: Я не понима́ть.
+            - text: Я не понима́ю.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Извини́те, я не зна́ю.” mean?
+          options:
+            - text: Excuse me, I don't know.
+            - text: Excuse me, I don't understand.
+            - text: Excuse me, I don't work.
+            - text: Excuse me, who knows?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Мы у́чим ру́сский язы́к.” mean?
+          options:
+            - text: We are learning Russian.
+            - text: We speak Russian.
+            - text: They are learning Russian.
+            - text: We know Russian.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which ending goes with “он” in “говори́ть”?
+          options:
+            - text: -ет
+            - text: -ят
+            - text: -ют
+            - text: -ит
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verb is like “рабо́тать”?
+          options:
+            - text: говори́ть
+            - text: понима́ть
+            - text: учи́ть
+            - text: жить
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Ты ___ по-францу́зски?” Which word is missing?
+          options:
+            - text: говоре́шь
+            - text: говори́т
+            - text: говори́те
+            - text: говори́шь
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone speaks too fast. What do you say?
+          options:
+            - text: Извини́те, я не понима́ю.
+            - text: Извини́те, я понима́ю.
+            - text: О́чень прия́тно.
+            - text: Я не говори́те.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My wife speaks Spanish.
+          before: 'Моя́ жена́ '
+          after: ' по-испа́нски.'
+          accept:
+            - text: говори́т
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We speak Russian at home.
+          before: 'До́ма мы '
+          after: ' по-ру́сски.'
+          accept:
+            - text: говори́м
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do you understand? (polite)
+          before: 'Вы '
+          after: '?'
+          accept:
+            - text: понима́ете
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I know this word: “дом”.'
+          before: 'Я '
+          after: ' сло́во «дом».'
+          accept:
+            - text: зна́ю
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are learning Russian.
+          before: 'Они́ '
+          after: ' ру́сский язы́к.'
+          accept:
+            - text: у́чат
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You speak well! (to a friend)
+          before: 'Ты хорошо́ '
+          after: '!'
+          accept:
+            - text: говори́шь
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: я
+          word: говори́ть
+          accept:
+            - text: говорю́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: они́
+          word: говори́ть
+          accept:
+            - text: говоря́т
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: ты
+          word: понима́ть
+          accept:
+            - text: понима́ешь
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: он
+          word: знать
+          accept:
+            - text: зна́ет
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I speak French a little.
+          answer:
+            text: Я немного говорю по-французски.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: немного
+                base: немного
+                reading: немно́го
+                item: ru:word:немного
+              - surface: говорю
+                base: говорить
+                reading: говорю́
+                item: ru:word:говорить
+              - surface: по-французски
+                base: по-французски
+                reading: по-францу́зски
+                item: ru:word:по-французски
+          distractors:
+            - surface: говорит
+              base: говорить
+              reading: говори́т
+              item: ru:word:говорить
+            - surface: французский
+              base: французский
+              reading: францу́зский
+              item: ru:word:французский
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+            - - 0
+              - 2
+              - 1
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He speaks fast, and I don't understand.
+          answer:
+            text: Он говорит быстро, и я не понимаю.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: говорит
+                base: говорить
+                reading: говори́т
+                item: ru:word:говорить
+              - surface: быстро
+                base: быстро
+                reading: бы́стро
+                item: ru:word:быстро
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: понимаю
+                base: понимать
+                reading: понима́ю
+                item: ru:word:понимать
+          distractors:
+            - surface: говорю
+              base: говорить
+              reading: говорю́
+              item: ru:word:говорить
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do your parents speak English? (to a friend)
+          answer:
+            text: Твои родители говорят по-английски?
+            tiles:
+              - surface: твои
+                base: твой
+                reading: твои́
+                item: ru:word:твой
+              - surface: родители
+                base: родители
+                reading: роди́тели
+                item: ru:word:родители
+              - surface: говорят
+                base: говорить
+                reading: говоря́т
+                item: ru:word:говорить
+              - surface: по-английски
+                base: по-английски
+                reading: по-англи́йски
+                item: ru:word:по-английски
+          distractors:
+            - surface: говорит
+              base: говорить
+              reading: говори́т
+              item: ru:word:говорить
+            - surface: английский
+              base: английский
+              reading: англи́йский
+              item: ru:word:английский
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My brother knows Russian well.
+          answer:
+            text: Мой брат хорошо знает русский язык.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+              - surface: хорошо
+                base: хорошо
+                reading: хорошо́
+                item: ru:word:хорошо
+              - surface: знает
+                base: знать
+                reading: зна́ет
+                item: ru:word:знать
+              - surface: русский язык
+                base: русский язык
+                reading: ру́сский язы́к
+                item: ru:word:русский_язык
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+            - - 4
+              - 0
+              - 1
+              - 3
+              - 2
+  - key: ru-en:a1:languages:po-russki
+    type: grammar
+    title: По-ру́сски or ру́сский язы́к?
+    status: published
+    items:
+      - ru:grammar:po-russki
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am learning Russian.”?
+          options:
+            - text: Я учу́ по-ру́сски.
+            - text: Я говорю́ ру́сский язы́к.
+            - text: Я учу́ ру́сский язы́к.
+            - text: Я учу́ Ру́сский языка́.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She speaks Spanish.”?
+          options:
+            - text: Она́ говори́т по-испа́нски.
+            - text: Она́ говори́т испа́нский.
+            - text: Она́ зна́ет по-испа́нски язы́к.
+            - text: Она́ говори́т испа́нски.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What is this in English?”?
+          options:
+            - text: Как э́то англи́йский?
+            - text: Что по-англи́йски язы́к?
+            - text: Кто э́то по-англи́йски?
+            - text: Как э́то по-англи́йски?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Он хорошо́ зна́ет неме́цкий язы́к.” mean?
+          options:
+            - text: He speaks good French.
+            - text: He is learning German.
+            - text: He knows German well.
+            - text: He does not know German.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Вы понима́ете по-ру́сски?” mean?
+          options:
+            - text: Do you speak Russian?
+            - text: Do you understand Russian?
+            - text: Are you learning Russian?
+            - text: Are you Russian?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “А как э́то по-ру́сски?” mean?
+          options:
+            - text: And what is this in Russian?
+            - text: And how are things in Russia?
+            - text: And does he speak Russian?
+            - text: And where is this in Russia?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which verb goes with “по-ру́сски”?
+          options:
+            - text: учи́ть
+            - text: знать
+            - text: говори́ть
+            - text: жить
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verb goes with “кита́йский язы́к”?
+          options:
+            - text: говори́ть
+            - text: учи́ть
+            - text: рабо́тать
+            - text: жить
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is written correctly?
+          options:
+            - text: говори́ть по францу́зский
+            - text: говори́ть пофранцузски
+            - text: говори́ть по-францу́зски
+            - text: говори́ть По-Францу́зский
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which language do people speak in Italy?
+          options:
+            - text: испа́нский
+            - text: неме́цкий
+            - text: италья́нский
+            - text: ара́бский
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I speak English.
+          before: 'Я говорю́ '
+          after: .
+          accept:
+            - text: по-англи́йски
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My son is learning English.
+          before: 'Мой сын у́чит '
+          after: ' язы́к.'
+          accept:
+            - text: англи́йский
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How is this in French?
+          before: ''
+          after: ' э́то по-францу́зски?'
+          accept:
+            - text: Как
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do you know French? (to a friend)
+          before: 'Ты зна́ешь '
+          after: ' язы́к?'
+          accept:
+            - text: францу́зский
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They speak French at home.
+          before: 'До́ма они́ говоря́т '
+          after: .
+          accept:
+            - text: по-францу́зски
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is this in Russian?
+          before: 'Как э́то '
+          after: '?'
+          accept:
+            - text: по-ру́сски
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We are learning Japanese.
+          answer:
+            text: Мы учим японский язык.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: учим
+                base: учить
+                reading: у́чим
+                item: ru:word:учить
+              - surface: японский
+                base: японский
+                reading: япо́нский
+                item: ru:word:японский
+              - surface: язык
+                base: язык
+                reading: язы́к
+                item: ru:word:язык
+          distractors:
+            - surface: по-русски
+              base: по-русски
+              reading: по-ру́сски
+              item: ru:word:по-русски
+            - surface: говорим
+              base: говорить
+              reading: говори́м
+              item: ru:word:говорить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not speak Spanish.
+          answer:
+            text: Я не говорю по-испански.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: говорю
+                base: говорить
+                reading: говорю́
+                item: ru:word:говорить
+              - surface: по-испански
+                base: по-испански
+                reading: по-испа́нски
+                item: ru:word:по-испански
+          distractors:
+            - surface: испанский
+              base: испанский
+              reading: испа́нский
+              item: ru:word:испанский
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you know Italian? (polite)
+          answer:
+            text: Вы знаете итальянский язык?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: знаете
+                base: знать
+                reading: зна́ете
+                item: ru:word:знать
+              - surface: итальянский
+                base: итальянский
+                reading: италья́нский
+                item: ru:word:итальянский
+              - surface: язык
+                base: язык
+                reading: язы́к
+                item: ru:word:язык
+          distractors:
+            - surface: говорите
+              base: говорить
+              reading: говори́те
+              item: ru:word:говорить
+            - surface: по-русски
+              base: по-русски
+              reading: по-ру́сски
+              item: ru:word:по-русски
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Here is my dictionary, I am learning Arabic.
+          answer:
+            text: Вот мой словарь, я учу арабский язык.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: словарь
+                base: словарь
+                reading: слова́рь
+                item: ru:word:словарь
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: учу
+                base: учить
+                reading: учу́
+                item: ru:word:учить
+              - surface: арабский
+                base: арабский
+                reading: ара́бский
+                item: ru:word:арабский
+              - surface: язык
+                base: язык
+                reading: язы́к
+                item: ru:word:язык
+          distractors:
+            - surface: буква
+              base: буква
+              reading: бу́ква
+              item: ru:word:буква
+            - surface: говорю
+              base: говорить
+              reading: говорю́
+              item: ru:word:говорить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How do you say this in Russian?
+          answer:
+            text: Как это по-русски?
+            tiles:
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: по-русски
+                base: по-русски
+                reading: по-ру́сски
+                item: ru:word:по-русски
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 1
+              - 0
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: My daughter is learning Chinese.
+          answer:
+            text: Моя дочь учит китайский язык.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: дочь
+                base: дочь
+                reading: дочь
+                item: ru:word:дочь
+              - surface: учит
+                base: учить
+                reading: у́чит
+                item: ru:word:учить
+              - surface: китайский
+                base: китайский
+                reading: кита́йский
+                item: ru:word:китайский
+              - surface: язык
+                base: язык
+                reading: язы́к
+                item: ru:word:язык
+          distractors:
+            - surface: учу
+              base: учить
+              reading: учу́
+              item: ru:word:учить
+            - surface: по-русски
+              base: по-русски
+              reading: по-ру́сски
+              item: ru:word:по-русски
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He understands Russian well.
+          answer:
+            text: Он хорошо понимает по-русски.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: хорошо
+                base: хорошо
+                reading: хорошо́
+                item: ru:word:хорошо
+              - surface: понимает
+                base: понимать
+                reading: понима́ет
+                item: ru:word:понимать
+              - surface: по-русски
+                base: по-русски
+                reading: по-ру́сски
+                item: ru:word:по-русски
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+            - - 3
+              - 0
+              - 2
+              - 1
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:languages:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:languages:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Excuse me, do you speak English?”?
+          options:
+            - text: Извини́те, вы говори́те по-англи́йски?
+            - text: Извини́те, вы говори́те англи́йский?
+            - text: Извини́те, вы говоря́т по-англи́йски?
+            - text: Извини́те, вы у́чите по-англи́йски?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't know this word. (the word “пло́щадь”)”?
+          options:
+            - text: Я не зна́ю сло́во «пло́щадь».
+            - text: Я не понима́ю бу́кву.
+            - text: Я зна́ю сло́во «пло́щадь».
+            - text: Я не говорю́ сло́во «пло́щадь».
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you look up words in?
+          options:
+            - text: бу́ква
+            - text: а́дрес
+            - text: ка́рта
+            - text: слова́рь
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Ребёнок зна́ет бу́квы? Нет, не зна́ет.” mean?
+          options:
+            - text: Does the child know the words? Yes, he does.
+            - text: The child does not speak.
+            - text: Does the child know the letters? No, he does not.
+            - text: Is the child learning letters? Yes.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мы немно́го говори́м по-ру́сски.” mean?
+          options:
+            - text: We speak Russian fast.
+            - text: They speak a little Russian.
+            - text: We are learning Russian.
+            - text: We speak a little Russian.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She lives in Moscow and speaks Russian well.
+          before: 'Она́ живёт в Москве́ и '
+          after: ' говори́т по-ру́сски.'
+          accept:
+            - text: хорошо́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am learning German.
+          before: 'Я '
+          after: ' неме́цкий язы́к.'
+          accept:
+            - text: учу́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My husband speaks Chinese.
+          answer:
+            text: Мой муж говорит по-китайски.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: муж
+                base: муж
+                reading: муж
+                item: ru:word:муж
+              - surface: говорит
+                base: говорить
+                reading: говори́т
+                item: ru:word:говорить
+              - surface: по-китайски
+                base: по-китайски
+                reading: по-кита́йски
+          distractors:
+            - surface: говорят
+              base: говорить
+              reading: говоря́т
+              item: ru:word:говорить
+            - surface: китайский
+              base: китайский
+              reading: кита́йский
+              item: ru:word:китайский
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You speak very well! (polite)
+          answer:
+            text: Вы очень хорошо говорите!
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: хорошо
+                base: хорошо
+                reading: хорошо́
+                item: ru:word:хорошо
+              - surface: говорите
+                base: говорить
+                reading: говори́те
+                item: ru:word:говорить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: жить
+              match: to live
+              item: ru:word:жить
+            - term: рабо́тать
+              match: to work
+              item: ru:word:работать
+            - term: Росси́я
+              match: Russia
+              item: ru:word:Россия
+            - term: Москва́
+              match: Moscow
+              item: ru:word:Москва
+            - term: Петербу́рг
+              match: St. Petersburg
+              item: ru:word:Петербург
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: страна́
+              match: country
+              item: ru:word:страна
+            - term: столи́ца
+              match: capital
+              item: ru:word:столица
+            - term: дере́вня
+              match: village
+              item: ru:word:деревня
+            - term: университе́т
+              match: university
+              item: ru:word:университет
+            - term: институ́т
+              match: institute
+              item: ru:word:институт
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: магази́н
+              match: store
+              item: ru:word:магазин
+            - term: больни́ца
+              match: hospital
+              item: ru:word:больница
+            - term: библиоте́ка
+              match: library
+              item: ru:word:библиотека
+            - term: гости́ница
+              match: hotel
+              item: ru:word:гостиница
+            - term: по́чта
+              match: post office
+              item: ru:word:почта
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: апте́ка
+              match: pharmacy
+              item: ru:word:аптека
+            - term: у́лица
+              match: street
+              item: ru:word:улица
+            - term: проспе́кт
+              match: avenue
+              item: ru:word:проспект
+            - term: переу́лок
+              match: lane
+              item: ru:word:переулок
+            - term: а́дрес
+              match: address
+              item: ru:word:адрес
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: общежи́тие
+              match: dormitory
+              item: ru:word:общежитие
+            - term: тепе́рь
+              match: now
+              item: ru:word:теперь
+            - term: в
+              match: in
+              item: ru:word:в
+            - term: на
+              match: on
+              item: ru:word:на
+            - term: кварти́ра
+              match: apartment
+              item: ru:word:квартира
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сейча́с
+              match: now
+              item: ru:word:сейчас
+            - term: в
+              match: in
+              item: ru:word:в
+            - term: на
+              match: on
+              item: ru:word:на
+            - term: кварти́ра
+              match: apartment
+              item: ru:word:квартира
+            - term: ку́хня
+              match: kitchen
+              item: ru:word:кухня

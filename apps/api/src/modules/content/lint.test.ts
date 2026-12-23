@@ -90,11 +90,19 @@ describe('pack lint file checks', () => {
     WHOLE_PACK,
   );
 
-  // Tiles are compared exactly, so “es” and “Es” in one exercise would refuse a right answer.
   it(
-    'content/es-en has no two tiles that differ only in a capital letter (#528)',
+    'passes content/ru-en (#568)',
     async () => {
-      const { units } = await course('es-en');
+      expect(await lintPack(join(CONTENT, 'ru-en'), null)).toEqual([]);
+    },
+    WHOLE_PACK,
+  );
+
+  // Tiles are compared exactly, so “es” and “Es” in one exercise would refuse a right answer.
+  it.each(['es-en', 'ru-en'])(
+    'content/%s has no two tiles that differ only in a capital letter (#528)',
+    async (name) => {
+      const { units } = await course(name);
       const clashes = units
         .flatMap((u) => u.lessons)
         .flatMap((l) => l.exercises ?? [])

@@ -1,0 +1,1310 @@
+# A1 unit 1. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:first-letters
+section: ru-en:a1-1
+title: First letters
+status: published
+lessons:
+  - key: ru-en:a1:first-letters:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:мама
+      - ru:word:кто
+      - ru:word:там
+      - ru:word:как
+      - ru:word:так
+      - ru:word:а
+      - ru:word:тот
+  - key: ru-en:a1:first-letters:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:он
+      - ru:word:она
+      - ru:word:оно
+      - ru:word:нет
+      - ru:word:вот
+      - ru:word:тут
+      - ru:word:сестра
+      - ru:word:сок
+      - ru:word:нос
+  - key: ru-en:a1:first-letters:letters-easy
+    type: grammar
+    title: 'Letters you already know: А К М О Т'
+    status: published
+    items:
+      - ru:grammar:letters-easy
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What sound does the letter К make?
+          options:
+            - text: n in net
+            - text: k in skate
+            - text: r in red
+            - text: h in hat
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What sound does the letter М make?
+          options:
+            - text: n in net
+            - text: m in map
+            - text: w in wet
+            - text: t in stop
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word begins with the sound t?
+          options:
+            - text: ма́ма
+            - text: как
+            - text: там
+            - text: кто
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word begins with the sound m?
+          options:
+            - text: там
+            - text: ма́ма
+            - text: так
+            - text: кто
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: How many letters does the Russian alphabet have?
+          options:
+            - text: '33'
+            - text: '26'
+            - text: '23'
+            - text: '40'
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How do you read “как”?
+          options:
+            - text: sas
+            - text: kak
+            - text: tam
+            - text: mam
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you read “там”?
+          options:
+            - text: tam
+            - text: mat
+            - text: kam
+            - text: tak
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does “Ма́ма там.” mean?
+          options:
+            - text: Who is there?
+            - text: Mom is there.
+            - text: Mom is here.
+            - text: Mom is who?
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Кто там?” mean?
+          options:
+            - text: Mom is there.
+            - text: How is mom?
+            - text: What is that?
+            - text: Who is there?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is there?”?
+          options:
+            - text: Как там?
+            - text: Ма́ма там.
+            - text: Кто так?
+            - text: Кто там?
+          correct: 3
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: Which sentence means “Mom is there.”?
+          options:
+            - text: Ма́ма там.
+            - text: Ма́ма так.
+            - text: Кто там?
+            - text: Ма́ма как?
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Mom is there.
+          before: ''
+          after: ' там.'
+          accept:
+            - text: Ма́ма
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Mom is there.
+          before: 'Ма́ма '
+          after: .
+          accept:
+            - text: там
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Who is there?
+          before: ''
+          after: ' там?'
+          accept:
+            - text: Кто
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Who is there?
+          before: 'Кто '
+          after: '?'
+          accept:
+            - text: там
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How is mom?
+          before: ''
+          after: ' ма́ма?'
+          accept:
+            - text: Как
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: And who is there?
+          before: 'А '
+          after: ' там?'
+          accept:
+            - text: кто
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Who is there?
+          answer:
+            text: Кто там?
+            tiles:
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: мама
+              base: мама
+              reading: ма́ма
+              item: ru:word:мама
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Mom is there.
+          answer:
+            text: Мама там.
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+            - surface: так
+              base: так
+              reading: так
+              item: ru:word:так
+          acceptedOrders:
+            - - 0
+              - 1
+            - - 1
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Who is there? Mom?
+          answer:
+            text: Кто там? Мама?
+            tiles:
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+          distractors:
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+            - surface: так
+              base: так
+              reading: так
+              item: ru:word:так
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: And who is there?
+          answer:
+            text: А кто там?
+            tiles:
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+            - surface: мама
+              base: мама
+              reading: ма́ма
+              item: ru:word:мама
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: And mom is there.
+          answer:
+            text: А мама там.
+            tiles:
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: And how is mom?
+          answer:
+            text: А как мама?
+            tiles:
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+  - key: ru-en:a1:first-letters:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:рука
+      - ru:word:река
+      - ru:word:урок
+      - ru:word:театр
+      - ru:word:ресторан
+      - ru:word:метро
+      - ru:word:карта
+      - ru:word:утро
+  - key: ru-en:a1:first-letters:letters-lookalike
+    type: grammar
+    title: 'False friends: В Е Н Р С У Х'
+    status: published
+    items:
+      - ru:grammar:letters-lookalike
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What sound does the letter Н make?
+          options:
+            - text: h in hat
+            - text: m in map
+            - text: k in skate
+            - text: n in net
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What sound does the letter Р make?
+          options:
+            - text: p in spot
+            - text: b in bat
+            - text: f in fan
+            - text: a rolled r
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What sound does the letter С make?
+          options:
+            - text: k in cat
+            - text: z in zoo
+            - text: s in sun
+            - text: sh in shop
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What sound does the letter В make?
+          options:
+            - text: v in van
+            - text: b in bat
+            - text: w in wet
+            - text: f in fan
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What sound does the letter У make?
+          options:
+            - text: oo in moon
+            - text: y in yes
+            - text: i in sit
+            - text: e in met
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How do you read “нос”?
+          options:
+            - text: hoc
+            - text: mos
+            - text: nos
+            - text: nok
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you read “сок”?
+          options:
+            - text: kok
+            - text: cok
+            - text: sok
+            - text: nos
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means “restaurant”?
+          options:
+            - text: рестора́н
+            - text: сестра́
+            - text: теа́тр
+            - text: уро́к
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Вот метро́.” mean?
+          options:
+            - text: Where is the subway?
+            - text: Here is the subway.
+            - text: Here is the theater.
+            - text: The subway is there.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “Вот сок.” mean?
+          options:
+            - text: Here is a nose.
+            - text: Here is the juice.
+            - text: No juice.
+            - text: Who has juice?
+          correct: 1
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: Which sentence means “Here is the restaurant.”?
+          options:
+            - text: Вот теа́тр.
+            - text: Нет, рестора́н.
+            - text: Как рестора́н?
+            - text: Вот рестора́н.
+          correct: 3
+      - key: pick-12
+        type: choice
+        payload:
+          prompt: Which sentence means “Here is a map.”?
+          options:
+            - text: Вот ка́рта.
+            - text: Вот река́.
+            - text: Вот рука́.
+            - text: Вот уро́к.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Here is the theater.
+          before: 'Вот '
+          after: .
+          accept:
+            - text: теа́тр
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Here is the river.
+          before: 'Вот '
+          after: .
+          accept:
+            - text: река́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The subway is here.
+          before: ''
+          after: ' тут.'
+          accept:
+            - text: Метро́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: No, the restaurant is there.
+          before: ''
+          after: ', рестора́н там.'
+          accept:
+            - text: Нет
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Here is mom, and here is my sister.
+          before: 'Вот ма́ма, а вот '
+          after: .
+          accept:
+            - text: сестра́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Here is the juice.
+          before: 'Вот '
+          after: .
+          accept:
+            - text: сок
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Here is the map.
+          answer:
+            text: Вот карта.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: карта
+                base: карта
+                reading: ка́рта
+                item: ru:word:карта
+          distractors:
+            - surface: река
+              base: река
+              reading: река́
+              item: ru:word:река
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: No, the subway is there.
+          answer:
+            text: Нет, метро там.
+            tiles:
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: метро
+                base: метро
+                reading: метро́
+                item: ru:word:метро
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: театр
+              base: театр
+              reading: теа́тр
+              item: ru:word:театр
+            - surface: вот
+              base: вот
+              reading: вот
+              item: ru:word:вот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Here is the theater, and here is the restaurant.
+          answer:
+            text: Вот театр, а вот ресторан.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: театр
+                base: театр
+                reading: теа́тр
+                item: ru:word:театр
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: ресторан
+                base: ресторан
+                reading: рестора́н
+                item: ru:word:ресторан
+          distractors:
+            - surface: урок
+              base: урок
+              reading: уро́к
+              item: ru:word:урок
+            - surface: там
+              base: там
+              reading: там
+              item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Who is there? My sister?
+          answer:
+            text: Кто там? Сестра?
+            tiles:
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+          distractors:
+            - surface: мама
+              base: мама
+              reading: ма́ма
+              item: ru:word:мама
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The theater is here, and the subway is there.
+          answer:
+            text: Театр тут, а метро там.
+            tiles:
+              - surface: театр
+                base: театр
+                reading: теа́тр
+                item: ru:word:театр
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: метро
+                base: метро
+                reading: метро́
+                item: ru:word:метро
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a1:first-letters:no-to-be
+    type: grammar
+    title: No word for “is”
+    status: published
+    items:
+      - ru:grammar:no-to-be
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My sister is there.”?
+          options:
+            - text: Сестра́ вот.
+            - text: Сестра́ там.
+            - text: Сестра́ как.
+            - text: Сестра́ так.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is he?”?
+          options:
+            - text: Кто она́?
+            - text: Кто там?
+            - text: Кто он?
+            - text: Как он?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The subway is here.”?
+          options:
+            - text: Метро́ тут.
+            - text: Метро́ нет.
+            - text: Метро́ как.
+            - text: Метро́ там.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Теа́тр там.” mean?
+          options:
+            - text: Where is the theater?
+            - text: The theater is here.
+            - text: There is no theater.
+            - text: The theater is there.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Кто она́?” mean?
+          options:
+            - text: Who is he?
+            - text: How is she?
+            - text: Who is she?
+            - text: Where is she?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Уро́к тут.” mean?
+          options:
+            - text: The lesson is there.
+            - text: Here is no lesson.
+            - text: What a lesson!
+            - text: The lesson is here.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which word is missing for “is” in “Ма́ма там”?
+          options:
+            - text: 'None: Russian leaves it out'
+            - text: вот
+            - text: тут
+            - text: он
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You hold out a map to someone. What do you say?
+          options:
+            - text: Кто ка́рта?
+            - text: Ка́рта там.
+            - text: Так, ка́рта?
+            - text: Вот ка́рта.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What can “рестора́н” mean?
+          options:
+            - text: only a restaurant
+            - text: only the restaurant
+            - text: a restaurant or the restaurant
+            - text: restaurants
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is a good question?
+          options:
+            - text: Кто вот?
+            - text: Кто он?
+            - text: Кто нет?
+            - text: Так кто нос?
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Who is he?
+          before: 'Кто '
+          after: '?'
+          accept:
+            - text: он
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Who is she?
+          before: 'Кто '
+          after: '?'
+          accept:
+            - text: она́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Here is the theater.
+          before: ''
+          after: ' теа́тр.'
+          accept:
+            - text: Вот
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is there.
+          before: ''
+          after: ' там.'
+          accept:
+            - text: Она́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He is there, and she is here.
+          before: 'Он там, а она́ '
+          after: .
+          accept:
+            - text: тут
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How is my sister?
+          before: ''
+          after: ' сестра́?'
+          accept:
+            - text: Как
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She is there.
+          answer:
+            text: Она там.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+            - - 1
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Here is the river.
+          answer:
+            text: Вот река.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: река
+                base: река
+                reading: река́
+                item: ru:word:река
+          distractors:
+            - surface: рука
+              base: рука
+              reading: рука́
+              item: ru:word:рука
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: No, he is here.
+          answer:
+            text: Нет, он тут.
+            tiles:
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+          distractors:
+            - surface: она
+              base: она
+              reading: она́
+              item: ru:word:она
+            - surface: вот
+              base: вот
+              reading: вот
+              item: ru:word:вот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: And who is she?
+          answer:
+            text: А кто она?
+            tiles:
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: там
+              base: там
+              reading: там
+              item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: The restaurant is here, and the theater is there.
+          answer:
+            text: Ресторан тут, а театр там.
+            tiles:
+              - surface: ресторан
+                base: ресторан
+                reading: рестора́н
+                item: ru:word:ресторан
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: театр
+                base: театр
+                reading: теа́тр
+                item: ru:word:театр
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          distractors:
+            - surface: вот
+              base: вот
+              reading: вот
+              item: ru:word:вот
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Mom is here, and my sister is there.
+          answer:
+            text: Мама тут, а сестра там.
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: No, she is there.
+          answer:
+            text: Нет, она там.
+            tiles:
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+  - key: ru-en:a1:first-letters:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:first-letters:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: How do you read “рестора́н”?
+          options:
+            - text: pectopah
+            - text: nestoran
+            - text: restoran
+            - text: vestovan
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word means “morning”?
+          options:
+            - text: у́тро
+            - text: уро́к
+            - text: метро́
+            - text: теа́тр
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does “Вот река́, а там метро́.” mean?
+          options:
+            - text: Here is the river, and the subway is there.
+            - text: Here is the subway, and the river is there.
+            - text: Where are the river and the subway?
+            - text: Here is my hand, and the subway is there.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is she?”?
+          options:
+            - text: Кто он?
+            - text: Как она́?
+            - text: Кто там?
+            - text: Кто она́?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “Here is my sister.”?
+          options:
+            - text: Вот ка́рта.
+            - text: Сестра́ там.
+            - text: Нет, сестра́.
+            - text: Вот сестра́.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The map is there.
+          before: ''
+          after: ' там.'
+          accept:
+            - text: Ка́рта
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Here is the lesson.
+          before: 'Вот '
+          after: .
+          accept:
+            - text: уро́к
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: How is my sister?
+          answer:
+            text: Как сестра?
+            tiles:
+              - surface: как
+                base: как
+                reading: как
+                item: ru:word:как
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+          distractors:
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+            - surface: рука
+              base: рука
+              reading: рука́
+              item: ru:word:рука
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Here is the restaurant, and there is the theater.
+          answer:
+            text: Вот ресторан, а там театр.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: ресторан
+                base: ресторан
+                reading: рестора́н
+                item: ru:word:ресторан
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+              - surface: театр
+                base: театр
+                reading: теа́тр
+                item: ru:word:театр
+          distractors:
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+            - surface: утро
+              base: утро
+              reading: у́тро
+              item: ru:word:утро
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He is here, and she is there.
+          answer:
+            text: Он тут, а она там.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: тут
+                base: тут
+                reading: тут
+                item: ru:word:тут
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1

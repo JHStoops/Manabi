@@ -1,0 +1,1208 @@
+# A1 unit 8. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:where-things-are
+section: ru-en:a1-1
+title: Where things are
+status: published
+lessons:
+  - key: ru-en:a1:where-things-are:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:в
+      - ru:word:на
+      - ru:word:квартира
+      - ru:word:кухня
+      - ru:word:ванная
+      - ru:word:туалет
+      - ru:word:пол
+      - ru:word:этаж
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: я
+              match: I
+              item: ru:word:я
+            - term: ты
+              match: you
+              item: ru:word:ты
+            - term: мы
+              match: we
+              item: ru:word:мы
+            - term: они́
+              match: they
+              item: ru:word:они
+            - term: что
+              match: what
+              item: ru:word:что
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: семья́
+              match: family
+              item: ru:word:семья
+            - term: день
+              match: day
+              item: ru:word:день
+            - term: журна́л
+              match: magazine
+              item: ru:word:журнал
+            - term: я́блоко
+              match: apple
+              item: ru:word:яблоко
+            - term: же́нщина
+              match: woman
+              item: ru:word:женщина
+  - key: ru-en:a1:where-things-are:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:холодильник
+      - ru:word:плита
+      - ru:word:тарелка
+      - ru:word:чашка
+      - ru:word:стакан
+      - ru:word:ложка
+      - ru:word:вилка
+      - ru:word:нож
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: вы
+              match: you
+              item: ru:word:вы
+            - term: чай
+              match: tea
+              item: ru:word:чай
+            - term: сын
+              match: son
+              item: ru:word:сын
+            - term: ещё
+              match: more
+              item: ru:word:ещё
+            - term: муж
+              match: husband
+              item: ru:word:муж
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мужчи́на
+              match: man
+              item: ru:word:мужчина
+            - term: де́вушка
+              match: young woman
+              item: ru:word:девушка
+            - term: хорошо́
+              match: well
+              item: ru:word:хорошо
+            - term: спаси́бо
+              match: thank you
+              item: ru:word:спасибо
+            - term: я
+              match: I
+              item: ru:word:я
+  - key: ru-en:a1:where-things-are:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:рядом
+      - ru:word:верх
+      - ru:word:низ
+      - ru:word:мебель
+      - ru:word:ванна
+      - ru:word:раковина
+      - ru:word:посуда
+      - ru:word:кружка
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: жена́
+              match: wife
+              item: ru:word:жена
+            - term: центр
+              match: center
+              item: ru:word:центр
+            - term: пло́щадь
+              match: square
+              item: ru:word:площадь
+            - term: шко́ла
+              match: school
+              item: ru:word:школа
+            - term: маши́на
+              match: car
+              item: ru:word:машина
+  - key: ru-en:a1:where-things-are:prepositional-singular
+    type: grammar
+    title: In the house, on the table
+    status: published
+    items:
+      - ru:grammar:prepositional-singular
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The book is on the table.”?
+          options:
+            - text: Кни́га на столе́.
+            - text: Кни́га на стол.
+            - text: Кни́га на столы́.
+            - text: Кни́га в столе́.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Dad is in the room.”?
+          options:
+            - text: Па́па в ко́мната.
+            - text: Па́па в ко́мнате.
+            - text: Па́па на ко́мната.
+            - text: Па́па в ко́мнаты.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The keys are in the bag.”?
+          options:
+            - text: Ключи́ в су́мке.
+            - text: Ключи́ в су́мка.
+            - text: Ключи́ в су́мки.
+            - text: Ключи́ на су́мка.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog is on the floor.”?
+          options:
+            - text: Соба́ка на полу́.
+            - text: Соба́ка на пол.
+            - text: Соба́ка на по́ле.
+            - text: Соба́ка в пол.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Посу́да в шкафу́.” mean?
+          options:
+            - text: The dishes are in the cupboard.
+            - text: The dishes are on the cupboard.
+            - text: The dishes and the cupboard are here.
+            - text: Where is the cupboard for the dishes?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Телефо́н в маши́не.” mean?
+          options:
+            - text: The phone is in the car.
+            - text: The phone is on the car.
+            - text: This is a car phone.
+            - text: The phone and the car are there.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which ending do most nouns take after “в” and “на”, for where something
+            is?
+          options:
+            - text: -ы
+            - text: -а
+            - text: none
+            - text: -е
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“крова́ть”: which form comes after “на”?'
+          options:
+            - text: крова́те
+            - text: крова́тя
+            - text: крова́ть
+            - text: крова́ти
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How many cases does Russian have?
+          options:
+            - text: six
+            - text: two
+            - text: four
+            - text: ten
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: в холоди́льник
+            - text: в холоди́льнике
+            - text: в холоди́льника
+            - text: в холоди́льники
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The lamp is on the table.
+          before: 'Ла́мпа на '
+          after: .
+          accept:
+            - text: столе́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The children are in the park.
+          before: 'Де́ти в '
+          after: .
+          accept:
+            - text: па́рке
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The juice is in the refrigerator.
+          before: 'Сок в '
+          after: .
+          accept:
+            - text: холоди́льнике
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The magazine is in the room.
+          before: 'Журна́л в '
+          after: .
+          accept:
+            - text: ко́мнате
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The blanket is on the bed.
+          before: 'Одея́ло на '
+          after: .
+          accept:
+            - text: крова́ти
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My glasses are on the shelf.
+          before: 'Мои́ очки́ на '
+          after: .
+          accept:
+            - text: по́лке
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 'in the … (kitchen: на …)'
+          word: ку́хня
+          accept:
+            - text: ку́хне
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: in the … (city)
+          word: го́род
+          accept:
+            - text: го́роде
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: on the … (sofa)
+          word: дива́н
+          accept:
+            - text: дива́не
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bread is on the plate.
+          answer:
+            text: Хлеб на тарелке.
+            tiles:
+              - surface: хлеб
+                base: хлеб
+                reading: хлеб
+                item: ru:word:хлеб
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: тарелке
+                base: тарелка
+                reading: таре́лке
+                item: ru:word:тарелка
+          distractors:
+            - surface: тарелка
+              base: тарелка
+              reading: таре́лка
+              item: ru:word:тарелка
+            - surface: в
+              base: в
+              reading: в
+              item: ru:word:в
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My brother is in the apartment.
+          answer:
+            text: Мой брат в квартире.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: квартире
+                base: квартира
+                reading: кварти́ре
+                item: ru:word:квартира
+          distractors:
+            - surface: квартира
+              base: квартира
+              reading: кварти́ра
+              item: ru:word:квартира
+            - surface: на
+              base: на
+              reading: на
+              item: ru:word:на
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The pens are in the bag, and the notebook is on the table.
+          answer:
+            text: Ручки в сумке, а тетрадь на столе.
+            tiles:
+              - surface: ручки
+                base: ручка
+                reading: ру́чки
+                item: ru:word:ручка
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: сумке
+                base: сумка
+                reading: су́мке
+                item: ru:word:сумка
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: тетрадь
+                base: тетрадь
+                reading: тетра́дь
+                item: ru:word:тетрадь
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: столе
+                base: стол
+                reading: столе́
+                item: ru:word:стол
+          distractors:
+            - surface: стол
+              base: стол
+              reading: стол
+              item: ru:word:стол
+            - surface: сумка
+              base: сумка
+              reading: су́мка
+              item: ru:word:сумка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Grandma is in the kitchen.
+          answer:
+            text: Бабушка на кухне.
+            tiles:
+              - surface: бабушка
+                base: бабушка
+                reading: ба́бушка
+                item: ru:word:бабушка
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: кухне
+                base: кухня
+                reading: ку́хне
+                item: ru:word:кухня
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The knife and the spoon are on the table.
+          answer:
+            text: Нож и ложка на столе.
+            tiles:
+              - surface: нож
+                base: нож
+                reading: нож
+                item: ru:word:нож
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: ложка
+                base: ложка
+                reading: ло́жка
+                item: ru:word:ложка
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: столе
+                base: стол
+                reading: столе́
+                item: ru:word:стол
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 3
+              - 4
+              - 2
+              - 1
+              - 0
+  - key: ru-en:a1:where-things-are:v-or-na
+    type: grammar
+    title: В or на?
+    status: published
+    items:
+      - ru:grammar:v-or-na
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: The cup is inside the cupboard.
+          options:
+            - text: Ча́шка на шкафу́.
+            - text: Ча́шка в шкафу́.
+            - text: Ча́шка в шкаф.
+            - text: Ча́шка шкаф.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: The cup is on top of the cupboard.
+          options:
+            - text: Ча́шка в шкафу́.
+            - text: Ча́шка на шкаф.
+            - text: Ча́шка на шкафу́.
+            - text: Ча́шка ря́дом.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word do you use with “ку́хня”?
+          options:
+            - text: на
+            - text: в
+            - text: Both are right
+            - text: Neither is
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: You stand on it, in any room. What is it?
+          options:
+            - text: пол
+            - text: эта́ж
+            - text: плита́
+            - text: верх
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one means a level of a building?
+          options:
+            - text: пол
+            - text: низ
+            - text: эта́ж
+            - text: по́лка
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Mom is in the kitchen.”?
+          options:
+            - text: Ма́ма в ку́хня.
+            - text: Ма́ма на ку́хне.
+            - text: Ма́ма на ку́хня.
+            - text: Ма́ма ку́хне.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “The forks are in the sink.”?
+          options:
+            - text: Ви́лки на ра́ковина.
+            - text: Ви́лки в ра́ковина.
+            - text: Ви́лка в ра́ковине.
+            - text: Ви́лки в ра́ковине.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “The furniture is in the room.”?
+          options:
+            - text: Ме́бель на ко́мнате.
+            - text: Ме́бель в ко́мнате.
+            - text: Ме́бель в ко́мната.
+            - text: Ме́бель ря́дом.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Кру́жка на плите́.” mean?
+          options:
+            - text: The mug is on the stove.
+            - text: The mug is in the stove.
+            - text: The mug is on the shelf.
+            - text: The plate is on the stove.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “Туале́т ря́дом.” mean?
+          options:
+            - text: The toilet is nearby.
+            - text: The toilet is upstairs.
+            - text: Where is the toilet?
+            - text: The toilet is in the bathroom.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The glass is in the sink.
+          before: 'Стака́н '
+          after: ' ра́ковине.'
+          accept:
+            - text: в
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The spoon is on the plate.
+          before: 'Ло́жка '
+          after: ' таре́лке.'
+          accept:
+            - text: на
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The mug is on the table.
+          before: 'Кру́жка '
+          after: ' столе́.'
+          accept:
+            - text: на
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The TV is in the kitchen.
+          before: 'Телеви́зор '
+          after: ' ку́хне.'
+          accept:
+            - text: на
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The bathroom is nearby.
+          before: 'Ва́нная '
+          after: .
+          accept:
+            - text: ря́дом
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The knives are in the kitchen, in the cupboard.
+          before: 'Ножи́ на ку́хне, '
+          after: ' шкафу́.'
+          accept:
+            - text: в
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The refrigerator is in the kitchen.
+          answer:
+            text: Холодильник на кухне.
+            tiles:
+              - surface: холодильник
+                base: холодильник
+                reading: холоди́льник
+                item: ru:word:холодильник
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: кухне
+                base: кухня
+                reading: ку́хне
+                item: ru:word:кухня
+          distractors:
+            - surface: в
+              base: в
+              reading: в
+              item: ru:word:в
+            - surface: кухня
+              base: кухня
+              reading: ку́хня
+              item: ru:word:кухня
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The bag is on the floor.
+          answer:
+            text: Сумка на полу.
+            tiles:
+              - surface: сумка
+                base: сумка
+                reading: су́мка
+                item: ru:word:сумка
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: полу
+                base: пол
+                reading: полу́
+                item: ru:word:пол
+          distractors:
+            - surface: в
+              base: в
+              reading: в
+              item: ru:word:в
+            - surface: этаж
+              base: этаж
+              reading: эта́ж
+              item: ru:word:этаж
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The books are in the room, on the shelf.
+          answer:
+            text: Книги в комнате, на полке.
+            tiles:
+              - surface: книги
+                base: книга
+                reading: кни́ги
+                item: ru:word:книга
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: комнате
+                base: комната
+                reading: ко́мнате
+                item: ru:word:комната
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: полке
+                base: полка
+                reading: по́лке
+                item: ru:word:полка
+          distractors:
+            - surface: комната
+              base: комната
+              reading: ко́мната
+              item: ru:word:комната
+            - surface: полка
+              base: полка
+              reading: по́лка
+              item: ru:word:полка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: My mug is not in the cupboard but on the table.
+          answer:
+            text: Моя кружка не в шкафу, а на столе.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: кружка
+                base: кружка
+                reading: кру́жка
+                item: ru:word:кружка
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: шкафу
+                base: шкаф
+                reading: шкафу́
+                item: ru:word:шкаф
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: столе
+                base: стол
+                reading: столе́
+                item: ru:word:стол
+          distractors:
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+            - surface: стол
+              base: стол
+              reading: стол
+              item: ru:word:стол
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The plates are in the cupboard.
+          answer:
+            text: Тарелки в шкафу.
+            tiles:
+              - surface: тарелки
+                base: тарелка
+                reading: таре́лки
+                item: ru:word:тарелка
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: шкафу
+                base: шкаф
+                reading: шкафу́
+                item: ru:word:шкаф
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The dog is in the bathroom, on the floor.
+          answer:
+            text: Собака в ванной, на полу.
+            tiles:
+              - surface: собака
+                base: собака
+                reading: соба́ка
+                item: ru:word:собака
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: ванной
+                base: ванная
+                reading: ва́нной
+                item: ru:word:ванная
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: полу
+                base: пол
+                reading: полу́
+                item: ru:word:пол
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Where are the dishes? In the sink.
+          answer:
+            text: Где посуда? В раковине.
+            tiles:
+              - surface: где
+                base: где
+                reading: где
+                item: ru:word:где
+              - surface: посуда
+                base: посуда
+                reading: посу́да
+                item: ru:word:посуда
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: раковине
+                base: раковина
+                reading: ра́ковине
+                item: ru:word:раковина
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+  - key: ru-en:a1:where-things-are:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:where-things-are:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My phone is in the car.”?
+          options:
+            - text: Мой телефо́н в маши́на.
+            - text: Мой телефо́н на маши́ну.
+            - text: Моя́ телефо́н в маши́не.
+            - text: Мой телефо́н в маши́не.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The children are in the kitchen.”?
+          options:
+            - text: Де́ти в ку́хня.
+            - text: Де́ти на ку́хня.
+            - text: Де́ти на ку́хне.
+            - text: Де́ти ку́хня.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where is the soup kept cold?
+          options:
+            - text: в холоди́льнике
+            - text: на плите́
+            - text: на полу́
+            - text: в ва́нной
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you cut bread with?
+          options:
+            - text: ло́жка
+            - text: кру́жка
+            - text: таре́лка
+            - text: нож
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Чья э́то ча́шка на столе́?” mean?
+          options:
+            - text: Is this cup on the table?
+            - text: Whose table is this?
+            - text: Whose cup is this on the table?
+            - text: Where is the cup? On the table?
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The keys are on the floor.
+          before: 'Ключи́ на '
+          after: .
+          accept:
+            - text: полу́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The forks are in the kitchen.
+          before: 'Ви́лки '
+          after: ' ку́хне.'
+          accept:
+            - text: на
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The shop is nearby. (the bank)
+          before: 'Банк '
+          after: .
+          accept:
+            - text: ря́дом
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Our furniture is in the apartment.
+          answer:
+            text: Наша мебель в квартире.
+            tiles:
+              - surface: наша
+                base: наш
+                reading: на́ша
+                item: ru:word:наш
+              - surface: мебель
+                base: мебель
+                reading: ме́бель
+                item: ru:word:мебель
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: квартире
+                base: квартира
+                reading: кварти́ре
+                item: ru:word:квартира
+          distractors:
+            - surface: на
+              base: на
+              reading: на
+              item: ru:word:на
+            - surface: квартира
+              base: квартира
+              reading: кварти́ра
+              item: ru:word:квартира
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The glasses are on the table, and the plates are in the sink.
+          answer:
+            text: Стаканы на столе, а тарелки в раковине.
+            tiles:
+              - surface: стаканы
+                base: стакан
+                reading: стака́ны
+                item: ru:word:стакан
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: столе
+                base: стол
+                reading: столе́
+                item: ru:word:стол
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: тарелки
+                base: тарелка
+                reading: таре́лки
+                item: ru:word:тарелка
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: раковине
+                base: раковина
+                reading: ра́ковине
+                item: ru:word:раковина
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: где
+              match: where
+              item: ru:word:где
+            - term: здесь
+              match: here
+              item: ru:word:здесь
+            - term: стол
+              match: table
+              item: ru:word:стол
+            - term: стул
+              match: chair
+              item: ru:word:стул
+            - term: окно́
+              match: window
+              item: ru:word:окно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дверь
+              match: door
+              item: ru:word:дверь
+            - term: ко́мната
+              match: room
+              item: ru:word:комната
+            - term: крова́ть
+              match: bed
+              item: ru:word:кровать
+            - term: шкаф
+              match: closet
+              item: ru:word:шкаф
+            - term: по́лка
+              match: shelf
+              item: ru:word:полка
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кре́сло
+              match: armchair
+              item: ru:word:кресло
+            - term: телеви́зор
+              match: television
+              item: ru:word:телевизор
+            - term: компью́тер
+              match: computer
+              item: ru:word:компьютер
+            - term: до́ма
+              match: at home
+              item: ru:word:дома
+            - term: поду́шка
+              match: pillow
+              item: ru:word:подушка
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: одея́ло
+              match: blanket
+              item: ru:word:одеяло
+            - term: очки́
+              match: glasses
+              item: ru:word:очки
+            - term: ключ
+              match: key
+              item: ru:word:ключ
+            - term: су́мка
+              match: bag
+              item: ru:word:сумка
+            - term: ру́чка
+              match: pen
+              item: ru:word:ручка
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: каранда́ш
+              match: pencil
+              item: ru:word:карандаш
+            - term: тетра́дь
+              match: notebook
+              item: ru:word:тетрадь
+            - term: вещь
+              match: thing
+              item: ru:word:вещь
+            - term: часы́
+              match: watch
+              item: ru:word:часы
+            - term: мой
+              match: my
+              item: ru:word:мой

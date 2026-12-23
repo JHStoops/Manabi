@@ -43,8 +43,11 @@ npm run manabi -- pack import content/es-en
 npm run manabi -- import tatoeba es-en packages/importers/datasets/tatoeba   # needs about 0.5 GB of memory
 ```
 
-The supplementary words of the pack have to be there first: _ella_, the numbers and the question
-words are on no level list, and without them thousands of sentences are left out.
+Russian goes the same way, with `ru-en` (its Tatoeba import needs about 1.5 GB of memory, takes
+about three minutes and gives about 130,000 sentences).
+
+The supplementary words of the pack have to be there first: _ella_, _его_, the Spanish numbers and
+question words are on no level list, and without them thousands of sentences are left out.
 
 After a change to the pack's supplementary words, import the pack, then JMdict (or Wiktionary), then the pack
 again if its lessons link the new words.
