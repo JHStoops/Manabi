@@ -1,9 +1,6 @@
 import { z } from 'zod';
 import type { CardDensity } from '@manabi/core';
-import {
-  DEFAULT_CHALLENGE_MIN_SENTENCES,
-  DEFAULT_SRS_INTERVAL_HOURS,
-} from '@manabi/core';
+import { DEFAULT_CHALLENGE_MIN_SENTENCES, DEFAULT_SRS_INTERVAL_HOURS } from '@manabi/core';
 
 export type NodeEnv = 'development' | 'test' | 'production';
 
