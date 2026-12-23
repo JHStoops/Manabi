@@ -108,6 +108,7 @@ export const en = {
     // FR-241: the Library landing page, one entry per area.
     landing: {
       words: 'Every word in the course with its reading, meaning and stage.',
+      dictionary: 'Look up any word, in the course or not, by its meaning, reading or spelling.',
       grammar: 'Grammar points explained, with examples, grouped by level.',
       kanji: 'Every kanji and kana with its stage, stroke order and practice drawing.',
       topics: 'Words grouped by topic, such as food or travel, to practise together.',
@@ -133,6 +134,7 @@ export const en = {
     components: 'Radical and components',
     radical: 'radical',
     words: 'Words',
+    dictionary: 'Dictionary',
     topics: 'Study by topic',
     stories: 'Stories',
     byComponent: 'Study by component',
@@ -291,6 +293,24 @@ export const en = {
     searchHint: 'Word, reading or meaning',
     none: 'No words match.',
     noCourse: 'Choose a course on the Learn tab to see its words.',
+  },
+  // FR-263, FR-264: the dictionary page and a kanji page's dictionary words.
+  dictionary: {
+    title: 'Dictionary',
+    searchHint: 'A word, its reading or its meaning',
+    intro: 'Type a word to look it up. You can search by meaning, reading or spelling.',
+    noCourse: 'Choose a course on the Learn tab to use its dictionary.',
+    show: 'Words to show',
+    common: 'Common words',
+    all: 'All words',
+    none: 'No words found.',
+    noneCommon: 'No common words found.',
+    tryAll: 'Look in all words',
+    notInCourse: "Not on the course's lists",
+    inCourse: 'In the course',
+    also: 'Also:',
+    more: 'Show more',
+    moreWords: 'More words in the dictionary',
   },
   // FR-113, FR-114: the Review tab and the review session.
   review: {

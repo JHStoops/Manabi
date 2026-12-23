@@ -93,6 +93,19 @@ describeWithDb('dictionary API (FR-263, FR-264)', () => {
     expect(second.nextCursor).toBeNull();
   });
 
+  it("leaves out the course words linked to the character's item", async () => {
+    await query(
+      pool(),
+      `WITH k AS (INSERT INTO items (course_id, type, key, data)
+         VALUES ($1, 'kanji', 'ja:kanji:水', '{"character": "水"}') RETURNING id)
+       INSERT INTO item_links (from_item_id, to_item_id, kind)
+       SELECT i.id, k.id, 'contains' FROM items i, k WHERE i.key = 'ja:word:水:みず'`,
+      [courseId],
+    );
+    expect(await words({ character: '水', words: 'all' })).toEqual(['水着']);
+    expect(await words({ q: '水', words: 'all' })).toEqual(['水', '水着']);
+  });
+
   it('shows a crude word or sense only when its exact form is searched', async () => {
     expect(await words({ q: 'shit', words: 'all' })).toEqual([]);
     expect(await words({ character: '糞', words: 'all' })).toEqual([]);

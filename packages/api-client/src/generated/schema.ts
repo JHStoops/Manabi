@@ -8009,7 +8009,7 @@ export interface paths {
     };
     /**
      * Look up any word in the full dictionary, or list the words of a character
-     * @description Give `q` (a word, its reading or an English meaning) or `character`, not both. `words=common` (the default) keeps common words and the course's own words; `all` is the full dictionary. Best matches first, then course words by level, then common words. `item` is the course word an entry stands for, with its level. Cursor paginated.
+     * @description Give `q` (a word, its reading or an English meaning) or `character`, not both. `words=common` (the default) keeps common words and the course's own words; `all` is the full dictionary. Best matches first, then course words by level, then common words; a character leaves out the course words linked to it, which `GET /items/:key` lists. `item` is the course word an entry stands for, with its level. Cursor paginated.
      */
     get: {
       parameters: {
