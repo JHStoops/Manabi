@@ -57,6 +57,9 @@ const KANJI_ONLY = new Set([
   ...['月賦', '仕様', '鉛', '目盛り', '矢', '像'],
   // #495: どうしようもない (it cannot be helped), not 私用.
   ...['私用'],
+  // #495: きり (end, limit) not 桐, お (oh) not 尾, さよう(なら) not 作用, やみ (stopping) not 闇, ふう (way, manner)
+  // not 封, and とく (to comb) not 説く.
+  ...['桐', '尾', '作用', '闇', '封', '説く'],
 ]);
 
 /**

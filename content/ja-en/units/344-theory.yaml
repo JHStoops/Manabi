@@ -1,0 +1,813 @@
+# N1 unit 92 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:theory
+section: ja-en:n1-5
+title: In theory
+status: published
+lessons:
+  - key: ja-en:n1:theory:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:理論:りろん
+      - ja:word:論理:ろんり
+      - ja:word:真理:しんり
+      - ja:word:理屈:りくつ
+      - ja:word:見地:けんち
+      - ja:word:主観:しゅかん
+      - ja:word:客観:きゃっかん
+      - ja:word:普遍:ふへん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 化合
+              match: chemical combination
+              item: ja:word:化合:かごう
+            - term: 分離
+              match: separation
+              item: ja:word:分離:ぶんり
+            - term: 蒸留
+              match: distillation
+              item: ja:word:蒸留:じょうりゅう
+            - term: 沈殿
+              match: settling (to the bottom)
+              item: ja:word:沈殿:ちんでん
+            - term: 酸
+              match: acid
+              item: ja:word:酸:さん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 沸騰
+              match: boiling
+              item: ja:word:沸騰:ふっとう
+            - term: 微量
+              match: very small amount
+              item: ja:word:微量:びりょう
+            - term: 微塵
+              match: tiny piece, not a bit
+              item: ja:word:微塵:みじん
+            - term: 密度
+              match: density
+              item: ja:word:密度:みつど
+            - term: 固める
+              match: to harden
+              item: ja:word:固める:かためる
+  - key: ja-en:n1:theory:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:本質:ほんしつ
+      - ja:word:実質:じっしつ
+      - ja:word:根底:こんてい
+      - ja:word:根本:こんぽん
+      - ja:word:言論:げんろん
+      - ja:word:説く:とく
+      - ja:word:定まる:さだまる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 酸化
+              match: oxidation
+              item: ja:word:酸化:さんか
+            - term: 溶液
+              match: solution (liquid)
+              item: ja:word:溶液:ようえき
+            - term: 元素
+              match: chemical element
+              item: ja:word:元素:げんそ
+            - term: 原子
+              match: atom
+              item: ja:word:原子:げんし
+            - term: 結晶
+              match: crystal
+              item: ja:word:結晶:けっしょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 作用
+              match: action, effect
+              item: ja:word:作用:さよう
+            - term: 膨張
+              match: expansion
+              item: ja:word:膨張:ぼうちょう
+            - term: 浮力
+              match: buoyancy
+              item: ja:word:浮力:ふりょく
+            - term: 還元
+              match: giving back, reduction (chemistry)
+              item: ja:word:還元:かんげん
+            - term: 細胞
+              match: cell
+              item: ja:word:細胞:さいぼう
+  - key: ja-en:n1:theory:kanji-1
+    type: kanji
+    title: Kanji 即 遍 踏 屈 亀 稚
+    status: published
+    items:
+      - ja:kanji:即
+      - ja:kanji:遍
+      - ja:kanji:踏
+      - ja:kanji:屈
+      - ja:kanji:亀
+      - ja:kanji:稚
+  - key: ja-en:n1:theory:wo-motte-sureba
+    type: grammar
+    title: 'With such a power: をもってすれば'
+    status: published
+    items:
+      - ja:grammar:wo-motte-sureba
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “With their power, it can surely be done.”?
+          options:
+            - text: 彼の力がもってすれば、必ずできる。
+            - text: 彼の力をもってすれば、必ずできる。
+            - text: 彼の力にもってすれば、必ずできる。
+            - text: 彼の力でもってなければ、必ずできる。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even with a great doctor's skill, it could not be cured.”?
+          options:
+            - text: 名医の腕をもってすれば、治せなかった。
+            - text: 名医の腕をよそに、治せなかった。
+            - text: 名医の腕をもってしても、治せなかった。
+            - text: 名医の腕とあれば、治せなかった。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: あなたの財布をもってすれば、昨日買った。
+            - text: あなたの才能をもってすれば、成功するだろう。
+            - text: あなたの家をもってすれば、寒いです。
+            - text: あなたの傘をもってすれば、雨が降った。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今の技術をもってすれば、月にも行ける。」mean?
+          options:
+            - text: Today's technology cannot take us to the moon.
+            - text: We went to the moon to find technology.
+            - text: Technology came from the moon.
+            - text: With today's technology, we can go even to the moon.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お金の力をもってしても、愛は買えない。」mean?
+          options:
+            - text: Even with the power of money, one cannot buy love.
+            - text: With money one can buy love.
+            - text: Love costs a lot of money.
+            - text: Without money there is no love.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼女の経験をもってすれば、簡単なことだ。」mean?
+          options:
+            - text: It is hard even for her.
+            - text: It is easy, given her experience.
+            - text: She has no experience.
+            - text: Her experience was easy.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What usually follows をもってすれば?
+          options:
+            - text: a complaint
+            - text: a positive hope
+            - text: an apology
+            - text: an event of yesterday
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does をもってしても mean?
+          options:
+            - text: even with
+            - text: only with
+            - text: instead of
+            - text: because of
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What kind of noun goes before it?
+          options:
+            - text: a day of the week
+            - text: a color
+            - text: a small place
+            - text: an ability, a tool or a force
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: formal
+            - text: casual
+            - text: childish
+            - text: rude
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: With everyone's cooperation, we can finish today. (use 協力)
+          before: みんなの
+          after: をもってすれば、今日終わる。
+          accept:
+            - text: 協力
+            - text: きょうりょく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: With your courage, you can do it. (use 勇気)
+          before: あなたの
+          after: をもってすれば、できる。
+          accept:
+            - text: 勇気
+            - text: ゆうき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even with this medicine, the pain does not stop.
+          before: この薬を
+          after: 、痛みが止まらない。
+          accept:
+            - text: もってしても
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: With this machine, it takes only an hour.
+          before: この機械を
+          after: 、一時間しかかからない。
+          accept:
+            - text: もってすれば
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: With their knowledge, they will find the answer. (use 知識)
+          before: 彼の
+          after: をもってすれば、答えが見つかるだろう。
+          accept:
+            - text: 知識
+            - text: ちしき
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even with the king's power, he could not stop the war. (use 力)
+          before: 王の
+          after: をもってしても、戦争を止められなかった。
+          accept:
+            - text: 力
+            - text: ちから
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: With your effort, you will surely pass.
+          before: あなたの努力
+          after: もってすれば、必ず合格する。
+          accept:
+            - text: を
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even with a computer, it takes three days. (use コンピューター)
+          before: ''
+          after: をもってしても、三日かかる。
+          accept:
+            - text: コンピューター
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: With their skill, it is easy.
+          answer:
+            text: 彼の腕をもってすれば簡単だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 腕
+                base: 腕
+                reading: うで
+                item: ja:word:腕:うで
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 簡単
+                base: 簡単
+                reading: かんたん
+                item: ja:word:簡単:かんたん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even with this key, it does not open.
+          answer:
+            text: このかぎをもってしても開かない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: かぎ
+                base: かぎ
+                reading: かぎ
+                item: ja:word:かぎ:かぎ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: も
+                base: も
+                reading: も
+              - surface: 開かない
+                base: 開く
+                reading: ひらかない
+                item: ja:word:開く:あく
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: With our strength, we can win.
+          answer:
+            text: 私たちの力をもってすれば勝てる。
+            tiles:
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 力
+                base: 力
+                reading: ちから
+                item: ja:word:力:ちから
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 勝てる
+                base: 勝てる
+                reading: かてる
+                item: ja:word:勝つ:かつ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: With today's science, we can know it.
+          answer:
+            text: 今の科学をもってすれば分かる。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: の
+                base: の
+                reading: の
+              - surface: 科学
+                base: 科学
+                reading: かがく
+                item: ja:word:科学:かがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 分かる
+                base: 分かる
+                reading: わかる
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even with money, one cannot buy time.
+          answer:
+            text: お金をもってしても時間は買えない。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: も
+                base: も
+                reading: も
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 買えない
+                base: 買える
+                reading: かえない
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:theory:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:定める:さだめる
+      - ja:word:暗示:あんじ
+      - ja:word:意図:いと
+      - ja:word:他意:たい
+      - ja:word:厳密:げんみつ
+      - ja:word:即する:そくする
+      - ja:word:踏まえる:ふまえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 固体
+              match: solid (matter)
+              item: ja:word:固体:こたい
+            - term: 結合
+              match: combining, bond
+              item: ja:word:結合:けつごう
+            - term: 中和
+              match: neutralization
+              item: ja:word:中和:ちゅうわ
+            - term: 燃焼
+              match: burning
+              item: ja:word:燃焼:ねんしょう
+            - term: 点火
+              match: lighting, ignition
+              item: ja:word:点火:てんか
+  - key: ja-en:n1:theory:kanji-2
+    type: kanji
+    title: Kanji 弊 楠 於 毬 捷
+    status: published
+    items:
+      - ja:kanji:弊
+      - ja:kanji:楠
+      - ja:kanji:於
+      - ja:kanji:毬
+      - ja:kanji:捷
+  - key: ja-en:n1:theory:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:theory:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 伝達
+              match: passing on (information)
+              item: ja:word:伝達:でんたつ
+            - term: コミュニケーション
+              match: communication
+              item: ja:word:コミュニケーション:コミュニケーション
+            - term: メッセージ
+              match: message
+              item: ja:word:メッセージ:メッセージ
+            - term: 受け付ける
+              match: to accept (applications)
+              item: ja:word:受け付ける:うけつける
+            - term: 問い合わせる
+              match: to ask, to inquire
+              item: ja:word:問い合わせる:といあわせる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「他意はない」mean?
+          options:
+            - text: I have no hidden motive.
+            - text: I have no other idea.
+            - text: I have no pain.
+            - text: I have no friends.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「法律を定める」mean?
+          options:
+            - text: to break a law
+            - text: to study law
+            - text: to lay down a law
+            - text: to forget a law
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 宛てる
+              match: to address (a letter)
+              item: ja:word:宛てる:あてる
+            - term: 聞き取り
+              match: listening comprehension
+              item: ja:word:聞き取り:ききとり
+            - term: 受身
+              match: passive
+              item: ja:word:受身:うけみ
+            - term: 受け止める
+              match: to catch, to take (seriously)
+              item: ja:word:受け止める:うけとめる
+            - term: 受け入れ
+              match: acceptance
+              item: ja:word:受け入れ:うけいれ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is the opposite of「主観」?
+          options:
+            - text: 本質
+            - text: 客観
+            - text: 真理
+            - text: 見地
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: With their power, it can surely be done.
+          before: 彼の力を
+          after: 、必ずできる。
+          accept:
+            - text: もってすれば
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 受け入れる
+              match: to accept
+              item: ja:word:受け入れる:うけいれる
+            - term: 対話
+              match: dialogue
+              item: ja:word:対話:たいわ
+            - term: 対面
+              match: meeting face to face
+              item: ja:word:対面:たいめん
+            - term: 面会
+              match: visit, interview
+              item: ja:word:面会:めんかい
+            - term: 同封
+              match: enclosing (in a letter)
+              item: ja:word:同封:どうふう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That theory is new. (use 理論)
+          before: その
+          after: は新しい。
+          accept:
+            - text: 理論
+            - text: りろん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They did it with that intention. (use 意図)
+          before: 彼はその
+          after: でやった。
+          accept:
+            - text: 意図
+            - text: いと
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 封
+              match: seal
+              item: ja:word:封:ふう
+            - term: 差し支える
+              match: to be hindered
+              item: ja:word:差し支える:さしつかえる
+            - term: 大概
+              match: mostly
+              item: ja:word:大概:たいがい
+            - term: 消息
+              match: news (of someone)
+              item: ja:word:消息:しょうそく
+            - term: ミスプリント
+              match: misprint
+              item: ja:word:ミスプリント:ミスプリント
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They hinted at the answer. (use 暗示)
+          before: 彼は答えを
+          after: した。
+          accept:
+            - text: 暗示
+            - text: あんじ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We need a plan in line with reality.
+          answer:
+            text: 現実に即した計画が必要だ。
+            tiles:
+              - surface: 現実
+                base: 現実
+                reading: げんじつ
+                item: ja:word:現実:げんじつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 即した
+                base: 即す
+                reading: そくした
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 必要
+                base: 必要
+                reading: ひつよう
+                item: ja:word:必要:ひつよう
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 和文
+              match: Japanese text
+              item: ja:word:和文:わぶん
+            - term: システム
+              match: system
+              item: ja:word:システム:システム
+            - term: 機構
+              match: mechanism, organization
+              item: ja:word:機構:きこう
+            - term: オンライン
+              match: online
+              item: ja:word:オンライン:オンライン
+            - term: オートマチック
+              match: automatic
+              item: ja:word:オートマチック:オートマチック
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am weak in logic.
+          answer:
+            text: 私は論理に弱い。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 論理
+                base: 論理
+                reading: ろんり
+                item: ja:word:論理:ろんり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 弱い
+                base: 弱い
+                reading: よわい
+                item: ja:word:弱い:よわい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “essence”?
+          answerLanguage: target
+          accept:
+            - text: 本質
+            - text: ほんしつ

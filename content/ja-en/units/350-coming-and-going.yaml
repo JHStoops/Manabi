@@ -1,0 +1,745 @@
+# N1 unit 98 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:coming-and-going
+section: ja-en:n1-5
+title: Here and gone
+status: published
+lessons:
+  - key: ja-en:n1:coming-and-going:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:到達:とうたつ
+      - ja:word:着席:ちゃくせき
+      - ja:word:先着:せんちゃく
+      - ja:word:出社:しゅっしゃ
+      - ja:word:退く:しりぞく
+      - ja:word:先行:せんこう
+      - ja:word:土俵:どひょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 試み
+              match: attempt
+              item: ja:word:試み:こころみ
+            - term: 試みる
+              match: to attempt
+              item: ja:word:試みる:こころみる
+            - term: 模索
+              match: groping (for)
+              item: ja:word:模索:もさく
+            - term: 実践
+              match: practice (of a theory)
+              item: ja:word:実践:じっせん
+            - term: 実態
+              match: actual state
+              item: ja:word:実態:じったい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 収集
+              match: collection
+              item: ja:word:収集:しゅうしゅう
+            - term: 分散
+              match: dispersion
+              item: ja:word:分散:ぶんさん
+            - term: 拡散
+              match: spreading, diffusion
+              item: ja:word:拡散:かくさん
+            - term: 追跡
+              match: pursuit
+              item: ja:word:追跡:ついせき
+            - term: 判定
+              match: judgment
+              item: ja:word:判定:はんてい
+  - key: ja-en:n1:coming-and-going:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:経過:けいか
+      - ja:word:返る:かえる
+      - ja:word:取り戻す:とりもどす
+      - ja:word:回収:かいしゅう
+      - ja:word:帰京:ききょう
+      - ja:word:来場:らいじょう
+      - ja:word:先に:さきに
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 実情
+              match: real situation
+              item: ja:word:実情:じつじょう
+            - term: 体験
+              match: (personal) experience
+              item: ja:word:体験:たいけん
+            - term: 点検
+              match: inspection, check
+              item: ja:word:点検:てんけん
+            - term: 先だって
+              match: the other day
+              item: ja:word:先だって:せんだって
+            - term: 発生
+              match: occurrence
+              item: ja:word:発生:はっせい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 把握
+              match: grasp
+              item: ja:word:把握:はあく
+            - term: 認識
+              match: recognition, awareness
+              item: ja:word:認識:にんしき
+            - term: 究極
+              match: ultimate
+              item: ja:word:究極:きゅうきょく
+            - term: 理論
+              match: theory
+              item: ja:word:理論:りろん
+            - term: 論理
+              match: logic
+              item: ja:word:論理:ろんり
+  - key: ja-en:n1:coming-and-going:kanji-1
+    type: kanji
+    title: Kanji 俵 擦 沖 陥 鶴
+    status: published
+    items:
+      - ja:kanji:俵
+      - ja:kanji:擦
+      - ja:kanji:沖
+      - ja:kanji:陥
+      - ja:kanji:鶴
+  - key: ja-en:n1:coming-and-going:tomosureba
+    type: grammar
+    title: 'If one is not careful: ともすれば'
+    status: published
+    items:
+      - ja:grammar:tomosureba
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When we are busy, we are apt to forget our meals.”?
+          options:
+            - text: 忙しいと、ともすれば食事を忘れがちだ。
+            - text: 忙しいと、とみるや食事を忘れがちだ。
+            - text: 忙しいと、何より食事を忘れがちだ。
+            - text: 忙しいと、ただのみ食事を忘れがちだ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “People are apt to choose the easy way.”?
+          options:
+            - text: 人はともすれど楽な方を選ぶ。
+            - text: 人はともしても楽な方を選ぶ。
+            - text: 人はともせず楽な方を選ぶ。
+            - text: 人はともすれば楽な方を選ぶ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: ともすれば、昨日は雨が降った。
+            - text: ともすれば、駅へ行ってください。
+            - text: ともすれば、人は自分のことばかり考える。
+            - text: ともすれば、これは本です。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ともすれば怠けたくなる。」mean?
+          options:
+            - text: One never feels lazy.
+            - text: One must be lazy.
+            - text: One is apt to feel like being lazy.
+            - text: One was lazy yesterday.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「若い時は、ともすれば無理をしがちだ。」mean?
+          options:
+            - text: When young, one never overdoes things.
+            - text: When old, one overdoes things.
+            - text: When young, one tends to overdo things.
+            - text: It is impossible to be young.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ともすれば見逃しやすい間違い」mean?
+          options:
+            - text: a mistake that is easily overlooked
+            - text: a mistake that everyone sees
+            - text: a mistake that is easy to correct
+            - text: a mistake on purpose
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What often follows?
+          options:
+            - text: がち or やすい
+            - text: ください
+            - text: ましょう
+            - text: たことがある
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What tends to happen?
+          options:
+            - text: something wonderful
+            - text: something impossible
+            - text: something past
+            - text: something not good
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the same?
+          options:
+            - text: とすれば
+            - text: とはいえ
+            - text: ともかく
+            - text: ともすると
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does the speaker suggest?
+          options:
+            - text: to be glad
+            - text: to hurry
+            - text: to forget it
+            - text: to be careful
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In winter, one is apt to drink too little water.
+          before: 冬は、
+          after: 水を飲むのを忘れがちだ。
+          accept:
+            - text: ともすれば
+            - text: ともすると
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When alone, one is apt to become gloomy. (use 一人)
+          before: ''
+          after: でいると、ともすれば暗くなりやすい。
+          accept:
+            - text: 一人
+            - text: ひとり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We are apt to look only at the bad points. (use 悪い)
+          before: ともすれば、人の
+          after: 所ばかり見がちだ。
+          accept:
+            - text: 悪い
+            - text: わるい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Children are apt to eat only sweet things. (use 甘い)
+          before: 子供はともすれば
+          after: 物ばかり食べがちだ。
+          accept:
+            - text: 甘い
+            - text: あまい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: One is apt to forget the thanks one owes.
+          before: ともすれば、感謝の気持ちを忘れ
+          after: だ。
+          accept:
+            - text: がち
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Old people are apt to be alone. (use 老人)
+          before: ''
+          after: はともすれば一人になりがちだ。
+          accept:
+            - text: 老人
+            - text: ろうじん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Busy parents are apt to get angry.
+          before: 忙しい親は、
+          after: 怒りやすくなる。
+          accept:
+            - text: ともすれば
+            - text: ともすると
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: When things go well, one is apt to become careless. (use 油断)
+          before: うまくいくと、ともすれば
+          after: しがちだ。
+          accept:
+            - text: 油断
+            - text: ゆだん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: People are apt to forget.
+          answer:
+            text: 人はともすれば忘れがちだ。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともすれば
+                base: ともすれば
+                reading: ともすれば
+              - surface: 忘れ
+                base: 忘れる
+                reading: わすれ
+                item: ja:word:忘れる:わすれる
+              - surface: がち
+                base: がち
+                reading: がち
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In summer we are apt to get tired.
+          answer:
+            text: 夏はともすれば疲れがちだ。
+            tiles:
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともすれば
+                base: ともすれば
+                reading: ともすれば
+              - surface: 疲れがち
+                base: 疲れがち
+                reading: つかれがち
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: One is apt to give up soon.
+          answer:
+            text: ともすればすぐに諦めてしまう。
+            tiles:
+              - surface: ともすれば
+                base: ともすれば
+                reading: ともすれば
+              - surface: すぐ
+                base: すぐ
+                reading: すぐ
+                item: ja:word:すぐに:すぐに
+              - surface: に
+                base: に
+                reading: に
+              - surface: 諦めてしまう
+                base: 諦める
+                reading: あきらめてしまう
+                item: ja:word:諦める:あきらめる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: One is apt to be late.
+          answer:
+            text: ともすれば遅れがちだ。
+            tiles:
+              - surface: ともすれば
+                base: ともすれば
+                reading: ともすれば
+              - surface: 遅れがち
+                base: 遅れがち
+                reading: おくれがち
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We are apt to eat too much.
+          answer:
+            text: ともすれば食べすぎてしまう。
+            tiles:
+              - surface: ともすれば
+                base: ともすれば
+                reading: ともすれば
+              - surface: 食べすぎてしまう
+                base: 食べる
+                reading: たべすぎてしまう
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+  - key: ja-en:n1:coming-and-going:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:仕切る:しきる
+      - ja:word:通常:つうじょう
+      - ja:word:遠ざかる:とおざかる
+      - ja:word:逃す:のがす
+      - ja:word:逃れる:のがれる
+      - ja:word:見逃す:みのがす
+      - ja:word:免れる:まぬがれる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 発足
+              match: start (of an organization)
+              item: ja:word:発足:ほっそく
+            - term: 起点
+              match: starting point
+              item: ja:word:起点:きてん
+            - term: 原点
+              match: origin, starting point
+              item: ja:word:原点:げんてん
+            - term: 原典
+              match: original (text)
+              item: ja:word:原典:げんてん
+            - term: 原書
+              match: book in the original language
+              item: ja:word:原書:げんしょ
+  - key: ja-en:n1:coming-and-going:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:紛れる:まぎれる
+      - ja:word:途切れる:とぎれる
+      - ja:word:途絶える:とだえる
+      - ja:word:擦れ違い:すれちがい
+      - ja:word:擦れる:すれる
+      - ja:word:脱する:だっする
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 現行
+              match: present, now in force
+              item: ja:word:現行:げんこう
+            - term: 現地
+              match: the actual place
+              item: ja:word:現地:げんち
+            - term: 採択
+              match: adoption
+              item: ja:word:採択:さいたく
+            - term: 採算
+              match: profit
+              item: ja:word:採算:さいさん
+            - term: 採集
+              match: collecting (specimens)
+              item: ja:word:採集:さいしゅう
+  - key: ja-en:n1:coming-and-going:kanji-2
+    type: kanji
+    title: Kanji 誓 悦 拙 藻 碧
+    status: published
+    items:
+      - ja:kanji:誓
+      - ja:kanji:悦
+      - ja:kanji:拙
+      - ja:kanji:藻
+      - ja:kanji:碧
+  - key: ja-en:n1:coming-and-going:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:coming-and-going:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 接触
+              match: contact
+              item: ja:word:接触:せっしょく
+            - term: 密接
+              match: close (relation)
+              item: ja:word:密接:みっせつ
+            - term: 密集
+              match: crowding together
+              item: ja:word:密集:みっしゅう
+            - term: 差し掛かる
+              match: to come near, to approach
+              item: ja:word:差し掛かる:さしかかる
+            - term: 真上
+              match: right above
+              item: ja:word:真上:まうえ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「先着百名」mean?
+          options:
+            - text: the last hundred people
+            - text: a hundred people who are late
+            - text: a hundred famous people
+            - text: the first hundred people to come
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「危険を免れる」mean?
+          options:
+            - text: to look for danger
+            - text: to escape danger
+            - text: to face danger
+            - text: to forget danger
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 潜入
+              match: sneaking in
+              item: ja:word:潜入:せんにゅう
+            - term: 振り
+              match: pretense
+              item: ja:word:振り:ふり
+            - term: はす
+              match: lotus
+              item: ja:word:はす:はす
+            - term: 直面
+              match: being faced with
+              item: ja:word:直面:ちょくめん
+            - term: 面する
+              match: to face
+              item: ja:word:面する:めんする
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「連絡が途絶える」mean?
+          options:
+            - text: The contact stops.
+            - text: The contact begins.
+            - text: The contact is quick.
+            - text: The contact is a secret.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Who stands on the「土俵」?
+          options:
+            - text: baseball players
+            - text: singers
+            - text: sumo wrestlers
+            - text: sailors
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 臨む
+              match: to face, to attend
+              item: ja:word:臨む:のぞむ
+            - term: 収容
+              match: accommodation
+              item: ja:word:収容:しゅうよう
+            - term: 真下
+              match: right below
+              item: ja:word:真下:ました
+            - term: 圏
+              match: sphere, range
+              item: ja:word:圏:けん
+            - term: 半端
+              match: incomplete, odd
+              item: ja:word:半端:はんぱ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When busy, we are apt to forget our meals.
+          before: 忙しいと、
+          after: 食事を忘れがちだ。
+          accept:
+            - text: ともすれば
+            - text: ともすると
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I got my bag back. (use 取り戻す)
+          before: かばんを
+          after: 。
+          accept:
+            - text: 取り戻した
+            - text: とりもどした
+            - text: 取り戻しました
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 押し寄せる
+              match: to surge
+              item: ja:word:押し寄せる:おしよせる
+            - term: 押し込む
+              match: to push into
+              item: ja:word:押し込む:おしこむ
+            - term: 取り巻く
+              match: to surround
+              item: ja:word:取り巻く:とりまく
+            - term: 乗り込む
+              match: to get into
+              item: ja:word:乗り込む:のりこむ
+            - term: 追い込む
+              match: to corner, to drive into
+              item: ja:word:追い込む:おいこむ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I overlooked a small mistake. (use 見逃す)
+          before: 小さい間違いを
+          after: 。
+          accept:
+            - text: 見逃した
+            - text: みのがした
+            - text: 見逃しました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Three years have passed since then.
+          answer:
+            text: あれから三年が経過した。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 三年
+                base: 三年
+                reading: さんねん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 経過した
+                base: 経過する
+                reading: けいかした
+                item: ja:word:経過:けいか
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 追い出す
+              match: to drive out
+              item: ja:word:追い出す:おいだす
+            - term: 欠く
+              match: to lack
+              item: ja:word:欠く:かく
+            - term: 投入
+              match: putting in, investment
+              item: ja:word:投入:とうにゅう
+            - term: 打ち切る
+              match: to discontinue
+              item: ja:word:打ち切る:うちきる
+            - term: 形成
+              match: formation
+              item: ja:word:形成:けいせい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everyone, please take your seats.
+          answer:
+            text: みなさん着席してください。
+            tiles:
+              - surface: みなさん
+                base: みなさん
+                reading: みなさん
+                item: ja:word:皆さん:みなさん
+              - surface: 着席して
+                base: 着席する
+                reading: ちゃくせきして
+                item: ja:word:着席:ちゃくせき
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “usual” or “usually”, in a formal way?
+          answerLanguage: target
+          accept:
+            - text: 通常
+            - text: つうじょう

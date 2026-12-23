@@ -1,0 +1,784 @@
+# N1 unit 85 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:leaf-and-flower
+section: ja-en:n1-5
+title: Leaf and flower
+status: published
+lessons:
+  - key: ja-en:n1:leaf-and-flower:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:花びら:はなびら
+      - ja:word:蕾:つぼみ
+      - ja:word:落ち葉:おちば
+      - ja:word:茎:くき
+      - ja:word:球根:きゅうこん
+      - ja:word:芝:しば
+      - ja:word:添う:そう
+      - ja:word:季刊:きかん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 規定
+              match: regulations, provision
+              item: ja:word:規定:きてい
+            - term: 限定
+              match: limiting
+              item: ja:word:限定:げんてい
+            - term: 許容
+              match: tolerance, allowance
+              item: ja:word:許容:きょよう
+            - term: 是正
+              match: putting right
+              item: ja:word:是正:ぜせい
+            - term: 所定
+              match: fixed, designated
+              item: ja:word:所定:しょてい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 乱用
+              match: abuse, misuse
+              item: ja:word:乱用:らんよう
+            - term: 転換
+              match: conversion, switch
+              item: ja:word:転換:てんかん
+            - term: 移行
+              match: transition
+              item: ja:word:移行:いこう
+            - term: 訂正
+              match: correction
+              item: ja:word:訂正:ていせい
+            - term: 無効
+              match: invalid
+              item: ja:word:無効:むこう
+  - key: ja-en:n1:leaf-and-flower:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:発芽:はつが
+      - ja:word:ひな:ひな
+      - ja:word:冬眠:とうみん
+      - ja:word:蝶:ちょう
+      - ja:word:昆虫:こんちゅう
+      - ja:word:さえずる:さえずる
+      - ja:word:群がる:むらがる
+      - ja:word:尾:お
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 所持
+              match: possession (on one's person)
+              item: ja:word:所持:しょじ
+            - term: 所属
+              match: belonging to
+              item: ja:word:所属:しょぞく
+            - term: 所在
+              match: whereabouts, location
+              item: ja:word:所在:しょざい
+            - term: 私有
+              match: private ownership
+              item: ja:word:私有:しゆう
+            - term: 私物
+              match: private belongings
+              item: ja:word:私物:しぶつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無線
+              match: wireless
+              item: ja:word:無線:むせん
+            - term: 廃れる
+              match: to go out of use
+              item: ja:word:廃れる:すたれる
+            - term: 損失
+              match: loss
+              item: ja:word:損失:そんしつ
+            - term: 損なう
+              match: to harm, to spoil
+              item: ja:word:損なう:そこなう
+            - term: 害する
+              match: to injure, to hurt
+              item: ja:word:害する:がいする
+  - key: ja-en:n1:leaf-and-flower:kanji-1
+    type: kanji
+    title: Kanji 尾 添 昆 茎 芝 芽
+    status: published
+    items:
+      - ja:kanji:尾
+      - ja:kanji:添
+      - ja:kanji:昆
+      - ja:kanji:茎
+      - ja:kanji:芝
+      - ja:kanji:芽
+  - key: ja-en:n1:leaf-and-flower:nani-yori
+    type: grammar
+    title: 'Above everything: 何より'
+    status: published
+    items:
+      - ja:grammar:nani-yori
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Health matters more than anything.”?
+          options:
+            - text: 健康が何より大切だ。
+            - text: 健康が何とより大切だ。
+            - text: 健康が何のより大切だ。
+            - text: 健康が何をより大切だ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “A letter is the best present of all.”?
+          options:
+            - text: 手紙が何よりの贈り物です。
+            - text: 手紙が何だにの贈り物です。
+            - text: 手紙が何めいた贈り物です。
+            - text: 手紙が何なくしての贈り物です。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 病気になって、何よりです。
+            - text: 財布をなくして、何よりです。
+            - text: 試合に負けて、何よりです。
+            - text: 合格できて、何よりです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お元気で何よりです。」mean?
+          options:
+            - text: You look better than anyone.
+            - text: What makes you so well?
+            - text: I am healthier than you.
+            - text: I am so glad that you are well.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「何よりも家族を大切にする。」mean?
+          options:
+            - text: They value their family above all.
+            - text: They value everything but their family.
+            - text: They have no family.
+            - text: What do they value?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「何よりの証拠」mean?
+          options:
+            - text: no proof
+            - text: a small proof
+            - text: the best proof
+            - text: proof of nothing
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What form goes before a noun?
+          options:
+            - text: 何よりの
+            - text: 何よりな
+            - text: 何よりで
+            - text: 何よりを
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: When do people say「それは何よりです」?
+          options:
+            - text: when they are angry
+            - text: when they buy something
+            - text: when they hear good news
+            - text: when they say sorry
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is close?
+          options:
+            - text: 一番
+            - text: あまり
+            - text: 少し
+            - text: たぶん
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend came home safely after a long trip. What do you say?
+          options:
+            - text: 無事で何よりです。
+            - text: 無事なのに何よりです。
+            - text: 無事と何よりです。
+            - text: 無事を何よりです。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like reading more than anything. (use 読書)
+          before: 私は
+          after: が何より好きだ。
+          accept:
+            - text: 読書
+            - text: どくしょ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Your smile is the best medicine of all.
+          before: あなたの笑顔が
+          after: 薬です。
+          accept:
+            - text: 何よりの
+            - text: なによりの
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am glad that nobody was hurt.
+          before: けががなくて
+          after: です。
+          accept:
+            - text: 何より
+            - text: なにより
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Safety is more important than anything. (use 安全)
+          before: ''
+          after: が何より大切だ。
+          accept:
+            - text: 安全
+            - text: あんぜん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I hate lies more than anything. (use 嘘)
+          before: 私は
+          after: が何より嫌いだ。
+          accept:
+            - text: 嘘
+            - text: うそ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: A bath is the best rest of all.
+          before: お風呂が何より
+          after: 休みだ。
+          accept:
+            - text: の
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Above all, thank you for coming.
+          before: ''
+          after: 、来てくれてありがとう。
+          accept:
+            - text: 何より
+            - text: なにより
+            - text: 何よりも
+            - text: なによりも
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Peace is what they wish for above all. (use 平和)
+          before: 彼は何より
+          after: を望んでいる。
+          accept:
+            - text: 平和
+            - text: へいわ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like music more than anything.
+          answer:
+            text: 私は音楽が何より好きだ。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 何より
+                base: 何より
+                reading: なにより
+                item: ja:word:何より:なにより
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Your letter was the best present of all.
+          answer:
+            text: あなたの手紙が何よりの贈り物だった。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 何より
+                base: 何より
+                reading: なにより
+                item: ja:word:何より:なにより
+              - surface: の
+                base: の
+                reading: の
+              - surface: 贈り物
+                base: 贈り物
+                reading: おくりもの
+                item: ja:word:贈り物:おくりもの
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am glad that you like it.
+          answer:
+            text: 気に入ってもらえて何よりです。
+            tiles:
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入ってもらえて
+                base: 入る
+                reading: いってもらえて
+                item: ja:word:入る:はいる
+              - surface: 何より
+                base: 何より
+                reading: なにより
+                item: ja:word:何より:なにより
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Time is more important than anything.
+          answer:
+            text: 時間が何より大切だ。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 何より
+                base: 何より
+                reading: なにより
+                item: ja:word:何より:なにより
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am glad that you are safe.
+          answer:
+            text: 無事で何よりです。
+            tiles:
+              - surface: 無事
+                base: 無事
+                reading: ぶじ
+                item: ja:word:無事:ぶじ
+              - surface: で
+                base: だ
+                reading: で
+              - surface: 何より
+                base: 何より
+                reading: なにより
+                item: ja:word:何より:なにより
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:leaf-and-flower:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:獣:けもの
+      - ja:word:群:ぐん
+      - ja:word:乱れる:みだれる
+      - ja:word:匹:ひき
+      - ja:word:めす:めす
+      - ja:word:おす:おす
+      - ja:word:退治:たいじ
+      - ja:word:絶える:たえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 私用
+              match: private business
+              item: ja:word:私用:しよう
+            - term: 無断
+              match: without permission
+              item: ja:word:無断:むだん
+            - term: 専用
+              match: exclusive use
+              item: ja:word:専用:せんよう
+            - term: 兼用
+              match: double use
+              item: ja:word:兼用:けんよう
+            - term: 代用
+              match: substitution
+              item: ja:word:代用:だいよう
+  - key: ja-en:n1:leaf-and-flower:kanji-2
+    type: kanji
+    title: Kanji 蝶 郁 矯 卯 昂
+    status: published
+    items:
+      - ja:kanji:蝶
+      - ja:kanji:郁
+      - ja:kanji:矯
+      - ja:kanji:卯
+      - ja:kanji:昂
+  - key: ja-en:n1:leaf-and-flower:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:leaf-and-flower:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 山岳
+              match: mountains
+              item: ja:word:山岳:さんがく
+            - term: 山脈
+              match: mountain range
+              item: ja:word:山脈:さんみゃく
+            - term: 山腹
+              match: hillside
+              item: ja:word:山腹:さんぷく
+            - term: 中腹
+              match: halfway up a mountain
+              item: ja:word:中腹:ちゅうふく
+            - term: 峰
+              match: peak
+              item: ja:word:峰:みね
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which part of a plant holds up the flower?
+          options:
+            - text: 球根
+            - text: 花びら
+            - text: 茎
+            - text: 落ち葉
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do bears do in winter?
+          options:
+            - text: 冬眠
+            - text: 発芽
+            - text: 退治
+            - text: 季刊
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 丘陵
+              match: hills
+              item: ja:word:丘陵:きゅうりょう
+            - term: 高原
+              match: plateau
+              item: ja:word:高原:こうげん
+            - term: 起伏
+              match: ups and downs
+              item: ja:word:起伏:きふく
+            - term: 傾斜
+              match: slope, slant
+              item: ja:word:傾斜:けいしゃ
+            - term: 斜面
+              match: slanting surface
+              item: ja:word:斜面:しゃめん
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Health matters more than anything.
+          before: 健康が
+          after: 大切だ。
+          accept:
+            - text: 何より
+            - text: なにより
+            - text: 何よりも
+            - text: なによりも
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A butterfly is on the flower. (use 蝶)
+          before: 花に
+          after: が止まっている。
+          accept:
+            - text: 蝶
+            - text: ちょう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 崖
+              match: cliff
+              item: ja:word:崖:がけ
+            - term: 地形
+              match: lay of the land
+              item: ja:word:地形:ちけい
+            - term: 地元
+              match: home area, local
+              item: ja:word:地元:じもと
+            - term: 内陸
+              match: inland
+              item: ja:word:内陸:ないりく
+            - term: 原っぱ
+              match: open field
+              item: ja:word:原っぱ:はらっぱ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The dog has a long tail. (use 尾)
+          before: その犬は
+          after: が長い。
+          accept:
+            - text: 尾
+            - text: お
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This cat is a male. (use おす)
+          before: この猫は
+          after: です。
+          accept:
+            - text: おす
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 砂利
+              match: gravel
+              item: ja:word:砂利:じゃり
+            - term: 雑木
+              match: assorted trees
+              item: ja:word:雑木:ざつぼく
+            - term: 樹木
+              match: trees
+              item: ja:word:樹木:じゅもく
+            - term: こずえ
+              match: treetop
+              item: ja:word:こずえ:こずえ
+            - term: 年輪
+              match: growth ring
+              item: ja:word:年輪:ねんりん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My hair is in disorder because of the wind.
+          answer:
+            text: 風で髪が乱れている。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 髪
+                base: 髪
+                reading: かみ
+                item: ja:word:髪:かみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 乱れている
+                base: 乱れる
+                reading: みだれている
+                item: ja:word:乱れる:みだれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そびえる
+              match: to tower
+              item: ja:word:そびえる:そびえる
+            - term: 連なる
+              match: to stretch in a row
+              item: ja:word:連なる:つらなる
+            - term: 連ねる
+              match: to line up, to put in a row
+              item: ja:word:連ねる:つらねる
+            - term: 平たい
+              match: flat
+              item: ja:word:平たい:ひらたい
+            - term: 隔たる
+              match: to be distant
+              item: ja:word:隔たる:へだたる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Insects swarm over the sugar.
+          answer:
+            text: 砂糖に虫が群がる。
+            tiles:
+              - surface: 砂糖
+                base: 砂糖
+                reading: さとう
+                item: ja:word:砂糖:さとう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 虫
+                base: 虫
+                reading: むし
+                item: ja:word:虫:むし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 群がる
+                base: 群がる
+                reading: むらがる
+                item: ja:word:群がる:むらがる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 距離
+              match: distance
+              item: ja:word:距離:きょり
+            - term: 沿岸
+              match: coast
+              item: ja:word:沿岸:えんがん
+            - term: 浜
+              match: beach
+              item: ja:word:浜:はま
+            - term: 浜辺
+              match: seashore
+              item: ja:word:浜辺:はまべ
+            - term: 海峡
+              match: strait, channel
+              item: ja:word:海峡:かいきょう
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “insect”?
+          answerLanguage: target
+          accept:
+            - text: 昆虫
+            - text: こんちゅう
+            - text: 虫
+            - text: むし

@@ -1,0 +1,754 @@
+# N1 unit 82 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:weather-watch
+section: ja-en:n1-5
+title: Weather watch
+status: published
+lessons:
+  - key: ja-en:n1:weather-watch:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:気象:きしょう
+      - ja:word:晴天:せいてん
+      - ja:word:雨天:うてん
+      - ja:word:降水:こうすい
+      - ja:word:稲光:いなびかり
+      - ja:word:日焼け:ひやけ
+      - ja:word:うっとうしい:うっとうしい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 進出
+              match: moving into (a market)
+              item: ja:word:進出:しんしゅつ
+            - term: 新興
+              match: rising, new
+              item: ja:word:新興:しんこう
+            - term: 振興
+              match: promotion (of trade, arts)
+              item: ja:word:振興:しんこう
+            - term: 達成
+              match: achievement (of a goal)
+              item: ja:word:達成:たっせい
+            - term: 達者
+              match: skillful, in good health
+              item: ja:word:達者:たっしゃ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カムバック
+              match: comeback
+              item: ja:word:カムバック:カムバック
+            - term: 突破
+              match: breaking through
+              item: ja:word:突破:とっぱ
+            - term: 遺跡
+              match: ruins, remains
+              item: ja:word:遺跡:いせき
+            - term: 考古学
+              match: archaeology
+              item: ja:word:考古学:こうこがく
+            - term: 発掘
+              match: excavation
+              item: ja:word:発掘:はっくつ
+  - key: ja-en:n1:weather-watch:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:兆し:きざし
+      - ja:word:気流:きりゅう
+      - ja:word:上空:じょうくう
+      - ja:word:大空:おおぞら
+      - ja:word:かすむ:かすむ
+      - ja:word:露:つゆ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出世
+              match: success in life
+              item: ja:word:出世:しゅっせ
+            - term: 出品
+              match: exhibiting
+              item: ja:word:出品:しゅっぴん
+            - term: 入賞
+              match: winning a prize
+              item: ja:word:入賞:にゅうしょう
+            - term: 有力
+              match: powerful, leading
+              item: ja:word:有力:ゆうりょく
+            - term: 有望
+              match: promising
+              item: ja:word:有望:ゆうぼう
+  - key: ja-en:n1:weather-watch:kanji-1
+    type: kanji
+    title: Kanji 稲 仰 飽 彦 仁 釣
+    status: published
+    items:
+      - ja:kanji:稲
+      - ja:kanji:仰
+      - ja:kanji:飽
+      - ja:kanji:彦
+      - ja:kanji:仁
+      - ja:kanji:釣
+  - key: ja-en:n1:weather-watch:de-are-de-are
+    type: grammar
+    title: 'Either way: であれ'
+    status: published
+    items:
+      - ja:grammar:de-are-de-are
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether it rains or snows, the match will be held.”?
+          options:
+            - text: 雨であれ雪であれ、試合は行います。
+            - text: 雨であり雪であり、試合は行います。
+            - text: 雨であるか雪で、試合は行います。
+            - text: 雨でなく雪でなく、試合は行います。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether adult or child, the rules are the same.”?
+          options:
+            - text: 大人あっての子供あっての、規則は同じだ。
+            - text: 大人とあって子供とあって、規則は同じだ。
+            - text: 大人なくして子供なくして、規則は同じだ。
+            - text: 大人であれ子供であれ、規則は同じだ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 理由が何であれ、昨日聞いた。
+            - text: 理由が何であれ、教えてくれた。
+            - text: 理由が何であれ、嘘はよくない。
+            - text: 理由が何であれ、三時だ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「犬であれ猫であれ、ここでは飼えません。」mean?
+          options:
+            - text: You can keep a dog but not a cat here.
+            - text: You cannot keep either a dog or a cat here.
+            - text: There are dogs and cats here.
+            - text: You must keep a dog or a cat here.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「相手が誰であれ、負けない。」mean?
+          options:
+            - text: I do not know who the opponent is.
+            - text: Whoever the opponent is, I will not lose.
+            - text: The opponent will not lose to anyone.
+            - text: Who lost to the opponent?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「どんな仕事であれ、大切だ。」mean?
+          options:
+            - text: Which job is important?
+            - text: No job is important.
+            - text: Only this job is important.
+            - text: Any job is important, whatever it is.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What are the two nouns?
+          options:
+            - text: a pair or two of a kind
+            - text: a cause and a result
+            - text: a time and a place
+            - text: a person and a price
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: から〜まで
+            - text: でも〜でも
+            - text: も〜ば〜も
+            - text: と〜と
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: childish
+            - text: stiff
+            - text: rude
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which goes with one question word?
+          options:
+            - text: 何をあれ
+            - text: 何にあれ
+            - text: 何であれ
+            - text: 何へあれ
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whether by train or by bus, it takes an hour. (use 電車)
+          before: ''
+          after: であれバスであれ、一時間かかる。
+          accept:
+            - text: 電車
+            - text: でんしゃ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Whether summer or winter, they swim. (use 冬)
+          before: 夏であれ
+          after: であれ、彼は泳ぐ。
+          accept:
+            - text: 冬
+            - text: ふゆ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Whoever you are, you may not enter.
+          before: あなたが誰
+          after: 、入ってはいけない。
+          accept:
+            - text: であれ
+            - text: であろうと
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Whether rich or poor, people fall ill. (use 貧しい人)
+          before: 金持ちであれ
+          after: であれ、病気になる。
+          accept:
+            - text: 貧しい人
+            - text: まずしいひと
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Whatever the result is, I will not regret it. (use 結果)
+          before: ''
+          after: が何であれ、後悔しない。
+          accept:
+            - text: 結果
+            - text: けっか
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whether it is a letter or a telephone call, I am glad.
+          before: 手紙であれ電話
+          after: 、うれしい。
+          accept:
+            - text: であれ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Whether a man or a woman, anyone can apply. (use 女性)
+          before: 男性であれ
+          after: であれ、誰でも応募できる。
+          accept:
+            - text: 女性
+            - text: じょせい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Whatever the reason is, violence is wrong. (use 理由)
+          before: ''
+          after: が何であれ、暴力はいけない。
+          accept:
+            - text: 理由
+            - text: りゆう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Whether a teacher or a student, everyone must keep it.
+          answer:
+            text: 先生であれ学生であれ守らなければならない。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 守らなければならない
+                base: 守る
+                reading: まもらなければならない
+                item: ja:word:守る:まもる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Whatever it is, I will eat it.
+          answer:
+            text: 何であれ私は食べます。
+            tiles:
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Whether morning or night, they work.
+          answer:
+            text: 朝であれ夜であれ彼は働く。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 夜
+                base: 夜
+                reading: よる
+                item: ja:word:夜:よる
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whether bread or rice, I like it.
+          answer:
+            text: パンであれご飯であれ好きです。
+            tiles:
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: ご飯
+                base: ご飯
+                reading: ごはん
+                item: ja:word:飯:めし
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Whoever comes, I will not meet them.
+          answer:
+            text: 誰であれ会いません。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 会いません
+                base: 会う
+                reading: あいません
+                item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n1:weather-watch:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:雨具:あまぐ
+      - ja:word:ずぶ濡れ:ずぶぬれ
+      - ja:word:びっしょり:びっしょり
+      - ja:word:水気:みずけ
+      - ja:word:潤う:うるおう
+      - ja:word:飽和:ほうわ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 有益
+              match: useful, beneficial
+              item: ja:word:有益:ゆうえき
+            - term: 成り立つ
+              match: to consist of, to be valid
+              item: ja:word:成り立つ:なりたつ
+            - term: 成果
+              match: result, fruit
+              item: ja:word:成果:せいか
+            - term: 成熟
+              match: maturity
+              item: ja:word:成熟:せいじゅく
+            - term: 名称
+              match: name, title
+              item: ja:word:名称:めいしょう
+  - key: ja-en:n1:weather-watch:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:満月:まんげつ
+      - ja:word:照り返す:てりかえす
+      - ja:word:弱まる:よわまる
+      - ja:word:強まる:つよまる
+      - ja:word:仰ぐ:あおぐ
+      - ja:word:落下:らっか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 盛り上がる
+              match: to get lively, to swell
+              item: ja:word:盛り上がる:もりあがる
+            - term: 賑わう
+              match: to be crowded and lively
+              item: ja:word:賑わう:にぎわう
+            - term: 持ち切り
+              match: being the only topic
+              item: ja:word:持ち切り:もちきり
+            - term: ベストセラー
+              match: bestseller
+              item: ja:word:ベストセラー:ベストセラー
+            - term: ファン
+              match: fan
+              item: ja:word:ファン:ファン
+  - key: ja-en:n1:weather-watch:kanji-2
+    type: kanji
+    title: Kanji 睡 絹 斐 瑛 璃
+    status: published
+    items:
+      - ja:kanji:睡
+      - ja:kanji:絹
+      - ja:kanji:斐
+      - ja:kanji:瑛
+      - ja:kanji:璃
+  - key: ja-en:n1:weather-watch:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:weather-watch:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 権力
+              match: power, authority
+              item: ja:word:権力:けんりょく
+            - term: 勢力
+              match: influence, force
+              item: ja:word:勢力:せいりょく
+            - term: 優勢
+              match: having the upper hand
+              item: ja:word:優勢:ゆうせい
+            - term: 威力
+              match: power, might
+              item: ja:word:威力:いりょく
+            - term: 圧力
+              match: pressure
+              item: ja:word:圧力:あつりょく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「びっしょり濡れる」mean?
+          options:
+            - text: to dry quickly
+            - text: to rain a little
+            - text: to wash clothes
+            - text: to get wet through
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「空を仰ぐ」mean?
+          options:
+            - text: to fly in the sky
+            - text: to look up at the sky
+            - text: to paint the sky
+            - text: to fear the sky
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 圧迫
+              match: pressing, oppression
+              item: ja:word:圧迫:あっぱく
+            - term: 均衡
+              match: balance
+              item: ja:word:均衡:きんこう
+            - term: 衝撃
+              match: shock, impact
+              item: ja:word:衝撃:しょうげき
+            - term: 動揺
+              match: being shaken
+              item: ja:word:動揺:どうよう
+            - term: 揺らぐ
+              match: to waver, to shake
+              item: ja:word:揺らぐ:ゆらぐ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: When does one see「稲光」?
+          options:
+            - text: on a sunny day
+            - text: during a storm
+            - text: at a harvest
+            - text: at sunrise
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whether it rains or snows, I will go.
+          before: 雨であれ雪
+          after: 、行きます。
+          accept:
+            - text: であれ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 及ぶ
+              match: to reach, to extend to
+              item: ja:word:及ぶ:およぶ
+            - term: 及び
+              match: and, as well as
+              item: ja:word:及び:および
+            - term: 情勢
+              match: state of affairs
+              item: ja:word:情勢:じょうせい
+            - term: 形勢
+              match: situation, tide
+              item: ja:word:形勢:けいせい
+            - term: 態勢
+              match: preparedness
+              item: ja:word:態勢:たいせい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is a full moon tonight. (use 満月)
+          before: 今夜は
+          after: だ。
+          accept:
+            - text: 満月
+            - text: まんげつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The wind is getting weaker. (use 弱まる)
+          before: 風が
+          after: きた。
+          accept:
+            - text: 弱まって
+            - text: よわまって
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 有様
+              match: state, condition
+              item: ja:word:有様:ありさま
+            - term: 様相
+              match: aspect, look
+              item: ja:word:様相:ようそう
+            - term: 動機
+              match: motive
+              item: ja:word:動機:どうき
+            - term: 背景
+              match: background
+              item: ja:word:背景:はいけい
+            - term: 背後
+              match: behind, rear
+              item: ja:word:背後:はいご
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is dew on the leaves. (use 露)
+          before: 葉に
+          after: が付いている。
+          accept:
+            - text: 露
+            - text: つゆ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There are signs of spring.
+          answer:
+            text: 春の兆しが見える。
+            tiles:
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: の
+                base: の
+                reading: の
+              - surface: 兆し
+                base: 兆し
+                reading: きざし
+                item: ja:word:兆し:きざし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 絡む
+              match: to be entangled with
+              item: ja:word:絡む:からむ
+            - term: 関与
+              match: involvement
+              item: ja:word:関与:かんよ
+            - term: 規定
+              match: regulations, provision
+              item: ja:word:規定:きてい
+            - term: 限定
+              match: limiting
+              item: ja:word:限定:げんてい
+            - term: 許容
+              match: tolerance, allowance
+              item: ja:word:許容:きょよう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got a tan at the sea.
+          answer:
+            text: 海で日焼けした。
+            tiles:
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 日焼けした
+                base: 日焼けする
+                reading: ひやけした
+                item: ja:word:日焼け:ひやけ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “rain gear”?
+          answerLanguage: target
+          accept:
+            - text: 雨具
+            - text: あまぐ

@@ -1,0 +1,862 @@
+# N1 unit 94 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:improving
+section: ja-en:n1-5
+title: A turn for the better
+status: published
+lessons:
+  - key: ja-en:n1:improving:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:向上:こうじょう
+      - ja:word:増進:ぞうしん
+      - ja:word:増強:ぞうきょう
+      - ja:word:強める:つよめる
+      - ja:word:高まる:たかまる
+      - ja:word:深める:ふかめる
+      - ja:word:早める:はやめる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 惑星
+              match: planet
+              item: ja:word:惑星:わくせい
+            - term: 天体
+              match: heavenly body
+              item: ja:word:天体:てんたい
+            - term: 星座
+              match: constellation
+              item: ja:word:星座:せいざ
+            - term: 火星
+              match: Mars
+              item: ja:word:火星:かせい
+            - term: 軌道
+              match: orbit
+              item: ja:word:軌道:きどう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 視野
+              match: field of vision
+              item: ja:word:視野:しや
+            - term: 視察
+              match: inspection
+              item: ja:word:視察:しさつ
+            - term: 立方
+              match: way of standing
+              item: ja:word:立方:たちかた
+            - term: 平方
+              match: square (of a number)
+              item: ja:word:平方:へいほう
+            - term: 平行
+              match: parallel
+              item: ja:word:平行:へいこう
+  - key: ja-en:n1:improving:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:決行:けっこう
+      - ja:word:アプローチ:アプローチ
+      - ja:word:改まる:あらたまる
+      - ja:word:覆す:くつがえす
+      - ja:word:変革:へんかく
+      - ja:word:変動:へんどう
+      - ja:word:一変:いっぺん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 探検
+              match: exploration
+              item: ja:word:探検:たんけん
+            - term: 未知
+              match: unknown
+              item: ja:word:未知:みち
+            - term: 転回
+              match: turning around
+              item: ja:word:転回:てんかい
+            - term: 壮大
+              match: magnificent
+              item: ja:word:壮大:そうだい
+            - term: 枠
+              match: frame
+              item: ja:word:枠:わく
+  - key: ja-en:n1:improving:kanji-1
+    type: kanji
+    title: Kanji 削 憲 喪 浩 糧
+    status: published
+    items:
+      - ja:kanji:削
+      - ja:kanji:憲
+      - ja:kanji:喪
+      - ja:kanji:浩
+      - ja:kanji:糧
+  - key: ja-en:n1:improving:igai-nanimono-demo-nai
+    type: grammar
+    title: 'Exactly that: 以外の何ものでもない'
+    status: published
+    items:
+      - ja:grammar:igai-nanimono-demo-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “That is nothing but a lie.”?
+          options:
+            - text: それは嘘以外の何ものでもない。
+            - text: それは嘘以外が何ものでもない。
+            - text: それは嘘以外に何ものである。
+            - text: それは嘘以外で何もない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “War is nothing but a crime.”?
+          options:
+            - text: 戦争は犯罪に難くない。
+            - text: 戦争は犯罪もさることながらだ。
+            - text: 戦争は犯罪以外の何ものでもない。
+            - text: 戦争は犯罪に忍びない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: この会議は三時以外の何ものでもない。
+            - text: この会議は部屋以外の何ものでもない。
+            - text: この会議は明日以外の何ものでもない。
+            - text: この会議は時間のむだ以外の何ものでもない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「それは差別以外の何ものでもない。」say?
+          options:
+            - text: It is anything but discrimination.
+            - text: It is not discrimination.
+            - text: Nobody knows if it is discrimination.
+            - text: It is plainly discrimination.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「これは奇跡以外の何ものでもない。」say?
+          options:
+            - text: This is not a miracle.
+            - text: Miracles do not exist.
+            - text: This is truly a miracle.
+            - text: This is something other than a miracle.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼の行動は裏切り以外の何ものでもない。」say?
+          options:
+            - text: What they did is nothing but betrayal.
+            - text: They would never betray us.
+            - text: They were betrayed.
+            - text: Betrayal is not the problem.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it express?
+          options:
+            - text: a strong judgment
+            - text: a soft guess
+            - text: a request
+            - text: an invitation
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it follow?
+          options:
+            - text: the て-form
+            - text: the volitional
+            - text: an adverb
+            - text: a noun
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is close to it?
+          options:
+            - text: にすぎない
+            - text: に限らない
+            - text: に違いない
+            - text: にほかならない
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What kind of noun often goes before it?
+          options:
+            - text: a time
+            - text: a bad one such as 嘘 or 犯罪
+            - text: a price
+            - text: a place name
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is nothing but an excuse. (use 言い訳)
+          before: それは
+          after: 以外の何ものでもない。
+          accept:
+            - text: 言い訳
+            - text: いいわけ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is nothing but violence. (use 暴力)
+          before: これは
+          after: 以外の何ものでもない。
+          accept:
+            - text: 暴力
+            - text: ぼうりょく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is nothing but a waste of money.
+          before: お金のむだ
+          after: 何ものでもない。
+          accept:
+            - text: 以外の
+            - text: いがいの
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: To me, it is nothing but pain. (use 苦痛)
+          before: 私には
+          after: 以外の何ものでもない。
+          accept:
+            - text: 苦痛
+            - text: くつう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: That is nothing but theft. (use 盗み)
+          before: それは
+          after: 以外の何ものでもない。
+          accept:
+            - text: 盗み
+            - text: ぬすみ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is nothing but a dream.
+          before: それは夢以外の
+          after: 。
+          accept:
+            - text: 何ものでもない
+            - text: なにものでもない
+            - text: 何物でもない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Their success is nothing but the fruit of effort. (use 努力)
+          before: 彼の成功は
+          after: の結果以外の何ものでもない。
+          accept:
+            - text: 努力
+            - text: どりょく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This law is nothing but oppression. (use 抑圧)
+          before: この法律は
+          after: 以外の何ものでもない。
+          accept:
+            - text: 抑圧
+            - text: よくあつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is nothing but selfishness.
+          answer:
+            text: それはわがまま以外の何ものでもない。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: わがまま
+                base: わがまま
+                reading: わがまま
+                item: ja:word:わがまま:わがまま
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 何もの
+                base: 何もの
+                reading: なにもの
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is nothing but an accident.
+          answer:
+            text: それは偶然以外の何ものでもない。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 偶然
+                base: 偶然
+                reading: ぐうぜん
+                item: ja:word:偶然:ぐうぜん
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 何もの
+                base: 何もの
+                reading: なにもの
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This work is nothing but love.
+          answer:
+            text: この仕事は愛以外の何ものでもない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 愛
+                base: 愛
+                reading: あい
+                item: ja:word:愛:あい
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 何もの
+                base: 何もの
+                reading: なにもの
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is nothing but a threat.
+          answer:
+            text: それは脅迫以外の何ものでもない。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 脅迫
+                base: 脅迫
+                reading: きょうはく
+                item: ja:word:脅迫:きょうはく
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 何もの
+                base: 何もの
+                reading: なにもの
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is nothing but a mistake.
+          answer:
+            text: それは間違い以外の何ものでもない。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 間違い
+                base: 間違い
+                reading: まちがい
+                item: ja:word:間違い:まちがい
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 何もの
+                base: 何もの
+                reading: なにもの
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n1:improving:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:転じる:てんじる
+      - ja:word:規模:きぼ
+      - ja:word:ダウン:ダウン
+      - ja:word:減少:げんしょう
+      - ja:word:削減:さくげん
+      - ja:word:軽減:けいげん
+      - ja:word:引き上げる:ひきあげる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 驚異
+              match: wonder
+              item: ja:word:驚異:きょうい
+            - term: 闇
+              match: darkness
+              item: ja:word:闇:やみ
+            - term: かすか
+              match: faint
+              item: ja:word:かすか:かすか
+            - term: 照明
+              match: lighting
+              item: ja:word:照明:しょうめい
+            - term: 火花
+              match: spark
+              item: ja:word:火花:ひばな
+  - key: ja-en:n1:improving:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:上回る:うわまわる
+      - ja:word:大幅:おおはば
+      - ja:word:著しい:いちじるしい
+      - ja:word:満たす:みたす
+      - ja:word:持続:じぞく
+      - ja:word:清算:せいさん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ブルー
+              match: blue
+              item: ja:word:ブルー:ブルー
+            - term: グレー
+              match: gray
+              item: ja:word:グレー:グレー
+            - term: コントラスト
+              match: contrast
+              item: ja:word:コントラスト:コントラスト
+            - term: 黄金
+              match: gold
+              item: ja:word:黄金:おうごん
+            - term: 映える
+              match: to look good, to shine
+              item: ja:word:映える:はえる
+  - key: ja-en:n1:improving:kanji-2
+    type: kanji
+    title: Kanji 滋 餓 玲 漸 緋
+    status: published
+    items:
+      - ja:kanji:滋
+      - ja:kanji:餓
+      - ja:kanji:玲
+      - ja:kanji:漸
+      - ja:kanji:緋
+  - key: ja-en:n1:improving:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:improving:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 試み
+              match: attempt
+              item: ja:word:試み:こころみ
+            - term: 試みる
+              match: to attempt
+              item: ja:word:試みる:こころみる
+            - term: 模索
+              match: groping (for)
+              item: ja:word:模索:もさく
+            - term: 実践
+              match: practice (of a theory)
+              item: ja:word:実践:じっせん
+            - term: 実態
+              match: actual state
+              item: ja:word:実態:じったい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「雨天決行」on a poster mean?
+          options:
+            - text: It will be canceled if it rains.
+            - text: It will be held even if it rains.
+            - text: It will surely rain.
+            - text: Bring no umbrella.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「著しい変化」mean?
+          options:
+            - text: a remarkable change
+            - text: a slow change
+            - text: a hidden change
+            - text: a small change
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 実情
+              match: real situation
+              item: ja:word:実情:じつじょう
+            - term: 体験
+              match: (personal) experience
+              item: ja:word:体験:たいけん
+            - term: 点検
+              match: inspection, check
+              item: ja:word:点検:てんけん
+            - term: 先だって
+              match: the other day
+              item: ja:word:先だって:せんだって
+            - term: 発生
+              match: occurrence
+              item: ja:word:発生:はっせい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「判決を覆す」mean?
+          options:
+            - text: to accept a verdict
+            - text: to overturn a verdict
+            - text: to wait for a verdict
+            - text: to write a verdict
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: That is nothing but a lie.
+          before: それは嘘
+          after: 何ものでもない。
+          accept:
+            - text: 以外の
+            - text: いがいの
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 発足
+              match: start (of an organization)
+              item: ja:word:発足:ほっそく
+            - term: 起点
+              match: starting point
+              item: ja:word:起点:きてん
+            - term: 原点
+              match: origin, starting point
+              item: ja:word:原点:げんてん
+            - term: 原典
+              match: original (text)
+              item: ja:word:原典:げんてん
+            - term: 原書
+              match: book in the original language
+              item: ja:word:原書:げんしょ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I want to improve my Japanese. (use 向上)
+          before: 日本語の力を
+          after: させたい。
+          accept:
+            - text: 向上
+            - text: こうじょう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The company cut costs. (use 削減)
+          before: 会社は費用を
+          after: した。
+          accept:
+            - text: 削減
+            - text: さくげん
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 現行
+              match: present, now in force
+              item: ja:word:現行:げんこう
+            - term: 現地
+              match: the actual place
+              item: ja:word:現地:げんち
+            - term: 採択
+              match: adoption
+              item: ja:word:採択:さいたく
+            - term: 採算
+              match: profit
+              item: ja:word:採算:さいさん
+            - term: 採集
+              match: collecting (specimens)
+              item: ja:word:採集:さいしゅう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The number exceeded last year's.
+          answer:
+            text: 数は去年を上回った。
+            tiles:
+              - surface: 数
+                base: 数
+                reading: かず
+                item: ja:word:数:かず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 去年
+                base: 去年
+                reading: きょねん
+                item: ja:word:去年:きょねん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 上回った
+                base: 上回る
+                reading: うわまわった
+                item: ja:word:上回る:うわまわる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 収集
+              match: collection
+              item: ja:word:収集:しゅうしゅう
+            - term: 分散
+              match: dispersion
+              item: ja:word:分散:ぶんさん
+            - term: 拡散
+              match: spreading, diffusion
+              item: ja:word:拡散:かくさん
+            - term: 追跡
+              match: pursuit
+              item: ja:word:追跡:ついせき
+            - term: 判定
+              match: judgment
+              item: ja:word:判定:はんてい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They deepened their friendship.
+          answer:
+            text: 二人は友情を深めた。
+            tiles:
+              - surface: 二人
+                base: 二人
+                reading: ににん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 友情
+                base: 友情
+                reading: ゆうじょう
+                item: ja:word:友情:ゆうじょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 深めた
+                base: 深める
+                reading: ふかめた
+                item: ja:word:深める:ふかめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 把握
+              match: grasp
+              item: ja:word:把握:はあく
+            - term: 認識
+              match: recognition, awareness
+              item: ja:word:認識:にんしき
+            - term: 究極
+              match: ultimate
+              item: ja:word:究極:きゅうきょく
+            - term: 理論
+              match: theory
+              item: ja:word:理論:りろん
+            - term: 論理
+              match: logic
+              item: ja:word:論理:ろんり
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “scale”, the size of a plan?
+          answerLanguage: target
+          accept:
+            - text: 規模
+            - text: きぼ

@@ -1,0 +1,1197 @@
+# N1 unit 88 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:physics-and-numbers
+section: ja-en:n1-5
+title: By the numbers
+status: published
+lessons:
+  - key: ja-en:n1:physics-and-numbers:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:立方:たちかた
+      - ja:word:平方:へいほう
+      - ja:word:平行:へいこう
+      - ja:word:奇数:きすう
+      - ja:word:断面:だんめん
+      - ja:word:軸:じく
+      - ja:word:自転:じてん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 沿岸
+              match: coast
+              item: ja:word:沿岸:えんがん
+            - term: 浜
+              match: beach
+              item: ja:word:浜:はま
+            - term: 浜辺
+              match: seashore
+              item: ja:word:浜辺:はまべ
+            - term: 海峡
+              match: strait, channel
+              item: ja:word:海峡:かいきょう
+            - term: 海流
+              match: ocean current
+              item: ja:word:海流:かいりゅう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 河川
+              match: rivers
+              item: ja:word:河川:かせん
+            - term: にじむ
+              match: to blur, to spread (ink)
+              item: ja:word:にじむ:にじむ
+            - term: 上陸
+              match: landing, going ashore
+              item: ja:word:上陸:じょうりく
+            - term: 着陸
+              match: landing (of a plane)
+              item: ja:word:着陸:ちゃくりく
+            - term: 桐
+              match: paulownia tree
+              item: ja:word:桐:きり
+  - key: ja-en:n1:physics-and-numbers:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:周期:しゅうき
+      - ja:word:振動:しんどう
+      - ja:word:回路:かいろ
+      - ja:word:動力:どうりょく
+      - ja:word:熱量:ねつりょう
+      - ja:word:ワット:ワット
+      - ja:word:放射:ほうしゃ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 潮
+              match: tide
+              item: ja:word:潮:しお
+            - term: 渦
+              match: whirlpool
+              item: ja:word:渦:うず
+            - term: 海抜
+              match: height above sea level
+              item: ja:word:海抜:かいばつ
+            - term: 漂う
+              match: to drift
+              item: ja:word:漂う:ただよう
+            - term: 貝殻
+              match: seashell
+              item: ja:word:貝殻:かいがら
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立体
+              match: solid body
+              item: ja:word:立体:りったい
+            - term: 沿い
+              match: along
+              item: ja:word:沿い:ぞい
+            - term: 沿う
+              match: to run along
+              item: ja:word:沿う:そう
+            - term: 気象
+              match: weather, meteorology
+              item: ja:word:気象:きしょう
+            - term: 晴天
+              match: fine weather
+              item: ja:word:晴天:せいてん
+  - key: ja-en:n1:physics-and-numbers:kanji-1
+    type: kanji
+    title: Kanji 軸 奇 繰 阿 須 粛
+    status: published
+    items:
+      - ja:kanji:軸
+      - ja:kanji:奇
+      - ja:kanji:繰
+      - ja:kanji:阿
+      - ja:kanji:須
+      - ja:kanji:粛
+  - key: ja-en:n1:physics-and-numbers:ni-shinobinai
+    type: grammar
+    title: 'Too sorry to do it: に忍びない'
+    status: published
+    items:
+      - ja:grammar:ni-shinobinai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot bear to throw away my mother's letters.”?
+          options:
+            - text: 母の手紙は捨てて忍びない。
+            - text: 母の手紙は捨てるに忍びない。
+            - text: 母の手紙は捨てたに忍びない。
+            - text: 母の手紙は捨てを忍びない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot bear to see their sad face.”?
+          options:
+            - text: 彼の悲しむ顔は見るに足る。
+            - text: 彼の悲しむ顔は見るに忍びない。
+            - text: 彼の悲しむ顔は見るべくもない。
+            - text: 彼の悲しむ顔は見るまでもない。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: うれしくて、聞くに忍びない。
+            - text: かわいそうで、聞くに忍びない。
+            - text: 近くて、行くに忍びない。
+            - text: 安くて、買うに忍びない。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「別れるに忍びない」mean?
+          options:
+            - text: One parted in secret.
+            - text: One wants to part soon.
+            - text: One cannot bear to part.
+            - text: One has already parted.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この古い服は、捨てるに忍びない。」suggest?
+          options:
+            - text: The speaker hates the clothes.
+            - text: The clothes are too heavy.
+            - text: The speaker is attached to the clothes.
+            - text: The clothes were stolen.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「起こすに忍びなくて、そのまま寝かせておいた。」mean?
+          options:
+            - text: I woke them up quietly.
+            - text: I felt too sorry to wake them, so I let them sleep.
+            - text: I could not sleep, so I got up.
+            - text: They would not wake up.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the speaker feel?
+          options:
+            - text: pity or attachment
+            - text: anger
+            - text: hunger
+            - text: pride
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes before it?
+          options:
+            - text: the て-form
+            - text: the た-form
+            - text: the dictionary form
+            - text: a noun and の
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verbs often go with it?
+          options:
+            - text: 走る, 泳ぐ
+            - text: 起きる, 寝る
+            - text: 開く, 閉まる
+            - text: 見る, 聞く, 捨てる
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is 見るに堪えない different?
+          options:
+            - text: It is a pleasure to look at.
+            - text: It means the same.
+            - text: It is too small to see.
+            - text: It is too bad to look at.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot bear to sell the house where I was born. (use 売る)
+          before: 生まれた家を
+          after: に忍びない。
+          accept:
+            - text: 売る
+            - text: うる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I cannot bear to tell the child. (use 話す)
+          before: 子供に
+          after: に忍びない。
+          accept:
+            - text: 話す
+            - text: はなす
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The scene of the accident was too sad to look at. (use 見る)
+          before: 事故の様子は
+          after: に忍びなかった。
+          accept:
+            - text: 見る
+            - text: みる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I cannot bear to leave the dog alone.
+          before: 犬を一人にする
+          after: 。
+          accept:
+            - text: に忍びない
+            - text: にしのびない
+            - text: に忍びません
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I could not bear to hear their crying voice. (use 聞く)
+          before: 泣く声を
+          after: に忍びなかった。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot bear to cut the old tree. (use 切る)
+          before: 古い木を
+          after: に忍びない。
+          accept:
+            - text: 切る
+            - text: きる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I could not bear to say no. (use 断る)
+          before: ''
+          after: に忍びなかった。
+          accept:
+            - text: 断る
+            - text: ことわる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is a waste, and I cannot bear to throw it away.
+          before: もったいなくて、捨てるに
+          after: 。
+          accept:
+            - text: 忍びない
+            - text: しのびない
+            - text: 忍びません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cannot bear to part with this car.
+          answer:
+            text: この車と別れるに忍びない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: と
+                base: と
+                reading: と
+              - surface: 別れる
+                base: 別れる
+                reading: わかれる
+                item: ja:word:別れる:わかれる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 忍び
+                base: 忍び
+                reading: しのび
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I cannot bear to throw away the photos.
+          answer:
+            text: 写真を捨てるに忍びない。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 捨てる
+                base: 捨てる
+                reading: すてる
+                item: ja:word:捨てる:すてる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 忍び
+                base: 忍び
+                reading: しのび
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It was too sad to hear.
+          answer:
+            text: 聞くに忍びない話だった。
+            tiles:
+              - surface: 聞く
+                base: 聞く
+                reading: きく
+                item: ja:word:聞く:きく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 忍び
+                base: 忍び
+                reading: しのび
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot bear to wake them.
+          answer:
+            text: 彼を起こすに忍びない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 起こす
+                base: 起こす
+                reading: おこす
+                item: ja:word:起こす:おこす
+              - surface: に
+                base: に
+                reading: に
+              - surface: 忍び
+                base: 忍び
+                reading: しのび
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I cannot bear to look.
+          answer:
+            text: 見るに忍びない。
+            tiles:
+              - surface: 見る
+                base: 見る
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 忍び
+                base: 忍び
+                reading: しのび
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:physics-and-numbers:mo-saru-koto-nagara
+    type: grammar
+    title: 'That too, but above all: もさることながら'
+    status: published
+    items:
+      - ja:grammar:mo-saru-koto-nagara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Not only is the taste good, the color is beautiful too.”?
+          options:
+            - text: 味がさることながら、色も美しい。
+            - text: 味をさることながら、色も美しい。
+            - text: 味にさることながら、色も美しい。
+            - text: 味もさることながら、色も美しい。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They have talent, but above all they work hard.”?
+          options:
+            - text: 才能なくして、彼は努力家だ。
+            - text: 才能をよそに、彼は努力家だ。
+            - text: 才能もさることながら、彼は努力家だ。
+            - text: 才能とあれば、彼は努力家だ。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: デザインもさることながら、使いやすさがすばらしい。
+            - text: 月曜日もさることながら、雨が降った。
+            - text: 財布もさることながら、なくしてしまった。
+            - text: 兄もさることながら、行きなさい。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「歌もさることながら、踊りも見事だ。」mean?
+          options:
+            - text: The song is bad, but the dance is good.
+            - text: The song is good, and the dance is splendid too.
+            - text: They sing but do not dance.
+            - text: The dance is better without the song.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「親の希望もさることながら、本人の気持ちが大切だ。」stress?
+          options:
+            - text: the parents' wishes
+            - text: the parents' feelings
+            - text: the person's own feelings
+            - text: the person's parents
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「本もさることながら、映画もおもしろい。」mean?
+          options:
+            - text: The film is not as good as the book.
+            - text: I read the book after the film.
+            - text: Neither the book nor the film is good.
+            - text: The book is good, but so is the film.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is stressed?
+          options:
+            - text: the second thing
+            - text: the first thing
+            - text: neither
+            - text: the listener
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it say about the first thing?
+          options:
+            - text: that it is true as a matter of course
+            - text: that it is false
+            - text: that it is unknown
+            - text: that it is over
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does it follow?
+          options:
+            - text: the て-form
+            - text: a noun
+            - text: the た-form
+            - text: a verb stem
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: angry
+            - text: formal, often in praise
+            - text: childish
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The view is good, and the food is excellent too. (use 景色)
+          before: ''
+          after: もさることながら、料理もすばらしい。
+          accept:
+            - text: 景色
+            - text: けしき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Money matters, but time matters above all. (use お金)
+          before: ''
+          after: もさることながら、時間が大切だ。
+          accept:
+            - text: お金
+            - text: おかね
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They have experience, and above all courage.
+          before: 経験も
+          after: 、勇気がある。
+          accept:
+            - text: さることながら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Its size too, but its speed surprised me. (use 大きさ)
+          before: ''
+          after: もさることながら、速さに驚いた。
+          accept:
+            - text: 大きさ
+            - text: おおきさ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The teacher is good, and the students are eager too.
+          before: 先生
+          after: 、学生も熱心だ。
+          accept:
+            - text: もさることながら
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The story is good, and the music is wonderful too. (use 話)
+          before: ''
+          after: もさることながら、音楽がすばらしい。
+          accept:
+            - text: 話
+            - text: はなし
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Their voice is good, but above all the words of the song. (use 声)
+          before: ''
+          after: もさることながら、歌の言葉がいい。
+          accept:
+            - text: 声
+            - text: こえ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Skill matters, but health matters above all.
+          before: 技術
+          after: さることながら、健康が大切だ。
+          accept:
+            - text: も
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The price is good, and so is the quality.
+          answer:
+            text: 値段もさることながら品質もいい。
+            tiles:
+              - surface: 値段
+                base: 値段
+                reading: ねだん
+              - surface: も
+                base: も
+                reading: も
+              - surface: さる
+                base: さる
+                reading: さる
+                item: ja:word:さる:さる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: ながら
+                base: ながら
+                reading: ながら
+              - surface: 品質
+                base: 品質
+                reading: ひんしつ
+                item: ja:word:品質:ひんしつ
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The sea is beautiful, and so are the mountains.
+          answer:
+            text: 海もさることながら山も美しい。
+            tiles:
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: も
+                base: も
+                reading: も
+              - surface: さる
+                base: さる
+                reading: さる
+                item: ja:word:さる:さる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: ながら
+                base: ながら
+                reading: ながら
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: も
+                base: も
+                reading: も
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The food is good, and the service is too.
+          answer:
+            text: 料理もさることながらサービスもいい。
+            tiles:
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: も
+                base: も
+                reading: も
+              - surface: さる
+                base: さる
+                reading: さる
+                item: ja:word:さる:さる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: ながら
+                base: ながら
+                reading: ながら
+              - surface: サービス
+                base: サービス
+                reading: さーびす
+                item: ja:word:サービス:サービス
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The color is good, and so is the shape.
+          answer:
+            text: 色もさることながら形もいい。
+            tiles:
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: も
+                base: も
+                reading: も
+              - surface: さる
+                base: さる
+                reading: さる
+                item: ja:word:さる:さる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: ながら
+                base: ながら
+                reading: ながら
+              - surface: 形
+                base: 形
+                reading: かたち
+                item: ja:word:形:かたち
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Effort matters, but so does luck.
+          answer:
+            text: 努力もさることながら運も大切だ。
+            tiles:
+              - surface: 努力
+                base: 努力
+                reading: どりょく
+                item: ja:word:努力:どりょく
+              - surface: も
+                base: も
+                reading: も
+              - surface: さる
+                base: さる
+                reading: さる
+                item: ja:word:さる:さる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: ながら
+                base: ながら
+                reading: ながら
+              - surface: 運
+                base: 運
+                reading: うん
+                item: ja:word:運:うん
+              - surface: も
+                base: も
+                reading: も
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n1:physics-and-numbers:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:放射能:ほうしゃのう
+      - ja:word:静止:せいし
+      - ja:word:静的:せいてき
+      - ja:word:動的:どうてき
+      - ja:word:単一:たんいつ
+      - ja:word:比例:ひれい
+      - ja:word:対比:たいひ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 潜る
+              match: to pass under, to go through
+              item: ja:word:潜る:くぐる
+            - term: 沈める
+              match: to sink (something)
+              item: ja:word:沈める:しずめる
+            - term: 浸す
+              match: to soak
+              item: ja:word:浸す:ひたす
+            - term: 沼
+              match: swamp
+              item: ja:word:沼:ぬま
+            - term: 源
+              match: source
+              item: ja:word:源:みなもと
+  - key: ja-en:n1:physics-and-numbers:kanji-2
+    type: kanji
+    title: Kanji 笹 淑 魁 芋 菫
+    status: published
+    items:
+      - ja:kanji:笹
+      - ja:kanji:淑
+      - ja:kanji:魁
+      - ja:kanji:芋
+      - ja:kanji:菫
+  - key: ja-en:n1:physics-and-numbers:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:physics-and-numbers:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 化合
+              match: chemical combination
+              item: ja:word:化合:かごう
+            - term: 分離
+              match: separation
+              item: ja:word:分離:ぶんり
+            - term: 蒸留
+              match: distillation
+              item: ja:word:蒸留:じょうりゅう
+            - term: 沈殿
+              match: settling (to the bottom)
+              item: ja:word:沈殿:ちんでん
+            - term: 酸
+              match: acid
+              item: ja:word:酸:さん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which number is a「奇数」?
+          options:
+            - text: four
+            - text: seven
+            - text: ten
+            - text: two
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「地球の自転」cause?
+          options:
+            - text: day and night
+            - text: earthquakes
+            - text: rain
+            - text: the seasons
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 酸化
+              match: oxidation
+              item: ja:word:酸化:さんか
+            - term: 溶液
+              match: solution (liquid)
+              item: ja:word:溶液:ようえき
+            - term: 元素
+              match: chemical element
+              item: ja:word:元素:げんそ
+            - term: 原子
+              match: atom
+              item: ja:word:原子:げんし
+            - term: 結晶
+              match: crystal
+              item: ja:word:結晶:けっしょう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「二本の線が平行だ」mean?
+          options:
+            - text: The two lines cross.
+            - text: The two lines are short.
+            - text: The two lines never meet.
+            - text: The two lines are the same line.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot bear to throw it away.
+          before: 捨てるに
+          after: 。
+          accept:
+            - text: 忍びない
+            - text: しのびない
+            - text: 忍びません
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 固体
+              match: solid (matter)
+              item: ja:word:固体:こたい
+            - term: 結合
+              match: combining, bond
+              item: ja:word:結合:けつごう
+            - term: 中和
+              match: neutralization
+              item: ja:word:中和:ちゅうわ
+            - term: 燃焼
+              match: burning
+              item: ja:word:燃焼:ねんしょう
+            - term: 点火
+              match: lighting, ignition
+              item: ja:word:点火:てんか
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Not only the taste but the color is good.
+          before: 味も
+          after: 、色もいい。
+          accept:
+            - text: さることながら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a sixty-watt light. (use ワット)
+          before: これは六十
+          after: の電気だ。
+          accept:
+            - text: ワット
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 沸騰
+              match: boiling
+              item: ja:word:沸騰:ふっとう
+            - term: 微量
+              match: very small amount
+              item: ja:word:微量:びりょう
+            - term: 微塵
+              match: tiny piece, not a bit
+              item: ja:word:微塵:みじん
+            - term: 密度
+              match: density
+              item: ja:word:密度:みつど
+            - term: 固める
+              match: to harden
+              item: ja:word:固める:かためる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The bridge vibrates when a train passes. (use 振動)
+          before: 電車が通ると、橋が
+          after: する。
+          accept:
+            - text: 振動
+            - text: しんどう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The price is in proportion to the weight.
+          answer:
+            text: 値段は重さに比例する。
+            tiles:
+              - surface: 値段
+                base: 値段
+                reading: ねだん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 重
+                base: 重い
+                reading: おも
+                item: ja:word:重い:おもい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 比例する
+                base: 比例する
+                reading: ひれいする
+                item: ja:word:比例:ひれい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 作用
+              match: action, effect
+              item: ja:word:作用:さよう
+            - term: 膨張
+              match: expansion
+              item: ja:word:膨張:ぼうちょう
+            - term: 浮力
+              match: buoyancy
+              item: ja:word:浮力:ふりょく
+            - term: 還元
+              match: giving back, reduction (chemistry)
+              item: ja:word:還元:かんげん
+            - term: 細胞
+              match: cell
+              item: ja:word:細胞:さいぼう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bird stands still on the water.
+          answer:
+            text: 鳥が水の上で静止している。
+            tiles:
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 静止している
+                base: 静止する
+                reading: せいししている
+                item: ja:word:静止:せいし
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “contrast”?
+          answerLanguage: target
+          accept:
+            - text: 対比
+            - text: たいひ
+            - text: コントラスト

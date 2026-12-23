@@ -1,0 +1,821 @@
+# N1 unit 97 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:at-the-edge
+section: ja-en:n1-5
+title: Touch and go
+status: published
+lessons:
+  - key: ja-en:n1:at-the-edge:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:接触:せっしょく
+      - ja:word:密接:みっせつ
+      - ja:word:密集:みっしゅう
+      - ja:word:差し掛かる:さしかかる
+      - ja:word:真上:まうえ
+      - ja:word:潜入:せんにゅう
+      - ja:word:振り:ふり
+      - ja:word:はす:はす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 理論
+              match: theory
+              item: ja:word:理論:りろん
+            - term: 論理
+              match: logic
+              item: ja:word:論理:ろんり
+            - term: 真理
+              match: truth
+              item: ja:word:真理:しんり
+            - term: 理屈
+              match: reasoning, argument
+              item: ja:word:理屈:りくつ
+            - term: 見地
+              match: point of view
+              item: ja:word:見地:けんち
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 定める
+              match: to decide, to lay down
+              item: ja:word:定める:さだめる
+            - term: 暗示
+              match: hint, suggestion
+              item: ja:word:暗示:あんじ
+            - term: 意図
+              match: intention
+              item: ja:word:意図:いと
+            - term: 他意
+              match: ulterior motive
+              item: ja:word:他意:たい
+            - term: 厳密
+              match: strict, exact
+              item: ja:word:厳密:げんみつ
+  - key: ja-en:n1:at-the-edge:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:直面:ちょくめん
+      - ja:word:面する:めんする
+      - ja:word:臨む:のぞむ
+      - ja:word:収容:しゅうよう
+      - ja:word:真下:ました
+      - ja:word:圏:けん
+      - ja:word:半端:はんぱ
+      - ja:word:押し寄せる:おしよせる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主観
+              match: subjectivity
+              item: ja:word:主観:しゅかん
+            - term: 客観
+              match: objectivity
+              item: ja:word:客観:きゃっかん
+            - term: 普遍
+              match: universality
+              item: ja:word:普遍:ふへん
+            - term: 本質
+              match: essence
+              item: ja:word:本質:ほんしつ
+            - term: 実質
+              match: substance
+              item: ja:word:実質:じっしつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 即する
+              match: to be in line with
+              item: ja:word:即する:そくする
+            - term: 踏まえる
+              match: to be based on
+              item: ja:word:踏まえる:ふまえる
+            - term: 伝達
+              match: passing on (information)
+              item: ja:word:伝達:でんたつ
+            - term: コミュニケーション
+              match: communication
+              item: ja:word:コミュニケーション:コミュニケーション
+            - term: メッセージ
+              match: message
+              item: ja:word:メッセージ:メッセージ
+  - key: ja-en:n1:at-the-edge:kanji-1
+    type: kanji
+    title: Kanji 圏 臨 端 瀬 穴
+    status: published
+    items:
+      - ja:kanji:圏
+      - ja:kanji:臨
+      - ja:kanji:端
+      - ja:kanji:瀬
+      - ja:kanji:穴
+  - key: ja-en:n1:at-the-edge:to-miru-ya
+    type: grammar
+    title: 'The moment they saw it: とみるや'
+    status: published
+    items:
+      - ja:grammar:to-miru-ya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Seeing that the rain had stopped, the children rushed out.”?
+          options:
+            - text: 雨がやんだをみるや、子供たちは飛び出した。
+            - text: 雨がやんだとみるや、子供たちは飛び出した。
+            - text: 雨がやんだにみるや、子供たちは飛び出した。
+            - text: 雨がやんだがみるや、子供たちは飛び出した。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Seeing that they could not win, they ran away.”?
+          options:
+            - text: 勝てないとみるや、彼は逃げた。
+            - text: 勝てないといえども、彼は逃げた。
+            - text: 勝てないものでもなく、彼は逃げた。
+            - text: 勝てないべからず、彼は逃げた。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 客が少ないとみるや、店は駅の前にある。
+            - text: 客が少ないとみるや、手伝ってください。
+            - text: 客が少ないとみるや、店は安くした。
+            - text: 客が少ないとみるや、私は学生です。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生がいないとみるや、みんな話し始めた。」mean?
+          options:
+            - text: Seeing that the teacher was not there, everyone began to talk.
+            - text: Everyone talked until the teacher left.
+            - text: The teacher saw everyone talking.
+            - text: Everyone asked where the teacher was.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「安いとみるや、彼は十個も買った。」mean?
+          options:
+            - text: It looked cheap, so they did not buy it.
+            - text: They bought ten to make it cheaper.
+            - text: Seeing that it was cheap, they bought ten.
+            - text: They thought ten were too many.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「危ないとみるや、船は港に戻った。」mean?
+          options:
+            - text: The ship was in danger in the port.
+            - text: Judging that it was dangerous, the ship went back to port.
+            - text: The ship looked dangerous.
+            - text: The ship left the port in spite of the danger.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does the person act?
+          options:
+            - text: slowly, after a long time
+            - text: never
+            - text: before judging
+            - text: fast, right after judging
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Who is the subject?
+          options:
+            - text: mostly another person
+            - text: mostly the speaker
+            - text: nobody
+            - text: always the listener
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is や否や different?
+          options:
+            - text: It says that two events follow at once.
+            - text: It gives a reason.
+            - text: It is a question.
+            - text: It is about the past year.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Where is it used?
+          options:
+            - text: in requests
+            - text: in stories and the news
+            - text: in greetings
+            - text: in recipes
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Seeing that nobody was looking, the cat ate the fish. (use 見る)
+          before: 誰も
+          after: いないとみるや、猫は魚を食べた。
+          accept:
+            - text: 見て
+            - text: みて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Seeing that it would sell, the company made more.
+          before: 売れる
+          after: 、会社はもっと作った。
+          accept:
+            - text: とみるや
+            - text: と見るや
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Seeing that the enemy was weak, they attacked. (use 弱い)
+          before: 敵が
+          after: とみるや、攻撃した。
+          accept:
+            - text: 弱い
+            - text: よわい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Seeing that the bus would not come, they began to walk. (use 来る)
+          before: バスが
+          after: とみるや、彼は歩き始めた。
+          accept:
+            - text: 来ない
+            - text: こない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Seeing that the door was open, the dog ran out.
+          before: ドアが開いている
+          after: 、犬は飛び出した。
+          accept:
+            - text: とみるや
+            - text: と見るや
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Seeing that I was in trouble, they came to help. (use 困る)
+          before: 私が
+          after: いるとみるや、彼は助けに来た。
+          accept:
+            - text: 困って
+            - text: こまって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Seeing that the child was asleep, she began to work. (use 寝る)
+          before: 子供が
+          after: とみるや、彼女は仕事を始めた。
+          accept:
+            - text: 寝た
+            - text: ねた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Seeing that the talk was over, they stood up.
+          before: 話が終わったと
+          after: 、彼は立ち上がった。
+          accept:
+            - text: みるや
+            - text: 見るや
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Seeing that it was free, everyone came.
+          answer:
+            text: ただだとみるやみんな来た。
+            tiles:
+              - surface: ただ
+                base: ただ
+                reading: ただ
+                item: ja:word:ただ:ただ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: みる
+                base: みる
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: や
+                base: や
+                reading: や
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Seeing the police, the man ran away.
+          answer:
+            text: 警官だとみるや男は逃げた。
+            tiles:
+              - surface: 警官
+                base: 警官
+                reading: けいかん
+                item: ja:word:警官:けいかん
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: みる
+                base: みる
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: や
+                base: や
+                reading: や
+              - surface: 男
+                base: 男
+                reading: おとこ
+                item: ja:word:男:おとこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 逃げた
+                base: 逃げる
+                reading: にげた
+                item: ja:word:逃げる:にげる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Seeing that they were tired, she made tea.
+          answer:
+            text: 疲れているとみるや彼女はお茶を入れた。
+            tiles:
+              - surface: 疲れている
+                base: 疲れる
+                reading: つかれている
+                item: ja:word:疲れる:つかれる
+              - surface: と
+                base: と
+                reading: と
+              - surface: みる
+                base: みる
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: や
+                base: や
+                reading: や
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: お茶
+                base: お茶
+                reading: おちゃ
+                item: ja:word:お茶:おちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 入れた
+                base: 入れる
+                reading: いれた
+                item: ja:word:入れる:いれる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Seeing that it was dangerous, they stopped.
+          answer:
+            text: 危ないとみるや彼は止まった。
+            tiles:
+              - surface: 危ない
+                base: 危ない
+                reading: あぶない
+                item: ja:word:危ない:あぶない
+              - surface: と
+                base: と
+                reading: と
+              - surface: みる
+                base: みる
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: や
+                base: や
+                reading: や
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 止まった
+                base: 止まる
+                reading: とまった
+                item: ja:word:止まる:とまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Seeing that it was cheap, she bought it.
+          answer:
+            text: 安いとみるや彼女は買った。
+            tiles:
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: と
+                base: と
+                reading: と
+              - surface: みる
+                base: みる
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: や
+                base: や
+                reading: や
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:at-the-edge:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:押し込む:おしこむ
+      - ja:word:取り巻く:とりまく
+      - ja:word:乗り込む:のりこむ
+      - ja:word:追い込む:おいこむ
+      - ja:word:追い出す:おいだす
+      - ja:word:欠く:かく
+      - ja:word:投入:とうにゅう
+      - ja:word:打ち切る:うちきる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 根底
+              match: foundation, root
+              item: ja:word:根底:こんてい
+            - term: 根本
+              match: basis
+              item: ja:word:根本:こんぽん
+            - term: 言論
+              match: speech, expression of opinion
+              item: ja:word:言論:げんろん
+            - term: 説く
+              match: to explain, to preach
+              item: ja:word:説く:とく
+            - term: 定まる
+              match: to be settled
+              item: ja:word:定まる:さだまる
+  - key: ja-en:n1:at-the-edge:kanji-2
+    type: kanji
+    title: Kanji 姫 綾 翔 厄 邑
+    status: published
+    items:
+      - ja:kanji:姫
+      - ja:kanji:綾
+      - ja:kanji:翔
+      - ja:kanji:厄
+      - ja:kanji:邑
+  - key: ja-en:n1:at-the-edge:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:at-the-edge:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 形成
+              match: formation
+              item: ja:word:形成:けいせい
+            - term: 形態
+              match: form, shape
+              item: ja:word:形態:けいたい
+            - term: 様式
+              match: style
+              item: ja:word:様式:ようしき
+            - term: 一部
+              match: part
+              item: ja:word:一部:いちぶ
+            - term: 一部分
+              match: one part
+              item: ja:word:一部分:いちぶぶん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「海に面した家」mean?
+          options:
+            - text: a house in the sea
+            - text: a house facing the sea
+            - text: a house far from the sea
+            - text: a house painted like the sea
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「番組が打ち切られた」mean?
+          options:
+            - text: The program was started.
+            - text: The program was discontinued.
+            - text: The program was praised.
+            - text: The program was recorded.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ダブる
+              match: to overlap
+              item: ja:word:ダブる:ダブる
+            - term: 雑
+              match: rough, sloppy
+              item: ja:word:雑:ざつ
+            - term: 核
+              match: nucleus, core
+              item: ja:word:核:かく
+            - term: 主催
+              match: sponsorship, organizing
+              item: ja:word:主催:しゅさい
+            - term: 側面
+              match: side, aspect
+              item: ja:word:側面:そくめん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「客が押し寄せる」mean?
+          options:
+            - text: Customers leave one by one.
+            - text: Customers complain.
+            - text: Customers come in a great wave.
+            - text: Customers wait quietly.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Seeing that the rain had stopped, they rushed out.
+          before: 雨がやんだ
+          after: 、飛び出した。
+          accept:
+            - text: とみるや
+            - text: と見るや
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真ん丸い
+              match: perfectly round
+              item: ja:word:真ん丸い:まんまるい
+            - term: 丸々
+              match: plump, whole
+              item: ja:word:丸々:まるまる
+            - term: まるごと
+              match: whole, in its entirety
+              item: ja:word:まるごと:まるごと
+            - term: 重複
+              match: duplication
+              item: ja:word:重複:じゅうふく
+            - term: 粉々
+              match: in tiny pieces
+              item: ja:word:粉々:こなごな
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They were faced with a big problem. (use 直面)
+          before: 彼は大きな問題に
+          after: した。
+          accept:
+            - text: 直面
+            - text: ちょくめん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The plane flew right above the house. (use 真上)
+          before: 飛行機が家の
+          after: を飛んだ。
+          accept:
+            - text: 真上
+            - text: まうえ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真っ二つ
+              match: exactly in two
+              item: ja:word:真っ二つ:まっぷたつ
+            - term: 方式
+              match: method, system
+              item: ja:word:方式:ほうしき
+            - term: 合わす
+              match: to put together
+              item: ja:word:合わす:あわす
+            - term: 付け加える
+              match: to add
+              item: ja:word:付け加える:つけくわえる
+            - term: 交える
+              match: to mix in, to exchange
+              item: ja:word:交える:まじえる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They drove the cat out of the kitchen. (use 追い出す)
+          before: 彼は猫を台所から
+          after: 。
+          accept:
+            - text: 追い出した
+            - text: おいだした
+            - text: 追い出しました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hall can hold a thousand people.
+          answer:
+            text: このホールは千人を収容できる。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ホール
+                base: ホール
+                reading: ほーる
+                item: ja:word:ホール:ホール
+              - surface: は
+                base: は
+                reading: は
+              - surface: 千人
+                base: 千人
+                reading: せんにん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 収容
+                base: 収容
+                reading: しゅうよう
+                item: ja:word:収容:しゅうよう
+              - surface: できる
+                base: できる
+                reading: できる
+                item: ja:word:できる:できる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 交わる
+              match: to cross, to mix with
+              item: ja:word:交わる:まじわる
+            - term: 区切り
+              match: pause, end
+              item: ja:word:区切り:くぎり
+            - term: 内部
+              match: inside
+              item: ja:word:内部:ないぶ
+            - term: 外観
+              match: outward appearance
+              item: ja:word:外観:がいかん
+            - term: 内訳
+              match: breakdown (of costs)
+              item: ja:word:内訳:うちわけ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A crowd surrounded the car.
+          answer:
+            text: 群集が車を取り巻いた。
+            tiles:
+              - surface: 群集
+                base: 群集
+                reading: ぐんしゅう
+                item: ja:word:群集:ぐんしゅう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 取り巻いた
+                base: 取り巻く
+                reading: とりまいた
+                item: ja:word:取り巻く:とりまく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “contact”, as in touching?
+          answerLanguage: target
+          accept:
+            - text: 接触
+            - text: せっしょく

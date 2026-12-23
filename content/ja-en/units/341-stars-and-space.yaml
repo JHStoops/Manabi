@@ -1,0 +1,819 @@
+# N1 unit 89 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:stars-and-space
+section: ja-en:n1-5
+title: Beyond the sky
+status: published
+lessons:
+  - key: ja-en:n1:stars-and-space:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:惑星:わくせい
+      - ja:word:天体:てんたい
+      - ja:word:星座:せいざ
+      - ja:word:火星:かせい
+      - ja:word:軌道:きどう
+      - ja:word:探検:たんけん
+      - ja:word:未知:みち
+      - ja:word:転回:てんかい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 山岳
+              match: mountains
+              item: ja:word:山岳:さんがく
+            - term: 山脈
+              match: mountain range
+              item: ja:word:山脈:さんみゃく
+            - term: 山腹
+              match: hillside
+              item: ja:word:山腹:さんぷく
+            - term: 中腹
+              match: halfway up a mountain
+              item: ja:word:中腹:ちゅうふく
+            - term: 峰
+              match: peak
+              item: ja:word:峰:みね
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 砂利
+              match: gravel
+              item: ja:word:砂利:じゃり
+            - term: 雑木
+              match: assorted trees
+              item: ja:word:雑木:ざつぼく
+            - term: 樹木
+              match: trees
+              item: ja:word:樹木:じゅもく
+            - term: こずえ
+              match: treetop
+              item: ja:word:こずえ:こずえ
+            - term: 年輪
+              match: growth ring
+              item: ja:word:年輪:ねんりん
+  - key: ja-en:n1:stars-and-space:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:壮大:そうだい
+      - ja:word:枠:わく
+      - ja:word:驚異:きょうい
+      - ja:word:闇:やみ
+      - ja:word:かすか:かすか
+      - ja:word:照明:しょうめい
+      - ja:word:火花:ひばな
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 丘陵
+              match: hills
+              item: ja:word:丘陵:きゅうりょう
+            - term: 高原
+              match: plateau
+              item: ja:word:高原:こうげん
+            - term: 起伏
+              match: ups and downs
+              item: ja:word:起伏:きふく
+            - term: 傾斜
+              match: slope, slant
+              item: ja:word:傾斜:けいしゃ
+            - term: 斜面
+              match: slanting surface
+              item: ja:word:斜面:しゃめん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そびえる
+              match: to tower
+              item: ja:word:そびえる:そびえる
+            - term: 連なる
+              match: to stretch in a row
+              item: ja:word:連なる:つらなる
+            - term: 連ねる
+              match: to line up, to put in a row
+              item: ja:word:連ねる:つらねる
+            - term: 平たい
+              match: flat
+              item: ja:word:平たい:ひらたい
+            - term: 隔たる
+              match: to be distant
+              item: ja:word:隔たる:へだたる
+  - key: ja-en:n1:stars-and-space:kanji-1
+    type: kanji
+    title: Kanji 枠 軌 壮 懇 雰 栗
+    status: published
+    items:
+      - ja:kanji:枠
+      - ja:kanji:軌
+      - ja:kanji:壮
+      - ja:kanji:懇
+      - ja:kanji:雰
+      - ja:kanji:栗
+  - key: ja-en:n1:stars-and-space:de-nakute-nan
+    type: grammar
+    title: 'What else could it be: でなくてなんだろう'
+    status: published
+    items:
+      - ja:grammar:de-nakute-nan
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What is this if not love?”?
+          options:
+            - text: これが愛がなくてなんだろう。
+            - text: これが愛になくてなんだろう。
+            - text: これが愛でなくてなんだろう。
+            - text: これが愛をなくてなんだろう。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What is their meeting if not fate?”?
+          options:
+            - text: 二人の出会いが運命でなくてなんだろう。
+            - text: 二人の出会いが運命なくしてなんだろう。
+            - text: 二人の出会いが運命めいてなんだろう。
+            - text: 二人の出会いが運命とあってなんだろう。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: これが鉛筆でなくてなんだろう。
+            - text: これが三時でなくてなんだろう。
+            - text: これが昨日でなくてなんだろう。
+            - text: これが奇跡でなくてなんだろう。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「これが才能でなくてなんだろう。」say?
+          options:
+            - text: This is not talent.
+            - text: This is truly talent.
+            - text: The speaker wonders what talent is.
+            - text: Talent is not needed.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「あれが嘘でなくてなんだろう。」say?
+          options:
+            - text: That was not a lie.
+            - text: Nobody knows if it was a lie.
+            - text: It is good to lie.
+            - text: That was surely a lie.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「これが幸せでなくてなんだろう。」say?
+          options:
+            - text: This is not happiness.
+            - text: Happiness cannot be found.
+            - text: The speaker is asking for happiness.
+            - text: This is real happiness.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Is it a real question?
+          options:
+            - text: Yes, an answer is expected.
+            - text: No, it is a strong statement.
+            - text: Yes, but only to children.
+            - text: No, it is an order.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What kind of noun goes before it?
+          options:
+            - text: any thing in a room
+            - text: a time
+            - text: a price
+            - text: a strong word such as 愛 or 運命
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where is it found?
+          options:
+            - text: on street signs
+            - text: in timetables
+            - text: in novels and essays
+            - text: in recipes
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What particle often marks the subject?
+          options:
+            - text: を
+            - text: に
+            - text: へ
+            - text: が
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What is this if not friendship? (use 友情)
+          before: これが
+          after: でなくてなんだろう。
+          accept:
+            - text: 友情
+            - text: ゆうじょう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What was that victory if not a miracle? (use 奇跡)
+          before: あの勝利が
+          after: でなくてなんだろう。
+          accept:
+            - text: 奇跡
+            - text: きせき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What is a mother's heart if not love?
+          before: 母の心が愛
+          after: 。
+          accept:
+            - text: でなくてなんだろう
+            - text: でなくて何だろう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What is this if not a crime? (use 犯罪)
+          before: これが
+          after: でなくてなんだろう。
+          accept:
+            - text: 犯罪
+            - text: はんざい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What is this picture if not art? (use 芸術)
+          before: この絵が
+          after: でなくてなんだろう。
+          accept:
+            - text: 芸術
+            - text: げいじゅつ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is such a life if not freedom? (use 自由)
+          before: こんな生活が
+          after: でなくてなんだろう。
+          accept:
+            - text: 自由
+            - text: じゆう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: What was it if not courage?
+          before: あれが勇気で
+          after: なんだろう。
+          accept:
+            - text: なくて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: What is it if not a waste of money? (use むだ)
+          before: これがお金の
+          after: でなくてなんだろう。
+          accept:
+            - text: むだ
+            - text: 無駄
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What is this if not a dream?
+          answer:
+            text: これが夢でなくてなんだろう。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: でなく
+                base: だ
+                reading: でなく
+              - surface: て
+                base: て
+                reading: て
+              - surface: なん
+                base: なん
+                reading: なん
+                item: ja:word:なん:なん
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What is this if not discrimination?
+          answer:
+            text: これが差別でなくてなんだろう。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 差別
+                base: 差別
+                reading: さべつ
+                item: ja:word:差別:さべつ
+              - surface: でなく
+                base: だ
+                reading: でなく
+              - surface: て
+                base: て
+                reading: て
+              - surface: なん
+                base: なん
+                reading: なん
+                item: ja:word:なん:なん
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: What is war if not a crime?
+          answer:
+            text: 戦争が犯罪でなくてなんだろう。
+            tiles:
+              - surface: 戦争
+                base: 戦争
+                reading: せんそう
+                item: ja:word:戦争:せんそう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 犯罪
+                base: 犯罪
+                reading: はんざい
+                item: ja:word:犯罪:はんざい
+              - surface: でなく
+                base: だ
+                reading: でなく
+              - surface: て
+                base: て
+                reading: て
+              - surface: なん
+                base: なん
+                reading: なん
+                item: ja:word:なん:なん
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What is this if not fate?
+          answer:
+            text: これが運命でなくてなんだろう。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 運命
+                base: 運命
+                reading: うんめい
+                item: ja:word:運命:うんめい
+              - surface: でなく
+                base: だ
+                reading: でなく
+              - surface: て
+                base: て
+                reading: て
+              - surface: なん
+                base: なん
+                reading: なん
+                item: ja:word:なん:なん
+              - surface: だろう
+                base: だ
+                reading: だろう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What is that if not love?
+          answer:
+            text: あれが愛でなくてなんだろう。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 愛でなくて
+                base: 愛でる
+                reading: めでなくて
+              - surface: なん
+                base: なん
+                reading: なん
+                item: ja:word:なん:なん
+              - surface: だろう
+                base: だ
+                reading: だろう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:stars-and-space:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:ブルー:ブルー
+      - ja:word:グレー:グレー
+      - ja:word:コントラスト:コントラスト
+      - ja:word:黄金:おうごん
+      - ja:word:映える:はえる
+      - ja:word:視野:しや
+      - ja:word:視察:しさつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 崖
+              match: cliff
+              item: ja:word:崖:がけ
+            - term: 地形
+              match: lay of the land
+              item: ja:word:地形:ちけい
+            - term: 地元
+              match: home area, local
+              item: ja:word:地元:じもと
+            - term: 内陸
+              match: inland
+              item: ja:word:内陸:ないりく
+            - term: 原っぱ
+              match: open field
+              item: ja:word:原っぱ:はらっぱ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 距離
+              match: distance
+              item: ja:word:距離:きょり
+            - term: 沿岸
+              match: coast
+              item: ja:word:沿岸:えんがん
+            - term: 浜
+              match: beach
+              item: ja:word:浜:はま
+            - term: 浜辺
+              match: seashore
+              item: ja:word:浜辺:はまべ
+            - term: 海峡
+              match: strait, channel
+              item: ja:word:海峡:かいきょう
+  - key: ja-en:n1:stars-and-space:kanji-2
+    type: kanji
+    title: Kanji 穀 帆 虹 茜 諒
+    status: published
+    items:
+      - ja:kanji:穀
+      - ja:kanji:帆
+      - ja:kanji:虹
+      - ja:kanji:茜
+      - ja:kanji:諒
+  - key: ja-en:n1:stars-and-space:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:stars-and-space:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立方
+              match: way of standing
+              item: ja:word:立方:たちかた
+            - term: 平方
+              match: square (of a number)
+              item: ja:word:平方:へいほう
+            - term: 平行
+              match: parallel
+              item: ja:word:平行:へいこう
+            - term: 奇数
+              match: odd number
+              item: ja:word:奇数:きすう
+            - term: 断面
+              match: cross section
+              item: ja:word:断面:だんめん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which is a「惑星」?
+          options:
+            - text: the moon
+            - text: the sun
+            - text: Mars
+            - text: a cloud
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「かすかな音」mean?
+          options:
+            - text: a faint sound
+            - text: a loud sound
+            - text: a strange sound
+            - text: a sound of a bell
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軸
+              match: axis
+              item: ja:word:軸:じく
+            - term: 自転
+              match: rotation (of the earth)
+              item: ja:word:自転:じてん
+            - term: 周期
+              match: cycle, period
+              item: ja:word:周期:しゅうき
+            - term: 振動
+              match: vibration
+              item: ja:word:振動:しんどう
+            - term: 回路
+              match: circuit
+              item: ja:word:回路:かいろ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「視野が広い」mean?
+          options:
+            - text: to have big eyes
+            - text: to see things broadly
+            - text: to live in a wide place
+            - text: to see nothing
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「未知の世界」mean?
+          options:
+            - text: an unknown world
+            - text: a small world
+            - text: the world of children
+            - text: an old world
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 動力
+              match: motive power
+              item: ja:word:動力:どうりょく
+            - term: 熱量
+              match: amount of heat
+              item: ja:word:熱量:ねつりょう
+            - term: ワット
+              match: watt
+              item: ja:word:ワット:ワット
+            - term: 放射
+              match: radiation
+              item: ja:word:放射:ほうしゃ
+            - term: 放射能
+              match: radioactivity
+              item: ja:word:放射能:ほうしゃのう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What is this if not love?
+          before: これが愛で
+          after: なんだろう。
+          accept:
+            - text: なくて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are lost in the darkness. (use 闇)
+          before: 彼は
+          after: の中で道に迷った。
+          accept:
+            - text: 闇
+            - text: やみ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 静止
+              match: standing still
+              item: ja:word:静止:せいし
+            - term: 静的
+              match: static
+              item: ja:word:静的:せいてき
+            - term: 動的
+              match: dynamic
+              item: ja:word:動的:どうてき
+            - term: 単一
+              match: single
+              item: ja:word:単一:たんいつ
+            - term: 比例
+              match: proportion
+              item: ja:word:比例:ひれい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Gray suits you. (use グレー)
+          before: あなたには
+          after: が似合う。
+          accept:
+            - text: グレー
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They explore the bottom of the sea.
+          answer:
+            text: 彼らは海の底を探検する。
+            tiles:
+              - surface: 彼ら
+                base: 彼ら
+                reading: かれら
+                item: ja:word:彼ら:かれら
+              - surface: は
+                base: は
+                reading: は
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 底
+                base: 底
+                reading: そこ
+                item: ja:word:底:そこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 探検する
+                base: 探検する
+                reading: たんけんする
+                item: ja:word:探検:たんけん
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 対比
+              match: contrast
+              item: ja:word:対比:たいひ
+            - term: 化合
+              match: chemical combination
+              item: ja:word:化合:かごう
+            - term: 分離
+              match: separation
+              item: ja:word:分離:ぶんり
+            - term: 蒸留
+              match: distillation
+              item: ja:word:蒸留:じょうりゅう
+            - term: 沈殿
+              match: settling (to the bottom)
+              item: ja:word:沈殿:ちんでん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The red flower looks good against the blue sky.
+          answer:
+            text: 赤い花が青い空に映える。
+            tiles:
+              - surface: 赤い
+                base: 赤い
+                reading: あかい
+                item: ja:word:赤い:あかい
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 青い
+                base: 青い
+                reading: あおい
+                item: ja:word:青い:あおい
+              - surface: 空
+                base: 空
+                reading: そら
+                item: ja:word:空:そら
+              - surface: に
+                base: に
+                reading: に
+              - surface: 映える
+                base: 映える
+                reading: はえる
+                item: ja:word:映える:はえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “constellation”?
+          answerLanguage: target
+          accept:
+            - text: 星座
+            - text: せいざ

@@ -1,0 +1,785 @@
+# N1 unit 99 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:colours-of-a-place
+section: ja-en:n1-5
+title: Home ground
+status: published
+lessons:
+  - key: ja-en:n1:colours-of-a-place:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:郷里:きょうり
+      - ja:word:郷愁:きょうしゅう
+      - ja:word:趣:おもむき
+      - ja:word:雅致:がち
+      - ja:word:高尚:こうしょう
+      - ja:word:粋:いき
+      - ja:word:素朴:そぼく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 向上
+              match: improvement
+              item: ja:word:向上:こうじょう
+            - term: 増進
+              match: increase (of health, power)
+              item: ja:word:増進:ぞうしん
+            - term: 増強
+              match: reinforcement
+              item: ja:word:増強:ぞうきょう
+            - term: 強める
+              match: to strengthen
+              item: ja:word:強める:つよめる
+            - term: 高まる
+              match: to rise
+              item: ja:word:高まる:たかまる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き上げる
+              match: to raise
+              item: ja:word:引き上げる:ひきあげる
+            - term: 上回る
+              match: to exceed
+              item: ja:word:上回る:うわまわる
+            - term: 大幅
+              match: big, drastic
+              item: ja:word:大幅:おおはば
+            - term: 著しい
+              match: remarkable
+              item: ja:word:著しい:いちじるしい
+            - term: 満たす
+              match: to satisfy, to fill
+              item: ja:word:満たす:みたす
+  - key: ja-en:n1:colours-of-a-place:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:質素:しっそ
+      - ja:word:簡素:かんそ
+      - ja:word:清純:せいじゅん
+      - ja:word:滑らか:なめらか
+      - ja:word:緩やか:ゆるやか
+      - ja:word:しなやか:しなやか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 深める
+              match: to deepen
+              item: ja:word:深める:ふかめる
+            - term: 早める
+              match: to hasten
+              item: ja:word:早める:はやめる
+            - term: 決行
+              match: carrying out (a plan)
+              item: ja:word:決行:けっこう
+            - term: アプローチ
+              match: approach
+              item: ja:word:アプローチ:アプローチ
+            - term: 改まる
+              match: to be renewed, to become formal
+              item: ja:word:改まる:あらたまる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 持続
+              match: continuation
+              item: ja:word:持続:じぞく
+            - term: 清算
+              match: settling (accounts)
+              item: ja:word:清算:せいさん
+            - term: 試み
+              match: attempt
+              item: ja:word:試み:こころみ
+            - term: 試みる
+              match: to attempt
+              item: ja:word:試みる:こころみる
+            - term: 模索
+              match: groping (for)
+              item: ja:word:模索:もさく
+  - key: ja-en:n1:colours-of-a-place:kanji-1
+    type: kanji
+    title: Kanji 雅 尚 朴 愁 致
+    status: published
+    items:
+      - ja:kanji:雅
+      - ja:kanji:尚
+      - ja:kanji:朴
+      - ja:kanji:愁
+      - ja:kanji:致
+  - key: ja-en:n1:colours-of-a-place:namaji
+    type: grammar
+    title: 'Worse than nothing: なまじ'
+    status: published
+    items:
+      - ja:grammar:namaji
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Because I half know it, I am in even more trouble.”?
+          options:
+            - text: なまじに知っているから、よけいに困るな。
+            - text: なまじ知っているから、よけいに困る。
+            - text: なまじを知っているから、よけいに困る。
+            - text: なまじが知っているから、よけいに困る。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You cannot win with a half-hearted effort.”?
+          options:
+            - text: 何よりの努力では勝てない。
+            - text: なまじの努力では勝てない。
+            - text: 努力なくしては勝てる。
+            - text: 努力をもってすれば勝てない。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: なまじ期待したから、とてもうれしかった。
+            - text: なまじ朝だから、日が昇った。
+            - text: なまじ期待したから、悲しみも大きかった。
+            - text: なまじ三時だから、おやつを食べた。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「なまじ手伝うと、じゃまになる。」mean?
+          options:
+            - text: If you help, everyone will be glad.
+            - text: You must help because they are busy.
+            - text: If you help halfway, you will be in the way.
+            - text: You are in the way, so please help.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「なまじお金があるから、働かない。」say?
+          options:
+            - text: They work because they have no money.
+            - text: They have money because they work.
+            - text: Having some money keeps them from working.
+            - text: They want money but not work.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「なまじ会わなければよかった。」mean?
+          options:
+            - text: It would have been better not to meet at all.
+            - text: I am glad that we met.
+            - text: We should meet again.
+            - text: I could not meet them.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is the result?
+          options:
+            - text: better than expected
+            - text: the same as always
+            - text: worse than nothing at all
+            - text: unknown
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often goes with it?
+          options:
+            - text: ください
+            - text: から, ば or と
+            - text: ましょうか
+            - text: ませんか
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the form in speech?
+          options:
+            - text: なまじって
+            - text: なまじん
+            - text: なまじさ
+            - text: なまじっか
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does なまじの mean before a noun?
+          options:
+            - text: excellent
+            - text: raw
+            - text: expensive
+            - text: half-hearted, ordinary
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Because I am half able to speak it, people ask me. (use 話せる)
+          before: なまじ
+          after: から、頼まれてしまう。
+          accept:
+            - text: 話せる
+            - text: はなせる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you rest a little, you get even more tired.
+          before: ''
+          after: 休むと、もっと疲れる。
+          accept:
+            - text: なまじ
+            - text: なまじっか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you make a half-hearted excuse, they get angrier.
+          before: ''
+          after: 言い訳をすると、もっと怒る。
+          accept:
+            - text: なまじ
+            - text: なまじっか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Because there was hope, it was painful. (use 希望)
+          before: なまじ
+          after: があったから、つらかった。
+          accept:
+            - text: 希望
+            - text: きぼう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: With ordinary strength, you cannot open it. (use 力)
+          before: なまじの
+          after: では開かない。
+          accept:
+            - text: 力
+            - text: ちから
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Because they are clever, they worry. (use 頭)
+          before: なまじ
+          after: がいいから、悩む。
+          accept:
+            - text: 頭
+            - text: あたま
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I should not have asked. (use 聞く)
+          before: なまじ
+          after: なければよかった。
+          accept:
+            - text: 聞か
+            - text: きか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Because it is close by, I am always late. (use 近い)
+          before: 学校がなまじ
+          after: から、いつも遅刻する。
+          accept:
+            - text: 近い
+            - text: ちかい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Because I half saw it, I am afraid.
+          answer:
+            text: なまじ見たから怖い。
+            tiles:
+              - surface: なまじ
+                base: なまじ
+                reading: なまじ
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+              - surface: から
+                base: から
+                reading: から
+              - surface: 怖い
+                base: 怖い
+                reading: こわい
+                item: ja:word:怖い:こわい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you hide it, they will doubt you.
+          answer:
+            text: なまじ隠すと疑われる。
+            tiles:
+              - surface: なまじ
+                base: なまじ
+                reading: なまじ
+              - surface: 隠す
+                base: 隠す
+                reading: かくす
+                item: ja:word:隠す:かくす
+              - surface: と
+                base: と
+                reading: と
+              - surface: 疑われる
+                base: 疑う
+                reading: うたがわれる
+                item: ja:word:疑う:うたがう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: An ordinary person cannot do it.
+          answer:
+            text: なまじの人にはできない。
+            tiles:
+              - surface: なまじ
+                base: なまじ
+                reading: なまじ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Because I know, I cannot say it.
+          answer:
+            text: なまじ知っているから言えない。
+            tiles:
+              - surface: なまじ
+                base: なまじ
+                reading: なまじ
+              - surface: 知っている
+                base: 知る
+                reading: しっている
+                item: ja:word:知る:しる
+              - surface: から
+                base: から
+                reading: から
+              - surface: 言えない
+                base: 言える
+                reading: いえない
+                item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It would be better not to go.
+          answer:
+            text: なまじ行かない方がいい。
+            tiles:
+              - surface: なまじ
+                base: なまじ
+                reading: なまじ
+              - surface: 行かない
+                base: 行く
+                reading: いかない
+                item: ja:word:行く:いく
+              - surface: 方
+                base: 方
+                reading: ほう
+                item: ja:word:方:かた
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:colours-of-a-place:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:たくましい:たくましい
+      - ja:word:柔軟:じゅうなん
+      - ja:word:巧み:たくみ
+      - ja:word:きらびやか:きらびやか
+      - ja:word:華々しい:はなばなしい
+      - ja:word:みすぼらしい:みすぼらしい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 覆す
+              match: to overturn
+              item: ja:word:覆す:くつがえす
+            - term: 変革
+              match: reform, change
+              item: ja:word:変革:へんかく
+            - term: 変動
+              match: fluctuation
+              item: ja:word:変動:へんどう
+            - term: 一変
+              match: complete change
+              item: ja:word:一変:いっぺん
+            - term: 転じる
+              match: to turn, to shift
+              item: ja:word:転じる:てんじる
+  - key: ja-en:n1:colours-of-a-place:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:見苦しい:みぐるしい
+      - ja:word:体裁:ていさい
+      - ja:word:着色:ちゃくしょく
+      - ja:word:美:び
+      - ja:word:遊牧:ゆうぼく
+      - ja:word:ユニーク:ユニーク
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 規模
+              match: scale
+              item: ja:word:規模:きぼ
+            - term: ダウン
+              match: down
+              item: ja:word:ダウン:ダウン
+            - term: 減少
+              match: decrease
+              item: ja:word:減少:げんしょう
+            - term: 削減
+              match: cutback
+              item: ja:word:削減:さくげん
+            - term: 軽減
+              match: easing, reduction
+              item: ja:word:軽減:けいげん
+  - key: ja-en:n1:colours-of-a-place:kanji-2
+    type: kanji
+    title: Kanji 郷 粋 尺 孟 啄
+    status: published
+    items:
+      - ja:kanji:郷
+      - ja:kanji:粋
+      - ja:kanji:尺
+      - ja:kanji:孟
+      - ja:kanji:啄
+  - key: ja-en:n1:colours-of-a-place:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:colours-of-a-place:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 到達
+              match: reaching
+              item: ja:word:到達:とうたつ
+            - term: 着席
+              match: taking a seat
+              item: ja:word:着席:ちゃくせき
+            - term: 先着
+              match: first arrival
+              item: ja:word:先着:せんちゃく
+            - term: 出社
+              match: going to the office
+              item: ja:word:出社:しゅっしゃ
+            - term: 退く
+              match: to retreat, to step back
+              item: ja:word:退く:しりぞく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「質素な生活」mean?
+          options:
+            - text: a rich life
+            - text: a busy life
+            - text: a frugal life
+            - text: a dangerous life
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「体裁を気にする」mean?
+          options:
+            - text: to worry about money
+            - text: to worry about how things look
+            - text: to worry about the weather
+            - text: to worry about one's health
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 先行
+              match: going ahead
+              item: ja:word:先行:せんこう
+            - term: 土俵
+              match: sumo ring
+              item: ja:word:土俵:どひょう
+            - term: 経過
+              match: passage (of time), progress
+              item: ja:word:経過:けいか
+            - term: 返る
+              match: to return
+              item: ja:word:返る:かえる
+            - term: 取り戻す
+              match: to get back
+              item: ja:word:取り戻す:とりもどす
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「柔軟に考える」mean?
+          options:
+            - text: to think hard
+            - text: to think about oneself
+            - text: to think flexibly
+            - text: not to think at all
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Because I half know it, I am in trouble.
+          before: ''
+          after: 知っているから、困る。
+          accept:
+            - text: なまじ
+            - text: なまじっか
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 回収
+              match: collection, recall
+              item: ja:word:回収:かいしゅう
+            - term: 帰京
+              match: returning to Tokyo
+              item: ja:word:帰京:ききょう
+            - term: 来場
+              match: attendance
+              item: ja:word:来場:らいじょう
+            - term: 先に
+              match: before, earlier
+              item: ja:word:先に:さきに
+            - term: 仕切る
+              match: to partition, to run (a show)
+              item: ja:word:仕切る:しきる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Their idea is unique. (use ユニーク)
+          before: 彼の考えは
+          after: だ。
+          accept:
+            - text: ユニーク
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They grew into a robust young man. (use たくましい)
+          before: 彼は
+          after: 青年になった。
+          accept:
+            - text: たくましい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 通常
+              match: usual
+              item: ja:word:通常:つうじょう
+            - term: 遠ざかる
+              match: to go far away
+              item: ja:word:遠ざかる:とおざかる
+            - term: 逃す
+              match: to miss (a chance)
+              item: ja:word:逃す:のがす
+            - term: 逃れる
+              match: to escape
+              item: ja:word:逃れる:のがれる
+            - term: 見逃す
+              match: to overlook
+              item: ja:word:見逃す:みのがす
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They are skillful with chopsticks.
+          answer:
+            text: 彼ははしの使い方が巧みだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: はし
+                base: はし
+                reading: はし
+                item: ja:word:橋:はし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 使い方
+                base: 使い方
+                reading: つかいかた
+                item: ja:word:使い方:つかいかた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 巧み
+                base: 巧み
+                reading: たくみ
+                item: ja:word:巧み:たくみ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 免れる
+              match: to avoid, to be spared
+              item: ja:word:免れる:まぬがれる
+            - term: 紛れる
+              match: to get lost among, to be diverted
+              item: ja:word:紛れる:まぎれる
+            - term: 途切れる
+              match: to break off
+              item: ja:word:途切れる:とぎれる
+            - term: 途絶える
+              match: to stop, to cease
+              item: ja:word:途絶える:とだえる
+            - term: 擦れ違い
+              match: passing each other
+              item: ja:word:擦れ違い:すれちがい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The surface is smooth.
+          answer:
+            text: 表面が滑らかだ。
+            tiles:
+              - surface: 表面
+                base: 表面
+                reading: ひょうめん
+                item: ja:word:表面:ひょうめん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 滑らか
+                base: 滑らか
+                reading: なめらか
+                item: ja:word:滑らか:なめらか
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 擦れる
+              match: to rub
+              item: ja:word:擦れる:すれる
+            - term: 脱する
+              match: to get out of
+              item: ja:word:脱する:だっする
+            - term: 接触
+              match: contact
+              item: ja:word:接触:せっしょく
+            - term: 密接
+              match: close (relation)
+              item: ja:word:密接:みっせつ
+            - term: 密集
+              match: crowding together
+              item: ja:word:密集:みっしゅう
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “hometown”, in a formal way?
+          answerLanguage: target
+          accept:
+            - text: 郷里
+            - text: きょうり
+            - text: 故郷
+            - text: こきょう

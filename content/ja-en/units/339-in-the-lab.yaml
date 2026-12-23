@@ -1,0 +1,754 @@
+# N1 unit 87 (#495). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:in-the-lab
+section: ja-en:n1-5
+title: In the laboratory
+status: published
+lessons:
+  - key: ja-en:n1:in-the-lab:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:化合:かごう
+      - ja:word:分離:ぶんり
+      - ja:word:蒸留:じょうりゅう
+      - ja:word:沈殿:ちんでん
+      - ja:word:酸:さん
+      - ja:word:酸化:さんか
+      - ja:word:溶液:ようえき
+      - ja:word:元素:げんそ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気象
+              match: weather, meteorology
+              item: ja:word:気象:きしょう
+            - term: 晴天
+              match: fine weather
+              item: ja:word:晴天:せいてん
+            - term: 雨天
+              match: rainy weather
+              item: ja:word:雨天:うてん
+            - term: 降水
+              match: rainfall
+              item: ja:word:降水:こうすい
+            - term: 稲光
+              match: flash of lightning
+              item: ja:word:稲光:いなびかり
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: びっしょり
+              match: wet through
+              item: ja:word:びっしょり:びっしょり
+            - term: 水気
+              match: moisture
+              item: ja:word:水気:みずけ
+            - term: 潤う
+              match: to be moistened, to profit
+              item: ja:word:潤う:うるおう
+            - term: 飽和
+              match: saturation
+              item: ja:word:飽和:ほうわ
+            - term: 満月
+              match: full moon
+              item: ja:word:満月:まんげつ
+  - key: ja-en:n1:in-the-lab:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:原子:げんし
+      - ja:word:結晶:けっしょう
+      - ja:word:固体:こたい
+      - ja:word:結合:けつごう
+      - ja:word:中和:ちゅうわ
+      - ja:word:燃焼:ねんしょう
+      - ja:word:点火:てんか
+      - ja:word:沸騰:ふっとう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 日焼け
+              match: sunburn, tan
+              item: ja:word:日焼け:ひやけ
+            - term: うっとうしい
+              match: gloomy, annoying
+              item: ja:word:うっとうしい:うっとうしい
+            - term: 兆し
+              match: sign, omen
+              item: ja:word:兆し:きざし
+            - term: 気流
+              match: air current
+              item: ja:word:気流:きりゅう
+            - term: 上空
+              match: sky (above a place)
+              item: ja:word:上空:じょうくう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 照り返す
+              match: to reflect (light)
+              item: ja:word:照り返す:てりかえす
+            - term: 弱まる
+              match: to weaken
+              item: ja:word:弱まる:よわまる
+            - term: 強まる
+              match: to get strong
+              item: ja:word:強まる:つよまる
+            - term: 仰ぐ
+              match: to look up at
+              item: ja:word:仰ぐ:あおぐ
+            - term: 落下
+              match: falling, dropping
+              item: ja:word:落下:らっか
+  - key: ja-en:n1:in-the-lab:kanji-1
+    type: kanji
+    title: Kanji 騰 晶 酸 喚 克 萩
+    status: published
+    items:
+      - ja:kanji:騰
+      - ja:kanji:晶
+      - ja:kanji:酸
+      - ja:kanji:喚
+      - ja:kanji:克
+      - ja:kanji:萩
+  - key: ja-en:n1:in-the-lab:dani
+    type: grammar
+    title: 'Even to think of it: だに'
+    status: published
+    items:
+      - ja:grammar:dani
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is frightening merely to imagine it.”?
+          options:
+            - text: 想像するだに恐ろしい。
+            - text: 想像しただに恐ろしい。
+            - text: 想像してだに恐ろしい。
+            - text: 想像しだに恐ろしい。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They did not look back even once.”?
+          options:
+            - text: 彼は一度だに振り返った。
+            - text: 彼は一度めいて振り返らなかった。
+            - text: 彼は一度ごとき振り返らなかった。
+            - text: 彼は一度だに振り返らなかった。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 考えるだに気持ちが悪い。
+            - text: 走るだに駅に着いた。
+            - text: 食べるだにパンを買った。
+            - text: 起きるだに七時だ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「夢にだに思わなかった」mean?
+          options:
+            - text: dreamed of it every night
+            - text: never even dreamed of it
+            - text: thought about a dream
+            - text: thought that it was a dream
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「聞くだに悲しい話」mean?
+          options:
+            - text: a story that is sad merely to hear
+            - text: a story nobody has heard
+            - text: a story to tell sad people
+            - text: a story one must hear
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「予想だにしない出来事」mean?
+          options:
+            - text: an event that everyone expected
+            - text: an event that did not happen
+            - text: a planned event
+            - text: an event that nobody even expected
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is close to だに with a negative?
+          options:
+            - text: から
+            - text: より
+            - text: ほど
+            - text: さえ
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verbs go before it when it means “merely by”?
+          options:
+            - text: 買う, 売る
+            - text: 開ける, 閉める
+            - text: 考える, 想像する, 聞く
+            - text: 着る, 脱ぐ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: literary and old
+            - text: casual
+            - text: childish
+            - text: like slang
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What form of the verb goes before it?
+          options:
+            - text: the た-form
+            - text: the dictionary form
+            - text: the て-form
+            - text: the volitional
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is sad merely to think of it. (use 考える)
+          before: ''
+          after: だに悲しい。
+          accept:
+            - text: 考える
+            - text: かんがえる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I never even dreamed of such luck. (use 夢)
+          before: こんな幸運は
+          after: にだに思わなかった。
+          accept:
+            - text: 夢
+            - text: ゆめ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is frightening merely to hear of the accident. (use 聞く)
+          before: その事故は
+          after: だに恐ろしい。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Nobody even expected it.
+          before: 誰も予想
+          after: しなかった。
+          accept:
+            - text: だに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They did not move even a little.
+          before: 彼は少し
+          after: 動かなかった。
+          accept:
+            - text: だに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is disgusting merely to imagine it. (use 想像する)
+          before: ''
+          after: だに気持ちが悪い。
+          accept:
+            - text: 想像する
+            - text: そうぞうする
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They did not look at it even once.
+          before: 一度
+          after: 見てくれなかった。
+          accept:
+            - text: だに
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It hurts merely to remember it. (use 思い出す)
+          before: ''
+          after: だにつらい。
+          accept:
+            - text: 思い出す
+            - text: おもいだす
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is frightening merely to think of it.
+          answer:
+            text: 考えるだに恐ろしい。
+            tiles:
+              - surface: 考える
+                base: 考える
+                reading: かんがえる
+                item: ja:word:考える:かんがえる
+              - surface: だに
+                base: だに
+                reading: だに
+              - surface: 恐ろしい
+                base: 恐ろしい
+                reading: おそろしい
+                item: ja:word:恐ろしい:おそろしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is a story that is sad merely to hear.
+          answer:
+            text: 聞くだに悲しい話だ。
+            tiles:
+              - surface: 聞く
+                base: 聞く
+                reading: きく
+                item: ja:word:聞く:きく
+              - surface: だに
+                base: だに
+                reading: だに
+              - surface: 悲しい
+                base: 悲しい
+                reading: かなしい
+                item: ja:word:悲しい:かなしい
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I did not even dream of it.
+          answer:
+            text: 夢にだに思わなかった。
+            tiles:
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: に
+                base: に
+                reading: に
+              - surface: だに
+                base: だに
+                reading: だに
+              - surface: 思わなかった
+                base: 思う
+                reading: おもわなかった
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is frightening merely to imagine war.
+          answer:
+            text: 戦争は想像するだに恐ろしい。
+            tiles:
+              - surface: 戦争
+                base: 戦争
+                reading: せんそう
+                item: ja:word:戦争:せんそう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 想像する
+                base: 想像する
+                reading: そうぞうする
+                item: ja:word:想像:そうぞう
+              - surface: だに
+                base: だに
+                reading: だに
+              - surface: 恐ろしい
+                base: 恐ろしい
+                reading: おそろしい
+                item: ja:word:恐ろしい:おそろしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Nobody even expected it.
+          answer:
+            text: 誰も予想だにしなかった。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 予想
+                base: 予想
+                reading: よそう
+                item: ja:word:予想:よそう
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: に
+                base: に
+                reading: に
+              - surface: しなかった
+                base: する
+                reading: しなかった
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:in-the-lab:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:微量:びりょう
+      - ja:word:微塵:みじん
+      - ja:word:密度:みつど
+      - ja:word:固める:かためる
+      - ja:word:作用:さよう
+      - ja:word:膨張:ぼうちょう
+      - ja:word:浮力:ふりょく
+      - ja:word:還元:かんげん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大空
+              match: the open sky
+              item: ja:word:大空:おおぞら
+            - term: かすむ
+              match: to be hazy
+              item: ja:word:かすむ:かすむ
+            - term: 露
+              match: dew
+              item: ja:word:露:つゆ
+            - term: 雨具
+              match: rain gear
+              item: ja:word:雨具:あまぐ
+            - term: ずぶ濡れ
+              match: soaked to the skin
+              item: ja:word:ずぶ濡れ:ずぶぬれ
+  - key: ja-en:n1:in-the-lab:kanji-2
+    type: kanji
+    title: Kanji 伯 悠 囚 綺 熙
+    status: published
+    items:
+      - ja:kanji:伯
+      - ja:kanji:悠
+      - ja:kanji:囚
+      - ja:kanji:綺
+      - ja:kanji:熙
+  - key: ja-en:n1:in-the-lab:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:in-the-lab:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 細胞
+              match: cell
+              item: ja:word:細胞:さいぼう
+            - term: 器官
+              match: organ (of the body)
+              item: ja:word:器官:きかん
+            - term: 脳
+              match: brain
+              item: ja:word:脳:のう
+            - term: 膜
+              match: membrane
+              item: ja:word:膜:まく
+            - term: 脂肪
+              match: fat
+              item: ja:word:脂肪:しぼう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What happens to water at a hundred degrees?
+          options:
+            - text: 点火
+            - text: 沸騰
+            - text: 沈殿
+            - text: 結晶
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「風船が膨張する」mean?
+          options:
+            - text: The balloon gets bigger.
+            - text: The balloon breaks.
+            - text: The balloon flies away.
+            - text: The balloon gets smaller.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たんぱく質
+              match: protein
+              item: ja:word:たんぱく質:たんぱくしつ
+            - term: 本能
+              match: instinct
+              item: ja:word:本能:ほんのう
+            - term: がん
+              match: cancer
+              item: ja:word:がん:がん
+            - term: 熊
+              match: bear
+              item: ja:word:熊:くま
+            - term: 異性
+              match: opposite sex
+              item: ja:word:異性:いせい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is frightening merely to imagine it.
+          before: 想像する
+          after: 恐ろしい。
+          accept:
+            - text: だに
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Everything is made of atoms. (use 原子)
+          before: すべての物は
+          after: からできている。
+          accept:
+            - text: 原子
+            - text: げんし
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 進化
+              match: evolution
+              item: ja:word:進化:しんか
+            - term: 退化
+              match: degeneration
+              item: ja:word:退化:たいか
+            - term: 反射
+              match: reflection, reflex
+              item: ja:word:反射:はんしゃ
+            - term: 反応
+              match: reaction
+              item: ja:word:反応:はんのう
+            - term: 視覚
+              match: sense of sight
+              item: ja:word:視覚:しかく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The boat floats because of buoyancy. (use 浮力)
+          before: 船は
+          after: で浮く。
+          accept:
+            - text: 浮力
+            - text: ふりょく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Iron slowly oxidizes. (use 酸化)
+          before: 鉄はゆっくり
+          after: する。
+          accept:
+            - text: 酸化
+            - text: さんか
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: もろい
+              match: fragile
+              item: ja:word:もろい:もろい
+            - term: 蜂
+              match: bee
+              item: ja:word:蜂:はち
+            - term: ライオン
+              match: lion
+              item: ja:word:ライオン:ライオン
+            - term: 感触
+              match: feel, touch
+              item: ja:word:感触:かんしょく
+            - term: 入浴
+              match: taking a bath
+              item: ja:word:入浴:にゅうよく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This medicine acts on the brain.
+          answer:
+            text: この薬は脳に作用する。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 脳
+                base: 脳
+                reading: のう
+                item: ja:word:脳:のう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 作用する
+                base: 作用する
+                reading: さようする
+                item: ja:word:作用:さよう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 空腹
+              match: hunger
+              item: ja:word:空腹:くうふく
+            - term: くすぐったい
+              match: ticklish
+              item: ja:word:くすぐったい:くすぐったい
+            - term: 唾
+              match: saliva
+              item: ja:word:唾:つば
+            - term: げっそり
+              match: looking thin and worn
+              item: ja:word:げっそり:げっそり
+            - term: 冴える
+              match: to be clear, to be sharp
+              item: ja:word:冴える:さえる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I separated the oil from the water.
+          answer:
+            text: 油と水を分離した。
+            tiles:
+              - surface: 油
+                base: 油
+                reading: あぶら
+                item: ja:word:油:あぶら
+              - surface: と
+                base: と
+                reading: と
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 分離した
+                base: 分離する
+                reading: ぶんりした
+                item: ja:word:分離:ぶんり
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 敏感
+              match: sensitive
+              item: ja:word:敏感:びんかん
+            - term: 鈍感
+              match: insensitive
+              item: ja:word:鈍感:どんかん
+            - term: 窒息
+              match: suffocation
+              item: ja:word:窒息:ちっそく
+            - term: 花びら
+              match: petal
+              item: ja:word:花びら:はなびら
+            - term: 蕾
+              match: bud
+              item: ja:word:蕾:つぼみ
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “acid”?
+          answerLanguage: target
+          accept:
+            - text: 酸
+            - text: さん
