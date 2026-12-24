@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { plan, Repo } from './affected';
+import { onlyVersionChanged, plan, Repo } from './affected';
 
 // #544: the plan is made for this repository, so a moved file that the rules name fails here.
 const root = join(__dirname, '..');
@@ -43,8 +43,15 @@ test('content runs the content lint and the tests that read the pack', () => {
     expect(found).toMatchObject({ typecheck: [], e2e: [], contentLint: true, bundle: false });
     expect(Object.keys(found.tests)).toEqual(['apps/api']);
     expect(found.tests['apps/api']).toContain('apps/api/src/modules/content/repetition.test.ts');
+    expect(found.tests['apps/api']).toContain('apps/api/src/modules/content/lint.test.ts');
     expect(found.tests['apps/api']!.length).toBeLessThan(10);
   }
+});
+
+test('a course runs every test that reads it through the test helper', () => {
+  const found = planFor('content/ja-en/units/01-hiragana-1.yaml').tests['apps/api'];
+  for (const test of ['authoring/sentences', 'imports/grammar'])
+    expect(found).toContain(`apps/api/src/modules/${test}.test.ts`);
 });
 
 test('the Spanish plugin runs its own tests and the other tests that name Spanish', () => {
@@ -116,6 +123,17 @@ test('shared configuration, or this script, runs everything', () => {
   for (const file of ['package-lock.json', '.github/workflows/ci.yml', 'scripts/affected.ts']) {
     expect(planFor(file)).toMatchObject({ everything: true, e2e: 'all' });
   }
+});
+
+test('a new app version affects nothing, a dependency version everything', () => {
+  const lock = (own: string, dependency: string) =>
+    JSON.stringify({
+      name: 'manabi',
+      version: own,
+      packages: { '': { version: own }, 'node_modules/zod': { version: dependency } },
+    });
+  expect(onlyVersionChanged(lock('0.8.0', '4.0.0'), lock('0.9.0', '4.0.0'))).toBe(true);
+  expect(onlyVersionChanged(lock('0.8.0', '4.0.0'), lock('0.9.0', '4.0.1'))).toBe(false);
 });
 
 test('files that tests read or run without importing them run those tests', () => {

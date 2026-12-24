@@ -55,20 +55,42 @@ jobs:
       - name: Decide what the change affects
         id: affected
         run: node scripts/affected.ts plan $BASE
-      - name: Lint
-        run: npm run lint
-      - name: Check formatting
-        run: node scripts/affected.ts format $BASE
-      - name: Type check
-        run: node scripts/affected.ts typecheck $BASE
-      # FR-228, SDD section 13: file checks only. The database checks need imported datasets, so
-      # they run locally in the pre-push hook (.githooks/pre-push) instead.
-      - name: Content lint
-        if: steps.affected.outputs.content == 'true'
+      # Prettier skips the files it has passed before, going by their content.
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/prettier
+          key: prettier-${{ github.run_id }}
+          restore-keys: prettier-
+      # Each uses one core, so they run side by side; the log shows them one after another.
+      - name: Lint, formatting, types and content
         env:
-          DATABASE_URL: ''
+          CONTENT: ${{ steps.affected.outputs.content }}
         run: |
-          for pack in content/*/; do npm run manabi -- pack lint "$pack"; done
+          # FR-228, SDD section 13: file checks only. The database checks need imported datasets,
+          # so they run locally in the pre-push hook (.githooks/pre-push) instead.
+          content() {
+            [ "$CONTENT" = true ] || return 0
+            local failed=0
+            for pack in content/*/; do
+              DATABASE_URL='' npm run manabi -- pack lint "$pack" || failed=1
+            done
+            return $failed
+          }
+          logs=$(mktemp -d)
+          npm run lint > "$logs/Lint" 2>&1 & lint=$!
+          node scripts/affected.ts format $BASE > "$logs/Formatting" 2>&1 & format=$!
+          node scripts/affected.ts typecheck $BASE > "$logs/Types" 2>&1 & types=$!
+          content > "$logs/Content" 2>&1 & content=$!
+          status=0
+          for check in "Lint $lint" "Formatting $format" "Types $types" "Content $content"; do
+            name=${check% *}
+            result=passed
+            wait "${check#* }" || { result=failed; status=1; echo "::error::$name failed"; }
+            echo "::group::$name $result"
+            cat "$logs/$name"
+            echo "::endgroup::"
+          done
+          exit $status
       # IF-05: packages/api-client is generated from the routes' OpenAPI document and committed.
       - name: Check the generated API client is up to date
         if: steps.affected.outputs.client == 'true'

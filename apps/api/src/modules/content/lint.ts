@@ -289,11 +289,17 @@ function storedItemProblems(
   return problems;
 }
 
-/** Every problem in the pack at `dir` as `file:line: message`, in check order; empty when clean. */
-export async function lintPack(dir: string, db: Queryable | null): Promise<string[]> {
+/**
+ * Every problem in the pack as `file:line: message`, in check order; empty when clean. `source`:
+ * the pack's folder, or the pack as readPack returned it.
+ */
+export async function lintPack(
+  source: string | ContentPack,
+  db: Queryable | null,
+): Promise<string[]> {
   let pack: ContentPack;
   try {
-    pack = await readPack(dir);
+    pack = typeof source === 'string' ? await readPack(source) : source;
   } catch (err) {
     if (err instanceof ContentPackError) return err.problems;
     throw err;
@@ -335,10 +341,10 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
  * grammar should be taught by a published lesson of a published unit up to its recommended unit
  * (path order, as the FR-048 check). Empty when the pack cannot be read: lintPack reports that.
  */
-export async function lintWarnings(dir: string): Promise<string[]> {
+export async function lintWarnings(source: string | ContentPack): Promise<string[]> {
   let pack: ContentPack;
   try {
-    pack = await readPack(dir);
+    pack = typeof source === 'string' ? await readPack(source) : source;
   } catch (err) {
     if (err instanceof ContentPackError) return [];
     throw err;

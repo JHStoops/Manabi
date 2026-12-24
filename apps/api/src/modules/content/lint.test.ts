@@ -3,6 +3,7 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { query, queryOne } from '../../db/db';
+import { course } from '../../test/courses';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import type { ContentPack } from '@manabi/core';
 import { withStory } from '../../test/stories';
@@ -18,7 +19,6 @@ import { importPack } from './service';
 // FR-228 content lint over small fixture packs: the clean fixture, edited one problem at a time.
 
 const FIXTURE = join(__dirname, '../../test/fixtures/ja-en');
-const CONTENT = join(__dirname, '../../../../../content');
 const tmpDirs: string[] = [];
 
 afterAll(async () => {
@@ -44,15 +44,9 @@ const UNKNOWN_LESSON_ITEM: [string, string, string] = [
   'items: [ja:kana:ん, ja:kana:い]',
 ];
 
-// Reading or checking a whole course takes seconds, more with each level and on a busy machine.
+// Reading a whole course takes seconds, more with each level and on a busy machine. These tests do
+// not lint the courses (content/ja-en, content/es-en, content/ru-en): CI and the pre-push hook run `manabi pack lint` on each of them.
 const WHOLE_PACK = 120_000;
-const read = new Map<string, Promise<ContentPack>>();
-/** A course of this repository, read once for all the tests here. */
-function course(name: string): Promise<ContentPack> {
-  const pack = read.get(name) ?? readPack(join(CONTENT, name));
-  read.set(name, pack);
-  return pack;
-}
 
 /** Runs `fn` while the Japanese plugin voices only `types` (FR-240: the plugin names its voiced item types). */
 async function withVoiced<T>(types: string[], fn: () => Promise<T>): Promise<T> {
@@ -66,24 +60,18 @@ async function withVoiced<T>(types: string[], fn: () => Promise<T>): Promise<T> 
 }
 
 describe('pack lint file checks', () => {
-  it(
-    'passes the fixture and content/ja-en',
-    async () => {
-      expect(await lintPack(FIXTURE, null)).toEqual([]);
-      expect(await lintPack(join(CONTENT, 'ja-en'), null)).toEqual([]);
-    },
-    WHOLE_PACK,
-  );
+  it('passes the fixture', async () => {
+    expect(await lintPack(FIXTURE, null)).toEqual([]);
+  });
 
   it.each([
     { name: 'es-en', plugin: spanish, id: 'conjugation' },
     { name: 'ru-en', plugin: russian, id: 'conjugation' },
     { name: 'ru-en', plugin: russian, id: 'cases' },
   ])(
-    'passes content/$name, which has the page its $id mode starts from (#528, #568)',
+    'content/$name has the page its $id mode starts from (#528, #568)',
     async ({ name, plugin, id }) => {
-      expect(await lintPack(join(CONTENT, name), null)).toEqual([]);
-      const { items, units } = await course(name);
+      const { items, units } = await course(`content/${name}`);
       const mode = plugin.practiceModes!.find((m) => m.id === id)!;
       const { teachingItemKey } = mode.options![0]!;
       expect(items.map((i) => i.key)).toContain(teachingItemKey);
@@ -99,7 +87,7 @@ describe('pack lint file checks', () => {
   it.each(['es-en', 'ru-en'])(
     'content/%s has no two tiles that differ only in a capital letter (#528)',
     async (name) => {
-      const { units } = await course(name);
+      const { units } = await course(`content/${name}`);
       const clashes = units
         .flatMap((u) => u.lessons)
         .flatMap((l) => l.exercises ?? [])
@@ -116,7 +104,7 @@ describe('pack lint file checks', () => {
   it(
     'content/ja-en has the grammar point each conjugation form names (#398)',
     async () => {
-      const { items } = await course('ja-en');
+      const { items } = await course('content/ja-en');
       const keys = new Set(items.map((i) => i.key));
       const options = japanese.practiceModes!.find((m) => m.id === 'conjugation')!.options!;
       expect(options.filter((o) => !keys.has(o.teachingItemKey!))).toEqual([]);

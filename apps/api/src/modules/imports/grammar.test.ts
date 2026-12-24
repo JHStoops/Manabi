@@ -5,9 +5,9 @@ import type { DetectionPattern } from '@manabi/core';
 import { loadAnalyzer, segmentSentence } from '@manabi/importers';
 import { japanese } from '@manabi/lang-ja';
 import { query } from '../../db/db';
+import { course as readCourse } from '../../test/courses';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { findCourseByKey } from '../content/queries';
-import { readPack } from '../content/packFiles';
 import { importPack } from '../content/service';
 import { upsertLevelListWords } from './queries';
 import { importTatoeba } from './service';
@@ -15,7 +15,6 @@ import { importTatoeba } from './service';
 // FR-236, DR-12, DR-13: grammar detection with the ja-en pack's starter points over the
 // sentence-quality spike's N5-labelled sample (fixture README: Tatoeba, CC BY 2.0 FR).
 
-const PACK = join(__dirname, '../../../../../content/ja-en');
 const FIXTURE = join(__dirname, '../../../../../packages/importers/fixtures/tatoeba-grammar');
 
 // The six N5-labelled sample sentences with grammar above N5; every other fixture row is plain N5.
@@ -41,7 +40,7 @@ describe('starter grammar points (FR-236)', () => {
   beforeAll(async () => {
     await loadAnalyzer('kuromoji-ipadic');
     // Validated by the lang-ja grammar schema, as the pack import does.
-    points = (await readPack(PACK)).items
+    points = (await readCourse('content/ja-en')).items
       .filter((item) => item.type === 'grammar')
       .map(({ key, data }) => ({
         key,
@@ -65,7 +64,7 @@ describeWithDb('importTatoeba grammar levels (FR-236, DR-13)', () => {
   async function seed() {
     // Only the grammar points: the pack's lessons, sentences and word overrides link dataset
     // items (kana, JMdict words) this test does not import.
-    const pack = await readPack(PACK);
+    const pack = await readCourse('content/ja-en');
     const items = pack.items.filter((item) => item.type === 'grammar');
     await importPack(pool(), { ...pack, units: [], sentences: [], stories: [], items });
     const course = await findCourseByKey(pool(), 'ja-en');

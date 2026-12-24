@@ -13,7 +13,7 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "lint": "eslint .",
-    "format:check": "prettier --check .",
+    "format:check": "prettier --check --cache --cache-strategy content .",
     "typecheck": "tsc -p scripts && npm run typecheck --workspaces --if-present",
     "affected": "node scripts/affected.ts",
     "test": "jest --config scripts/jest.config.js && npm run test --workspaces --if-present",
