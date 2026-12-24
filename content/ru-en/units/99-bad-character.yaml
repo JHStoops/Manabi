@@ -1,0 +1,1111 @@
+# B1 unit 99. Plan: content/ru-en/plan/b1.md.
+key: ru-en:b1:bad-character
+section: ru-en:b1-1
+title: A difficult character
+status: published
+lessons:
+  - key: ru-en:b1:bad-character:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:ленивый
+      - ru:word:жадный
+      - ru:word:жадность
+      - ru:word:тупой
+      - ru:word:ненормальный
+      - ru:word:беспокойный
+      - ru:word:осторожный
+      - ru:word:странный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: любо́й
+              match: any
+              item: ru:word:любой
+            - term: еди́нственный
+              match: only
+              item: ru:word:единственный
+            - term: не́который
+              match: some
+              item: ru:word:некоторый
+            - term: по-друго́му
+              match: differently
+              item: ru:word:по-другому
+            - term: в друго́м ме́сте
+              match: somewhere else
+              item: ru:word:в_другом_месте
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: остава́ться
+              match: to stay
+              item: ru:word:оставаться
+            - term: ре́дко
+              match: rarely
+              item: ru:word:редко
+            - term: удо́бно
+              match: it is comfortable
+              item: ru:word:удобно
+            - term: невозмо́жно
+              match: it is impossible
+              item: ru:word:невозможно
+            - term: пешко́м
+              match: on foot
+              item: ru:word:пешком
+  - key: ru-en:b1:bad-character:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:дурак
+      - ru:word:дура
+      - ru:word:глупо
+      - ru:word:обмануть
+      - ru:word:обманывать
+      - ru:word:обман
+      - ru:word:завидовать
+      - ru:word:ревновать
+      - ru:word:ревность
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нигде́
+              match: nowhere
+              item: ru:word:нигде
+            - term: везде́
+              match: everywhere
+              item: ru:word:везде
+            - term: обы́чный
+              match: usual
+              item: ru:word:обычный
+            - term: я́ркий
+              match: bright
+              item: ru:word:яркий
+            - term: про
+              match: about
+              item: ru:word:про
+  - key: ru-en:b1:bad-character:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:злиться
+      - ru:word:ругаться
+      - ru:word:драться
+      - ru:word:ссора
+      - ru:word:вражда
+      - ru:word:недостаток
+      - ru:word:хвалить
+      - ru:word:уважение
+      - ru:word:достоинство
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: никуда́
+              match: nowhere
+              item: ru:word:никуда
+            - term: при
+              match: at
+              item: ru:word:при
+            - term: оста́ться
+              match: to stay
+              item: ru:word:остаться
+            - term: обраща́ть внима́ние
+              match: to pay attention
+              item: ru:word:обращать_внимание
+            - term: немно́жко
+              match: a little
+              item: ru:word:немножко
+  - key: ru-en:b1:bad-character:dative-verbs-2
+    type: grammar
+    title: To envy, to believe, to help
+    status: published
+    items:
+      - ru:grammar:dative-verbs-2
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I envy my neighbor.”?
+          options:
+            - text: Я зави́дую сосе́да.
+            - text: Я зави́доваю сосе́ду.
+            - text: Я зави́дую сосе́ду.
+            - text: Я зави́дую сосе́д.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He deceived his friend.”?
+          options:
+            - text: Он обману́л дру́гу.
+            - text: Он обману́л друг.
+            - text: Он обману́л дру́га.
+            - text: Он обма́нывал дру́гом.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Don't believe him! (to a friend)”?
+          options:
+            - text: Не верь его́!
+            - text: Не ве́ришь ему́!
+            - text: Не верь он!
+            - text: Не верь ему́!
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher praises the children. (учи́тель)”?
+          options:
+            - text: Учи́тель хва́лит дете́й.
+            - text: Учи́тель хва́лит де́тям.
+            - text: Учи́тель хвали́ть дете́й.
+            - text: Учи́тель хва́лит де́ти.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Кому́ ты зави́дуешь?” mean?
+          options:
+            - text: Who do you envy?
+            - text: Who envies you?
+            - text: Who do you help?
+            - text: What are you jealous about?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он ревну́ет жену́ к сосе́ду.” mean?
+          options:
+            - text: He is jealous of the neighbor because of his wife.
+            - text: He envies his neighbor's wife.
+            - text: His wife is jealous of the neighbor.
+            - text: The neighbor is jealous of him.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“ве́рить ___”: which form fits?'
+          options:
+            - text: дру́га
+            - text: дру́гом
+            - text: дру́ге
+            - text: дру́гу
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“обману́ть ___”: which form fits?'
+          options:
+            - text: сестре́
+            - text: сестру́
+            - text: сестро́й
+            - text: сестры́
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“зави́довать”: which form goes with “они́”?'
+          options:
+            - text: зави́довают
+            - text: зави́дят
+            - text: зави́дуют
+            - text: зави́дуем
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which verb takes the accusative?
+          options:
+            - text: помога́ть
+            - text: зави́довать
+            - text: хвали́ть
+            - text: меша́ть
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She envies her sister.
+          before: 'Она́ зави́дует '
+          after: .
+          accept:
+            - text: сестре́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I don't want to deceive you. (to a friend)
+          before: 'Я не хочу́ '
+          after: ' обма́нывать.'
+          accept:
+            - text: тебя́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Nobody believes this fool. (дура́к)
+          before: 'Никто́ не ве́рит э́тому '
+          after: .
+          accept:
+            - text: дураку́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Don't envy anybody! (to a friend)
+          before: 'Не '
+          after: ' никому́!'
+          accept:
+            - text: зави́дуй
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Mom often praises my brother.
+          before: 'Ма́ма ча́сто '
+          after: ' моего́ бра́та.'
+          accept:
+            - text: хва́лит
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They deceived us.
+          before: 'Они́ '
+          after: ' нас.'
+          accept:
+            - text: обману́ли
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (зави́довать …)
+          word: А́нна
+          accept:
+            - text: А́нне
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (обману́ть …)
+          word: мы
+          accept:
+            - text: нас
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (я)
+          word: ревнова́ть
+          accept:
+            - text: ревну́ю
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't envy rich people.
+          answer:
+            text: Я не завидую богатым людям.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: завидую
+                base: завидовать
+                reading: зави́дую
+                item: ru:word:завидовать
+              - surface: богатым
+                base: богатый
+                reading: бога́тым
+                item: ru:word:богатый
+              - surface: людям
+                base: люди
+                reading: лю́дям
+                item: ru:word:люди
+          distractors:
+            - surface: богатых
+              base: богатый
+              reading: бога́тых
+              item: ru:word:богатый
+            - surface: людей
+              base: люди
+              reading: люде́й
+              item: ru:word:люди
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Why did you deceive me? (to a friend, a man)
+          answer:
+            text: Зачем ты меня обманул?
+            tiles:
+              - surface: зачем
+                base: зачем
+                reading: заче́м
+                item: ru:word:зачем
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: обманул
+                base: обмануть
+                reading: обману́л
+                item: ru:word:обмануть
+          distractors:
+            - surface: мне
+              base: я
+              reading: мне
+              item: ru:word:я
+            - surface: обманывать
+              base: обманывать
+              reading: обма́нывать
+              item: ru:word:обманывать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I don't believe a single word.
+          answer:
+            text: Я не верю ни одному слову.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: верю
+                base: верить
+                reading: ве́рю
+                item: ru:word:верить
+              - surface: ни
+                base: ни
+                reading: ни
+                item: ru:word:ни
+              - surface: одному
+                base: один
+                reading: одному́
+                item: ru:word:один
+              - surface: слову
+                base: слово
+                reading: сло́ву
+                item: ru:word:слово
+          distractors:
+            - surface: одного
+              base: один
+              reading: одного́
+              item: ru:word:один
+            - surface: слова
+              base: слово
+              reading: слова́
+              item: ru:word:слово
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He always envied his older brother.
+          answer:
+            text: Он всегда завидовал старшему брату.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: всегда
+                base: всегда
+                reading: всегда́
+                item: ru:word:всегда
+              - surface: завидовал
+                base: завидовать
+                reading: зави́довал
+                item: ru:word:завидовать
+              - surface: старшему
+                base: старший
+                reading: ста́ршему
+                item: ru:word:старший
+              - surface: брату
+                base: брат
+                reading: бра́ту
+                item: ru:word:брат
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: ru-en:b1:bad-character:reflexive-reciprocal
+    type: grammar
+    title: To quarrel, to fight
+    status: published
+    items:
+      - ru:grammar:reflexive-reciprocal
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The boys are fighting.”?
+          options:
+            - text: Ма́льчики драются.
+            - text: Ма́льчики деру́т.
+            - text: Ма́льчики деру́тся.
+            - text: Ма́льчики дерётся.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The neighbors are quarrelling again.”?
+          options:
+            - text: Сосе́ди сно́ва руга́ют.
+            - text: Сосе́ди сно́ва руга́ется.
+            - text: Сосе́ди сно́ва руга́ются.
+            - text: Сосе́ди сно́ва руга́ться.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Don't be angry with me! (to a friend)”?
+          options:
+            - text: Не злись мне!
+            - text: Не зли́шься на мне!
+            - text: Не злись со мной на!
+            - text: Не злись на меня́!
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Mom scolds my brother.”?
+          options:
+            - text: Ма́ма руга́ется моего́ бра́та.
+            - text: Ма́ма руга́ет моего́ бра́та.
+            - text: Ма́ма руга́ет моему́ бра́ту.
+            - text: Ма́ма руга́ет мой брат.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Почему́ вы всегда́ руга́етесь?” mean?
+          options:
+            - text: Why did you scold them?
+            - text: Why do you never quarrel?
+            - text: Why do you always quarrel?
+            - text: Who always scolds you?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “На́ши соба́ки ча́сто деру́тся.” mean?
+          options:
+            - text: Our dogs often fight.
+            - text: Our dogs often run away.
+            - text: Our dogs often eat.
+            - text: We often fight with the dog.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Я руга́юсь ___ сестро́й.” Which word fits?
+          options:
+            - text: с
+            - text: на
+            - text: к
+            - text: у
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Он зли́тся ___ меня́.” Which word fits?
+          options:
+            - text: с
+            - text: к
+            - text: за
+            - text: на
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“дра́ться”: which form goes with “они́”?'
+          options:
+            - text: дра́ются
+            - text: деру́тся
+            - text: дерю́тся
+            - text: дерётся
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one has an object?
+          options:
+            - text: руга́ться
+            - text: руга́ть
+            - text: дра́ться
+            - text: зли́ться
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Children, don't fight!
+          before: 'Де́ти, не '
+          after: '!'
+          accept:
+            - text: дери́тесь
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She is angry with her husband.
+          before: 'Она́ зли́тся '
+          after: ' му́жа.'
+          accept:
+            - text: на
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My parents never quarrel.
+          before: 'Мои́ роди́тели никогда́ не '
+          after: .
+          accept:
+            - text: руга́ются
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Yesterday he fought with a neighbor.
+          before: 'Вчера́ он '
+          after: ' с сосе́дом.'
+          accept:
+            - text: дра́лся
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Why are you angry? (to a friend)
+          before: 'Почему́ ты '
+          after: '?'
+          accept:
+            - text: зли́шься
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Dad scolded me for my mistake.
+          before: 'Па́па '
+          after: ' меня́ за оши́бку.'
+          accept:
+            - text: руга́л
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (руга́ться с …)
+          word: брат
+          accept:
+            - text: бра́том
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (зли́ться на …)
+          word: подру́га
+          accept:
+            - text: подру́гу
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (они́)
+          word: дра́ться
+          accept:
+            - text: деру́тся
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We quarrel every day.
+          answer:
+            text: Мы ругаемся каждый день.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: ругаемся
+                base: ругаться
+                reading: руга́емся
+                item: ru:word:ругаться
+              - surface: каждый
+                base: каждый
+                reading: ка́ждый
+                item: ru:word:каждый
+              - surface: день
+                base: день
+                reading: день
+                item: ru:word:день
+          distractors:
+            - surface: ругаем
+              base: ругать
+              reading: руга́ем
+              item: ru:word:ругать
+            - surface: дни
+              base: день
+              reading: дни
+              item: ru:word:день
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In childhood I often fought with my brother. (a man)
+          answer:
+            text: В детстве я часто дрался с братом.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: детстве
+                base: детство
+                reading: де́тстве
+                item: ru:word:детство
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: дрался
+                base: драться
+                reading: дра́лся
+                item: ru:word:драться
+              - surface: с
+                base: с
+                reading: с
+                item: ru:word:с
+              - surface: братом
+                base: брат
+                reading: бра́том
+                item: ru:word:брат
+          distractors:
+            - surface: драться
+              base: драться
+              reading: дра́ться
+              item: ru:word:драться
+            - surface: брат
+              base: брат
+              reading: брат
+              item: ru:word:брат
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Why is she angry with us?
+          answer:
+            text: Почему она злится на нас?
+            tiles:
+              - surface: почему
+                base: почему
+                reading: почему́
+                item: ru:word:почему
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: злится
+                base: злиться
+                reading: зли́тся
+                item: ru:word:злиться
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: нас
+                base: мы
+                reading: нас
+                item: ru:word:мы
+          distractors:
+            - surface: злить
+              base: злить
+              reading: злить
+            - surface: нам
+              base: мы
+              reading: нам
+              item: ru:word:мы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Dogs and cats don't always fight.
+          answer:
+            text: Собаки и кошки не всегда дерутся.
+            tiles:
+              - surface: собаки
+                base: собака
+                reading: соба́ки
+                item: ru:word:собака
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: кошки
+                base: кошка
+                reading: ко́шки
+                item: ru:word:кошка
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: всегда
+                base: всегда
+                reading: всегда́
+                item: ru:word:всегда
+              - surface: дерутся
+                base: драться
+                reading: деру́тся
+                item: ru:word:драться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+              - 5
+  - key: ru-en:b1:bad-character:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:b1:bad-character:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He is lazy and greedy.”?
+          options:
+            - text: Он лени́вый и жа́дный.
+            - text: Он лени́во и жа́дно.
+            - text: Он лени́вый и жа́дность.
+            - text: Он лени́вая и жа́дная.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Someone who never gives anything away is…
+          options:
+            - text: жа́дный
+            - text: осторо́жный
+            - text: стра́нный
+            - text: беспоко́йный
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a feeling?
+          options:
+            - text: дура́к
+            - text: дра́ться
+            - text: осторо́жный
+            - text: ре́вность
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “досто́инство” is the opposite of…
+          options:
+            - text: недоста́ток
+            - text: уваже́ние
+            - text: вражда́
+            - text: обма́н
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Будь осторо́жен!” mean?
+          options:
+            - text: He is careful!
+            - text: Don't be afraid!
+            - text: Be honest!
+            - text: Be careful!
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: That was a strange man.
+          before: 'Э́то был '
+          after: ' челове́к.'
+          accept:
+            - text: стра́нный
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That sounds stupid.
+          before: 'Э́то звучи́т '
+          after: .
+          accept:
+            - text: глу́по
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We have great respect for him. (к нему́)
+          before: 'У нас к нему́ большо́е '
+          after: .
+          accept:
+            - text: уваже́ние
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: After the quarrel they don't talk.
+          answer:
+            text: После ссоры они не разговаривают.
+            tiles:
+              - surface: после
+                base: после
+                reading: по́сле
+                item: ru:word:после
+              - surface: ссоры
+                base: ссора
+                reading: ссо́ры
+                item: ru:word:ссора
+              - surface: они
+                base: они
+                reading: они́
+                item: ru:word:они
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: разговаривают
+                base: разговаривать
+                reading: разгова́ривают
+                item: ru:word:разговаривать
+          distractors:
+            - surface: ссора
+              base: ссора
+              reading: ссо́ра
+              item: ru:word:ссора
+            - surface: разговаривать
+              base: разговаривать
+              reading: разгова́ривать
+              item: ru:word:разговаривать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everybody has flaws.
+          answer:
+            text: У всех есть недостатки.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: всех
+                base: все
+                reading: всех
+                item: ru:word:все
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: недостатки
+                base: недостаток
+                reading: недоста́тки
+                item: ru:word:недостаток
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: скро́мный
+              match: modest
+              item: ru:word:скромный
+            - term: сме́лый
+              match: courageous
+              item: ru:word:смелый
+            - term: сме́лость
+              match: boldness
+              item: ru:word:смелость
+            - term: о́пытный
+              match: experienced
+              item: ru:word:опытный
+            - term: доброта́
+              match: kindness
+              item: ru:word:доброта
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: му́дрый
+              match: wise
+              item: ru:word:мудрый
+            - term: ми́лый
+              match: dear
+              item: ru:word:милый
+            - term: не́жный
+              match: gentle
+              item: ru:word:нежный
+            - term: терпели́вый
+              match: patient
+              item: ru:word:терпеливый
+            - term: терпе́ние
+              match: patience
+              item: ru:word:терпение
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: терпе́ть
+              match: to endure
+              item: ru:word:терпеть
+            - term: дружелю́бный
+              match: friendly
+              item: ru:word:дружелюбный
+            - term: общи́тельный
+              match: sociable
+              item: ru:word:общительный
+            - term: послу́шный
+              match: obedient
+              item: ru:word:послушный
+            - term: аккура́тный
+              match: accurate
+              item: ru:word:аккуратный
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: аккура́тно
+              match: neatly
+              item: ru:word:аккуратно
+            - term: трудолюби́вый
+              match: hard-working
+              item: ru:word:трудолюбивый
+            - term: энерги́чный
+              match: energetic
+              item: ru:word:энергичный
+            - term: отве́тственный
+              match: responsible
+              item: ru:word:ответственный
+            - term: отве́тственность
+              match: responsibility
+              item: ru:word:ответственность
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: справедли́вый
+              match: just
+              item: ru:word:справедливый
+            - term: справедли́вость
+              match: justice
+              item: ru:word:справедливость
+            - term: тала́нт
+              match: talent
+              item: ru:word:талант
+            - term: тала́нтливый
+              match: gifted
+              item: ru:word:талантливый
+            - term: вне́шность
+              match: appearance
+              item: ru:word:внешность
