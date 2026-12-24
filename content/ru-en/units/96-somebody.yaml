@@ -1,0 +1,1449 @@
+# B1 unit 96. Plan: content/ru-en/plan/b1.md.
+key: ru-en:b1:somebody
+section: ru-en:b1-1
+title: Somebody and something
+status: published
+lessons:
+  - key: ru-en:b1:somebody:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:кто-то
+      - ru:word:что-то
+      - ru:word:где-то
+      - ru:word:как-то
+      - ru:word:какой-то
+      - ru:word:когда-то
+      - ru:word:чей-то
+      - ru:word:вдруг
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: полтора́
+              match: one and a half
+              item: ru:word:полтора
+            - term: миллиме́тр
+              match: millimeter
+              item: ru:word:миллиметр
+            - term: дециме́тр
+              match: decimetre
+              item: ru:word:дециметр
+            - term: ширина́
+              match: width
+              item: ru:word:ширина
+            - term: широ́кий
+              match: wide
+              item: ru:word:широкий
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сли́шком
+              match: too
+              item: ru:word:слишком
+            - term: сто́лько
+              match: so much
+              item: ru:word:столько
+            - term: чуть
+              match: a little
+              item: ru:word:чуть
+            - term: чуть-чу́ть
+              match: a tiny bit
+              item: ru:word:чуть-чуть
+            - term: бо́льший
+              match: bigger
+              item: ru:word:больший
+  - key: ru-en:b1:somebody:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:кто-нибудь
+      - ru:word:что-нибудь
+      - ru:word:где-нибудь
+      - ru:word:какой-нибудь
+      - ru:word:когда-нибудь
+      - ru:word:чей-нибудь
+      - ru:word:вообще
+      - ru:word:именно
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: объём
+              match: volume
+              item: ru:word:объём
+            - term: квадра́т
+              match: square
+              item: ru:word:квадрат
+            - term: ци́фра
+              match: digit
+              item: ru:word:цифра
+            - term: нулево́й
+              match: zero
+              item: ru:word:нулевой
+            - term: умножа́ть
+              match: to multiply
+              item: ru:word:умножать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сре́дний
+              match: middle
+              item: ru:word:средний
+            - term: небольшо́й
+              match: small
+              item: ru:word:небольшой
+            - term: о́ба
+              match: both
+              item: ru:word:оба
+            - term: полтора́
+              match: one and a half
+              item: ru:word:полтора
+            - term: миллиме́тр
+              match: millimeter
+              item: ru:word:миллиметр
+  - key: ru-en:b1:somebody:kto-to
+    type: grammar
+    title: Somebody rang
+    status: published
+    items:
+      - ru:grammar:kto-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Somebody called you. (to a friend)”?
+          options:
+            - text: Кто́-то тебе́ звони́ли.
+            - text: Никто́ тебе́ звони́л.
+            - text: Кто́-то тебе́ звони́л.
+            - text: Кого́-то тебе́ звони́л.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He said something.”?
+          options:
+            - text: Он чего́-то сказа́ло.
+            - text: Он что сказа́л-то?
+            - text: Он ничего́ сказа́л.
+            - text: Он что́-то сказа́л.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is writing to somebody.”?
+          options:
+            - text: Она́ кто́-то пи́шет.
+            - text: Она́ кому́-то пи́шет.
+            - text: Она́ кто́-тому пи́шет.
+            - text: Она́ кого́-то пи́шет.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Some woman was looking for you. (polite)”?
+          options:
+            - text: Вас иска́ла кака́я-то же́нщина.
+            - text: Вас иска́ла како́й-то же́нщина.
+            - text: Вас иска́ла каку́ю-то же́нщину.
+            - text: Вас иска́л кто́-то же́нщина.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Когда́-то здесь была́ шко́ла.” mean?
+          options:
+            - text: There will be a school here some day.
+            - text: When was there a school here?
+            - text: There was never a school here.
+            - text: There was once a school here.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он живёт где́-то у мо́ря.” mean?
+          options:
+            - text: He doesn't live anywhere near the sea.
+            - text: Where by the sea does he live?
+            - text: He lives somewhere by the sea.
+            - text: He wants to live by the sea.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Она́ говори́т с ___.” (somebody) Which form fits?
+          options:
+            - text: кто́-то
+            - text: кого́-то
+            - text: ке́м-то
+            - text: ко́м-то
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which part of “кто́-то” changes with the case?
+          options:
+            - text: the second
+            - text: the first
+            - text: both
+            - text: neither
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Кто́-то откры́л окно́.” What do you know?
+          options:
+            - text: Nobody touched the window.
+            - text: The window will be opened.
+            - text: The window was opened.
+            - text: Who opened it.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Э́то ___ су́мка.” (somebody's) Which form fits?
+          options:
+            - text: че́й-то
+            - text: чьё-то
+            - text: чья́-то
+            - text: кто́-то
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Something fell.
+          before: ''
+          after: ' упа́ло.'
+          accept:
+            - text: Что́-то
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I saw you somewhere. (a woman, polite)
+          before: 'Я '
+          after: ' вас ви́дела.'
+          accept:
+            - text: где́-то
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He lives with some friend. (a man)
+          before: 'Он живёт с '
+          after: ' дру́гом.'
+          accept:
+            - text: каки́м-то
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Somebody's keys are on the table.
+          before: 'На столе́ лежа́т '
+          after: ' ключи́.'
+          accept:
+            - text: чьи́-то
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She was looking for somebody.
+          before: 'Она́ '
+          after: ' иска́ла.'
+          accept:
+            - text: кого́-то
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Once we lived in this house.
+          before: ''
+          after: ' мы жи́ли в э́том до́ме.'
+          accept:
+            - text: Когда́-то
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (она́ говори́т о …)
+          word: кто́-то
+          accept:
+            - text: ко́м-то
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (… письмо́)
+          word: како́й-то
+          accept:
+            - text: како́е-то
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (дай … ключ)
+          word: кто́-то
+          accept:
+            - text: кому́-то
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Somebody is knocking on the door.
+          answer:
+            text: Кто-то стучит в дверь.
+            tiles:
+              - surface: кто-то
+                base: кто-то
+                reading: кто́-то
+                item: ru:word:кто-то
+              - surface: стучит
+                base: стучать
+                reading: стучи́т
+                item: ru:word:стучать
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: дверь
+                base: дверь
+                reading: дверь
+                item: ru:word:дверь
+          distractors:
+            - surface: никто
+              base: никто
+              reading: никто́
+              item: ru:word:никто
+            - surface: кому-то
+              base: кто-то
+              reading: кому́-то
+              item: ru:word:кто-то
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He was thinking about something.
+          answer:
+            text: Он о чём-то думал.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: о
+                base: о
+                reading: о
+                item: ru:word:о
+              - surface: чём-то
+                base: что-то
+                reading: чём-то
+                item: ru:word:что-то
+              - surface: думал
+                base: думать
+                reading: ду́мал
+                item: ru:word:думать
+          distractors:
+            - surface: что-то
+              base: что-то
+              reading: что́-то
+              item: ru:word:что-то
+            - surface: никто
+              base: никто
+              reading: никто́
+              item: ru:word:никто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She bought some book.
+          answer:
+            text: Она купила какую-то книгу.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: купила
+                base: купить
+                reading: купи́ла
+                item: ru:word:купить
+              - surface: какую-то
+                base: какой-то
+                reading: каку́ю-то
+                item: ru:word:какой-то
+              - surface: книгу
+                base: книга
+                reading: кни́гу
+                item: ru:word:книга
+          distractors:
+            - surface: какая-то
+              base: какой-то
+              reading: кака́я-то
+              item: ru:word:какой-то
+            - surface: книга
+              base: книга
+              reading: кни́га
+              item: ru:word:книга
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Somebody forgot an umbrella on the bus.
+          answer:
+            text: Кто-то забыл зонт в автобусе.
+            tiles:
+              - surface: кто-то
+                base: кто-то
+                reading: кто́-то
+                item: ru:word:кто-то
+              - surface: забыл
+                base: забыть
+                reading: забы́л
+                item: ru:word:забыть
+              - surface: зонт
+                base: зонт
+                reading: зонт
+                item: ru:word:зонт
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: автобусе
+                base: автобус
+                reading: авто́бусе
+                item: ru:word:автобус
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+  - key: ru-en:b1:somebody:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:же
+      - ru:word:ли
+      - ru:word:ведь
+      - ru:word:хотя
+      - ru:word:хоть
+      - ru:word:снова
+      - ru:word:наконец
+      - ru:word:неизвестный
+      - ru:word:некого
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дели́ть
+              match: to divide
+              item: ru:word:делить
+            - term: подели́ть
+              match: to share
+              item: ru:word:поделить
+            - term: деле́ние
+              match: division
+              item: ru:word:деление
+            - term: плюс
+              match: plus
+              item: ru:word:плюс
+            - term: доста́точно
+              match: enough
+              item: ru:word:достаточно
+  - key: ru-en:b1:somebody:kto-nibud
+    type: grammar
+    title: Is anybody home?
+    status: published
+    items:
+      - ru:grammar:kto-nibud
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Is anybody at home?”?
+          options:
+            - text: Дома́ есть никто́?
+            - text: Дома́ есть кого́-нибудь?
+            - text: Дома́ есть кто́-нибудь?
+            - text: До́ма нет кто́-нибудь?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Buy something for dinner! (to a friend)”?
+          options:
+            - text: Купи́ ничего́ на у́жин!
+            - text: Купи́ чего́-то нибудь на у́жин!
+            - text: Купи́ что на у́жин!
+            - text: Купи́ что́-нибудь на у́жин!
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Some day I'll go to India.”?
+          options:
+            - text: Когда́-то я пое́ду в И́ндию.
+            - text: Никогда́ я пое́ду в И́ндию.
+            - text: Когда́-нибудь я пое́ду в И́ндию.
+            - text: Когда́ я пое́ду в И́ндию.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I didn't see anybody. (a man)”?
+          options:
+            - text: Я кого́-нибудь не ви́дел.
+            - text: Я никого́ ви́дел.
+            - text: Я никого́ не ви́дел.
+            - text: Я кто́-нибудь не ви́дел.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ты был где́-нибудь ле́том?” mean?
+          options:
+            - text: Where were you in summer?
+            - text: Were you nowhere in summer?
+            - text: Will you go somewhere in summer?
+            - text: Did you go anywhere in summer?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Спроси́ у кого́-нибудь!” mean?
+          options:
+            - text: Ask somebody!
+            - text: Somebody asked you!
+            - text: Don't ask anybody!
+            - text: Who did you ask?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “___ звони́л, но я не зна́ю кто.” Which one fits?
+          options:
+            - text: Кто́-нибудь
+            - text: Никто́
+            - text: Кого́-то
+            - text: Кто́-то
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Расскажи́ ___ интере́сное!” (anything) Which one fits?
+          options:
+            - text: что́-нибудь
+            - text: что́-то
+            - text: ничего́
+            - text: кто́-нибудь
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Вы говори́ли с ___ об э́том?” Which form fits?
+          options:
+            - text: кто́-нибудь
+            - text: кого́-нибудь
+            - text: ке́м-нибудь
+            - text: ко́м-нибудь
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “кто́-нибудь” is…
+          options:
+            - text: a certain person
+            - text: any person at all
+            - text: not a single person
+            - text: every person
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Did anybody call?
+          before: ''
+          after: ' звони́л?'
+          accept:
+            - text: Кто́-нибудь
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Give me some book! (any, to a friend)
+          before: 'Дай мне '
+          after: ' кни́гу!'
+          accept:
+            - text: каку́ю-нибудь
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do you see anything? (to a friend)
+          before: 'Ты ви́дишь '
+          after: '?'
+          accept:
+            - text: что́-нибудь
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Let's go somewhere! (to a friend, on foot)
+          before: 'Дава́й пойдём '
+          after: '!'
+          accept:
+            - text: куда́-нибудь
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Does anybody have a pen?
+          before: 'У '
+          after: ' есть ру́чка?'
+          accept:
+            - text: кого́-нибудь
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Somebody has already bought this house.
+          before: ''
+          after: ' уже́ купи́л э́тот дом.'
+          accept:
+            - text: Кто́-то
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (позвони́ …!)
+          word: кто́-нибудь
+          accept:
+            - text: кому́-нибудь
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (есть … вопро́сы?)
+          word: како́й-нибудь
+          accept:
+            - text: каки́е-нибудь
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (вчера́ … приходи́л)
+          word: кто́-нибудь
+          accept:
+            - text: кто́-то
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do you want to eat something? (to a friend)
+          answer:
+            text: Ты хочешь что-нибудь съесть?
+            tiles:
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: хочешь
+                base: хотеть
+                reading: хо́чешь
+                item: ru:word:хотеть
+              - surface: что-нибудь
+                base: что-нибудь
+                reading: что́-нибудь
+                item: ru:word:что-нибудь
+              - surface: съесть
+                base: съесть
+                reading: съесть
+                item: ru:word:съесть
+          distractors:
+            - surface: ничего
+              base: ничего
+              reading: ничего́
+              item: ru:word:ничего
+            - surface: ешь
+              base: есть
+              reading: ешь
+              item: ru:word:есть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Some day we'll meet again.
+          answer:
+            text: Когда-нибудь мы снова встретимся.
+            tiles:
+              - surface: когда-нибудь
+                base: когда-нибудь
+                reading: когда́-нибудь
+                item: ru:word:когда-нибудь
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: снова
+                base: снова
+                reading: сно́ва
+                item: ru:word:снова
+              - surface: встретимся
+                base: встретиться
+                reading: встре́тимся
+                item: ru:word:встретиться
+          distractors:
+            - surface: когда-то
+              base: когда-то
+              reading: когда́-то
+              item: ru:word:когда-то
+            - surface: никогда
+              base: никогда
+              reading: никогда́
+              item: ru:word:никогда
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Did you tell anybody about it? (polite)
+          answer:
+            text: Вы кому-нибудь об этом говорили?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: кому-нибудь
+                base: кто-нибудь
+                reading: кому́-нибудь
+                item: ru:word:кто-нибудь
+              - surface: об
+                base: о
+                reading: об
+                item: ru:word:о
+              - surface: этом
+                base: этот
+                reading: э́том
+                item: ru:word:этот
+              - surface: говорили
+                base: говорить
+                reading: говори́ли
+                item: ru:word:говорить
+          distractors:
+            - surface: никто
+              base: никто
+              reading: никто́
+              item: ru:word:никто
+            - surface: этого
+              base: этот
+              reading: э́того
+              item: ru:word:этот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 4
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is there a pharmacy anywhere here?
+          answer:
+            text: Здесь где-нибудь есть аптека?
+            tiles:
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: где-нибудь
+                base: где-нибудь
+                reading: где́-нибудь
+                item: ru:word:где-нибудь
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: аптека
+                base: аптека
+                reading: апте́ка
+                item: ru:word:аптека
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+  - key: ru-en:b1:somebody:li-question
+    type: grammar
+    title: Whether
+    status: published
+    items:
+      - ru:grammar:li-question
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She asked whether I was at home.”?
+          options:
+            - text: Она́ спроси́ла, до́ма ли я.
+            - text: Она́ спроси́ла, е́сли я до́ма.
+            - text: Она́ спроси́ла, ли я до́ма.
+            - text: Она́ спроси́ла, что я до́ма ли.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't know whether he will come. (on foot)”?
+          options:
+            - text: Я не зна́ю, е́сли он придёт.
+            - text: Я не зна́ю, придёт ли он.
+            - text: Я не зна́ю, ли он придёт.
+            - text: Я не зна́ю, он ли придёт что.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Ask whether they have bread. (to a friend)”?
+          options:
+            - text: Спроси́, е́сли у них есть хлеб.
+            - text: Спроси́, ли есть у них хлеб.
+            - text: Спроси́, есть ли у них хлеб.
+            - text: Спроси́, у них хлеб есть что.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “If they have bread, buy some. (to a friend)”?
+          options:
+            - text: Есть ли у них хлеб, купи́.
+            - text: Е́сли у них есть хлеб, купи́.
+            - text: Ли у них есть хлеб, купи́.
+            - text: Что у них есть хлеб, купи́.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Он хо́чет знать, пра́вда ли э́то.” mean?
+          options:
+            - text: He wants to know whether it is true.
+            - text: He knows that it is true.
+            - text: He wants it to be true.
+            - text: If it is true, he wants to know.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Не хоти́те ли ча́ю?” mean?
+          options:
+            - text: Don't you like tea?
+            - text: Do you want no tea?
+            - text: If you want tea, take some.
+            - text: Would you like some tea?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where does “ли” stand?
+          options:
+            - text: at the beginning
+            - text: at the end
+            - text: after the word asked about
+            - text: before the verb
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Я не по́мню, ___ я дверь.” Which one fits?
+          options:
+            - text: закры́л ли
+            - text: е́сли закры́л
+            - text: ли закры́л
+            - text: что закры́л ли
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ бу́дет дождь, мы оста́немся до́ма.” Which word fits?
+          options:
+            - text: Ли
+            - text: Что
+            - text: Е́сли
+            - text: Бу́дто
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Я не зна́ю, ___ она́ неме́цкий.” Which one fits?
+          options:
+            - text: е́сли зна́ет
+            - text: ли зна́ет
+            - text: зна́ет ли
+            - text: знать ли
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He asked whether it was far.
+          before: 'Он спроси́л, далеко́ '
+          after: ' э́то.'
+          accept:
+            - text: ли
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I don't know whether she is at home.
+          before: 'Я не зна́ю, '
+          after: ' ли она́.'
+          accept:
+            - text: до́ма
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Ask whether one can smoke here. (to a friend)
+          before: 'Спроси́, '
+          after: ' ли здесь кури́ть.'
+          accept:
+            - text: мо́жно
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you want, we'll wait. (to a friend)
+          before: ''
+          after: ' хо́чешь, мы подождём.'
+          accept:
+            - text: Е́сли
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Mom asked whether we had eaten.
+          before: 'Ма́ма спроси́ла, е́ли '
+          after: ' мы.'
+          accept:
+            - text: ли
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I don't know whether we need it.
+          before: 'Я не зна́ю, '
+          after: ' ли нам э́то.'
+          accept:
+            - text: ну́жно
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (“Ты уста́л?” Она́ спроси́ла, …)
+          word: е́сли я уста́л
+          accept:
+            - text: уста́л ли я
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (“Он врач?” Я спроси́л, …)
+          word: е́сли он врач
+          accept:
+            - text: врач ли он
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (“Э́то далеко́?” Он спроси́л, …)
+          word: е́сли э́то далеко́
+          accept:
+            - text: далеко́ ли э́то
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't know whether the store is open.
+          answer:
+            text: Я не знаю, открыт ли магазин.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: знаю
+                base: знать
+                reading: зна́ю
+                item: ru:word:знать
+              - surface: открыт
+                base: открытый
+                reading: откры́т
+                item: ru:word:открытый
+              - surface: ли
+                base: ли
+                reading: ли
+                item: ru:word:ли
+              - surface: магазин
+                base: магазин
+                reading: магази́н
+                item: ru:word:магазин
+          distractors:
+            - surface: если
+              base: если
+              reading: е́сли
+              item: ru:word:если
+            - surface: открыть
+              base: открыть
+              reading: откры́ть
+              item: ru:word:открыть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She asked whether I spoke Russian.
+          answer:
+            text: Она спросила, говорю ли я по-русски.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: спросила
+                base: спросить
+                reading: спроси́ла
+                item: ru:word:спросить
+              - surface: говорю
+                base: говорить
+                reading: говорю́
+                item: ru:word:говорить
+              - surface: ли
+                base: ли
+                reading: ли
+                item: ru:word:ли
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: по-русски
+                base: по-русски
+                reading: по-ру́сски
+                item: ru:word:по-русски
+          distractors:
+            - surface: если
+              base: если
+              reading: е́сли
+              item: ru:word:если
+            - surface: говорить
+              base: говорить
+              reading: говори́ть
+              item: ru:word:говорить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Ask Dad whether he has the keys. (to a friend)
+          answer:
+            text: Спроси у папы, есть ли у него ключи.
+            tiles:
+              - surface: спроси
+                base: спросить
+                reading: спроси́
+                item: ru:word:спросить
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: папы
+                base: папа
+                reading: па́пы
+                item: ru:word:папа
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: ли
+                base: ли
+                reading: ли
+                item: ru:word:ли
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: него
+                base: он
+                reading: него́
+                item: ru:word:он
+              - surface: ключи
+                base: ключ
+                reading: ключи́
+                item: ru:word:ключ
+          distractors:
+            - surface: если
+              base: если
+              reading: е́сли
+              item: ru:word:если
+            - surface: ключей
+              base: ключ
+              reading: ключе́й
+              item: ru:word:ключ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I don't remember whether I closed the window. (a man)
+          answer:
+            text: Я не помню, закрыл ли я окно.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: помню
+                base: помнить
+                reading: по́мню
+                item: ru:word:помнить
+              - surface: закрыл
+                base: закрыть
+                reading: закры́л
+                item: ru:word:закрыть
+              - surface: ли
+                base: ли
+                reading: ли
+                item: ru:word:ли
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: окно
+                base: окно
+                reading: окно́
+                item: ru:word:окно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ru-en:b1:somebody:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:b1:somebody:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Is there anybody here?”?
+          options:
+            - text: Здесь есть кто́-нибудь?
+            - text: Здесь есть кого́-нибудь?
+            - text: Здесь есть никого́?
+            - text: Здесь есть че́й-нибудь?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: “___ пришёл. Слы́шишь?”
+          options:
+            - text: Кто́-то
+            - text: Кто́-нибудь
+            - text: Никто́
+            - text: Не́кого
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “whether he is at home”?
+          options:
+            - text: е́сли он до́ма
+            - text: когда́ он до́ма
+            - text: хоть он до́ма
+            - text: до́ма ли он
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Ведь ты же зна́ешь его́!” mean?
+          options:
+            - text: But you do know him!
+            - text: Do you know him?
+            - text: You don't know him at all!
+            - text: You will know him!
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Suddenly it got dark.
+          before: ''
+          after: ' ста́ло темно́.'
+          accept:
+            - text: Вдруг
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He came again. (on foot)
+          before: 'Он '
+          after: ' пришёл.'
+          accept:
+            - text: сно́ва
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: At last you are here! (to a friend)
+          before: ''
+          after: ' ты здесь!'
+          accept:
+            - text: Наконе́ц
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't smoke at all.
+          answer:
+            text: Я вообще не курю.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: вообще
+                base: вообще
+                reading: вообще́
+                item: ru:word:вообще
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: курю
+                base: курить
+                reading: курю́
+                item: ru:word:курить
+          distractors:
+            - surface: вдруг
+              base: вдруг
+              reading: вдруг
+              item: ru:word:вдруг
+            - surface: курит
+              base: курить
+              reading: ку́рит
+              item: ru:word:курить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This is exactly the book I was looking for. (a man)
+          answer:
+            text: Именно эту книгу я искал.
+            tiles:
+              - surface: именно
+                base: именно
+                reading: и́менно
+                item: ru:word:именно
+              - surface: эту
+                base: этот
+                reading: э́ту
+                item: ru:word:этот
+              - surface: книгу
+                base: книга
+                reading: кни́гу
+                item: ru:word:книга
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: искал
+                base: искать
+                reading: иска́л
+                item: ru:word:искать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: почу́вствовать
+              match: to feel
+              item: ru:word:почувствовать
+            - term: чу́вство
+              match: sense
+              item: ru:word:чувство
+            - term: ненави́деть
+              match: to hate
+              item: ru:word:ненавидеть
+            - term: акти́вный
+              match: active
+              item: ru:word:активный
+            - term: ви́деть сон
+              match: to have a dream
+              item: ru:word:видеть_сон
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: го́лод
+              match: hunger
+              item: ru:word:голод
+            - term: италья́нец
+              match: Italian
+              item: ru:word:итальянец
+            - term: привести́
+              match: to bring
+              item: ru:word:привести
+            - term: провести́
+              match: to spend
+              item: ru:word:провести
+            - term: соединя́ть
+              match: to unite
+              item: ru:word:соединять
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: приводи́ть
+              match: to bring
+              item: ru:word:приводить
+            - term: проводи́ть
+              match: to spend
+              item: ru:word:проводить
+            - term: соедини́ть
+              match: to unite
+              item: ru:word:соединить
+            - term: шаг
+              match: step
+              item: ru:word:шаг
+            - term: течь
+              match: to flow
+              item: ru:word:течь
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: морско́й
+              match: sea
+              item: ru:word:морской
+            - term: ночно́й
+              match: night
+              item: ru:word:ночной
+            - term: бить
+              match: to hit
+              item: ru:word:бить
+            - term: проби́ть
+              match: to break through
+              item: ru:word:пробить
+            - term: идти́ пешко́м
+              match: to go on foot
+              item: ru:word:идти_пешком
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: по-неме́цки
+              match: in German
+              item: ru:word:по-немецки
+            - term: неприя́тно
+              match: disagreeably
+              item: ru:word:неприятно
+            - term: го́рько
+              match: bitterly
+              item: ru:word:горько
+            - term: любо́й
+              match: any
+              item: ru:word:любой
+            - term: еди́нственный
+              match: only
+              item: ru:word:единственный

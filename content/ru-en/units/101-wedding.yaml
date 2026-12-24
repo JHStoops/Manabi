@@ -1,0 +1,1147 @@
+# B1 unit 101. Plan: content/ru-en/plan/b1.md.
+key: ru-en:b1:wedding
+section: ru-en:b1-1
+title: Bride and groom
+status: published
+lessons:
+  - key: ru-en:b1:wedding:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:свадьба
+      - ru:word:жених
+      - ru:word:невеста
+      - ru:word:брак
+      - ru:word:развод
+      - ru:word:хозяин
+      - ru:word:хозяйка
+      - ru:word:гостеприимство
+      - ru:word:гостеприимный
+      - ru:word:тёща
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кто́-то
+              match: somebody
+              item: ru:word:кто-то
+            - term: что́-то
+              match: something
+              item: ru:word:что-то
+            - term: где́-то
+              match: somewhere
+              item: ru:word:где-то
+            - term: ка́к-то
+              match: somehow, one way or another
+              item: ru:word:как-то
+            - term: како́й-то
+              match: some
+              item: ru:word:какой-то
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: и́менно
+              match: exactly
+              item: ru:word:именно
+            - term: же
+              match: and
+              item: ru:word:же
+            - term: ли
+              match: whether
+              item: ru:word:ли
+            - term: ведь
+              match: as
+              item: ru:word:ведь
+            - term: хотя́
+              match: although
+              item: ru:word:хотя
+  - key: ru-en:b1:wedding:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:свекровь
+      - ru:word:свёкор
+      - ru:word:зять
+      - ru:word:невестка
+      - ru:word:племянник
+      - ru:word:тётка
+      - ru:word:родные
+      - ru:word:няня
+      - ru:word:домашняя_хозяйка
+      - ru:word:домашнее_хозяйство
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: когда́-то
+              match: once
+              item: ru:word:когда-то
+            - term: че́й-то
+              match: someone's
+              item: ru:word:чей-то
+            - term: вдруг
+              match: suddenly, all of a sudden
+              item: ru:word:вдруг
+            - term: кто́-нибудь
+              match: anybody
+              item: ru:word:кто-нибудь
+            - term: что́-нибудь
+              match: anything
+              item: ru:word:что-нибудь
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: хоть
+              match: although
+              item: ru:word:хоть
+            - term: сно́ва
+              match: anew
+              item: ru:word:снова
+            - term: наконе́ц
+              match: at last
+              item: ru:word:наконец
+            - term: неизве́стный
+              match: unknown
+              item: ru:word:неизвестный
+            - term: не́кого
+              match: there is no one
+              item: ru:word:некого
+  - key: ru-en:b1:wedding:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:хозяйство
+      - ru:word:глава_семьи
+      - ru:word:родной
+      - ru:word:праздновать
+      - ru:word:отпраздновать
+      - ru:word:празднование
+      - ru:word:юбилей
+      - ru:word:специально
+      - ru:word:семеро
+      - ru:word:тесть
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: где́-нибудь
+              match: indefinite pronoun
+              item: ru:word:где-нибудь
+            - term: како́й-нибудь
+              match: some
+              item: ru:word:какой-нибудь
+            - term: когда́-нибудь
+              match: sometime
+              item: ru:word:когда-нибудь
+            - term: че́й-нибу́дь
+              match: someone's
+              item: ru:word:чей-нибудь
+            - term: вообще́
+              match: generally, in general, usually
+              item: ru:word:вообще
+  - key: ru-en:b1:wedding:na-svadbe
+    type: grammar
+    title: At the wedding, for the wedding
+    status: published
+    items:
+      - ru:grammar:na-svadbe
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We were at the wedding.”?
+          options:
+            - text: Мы бы́ли в сва́дьбе.
+            - text: Мы бы́ли на сва́дьбу.
+            - text: Мы бы́ли у сва́дьбы на.
+            - text: Мы бы́ли на сва́дьбе.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They invited us to the wedding.”?
+          options:
+            - text: Нас пригласи́ли на сва́дьбу.
+            - text: Нас пригласи́ли на сва́дьбе.
+            - text: Нас пригласи́ли к сва́дьбу.
+            - text: Нам пригласи́ли на сва́дьбу.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Everything is ready for the wedding.”?
+          options:
+            - text: К сва́дьбу всё гото́во.
+            - text: У сва́дьбы всё гото́во.
+            - text: К сва́дьбой всё гото́во.
+            - text: К сва́дьбе всё гото́во.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “They lived together before the wedding.”?
+          options:
+            - text: До сва́дьбы они́ жи́ли вме́сте.
+            - text: До сва́дьбе они́ жи́ли вме́сте.
+            - text: От сва́дьбы они́ жи́ли вме́сте.
+            - text: К сва́дьбы они́ жи́ли вме́сте.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “По́сле сва́дьбы жени́х стал му́жем.” mean?
+          options:
+            - text: Before the wedding the groom was a husband.
+            - text: After the wedding the groom became a husband.
+            - text: The husband came after the wedding.
+            - text: The bride came after the wedding.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Что ты купи́л на юбиле́й отца́?” mean?
+          options:
+            - text: What did you buy for your father's anniversary?
+            - text: What did your father buy for the anniversary?
+            - text: When is your father's anniversary?
+            - text: What did Father get for his anniversary?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Она́ танцева́ла ___ сва́дьбе.” Which word fits?
+          options:
+            - text: на
+            - text: в
+            - text: к
+            - text: от
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“к ___”: which form fits?'
+          options:
+            - text: пра́здник
+            - text: пра́здника
+            - text: пра́здником
+            - text: пра́зднику
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Они́ познако́мились на ___.” Which form fits?
+          options:
+            - text: день рожде́ния
+            - text: дня рожде́ния
+            - text: дне рожде́ния
+            - text: днём рожде́ния
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “к” with a time means…
+          options:
+            - text: by, not later than
+            - text: long after
+            - text: during
+            - text: since
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Who will be at the wedding?
+          before: 'Кто бу́дет на '
+          after: '?'
+          accept:
+            - text: сва́дьбе
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I need a dress by the wedding.
+          before: 'Мне ну́жно пла́тье '
+          after: ' сва́дьбе.'
+          accept:
+            - text: к
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We are going to Grandpa's anniversary celebration. (on foot)
+          before: 'Мы идём на '
+          after: ' де́душки.'
+          accept:
+            - text: юбиле́й
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: After the holiday everybody was tired.
+          before: 'По́сле '
+          after: ' все уста́ли.'
+          accept:
+            - text: пра́здника
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My mother-in-law came before the wedding. (тёща, by transport)
+          before: 'Тёща прие́хала '
+          after: ' сва́дьбы.'
+          accept:
+            - text: до
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He invited everybody to the celebration. (пра́здник)
+          before: 'Он пригласи́л всех '
+          after: ' пра́здник.'
+          accept:
+            - text: на
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (до …)
+          word: юбиле́й
+          accept:
+            - text: юбиле́я
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (к …)
+          word: Но́вый год
+          accept:
+            - text: Но́вому го́ду
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: '(на …: где?)'
+          word: пра́здник
+          accept:
+            - text: пра́зднике
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: At the wedding there were many relatives.
+          answer:
+            text: На свадьбе было много родственников.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: свадьбе
+                base: свадьба
+                reading: сва́дьбе
+                item: ru:word:свадьба
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: много
+                base: много
+                reading: мно́го
+                item: ru:word:много
+              - surface: родственников
+                base: родственник
+                reading: ро́дственников
+                item: ru:word:родственник
+          distractors:
+            - surface: свадьбу
+              base: свадьба
+              reading: сва́дьбу
+              item: ru:word:свадьба
+            - surface: родственники
+              base: родственник
+              reading: ро́дственники
+              item: ru:word:родственник
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The groom was late for the wedding.
+          answer:
+            text: Жених опоздал на свадьбу.
+            tiles:
+              - surface: жених
+                base: жених
+                reading: жени́х
+                item: ru:word:жених
+              - surface: опоздал
+                base: опоздать
+                reading: опозда́л
+                item: ru:word:опоздать
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: свадьбу
+                base: свадьба
+                reading: сва́дьбу
+                item: ru:word:свадьба
+          distractors:
+            - surface: опоздала
+              base: опоздать
+              reading: опозда́ла
+              item: ru:word:опоздать
+            - surface: свадьбе
+              base: свадьба
+              reading: сва́дьбе
+              item: ru:word:свадьба
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: By the holiday the house will be clean.
+          answer:
+            text: К празднику дом будет чистым.
+            tiles:
+              - surface: к
+                base: к
+                reading: к
+                item: ru:word:к
+              - surface: празднику
+                base: праздник
+                reading: пра́зднику
+                item: ru:word:праздник
+              - surface: дом
+                base: дом
+                reading: дом
+                item: ru:word:дом
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: чистым
+                base: чистый
+                reading: чи́стым
+                item: ru:word:чистый
+          distractors:
+            - surface: праздник
+              base: праздник
+              reading: пра́здник
+              item: ru:word:праздник
+            - surface: чистый
+              base: чистый
+              reading: чи́стый
+              item: ru:word:чистый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Before the wedding the bride was very busy.
+          answer:
+            text: До свадьбы невеста была очень занята.
+            tiles:
+              - surface: до
+                base: до
+                reading: до
+                item: ru:word:до
+              - surface: свадьбы
+                base: свадьба
+                reading: сва́дьбы
+                item: ru:word:свадьба
+              - surface: невеста
+                base: невеста
+                reading: неве́ста
+                item: ru:word:невеста
+              - surface: была
+                base: быть
+                reading: была́
+                item: ru:word:быть
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: занята
+                base: занятый
+                reading: занята́
+                item: ru:word:занятый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+  - key: ru-en:b1:wedding:inviting-collective
+    type: grammar
+    title: There were seven of us
+    status: published
+    items:
+      - ru:grammar:inviting-collective
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How many of you are there? (polite)”?
+          options:
+            - text: Ско́лько вы?
+            - text: Ско́лько вас?
+            - text: Ско́лько вам?
+            - text: Ско́лько ваш?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There were seven of us.”?
+          options:
+            - text: Мы бы́ли се́меро нас.
+            - text: Нас бы́ло се́меро.
+            - text: Нас бы́ли семь.
+            - text: Нам бы́ло се́меро.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They have seven children.”?
+          options:
+            - text: У них се́меро де́ти.
+            - text: У них се́меро ребёнка.
+            - text: Они́ се́меро дете́й.
+            - text: У них се́меро дете́й.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There are five of us.”?
+          options:
+            - text: Мы пять люде́й.
+            - text: Нам пять челове́к.
+            - text: Нас пять челове́к.
+            - text: Нас пять лю́ди.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Се́меро одного́ не ждут.” mean?
+          options:
+            - text: One doesn't wait for seven.
+            - text: Seven wait for one.
+            - text: One of the seven is waiting.
+            - text: Seven don't wait for one.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Мы у́жинали вдвоём.” mean?
+          options:
+            - text: We had two dinners.
+            - text: We had dinner at two.
+            - text: Two of us didn't have dinner.
+            - text: We had dinner, just the two of us.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “___ бы́ло два́дцать челове́к.” (they) Which form fits?
+          options:
+            - text: Они́
+            - text: Им
+            - text: Их
+            - text: И́ми
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“се́меро ___”: which form fits?'
+          options:
+            - text: де́ти
+            - text: дете́й
+            - text: де́тям
+            - text: детьми́
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is right for houses?
+          options:
+            - text: се́меро домо́в
+            - text: семь до́ма
+            - text: семь домо́в
+            - text: се́меро до́ма
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Нас ___ се́меро.” (yesterday) Which form fits?
+          options:
+            - text: бы́ло
+            - text: бы́ли
+            - text: был
+            - text: быть
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There will be ten of us.
+          before: ''
+          after: ' бу́дет де́сять челове́к.'
+          accept:
+            - text: Нас
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: How many of them are there?
+          before: 'Ско́лько '
+          after: '?'
+          accept:
+            - text: их
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Grandma has seven grandsons. (се́меро)
+          before: 'У ба́бушки '
+          after: ' вну́ков.'
+          accept:
+            - text: се́меро
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There were only three people.
+          before: 'Бы́ло то́лько три '
+          after: .
+          accept:
+            - text: челове́ка
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How many of you will there be at the wedding? (polite)
+          before: 'Ско́лько '
+          after: ' бу́дет на сва́дьбе?'
+          accept:
+            - text: вас
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There were many of us.
+          before: 'Нас '
+          after: ' мно́го.'
+          accept:
+            - text: бы́ло
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (ско́лько …?)
+          word: вы
+          accept:
+            - text: вас
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (се́меро …)
+          word: брат
+          accept:
+            - text: бра́тьев
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (… бу́дет шесть челове́к)
+          word: мы
+          accept:
+            - text: нас
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There were seven of us in the family.
+          answer:
+            text: Нас в семье было семеро.
+            tiles:
+              - surface: нас
+                base: мы
+                reading: нас
+                item: ru:word:мы
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: семье
+                base: семья
+                reading: семье́
+                item: ru:word:семья
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: семеро
+                base: семеро
+                reading: се́меро
+                item: ru:word:семеро
+          distractors:
+            - surface: мы
+              base: мы
+              reading: мы
+              item: ru:word:мы
+            - surface: семь
+              base: семь
+              reading: семь
+              item: ru:word:семь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There will be few of us at the wedding.
+          answer:
+            text: На свадьбе нас будет мало.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: свадьбе
+                base: свадьба
+                reading: сва́дьбе
+                item: ru:word:свадьба
+              - surface: нас
+                base: мы
+                reading: нас
+                item: ru:word:мы
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: мало
+                base: мало
+                reading: ма́ло
+                item: ru:word:мало
+          distractors:
+            - surface: мы
+              base: мы
+              reading: мы
+              item: ru:word:мы
+            - surface: свадьбу
+              base: свадьба
+              reading: сва́дьбу
+              item: ru:word:свадьба
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: How many of them came? (on foot)
+          answer:
+            text: Сколько их пришло?
+            tiles:
+              - surface: сколько
+                base: сколько
+                reading: ско́лько
+                item: ru:word:сколько
+              - surface: их
+                base: они
+                reading: их
+                item: ru:word:они
+              - surface: пришло
+                base: прийти
+                reading: пришло́
+                item: ru:word:прийти
+          distractors:
+            - surface: они
+              base: они
+              reading: они́
+              item: ru:word:они
+            - surface: пришли
+              base: прийти
+              reading: пришли́
+              item: ru:word:прийти
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In this family there were seven children.
+          answer:
+            text: В этой семье было семеро детей.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: этой
+                base: этот
+                reading: э́той
+                item: ru:word:этот
+              - surface: семье
+                base: семья
+                reading: семье́
+                item: ru:word:семья
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: семеро
+                base: семеро
+                reading: се́меро
+                item: ru:word:семеро
+              - surface: детей
+                base: дети
+                reading: дете́й
+                item: ru:word:дети
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:b1:wedding:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:b1:wedding:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother-in-law is the mother of my husband.”?
+          options:
+            - text: Моя́ свекро́вь — мать мой муж.
+            - text: Моя́ свекро́вь — мать моего́ му́жа.
+            - text: Мой свекро́вь — мать моего́ му́жа.
+            - text: Моя́ свекро́вь — ма́тери моего́ му́жа.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: The wife's mother is his…
+          options:
+            - text: свекро́вь
+            - text: тёща
+            - text: неве́стка
+            - text: ня́ня
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who looks after the children?
+          options:
+            - text: ня́ня
+            - text: зять
+            - text: тесть
+            - text: жени́х
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: On the wedding day she is the…
+          options:
+            - text: племя́нница
+            - text: хозя́ин
+            - text: свёкор
+            - text: неве́ста
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Хозя́йка до́ма о́чень гостеприи́мная.” mean?
+          options:
+            - text: The house is very comfortable.
+            - text: The lady of the house is very hospitable.
+            - text: The guest is very friendly.
+            - text: The owner is not at home.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My nephew is five years old.
+          before: 'Моему́ '
+          after: ' пять лет.'
+          accept:
+            - text: племя́ннику
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We always celebrate the New Year at home.
+          before: 'Мы всегда́ '
+          after: ' Но́вый год до́ма.'
+          accept:
+            - text: пра́зднуем
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Their marriage was happy.
+          before: 'Их '
+          after: ' был счастли́вым.'
+          accept:
+            - text: брак
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She bought this dress specially for the wedding.
+          answer:
+            text: Она купила это платье специально для свадьбы.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: купила
+                base: купить
+                reading: купи́ла
+                item: ru:word:купить
+              - surface: это
+                base: этот
+                reading: э́то
+                item: ru:word:этот
+              - surface: платье
+                base: платье
+                reading: пла́тье
+                item: ru:word:платье
+              - surface: специально
+                base: специальный
+                reading: специа́льно
+                item: ru:word:специальный
+              - surface: для
+                base: для
+                reading: для
+                item: ru:word:для
+              - surface: свадьбы
+                base: свадьба
+                reading: сва́дьбы
+                item: ru:word:свадьба
+          distractors:
+            - surface: свадьба
+              base: свадьба
+              reading: сва́дьба
+              item: ru:word:свадьба
+            - surface: специальный
+              base: специальный
+              reading: специа́льный
+              item: ru:word:специальный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 4
+              - 5
+              - 6
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bride and groom are dancing.
+          answer:
+            text: Жених и невеста танцуют.
+            tiles:
+              - surface: жених
+                base: жених
+                reading: жени́х
+                item: ru:word:жених
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: невеста
+                base: невеста
+                reading: неве́ста
+                item: ru:word:невеста
+              - surface: танцуют
+                base: танцевать
+                reading: танцу́ют
+                item: ru:word:танцевать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 1
+              - 0
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: влюби́ться
+              match: to fall in love
+              item: ru:word:влюбиться
+            - term: влюблённый
+              match: in love
+              item: ru:word:влюблённый
+            - term: свида́ние
+              match: appointment
+              item: ru:word:свидание
+            - term: комплиме́нт
+              match: compliment
+              item: ru:word:комплимент
+            - term: целова́ться
+              match: to kiss
+              item: ru:word:целоваться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: влюбля́ться
+              match: to fall in love
+              item: ru:word:влюбляться
+            - term: инти́мный
+              match: intimate
+              item: ru:word:интимный
+            - term: сексуа́льный
+              match: sexual
+              item: ru:word:сексуальный
+            - term: секс
+              match: sex
+              item: ru:word:секс
+            - term: уха́живать
+              match: to care
+              item: ru:word:ухаживать
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: та́нец
+              match: dance
+              item: ru:word:танец
+            - term: прогу́лка
+              match: walk
+              item: ru:word:прогулка
+            - term: та́йна
+              match: mystery
+              item: ru:word:тайна
+            - term: секре́т
+              match: secret
+              item: ru:word:секрет
+            - term: пре́лесть
+              match: charm
+              item: ru:word:прелесть
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: духи́
+              match: perfume
+              item: ru:word:духи
+            - term: гомосексуа́льный
+              match: homosexual
+              item: ru:word:гомосексуальный
+            - term: лесби́йский
+              match: lesbian
+              item: ru:word:лесбийский
+            - term: презервати́в
+              match: condom
+              item: ru:word:презерватив
+            - term: бли́зость
+              match: nearness
+              item: ru:word:близость
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: вме́сто
+              match: instead of
+              item: ru:word:вместо
+            - term: кро́ме
+              match: except
+              item: ru:word:кроме
+            - term: увести́
+              match: to take away
+              item: ru:word:увести
+            - term: лени́вый
+              match: lazy
+              item: ru:word:ленивый
+            - term: жа́дный
+              match: greedy
+              item: ru:word:жадный

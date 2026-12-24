@@ -194,7 +194,8 @@ PERSONAL = {
     'друг друга': ['', 'друг дру́га', 'друг дру́гу', 'друг дру́га', 'друг дру́гом', ''],
 }
 for _word, _suffix in (('кто', '-то'), ('кто', '-нибудь'), ('кто', '-либо'), ('что', '-то'), ('что', '-нибудь'), ('что', '-либо')):
-    PERSONAL[_word + _suffix] = [f and f + _suffix for f in PERSONAL[_word]]
+    # Кто́-нибудь: the stress stays on the first part, also where that is one syllable.
+    PERSONAL[_word + _suffix] = [f and (f if '\u0301' in f or 'ё' in f else re.sub('([аеиоуыэюя])', '\\1\u0301', f, count=1)) + _suffix for f in PERSONAL[_word]]
 PERSONAL['кое-кто'] = [f and 'ко́е-' + bare(f) for f in PERSONAL['кто']]
 PERSONAL['кое-что'] = [f and 'ко́е-' + bare(f) for f in PERSONAL['что']]
 # The part of speech of the words whose table stands under another one, and of words that are mostly one thing.
