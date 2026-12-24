@@ -1,7 +1,7 @@
 ---
 key: ru:grammar:stoyat-lezhat-viset
 level: A2
-pattern: сто́ит, лежи́т, виси́т
+pattern: стои́т, лежи́т, виси́т
 meaning: stand, lie, hang
 themes:
   - verbs
@@ -37,7 +37,7 @@ detection:
 
 English says that things "are" somewhere. Russian prefers to say how they are there.
 
-- **сто́ит**: it stands on its base or legs: a table, a chair, a lamp, a cup, a car.
+- **стои́т**: it stands on its base or legs: a table, a chair, a lamp, a cup, a car.
 - **лежи́т**: it lies flat: a book, a rug, a letter, keys.
 - **виси́т**: it hangs: a mirror, a picture, a curtain, a coat.
 

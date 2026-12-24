@@ -46,4 +46,4 @@ Putting a thing somewhere asks **куда́?** (accusative); being there asks **
 
 **Под** and **за** follow the same rule: **под стол** (accusative, where to), **под столо́м** (instrumental, where).
 
-Things that stand up **сто́ят**, flat things **лежа́т**: plates, although flat, **сто́ят** on the table and **лежа́т** in the drawer.
+Things that stand up **стоя́т**, flat things **лежа́т**: plates, although flat, **стоя́т** on the table and **лежа́т** in the drawer.

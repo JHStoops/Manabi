@@ -164,11 +164,11 @@ lessons:
         payload:
           prompt: Which sentence means “The lamp is in the corner.”?
           options:
+            - text: Ла́мпа стои́т в углу́.
             - text: Ла́мпа стои́т в угле́.
             - text: Ла́мпа виси́т в у́гол.
             - text: Ла́мпа стоя́т в углу́.
-            - text: Ла́мпа стои́т в углу́.
-          correct: 3
+          correct: 0
       - key: pick-3
         type: choice
         payload:
@@ -176,19 +176,19 @@ lessons:
           options:
             - text: Занаве́ски виси́т на окне́.
             - text: Занаве́ски стоя́т на окне́.
-            - text: Занаве́ски вися́т на окно́.
             - text: Занаве́ски вися́т на окне́.
-          correct: 3
+            - text: Занаве́ски вися́т на окно́.
+          correct: 2
       - key: pick-4
         type: choice
         payload:
           prompt: Which sentence means “The keys are on the table.”?
           options:
-            - text: Ключи́ лежа́т на столе́.
             - text: Ключи́ стоя́т на столе́.
             - text: Ключи́ лежи́т на столе́.
+            - text: Ключи́ лежа́т на столе́.
             - text: Ключи́ вися́т на стол.
-          correct: 0
+          correct: 2
       - key: pick-5
         type: choice
         payload:
@@ -214,21 +214,21 @@ lessons:
         payload:
           prompt: “Ча́шка ___ на столе́.” Which verb fits best?
           options:
-            - text: сто́ит
             - text: лежи́т
+            - text: стои́т
             - text: виси́т
             - text: сиди́т
-          correct: 0
+          correct: 1
       - key: pick-8
         type: choice
         payload:
           prompt: “Письмо́ ___ на столе́.” Which verb fits best?
           options:
-            - text: лежи́т
-            - text: сто́ит
+            - text: стои́т
             - text: виси́т
             - text: сиди́т
-          correct: 0
+            - text: лежи́т
+          correct: 3
       - key: pick-9
         type: choice
         payload:
@@ -317,7 +317,7 @@ lessons:
           prompt: (дива́н, в ко́мнате)
           word: быть
           accept:
-            - text: сто́ит
+            - text: стои́т
       - key: build-1
         type: word_bank
         payload:
@@ -334,9 +334,9 @@ lessons:
                 reading: балко́не
                 item: ru:word:балкон
               - surface: стоит
-                base: стоить
-                reading: сто́ит
-                item: ru:word:стоить
+                base: стоять
+                reading: стои́т
+                item: ru:word:стоять
               - surface: велосипед
                 base: велосипед
                 reading: велосипе́д
@@ -457,9 +457,9 @@ lessons:
                 reading: углу́
                 item: ru:word:угол
               - surface: стоит
-                base: стоить
-                reading: сто́ит
-                item: ru:word:стоить
+                base: стоять
+                reading: стои́т
+                item: ru:word:стоять
               - surface: старая
                 base: старый
                 reading: ста́рая
@@ -966,9 +966,9 @@ lessons:
                 reading: ле́стнице
                 item: ru:word:лестница
               - surface: стоит
-                base: стоить
-                reading: сто́ит
-                item: ru:word:стоить
+                base: стоять
+                reading: стои́т
+                item: ru:word:стоять
               - surface: цветок
                 base: цветок
                 reading: цвето́к
