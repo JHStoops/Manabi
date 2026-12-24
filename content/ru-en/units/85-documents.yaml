@@ -1,0 +1,1135 @@
+# A2 unit 85. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:documents
+section: ru-en:a2-4
+title: Papers and rules
+status: published
+lessons:
+  - key: ru-en:a2:documents:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:справка
+      - ru:word:срок_годности
+      - ru:word:срок_действия
+      - ru:word:инструкция
+      - ru:word:биография
+      - ru:word:выписать
+      - ru:word:выписывать
+      - ru:word:зарегистрироваться
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: госуда́рство
+              match: state
+              item: ru:word:государство
+            - term: вы́боры
+              match: elections
+              item: ru:word:выборы
+            - term: свобо́да
+              match: freedom
+              item: ru:word:свобода
+            - term: сою́з
+              match: union
+              item: ru:word:союз
+            - term: культу́ра
+              match: culture
+              item: ru:word:культура
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: посо́льство
+              match: embassy
+              item: ru:word:посольство
+            - term: жи́тельство
+              match: residence
+              item: ru:word:жительство
+            - term: по́лный
+              match: full
+              item: ru:word:полный
+            - term: теря́ть
+              match: to lose
+              item: ru:word:терять
+            - term: совсе́м
+              match: completely
+              item: ru:word:совсем
+  - key: ru-en:a2:documents:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:резервировать
+      - ru:word:страховка
+      - ru:word:пароль
+      - ru:word:сайт
+      - ru:word:соцсеть
+      - ru:word:галочка
+      - ru:word:кнопка
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: госуда́рственный
+              match: state
+              item: ru:word:государственный
+            - term: мир
+              match: world
+              item: ru:word:мир
+            - term: сторона́
+              match: side
+              item: ru:word:сторона
+            - term: про́тив
+              match: against
+              item: ru:word:против
+            - term: враг
+              match: enemy
+              item: ru:word:враг
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: потеря́ть
+              match: to lose
+              item: ru:word:потерять
+            - term: да́же
+              match: even
+              item: ru:word:даже
+            - term: госуда́рство
+              match: state
+              item: ru:word:государство
+            - term: вы́боры
+              match: elections
+              item: ru:word:выборы
+            - term: свобо́да
+              match: freedom
+              item: ru:word:свобода
+  - key: ru-en:a2:documents:kto-chto-cases
+    type: grammar
+    title: Who and what in all the cases
+    status: published
+    items:
+      - ru:grammar:kto-chto-cases
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Who were you at the movies with? (to a friend, a
+            man)”?
+          options:
+            - text: С кто ты был в кино́?
+            - text: Кем ты был в кино́ с?
+            - text: С кого́ ты был в кино́?
+            - text: С кем ты был в кино́?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What is this book about?”?
+          options:
+            - text: О чём э́та кни́га?
+            - text: О что э́та кни́га?
+            - text: Что э́та кни́га о?
+            - text: О чему́ э́та кни́га?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Who has the key?”?
+          options:
+            - text: Кто у есть ключ?
+            - text: У кто есть ключ?
+            - text: У кому́ есть ключ?
+            - text: У кого́ есть ключ?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Who are you calling? (to a friend)”?
+          options:
+            - text: Кого́ ты звони́шь?
+            - text: Кому́ ты звони́шь?
+            - text: Кто ты звони́шь?
+            - text: Кем ты звони́шь?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Для кого́ ты э́то купи́ла?” mean?
+          options:
+            - text: Who did you buy this from?
+            - text: Who did you buy this for?
+            - text: Who bought this for you?
+            - text: What did you buy this for?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Он ни о чём не ду́мает.” mean?
+          options:
+            - text: He doesn't think about anybody.
+            - text: Nobody thinks about him.
+            - text: He doesn't think about anything.
+            - text: What is he thinking about?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “___ ты пи́шешь?” (with a pen) Which one fits?
+          options:
+            - text: Что
+            - text: Чему́
+            - text: Кем
+            - text: Чем
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ нет в кла́ссе?” Which one fits?
+          options:
+            - text: Кого́
+            - text: Кто
+            - text: Кому́
+            - text: Кем
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “От ___ э́то письмо́?” (Who is it from?) Which one fits?
+          options:
+            - text: кого́
+            - text: кому́
+            - text: кем
+            - text: кто
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: "“I didn't talk to anybody”: Я ___ не говори́л."
+          options:
+            - text: ни с кем
+            - text: с нике́м
+            - text: ни кем с
+            - text: никого́
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Who are you thinking about? (to a friend)
+          before: 'О '
+          after: ' ты ду́маешь?'
+          accept:
+            - text: ком
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What are you eating with? (to a friend)
+          before: ''
+          after: ' ты ешь?'
+          accept:
+            - text: Чем
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Whom do you see? (polite)
+          before: ''
+          after: ' вы ви́дите?'
+          accept:
+            - text: Кого́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Who did you give the money to? (to a friend, a man)
+          before: ''
+          after: ' ты дал де́ньги?'
+          accept:
+            - text: Кому́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Who do you live with? (polite)
+          before: 'С '
+          after: ' вы живёте?'
+          accept:
+            - text: кем
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What are you talking about? (polite)
+          before: 'О '
+          after: ' вы говори́те?'
+          accept:
+            - text: чём
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (о …?)
+          word: кто
+          accept:
+            - text: ком
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (у …?)
+          word: кто
+          accept:
+            - text: кого́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (с …?)
+          word: что
+          accept:
+            - text: чем
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Who is this present from?
+          answer:
+            text: От кого этот подарок?
+            tiles:
+              - surface: от
+                base: от
+                reading: от
+                item: ru:word:от
+              - surface: кого
+                base: кто
+                reading: кого́
+                item: ru:word:кто
+              - surface: этот
+                base: этот
+                reading: э́тот
+                item: ru:word:этот
+              - surface: подарок
+                base: подарок
+                reading: пода́рок
+                item: ru:word:подарок
+          distractors:
+            - surface: кому
+              base: кто
+              reading: кому́
+              item: ru:word:кто
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I didn't tell anybody about it. (a woman)
+          answer:
+            text: Я никому об этом не сказала.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: никому
+                base: никто
+                reading: никому́
+                item: ru:word:никто
+              - surface: об
+                base: о
+                reading: об
+                item: ru:word:о
+              - surface: этом
+                base: этот
+                reading: э́том
+                item: ru:word:этот
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: сказала
+                base: сказать
+                reading: сказа́ла
+                item: ru:word:сказать
+          distractors:
+            - surface: никто
+              base: никто
+              reading: никто́
+              item: ru:word:никто
+            - surface: это
+              base: это
+              reading: э́то
+              item: ru:word:это
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Who are you going to the movies with? (to a friend, on foot)
+          answer:
+            text: С кем ты идёшь в кино?
+            tiles:
+              - surface: с
+                base: с
+                reading: с
+                item: ru:word:с
+              - surface: кем
+                base: кто
+                reading: кем
+                item: ru:word:кто
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+              - surface: идёшь
+                base: идти
+                reading: идёшь
+                item: ru:word:идти
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: кино
+                base: кино
+                reading: кино́
+                item: ru:word:кино
+          distractors:
+            - surface: кого
+              base: кто
+              reading: кого́
+              item: ru:word:кто
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What were you talking about yesterday? (polite)
+          answer:
+            text: О чём вы вчера говорили?
+            tiles:
+              - surface: о
+                base: о
+                reading: о
+                item: ru:word:о
+              - surface: чём
+                base: что
+                reading: чём
+                item: ru:word:что
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: говорили
+                base: говорить
+                reading: говори́ли
+                item: ru:word:говорить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+              - 4
+  - key: ru-en:a2:documents:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:фунт
+      - ru:word:валюта
+      - ru:word:курс_валют
+      - ru:word:форма
+      - ru:word:показать
+      - ru:word:показывать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: си́ла
+              match: strength
+              item: ru:word:сила
+            - term: речь
+              match: speech
+              item: ru:word:речь
+            - term: о́бщий
+              match: common
+              item: ru:word:общий
+            - term: гла́вный
+              match: main
+              item: ru:word:главный
+            - term: Кремль
+              match: Kremlin
+              item: ru:word:Кремль
+  - key: ru-en:a2:documents:pokazat-dative
+    type: grammar
+    title: Show it to somebody
+    status: published
+    items:
+      - ru:grammar:pokazat-dative
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Show the passport to the police officer.
+            (polite)”?
+          options:
+            - text: Покажи́те па́спорт полице́йскому.
+            - text: Покажи́те па́спорт полице́йского.
+            - text: Покажи́те па́спорту полице́йский.
+            - text: Покажи́те па́спортом полице́йскому.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I'll show you the city. (polite)”?
+          options:
+            - text: Я покажу́ вас го́род.
+            - text: Я показа́ю вам го́род.
+            - text: Я покажу́ вам го́роду.
+            - text: Я покажу́ вам го́род.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Explain this rule to me. (to a friend)”?
+          options:
+            - text: Объясни́ меня́ э́то пра́вило.
+            - text: Объясни́ мне э́тому пра́вилу.
+            - text: Объясни́ я э́то пра́вило.
+            - text: Объясни́ мне э́то пра́вило.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He showed his friend some photos.”?
+          options:
+            - text: Он показа́л дру́га фотогра́фии.
+            - text: Он показа́л дру́гу фотогра́фий есть.
+            - text: Он показа́л дру́гу фотогра́фии.
+            - text: Он показа́ть дру́гу фотогра́фии.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Покажи́ мне свою́ ко́мнату!” mean?
+          options:
+            - text: I'll show you my room!
+            - text: Show him your room!
+            - text: Show me your room!
+            - text: Tell me about your room!
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Она́ пока́зывает де́тям карти́нки.” mean?
+          options:
+            - text: The children are showing her pictures.
+            - text: She is showing the children pictures.
+            - text: She is drawing pictures for the children.
+            - text: She showed the children a picture.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Врач дал спра́вку ___.” Which form fits?
+          options:
+            - text: студе́нту
+            - text: студе́нта
+            - text: студе́нтом
+            - text: студе́нт
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“показа́ть”: which form goes with “ты”?'
+          options:
+            - text: показа́ешь
+            - text: пока́жишь
+            - text: пока́зываешь ты
+            - text: пока́жешь
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Я купи́ла ___ кни́гу.” (for my sister) Which form fits?
+          options:
+            - text: сестру́
+            - text: сестра́
+            - text: сестро́й
+            - text: сестре́
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In “посла́ть письмо́ бра́ту” the letter is in the…
+          options:
+            - text: dative
+            - text: genitive
+            - text: accusative
+            - text: instrumental
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Show me, please, this form. (polite)
+          before: ''
+          after: ' мне, пожа́луйста, э́ту фо́рму.'
+          accept:
+            - text: Покажи́те
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Show Mom the letter! (to a friend)
+          before: 'Покажи́ '
+          after: ' письмо́!'
+          accept:
+            - text: ма́ме
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I'll show you how it's done. (to a friend)
+          before: 'Я '
+          after: ' тебе́, как э́то де́лать.'
+          accept:
+            - text: покажу́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He always shows us his new books.
+          before: 'Он всегда́ '
+          after: ' нам но́вые кни́ги.'
+          accept:
+            - text: пока́зывает
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Give the doctor this paper. (спра́вка, polite)
+          before: 'Да́йте врачу́ э́ту '
+          after: .
+          accept:
+            - text: спра́вку
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They'll show the tourists the Kremlin.
+          before: 'Они́ пока́жут '
+          after: ' Кремль.'
+          accept:
+            - text: тури́стам
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (показа́ть …)
+          word: учи́тель
+          accept:
+            - text: учи́телю
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (показа́ть …)
+          word: де́вочка
+          accept:
+            - text: де́вочке
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (она́, за́втра)
+          word: показа́ть
+          accept:
+            - text: пока́жет
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Show the teacher your exercise. (polite)
+          answer:
+            text: Покажите учителю ваше упражнение.
+            tiles:
+              - surface: покажите
+                base: показать
+                reading: покажи́те
+                item: ru:word:показать
+              - surface: учителю
+                base: учитель
+                reading: учи́телю
+                item: ru:word:учитель
+              - surface: ваше
+                base: ваш
+                reading: ва́ше
+                item: ru:word:ваш
+              - surface: упражнение
+                base: упражнение
+                reading: упражне́ние
+                item: ru:word:упражнение
+          distractors:
+            - surface: учителя
+              base: учитель
+              reading: учителя́
+              item: ru:word:учитель
+            - surface: упражнению
+              base: упражнение
+              reading: упражне́нию
+              item: ru:word:упражнение
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My daughter showed Grandpa her photos. (“new photos”)
+          answer:
+            text: Моя дочь показала дедушке новые фотографии.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: дочь
+                base: дочь
+                reading: дочь
+                item: ru:word:дочь
+              - surface: показала
+                base: показать
+                reading: показа́ла
+                item: ru:word:показать
+              - surface: дедушке
+                base: дедушка
+                reading: де́душке
+                item: ru:word:дедушка
+              - surface: новые
+                base: новый
+                reading: но́вые
+                item: ru:word:новый
+              - surface: фотографии
+                base: фотография
+                reading: фотогра́фии
+                item: ru:word:фотография
+          distractors:
+            - surface: дедушка
+              base: дедушка
+              reading: де́душка
+              item: ru:word:дедушка
+            - surface: новых
+              base: новый
+              reading: но́вых
+              item: ru:word:новый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Can you show me the road to the station? (polite)
+          answer:
+            text: Вы можете показать мне дорогу к вокзалу?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: можете
+                base: мочь
+                reading: мо́жете
+                item: ru:word:мочь
+              - surface: показать
+                base: показать
+                reading: показа́ть
+                item: ru:word:показать
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: дорогу
+                base: дорога
+                reading: доро́гу
+                item: ru:word:дорога
+              - surface: к
+                base: к
+                reading: к
+                item: ru:word:к
+              - surface: вокзалу
+                base: вокзал
+                reading: вокза́лу
+                item: ru:word:вокзал
+          distractors:
+            - surface: меня
+              base: я
+              reading: меня́
+              item: ru:word:я
+            - surface: дорога
+              base: дорогой
+              reading: дорога́
+              item: ru:word:дорогой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I'll show you a beautiful place. (to a friend)
+          answer:
+            text: Я покажу тебе красивое место.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: покажу
+                base: показать
+                reading: покажу́
+                item: ru:word:показать
+              - surface: тебе
+                base: ты
+                reading: тебе́
+                item: ru:word:ты
+              - surface: красивое
+                base: красивый
+                reading: краси́вое
+                item: ru:word:красивый
+              - surface: место
+                base: место
+                reading: ме́сто
+                item: ru:word:место
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+  - key: ru-en:a2:documents:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:documents:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You need to register on the site.”?
+          options:
+            - text: Вам ну́жно зарегистри́роваться на сайт.
+            - text: Вы ну́жно зарегистри́роваться на са́йте.
+            - text: Вам ну́жно зарегистри́ровать на са́йте.
+            - text: Вам ну́жно зарегистри́роваться на са́йте.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you need to log in to a site?
+          options:
+            - text: паро́ль
+            - text: фунт
+            - text: страхо́вка
+            - text: биогра́фия
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The date after which you shouldn't eat it is the…
+          options:
+            - text: курс валю́т
+            - text: га́лочка
+            - text: срок го́дности
+            - text: спра́вка
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Где нахо́дится э́та кно́пка?” mean?
+          options:
+            - text: Where is this button?
+            - text: Where is this form?
+            - text: Where is this certificate?
+            - text: What is this button for?
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I forgot my password. (a man)
+          before: 'Я забы́л '
+          after: .
+          accept:
+            - text: паро́ль
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The doctor gave me a certificate.
+          before: 'Врач дал мне '
+          after: .
+          accept:
+            - text: спра́вку
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Read the instructions first! (polite)
+          before: 'Снача́ла прочита́йте '
+          after: '!'
+          accept:
+            - text: инстру́кцию
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Show me your passport, please. (polite)
+          before: ''
+          after: ' па́спорт, пожа́луйста.'
+          accept:
+            - text: Покажи́те
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I read the biography of a famous actor. (a woman)
+          answer:
+            text: Я прочитала биографию известного актёра.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: прочитала
+                base: прочитать
+                reading: прочита́ла
+                item: ru:word:прочитать
+              - surface: биографию
+                base: биография
+                reading: биогра́фию
+                item: ru:word:биография
+              - surface: известного
+                base: известный
+                reading: изве́стного
+                item: ru:word:известный
+              - surface: актёра
+                base: актёр
+                reading: актёра
+                item: ru:word:актёр
+          distractors:
+            - surface: известный
+              base: известный
+              reading: изве́стный
+              item: ru:word:известный
+            - surface: биография
+              base: биография
+              reading: биогра́фия
+              item: ru:word:биография
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What currency do they have in England?
+          answer:
+            text: Какая валюта в Англии?
+            tiles:
+              - surface: какая
+                base: какой
+                reading: кака́я
+                item: ru:word:какой
+              - surface: валюта
+                base: валюта
+                reading: валю́та
+                item: ru:word:валюта
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: Англии
+                base: Англия
+                reading: А́нглии
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: аре́нда
+              match: lease
+              item: ru:word:аренда
+            - term: и́з-под
+              match: from under
+              item: ru:word:из-под
+            - term: арендова́ть
+              match: to lease
+              item: ru:word:арендовать
+            - term: брать в аре́нду
+              match: to rent
+              item: ru:word:брать_в_аренду
+            - term: квартпла́та
+              match: rent
+              item: ru:word:квартплата
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: газ
+              match: gas
+              item: ru:word:газ
+            - term: батаре́я
+              match: battery
+              item: ru:word:батарея
+            - term: кран
+              match: tap
+              item: ru:word:кран
+            - term: ла́мпочка
+              match: light bulb
+              item: ru:word:лампочка
+            - term: парикма́херская
+              match: hairdresser's
+              item: ru:word:парикмахерская
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: га́зовый
+              match: gas
+              item: ru:word:газовый
+            - term: слома́ть
+              match: to break
+              item: ru:word:сломать
+            - term: многоэта́жный
+              match: multistory
+              item: ru:word:многоэтажный
+            - term: деревя́нный
+              match: wood
+              item: ru:word:деревянный
+            - term: стекло́
+              match: glass
+              item: ru:word:стекло
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сте́нка
+              match: side
+              item: ru:word:стенка
+            - term: ступе́нька
+              match: step
+              item: ru:word:ступенька
+            - term: ту́мбочка
+              match: nightstand
+              item: ru:word:тумбочка
+            - term: сосе́дний
+              match: neighboring
+              item: ru:word:соседний
+            - term: райо́н
+              match: district
+              item: ru:word:район
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: городско́й
+              match: city
+              item: ru:word:городской
+            - term: ту́пик
+              match: dead end
+              item: ru:word:тупик
+            - term: подзе́мный
+              match: underground
+              item: ru:word:подземный
+            - term: вы́веска
+              match: signboard
+              item: ru:word:вывеска
+            - term: назе́мный
+              match: ground
+              item: ru:word:наземный

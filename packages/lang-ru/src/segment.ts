@@ -157,7 +157,7 @@ const RARE: ReadonlySet<string> = new Set([
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
 const RARE_BASES = words(
-  'деть чаять гот лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
+  'деть чаять гот урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
 );
 
 const TWO = words('два две три четыре полтора полторы');
@@ -175,6 +175,9 @@ function fit(reading: Reading, place: Place): number {
     score -= 8;
   // Свеже́й for свежее is only said; све́жей рыбы is what is written.
   if (reading.pos.includes('comparative') && surface.endsWith('ей')) score -= 8;
+  // Са́мого лучшего is of самый; самого́ stands alone.
+  if (reading.baseForm === 'сам' && isWord(after) && readingsOf(after).some(isDescribing))
+    score -= 8;
   // На второе рыба: a course of a meal; на второе место is second.
   if (
     tag === 'noun' &&
