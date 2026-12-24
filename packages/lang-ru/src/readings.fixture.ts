@@ -3,14 +3,19 @@ export const READINGS: Readonly<Record<string, string>> = {
   апреля: 'noun genitive s m inanimate/апрель/апре́ля',
   бегает: 'verb present 3s imperfective/бегать/бе́гает',
   бегом: 'noun instrumental s m inanimate/бег/бе́гом|adverb/бегом/бего́м|interjection/бегом/бего́м',
+  беден: 'adjective short m/бедный/бе́ден',
   билет: 'noun nominative s m inanimate/билет/биле́т|noun accusative s m inanimate/билет/биле́т',
   благодаря:
     'verb gerund present imperfective/благодарить/благодаря́|preposition/благодаря/благодаря́',
+  большие:
+    'adjective nominative p/большой/больши́е|adjective accusative p/большой/больши́е|adjective nominative p/больший/бо́льшие|adjective accusative p/больший/бо́льшие|noun nominative p n inanimate/большее/бо́льшие|noun accusative p n inanimate/большее/бо́льшие',
   брата: 'noun accusative s m animate/брат/бра́та|noun genitive s m animate/брат/бра́та',
   был: 'verb past m imperfective/быть/',
   были: 'verb past p imperfective/быть/бы́ли|noun nominative p f inanimate/быль/бы́ли|noun accusative p f inanimate/быль/бы́ли|noun genitive s f inanimate/быль/бы́ли|noun prepositional s f inanimate/быль/бы́ли|noun dative s f inanimate/быль/бы́ли',
   было: 'verb past n imperfective/быть/бы́ло|particle/было/бы́ло',
-  в: 'preposition/в/|noun nominative s m inanimate/в/|noun nominative s m inanimate/В/',
+  'в пределах': 'preposition/в пределах/в преде́лах',
+  'в результате': 'conjunction/в результате/в результа́те',
+  в: 'preposition/в/|noun nominative s m inanimate/в/',
   ведёт: 'verb present 3s imperfective/вести/',
   весна: 'noun nominative s f inanimate/весна/весна́',
   весы: 'noun nominative p m inanimate/вес/ве́сы|noun accusative p m inanimate/вес/ве́сы|noun nominative p m inanimate/весы/весы́|noun accusative p m inanimate/весы/весы́|noun nominative p m inanimate proper/Весы/Весы́|noun accusative p m inanimate proper/Весы/Весы́',
@@ -18,9 +23,12 @@ export const READINGS: Readonly<Record<string, string>> = {
   вечера:
     'noun nominative p m inanimate/вечер/вечера́|noun accusative p m inanimate/вечер/вечера́|noun genitive s m inanimate/вечер/ве́чера',
   вижу: 'verb present 1s imperfective/видеть/ви́жу',
+  'во время': 'preposition/во время/во вре́мя',
   воды: 'noun nominative p f inanimate/вода/во́ды|noun accusative p f inanimate/вода/во́ды|noun genitive s f inanimate/вода/воды́',
   воздух:
     'noun nominative s m inanimate/воздух/во́здух|noun accusative s m inanimate/воздух/во́здух|noun genitive p f inanimate/воздуха/возду́х',
+  войны:
+    'noun nominative p f inanimate/война/во́йны|noun accusative p f inanimate/война/во́йны|noun genitive s f inanimate/война/войны́',
   врачу: 'noun dative s m animate/врач/врачу́|noun nominative s m animate/врачу/вра́чу',
   все: 'pronoun nominative p/все/|pronoun/всё/всё|determiner nominative n/весь/всё|determiner nominative p/весь/|determiner/все/|determiner accusative n/весь/всё|determiner accusative p/весь/|adverb/все/|adverb/всё/всё|adjective/все/|adjective/всё/всё|interjection/все/|interjection/всё/всё',
   всего:
@@ -32,6 +40,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   где: 'conjunction/где/|adverb/где/',
   говорит: 'verb present 3s imperfective/говорить/говори́т',
   году: 'noun dative s m inanimate/год/го́ду|noun locative s m inanimate/год/году́|noun partitive s m inanimate/год/го́ду',
+  город: 'noun nominative s m inanimate/город/го́род|noun accusative s m inanimate/город/го́род',
   горячей:
     'adjective comparative/горячий/горяче́й|adjective genitive f/горячий/горя́чей|adjective prepositional f/горячий/горя́чей|adjective dative f/горячий/горя́чей|adjective instrumental f/горячий/горя́чей|adverb comparative/горячо/горяче́й',
   два: 'number nominative m/два/|number accusative m/два/',
@@ -50,7 +59,10 @@ export const READINGS: Readonly<Record<string, string>> = {
   домах: 'noun prepositional p m inanimate/дом/дома́х',
   домов: 'noun genitive p m inanimate/дом/домо́в',
   домой: 'adverb/домой/домо́й',
+  достижения:
+    'noun nominative p n inanimate/достижение/достиже́ния|noun accusative p n inanimate/достижение/достиже́ния|noun genitive s n inanimate/достижение/достиже́ния',
   друга: 'noun accusative s m animate/друг/дру́га|noun genitive s m animate/друг/дру́га',
+  думают: 'verb present 3p imperfective/думать/ду́мают',
   его: 'pronoun accusative/он/его́|pronoun genitive/он/его́|pronoun/его/его́|pronoun accusative/оно/его́|pronoun genitive/оно/его́|determiner possessive/его/его́',
   едем: 'verb present 1p imperfective/ехать/е́дем',
   есть: 'verb present 1p imperfective/быть/|verb present 1s imperfective/быть/|verb present 2p imperfective/быть/|verb present 2s imperfective/быть/|verb present 3p imperfective/быть/|verb present 3s imperfective/быть/|verb infinitive imperfective/есть/|interjection/есть/',
@@ -100,6 +112,8 @@ export const READINGS: Readonly<Record<string, string>> = {
   меня: 'pronoun accusative/я/меня́|pronoun genitive/я/меня́',
   минут: 'noun genitive p f inanimate/минута/мину́т|verb future 3p perfective/минуть/ми́нут',
   мне: 'pronoun prepositional/я/|pronoun dative/я/',
+  многие:
+    'pronoun/многие/мно́гие|adjective nominative p/многий/мно́гие|adjective accusative p/многий/мно́гие',
   много: 'adverb/много/мно́го|adjective short n/многий/мно́го',
   мной: 'pronoun instrumental/я/',
   может: 'adverb/может/мо́жет|verb present 3s imperfective/мочь/мо́жет',
@@ -117,9 +131,11 @@ export const READINGS: Readonly<Record<string, string>> = {
   начал:
     'verb past m perfective/начать/на́чал|noun genitive p n inanimate/начало/нача́л|noun nominative s m inanimate/начал/нача́л|noun accusative s m inanimate/начал/нача́л',
   начался: 'verb past m perfective/начаться/начался́',
+  начинается: 'verb present 3s imperfective/начинаться/начина́ется',
   наши: 'determiner nominative p/наш/на́ши|determiner accusative p/наш/на́ши',
   нашли: 'verb past p perfective/найти/нашли́|verb imperative s perfective/наслать/нашли́',
   не: 'particle/не/|interjection/не/',
+  него: 'pronoun accusative/он/него́|pronoun genitive/он/него́|pronoun accusative/оно/него́|pronoun genitive/оно/него́',
   несколько:
     'pronoun nominative p/несколько/не́сколько|pronoun accusative p/несколько/не́сколько|adverb/несколько/не́сколько',
   нет: 'particle/нет/|adverb/нет/|interjection/нет/',
@@ -163,6 +179,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   работали: 'verb past p imperfective/работать/рабо́тали',
   рад: 'noun nominative s m inanimate/рад/|noun accusative s m inanimate/рад/|noun genitive p m inanimate/рад/|adjective nominative m/рад/|adjective short m/рад/|noun genitive p f inanimate/рада/',
   реке: 'noun prepositional s f inanimate/река/реке́|noun dative s f inanimate/река/реке́',
+  репетиция: 'noun nominative s f inanimate/репетиция/репети́ция',
   рублей: 'noun genitive p m inanimate/рубль/рубле́й',
   с: 'preposition/с/|noun nominative s m inanimate/С/',
   саду: 'noun dative s m inanimate/сад/са́ду|noun locative s m inanimate/сад/саду́',
@@ -188,8 +205,13 @@ export const READINGS: Readonly<Record<string, string>> = {
   стоит: 'verb present 3s imperfective/стоить/сто́ит|verb present 3s imperfective/стоять/стои́т',
   стол: 'noun nominative s m inanimate/стол/|noun accusative s m inanimate/стол/',
   столе: 'noun prepositional s m inanimate/стол/столе́',
+  стоящий:
+    'verb participle present active accusative m/стоить/сто́ящий|verb participle present active nominative m/стоить/сто́ящий|verb participle present active accusative m/стоять/стоя́щий|verb participle present active nominative m/стоять/стоя́щий|adjective nominative m/стоящий/стоя́щий|adjective accusative m/стоящий/стоя́щий',
+  страны:
+    'noun nominative p f inanimate/страна/стра́ны|noun accusative p f inanimate/страна/стра́ны|noun genitive s f inanimate/страна/страны́',
   сыра: 'noun genitive s m inanimate/сыр/сы́ра|adjective short f/сырой/сыра́',
   сёстры: 'noun nominative p f animate/сестра/',
+  так: 'conjunction/так/|particle/так/|adverb/так/|adjective/так/|noun genitive p f inanimate/така/',
   там: 'particle/там/|adverb/там/',
   танцующая:
     'verb participle present active nominative f/танцевать/танцу́ющая|adjective nominative f/танцующий/танцу́ющая',
@@ -215,6 +237,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   хлеба:
     'noun nominative p m inanimate/хлеб/хлеба́|noun accusative p m inanimate/хлеб/хлеба́|noun genitive s m inanimate/хлеб/хле́ба',
   ходите: 'verb imperative p imperfective/ходить/ходи́те|verb present 2p imperfective/ходить/хо́дите',
+  хора: 'noun genitive s m inanimate/хор/хо́ра|noun nominative s f inanimate/хора/хо́ра',
   хорошо: 'adverb/хорошо/хорошо́|adjective short n/хороший/хорошо́',
   хочу: 'verb present 1s imperfective/хотеть/хочу́',
   цветут: 'verb present 3p imperfective/цвести/цвету́т',
@@ -231,6 +254,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   четыре: 'number nominative/четыре/четы́ре|number accusative/четыре/четы́ре',
   читать: 'verb infinitive imperfective/читать/чита́ть',
   что: 'pronoun nominative/что/|pronoun accusative/что/',
+  шесть: 'number nominative/шесть/|number accusative/шесть/',
   эта: 'determiner nominative f/этот/э́та|noun nominative s f inanimate/эта/э́та',
   это: 'pronoun/это/э́то|determiner nominative n/этот/э́то|determiner accusative n/этот/э́то|particle/это/э́то|interjection/это/э́то',
   этом: 'determiner prepositional m/этот/э́том|determiner prepositional n/этот/э́том',

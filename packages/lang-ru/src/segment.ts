@@ -26,6 +26,19 @@ const GOVERNS: ReadonlyMap<string, readonly string[]> = new Map([
   ...each('с', 'instrumental genitive accusative'),
   ...each('за под', 'instrumental accusative'),
 ]);
+/** Phrases that take the genitive though the dictionary does not call them prepositions. */
+const WITH_GENITIVE = words(
+  'результате случае главе имени адрес силу мнению словам данным ходе рамках пределах числе области конце начале середине',
+);
+/** The cases a phrase takes: в соответствии с as с does, во время the genitive. */
+function phraseGoverns({ pos, baseForm }: AnalyzerToken): readonly string[] | undefined {
+  if (!baseForm?.includes(' ')) return undefined;
+  const last = baseForm.slice(baseForm.lastIndexOf(' ') + 1);
+  return (
+    GOVERNS.get(last) ??
+    (pos[0] === 'preposition' || WITH_GENITIVE.has(last) ? ['genitive'] : undefined)
+  );
+}
 const CASES = words('nominative genitive dative accusative instrumental prepositional');
 const EXTRA_CASES: Readonly<Record<string, string>> = {
   partitive: 'genitive',
@@ -146,6 +159,19 @@ const RARE: ReadonlySet<string> = new Set([
   'а pronoun',
   'виски́ noun',
   'ве́сы noun',
+  'пари́ verb',
+  'сто́ящий verb',
+  'сто́ящая verb',
+  'сто́ящее verb',
+  'сто́ящие verb',
+  'сто́ящего verb',
+  'сто́ящей verb',
+  'сто́ящему verb',
+  'сто́ящим verb',
+  'сто́ящем verb',
+  'сто́ящих verb',
+  'сто́ящими verb',
+  'сто́ящую verb',
   'запрёт verb',
   'бе́гом noun',
   'люби́мая noun',
@@ -179,7 +205,7 @@ const RARE: ReadonlySet<string> = new Set([
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
 const RARE_BASES = words(
-  'деть чаять гот воздуха усталь леса старое новое зубрила урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный троп яблонь наслать',
+  'деть чаять гот воздуха усталь леса старое новое зубрила урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный троп яблонь наслать хора большее многий разуметься',
 );
 
 /** Present participles that are words of their own; the others are forms of their verb. */
@@ -382,8 +408,9 @@ function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
   for (let k = i - 1; k >= 0 && isWord(tokens[k]); k--) {
     const token = tokens[k]!;
     const { pos, baseForm } = token;
-    if (pos[0] === 'preposition') {
-      governed = GOVERNS.get(baseForm ?? '');
+    const byPhrase = phraseGoverns(token);
+    if (byPhrase || pos[0] === 'preposition') {
+      governed = byPhrase ?? GOVERNS.get(baseForm ?? '');
       break;
     }
     // Нет мы́ла. But па́пы нет до́ма: he is not at home.
