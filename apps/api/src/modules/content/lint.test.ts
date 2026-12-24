@@ -7,7 +7,7 @@ import { describeWithDb, useTestDatabase } from '../../test/db';
 import type { ContentPack } from '@manabi/core';
 import { withStory } from '../../test/stories';
 import { spanish } from '@manabi/lang-es';
-import { russian } from '@manabi/lang-ru';
+import { russian } from '@manabi/lang-ru/src/server';
 import { japanese } from '@manabi/lang-ja/src/server';
 import { lintPack, lintWarnings } from './lint';
 import { readPack, writePack } from './packFiles';

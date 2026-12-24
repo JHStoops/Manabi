@@ -235,7 +235,7 @@ A session has 15 different words at random from the ones the learner has learned
 
 **Common sayings practice**
 
-Every language has sayings that can't be understood word by word: 猿も木から落ちる is "even monkeys fall from trees" and means that experts make mistakes too. The Library's "Practice" list offers "Common sayings" for each language that has a list (FR-267). Japanese has over 100: proverbs (ことわざ), idioms (猫の手も借りたい) and four-character idioms (一石二鳥).
+Every language has sayings that can't be understood word by word: 猿も木から落ちる is "even monkeys fall from trees" and means that experts make mistakes too. The Library's "Practice" list offers "Common sayings" for each language that has a list (FR-267). Japanese and Russian have over 100 each: Japanese proverbs (ことわざ), idioms (猫の手も借りたい) and four-character idioms (一石二鳥); Russian proverbs (Без труда не вытащишь и рыбку из пруда) and set phrases (вешать лапшу на уши).
 
 A session takes 5 sayings, first from the levels the learner has reached. Each is taught on a card, as the path never teaches them: the saying with its furigana or stress marks and its sound, what it means, what it says word for word, a matching English saying if there is one, how it is used (a rude or old-fashioned saying says so), and an example. Then each is asked in 2 of these ways:
 
