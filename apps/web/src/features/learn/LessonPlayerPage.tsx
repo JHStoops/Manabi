@@ -12,7 +12,7 @@ import {
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import styled from '@emotion/styled';
 import { Check, X } from 'lucide-react';
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import {
@@ -61,6 +61,8 @@ import { LibraryLinksContext } from '../text/WordCard';
 import { BoosterChip } from './BoosterChip';
 import { LessonResults, Stat, Stats } from './LessonResults';
 import { lessonIcons } from './PathTrack';
+import { playerMode } from './playerModes';
+import type { PlayerModeId } from './playerModes';
 import { ReportAnswerButton } from './ReportAnswerButton';
 
 import {
@@ -653,12 +655,6 @@ function answerText(payload: unknown): AnswerText | undefined {
 }
 
 /**
- * FR-046, FR-047, FR-168, Product Spec section 4: the full-screen lesson player. At
- * `/unit/:unitId/test-out` it plays the unit's test-out instead (FR-024), at
- * `/section/:sectionId/test-out` the section's (FR-259), and at
- * `/unit/:unitId/challenge` the unit's challenge (FR-057, FR-058).
- */
-/**
  * FR-053's accuracy, computed here for a preview (FR-224), which records nothing: the whole
  * percentage of first-pass responses the shared grader counts right (near-misses count).
  */
@@ -712,62 +708,19 @@ const unknownPlugin = (session: PlayerSession) =>
     (id) => !plugins.has(id!),
   );
 
-export default function LessonPlayerPage({
-  preview = false,
-  review = false,
-  challenge = false,
-  drill = false,
-  topic = false,
-  story = false,
-  practice = false,
-  studyList = false,
-  component = false,
-  listening = false,
-  characters = false,
-}: {
-  preview?: boolean;
-  /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
-  review?: boolean;
-  /** FR-057: plays the unit's challenge at /unit/:unitId/challenge. */
-  challenge?: boolean;
-  /** FR-094: plays a drill on the item at /drill/:itemKey; leaving goes back where it started. */
-  drill?: boolean;
-  /** FR-245: plays a topic session at /topic/:topicKey; leaving goes back where it started. */
-  topic?: boolean;
-  /** FR-253: plays a story's questions at /story/:storyKey; leaving goes back to the story. */
-  story?: boolean;
-  /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
-  practice?: boolean;
-  /** FR-250: plays a study list session at /study-list/:listId; leaving goes back. */
-  studyList?: boolean;
-  /** FR-248: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
-  component?: boolean;
-  /** FR-254: plays a listening session at /listening/:courseId?levels=...; leaving goes back. */
-  listening?: boolean;
-  /** FR-252: plays a character practice session at /characters/:courseId/:script; leaving goes back. */
-  characters?: boolean;
-}) {
+/**
+ * FR-046, FR-047, FR-168, Product Spec section 4: the full-screen lesson player. Its route's `mode`
+ * says what it plays: a lesson, or another kind of session (`playerModes`).
+ */
+export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
   const { t } = useTranslation();
   const api = useApi();
   const { user } = useSession();
-  const {
-    lessonId = '',
-    unitId = '',
-    sectionId = '',
-    itemKey = '',
-    topicKey = '',
-    storyKey = '',
-    courseId = '',
-    modeId = '',
-    listId = '',
-    componentKey = '',
-    script = '',
-  } = useParams();
-  const from = (useLocation().state as { from?: string } | null)?.from;
-  // FR-249: the options picked on the Library page, for a practice mode with a picker.
-  const search = useSearchParams()[0];
-  const pickedOptions = search.get('options');
-  const pickedLevels = search.get('levels');
+  const params = useParams();
+  const { pathname, search, state: link } = useLocation();
+  const { start, exit: exitOf, exitReplaces } = playerMode(mode);
+  const address = { params, search: new URLSearchParams(search) };
+  const review = mode === 'review';
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
   const celebrate = useCelebrate();
@@ -794,63 +747,9 @@ export default function LessonPlayerPage({
 
   // FR-257: "Next round" on the results loads the lesson's next session in place.
   const [playing, setPlaying] = useState(0);
-  // FR-050: starting again within 24 hours (a test-out: an hour, FR-260) resumes the same server
-  // session; leaving keeps it.
   useEffect(() => {
     let current = true;
-    const params = { path: { id: unitId || lessonId } };
-    const load: Promise<PlayerSession> = review
-      ? api.POST('/api/v1/reviews/sessions', { body: {} })
-      : drill
-        ? api.POST('/api/v1/items/{key}/drill', { params: { path: { key: itemKey } }, body: {} })
-        : topic
-          ? api.POST('/api/v1/topics/{key}/session', {
-              params: { path: { key: topicKey } },
-              body: {},
-            })
-          : story
-            ? api.POST('/api/v1/stories/{key}/session', {
-                params: { path: { key: storyKey } },
-                body: {},
-              })
-            : practice
-              ? api.POST('/api/v1/courses/{id}/practice-modes/{mode}/session', {
-                  params: { path: { id: courseId, mode: modeId } },
-                  body: pickedOptions ? { options: pickedOptions.split(',') } : {},
-                })
-              : studyList
-                ? api.POST('/api/v1/study-lists/{id}/practice', {
-                    params: { path: { id: listId } },
-                    body: {},
-                  })
-                : component
-                  ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
-                      params: { path: { id: courseId, component: componentKey } },
-                      body: {},
-                    })
-                  : listening
-                    ? api.POST('/api/v1/courses/{id}/listening-session', {
-                        params: { path: { id: courseId } },
-                        body: { levels: pickedLevels?.split(',') ?? [] },
-                      })
-                    : characters
-                      ? api.POST('/api/v1/courses/{id}/character-practice/{script}/session', {
-                          params: { path: { id: courseId, script } },
-                          body: {},
-                        })
-                      : preview
-                        ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-                        : challenge
-                          ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                          : unitId
-                            ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                            : sectionId
-                              ? api.POST('/api/v1/sections/{id}/test-out', {
-                                  params: { path: { id: sectionId } },
-                                  body: {},
-                                })
-                              : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
-    load.then(
+    start(api, address).then(
       (loaded) => {
         if (!current) return;
         const unknown = unknownPlugin(loaded);
@@ -865,34 +764,8 @@ export default function LessonPlayerPage({
     return () => {
       current = false;
     };
-  }, [
-    api,
-    playing,
-    lessonId,
-    unitId,
-    sectionId,
-    itemKey,
-    topicKey,
-    storyKey,
-    courseId,
-    modeId,
-    listId,
-    pickedOptions,
-    pickedLevels,
-    componentKey,
-    script,
-    preview,
-    review,
-    challenge,
-    drill,
-    topic,
-    story,
-    practice,
-    studyList,
-    component,
-    listening,
-    characters,
-  ]);
+    // The address says which session it is.
+  }, [api, playing, start, pathname, search]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
   const { responses } = state;
@@ -1622,27 +1495,7 @@ export default function LessonPlayerPage({
   }
 
   const total = session?.exercises.length ?? 0;
-  const exit = review
-    ? '/review'
-    : preview
-      ? `/authoring/lessons/${lessonId}`
-      : drill
-        ? (from ?? '/library')
-        : topic
-          ? (from ?? '/library/topics')
-          : story
-            ? `/library/stories/${encodeURIComponent(storyKey)}`
-            : practice
-              ? (from ?? '/library')
-              : studyList
-                ? (from ?? '/library/lists')
-                : component
-                  ? (from ?? '/library/components')
-                  : listening
-                    ? (from ?? '/library')
-                    : characters
-                      ? (from ?? '/library/kanji')
-                      : '/learn';
+  const exit = exitOf({ ...address, from: (link as { from?: string } | null)?.from });
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !!error);
@@ -1695,7 +1548,7 @@ export default function LessonPlayerPage({
           <Screen onKeyDown={onKeyDown}>
             {title && <PageTitle title={title} lang={plugin?.code} />}
             <Top>
-              <Close to={exit} replace={story} aria-label={t('player.close')}>
+              <Close to={exit} replace={exitReplaces} aria-label={t('player.close')}>
                 <X size={26} aria-hidden="true" />
               </Close>
               {session && (
@@ -1817,7 +1670,7 @@ export default function LessonPlayerPage({
                 </Action>
               )}
               {(phase === 'results' || (review && phase === 'completing' && !error)) && (
-                <DoneLink to={exit} replace={story}>
+                <DoneLink to={exit} replace={exitReplaces}>
                   {t('player.done')}
                 </DoneLink>
               )}

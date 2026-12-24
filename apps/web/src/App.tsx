@@ -339,29 +339,41 @@ export function App() {
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route element={<RequireSignedIn />}>
             {/* Full screen, outside the tab layout (Product Spec section 2). */}
-            <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
-            <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
-            <Route path="/section/:sectionId/test-out" element={<LessonPlayerPage />} />
-            <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
-            <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
-            <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
+            <Route path="/lesson/:lessonId" element={<LessonPlayerPage mode="lesson" />} />
+            <Route
+              path="/unit/:unitId/test-out"
+              element={<LessonPlayerPage mode="unitTestOut" />}
+            />
+            <Route
+              path="/section/:sectionId/test-out"
+              element={<LessonPlayerPage mode="sectionTestOut" />}
+            />
+            <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage mode="challenge" />} />
+            <Route path="/drill/:itemKey" element={<LessonPlayerPage mode="drill" />} />
+            <Route path="/topic/:topicKey" element={<LessonPlayerPage mode="topic" />} />
             {/* FR-253: a story's comprehension questions. */}
-            <Route path="/story/:storyKey" element={<LessonPlayerPage story />} />
-            <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
-            <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
-            <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
+            <Route path="/story/:storyKey" element={<LessonPlayerPage mode="story" />} />
+            <Route
+              path="/practice/:courseId/:modeId"
+              element={<LessonPlayerPage mode="practice" />}
+            />
+            <Route path="/listening/:courseId" element={<LessonPlayerPage mode="listening" />} />
+            <Route path="/study-list/:listId" element={<LessonPlayerPage mode="studyList" />} />
             <Route
               path="/component/:courseId/:componentKey"
-              element={<LessonPlayerPage component />}
+              element={<LessonPlayerPage mode="component" />}
             />
-            <Route path="/characters/:courseId/:script" element={<LessonPlayerPage characters />} />
+            <Route
+              path="/characters/:courseId/:script"
+              element={<LessonPlayerPage mode="characters" />}
+            />
             {/* FR-114: the review session runs in the same player, full screen. */}
-            <Route path="/review/session" element={<LessonPlayerPage review />} />
+            <Route path="/review/session" element={<LessonPlayerPage mode="review" />} />
             {/* FR-224: the lesson preview runs the real player, full screen. */}
             <Route element={<RequireAdmin />}>
               <Route
                 path="/authoring/lessons/:lessonId/preview"
-                element={<LessonPlayerPage preview />}
+                element={<LessonPlayerPage mode="preview" />}
               />
             </Route>
             <Route path="/change-password" element={<ChangePasswordPage />} />

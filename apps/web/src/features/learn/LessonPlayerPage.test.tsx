@@ -99,28 +99,40 @@ function show(
         <SessionProvider>
           <MemoryRouter initialEntries={[entry]}>
             <Routes>
-              <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
-              <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
-              <Route path="/section/:sectionId/test-out" element={<LessonPlayerPage />} />
-              <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
-              <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
-              <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
-              <Route path="/story/:storyKey" element={<LessonPlayerPage story />} />
+              <Route path="/lesson/:lessonId" element={<LessonPlayerPage mode="lesson" />} />
+              <Route
+                path="/unit/:unitId/test-out"
+                element={<LessonPlayerPage mode="unitTestOut" />}
+              />
+              <Route
+                path="/section/:sectionId/test-out"
+                element={<LessonPlayerPage mode="sectionTestOut" />}
+              />
+              <Route
+                path="/unit/:unitId/challenge"
+                element={<LessonPlayerPage mode="challenge" />}
+              />
+              <Route path="/drill/:itemKey" element={<LessonPlayerPage mode="drill" />} />
+              <Route path="/topic/:topicKey" element={<LessonPlayerPage mode="topic" />} />
+              <Route path="/story/:storyKey" element={<LessonPlayerPage mode="story" />} />
               <Route path="/library/stories/:key" element={<Landed label="story" />} />
-              <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
-              <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
-              <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
+              <Route
+                path="/practice/:courseId/:modeId"
+                element={<LessonPlayerPage mode="practice" />}
+              />
+              <Route path="/study-list/:listId" element={<LessonPlayerPage mode="studyList" />} />
+              <Route path="/listening/:courseId" element={<LessonPlayerPage mode="listening" />} />
               <Route
                 path="/component/:courseId/:componentKey"
-                element={<LessonPlayerPage component />}
+                element={<LessonPlayerPage mode="component" />}
               />
               <Route
                 path="/characters/:courseId/:script"
-                element={<LessonPlayerPage characters />}
+                element={<LessonPlayerPage mode="characters" />}
               />
               <Route
                 path="/authoring/lessons/:lessonId/preview"
-                element={<LessonPlayerPage preview />}
+                element={<LessonPlayerPage mode="preview" />}
               />
             </Routes>
           </MemoryRouter>
@@ -2035,7 +2047,7 @@ describe('LessonPlayerPage study list', () => {
           <SessionProvider>
             <MemoryRouter initialEntries={['/lesson/3']}>
               <Routes>
-                <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
+                <Route path="/lesson/:lessonId" element={<LessonPlayerPage mode="lesson" />} />
               </Routes>
             </MemoryRouter>
           </SessionProvider>

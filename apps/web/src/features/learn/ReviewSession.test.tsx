@@ -55,7 +55,7 @@ function show(answers: jest.Mock, started: object = session) {
         <SessionProvider>
           <MemoryRouter initialEntries={['/review/session']}>
             <Routes>
-              <Route path="/review/session" element={<LessonPlayerPage review />} />
+              <Route path="/review/session" element={<LessonPlayerPage mode="review" />} />
               <Route path="/review" element={<h1>Review tab</h1>} />
             </Routes>
           </MemoryRouter>
