@@ -193,8 +193,11 @@ describe('answers', () => {
 
 describe('sentences', () => {
   /** Reads a sentence as the lexicon does. */
+  // As in the analyzer, a phrase of the dictionary is one token: во время.
+  const phrases = Object.keys(READINGS).filter((w) => w.includes(' '));
+  const PARTS = new RegExp([...phrases, '[\\p{L}-]+|\\d+|[^\\s\\p{L}\\d]'].join('|'), 'giu');
   const analyze = (text: string): AnalyzerToken[] =>
-    (text.match(/[\p{L}-]+|\d+|[^\s\p{L}\d]/gu) ?? []).map((surface) => {
+    (text.match(PARTS) ?? []).map((surface) => {
       const nothing = { surface, conjugationType: null, conjugationForm: null, reading: null };
       if (/\d/.test(surface)) return { ...nothing, baseForm: null, pos: ['number'] };
       if (!/\p{L}/u.test(surface)) return { ...nothing, baseForm: null, pos: ['punctuation'] };
@@ -252,6 +255,10 @@ describe('sentences', () => {
     'С са́мого утра́ начался́ дождь.',
     'Сейча́с семь часо́в утра́.',
     'По утра́м он бе́гает.',
+    'Во вре́мя войны́ го́род был бе́ден.',
+    'В результа́те войны́ го́род бе́ден.',
+    'Э́то бы́ло в преде́лах страны́.',
+    'Э́то стоя́щий у окна́ стол.',
     'Приходи́ к утру́.',
     'До́брого у́тра!',
   ])('%s', (sentence) => {
@@ -302,6 +309,9 @@ describe('sentences', () => {
     ['Тропа ведёт к пещере.', 'тропа вести к пещера'],
     ['Здесь запрет на курение.', 'здесь запрет на курение'],
     ['Нашли деньги.', 'найти деньги'],
+    ['Многие так думают.', 'многие так думать'],
+    ['Репетиция хора начинается.', 'репетиция хор начинаться'],
+    ['У него большие достижения.', 'у он большой достижение'],
     ['Дети бегом побежали к реке.', 'дети бегом побежать к река'],
     ['Эта любимая всеми песня.', 'этот любимый все песня'],
     ['В саду цветут яблони.', 'в сад цвести яблоня'],

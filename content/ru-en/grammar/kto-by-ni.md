@@ -44,6 +44,6 @@ At war:
 - **захвати́ть, завоева́ть** + accusative: seize, conquer
 - **попа́сть в плен** to be taken prisoner
 
-**Бой** is a single fight, **сраже́ние** a battle, **война́** the war: **во вре́мя во́йны, на войне́**.
+**Бой** is a single fight, **сраже́ние** a battle, **война́** the war: **во вре́мя войны́, на войне́**.
 
 **Поко́нчить с** + instrumental: put an end to.

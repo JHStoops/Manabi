@@ -15,7 +15,7 @@ formation:
     example: и́з-за што́рма
   - wordType: therefore
     form: в результа́те; поэ́тому
-    example: В результа́те ре́ки гря́зные.
+    example: В результа́те реки́ гря́зные.
   - wordType: threaten, act on
     form: угрожа́ть + dative; возде́йствовать на + accusative
     example: Леса́м угрожа́ет за́суха.

@@ -24,7 +24,7 @@ detection:
   - - base: в течение
 ---
 
-- **Во вре́мя** + genitive goes with an event: **во вре́мя уро́ка, во вре́мя во́йны, во вре́мя обе́да** (during).
+- **Во вре́мя** + genitive goes with an event: **во вре́мя уро́ка, во вре́мя войны́, во вре́мя обе́да** (during).
 - **В тече́ние** + genitive goes with a length of time: **в тече́ние дня, в тече́ние неде́ли** (in the course of, for the whole of).
 
 **Во вре́мя грозы́ не стой под де́ревом!** During a storm don't stand under a tree!
