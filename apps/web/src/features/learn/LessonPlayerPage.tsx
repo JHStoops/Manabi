@@ -1,641 +1,63 @@
-import type { Dispatch } from 'react';
-import {
-  Fragment,
-  Suspense,
-  lazy,
-  useCallback,
-  useEffect,
-  useReducer,
-  useRef,
-  useState,
-} from 'react';
+import { Suspense, useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
-import styled from '@emotion/styled';
-import { Check, X } from 'lucide-react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { X } from 'lucide-react';
+import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
 import {
   DRAWING_EXERCISE_TYPES,
   LISTENING_EXERCISE_TYPES,
-  TEST_OUT_PASS_ACCURACY,
   UnknownLanguagePluginError,
   acceptsAnswerReports,
   gradeResponse,
   payloadItemIds,
 } from '@manabi/core';
-import type {
-  ActiveBooster,
-  AnswerText,
-  ChoicePayload,
-  CompletionResponse,
-  LanguagePlugin,
-  PromptWord,
-  ReviewExercise,
-  TeachingCard as TeachingCardData,
-  TeachingCardFields,
-} from '@manabi/core';
-import { SpeakerButton } from '../audio/SpeakerButton';
-import type { ClipOwner } from '../audio/speech';
-import { usePreloadedClips } from '../audio/preload';
-import { SpeechProvider, clipUrl, useSpeech } from '../audio/speech';
-import { audioOwner } from '../exercises/Heard';
+import type { ActiveBooster, CompletionResponse, ReviewExercise } from '@manabi/core';
+import { PageTitle } from '../../state/pageTitle';
 import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
 import { ActivePluginContext, plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
-import { Confetti, contrastRatio, panel, tapTarget, useSound, wash } from '../../theme';
-import { Button, MixedText, isImeKeyEvent } from '../../ui';
-import { PageTitle } from '../../state/pageTitle';
-import { PROMPT_ID } from '../exercises/ui';
+import { useSound } from '../../theme';
+import { MixedText, isImeKeyEvent } from '../../ui';
+import { usePreloadedClips } from '../audio/preload';
+import { SpeechProvider, clipUrl } from '../audio/speech';
 import { apiErrorMessage } from '../auth/ui';
-import { getExerciseRenderer } from '../exercises/registry';
+import { audioOwner } from '../exercises/Heard';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
-import { SentenceCredit } from '../library/SentenceCredit';
-import { AnnotatedText } from '../text/AnnotatedText';
+import { getExerciseRenderer } from '../exercises/registry';
+import { PROMPT_ID } from '../exercises/ui';
 import { LibraryLinksContext } from '../text/WordCard';
+import { AnswerWords } from './AnswerWords';
 import { BoosterChip } from './BoosterChip';
-import { LessonResults, Stat, Stats } from './LessonResults';
+import { ListeningGate } from './ListeningGate';
+import { PlayerIntro } from './PlayerIntro';
+import { PlayerResults, ReviewResults } from './PlayerResults';
+import { ReportAnswerButton } from './ReportAnswerButton';
+import { TeachingStep } from './TeachingCards';
+import { initialPlayerState, isTestOut, lessonPlayerReducer, savedAnswers } from './lessonPlayer';
+import type { PlayerCompletion } from './lessonPlayer';
 import { playerMode } from './playerModes';
 import type { PlayerModeId } from './playerModes';
-import { PlayerIntro } from './PlayerIntro';
-import { ReportAnswerButton } from './ReportAnswerButton';
-import { useKeptAnswers, useReviewAnswers } from './savingAnswers';
-import { itemTile, newItems } from './teachingItems';
-
 import {
-  LISTENING_SKIP_MS,
-  initialPlayerState,
-  isTestOut,
-  lessonPlayerReducer,
-  savedAnswers,
-} from './lessonPlayer';
-import type { PlayerAction, PlayerCompletion, PlayerSession, PlayerState } from './lessonPlayer';
-
-// FR-071: Hanzi Writer loads only when a teaching card animates strokes (NFR-04 first load).
-const StrokeCanvas = lazy(() =>
-  import('../strokes/StrokeCanvas').then((m) => ({ default: m.StrokeCanvas })),
-);
-
-// NFR-31: every feedback color comes with an icon (and text).
-const icons = {
-  correct: <Check size={18} strokeWidth={3.5} />,
-  tryAgain: '!',
-  wrong: <X size={18} strokeWidth={3.5} />,
-};
-type Tone = keyof typeof icons;
-
-/** IF-12 (#451): from here up the action sits under the content, not at the bottom of the screen. */
-const WIDE = '@media (min-width: 768px)';
-
-// Product Spec section 2: full screen at all sizes, outside the tab layout.
-const Screen = styled.div`
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)} 0;
-  ${WIDE} {
-    padding: ${({ theme }) => theme.spacing(4)};
-    padding-top: ${({ theme }) => theme.spacing(8)};
-  }
-`;
-
-const Top = styled.header`
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing(3)};
-  margin-bottom: ${({ theme }) => theme.spacing(6)};
-  progress {
-    flex: 1;
-    height: 14px;
-  }
-`;
-
-const Close = styled(Link)`
-  ${({ theme }) => tapTarget(theme)};
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: -${({ theme }) => theme.spacing(2)};
-  border-radius: 50%;
-  color: ${({ theme }) => theme.colors.textMuted};
-  text-decoration: none;
-  &:hover {
-    color: ${({ theme }) => theme.colors.text};
-  }
-`;
-
-const Body = styled.main`
-  flex: 1;
-  padding-bottom: ${({ theme }) => theme.spacing(4)};
-  ${WIDE} {
-    flex: none;
-  }
-  &:focus {
-    outline: none;
-  }
-  > [role='note'] {
-    padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)};
-    border-radius: ${({ theme }) => theme.radii.medium};
-    background: ${({ theme }) => wash(theme, theme.colors.primary, 10)};
-    text-align: center;
-  }
-`;
-
-/**
- * The feedback and what to do next, one block: at the bottom of the screen on phones, tinted edge
- * to edge by how the answer was; directly under the content, as a card, from 768 px (IF-12).
- */
-const Dock = styled.div<{ tone: Tone | null }>`
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.spacing(3)};
-  margin: 0 -${({ theme }) => theme.spacing(4)};
-  padding: ${({ theme }) => theme.spacing(4)};
-  padding-bottom: max(${({ theme }) => theme.spacing(4)}, env(safe-area-inset-bottom));
-  background: ${({ tone, theme }) =>
-    tone ? wash(theme, theme.colors[tone], 14) : theme.colors.background};
-  /* On a short or zoomed screen it would hide the exercise (WCAG 1.4.10, 2.4.11). */
-  @media (max-height: 480px) {
-    position: static;
-  }
-  ${WIDE} {
-    position: static;
-    margin: 0;
-    padding: ${({ tone, theme }) => (tone ? theme.spacing(5) : `${theme.spacing(4)} 0`)};
-    border-radius: ${({ theme }) => theme.radii.large};
-  }
-  > p {
-    margin: 0;
-  }
-`;
-
-const Bar = styled.div<{ tone: Tone | null }>`
-  display: flex;
-  align-items: flex-start;
-  gap: ${({ theme }) => theme.spacing(3)};
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.35;
-  /* Empty, it still announces, but takes up no gap. */
-  &:empty {
-    margin-bottom: -${({ theme }) => theme.spacing(3)};
-  }
-  [aria-hidden] {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    margin-top: -2px;
-    border-radius: 50%;
-    background: ${({ tone, theme }) => (tone ? theme.colors[tone] : 'none')};
-    /* WCAG 1.4.11: the icon needs 3:1 on its tone. */
-    color: ${({ tone, theme }) =>
-      tone && contrastRatio(theme.colors[tone], '#ffffff') < 3 ? '#000000' : '#ffffff'};
-  }
-`;
-
-/** The answer's words and its sound, on one line where they fit. */
-const Said = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
-  &:empty {
-    display: none;
-  }
-  > p {
-    margin: 0;
-    font-size: 1.125rem;
-  }
-`;
-
-const Action = styled(Button)`
-  width: 100%;
-  min-height: 52px;
-  font-size: 1.0625rem;
-`;
-
-const DoneLink = Action.withComponent(Link);
-
-const Term = styled.p`
-  margin: ${({ theme }) => theme.spacing(2)} 0 ${({ theme }) => theme.spacing(5)};
-  font-size: 4rem;
-  line-height: 1.3;
-  text-align: center;
-`;
-
-/** FR-267: a whole saying, which has to fit a phone. */
-const Phrase = styled(Term)`
-  font-size: 2rem;
-  line-height: 1.6;
-`;
-
-/** Room for the readings above each line. */
-const Example = styled.dd`
-  line-height: 1.9;
-`;
-
-const Card = styled.div`
-  ${({ theme }) => panel(theme)};
-  padding: ${({ theme }) => theme.spacing(5)};
-  ${WIDE} {
-    max-height: 60dvh;
-    overflow-y: auto;
-  }
-  dl {
-    margin: 0;
-  }
-  ${Term} ~ dl,
-  ${Phrase} ~ dl {
-    text-align: center;
-  }
-  dt {
-    color: ${({ theme }) => theme.colors.textMuted};
-    font-size: ${({ theme }) => theme.fontSizes.small};
-  }
-  dd {
-    margin: 0 0 ${({ theme }) => theme.spacing(2)};
-    font-size: ${({ theme }) => theme.fontSizes.title};
-  }
-  caption {
-    color: ${({ theme }) => theme.colors.textMuted};
-    font-size: ${({ theme }) => theme.fontSizes.small};
-    text-align: start;
-  }
-  table {
-    margin-bottom: ${({ theme }) => theme.spacing(2)};
-    border-collapse: collapse;
-  }
-  th,
-  td {
-    padding: ${({ theme }) => theme.spacing(1)} ${({ theme }) => theme.spacing(3)}
-      ${({ theme }) => theme.spacing(1)} 0;
-    text-align: start;
-  }
-`;
-
-const Speakers = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing(2)};
-  ${Card} & {
-    margin-top: ${({ theme }) => theme.spacing(3)};
-    justify-content: center;
-  }
-`;
-
-const SkipButton = styled(Button)`
-  align-self: center;
-  color: ${({ theme }) => theme.colors.textMuted};
-`;
-
-const Saved = styled.div`
-  text-align: center;
-`;
-
-/** Product Spec section 5: a kanji's words, each as term, reading and meaning on one line. */
-const WordList = styled.ul`
-  padding: 0;
-  list-style: none;
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: ${({ theme }) => theme.spacing(2)};
-  }
-`;
-
-/** Product Spec section 6, FR-090: a teaching card's formation table; nothing when it has none. */
-function Formation({ rows, lang }: { rows: TeachingCardFields['formation']; lang: string }) {
-  const { t } = useTranslation();
-  if (!rows || rows.length === 0) return null;
-  return (
-    <table>
-      <caption>{t('player.formation')}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{t('player.wordType')}</th>
-          <th scope="col">{t('player.form')}</th>
-          <th scope="col">{t('player.example')}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, i) => (
-          <tr key={i}>
-            <th scope="row">
-              <MixedText text={row.wordType} lang={lang} />
-            </th>
-            <td lang={lang}>{row.form}</td>
-            <td lang={lang}>{row.example}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/**
- * FR-130: the item's server clip plays when the card speaks what the clip speaks (a word's
- * reading, a kana, #315); any other spoken text (a kanji's reading) uses the device voice.
- */
-function cardClip(card: TeachingCardData, spoken: string, plugin: LanguagePlugin) {
-  return spoken !== '' && plugin.itemReading(card.item) === spoken
-    ? ({ type: 'item', id: card.item.id } as const)
-    : null;
-}
-
-/**
- * FR-262, FR-047: which of the answers the server kept were wrong in the end (as the player graded
- * them: the last try alone), so a resumed session still brings those exercises back.
- */
-function missedAnswers(session: PlayerSession): number[] {
-  const answers = savedAnswers(session);
-  return session.exercises.flatMap((exercise, index) => {
-    const answer = answers[index];
-    if (!answer || !('attempts' in answer)) return [];
-    const plugin = plugins.get(pluginOf(exercise) || ('plugin' in session ? session.plugin : ''));
-    const last = { attempts: answer.attempts.slice(-1) };
-    return gradeResponse(exercise, last, plugin).result === 'wrong' ? [index] : [];
-  });
-}
-
-/** FR-139: how many cards and exercises ahead have their clips fetched. */
-const PRELOAD_AHEAD = 2;
-
-/** FR-139 (#454): the clips of the cards and exercises up next, the soonest first. */
-function upcomingClips(
-  { session, card, phase, queue }: PlayerState,
-  plugin: LanguagePlugin | undefined,
-): ClipOwner[] {
-  if (!session || !plugin || !['intro', 'teaching', 'answering', 'feedback'].includes(phase)) {
-    return [];
-  }
-  // A practice mode's cards (no section level) have no clips.
-  const taught = 'teachingCards' in session && 'sectionLevel' in session ? session : null;
-  const cards = taught?.teachingCards.slice(card, card + PRELOAD_AHEAD + 1) ?? [];
-  const ofCards = cards.flatMap((c): (ClipOwner | null)[] => {
-    const { spoken } = plugin.teachingCard(c.item, taught!.sectionLevel, {
-      facet: c.facet,
-      words: c.words,
-    });
-    return [
-      cardClip(c, spoken, plugin),
-      ...c.examples.map((e) => (e.sentenceId ? { type: 'sentence', id: e.sentenceId } : null)),
-    ] as (ClipOwner | null)[];
-  });
-  const ofExercises = queue
-    .slice(0, PRELOAD_AHEAD + 1)
-    .flatMap((index): (ClipOwner | null | undefined)[] => {
-      const exercise = session.exercises[index]!;
-      const { audio, promptWord, pairs } = exercise.payload as {
-        audio?: unknown;
-        promptWord?: PromptWord;
-        pairs?: { itemId?: number | null }[];
-      };
-      const items = [promptWord?.itemId, ...(pairs ?? []).map((pair) => pair.itemId)];
-      return [
-        audio ? audioOwner(audio) : null,
-        ...items.map((id): ClipOwner | null => (id ? { type: 'item', id } : null)),
-        exercise.answerClip,
-      ];
-    });
-  return [...ofCards, ...ofExercises].filter((owner) => !!owner);
-}
-
-/** Product Spec sections 4 and 6: one new item, as the course's plugin shows it (FR-141). */
-function TeachingCard(props: {
-  card: TeachingCardData;
-  plugin: LanguagePlugin;
-  sectionLevel: string;
-}) {
-  const { t } = useTranslation();
-  // Product Spec section 5: a kanji's meaning and reading cards each show their part (#237).
-  const { term, reading, meaning, spoken, formation } = props.plugin.teachingCard(
-    props.card.item,
-    props.sectionLevel,
-    { facet: props.card.facet, words: props.card.words },
-  );
-  const lang = props.plugin.code;
-  const wordClip = cardClip(props.card, spoken, props.plugin);
-  const exampleClip = (id: number | null): ClipOwner | null =>
-    id === null ? null : { type: 'sentence', id };
-  return (
-    <Card>
-      {/* The session has no targetLang; the plugin code is the language code (ja). */}
-      <Term>
-        <AnnotatedText plugin={props.plugin} tiles={[itemTile(props.card.item, term)]} />
-      </Term>
-      {props.card.strokeAnimation && (
-        <Suspense fallback={null}>
-          <StrokeCanvas itemKey={props.card.item.key} character={term} mode="animate" />
-        </Suspense>
-      )}
-      <dl>
-        {reading && (
-          <div>
-            <dt>{props.plugin.readingLabel ?? t('player.reading')}</dt>
-            <dd lang={lang}>{reading}</dd>
-          </div>
-        )}
-        {meaning && (
-          <div>
-            <dt>{t('player.meaning')}</dt>
-            <dd>
-              <MixedText text={meaning} lang={lang} />
-            </dd>
-          </div>
-        )}
-      </dl>
-      <Formation rows={formation} lang={lang} />
-      {props.card.words.length > 0 && (
-        <section aria-labelledby={`words-${props.card.item.id}-${props.card.facet}`}>
-          <h3 id={`words-${props.card.item.id}-${props.card.facet}`}>
-            <MixedText text={t('player.wordsUsing', { term })} lang={lang} />
-          </h3>
-          <WordList>
-            {props.card.words.map((word) => {
-              const fields = props.plugin.teachingCard(word, props.sectionLevel);
-              return (
-                <li key={word.id}>
-                  <AnnotatedText plugin={props.plugin} tiles={[itemTile(word, fields.term)]} />
-                  {fields.reading && <span lang={lang}>{fields.reading}</span>}
-                  {fields.meaning && <span>{fields.meaning}</span>}
-                </li>
-              );
-            })}
-          </WordList>
-        </section>
-      )}
-      {spoken && (
-        <Speakers>
-          <SpeakerButton what="word" reading={spoken} owner={wordClip} />
-          <SpeakerButton what="word" reading={spoken} owner={wordClip} slow />
-        </Speakers>
-      )}
-      {props.card.examples.map((example, i) => (
-        <div key={i}>
-          <dl>
-            <div>
-              <dt>{t('player.example')}</dt>
-              <dd lang={lang}>
-                {example.tiles.length > 0 ? (
-                  <AnnotatedText plugin={props.plugin} tiles={example.tiles} text={example.text} />
-                ) : (
-                  example.text
-                )}
-                <SentenceCredit credit={example.credit} side="sentence" />
-              </dd>
-              <dd>
-                {example.translation}
-                <SentenceCredit credit={example.credit} side="translation" />
-              </dd>
-            </div>
-          </dl>
-          <Speakers>
-            <SpeakerButton
-              what="example"
-              reading={props.plugin.readingOf(example.tiles)}
-              owner={exampleClip(example.sentenceId)}
-            />
-            <SpeakerButton
-              what="example"
-              reading={props.plugin.readingOf(example.tiles)}
-              owner={exampleClip(example.sentenceId)}
-              slow
-            />
-          </Speakers>
-        </div>
-      ))}
-    </Card>
-  );
-}
-
-/** FR-135: tells the player whether the device can speak, so it drops listening exercises. */
-/** FR-134: until when this learner can't listen; kept across lessons and reloads, per user. */
-const skipKey = (userId: number | undefined) => `manabi.listeningSkippedUntil.${userId ?? ''}`;
-function storedSkip(key: string): number {
-  try {
-    return Number(localStorage.getItem(key)) || 0;
-  } catch {
-    return 0; // Storage blocked: the skip lasts this page only.
-  }
-}
-
-/**
- * FR-134, FR-135: tells the player whether the device has a voice and whether the learner can't
- * listen now, and offers "can't listen now" on a listening exercise (`offer`). The skip lasts 15
- * minutes; skipped exercises are no answers, so they cost no accuracy.
- */
-function ListeningGate({
-  dispatch,
-  offer,
-  userId,
-}: {
-  dispatch: Dispatch<PlayerAction>;
-  offer: boolean;
-  userId: number | undefined;
-}) {
-  const { t } = useTranslation();
-  const { canSpeak } = useSpeech();
-  const key = skipKey(userId);
-  const [until, setUntil] = useState(() => storedSkip(key));
-  useEffect(() => dispatch({ type: 'canSpeak', canSpeak }), [dispatch, canSpeak]);
-  useEffect(() => {
-    const left = until - Date.now();
-    if (left <= 0) return;
-    dispatch({ type: 'listeningOff', off: true });
-    const timer = setTimeout(() => dispatch({ type: 'listeningOff', off: false }), left);
-    return () => clearTimeout(timer);
-  }, [dispatch, until]);
-  if (!offer) return null;
-  return (
-    <SkipButton
-      variant="quiet"
-      type="button"
-      onClick={() => {
-        const next = Date.now() + LISTENING_SKIP_MS;
-        try {
-          localStorage.setItem(key, String(next));
-        } catch {
-          // Storage blocked: the skip lasts this page only.
-        }
-        setUntil(next);
-      }}
-    >
-      {t('player.cantListen')}
-    </SkipButton>
-  );
-}
-
-/**
- * DR-12: an exercise's answer text, when its payload has one (typed, word bank, fill blank) and
- * it is in the course language. shortcut: a fill-blank speaks only the blank word, as `before`
- * and `after` have no stored readings; upgrade when they gain tiles.
- */
-function answerText(payload: unknown): AnswerText | undefined {
-  const { answer, accept, answerLanguage } = payload as {
-    answer?: AnswerText;
-    accept?: AnswerText[];
-    answerLanguage?: string;
-  };
-  return answerLanguage === 'base' ? undefined : (answer ?? accept?.[0]);
-}
-
-/**
- * FR-053's accuracy, computed here for a preview (FR-224), which records nothing: the whole
- * percentage of first-pass responses the shared grader counts right (near-misses count).
- */
-function previewAccuracy(
-  session: PlayerSession,
-  responses: CompletionResponse[],
-  plugin: LanguagePlugin,
-) {
-  // FR-134, FR-074: skipped exercises count neither way, as on the server.
-  const answered = session.exercises.flatMap((exercise, i) => {
-    const response = responses[i]!;
-    return 'skipped' in response ? [] : [{ exercise, response }];
-  });
-  const right = answered.filter(({ exercise, response }) => {
-    try {
-      return gradeResponse(exercise, response, plugin).result !== 'wrong';
-    } catch {
-      return false;
-    }
-  }).length;
-  return answered.length ? Math.round((100 * right) / answered.length) : 0;
-}
-
-/** What the session is: its intro's heading and the page's title. */
-function sessionTitle(t: TFunction, session: PlayerSession, plugin?: LanguagePlugin): string {
-  if ('drill' in session) {
-    const term = plugin?.teachingCard(session.item, session.sectionLevel).term ?? '';
-    return `${t('drill.title')} ${term}`;
-  }
-  if ('topic' in session) return t('topics.sessionTitle', { topic: session.topicTitle });
-  if ('storyTitle' in session) return t('stories.sessionTitle', { story: session.storyTitle });
-  if ('studyList' in session) return t('studyLists.sessionTitle', { name: session.studyListName });
-  if ('component' in session) return t('components.sessionTitle', { component: session.component });
-  if ('listening' in session) return t('listening.sessionTitle');
-  if ('script' in session) return t('characterPractice.sessionTitle', { title: session.title });
-  if ('practiceMode' in session) return session.modeTitle;
-  if ('challenge' in session) return t('challenge.title', { unit: session.unitTitle });
-  if ('unitId' in session) return t('testOut.title', { unit: session.unitTitle });
-  if ('sectionId' in session) return t('testOut.title', { unit: session.sectionTitle });
-  if ('lessonTitle' in session) return session.lessonTitle;
-  return t('area.review');
-}
-
-/** A review mixes courses, so each of its exercises names its own plugin. */
-const pluginOf = (exercise: object) => (exercise as Partial<ReviewExercise>).plugin;
-const unknownPlugin = (session: PlayerSession) =>
-  ('plugin' in session ? [session.plugin] : session.exercises.map(pluginOf)).find(
-    (id) => !plugins.has(id!),
-  );
+  missedAnswers,
+  pluginOf,
+  previewAccuracy,
+  sessionTitle,
+  unknownPlugin,
+} from './playerSession';
+import {
+  Action,
+  Bar,
+  Body,
+  Close,
+  Dock,
+  DoneLink,
+  Screen,
+  SkipButton,
+  Top,
+  icons,
+} from './playerStyles';
+import { useKeptAnswers, useReviewAnswers } from './savingAnswers';
+import { upcomingClips } from './upcomingClips';
 
 /**
  * FR-046, FR-047, FR-168, Product Spec section 4: the full-screen lesson player. Its route's `mode`
@@ -865,106 +287,8 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     // FR-260, FR-262: a resumed session has answers the server kept.
     const resumed = Object.keys(savedAnswers(session)).length > 0;
     actionLabel = t(resumed ? 'player.resume' : 'player.start');
-  } else if (phase === 'teaching' && session && 'practiceMode' in session && plugin) {
-    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path (FR-249: or for
-    // a picked option not learned yet), as given.
-    const card = session.teachingCards[state.card]!;
-    content = (
-      <>
-        <h1>{t('player.newItem', { n: state.card + 1, total: session.teachingCards.length })}</h1>
-        <Card>
-          {/* FR-267: a saying shows the readings of its words, and they can be tapped. */}
-          {card.termTiles ? (
-            <Phrase lang={plugin.code}>
-              <AnnotatedText plugin={plugin} text={card.term} tiles={card.termTiles} />
-            </Phrase>
-          ) : (
-            <Term lang={plugin.code}>{card.term}</Term>
-          )}
-          <dl>
-            {card.reading && (
-              <div>
-                <dt>{plugin.readingLabel ?? t('player.reading')}</dt>
-                <dd lang={plugin.code}>{card.reading}</dd>
-              </div>
-            )}
-            {card.meaning && (
-              <div>
-                <dt>{t('player.meaning')}</dt>
-                <dd>
-                  <MixedText text={card.meaning} lang={plugin.code} />
-                </dd>
-              </div>
-            )}
-            {card.details?.map(({ label, text, target }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                {target && (
-                  <Example lang={plugin.code}>
-                    <AnnotatedText plugin={plugin} text={target.text} tiles={target.tiles} />
-                  </Example>
-                )}
-                <dd>
-                  <MixedText text={text} lang={plugin.code} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-          {/* FR-249: a conjugation form's rules. */}
-          <Formation rows={card.formation} lang={plugin.code} />
-          {card.spoken && (
-            <Speakers>
-              <SpeakerButton what="word" reading={card.spoken} owner={null} />
-              <SpeakerButton what="word" reading={card.spoken} owner={null} slow />
-            </Speakers>
-          )}
-        </Card>
-      </>
-    );
-  } else if (
-    phase === 'teaching' &&
-    session &&
-    'teachingCards' in session &&
-    // A practice mode session (FR-246) has no section level; its cards are handled above.
-    'sectionLevel' in session &&
-    plugin
-  ) {
-    const cards = session.teachingCards;
-    const card = cards[state.card]!;
-    // A reading card comes back to an item already introduced; its heading says so.
-    const n = newItems(cards.slice(0, state.card + 1)).length;
-    const total = newItems(cards).length;
-    content = (
-      <>
-        <h1>
-          {card.refresher ? (
-            // FR-041 (#256): an item from an earlier lesson, shown again as a review.
-            <>
-              {t('player.refresher')}{' '}
-              <span lang={plugin.code}>
-                {plugin.teachingCard(card.item, session.sectionLevel).term}
-              </span>
-            </>
-          ) : card.facet === 'reading' ? (
-            <>
-              {t('player.readingOf')}{' '}
-              <span lang={plugin.code}>
-                {plugin.teachingCard(card.item, session.sectionLevel).term}
-              </span>
-            </>
-          ) : (
-            t('player.newItem', { n, total })
-          )}
-        </h1>
-        <TeachingCard
-          // A fresh card each time, so its stroke animation and audio start over.
-          key={state.card}
-          card={card}
-          plugin={plugin}
-          sectionLevel={session.sectionLevel}
-        />
-      </>
-    );
+  } else if (phase === 'teaching' && session && plugin) {
+    content = <TeachingStep session={session} index={state.card} plugin={plugin} />;
   } else if (exercise && plugin && (phase === 'answering' || phase === 'feedback')) {
     const Renderer = getExerciseRenderer(exercise.type);
     content = (
@@ -996,21 +320,7 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     content = <p role="alert">{apiErrorMessage(t, error)}</p>;
     actionLabel = t('player.retry');
   } else if (review && phase === 'completing') {
-    // FR-114: every answer is already saved; this only summarises the session.
-    content = (
-      <Saved>
-        <Confetti />
-        <h1>{t('review.done')}</h1>
-        <Stats>
-          <Stat kind="xp">{t('results.xpEarned', { count: saving.tally.xp })}</Stat>
-          <Stat kind="accuracy">
-            {t('player.accuracy', {
-              accuracy: Math.round((100 * saving.tally.right) / Math.max(1, saving.tally.first)),
-            })}
-          </Stat>
-        </Stats>
-      </Saved>
-    );
+    content = <ReviewResults tally={saving.tally} />;
   } else if (phase === 'completing') {
     content = error ? (
       <p role="alert">{apiErrorMessage(t, error)}</p>
@@ -1019,64 +329,13 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     );
     actionLabel = t('player.retry');
   } else if (phase === 'results' && state.completion) {
-    const { completion } = state;
     content = (
-      <Saved>
-        {(!('passed' in completion) || completion.passed) && <Confetti />}
-        <h1>
-          {'passed' in completion
-            ? t(
-                !completion.passed
-                  ? 'testOut.failed'
-                  : 'sectionId' in completion
-                    ? 'testOut.sectionPassed'
-                    : 'testOut.passed',
-                { pass: TEST_OUT_PASS_ACCURACY },
-              )
-            : 'unitId' in completion
-              ? t('challenge.done')
-              : 'itemKey' in completion ||
-                  'topicKey' in completion ||
-                  'storyKey' in completion ||
-                  'modeId' in completion ||
-                  'studyListId' in completion ||
-                  'component' in completion ||
-                  'listening' in completion ||
-                  'script' in completion
-                ? t('drill.done')
-                : roundsLeft && 'roundsDone' in completion
-                  ? t('player.roundDone', {
-                      round: completion.roundsDone,
-                      total: completion.rounds,
-                    })
-                  : t('area.lesson')}
-        </h1>
-        {/* FR-257: the lesson is complete, and the next one open, only after its last round. */}
-        {roundsLeft > 0 && <p>{t('player.roundsLeft', { count: roundsLeft })}</p>}
-        <Stats>
-          {'xpEarned' in completion && (
-            <Stat kind="xp">{t('results.xpEarned', { count: completion.xpEarned })}</Stat>
-          )}
-          <Stat kind="accuracy">{t('player.accuracy', { accuracy: completion.accuracy })}</Stat>
-        </Stats>
-        {'xpEarned' in completion ? (
-          <LessonResults
-            totalXp={completion.totalXp}
-            // FR-250: a lesson's taught items, each with "Add to list".
-            taught={
-              session && 'lessonTitle' in session && plugin
-                ? newItems(session.teachingCards).map((item) => ({
-                    key: item.key,
-                    term: plugin.teachingCard(item, session.sectionLevel).term,
-                  }))
-                : []
-            }
-            lang={plugin?.code}
-          />
-        ) : (
-          <p>{t('lessonEditor.previewNote')}</p>
-        )}
-      </Saved>
+      <PlayerResults
+        completion={state.completion}
+        roundsLeft={roundsLeft}
+        session={session}
+        plugin={plugin}
+      />
     );
   }
 
@@ -1109,21 +368,6 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     ) &&
     // A practice mode's exercises are plugin-generated with no stored exercise, item or lesson.
     !('practiceMode' in session);
-
-  // FR-135: hear the answer after feedback; choice exercises have no tiles, so no button yet.
-  const answer = phase === 'feedback' && exercise ? answerText(exercise.payload) : undefined;
-  // Some exercise types' `answer` is plain text, with no tiles.
-  const answerReading = answer && plugin ? plugin.readingOf(answer.tiles ?? []) : '';
-  // FR-093 (#76): once answered, the answer's words are tappable: its tiles, or a choice's
-  // options in the course language, each one item. Before, nothing of it is.
-  const choice =
-    phase === 'feedback' && exercise?.type === 'choice'
-      ? (exercise.payload as ChoicePayload)
-      : undefined;
-  const optionTiles = (choice?.options ?? []).flatMap(({ text, itemId }) => {
-    const tile = { surface: text, base: text, reading: text, itemId };
-    return itemId && plugin && plugin.lookupKeys([tile]).length > 0 ? [tile] : [];
-  });
 
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
@@ -1167,39 +411,9 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
                   </span>
                 )}
               </Bar>
-              <Said>
-                {answer?.tiles?.length && plugin ? (
-                  <p>
-                    {t('player.answerWords')}{' '}
-                    <AnnotatedText plugin={plugin} tiles={answer.tiles} text={answer.text} />
-                  </p>
-                ) : optionTiles.length > 0 && plugin ? (
-                  <p>
-                    {t('player.optionWords')}{' '}
-                    {optionTiles.map((tile) => (
-                      <Fragment key={tile.itemId}>
-                        <AnnotatedText plugin={plugin} tiles={[tile]} />{' '}
-                      </Fragment>
-                    ))}
-                  </p>
-                ) : null}
-                {answerReading && (
-                  <Speakers>
-                    {/* FR-130 (#276): the answer's server clip, when one says it. */}
-                    <SpeakerButton
-                      what="answer"
-                      reading={answerReading}
-                      owner={exercise?.answerClip}
-                    />
-                    <SpeakerButton
-                      what="answer"
-                      reading={answerReading}
-                      owner={exercise?.answerClip}
-                      slow
-                    />
-                  </Speakers>
-                )}
-              </Said>
+              {phase === 'feedback' && exercise && plugin && (
+                <AnswerWords exercise={exercise} plugin={plugin} />
+              )}
               {reportable && (
                 <ReportAnswerButton
                   key={state.step}
