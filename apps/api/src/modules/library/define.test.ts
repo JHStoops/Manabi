@@ -5,7 +5,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for tap-to-define (issue #76): FR-093, DR-12.
@@ -78,15 +78,7 @@ describeWithDb('define API', () => {
 
   async function signIn(role: 'learner' | 'admin' = 'learner') {
     await seedUser(pool(), { username: 'aiko', role, passwordHash: await hashPassword(PASSWORD) });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'aiko', password: PASSWORD },
-    });
-    return {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    return await sessionOf(app, 'aiko', PASSWORD);
   }
 
   const define = (session: object, tiles: Tile[], plugin = 'ja') =>

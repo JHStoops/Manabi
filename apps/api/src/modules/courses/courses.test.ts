@@ -4,7 +4,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import type { NewUser } from '../auth/queries';
 import { insertUnitCompletion } from './queries';
@@ -31,15 +31,7 @@ describeWithDb('courses API', () => {
   /** Signs a new user in and returns the request options carrying their session cookie. */
   async function as(overrides: Partial<NewUser>) {
     await seedUser(pool(), { passwordHash: await hashPassword(PASSWORD), ...overrides });
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: overrides.username, password: PASSWORD },
-    });
-    expect(response.statusCode).toBe(200);
-    const cookie = response.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
-    // Cookie-authenticated writes need a same-origin Origin header.
-    return { cookies: { [SESSION_COOKIE]: cookie }, headers: { origin: 'http://localhost:3000' } };
+    return await sessionOf(app, overrides.username!, PASSWORD);
   }
 
   /** A course with one section of two units; returns the course id and lesson ids by key. */

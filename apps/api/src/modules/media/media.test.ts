@@ -11,7 +11,7 @@ import { wav } from '../../test/audio';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { kokoroProvider } from './kokoro';
 
@@ -55,14 +55,9 @@ describeWithDb('media audio API', () => {
       tts,
     });
     await seedUser(pool(), { username: 'amy', passwordHash: await hashPassword(PASSWORD) });
-    const login = await current.app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'amy', password: PASSWORD },
-    });
-    const cookie = login.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
+    const { cookies } = await sessionOf(current.app, 'amy', PASSWORD);
     return (url: string, headers: Record<string, string> = {}) =>
-      current!.app.inject({ url, headers, cookies: { [SESSION_COOKIE]: cookie } });
+      current!.app.inject({ url, headers, cookies });
   }
 
   async function seedWord(written: string, reading: string): Promise<number> {

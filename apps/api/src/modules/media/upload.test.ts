@@ -12,7 +12,7 @@ import type { TestApp } from '../../test/app';
 import { wav } from '../../test/audio';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { sniffContainer } from './audioFiles';
 
@@ -65,12 +65,7 @@ describeWithDb('authoring audio uploads API', () => {
     current = await testApp({ pool: pool(), env: { MEDIA_DIR: mediaDir }, tts });
     const app = current.app;
     await seedUser(pool(), { username: role, role, passwordHash: await hashPassword(PASSWORD) });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: role, password: PASSWORD },
-    });
-    const cookie = login.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
+    const { cookies } = await sessionOf(app, role, PASSWORD);
     return (
       method: 'GET' | 'PUT' | 'DELETE',
       url: string,
@@ -80,7 +75,7 @@ describeWithDb('authoring audio uploads API', () => {
       app.inject({
         method,
         url: `/api/v1${url}`,
-        cookies: { [SESSION_COOKIE]: cookie },
+        cookies,
         headers: { origin: ORIGIN, ...headers, ...(body ? { 'content-type': body.type } : {}) },
         ...(body ? { payload: Buffer.from(body.bytes) } : {}),
       });

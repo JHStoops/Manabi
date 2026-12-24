@@ -8,7 +8,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for starting and resuming lesson sessions (issue #29): FR-041, FR-048, FR-050,
@@ -64,18 +64,10 @@ describeWithDb('lesson sessions API', () => {
         user.id,
       ]);
     }
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: username, password: PASSWORD },
-    });
-    const cookie = response.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
+    const session = await sessionOf(app, username, PASSWORD);
     return {
       userId: user.id,
-      session: {
-        cookies: { [SESSION_COOKIE]: cookie },
-        headers: { origin: 'http://localhost:3000' },
-      },
+      session,
     };
   }
 

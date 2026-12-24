@@ -7,7 +7,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { readPack, writePack } from '../content/packFiles';
 import { exportPack, importPack } from '../content/service';
@@ -16,7 +16,6 @@ import { importKanjidic2 } from '../imports/service';
 // API tests for /authoring/items (#42): FR-221, DR-06, DR-09, FR-006.
 
 const PASSWORD = 'correct horse battery';
-const ORIGIN = 'http://localhost:3000';
 const FIXTURE = join(__dirname, '../../test/fixtures/ja-en');
 const KANJIDIC2 = join(__dirname, '../../../../../packages/importers/fixtures/kanjidic2.xml');
 
@@ -33,18 +32,12 @@ describeWithDb('item editor API', () => {
     current = await testApp({ pool: pool(), env: {} });
     const app: FastifyInstance = current.app;
     await seedUser(pool(), { username: role, role, passwordHash: await hashPassword(PASSWORD) });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: role, password: PASSWORD },
-    });
-    const cookie = login.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
+    const session = await sessionOf(app, role, PASSWORD);
     return (method: 'GET' | 'POST' | 'PATCH', url: string, payload?: object) =>
       app.inject({
         method,
         url: `/api/v1/authoring/items${url}`,
-        cookies: { [SESSION_COOKIE]: cookie },
-        headers: { origin: ORIGIN },
+        ...session,
         ...(payload ? { payload } : {}),
       });
   }

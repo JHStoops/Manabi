@@ -6,7 +6,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { importJmdict } from '../imports/service';
 
@@ -36,12 +36,7 @@ describeWithDb('dictionary API (FR-263, FR-264)', () => {
     );
     await importJmdict(pool(), { courseKey: 'ja-en', file });
     await seedUser(pool(), { username: 'reader', passwordHash: await hashPassword(PASSWORD) });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'reader', password: PASSWORD },
-    });
-    cookies = { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value };
+    ({ cookies } = await sessionOf(app, 'reader', PASSWORD));
   });
 
   afterEach(async () => {

@@ -5,7 +5,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { updateItemOverrides } from '../authoring/itemsService';
 import { backfillLibraryFields } from './service';
@@ -126,15 +126,7 @@ describeWithDb('library API', () => {
       role,
       passwordHash: await hashPassword(PASSWORD),
     });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: username, password: PASSWORD },
-    });
-    const session = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const session = await sessionOf(app, username, PASSWORD);
     return { userId: user.id, session };
   }
 

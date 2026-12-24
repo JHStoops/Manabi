@@ -7,7 +7,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for pins in reviews (issues #241, #254, #255): FR-114, FR-229, SDD section 6. A pin
@@ -88,15 +88,7 @@ describeWithDb('item-level pins in reviews (#241)', () => {
        VALUES ($1, $2, 'meaning', 2, now() - interval '1 hour')`,
       [user.id, itemId],
     );
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'aiko', password: PASSWORD },
-    });
-    session = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    session = await sessionOf(app, 'aiko', PASSWORD);
   });
 
   afterEach(async () => {

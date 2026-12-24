@@ -3,7 +3,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // FR-230, NFR-62 (#81): GET /datasets lists each importer's latest successful run.
@@ -51,15 +51,11 @@ describeWithDb('GET /datasets', () => {
       username: 'learner',
       passwordHash: await hashPassword('a long pass'),
     });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'learner', password: 'a long pass' },
-    });
+    const { cookies } = await sessionOf(app, 'learner', 'a long pass');
     const response = await app.inject({
       method: 'GET',
       url: '/api/v1/datasets',
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
+      cookies,
     });
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({

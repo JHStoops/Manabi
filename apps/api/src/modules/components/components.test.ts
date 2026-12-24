@@ -14,7 +14,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for study by component (#294): FR-248, FR-241, FR-041, FR-050, FR-058, FR-221.
@@ -161,17 +161,9 @@ describeWithDb('components API', () => {
     for (const id of courseIds) {
       await sql(`INSERT INTO enrollments (user_id, course_id) VALUES ($1, $2)`, [user.id, id]);
     }
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: username, password: PASSWORD },
-    });
     return {
       userId: user.id,
-      session: {
-        cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-        headers: { origin: 'http://localhost:3000' },
-      },
+      session: await sessionOf(app, username, PASSWORD),
     };
   }
 

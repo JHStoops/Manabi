@@ -5,7 +5,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedItems, seedLesson, seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for detached pins (#286): FR-229, SDD section 6. A sentence pin is detached when its
@@ -34,15 +34,7 @@ describeWithDb('detached pins in authoring API', () => {
       role: 'admin',
       passwordHash: await hashPassword(PASSWORD),
     });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'admin', password: PASSWORD },
-    });
-    admin = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    admin = await sessionOf(app, 'admin', PASSWORD);
     const courseId = await seedCourse(pool());
     ({ lessonId } = await seedLesson(pool(), courseId));
     [water, dog] = (await seedItems(pool(), courseId, 2)) as [number, number];
