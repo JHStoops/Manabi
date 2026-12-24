@@ -113,6 +113,26 @@ describeWithDb('weekly leaderboard', () => {
     expect((await getLeaderboard(pool(), after, UTC)).entries[0]?.xp).toBe(20);
   });
 
+  it('reads the board anew every time with LEADERBOARD_CACHE_SECONDS=0', async () => {
+    const a = await learner('a');
+    const { app, close } = await testApp({ pool: pool(), env: { LEADERBOARD_CACHE_SECONDS: '0' } });
+    try {
+      const passwordHash = await hashPassword('correct horse battery');
+      await seedUser(pool(), { username: 'viewer', timeZone: UTC, passwordHash });
+      const { cookies } = await sessionOf(app, 'viewer', 'correct horse battery');
+      const xp = async () => {
+        const board = await app.inject({ method: 'GET', url: '/api/v1/leaderboard', cookies });
+        return board.json().entries[0]?.xp;
+      };
+      await earn(a, 1, new Date().toISOString());
+      expect(await xp()).toBe(10);
+      await earn(a, 1, new Date().toISOString());
+      expect(await xp()).toBe(20);
+    } finally {
+      await close();
+    }
+  });
+
   it('writes ranks and top-three badges once at the week boundary', async () => {
     const who = [await learner('a'), await learner('b'), await learner('c'), await learner('d')];
     await earn(who[0]!, 4, '2026-11-24T10:00:00Z');

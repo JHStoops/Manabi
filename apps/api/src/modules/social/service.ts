@@ -111,7 +111,6 @@ export const markNudgesSeen = q.markNudgesSeen;
 /** FR-181: weeks run in the server's time zone (the deployment's TZ, also used for cron). */
 export const serverTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-const CACHE_MS = 30_000;
 // shortcut: per-process cache, so each API instance may differ for up to 30 s; fine for one
 // server. Move the cache to the database if the API ever runs more than one instance.
 let cache: { at: number; weekStart: string; board: Leaderboard } | null = null;
@@ -122,15 +121,17 @@ export const clearLeaderboardCache = () => {
 };
 
 /**
- * FR-180: XP earned this week across all courses by opted-in learners, cached for 30 seconds.
+ * FR-180: XP earned this week across all courses by opted-in learners, cached for
+ * `cacheSeconds` (LEADERBOARD_CACHE_SECONDS; 0 reads it anew every time).
  * Everyone sees the same board, so opted-out learners can look but are not listed.
  */
 export async function getLeaderboard(
   db: Queryable,
   now: Date = new Date(),
   timeZone = serverTimeZone(),
+  cacheSeconds = 30,
 ): Promise<Leaderboard> {
-  if (cache && now.getTime() - cache.at < CACHE_MS && now.getTime() >= cache.at) {
+  if (cache && now.getTime() - cache.at < cacheSeconds * 1000 && now.getTime() >= cache.at) {
     return cache.board;
   }
   const { start: weekStart } = await weekOf(db, now, timeZone);

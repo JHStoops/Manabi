@@ -1,7 +1,8 @@
 # Core flows covered by Playwright (#431)
 
 The suite runs before every push, so the list stays short. Each flow has one spec; every spec runs
-on desktop and mobile. These replace manual click-through checks of new screens.
+on desktop and mobile, side by side, so a spec makes its own learner and never relies on another
+spec's. These replace manual click-through checks of new screens.
 
 | Spec                       | Flow                                                                    | Why                                                           |
 | -------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -20,4 +21,5 @@ Not covered here, on purpose: vocabulary, grammar and listening lessons (the fix
 none; API tests cover them), streak freezes over two weeks (needs date travel; unit tests cover
 the rules), backup restore (operational drill).
 
-Run time of the full suite (`npm run e2e --workspace @manabi/web`): 1m19s before and 1m19s after adding `access.spec.ts`.
+Run time of the full suite (`npm run e2e --workspace @manabi/web`), build included: 1m50s on 4 cores, one
+test per core.
