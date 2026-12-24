@@ -194,6 +194,11 @@ const RARE: ReadonlySet<string> = new Set([
   'сине́й verb',
   'хороше́й verb',
   'свеже́й verb',
+  'забра́л noun',
+  'здоро́во adjective',
+  'кру́гом noun',
+  'ко́рме noun',
+  'наря́ду noun',
   'мо́жет adverb',
   'о́на adjective',
   'по́мочь noun',
@@ -212,7 +217,7 @@ const RARE: ReadonlySet<string> = new Set([
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
 const RARE_BASES = words(
-  'деть чаять гот воздуха усталь леса старое новое зубрила урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный троп яблонь наслать хора большее многий разуметься метода',
+  'деть чаять гот воздуха усталь леса старое новое зубрила урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный троп яблонь наслать хора иже купа большее многий разуметься метода',
 );
 
 /** Present participles that are words of their own; the others are forms of their verb. */
@@ -245,7 +250,7 @@ function fit(reading: Reading, place: Place): number {
   // The names of letters: а, в, о.
   if (tag === 'noun' && surface.length === 1) score -= 10;
   if (RARE.has(`${reading.reading ?? surface} ${tag}`) || RARE_BASES.has(reading.baseForm ?? ''))
-    score -= 8;
+    score -= 14;
   // Свеже́й for свежее is only said; све́жей рыбы is what is written.
   if (reading.pos.includes('comparative') && surface.endsWith('ей')) score -= 8;
   // Са́мого лучшего, с са́мого утра is of самый; самого́ stands alone.
@@ -262,7 +267,7 @@ function fit(reading: Reading, place: Place): number {
     before === 'на' &&
     !nounAt(after, (r) => formOf(r) === 'n')
   )
-    score += 14;
+    score += 20;
   // Я уже́ до́ма: at home; houses have a word that says so.
   if (reading.reading === 'дома́') score -= 3;
   // Танцу́ющая же́нщина: of танцевать, though dictionaries list some as adjectives or nouns too.
@@ -308,6 +313,10 @@ function fit(reading: Reading, place: Place): number {
   if (reading.pos[1] === 'participle') score -= 2;
   // Он зол, not “of ashes”. Обычно and the like stay adverbs.
   if (reading.pos[1] === 'short' && reading.pos[2] !== 'n' && !hasVerb && !small) score += 2;
+  // Доро́га хорошая: the road; дорога́ is dear.
+  if (surface === 'дорога' && reading.pos[1] === 'short' && isWord(after)) {
+    score -= readingsOf(after).some((r) => isDescribing(r) && formOf(r) === 'f') ? 6 : 0;
+  }
   if (reading.pos[1] === 'paucal') score += amount === 'two' ? 2 : -6;
   // Мой дом, not “wash!”; пять, not “back away!”.
   if (reading.pos[1] === 'imperative') score += !starts ? -4 : asks ? -1 : 1;

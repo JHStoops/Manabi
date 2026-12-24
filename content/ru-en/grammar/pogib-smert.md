@@ -26,9 +26,6 @@ detection:
   - - base: погибать
       pos:
         - verb
-  - - base: умереть
-      pos:
-        - verb
   - - base: выжить
       pos:
         - verb

@@ -19,9 +19,6 @@ formation:
     form: чини́ть, отремонти́ровать + accusative
     example: почи́нка
 detection:
-  - - base: сломать
-      pos:
-        - verb
   - - base: испортить
       pos:
         - verb

@@ -20,9 +20,6 @@ formation:
   - wordType: advice to all
     form: imperative
     example: Век живи́ — век учи́сь.
-detection:
-  - - base: труд
-  - - base: пруд
 ---
 
 Proverbs are small poems with a grammar of their own. Four patterns cover most of them:

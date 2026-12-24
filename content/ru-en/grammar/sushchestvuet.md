@@ -25,9 +25,6 @@ detection:
       pos:
         - verb
   - - base: смысл
-  - - base: являться
-      pos:
-        - verb
 ---
 
 Written Russian has formal ways to say "there is":

@@ -23,9 +23,6 @@ detection:
   - - base: исследовать
       pos:
         - verb
-  - - base: использовать
-      pos:
-        - verb
   - - base: организовать
       pos:
         - verb

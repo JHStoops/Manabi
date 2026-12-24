@@ -19,9 +19,6 @@ formation:
   - wordType: too much
     form: сли́шком мно́го + genitive
     example: сли́шком мно́го лжи
-detection:
-  - - base: слишком
-  - - base: чтобы
 ---
 
 "Too … to do something" is **сли́шком …, что́бы** + **infinitive**, with a comma:

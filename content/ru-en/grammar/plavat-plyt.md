@@ -23,9 +23,6 @@ detection:
   - - base: плыть
       pos:
         - verb
-  - - base: плавать
-      pos:
-        - verb
   - - base: прыгнуть
       pos:
         - verb

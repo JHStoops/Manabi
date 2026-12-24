@@ -26,12 +26,6 @@ detection:
   - - base: одевать
       pos:
         - verb
-  - - base: надеть
-      pos:
-        - verb
-  - - base: надевать
-      pos:
-        - verb
 ---
 
 Two verbs that even Russians mix up:

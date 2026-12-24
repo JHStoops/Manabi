@@ -24,10 +24,6 @@ detection:
   - - base: надлежать
       pos:
         - verb
-  - - base: подлежать
-      pos:
-        - verb
-  - - base: просьба
 ---
 
 Forms and notices avoid "you" and hide the one who orders:

@@ -19,9 +19,6 @@ formation:
   - wordType: both, and
     form: как …, так и …
     example: как джаз, так и хор
-detection:
-  - - base: то
-  - - base: громко
 ---
 
 **То …, то …** switches between two states:

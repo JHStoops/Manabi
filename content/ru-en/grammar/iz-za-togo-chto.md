@@ -23,7 +23,6 @@ detection:
   - - base: из-за
     - base: то
     - base: что
-  - - base: из-за
 ---
 
 A preposition needs a noun. To put a whole sentence after it, use the right case of **то**, then **что**:

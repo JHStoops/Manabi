@@ -22,12 +22,6 @@ formation:
     form: научи́ться + infinitive
     example: научи́ться пла́вать
 detection:
-  - - base: учить
-      pos:
-        - verb
-  - - base: учиться
-      pos:
-        - verb
   - - base: изучать
       pos:
         - verb

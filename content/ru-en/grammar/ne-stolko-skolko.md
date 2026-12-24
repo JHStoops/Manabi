@@ -19,9 +19,6 @@ formation:
   - wordType: as many … as
     form: сто́лько же, ско́лько
     example: сто́лько же, ско́лько вчера́
-detection:
-  - - base: столько
-  - - base: сколько
 ---
 
 To correct an impression, use **не сто́лько …, ско́лько …** "not so much … as …":

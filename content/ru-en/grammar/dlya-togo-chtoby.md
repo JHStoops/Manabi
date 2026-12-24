@@ -21,7 +21,6 @@ formation:
     example: для рабо́ты
 detection:
   - - base: для того чтобы
-  - - base: чтобы
 ---
 
 **Для того́ что́бы** is a longer, clearer **что́бы**: "in order to". It suits writing and explanations.

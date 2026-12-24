@@ -20,7 +20,6 @@ formation:
     form: угрожа́ть + dative; возде́йствовать на + accusative
     example: Леса́м угрожа́ет за́суха.
 detection:
-  - - base: результат
   - - base: вследствие
 ---
 

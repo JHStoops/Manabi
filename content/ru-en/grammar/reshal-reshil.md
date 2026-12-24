@@ -20,9 +20,6 @@ formation:
   - wordType: can do it or not
     form: 'imperfective: process, perfective: result'
     example: сдава́л экза́мен, но не сдал
-detection:
-  - - pos:
-        - verb
 ---
 
 Two aspects in one sentence play against each other: the imperfective is the attempt, the perfective is the success.

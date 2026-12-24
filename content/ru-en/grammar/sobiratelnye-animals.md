@@ -22,7 +22,6 @@ formation:
 detection:
   - - base: двое
   - - base: трое
-  - - base: четверо
 ---
 
 Besides **два, три, четы́ре** there are **дво́е, тро́е, че́тверо**. They count a small group and take the **genitive plural**. Use them for:

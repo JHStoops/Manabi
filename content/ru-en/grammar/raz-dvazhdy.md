@@ -20,7 +20,6 @@ formation:
     form: три́жды
     example: Он три́жды вы́играл.
 detection:
-  - - base: раз
   - - base: трижды
 ---
 

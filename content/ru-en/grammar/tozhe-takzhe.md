@@ -20,7 +20,6 @@ formation:
     form: и ещё
     example: И ещё чай, пожа́луйста.
 detection:
-  - - base: тоже
   - - base: также
 ---
 

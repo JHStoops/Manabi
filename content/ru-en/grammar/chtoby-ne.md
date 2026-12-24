@@ -23,7 +23,6 @@ formation:
 detection:
   - - base: чтобы
     - base: не
-  - - base: чтобы
 ---
 
 Purpose with a "not":

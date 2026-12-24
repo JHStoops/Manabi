@@ -23,9 +23,6 @@ detection:
   - - base: нужный
     - pos:
         - adjective
-  - - surface: нужен
-  - - surface: нужна
-  - - surface: нужны
 ---
 
 "I need a doctor" is literally "to me a doctor is necessary": the person is in the **dative**, the thing is the subject. So **ну́жен** agrees with the thing:

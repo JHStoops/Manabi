@@ -21,7 +21,6 @@ formation:
     form: обяза́ть + accusative + infinitive
     example: суд обяза́л его́ плати́ть
 detection:
-  - - base: обязанный
   - - base: вправе
   - - base: вынужденный
 ---

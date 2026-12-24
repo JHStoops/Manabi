@@ -20,10 +20,11 @@ formation:
     form: необходи́мый, незабыва́емый
     example: незабыва́емый день
 detection:
-  - - base: любимый
-  - - base: производить
-      pos:
+  - - pos:
         - verb
+        - participle
+        - present
+        - passive
 ---
 
 A third participle, for something that **is being done** or is always done. Take the **мы**-form of an imperfective verb and add an adjective ending:

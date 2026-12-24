@@ -1,7 +1,8 @@
 # Authoring the ru-en content pack
 
-This course has no topics, stories, blocked words or written example sentences yet. Its example
-sentences come from Tatoeba.
+This course has no topics, stories or blocked words yet. Its example sentences come from Tatoeba, and
+`sentences.yaml` adds one for each word that Tatoeba's import leaves without any (`manabi pack gaps
+ru-en` lists them). They are `unreviewed` until a fluent speaker has read them.
 
 The pack format, lesson and exercise types, rounds, overrides, sentences and topics are the same for
 every course: read [the guide of the Japanese pack](../ja-en/AUTHORING.md) first. This page holds only
@@ -32,7 +33,9 @@ checks it. `plan/<level>.md` assigns every word to one lesson and lists the gram
   `instrumental-singular`, `plural-nouns`, `genitive-plural`, `plural-cases`, `adjective-agreement`,
   `present-tense`, `past-tense`, `future-perfective`, `imperative`.
 - `detection` uses the tags of the Russian word splitter: `pos: [noun, prepositional, s]`,
-  `[verb, present, 1s]`, `[verb, past, f]`.
+  `[verb, present, 1s]`, `[verb, past, f]`. Detect only what is new on the page: a sentence with a point
+  above the level of its words stays out of normal lessons, so a pattern for something taught earlier
+  (_если_, on a B2 page about _даже если_) would take easy sentences away from beginners.
 
 ## Exercises
 

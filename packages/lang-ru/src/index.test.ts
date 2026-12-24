@@ -255,6 +255,15 @@ describe('sentences', () => {
     'С са́мого утра́ начался́ дождь.',
     'Сейча́с семь часо́в утра́.',
     'По утра́м он бе́гает.',
+    'Температу́ра упа́ла ни́же нуля́.',
+    'Коменда́нт общежи́тия забра́л ключи́.',
+    'Мы здо́рово отдохну́ли.',
+    'В на́шем купе́ три челове́ка.',
+    'Круго́м был лес.',
+    'На корме́ виси́т флаг.',
+    'Наряду́ с му́зыкой он лю́бит жи́вопись.',
+    'Доро́га хоро́шая.',
+    'Э́та кни́га мне о́чень дорога́.',
     'Тури́сты пошли́ вглубь ле́са.',
     'Мы жда́ли часа́ два.',
     'Я жил там го́да три.',
@@ -365,6 +374,7 @@ describe('looking up', () => {
     expect(russian.lookupKeys([tile('имел', 'иметь'), tile('место', 'место')])).toContain(
       'ru:word:иметь_место',
     );
+    expect(russian.lookupKeys([tile('Медленно', 'медленный')])[0]).toBe('ru:word:медленно');
     expect(russian.lookupKeys([tile('12', '12')])).toEqual([]);
   });
   it('finds a word by any form, with or without marks (FR-075)', () => {
@@ -374,6 +384,16 @@ describe('looking up', () => {
     expect(russian.libraryFields(item('grammar', { pattern: 'ещё', meaning: 'still' })).terms).toEqual(['еще', 'still']); // prettier-ignore
     expect(russian.libraryFields({ type: 'word', data: {} }).terms).toEqual([]);
   });
+  it('looks for an adverb or a comparative as a word of its own first (FR-235)', () => {
+    const forms = (surface: string, base: string) =>
+      russian.tileForms!({ surface, base, reading: surface });
+    expect(forms('Медленно', 'медленный')).toEqual(['медленно', 'медленный']);
+    expect(forms('лучше', 'хорошо')).toEqual(['лучше', 'хорошо']);
+    expect(forms('экономически', 'экономический')).toEqual(['экономически', 'экономический']);
+    expect(forms('главное', 'главный')).toEqual(['главный']);
+    expect(forms('окне', 'окно')).toEqual(['окно']);
+  });
+
   it('matches a listed word by its other spellings (FR-235)', () => {
     const zero = word('ноль', 'number', 'zero', { spellings: ['нуль'] });
     expect(russian.wantedForms!({ written: 'ноль', reading: '' }, zero.data)).toEqual(['ноль', 'нуль']); // prettier-ignore

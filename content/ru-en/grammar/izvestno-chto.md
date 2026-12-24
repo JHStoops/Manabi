@@ -22,9 +22,6 @@ formation:
     example: рассказа́ть подро́бно
 detection:
   - - base: известно
-  - - base: известный
-      pos:
-        - adjective
   - - base: неизвестно
 ---
 

@@ -19,16 +19,6 @@ formation:
   - wordType: agrees with its noun
     form: сде́лавшего, сде́лавшей
     example: с челове́ком, сде́лавшим э́то
-detection:
-  - - base: сделать
-      pos:
-        - verb
-  - - base: потеряться
-      pos:
-        - verb
-  - - base: написать
-      pos:
-        - verb
 ---
 
 "The engineer who developed this model" can shrink to **инжене́р, разрабо́тавший э́ту моде́ль**.

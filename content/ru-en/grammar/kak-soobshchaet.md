@@ -21,9 +21,6 @@ formation:
     form: я́кобы
     example: Он я́кобы ничего́ не знал.
 detection:
-  - - base: сообщать
-      pos:
-        - verb
   - - base: по
     - base: данные
   - - base: по

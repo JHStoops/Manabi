@@ -21,7 +21,6 @@ formation:
     example: Веди́ себя́ хорошо́!
 detection:
   - - base: вести себя
-  - - base: себя
 ---
 
 **Вести́ себя́** (literally "to lead oneself") is "to behave". It needs a word that says how:

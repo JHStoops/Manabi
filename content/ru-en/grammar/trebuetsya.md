@@ -26,7 +26,6 @@ detection:
   - - base: потребоваться
       pos:
         - verb
-  - - base: нужный
 ---
 
 Job ads begin with **тре́буется** (is required) or **тре́буются** (are required):

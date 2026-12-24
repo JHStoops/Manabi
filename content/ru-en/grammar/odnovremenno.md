@@ -21,7 +21,6 @@ formation:
     example: Жди, пока́ я не позвоню́.
 detection:
   - - base: одновременно
-  - - base: пока
 ---
 
 Two things at the same moment:

@@ -20,9 +20,6 @@ formation:
     form: стара́ться, постара́ться + infinitive
     example: Я стара́юсь поня́ть.
 detection:
-  - - base: уметь
-      pos:
-        - verb
   - - base: суметь
       pos:
         - verb

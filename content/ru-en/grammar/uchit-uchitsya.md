@@ -20,12 +20,6 @@ formation:
     form: изуча́ть + accusative; учи́ться в, на
     example: изуча́ть исто́рию
 detection:
-  - - base: учить
-      pos:
-        - verb
-  - - base: учиться
-      pos:
-        - verb
   - - base: обучать
       pos:
         - verb

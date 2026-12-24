@@ -20,12 +20,6 @@ formation:
     form: при-, у-, от-, под-
     example: Он отошёл от окна́.
 detection:
-  - - base: бежать
-      pos:
-        - verb
-  - - base: бегать
-      pos:
-        - verb
   - - base: убежать
       pos:
         - verb

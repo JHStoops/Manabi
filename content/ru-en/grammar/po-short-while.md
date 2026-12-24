@@ -26,9 +26,6 @@ detection:
   - - base: поиграть
       pos:
         - verb
-  - - base: погулять
-      pos:
-        - verb
 ---
 
 Put **по-** before a verb of activity and it means "to do it for a while, a little":

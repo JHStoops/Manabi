@@ -11,7 +11,15 @@ import { checkAnswer, normalizeAnswer } from './answer';
 import { exampleSentences } from './exampleSentences';
 import { casesMode, conjugationMode } from './formsMode';
 import { itemSchemas } from './itemSchemas';
-import { libraryFields, lookupKeys, phrases, searchKey, wantedForms, wordKey } from './lookup';
+import {
+  libraryFields,
+  lookupKeys,
+  phrases,
+  searchKey,
+  tileForms,
+  wantedForms,
+  wordKey,
+} from './lookup';
 import { numbersMode } from './numbers';
 import { disambiguate, segment } from './segment';
 import { annotate } from './stress';
@@ -64,6 +72,7 @@ export const russian: LanguagePlugin = {
   exampleSentences,
   segment,
   wantedForms,
+  tileForms,
   detectGrammar: (tokens, points) => matchGrammar(disambiguate(tokens), points),
   practiceModes: [alphabetMode, casesMode, conjugationMode, numbersMode],
 };

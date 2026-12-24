@@ -20,16 +20,6 @@ formation:
   - wordType: just in case
     form: на вся́кий слу́чай
     example: на вся́кий слу́чай
-detection:
-  - - base: упасть
-      pos:
-        - verb
-  - - base: забыть
-      pos:
-        - verb
-  - - base: потерять
-      pos:
-        - verb
 ---
 
 A forbidden action takes the **imperfective**: **Не бе́гай! Не кури́! Не открыва́й окно́!**

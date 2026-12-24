@@ -22,9 +22,6 @@ formation:
 detection:
   - - base: задержанный
   - - base: подозреваемый
-  - - base: найти
-      pos:
-        - verb
 ---
 
 You know the short forms: **Дверь закры́та. Письмо́ напи́сано.** They stand after the noun like a verb. The **full** form stands _with_ a noun, like an adjective, and changes with it:

@@ -25,9 +25,6 @@ detection:
   - - base: останавливать
       pos:
         - verb
-  - - base: остановиться
-      pos:
-        - verb
 ---
 
 With an object, without **-ся**; without an object, with **-ся**:

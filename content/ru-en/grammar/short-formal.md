@@ -24,7 +24,6 @@ detection:
   - - base: свойственный
   - - base: подобный
   - - base: возможный
-  - - base: важный
 ---
 
 Formal texts prefer **short adjectives** after the noun; they sound like a conclusion:

@@ -21,7 +21,6 @@ formation:
     example: Кури́ть вре́дно.
 detection:
   - - base: необходимо
-  - - base: стоить
 ---
 
 Advice, from weak to strong:

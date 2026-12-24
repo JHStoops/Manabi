@@ -20,11 +20,6 @@ formation:
   - wordType: visit places
     form: побыва́ть в, на + prepositional
     example: побыва́ть в музе́е
-detection:
-  - - base: раз
-      pos:
-        - noun
-  - - base: ни
 ---
 
 Two tiny phrases that must not be mixed up:

@@ -21,7 +21,6 @@ formation:
     form: present for what still goes on
     example: С тех пор я живу́ здесь.
 detection:
-  - - base: пора
   - - base: с
     - base: пора
 ---

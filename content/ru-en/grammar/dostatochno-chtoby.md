@@ -22,7 +22,6 @@ formation:
 detection:
   - - base: достаточно
     - base: чтобы
-  - - base: достаточно
 ---
 
 "Enough to …" mirrors "too … to …": **доста́точно**, a comma, and **что́бы**:

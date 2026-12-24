@@ -20,12 +20,6 @@ formation:
   - wordType: impossible or not allowed
     form: нельзя́ + perfective / imperfective
     example: нельзя́ откры́ть / открыва́ть
-detection:
-  - - base: стоить
-  - - base: нельзя
-  - - base: перестать
-      pos:
-        - verb
 ---
 
 Some words decide the aspect of the infinitive after them.

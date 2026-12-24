@@ -20,8 +20,6 @@ formation:
   - wordType: need not
     form: не на́до + imperfective
     example: Не на́до ждать.
-detection:
-  - - base: нельзя
 ---
 
 **Нельзя́** has two meanings, and the aspect of the infinitive tells them apart:
