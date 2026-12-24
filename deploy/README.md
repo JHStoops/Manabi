@@ -2,6 +2,38 @@
 
 Manabi runs with Docker Compose inside a Proxmox LXC, behind your existing Nginx Proxy Manager (NPM). There is no bundled reverse proxy. Any Linux host with Docker works too (skip step 1 below), as does any reverse proxy that serves the app over HTTPS.
 
+## Without Docker: the Proxmox script
+
+`community-scripts/` holds an install and update script in the format of [community-scripts.org](https://community-scripts.org). It creates a Debian 13 LXC and installs everything directly on it: PostgreSQL 17, the app, the worker, Kokoro and the Japanese course. Docker Compose, described in the rest of this page, stays the main way to run Manabi; there is no automatic move from one to the other. In the Proxmox host's shell:
+
+```sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/JHStoops/Manabi/main/deploy/community-scripts/ct/manabi.sh)"
+```
+
+It warns that the source is not an official community-scripts repository, and asks for the public HTTPS URL. Then set up [Nginx Proxy Manager](#nginx-proxy-manager) with the container's IP and port 3000. The admin login is in `~/manabi.creds` in the container.
+
+- **Update:** type `update` in the container. It installs the latest GitHub release (CI publishes one for every `v*` tag, after its checks pass): it dumps the database, replaces and rebuilds the app, and starts it, which applies migrations. Kokoro changes only when the version pinned in `docker-compose.yml` does. An update does not import course content again, because that would overwrite lessons edited on the server.
+- **Settings:** `/opt/manabi_data/.env`, then `systemctl restart manabi manabi-worker`.
+- **Data:** `/opt/manabi_data` (`media`, `dumps`, `datasets`). Back up `media` and `dumps`; the nightly dump runs at 03:00 and keeps 14 days.
+- **Services:** `manabi`, `manabi-worker`, `kokoro`, `postgresql` and `manabi-backup.timer`. Logs: `journalctl -u manabi`.
+- **Commands:** where this page says `docker compose exec app node dist/cli.js ...`, run this in the container, with paths in `/opt/manabi/content` and `/opt/manabi_data/datasets`:
+
+  ```sh
+  cd /opt/manabi/apps/api
+  node --env-file=/opt/manabi_data/.env dist/cli.js pack import /opt/manabi/content/ja-en
+  ```
+
+- **Restore:** `restore.sh` is for Docker only. In the container, with the dump's file name in the third command:
+
+  ```sh
+  systemctl stop manabi manabi-worker
+  su postgres -c "psql -c 'DROP DATABASE manabi WITH (FORCE)' -c 'CREATE DATABASE manabi OWNER manabi'"
+  (set -a; . /opt/manabi_data/.env; zcat /opt/manabi_data/dumps/manabi-YYYYMMDD-HHMMSS.sql.gz | psql -q -v ON_ERROR_STOP=1)
+  systemctl start manabi manabi-worker
+  ```
+
+To submit the script, copy `ct/`, `install/` and `json/` into a fork of [DevScripts](https://github.com/community-scripts/DevScripts) and change `_CS_DEFAULT_URL` in `ct/manabi.sh` to `https://raw.githubusercontent.com/community-scripts/DevScripts/main`.
+
 ## Services
 
 - `app`: API, serves the built web app, runs database migrations on start.

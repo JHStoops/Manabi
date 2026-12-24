@@ -1,0 +1,67 @@
+{
+  "name": "Manabi",
+  "slug": "manabi",
+  "categories": [0],
+  "date_created": "2026-12-24",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 3000,
+  "documentation": "https://github.com/JHStoops/Manabi/blob/main/deploy/README.md",
+  "website": "https://github.com/JHStoops/Manabi",
+  "repository": "https://github.com/JHStoops/Manabi",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://raw.githubusercontent.com/JHStoops/Manabi/main/apps/web/public/icon-512.png",
+  "description": "Manabi is a self-hosted, Duolingo-style language learning web app for family and friends, starting with Japanese. Learners follow a course of short lessons, keep words alive with spaced-repetition reviews, practise writing kanji, and compare progress on a leaderboard.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/manabi.sh",
+      "config_path": "/opt/manabi_data/.env",
+      "resources": {
+        "cpu": 4,
+        "ram": 4096,
+        "hdd": 20,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Sign-in works only over HTTPS: point a reverse proxy at port 3000 and set PUBLIC_URL in /opt/manabi_data/.env to its address, then run systemctl restart manabi manabi-worker.",
+      "type": "warning"
+    },
+    {
+      "text": "The admin login is in ~/manabi.creds inside the container.",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_public_url",
+      "label": "Public URL",
+      "type": "text",
+      "required": true,
+      "help": "The https:// address your reverse proxy serves Manabi at"
+    },
+    {
+      "name": "var_admin_user",
+      "label": "Admin Username",
+      "type": "text",
+      "default": "admin"
+    },
+    {
+      "name": "var_admin_pass",
+      "label": "Admin Password",
+      "type": "password",
+      "secret": true,
+      "help": "At least 10 characters; generated when empty"
+    }
+  ]
+}

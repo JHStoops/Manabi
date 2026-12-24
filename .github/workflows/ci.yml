@@ -191,3 +191,19 @@ jobs:
           [[ "$GITHUB_REF_NAME" == *-* ]] || tags+=(-t "$IMAGE:latest")
           docker build -f deploy/Dockerfile --build-arg "APP_VERSION=${GITHUB_REF_NAME#v}" "${tags[@]}" .
           docker push --all-tags "$IMAGE"
+
+  # The Proxmox install and update scripts (deploy/community-scripts) install the latest GitHub
+  # release, so one is published only after the checks above and the image build pass.
+  github-release:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          flags=(--verify-tag --generate-notes)
+          [[ "$GITHUB_REF_NAME" == *-* ]] && flags+=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" "${flags[@]}"
