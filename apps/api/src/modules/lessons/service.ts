@@ -1232,6 +1232,85 @@ async function awardDrillXp(
   };
 }
 
+/** A session being finished: whose it is, its row (locked) and the answers to grade. */
+interface Finishing {
+  client: Queryable;
+  userId: ScopedUserId;
+  session: LessonSessionRow;
+  body: LessonCompletionRequest;
+  srsIntervalHours: readonly number[];
+}
+
+/**
+ * FR-058: applies the answers as review answers to the items they ask, `itemIds` by exercise. Only
+ * due facets count (`applyReviewAnswers`), so a word with no review entries is untouched.
+ */
+async function reviewDueItems(
+  { client, userId, srsIntervalHours }: Finishing,
+  asked: {
+    exercises: SessionExercise[];
+    itemIds: number[];
+    graded: readonly (boolean | null)[];
+    plugin: LanguagePlugin;
+  },
+) {
+  const { exercises, itemIds, graded, plugin } = asked;
+  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
+  await applyReviewAnswers(
+    client,
+    userId,
+    exercises.flatMap((exercise, i) => {
+      const item = items.get(itemIds[i]!);
+      const correct = graded[i]!;
+      return item && correct !== null ? [{ item, exercise, correct }] : [];
+    }),
+    plugin,
+    srsIntervalHours,
+  );
+}
+
+/**
+ * Finishes a practice session (any session that is no lesson, test-out or challenge): re-grades it,
+ * awards drill XP (FR-094) and uses it up. With `itemIds`, the item each exercise asks, the answers
+ * on due facets are applied as review answers (FR-058).
+ */
+async function finishPractice(
+  finishing: Finishing,
+  practice: {
+    courseId: number;
+    plugin: LanguagePlugin;
+    exercises: SessionExercise[];
+    itemIds?: number[];
+    /** What the XP is recorded for, when it is one item. */
+    refId?: number;
+  },
+) {
+  const { client, userId, session, body } = finishing;
+  const { courseId, plugin, exercises, itemIds, refId = null } = practice;
+  const graded = gradeAll(exercises, body.responses, plugin);
+  const accuracy = accuracyOf(graded);
+  const xp = await awardDrillXp(client, graded, { userId, courseId, refId });
+  if (itemIds) await reviewDueItems(finishing, { exercises, itemIds, graded, plugin });
+  await q.deleteSession(client, session.id);
+  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  // FR-165: last, so the metrics see the writes; without review answers only XP changed.
+  const achievements = await evaluateAchievements(
+    client,
+    userId,
+    itemIds ? REVIEW_METRICS : ['streak_days', 'xp_in_week'],
+    courseId,
+  );
+  return { accuracy, ...xp, achievements };
+}
+
+/** The course a practice session names, and its plugin. */
+async function practisedCourse({ client, session }: Finishing) {
+  const course = await findCourse(client, session.course_id!);
+  if (!course) throw new AppError('not_found', 'Course not found');
+  return { courseId: course.id, plugin: languagePlugins.forCourse(course) };
+}
+
 /**
  * FR-053: whether the shared grader counts each response right (near-misses count); null for a
  * skipped listening (FR-134, FR-135) or drawing (FR-074) exercise, which counts neither way.
@@ -1346,33 +1425,19 @@ export async function completeSession(
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
       const body = withSavedAnswers(session, request);
-      if (session?.item_id) return completeDrill(client, userId, session, body);
-      if (session?.story_id) return completeStory(client, userId, session, body);
-      if (session?.topic_id) {
-        return completeTopic(client, userId, session, body, srsIntervalHours);
-      }
-      if (session?.practice_mode?.startsWith(COMPONENT_MODE)) {
-        return completeComponent(client, userId, session, body, srsIntervalHours);
-      }
-      if (session?.practice_mode?.startsWith(LISTENING_MODE)) {
-        return completeListening(client, userId, session, body, srsIntervalHours);
-      }
-      if (session?.practice_mode?.startsWith(CHARACTER_MODE)) {
-        return completeCharacterPractice(client, userId, session, body);
-      }
-      if (session?.course_id) return completePracticeMode(client, userId, session, body);
-      if (session?.study_list_id) {
-        return completeStudyList(client, userId, session, body, srsIntervalHours);
-      }
-      if (session && isChallenge(session)) {
-        return completeChallenge(
-          client,
-          userId,
-          session,
-          body,
-          srsIntervalHours,
-          challengeMinSentences,
-        );
+      if (session) {
+        const finishing = { client, userId, session, body, srsIntervalHours };
+        if (session.item_id) return completeDrill(finishing);
+        if (session.story_id) return completeStory(finishing);
+        if (session.topic_id) return completeTopic(finishing);
+        if (session.practice_mode?.startsWith(COMPONENT_MODE)) return completeComponent(finishing);
+        if (session.practice_mode?.startsWith(LISTENING_MODE)) return completeListening(finishing);
+        if (session.practice_mode?.startsWith(CHARACTER_MODE)) {
+          return completeCharacterPractice(finishing);
+        }
+        if (session.course_id) return completePracticeMode(finishing);
+        if (session.study_list_id) return completeStudyList(finishing);
+        if (isChallenge(session)) return completeChallenge(finishing, challengeMinSentences);
       }
       if (!session?.lesson_id) throw new AppError('not_found', 'Lesson session not found');
       const lesson = await q.findLesson(client, session.lesson_id);
@@ -1801,13 +1866,10 @@ export async function startChallenge(
  * answers. It writes no lesson progress or unit completion, so unlocking never depends on it.
  */
 async function completeChallenge(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-  srsIntervalHours: readonly number[],
+  finishing: Finishing,
   challengeMinSentences: number,
 ): Promise<UnitChallengeCompletion> {
+  const { client, userId, session, body } = finishing;
   const unit = await q.findUnit(client, session.unit_id!);
   if (!unit) throw new AppError('not_found', 'Unit not found');
   const { exercises, itemIds } = unitChallengeStateSchema.parse(session.state);
@@ -1821,18 +1883,7 @@ async function completeChallenge(
     unitId: unit.id,
     accuracy,
   });
-  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
-  await applyReviewAnswers(
-    client,
-    userId,
-    exercises.flatMap((exercise, i) => {
-      const item = items.get(itemIds[i]!);
-      const correct = graded[i]!;
-      return item && correct !== null ? [{ item, exercise, correct }] : [];
-    }),
-    plugin,
-    srsIntervalHours,
-  );
+  await reviewDueItems(finishing, { exercises, itemIds, graded, plugin });
   await q.deleteSession(client, session.id);
   // FR-169: a challenge is not a lesson or a unit; only its XP can reach the daily goal or streak.
   await grantEarnedBoosters(client, userId, xp.xpEarned, []);
@@ -1996,35 +2047,19 @@ async function buildDrillState(
  * lesson, then drill XP. Practising writes no review answers and no path progress (owner decision
  * on #76), so nothing but XP depends on it.
  */
-async function completeDrill(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-): Promise<DrillCompletion> {
+async function completeDrill(finishing: Finishing): Promise<DrillCompletion> {
+  const { client, session } = finishing;
   const [item] = await q.listItemsByIds(client, [session.item_id!]);
   if (!item) throw new AppError('not_found', 'Item not found');
   const course = await findCourse(client, item.course_id);
   if (!course) throw new AppError('not_found', 'Course not found');
-  const { exercises } = drillStateSchema.parse(session.state);
-  const graded = gradeAll(exercises, body.responses, languagePlugins.forCourse(course));
-  const accuracy = accuracyOf(graded);
-  const xp = await awardDrillXp(client, graded, {
-    userId,
+  const done = await finishPractice(finishing, {
     courseId: item.course_id,
+    plugin: languagePlugins.forCourse(course),
+    exercises: drillStateSchema.parse(session.state).exercises,
     refId: item.id,
   });
-  await q.deleteSession(client, session.id);
-  // FR-169: a drill is not a lesson or a unit; only its XP can reach the daily goal or streak.
-  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
-  // FR-165: only XP changed; last, so the metrics see the award.
-  const achievements = await evaluateAchievements(
-    client,
-    userId,
-    ['streak_days', 'xp_in_week'],
-    item.course_id,
-  );
-  return { itemKey: item.key, accuracy, ...xp, achievements };
+  return { itemKey: item.key, ...done };
 }
 
 /** FR-245: the most words one topic session practises. */
@@ -2158,61 +2193,18 @@ async function buildItemSetState(
  * on the learner's due items applied as review answers (FR-058). Words without review entries are
  * never staged, and no path progress is written (owner decisions on #288).
  */
-async function completeTopic(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-  srsIntervalHours: readonly number[],
-): Promise<TopicCompletion> {
+async function completeTopic(finishing: Finishing): Promise<TopicCompletion> {
+  const { client, session } = finishing;
   const topic = await q.findTopicById(client, session.topic_id!);
   if (!topic) throw new AppError('not_found', 'Topic not found');
-  const done = await completeItemSet(
-    client,
-    userId,
-    session,
-    body,
-    srsIntervalHours,
-    topic.course_id,
-    languagePlugins.get(topic.plugin),
-    topicStateSchema.parse(session.state),
-  );
+  const { exercises, itemIds } = topicStateSchema.parse(session.state);
+  const done = await finishPractice(finishing, {
+    courseId: topic.course_id,
+    plugin: languagePlugins.get(topic.plugin),
+    exercises,
+    itemIds,
+  });
   return { topicKey: topic.key, ...done };
-}
-
-/** FR-245, FR-248: completes a topic or component session (see `completeTopic`). */
-async function completeItemSet(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-  srsIntervalHours: readonly number[],
-  courseId: number,
-  plugin: LanguagePlugin,
-  { exercises, itemIds }: Pick<TopicState, 'exercises' | 'itemIds'>,
-): Promise<Omit<TopicCompletion, 'topicKey'>> {
-  const graded = gradeAll(exercises, body.responses, plugin);
-  const accuracy = accuracyOf(graded);
-  const xp = await awardDrillXp(client, graded, { userId, courseId, refId: null });
-  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
-  // Only due facets count (`applyReviewAnswers`), so a word with no review entries is untouched.
-  await applyReviewAnswers(
-    client,
-    userId,
-    exercises.flatMap((exercise, i) => {
-      const item = items.get(itemIds[i]!);
-      const correct = graded[i]!;
-      return item && correct !== null ? [{ item, exercise, correct }] : [];
-    }),
-    plugin,
-    srsIntervalHours,
-  );
-  await q.deleteSession(client, session.id);
-  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
-  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
-  // FR-165: answers and stages may change, plus XP; last, so the metrics see the writes.
-  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, courseId);
-  return { accuracy, ...xp, achievements };
 }
 
 /**
@@ -2268,33 +2260,17 @@ function buildStoryState(questions: q.StoryContextRow['questions']): StoryState 
  * like a lesson, drill XP (reason `drill`, no ref_id). No review answers, review entries or path
  * progress are written.
  */
-async function completeStory(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-): Promise<StoryCompletion> {
+async function completeStory(finishing: Finishing): Promise<StoryCompletion> {
+  const { client, session } = finishing;
   const story = await q.findStoryById(client, session.story_id!);
   if (!story) throw new AppError('not_found', 'Story not found');
-  const { exercises } = storyStateSchema.parse(session.state);
-  const graded = gradeAll(exercises, body.responses, languagePlugins.get(story.plugin));
-  const accuracy = accuracyOf(graded);
-  const xp = await awardDrillXp(client, graded, { userId, courseId: story.course_id, refId: null });
-  await q.deleteSession(client, session.id);
-  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
-  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
-  // FR-165: only XP changed; last, so the metrics see the award.
-  const achievements = await evaluateAchievements(
-    client,
-    userId,
-    ['streak_days', 'xp_in_week'],
-    story.course_id,
-  );
-  return { storyKey: story.key, accuracy, ...xp, achievements };
+  const done = await finishPractice(finishing, {
+    courseId: story.course_id,
+    plugin: languagePlugins.get(story.plugin),
+    exercises: storyStateSchema.parse(session.state).exercises,
+  });
+  return { storyKey: story.key, ...done };
 }
-
-/** FR-250: the most items one list practice session uses, as for a topic. */
-const STUDY_LIST_SESSION_ITEMS = 5;
 
 /**
  * FR-250, FR-050: the learner's unexpired session on their list, or a new one of 10 exercises on
@@ -2341,33 +2317,12 @@ async function buildStudyListState(
   listId: number,
   drawing: boolean,
 ): Promise<StudyListState> {
-  const items = (await q.listStudyListPracticeItems(db, userId, listId))
-    .map((item) => ({ item, rank: Math.random() }))
-    .sort((a, b) => Number(b.item.due) - Number(a.item.due) || a.rank - b.rank)
-    .map(({ item }) => item);
-  const picked: { id: number; level: string; made: SessionExercise[] }[] = [];
-  for (const item of items) {
-    if (picked.length >= STUDY_LIST_SESSION_ITEMS) break;
-    const lesson = (await q.findLesson(db, item.lesson_id))!;
-    const { made } = await itemPractice(db, toItem(item), lesson, drawing, DRILL_EXERCISES);
-    if (made.length > 0) picked.push({ id: item.id, level: lesson.level_code, made });
-  }
-  if (picked.length === 0) {
-    throw new AppError('conflict', 'This list has no learned items to practise yet');
-  }
-  const exercises: SessionExercise[] = [];
-  const itemIds: number[] = [];
-  for (let i = 0; exercises.length < DRILL_EXERCISES; i++) {
-    const { id, made } = picked[i % picked.length]!;
-    exercises.push(made[Math.floor(i / picked.length) % made.length]!);
-    itemIds.push(id);
-  }
+  const items = await q.listStudyListPracticeItems(db, userId, listId);
+  const none = 'This list has no learned items to practise yet';
+  // The items are all learned, so none brings a teaching card or a note about the path.
   return studyListStateSchema.parse({
     studyList: true,
-    teachingCards: [],
-    exercises,
-    itemIds,
-    sectionLevel: picked[0]!.level,
+    ...(await buildItemSetState(db, items, drawing, none)),
   });
 }
 
@@ -2376,42 +2331,18 @@ async function buildStudyListState(
  * session: re-graded, drill XP (reason `drill`, no ref_id), answers on due items applied as review
  * answers (FR-058). No review entries or path progress (owner decision on #293).
  */
-async function completeStudyList(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-  srsIntervalHours: readonly number[],
-): Promise<StudyListCompletion> {
+async function completeStudyList(finishing: Finishing): Promise<StudyListCompletion> {
+  const { client, userId, session } = finishing;
   // The session is the learner's own, and deleting the list deletes its session.
   const list = (await q.findStudyList(client, userId, session.study_list_id!))!;
   const { exercises, itemIds } = studyListStateSchema.parse(session.state);
-  const plugin = languagePlugins.get(list.plugin);
-  const graded = gradeAll(exercises, body.responses, plugin);
-  const accuracy = accuracyOf(graded);
-  const xp = await awardDrillXp(client, graded, {
-    userId,
+  const done = await finishPractice(finishing, {
     courseId: list.course_id,
-    refId: null,
+    plugin: languagePlugins.get(list.plugin),
+    exercises,
+    itemIds,
   });
-  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
-  await applyReviewAnswers(
-    client,
-    userId,
-    exercises.flatMap((exercise, i) => {
-      const item = items.get(itemIds[i]!);
-      const correct = graded[i]!;
-      return item && correct !== null ? [{ item, exercise, correct }] : [];
-    }),
-    plugin,
-    srsIntervalHours,
-  );
-  await q.deleteSession(client, session.id);
-  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
-  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
-  // FR-165: last, so the metrics see the writes.
-  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, list.course_id);
-  return { studyListId: list.id, accuracy, ...xp, achievements };
+  return { studyListId: list.id, ...done };
 }
 
 /** FR-246: the language plugin of a course the learner is enrolled in; 404 otherwise. */
@@ -2627,29 +2558,13 @@ export async function startPracticeModeSession(
  * re-graded like a lesson, drill XP (reason `drill`, no ref_id: no item is practised). Owner
  * decision on #290: no review answers, review entries or path progress.
  */
-async function completePracticeMode(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-): Promise<PracticeModeCompletion> {
-  const course = await findCourse(client, session.course_id!);
-  if (!course) throw new AppError('not_found', 'Course not found');
-  const { exercises } = practiceModeStateSchema.parse(session.state);
-  const graded = gradeAll(exercises, body.responses, languagePlugins.forCourse(course));
-  const accuracy = accuracyOf(graded);
-  const xp = await awardDrillXp(client, graded, { userId, courseId: course.id, refId: null });
-  await q.deleteSession(client, session.id);
-  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
-  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
-  // FR-165: only XP changed, as for a drill; last, so the metrics see the award.
-  const achievements = await evaluateAchievements(
-    client,
-    userId,
-    ['streak_days', 'xp_in_week'],
-    course.id,
-  );
-  return { modeId: session.practice_mode!, accuracy, ...xp, achievements };
+async function completePracticeMode(finishing: Finishing): Promise<PracticeModeCompletion> {
+  const { exercises } = practiceModeStateSchema.parse(finishing.session.state);
+  const done = await finishPractice(finishing, {
+    ...(await practisedCourse(finishing)),
+    exercises,
+  });
+  return { modeId: finishing.session.practice_mode!, ...done };
 }
 
 /**
@@ -2768,50 +2683,25 @@ export async function startListeningSession(
 }
 
 /** FR-254: completes a listening session as a topic session (`completeItemSet`). */
-async function completeListening(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-  srsIntervalHours: readonly number[],
-): Promise<ListeningCompletion> {
-  const course = await findCourse(client, session.course_id!);
-  if (!course) throw new AppError('not_found', 'Course not found');
-  const done = await completeItemSet(
-    client,
-    userId,
-    session,
-    body,
-    srsIntervalHours,
-    course.id,
-    languagePlugins.forCourse(course),
-    listeningStateSchema.parse(session.state),
-  );
+async function completeListening(finishing: Finishing): Promise<ListeningCompletion> {
+  const { exercises, itemIds } = listeningStateSchema.parse(finishing.session.state);
+  const done = await finishPractice(finishing, {
+    ...(await practisedCourse(finishing)),
+    exercises,
+    itemIds,
+  });
   return { listening: true, ...done };
 }
 
 /** FR-248: completes a component session as a topic session (`completeItemSet`). */
-async function completeComponent(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
-  srsIntervalHours: readonly number[],
-): Promise<ComponentCompletion> {
-  const course = await findCourse(client, session.course_id!);
-  if (!course) throw new AppError('not_found', 'Course not found');
-  const state = componentStateSchema.parse(session.state);
-  const done = await completeItemSet(
-    client,
-    userId,
-    session,
-    body,
-    srsIntervalHours,
-    course.id,
-    languagePlugins.forCourse(course),
-    state,
-  );
-  return { component: state.component, ...done };
+async function completeComponent(finishing: Finishing): Promise<ComponentCompletion> {
+  const { component, exercises, itemIds } = componentStateSchema.parse(finishing.session.state);
+  const done = await finishPractice(finishing, {
+    ...(await practisedCourse(finishing)),
+    exercises,
+    itemIds,
+  });
+  return { component, ...done };
 }
 
 /**
@@ -2907,24 +2797,12 @@ export async function startCharacterPracticeSession(
  * mode, #290) no review answers, review entries or path progress: practice never moves a stage.
  */
 async function completeCharacterPractice(
-  client: Queryable,
-  userId: ScopedUserId,
-  session: LessonSessionRow,
-  body: LessonCompletionRequest,
+  finishing: Finishing,
 ): Promise<CharacterPracticeCompletion> {
-  const course = await findCourse(client, session.course_id!);
-  if (!course) throw new AppError('not_found', 'Course not found');
-  const { exercises, script } = characterPracticeStateSchema.parse(session.state);
-  const graded = gradeAll(exercises, body.responses, languagePlugins.forCourse(course));
-  const accuracy = accuracyOf(graded);
-  const xp = await awardDrillXp(client, graded, { userId, courseId: course.id, refId: null });
-  await q.deleteSession(client, session.id);
-  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
-  const achievements = await evaluateAchievements(
-    client,
-    userId,
-    ['streak_days', 'xp_in_week'],
-    course.id,
-  );
-  return { script, accuracy, ...xp, achievements };
+  const { exercises, script } = characterPracticeStateSchema.parse(finishing.session.state);
+  const done = await finishPractice(finishing, {
+    ...(await practisedCourse(finishing)),
+    exercises,
+  });
+  return { script, ...done };
 }
