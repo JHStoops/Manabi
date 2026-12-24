@@ -29,7 +29,7 @@ detection:
 
 For something that happens again and again, **по** goes with the dative plural.
 
-- **по у́трам, по вечера́м, по ноча́м** in the mornings, in the evenings, at night
+- **по утра́м, по вечера́м, по ноча́м** in the mornings, in the evenings, at night
 - **по среда́м, по суббо́там, по воскресе́ньям** on Wednesdays, on Saturdays, on Sundays
 - **по пра́здникам** on holidays
 

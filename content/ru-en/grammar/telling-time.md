@@ -40,4 +40,4 @@ The minutes simply follow: **три часа́ два́дцать мину́т**
 
 All counted nouns work like this: one form after 1, one after 2 to 4, and one from 5 up: **одна́ мину́та, две мину́ты, пять мину́т**.
 
-Tell the part of the day with **у́тра** (morning), **дня** (afternoon), **ве́чера** (evening) and **но́чи** (night): **семь часо́в ве́чера**.
+Tell the part of the day with **утра́** (morning), **дня** (afternoon), **ве́чера** (evening) and **но́чи** (night): **семь часо́в ве́чера**.
