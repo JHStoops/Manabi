@@ -38,8 +38,10 @@ async function main(): Promise<void> {
         gz ? pipeline(body, createGunzip(), out) : pipeline(body, out),
       );
       // Node has no bzip2, so Tatoeba's exports are unpacked with the system tools.
-      if (file.endsWith('.tar.bz2')) execFileSync('tar', ['-xjf', file, '-C', dir]);
-      else if (file.endsWith('.bz2')) execFileSync('bunzip2', ['-kf', file]);
+      if (file.endsWith('.tar.bz2')) {
+        // Not the archive's owner: the container may not give files away (deploy/docker-compose.yml).
+        execFileSync('tar', ['--no-same-owner', '-xjf', file, '-C', dir]);
+      } else if (file.endsWith('.bz2')) execFileSync('bunzip2', ['-kf', file]);
     }
     const manifest = { version, downloadedAt: new Date().toISOString(), ...dataset };
     await writeFile(join(dir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);

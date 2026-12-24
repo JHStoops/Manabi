@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
+import { TYPED_ANSWER_MAX_LENGTH } from '@manabi/core';
 import type { LanguagePlugin } from '@manabi/core';
 import { buttonStyle } from '../../ui';
 
@@ -93,6 +94,7 @@ export function KanaInput({ plugin, onChange, ...rest }: KanaInputProps) {
       autoCorrect="off"
       spellCheck={false}
       lang={plugin.code}
+      maxLength={TYPED_ANSWER_MAX_LENGTH}
       {...rest}
       value={value}
       onCompositionStart={() => (composing.current = true)}

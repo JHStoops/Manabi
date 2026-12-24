@@ -12,6 +12,7 @@ import {
   REORDER_TYPE,
   STROKE_TRACE_TYPE,
   DRAW_MEMORY_TYPE,
+  TYPED_ANSWER_MAX_LENGTH,
   TYPED_ANSWER_TYPE,
   WORD_BANK_TYPE,
 } from '../index';
@@ -115,6 +116,10 @@ describe('EX-03 word bank grader', () => {
   });
 });
 
+it('refuses an endless list of tiles (NFR-13)', () => {
+  expect(() => grade(WORD_BANK_TYPE, wordBankPayload, Array(501).fill(0))).toThrow();
+});
+
 describe('EX-04 typed answer grader', () => {
   // A plugin that accepts the first entry exactly and calls anything else a near-miss or wrong.
   const checkAnswer = jest.fn((given: string, accept: readonly { text: string }[]) =>
@@ -167,6 +172,11 @@ describe('EX-04 typed answer grader', () => {
     expect(() => typed({ ...payload, accept: [] }, 'water')).toThrow();
     expect(() => typed({ ...payload, answerLanguage: 'ja' }, 'water')).toThrow();
     expect(() => typed(payload, 3)).toThrow();
+  });
+
+  it('refuses an answer far longer than any sentence, before checking it (NFR-13)', () => {
+    expect(typed(payload, 'a'.repeat(TYPED_ANSWER_MAX_LENGTH)).result).toBe('wrong');
+    expect(() => typed(payload, 'a'.repeat(TYPED_ANSWER_MAX_LENGTH + 1))).toThrow();
   });
 });
 

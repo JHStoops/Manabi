@@ -11,6 +11,11 @@ x-app: &app
   # locally under the same name instead.
   image: ghcr.io/jhstoops/manabi:${MANABI_VERSION:-latest}
   restart: unless-stopped
+  # A break-in gets no more than the app needs: no gaining privileges, and of root's powers only
+  # writing to the mounted folders whoever owns them.
+  security_opt: ['no-new-privileges:true']
+  cap_drop: [ALL]
+  cap_add: [DAC_OVERRIDE]
   environment: &app-env
     PUBLIC_URL: ${PUBLIC_URL}
     DATABASE_URL: ${DATABASE_URL}
@@ -72,6 +77,7 @@ services:
     image: manabi-db:17
     pull_policy: build
     restart: unless-stopped
+    security_opt: ['no-new-privileges:true']
     environment:
       POSTGRES_USER: manabi
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -91,6 +97,7 @@ services:
   tts:
     image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44
     restart: unless-stopped
+    security_opt: ['no-new-privileges:true']
     environment:
       # Set to the LXC's vCPU count; Kokoro otherwise sizes its threads from the host's cores.
       OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}
@@ -100,6 +107,7 @@ services:
   backup:
     image: postgres:17
     restart: unless-stopped
+    security_opt: ['no-new-privileges:true']
     entrypoint: ['/bin/bash', '/dump.sh', '--loop']
     environment:
       PGHOST: db

@@ -18,6 +18,10 @@ concurrency:
 env:
   BASE: ${{ github.event.pull_request.base.sha }}
 
+# The token only reads the code; the release job asks for more itself.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-24.04

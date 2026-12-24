@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
 import type { GradeResult } from '../exerciseRegistry';
 import type { LanguagePlugin } from '../languagePlugin';
-import { idSchema, nonEmptyTextSchema } from '../primitives';
+import { idSchema, nonEmptyTextSchema, typedTextSchema } from '../primitives';
 import { answerCheckPayloadSchema } from '../sentence';
 import type { AnswerCheckPayload } from '../sentence';
 import { promptWordSchema } from './promptWord';
@@ -26,7 +26,7 @@ export const typedAnswerPayloadSchema = answerCheckPayloadSchema
 export type TypedAnswerPayload = z.infer<typeof typedAnswerPayloadSchema>;
 
 /** The text the learner typed. */
-export const typedAnswerAnswerSchema = z.string();
+export const typedAnswerAnswerSchema = typedTextSchema;
 
 /**
  * FR-143: the plugin's check against the accept list; a wrong answer shows the first (EX-04,

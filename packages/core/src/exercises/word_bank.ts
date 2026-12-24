@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
-import { nonEmptyTextSchema } from '../primitives';
+import { nonEmptyTextSchema, tileOrderSchema } from '../primitives';
 import { answerTextSchema, tileSchema } from '../sentence';
 
 /**
@@ -33,7 +33,7 @@ export const wordBankPayloadSchema = z
 export type WordBankPayload = z.infer<typeof wordBankPayloadSchema>;
 
 /** The tiles the learner placed, in order, as indexes into `[...answer.tiles, ...distractors]`. */
-export const wordBankAnswerSchema = z.array(z.number().int().min(0));
+export const wordBankAnswerSchema = tileOrderSchema;
 
 registerExerciseType({
   id: WORD_BANK_TYPE,

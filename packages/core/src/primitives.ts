@@ -38,10 +38,23 @@ export const pluginIdSchema = z.string().regex(/^[a-z][a-z0-9-]*$/);
  * plugin's itemSchemas), exercise type ids (from the exercise registry), review facets, and XP
  * and booster reason codes.
  */
-export const typeIdSchema = z.string().regex(/^[a-z][a-z0-9_]*$/);
+export const typeIdSchema = z
+  .string()
+  .max(100)
+  .regex(/^[a-z][a-z0-9_]*$/);
 
 /** Text columns with a `CHECK (col <> '')` constraint. */
 export const nonEmptyTextSchema = z.string().min(1);
+
+/**
+ * NFR-13: most characters in an answer a learner types. Far above any sentence in a course, and low
+ * enough that checking one never keeps the server busy.
+ */
+export const TYPED_ANSWER_MAX_LENGTH = 500;
+export const typedTextSchema = z.string().max(TYPED_ANSWER_MAX_LENGTH);
+
+/** NFR-13: the tiles a learner put in order, by index; no exercise has near this many. */
+export const tileOrderSchema = z.array(z.number().int().min(0)).max(500);
 
 /** An http or https URL prefix, any letter case (the web's `safeHref` uses the same test). */
 export const WEB_URL_PATTERN = /^[Hh][Tt][Tt][Pp][Ss]?:\/\//;

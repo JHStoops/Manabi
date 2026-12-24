@@ -372,21 +372,24 @@ The app is internet-facing but invite-only, so the design aims at keeping strang
 | Invites and resets | Single-use random tokens, stored hashed, with expiry. An admin-set temporary password sets must_change_password, so the next sign-in can do nothing but choose a new password; it expires after 7 days |
 | Brute force | Rate limits per IP and per username on login, invite and reset routes; progressive delay after failures is deferred to the backlog (PRD section 7) |
 | Authorization | Role checked per route group; every progress query is scoped by the session's user id in the service layer |
-| Input | All bodies and queries validated by Zod; Markdown from authors is rendered through a sanitizer |
-| Headers | Strict Content Security Policy, HSTS, no-sniff and frame-deny set by the API |
+| Input | All bodies and queries validated by Zod, with a length limit on every text a learner sends (a typed answer: 500 characters), so one request cannot keep the single API process busy; Markdown from authors is rendered through a sanitizer |
+| Headers | Strict Content Security Policy, HSTS, no-sniff and frame-deny set by the API. Account exports and admin pages are sent `no-store`, so a shared browser keeps no copy |
 | Uploads | Audio only, size-capped, type-checked, stored outside the web root under generated names. `PUT /authoring/audio/:ownerType/:ownerId` takes the raw file as the body with an audio type (Ogg, Opus, MP3, WAV, WebM, M4A, FLAC), at most 5 MB. The leading bytes must name one of those containers, and ffmpeg is told which demuxer to use and may only read the file, so a playlist posing as audio is never followed. ffprobe must find an audio stream of at most 30 s. The file is then transcoded to the same mono Opus as generated clips; only that output is stored, as `audio/<owner type>/<id>-uploaded-<random>.opus` on the media volume, which Backrest backs up with the dumps |
 | Secrets | Supplied by environment file on the server, never committed |
-| Network | Only the app's HTTP port is published, for Nginx Proxy Manager to reach; the database and TTS engine are on an internal Docker network |
+| Network | Only the app's HTTP port is published, for Nginx Proxy Manager to reach; the database and TTS engine are on an internal Docker network. A client gets two minutes to send a request |
+| Containers | No container can gain privileges (`no-new-privileges`). `app` and `worker` run with every capability dropped but `DAC_OVERRIDE`, which writing to the mounted folders needs when another user owns them |
+| CI | The workflow token can only read the repository; only the release job may write packages |
 | Privacy | Email used only for invites and password resets; no analytics or third-party requests from the client; export and delete endpoints for each learner |
 | Updates | Dependency audit in CI; base images rebuilt monthly |
 
 Public registration does not exist as a route; without a valid invite token there is no way to create an account.
 
-**Dependency audit.** CI runs `npm audit` on every push, report only: it never fails the build. Findings are triaged by hand; each one that stays is listed below with its reason, exposure and a date to look again. State on 2026-11-21 (#119): `npm audit` reports 3 moderate, 0 high, 0 critical, all three in runtime dependencies (`npm audit --omit=dev` gives the same 3); dev-only tooling reports none.
+**Dependency audit.** CI runs `npm audit` on every push, report only: it never fails the build. Findings are triaged by hand; each one that stays is listed below with its reason, exposure and a date to look again. State on 2026-12-24: 2 moderate findings in runtime dependencies (`npm audit --omit=dev`), and 4 high ones in dev-only tooling.
 
 | Finding | Reason it stays | Exposure | Review by |
 | --- | --- | --- | --- |
-| `glob` 13.0.x (GHSA-3g3m-2fjr-6pw4, AbortSignal bypass) and `minimatch` (GHSA-g3hv-75wg-m249, globparts DoS), both moderate, pulled in by `node-pg-migrate` 9.0.0, which pins `glob ~13.0.0`; `npm audit` also flags `node-pg-migrate` itself for them | No fixed `node-pg-migrate` release exists (9.0.0 is the latest; npm's suggested "fix" is a downgrade to 7.6.1). Forcing `glob` 14 with an override would run it under a major version `node-pg-migrate` is not tested with | Our migration runner (`apps/api/src/db/migrate.ts`) does not set `useGlob`, so `node-pg-migrate` lists the fixed migrations directory with `readdir` and never calls `glob`. Only the developer CLI (`npm run migrate:create`) would, and only for a directory pattern containing `*`. No user input reaches either | 2027-02-21, or as soon as a `node-pg-migrate` release moves to a fixed `glob` |
+| `cron-parser` 4.x (GHSA-r9w7-75q6-r884, memory use of a hostile cron expression), moderate, pulled in by `pg-boss` 10; `npm audit` also flags `pg-boss` itself for it | The fix needs `pg-boss` 12, two major versions on, which changes its queue schema | The only cron expressions are the constants in `apps/api/src/jobs`; no user input reaches it | 2027-03-24, or with the upgrade to `pg-boss` 12 |
+| `parse5` 7.x (GHSA-wp8c-jm64-5g84), high, pulled in by `jest-environment-jsdom` 29 (which with `jsdom` and `@types/jsdom` makes the 4) | The fix needs Jest 30 | Component tests only, on our own markup; never in the release image | 2027-03-24, or with the upgrade to Jest 30 |
 
 ## 12. Deployment and operations
 

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
-import { nonEmptyTextSchema } from '../primitives';
+import { nonEmptyTextSchema, tileOrderSchema } from '../primitives';
 import { answerTextSchema } from '../sentence';
 
 /**
@@ -53,7 +53,7 @@ export const reorderPayloadSchema = z
 export type ReorderPayload = z.infer<typeof reorderPayloadSchema>;
 
 /** The chunks in the learner's order, as indexes into `answer.tiles`. */
-export const reorderAnswerSchema = z.array(z.number().int().min(0));
+export const reorderAnswerSchema = tileOrderSchema;
 
 registerExerciseType({
   id: REORDER_TYPE,

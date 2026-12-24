@@ -137,6 +137,8 @@ export async function buildApp({
     // IF-08: Nginx Proxy Manager terminates HTTPS and sets X-Forwarded-For/-Proto/-Host, so
     // request.protocol is 'https' and request.ip is the client's for proxied requests.
     trustProxy: fastifyTrustProxy(config.trustProxy),
+    // A client gets two minutes to send its whole request; Fastify's own default is forever.
+    requestTimeout: 120_000,
   }).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);

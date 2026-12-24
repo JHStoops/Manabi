@@ -448,6 +448,33 @@ describeWithDb('reviews API', () => {
   });
 
   // #369, FR-052: a retry after a lost response gets the first response, not a 409 or 404.
+  it('refuses an endless answer and saves nothing (NFR-13)', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.kana!], 2);
+    const { id } = (await startReviews(session)).json<ReviewSession>();
+    // The seeded exercises are stand-ins that take any answer: ask a real typed one.
+    const typed = {
+      type: 'typed_answer',
+      payload: { prompt: '水', accept: [{ text: 'water', tiles: [] }], answerLanguage: 'base' },
+    };
+    await sql(
+      `UPDATE review_sessions
+          SET state = jsonb_set(state, '{exercises,0}', (state #> '{exercises,0}') || $2::jsonb)
+        WHERE id = $1`,
+      [id, typed],
+    );
+    const [before] = await sql(`SELECT count(*)::int AS id FROM review_log`);
+
+    const response = await answer(id, session, {
+      index: 0,
+      response: { attempts: ['('.repeat(100_000)] },
+    });
+    expect(response.statusCode).toBe(400);
+    expect(await sql(`SELECT count(*)::int AS id FROM review_log`)).toEqual([before]);
+  });
+
   it('answers a repeat with the same Idempotency-Key from the first response', async () => {
     const { courseId, item, lesson } = await seed();
     const { userId, session } = await learner('aiko', courseId);

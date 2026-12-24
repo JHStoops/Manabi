@@ -38,6 +38,11 @@ const errors = {
  * auth guard requires the admin role for everything under /admin.
  */
 export const adminRoutes: FastifyPluginAsyncZod = async (app) => {
+  // Other people's names and email addresses: never kept by a browser that may be shared.
+  app.addHook('onRequest', async (_request, reply) => {
+    reply.header('cache-control', 'no-store');
+  });
+
   // FR-200
   app.get(
     '/admin/users',
