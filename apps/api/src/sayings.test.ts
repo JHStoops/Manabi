@@ -7,6 +7,7 @@ import type {
   Saying,
 } from '@manabi/core';
 import { SAYINGS as JAPANESE } from '@manabi/lang-ja/src/sayingList';
+import { SAYINGS as SPANISH } from '@manabi/lang-es/src/sayings';
 import { SAYINGS as RUSSIAN } from '@manabi/lang-ru/src/sayingList';
 import { languagePlugins } from './plugins';
 
@@ -83,13 +84,14 @@ function describeSayings(
               expect(said.filter((s) => s!.idea === right.idea)).toHaveLength(1);
               continue;
             }
-            // "Finish the saying": exactly one ending makes a saying.
+            // "Finish the saying": one ending makes a saying with that idea.
             const start = /^Finish the saying that means ".*": (.*) …$/.exec(prompt)![1]!;
             const made = texts.map(
               (t) => byText.get(`${start}${t}`) ?? byText.get(`${start} ${t}`),
             );
             expect(taught).toContain(made[correct]);
-            expect(made.filter(Boolean)).toHaveLength(1);
+            // More can (echar una mano, echar de menos): the meaning in the question decides.
+            expect(made.filter((s) => s?.idea === made[correct]!.idea)).toHaveLength(1);
           }
         }
       },
@@ -103,14 +105,23 @@ const context = (levels: readonly string[], options: string[] = []): PracticeMod
   items: [],
 });
 
-const LISTS: Record<string, { sayings: readonly Saying[]; levels: string[] }> = {
-  ja: { sayings: JAPANESE, levels: ['N5', 'N4', 'N3', 'N2', 'N1'] },
-  ru: { sayings: RUSSIAN, levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] },
-};
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+/** `picks`: options to test, for a list with a picker. */
+const LISTS: Record<string, { sayings: readonly Saying[]; levels: string[]; picks?: string[][] }> =
+  {
+    ja: { sayings: JAPANESE, levels: ['N5', 'N4', 'N3', 'N2', 'N1'] },
+    es: { sayings: SPANISH, levels: CEFR, picks: [['wide'], ['MX'], ['ES', 'wide'], ['unsure']] },
+    ru: { sayings: RUSSIAN, levels: CEFR },
+  };
 
-for (const [code, { sayings, levels }] of Object.entries(LISTS)) {
+for (const [code, { sayings, levels, picks = [[]] }] of Object.entries(LISTS)) {
   describe(`the sayings of ${code}`, () => {
     const mode = languagePlugins.get(code).practiceModes!.find((m) => m.id === 'sayings')!;
-    describeSayings(sayings, mode, levels, [context([]), context(levels)]);
+    describeSayings(
+      sayings,
+      mode,
+      levels,
+      picks.flatMap((ids) => [context([], ids), context(levels, ids)]),
+    );
   });
 }

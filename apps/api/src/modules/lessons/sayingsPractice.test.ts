@@ -129,4 +129,27 @@ describeWithDb('sayings practice API', () => {
     const levels = session.teachingCards.map((c) => SAYINGS.find((s) => s.text === c.term)!.level);
     expect(new Set(levels)).toEqual(new Set(['N4']));
   });
+
+  // FR-268: the countries of the Spanish list.
+  it('offers the countries unmarked, and teaches only the picked one', async () => {
+    const { list, start } = await seed('es', ['A1', 'A2']);
+    const { options } = (await list()).find((m) => m.id === 'sayings')!;
+    expect(options.every((o) => o.learned)).toBe(true);
+    expect(options.filter((o) => o.ticked).map((o) => o.id)).toEqual(['wide']);
+    expect((await start()).statusCode).toBe(400);
+    expect((await start({ options: ['XX'] })).statusCode).toBe(400);
+    const session = (await start({ options: ['CU'] })).json<PracticeModeSession>();
+    expect(session.options).toEqual(['CU']);
+    const { SAYINGS } = await import('@manabi/lang-es/src/sayings');
+    for (const { term, details } of session.teachingCards) {
+      expect(SAYINGS.find((s) => s.text === term)!.groups).toContain('CU');
+      expect(details).toContainEqual({
+        label: 'Where',
+        text: expect.stringMatching(/Cuba|Latin America/),
+      });
+    }
+    // Another country is another session.
+    const other = (await start({ options: ['ES'] })).json<PracticeModeSession>();
+    expect(other.id).not.toBe(session.id);
+  });
 });

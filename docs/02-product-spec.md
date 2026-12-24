@@ -235,7 +235,7 @@ A session has 15 different words at random from the ones the learner has learned
 
 **Common sayings practice**
 
-Every language has sayings that can't be understood word by word: 猿も木から落ちる is "even monkeys fall from trees" and means that experts make mistakes too. The Library's "Practice" list offers "Common sayings" for each language that has a list (FR-267). Japanese and Russian have over 100 each: Japanese proverbs (ことわざ), idioms (猫の手も借りたい) and four-character idioms (一石二鳥); Russian proverbs (Без труда не вытащишь и рыбку из пруда) and set phrases (вешать лапшу на уши).
+Every language has sayings that can't be understood word by word: 猿も木から落ちる is "even monkeys fall from trees" and means that experts make mistakes too. The Library's "Practice" list offers "Common sayings" for each language that has a list (FR-267). Japanese, Russian and Spanish have over 100 each: Japanese proverbs (ことわざ), idioms (猫の手も借りたい) and four-character idioms (一石二鳥); Russian proverbs (Без труда не вытащишь и рыбку из пруда) and set phrases (вешать лапшу на уши); Spanish proverbs (En boca cerrada no entran moscas) and idioms (tomar el pelo).
 
 A session takes 5 sayings, first from the levels the learner has reached. Each is taught on a card, as the path never teaches them: the saying with its furigana or stress marks and its sound, what it means, what it says word for word, a matching English saying if there is one, how it is used (a rude or old-fashioned saying says so), and an example. Then each is asked in 2 of these ways:
 
@@ -243,6 +243,8 @@ A session takes 5 sayings, first from the levels the learner has reached. Each i
 - finish the saying, with its meaning given (猿も木から …);
 - put its words in order;
 - choose the saying that fits a situation ("The math teacher adds two numbers wrong.").
+
+Many Spanish sayings belong to one country or a few, so this list has a picker (FR-268): "Used widely", which is ticked at the start, each country that has sayings of its own, and "Not sure where". A session teaches and asks only sayings of what is ticked. The card says where a saying is used, what others say for the same idea ("Others say: estirar la pata (used widely)"), and warns where a word is rude in another country (coger, pedo).
 
 Sayings with a similar idea are never wrong options for each other, so exactly one answer is right. Like the other practice modes, a completed session earns drill XP and adds no review entries, review answers or path progress. Sayings can't be added to reviews or study lists.
 
