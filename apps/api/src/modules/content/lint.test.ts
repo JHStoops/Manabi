@@ -8,7 +8,7 @@ import type { ContentPack } from '@manabi/core';
 import { withStory } from '../../test/stories';
 import { spanish } from '@manabi/lang-es';
 import { russian } from '@manabi/lang-ru';
-import { japanese } from '@manabi/lang-ja';
+import { japanese } from '@manabi/lang-ja/src/server';
 import { lintPack, lintWarnings } from './lint';
 import { readPack, writePack } from './packFiles';
 import { insertItem } from './queries';

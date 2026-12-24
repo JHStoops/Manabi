@@ -232,6 +232,17 @@ const Term = styled.p`
   text-align: center;
 `;
 
+/** FR-267: a whole saying, which has to fit a phone. */
+const Phrase = styled(Term)`
+  font-size: 2rem;
+  line-height: 1.6;
+`;
+
+/** Room for the readings above each line. */
+const Example = styled.dd`
+  line-height: 1.9;
+`;
+
 const Card = styled.div`
   ${({ theme }) => panel(theme)};
   padding: ${({ theme }) => theme.spacing(5)};
@@ -242,7 +253,8 @@ const Card = styled.div`
   dl {
     margin: 0;
   }
-  ${Term} ~ dl {
+  ${Term} ~ dl,
+  ${Phrase} ~ dl {
     text-align: center;
   }
   dt {
@@ -1389,7 +1401,14 @@ export default function LessonPlayerPage({
       <>
         <h1>{t('player.newItem', { n: state.card + 1, total: session.teachingCards.length })}</h1>
         <Card>
-          <Term lang={plugin.code}>{card.term}</Term>
+          {/* FR-267: a saying shows the readings of its words, and they can be tapped. */}
+          {card.termTiles ? (
+            <Phrase lang={plugin.code}>
+              <AnnotatedText plugin={plugin} text={card.term} tiles={card.termTiles} />
+            </Phrase>
+          ) : (
+            <Term lang={plugin.code}>{card.term}</Term>
+          )}
           <dl>
             {card.reading && (
               <div>
@@ -1405,6 +1424,19 @@ export default function LessonPlayerPage({
                 </dd>
               </div>
             )}
+            {card.details?.map(({ label, text, target }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                {target && (
+                  <Example lang={plugin.code}>
+                    <AnnotatedText plugin={plugin} text={target.text} tiles={target.tiles} />
+                  </Example>
+                )}
+                <dd>
+                  <MixedText text={text} lang={plugin.code} />
+                </dd>
+              </div>
+            ))}
           </dl>
           {/* FR-249: a conjugation form's rules. */}
           <Formation rows={card.formation} lang={plugin.code} />

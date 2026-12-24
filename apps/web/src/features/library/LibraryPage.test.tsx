@@ -189,9 +189,9 @@ describe('LibraryPage', () => {
     description: 'Pick forms.',
     beyond: null,
     options: [
-      { id: 'masu', label: 'Polite', learned: true },
-      { id: 'te', label: 'Te-form', learned: false },
-      { id: 'ta', label: 'Plain past', learned: true },
+      { id: 'masu', label: 'Polite', learned: true, ticked: true },
+      { id: 'te', label: 'Te-form', learned: false, ticked: false },
+      { id: 'ta', label: 'Plain past', learned: true, ticked: true },
     ],
   };
   const box = (name: string) => screen.getByRole('checkbox', { name: new RegExp(`^${name}`) });
@@ -219,10 +219,28 @@ describe('LibraryPage', () => {
     );
   });
 
+  // FR-268: an option that is a choice and not something to learn (a country).
+  it('does not mark an unticked option as not learned when nothing teaches it', async () => {
+    const options = [
+      { id: 'wide', label: 'Used widely', learned: true, ticked: true },
+      { id: 'MX', label: 'Mexico', learned: true, ticked: false },
+    ];
+    mount([course(3, 'es')], [{ ...conjugation, options }]);
+    await screen.findByRole('group', { name: 'Choose what to practise' });
+    expect((box('Used widely') as HTMLInputElement).checked).toBe(true);
+    expect((box('Mexico') as HTMLInputElement).checked).toBe(false);
+    expect(screen.queryByText('(not learned yet)')).toBeNull();
+  });
+
   it('cannot start with nothing ticked', async () => {
     mount(
       [course(3, 'ja')],
-      [{ ...conjugation, options: conjugation.options.map((o) => ({ ...o, learned: false })) }],
+      [
+        {
+          ...conjugation,
+          options: conjugation.options.map((o) => ({ ...o, learned: false, ticked: false })),
+        },
+      ],
     );
     const startButton = (await screen.findAllByRole('button', { name: 'Start' }))[0]!;
     expect((startButton as HTMLButtonElement).disabled).toBe(true);

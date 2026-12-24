@@ -1698,6 +1698,38 @@ describe('LessonPlayerPage practice mode', () => {
     expect(await screen.findByText('Type m0')).toBeTruthy();
   });
 
+  // FR-267: a saying's card.
+  it('shows the words and the labelled lines of a card that has them', async () => {
+    const words = (text: string, reading: string) => ({
+      text,
+      tiles: [{ surface: text, base: text, reading }],
+    });
+    start({
+      ...mode,
+      teachingCards: [
+        {
+          term: '目がない',
+          termTiles: words('目がない', 'めがない').tiles,
+          reading: 'めがない',
+          meaning: 'To love something',
+          spoken: 'めがない',
+          details: [
+            { label: 'Word for word', text: 'To have no eyes' },
+            { label: 'Example', text: 'I love sweets.', target: words('甘い', 'あまい') },
+          ],
+          before: 0,
+        },
+      ],
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await screen.findByRole('heading', { name: 'New item 1 of 1' });
+    expect(screen.getByText('Word for word').nextSibling!.textContent).toBe('To have no eyes');
+    const example = screen.getByText('Example').nextElementSibling!;
+    expect(example.getAttribute('lang')).toBe('ja');
+    expect(example.textContent).toContain('甘');
+    screen.getByText('I love sweets.');
+  });
+
   // FR-249: the options picked on the Library page ride in the query and start the session.
   it('starts a session with the picked option ids from the URL', async () => {
     const api = show(

@@ -233,6 +233,19 @@ Russian spelling does not show which vowel of a word is stressed (ударени
 
 A session has 15 different words at random from the ones the learner has learned, or fewer when they have learned fewer; when none suits, the page says to do a lesson first. Each is an EX-13 exercise: the word large and without its stress mark, its meaning under it, and every vowel a button. The learner picks a vowel and checks it, with a second try like every exercise; then the word shows with its stress mark and can be heard. A word with two accepted stresses (творо́г, тво́рог) takes either. Words with one vowel, words with ё (always stressed), phrases, and compounds with two stresses are left out. Like the other practice modes, a completed session earns drill XP and adds no review entries, review answers or path progress.
 
+**Common sayings practice**
+
+Every language has sayings that can't be understood word by word: 猿も木から落ちる is "even monkeys fall from trees" and means that experts make mistakes too. The Library's "Practice" list offers "Common sayings" for each language that has a list (FR-267). Japanese has over 100: proverbs (ことわざ), idioms (猫の手も借りたい) and four-character idioms (一石二鳥).
+
+A session takes 5 sayings, first from the levels the learner has reached. Each is taught on a card, as the path never teaches them: the saying with its furigana or stress marks and its sound, what it means, what it says word for word, a matching English saying if there is one, how it is used (a rude or old-fashioned saying says so), and an example. Then each is asked in 2 of these ways:
+
+- choose what the saying means, or choose the saying for a meaning;
+- finish the saying, with its meaning given (猿も木から …);
+- put its words in order;
+- choose the saying that fits a situation ("The math teacher adds two numbers wrong.").
+
+Sayings with a similar idea are never wrong options for each other, so exactly one answer is right. Like the other practice modes, a completed session earns drill XP and adds no review entries, review answers or path progress. Sayings can't be added to reviews or study lists.
+
 ## 7. Reviews
 
 Every item taught in a lesson enters a fixed-interval spaced-repetition ladder; answering correctly moves it up a stage, answering wrongly moves it down (PR-40 to PR-43).

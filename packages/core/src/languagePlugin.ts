@@ -53,6 +53,20 @@ export interface TeachingCardFields {
    * when the language's word data has none (the page then shows `meaning`).
    */
   senses?: readonly { meanings: readonly string[]; partsOfSpeech: readonly string[] }[];
+  /**
+   * FR-267: the term's words, for a practice mode's card whose term is a phrase: they show their
+   * readings (FR-140) and can be tapped (FR-093). Absent: `term` is shown as it is.
+   */
+  termTiles?: readonly Tile[];
+  /** FR-267: more lines for a practice mode's card, in order (plugin text in the base language). */
+  details?: readonly TeachingCardDetail[];
+}
+
+/** FR-267: a labelled line on a practice mode's card, after its text in the course language if any. */
+export interface TeachingCardDetail {
+  label: string;
+  text: string;
+  target?: { text: string; tiles: readonly Tile[] };
 }
 
 /** What a teaching card reads of an item, so a library item (no course fields) can be shown. */
@@ -251,7 +265,7 @@ export interface PracticeMode {
   recommendedFrom: PracticeModeRecommendedFrom;
   /**
    * FR-249 (#289): what the learner picks before starting (conjugation forms, say), in menu order.
-   * Absent or empty: the mode has no picker and `generate` gets no context.
+   * Absent or empty: the mode has no picker.
    */
   options?: readonly PracticeModeOption[];
   /**
@@ -263,12 +277,17 @@ export interface PracticeMode {
   /** How many exercises a session has. Absent: as many as a drill (FR-094). */
   exercises?: number;
   /**
+   * FR-267: the cards are always shown, also to a learner who has reached `recommendedFrom`: the
+   * mode practises things the path never teaches.
+   */
+  alwaysTeach?: boolean;
+  /**
    * `count` exercises of registered types (`exercises`, FR-094: a drill is 10), each graded from its payload
    * alone. Random: whoever starts the session stores them, so the server re-grades the same ones.
    * `cards` teach what the exercises use; FR-041: a learner who has not reached
    * `recommendedFrom` sees them first, so nothing is quizzed cold. A mode with `options` gets the
    * learner's pick in `context` and returns cards only for what the learner has not learned; they
-   * are always shown.
+   * are always shown, as are those of a mode with `alwaysTeach`.
    */
   generate(
     count: number,
@@ -287,20 +306,27 @@ export interface PracticeModeOption {
    * option once that item has review entries. Null: nothing teaches it, so it is never learned.
    */
   teachingItemKey: string | null;
+  /**
+   * FR-268: for an option that is a choice and not something to learn (a country, say): whether it
+   * is ticked at first. It is never marked as not learned. Absent: the learned ones are ticked.
+   */
+  ticked?: boolean;
   /** Item types the option applies to, e.g. ["word"]: the server loads these as candidates. */
   itemTypes: readonly string[];
 }
 
-/** FR-249 (#289), FR-266: what a mode with `options` or `learnedItemTypes` generates from. */
+/** FR-249 (#289), FR-266, FR-267: what the server knows of the learner when a session starts. */
 export interface PracticeModeContext {
+  /** FR-267: the level codes the learner has reached (a lesson open or done), in path order. */
+  levels?: readonly string[];
   /**
    * The picked options (at least one), in the mode's order, each with whether it is learned; none
-   * for a mode with `learnedItemTypes`.
+   * for a mode without `options`.
    */
   options: readonly { id: string; learned: boolean }[];
   /**
    * Active items of the picked options' item types, learned ones (with review entries) first; for
-   * a mode with `learnedItemTypes` only learned ones, at random.
+   * a mode with `learnedItemTypes` only learned ones, at random; none for other modes.
    * Not every one fits (a noun has no te-form): the plugin keeps the ones it can use.
    */
   items: readonly { item: Item; learned: boolean }[];

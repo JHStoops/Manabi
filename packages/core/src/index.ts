@@ -63,3 +63,4 @@ export * from './social';
 export * from './spacedLanguage';
 export * from './settings';
 export * from './xp';
+export * from './sayings';

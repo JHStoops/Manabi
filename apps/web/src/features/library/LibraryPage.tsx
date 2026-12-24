@@ -186,7 +186,7 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [picked, setPicked] = useState(
-    () => new Set(mode.options.filter((o) => o.learned).map((o) => o.id)),
+    () => new Set(mode.options.filter((o) => o.ticked).map((o) => o.id)),
   );
   const toggle = (id: string, on: boolean) =>
     setPicked((old) => {

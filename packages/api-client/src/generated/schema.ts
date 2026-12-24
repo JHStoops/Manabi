@@ -2865,6 +2865,7 @@ export interface paths {
                   id: string;
                   label: string;
                   learned: boolean;
+                  ticked: boolean;
                 }[];
               }[];
             };
@@ -3051,6 +3052,29 @@ export interface paths {
                   wordType: string;
                   form: string;
                   example: string;
+                }[];
+                termTiles?: {
+                  surface: string;
+                  base: string;
+                  reading: string;
+                  itemId?: number | null;
+                  /** @enum {boolean} */
+                  pattern?: true;
+                }[];
+                details?: {
+                  label: string;
+                  text: string;
+                  target?: {
+                    text: string;
+                    tiles: {
+                      surface: string;
+                      base: string;
+                      reading: string;
+                      itemId?: number | null;
+                      /** @enum {boolean} */
+                      pattern?: true;
+                    }[];
+                  };
                 }[];
                 /**
                  * @default 0
