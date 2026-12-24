@@ -2,6 +2,7 @@
 export const READINGS: Readonly<Record<string, string>> = {
   апреля: 'noun genitive s m inanimate/апрель/апре́ля',
   бегает: 'verb present 3s imperfective/бегать/бе́гает',
+  бегом: 'noun instrumental s m inanimate/бег/бе́гом|adverb/бегом/бего́м|interjection/бегом/бего́м',
   билет: 'noun nominative s m inanimate/билет/биле́т|noun accusative s m inanimate/билет/биле́т',
   благодаря:
     'verb gerund present imperfective/благодарить/благодаря́|preposition/благодаря/благодаря́',
@@ -135,6 +136,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   песня: 'noun nominative s f inanimate/песня/пе́сня',
   пещере: 'noun prepositional s f inanimate/пещера/пеще́ре|noun dative s f inanimate/пещера/пеще́ре',
   по: 'preposition/по/|noun nominative s n inanimate proper/По/',
+  побежали: 'verb past p perfective/побежать/побежа́ли',
   поезд: 'noun nominative s m inanimate/поезд/по́езд|noun accusative s m inanimate/поезд/по́езд',
   пожалуй: 'adverb/пожалуй/пожа́луй|verb imperative s perfective/пожаловать/пожа́луй',
   позже: 'adverb comparative/поздно/по́зже|adverb/позже/по́зже|adjective comparative/поздний/по́зже',
@@ -153,6 +155,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   пять: 'number nominative/пять/|number accusative/пять/|verb imperative s imperfective/пятить/',
   работали: 'verb past p imperfective/работать/рабо́тали',
   рад: 'noun nominative s m inanimate/рад/|noun accusative s m inanimate/рад/|noun genitive p m inanimate/рад/|adjective nominative m/рад/|adjective short m/рад/|noun genitive p f inanimate/рада/',
+  реке: 'noun prepositional s f inanimate/река/реке́|noun dative s f inanimate/река/реке́',
   рублей: 'noun genitive p m inanimate/рубль/рубле́й',
   с: 'preposition/с/|noun nominative s m inanimate/С/',
   саду: 'noun dative s m inanimate/сад/са́ду|noun locative s m inanimate/сад/саду́',
