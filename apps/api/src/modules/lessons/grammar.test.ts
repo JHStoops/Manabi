@@ -5,7 +5,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for grammar lessons (issue #59): FR-091, FR-040, FR-110, Product Spec section 6.
@@ -98,15 +98,7 @@ describeWithDb('grammar lessons API', () => {
       username: 'aiko',
       passwordHash: await hashPassword(PASSWORD),
     });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'aiko', password: PASSWORD },
-    });
-    const session = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const session = await sessionOf(app, 'aiko', PASSWORD);
     await app.inject({ method: 'POST', url: `/api/v1/courses/${courseId}/enroll`, ...session });
     return { userId: user.id, session };
   }

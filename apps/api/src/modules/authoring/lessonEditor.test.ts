@@ -13,7 +13,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedItems, seedLesson, seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for the lesson editor (issue #43): FR-223, FR-224, FR-237, FR-238.
@@ -56,15 +56,7 @@ describeWithDb('lesson editor API', () => {
       role: 'admin',
       passwordHash: await hashPassword(PASSWORD),
     });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'admin', password: PASSWORD },
-    });
-    admin = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    admin = await sessionOf(app, 'admin', PASSWORD);
     courseId = await seedCourse(pool());
     ({ lessonId } = await seedLesson(pool(), courseId));
     itemIds = await seedItems(pool(), courseId, 3);
@@ -443,15 +435,11 @@ describeWithDb('lesson editor API', () => {
     expect((await call('DELETE', '/authoring/exercises/999999')).statusCode).toBe(404);
 
     await seedUser(pool(), { username: 'learner', passwordHash: await hashPassword(PASSWORD) });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'learner', password: PASSWORD },
-    });
+    const { cookies } = await sessionOf(app, 'learner', PASSWORD);
     const learner = await app.inject({
       method: 'GET',
       url: `/api/v1/authoring/lessons/${lessonId}/editor`,
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
+      cookies,
     });
     expect(learner.statusCode).toBe(403);
   });

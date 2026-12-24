@@ -13,7 +13,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for the unit test-out (issue #96) and the section one (#450): FR-024, FR-259, FR-021,
@@ -96,15 +96,7 @@ describeWithDb('unit test-out API', () => {
   /** Signs a learner in and enrolls them; returns their id and the request options. */
   async function learner(username: string, courseId: number) {
     const user = await seedUser(pool(), { username, passwordHash: await hashPassword(PASSWORD) });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: username, password: PASSWORD },
-    });
-    const session = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const session = await sessionOf(app, username, PASSWORD);
     await app.inject({ method: 'POST', url: `/api/v1/courses/${courseId}/enroll`, ...session });
     return { userId: user.id, session };
   }

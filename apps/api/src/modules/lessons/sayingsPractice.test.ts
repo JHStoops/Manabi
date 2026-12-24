@@ -10,7 +10,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for the sayings practice mode (#604): FR-267, FR-246. Real plugins.
@@ -65,15 +65,7 @@ describeWithDb('sayings practice API', () => {
       passwordHash: await hashPassword(PASSWORD),
     });
     await sql(`INSERT INTO enrollments (user_id, course_id) VALUES ($1, $2)`, [user.id, courseId]);
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'aiko', password: PASSWORD },
-    });
-    const auth = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const auth = await sessionOf(app, 'aiko', PASSWORD);
     const url = `/api/v1/courses/${courseId}/practice-modes`;
     return {
       list: async () =>

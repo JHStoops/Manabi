@@ -13,7 +13,7 @@ import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
 import { WATER_STORY, withStory } from '../../test/stories';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { readPack } from '../content/packFiles';
 import { importPack } from '../content/service';
@@ -58,15 +58,7 @@ describeWithDb('stories API', () => {
         courseId,
       ]);
     }
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: username, password: PASSWORD },
-    });
-    const auth = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const auth = await sessionOf(app, username, PASSWORD);
     const call = (method: 'GET' | 'PUT' | 'POST', path: string, payload?: object) =>
       app.inject({ method, url: path, ...auth, ...(payload ? { payload } : {}) });
     return { userId: user.id, call };

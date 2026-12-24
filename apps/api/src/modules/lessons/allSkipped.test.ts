@@ -4,7 +4,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // Issue #409: FR-169, FR-094, FR-245, FR-134: a drill-XP session with every exercise skipped
@@ -70,15 +70,7 @@ describeWithDb('all-skipped drill-XP completions', () => {
       courseId,
       START_XP,
     ]);
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'aiko', password: PASSWORD },
-    });
-    const session = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const session = await sessionOf(app, 'aiko', PASSWORD);
     return { courseId, itemId: item!.id, topicId: topic!.id, userId: user.id, session };
   }
   type Seed = Awaited<ReturnType<typeof seed>>;

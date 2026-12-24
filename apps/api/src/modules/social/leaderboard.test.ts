@@ -3,7 +3,7 @@ import { closeWeekJob } from '../../jobs/closeWeek';
 import { testApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { insertEnrollment } from '../courses/queries';
 import { awardXp } from '../courses/service';
@@ -90,14 +90,7 @@ describeWithDb('weekly leaderboard', () => {
         `UPDATE users SET settings = '{"appearOnLeaderboard": false}' WHERE id=$1`,
         [user.id],
       );
-      const login = await app.inject({
-        method: 'POST',
-        url: '/api/v1/auth/login',
-        payload: { identifier: 'quiet', password: 'correct horse battery' },
-      });
-      const cookies = {
-        [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value,
-      };
+      const { cookies } = await sessionOf(app, 'quiet', 'correct horse battery');
       const board = await app.inject({ method: 'GET', url: '/api/v1/leaderboard', cookies });
       expect(board.statusCode).toBe(200);
       expect(board.json().entries).toEqual([]);

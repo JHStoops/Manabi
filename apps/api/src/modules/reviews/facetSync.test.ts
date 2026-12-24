@@ -6,7 +6,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { updateItemOverrides } from '../authoring/itemsService';
 import { readPack } from '../content/packFiles';
@@ -60,15 +60,7 @@ describeWithDb('review entries after item edits', () => {
        VALUES ($1, $2, 'reading', 'typed_answer', true, 4, 5)`,
       [user.id, item!.id],
     );
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'ann', password: PASSWORD },
-    });
-    const session = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const session = await sessionOf(app, 'ann', PASSWORD);
     return { pack, itemId: item!.id, session };
   }
 

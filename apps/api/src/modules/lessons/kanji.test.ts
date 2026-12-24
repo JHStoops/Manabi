@@ -6,7 +6,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { languagePlugins } from '../../plugins';
 import { backfillReviewFacets, createReviewEntries } from '../reviews/service';
@@ -181,15 +181,7 @@ describeWithDb('kanji lessons API', () => {
       user.id,
       settings,
     ]);
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'aiko', password: PASSWORD },
-    });
-    const session = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const session = await sessionOf(app, 'aiko', PASSWORD);
     await app.inject({ method: 'POST', url: `/api/v1/courses/${courseId}/enroll`, ...session });
     return { userId: user.id, session };
   }

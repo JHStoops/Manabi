@@ -1,12 +1,13 @@
 import type { FastifyInstance } from 'fastify';
 import { query } from './db/db';
-import { requiredRole, SESSION_COOKIE } from './modules/auth/guard';
+import { requiredRole } from './modules/auth/guard';
 import { hashPassword } from './modules/auth/passwords';
 import { API_PREFIX } from './routeSchemas';
 import { testApp } from './test/app';
 import type { TestApp } from './test/app';
 import { describeWithDb, useTestDatabase } from './test/db';
 import { seedUser } from './test/fixtures';
+import { sessionOf } from './test/session';
 
 // NFR-14, SDD section 11 (Authorization): a learner cannot read or change another learner's
 // progress, notes, settings or sessions. Issue #85.
@@ -116,15 +117,7 @@ describeWithDb('cross-user access (NFR-14)', () => {
 
   async function signIn(username: string) {
     const user = await seedUser(pool(), { username, passwordHash: await hashPassword(PASSWORD) });
-    const login = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: username, password: PASSWORD },
-    });
-    const auth = {
-      cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-      headers: { origin: 'http://localhost:3000' },
-    };
+    const auth = await sessionOf(app, username, PASSWORD);
     const call = (method: string, url: string, payload?: object) =>
       app.inject({ method: method as 'GET', url, payload, ...auth });
     return { id: user.id, call };

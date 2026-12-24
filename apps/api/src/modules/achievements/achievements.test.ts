@@ -5,8 +5,8 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
+import { sessionOf } from '../../test/session';
 import { insertCourse } from '../content/queries';
-import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 import { serverTimeZone } from '../social/service';
 import { evaluateAchievements } from './service';
@@ -495,15 +495,10 @@ describeWithDb('achievements', () => {
 
     async function signIn(username: string) {
       const user = await seedUser(pool(), { username, passwordHash: await hashPassword(PASSWORD) });
-      const login = await app.inject({
-        method: 'POST',
-        url: '/api/v1/auth/login',
-        payload: { identifier: username, password: PASSWORD },
-      });
+      const session = await sessionOf(app, username, PASSWORD);
       return {
         userId: user.id,
-        cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
-        headers: { origin: 'http://localhost:3000' },
+        ...session,
       };
     }
 

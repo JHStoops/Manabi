@@ -19,7 +19,6 @@ import type * as LangJa from '@manabi/lang-ja';
 import { query } from '../db/db';
 import { closeWeekJob } from '../jobs/closeWeek';
 import { settleStreaksJob } from '../jobs/settleStreaks';
-import { SESSION_COOKIE } from '../modules/auth/guard';
 import { hashPassword } from '../modules/auth/passwords';
 import { clearLeaderboardCache } from '../modules/social/service';
 import { testApp } from '../test/app';
@@ -28,6 +27,7 @@ import { openClockDatabase } from '../test/clockDatabase';
 import type { ClockDatabase } from '../test/clockDatabase';
 import { describeWithDb } from '../test/db';
 import { seedUser } from '../test/fixtures';
+import { sessionOf } from '../test/session';
 
 /*
  * SRS section 7, v1.0 acceptance (#95): "Streak, freeze, level, achievements and the weekly
@@ -183,16 +183,7 @@ describeWithDb('a simulated two weeks', () => {
       const passwordHash = await hashPassword(PASSWORD);
       const user = await seedUser(clock.pool, { username: this.name, passwordHash, timeZone });
       this.userId = user.id;
-      const login = await app.inject({
-        method: 'POST',
-        url: '/api/v1/auth/login',
-        payload: { identifier: this.name, password: PASSWORD },
-      });
-      const cookie = login.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
-      this.options = {
-        cookies: { [SESSION_COOKIE]: cookie },
-        headers: { origin: 'http://localhost:3000' },
-      };
+      this.options = await sessionOf(app, this.name, PASSWORD);
       await this.call('POST', `/courses/${courseId}/enroll`);
       if (Object.keys(settings).length) await this.call('PATCH', '/me', { settings });
       return this;

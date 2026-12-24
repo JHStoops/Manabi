@@ -5,7 +5,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for accepting answers at item level (#303): FR-229, SDD section 6, with the real
@@ -38,13 +38,7 @@ describeWithDb('accepting answers for the item (#303)', () => {
       passwordHash: await hashPassword(PASSWORD),
     });
     await sql(`INSERT INTO enrollments (user_id, course_id) SELECT $1, id FROM courses`, [user.id]);
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: username, password: PASSWORD },
-    });
-    const cookie = response.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
-    return { cookies: { [SESSION_COOKIE]: cookie }, headers: { origin: 'http://localhost:3000' } };
+    return await sessionOf(app, username, PASSWORD);
   }
 
   async function sql<R extends object = { id: number }>(text: string, params: unknown[] = []) {

@@ -5,7 +5,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import type { NewUser } from '../auth/queries';
 
@@ -33,19 +33,10 @@ describeWithDb('authoring course API', () => {
       passwordHash: await hashPassword(PASSWORD),
       ...overrides,
     });
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: overrides.username, password: PASSWORD },
-    });
-    expect(response.statusCode).toBe(200);
-    const cookie = response.cookies.find((c) => c.name === SESSION_COOKIE)!.value;
+    const session = await sessionOf(app, overrides.username!, PASSWORD);
     return {
       userId: user.id,
-      session: {
-        cookies: { [SESSION_COOKIE]: cookie },
-        headers: { origin: 'http://localhost:3000' },
-      },
+      session,
     };
   }
 

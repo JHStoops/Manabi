@@ -4,7 +4,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { SESSION_COOKIE } from '../auth/guard';
+import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API test for GET /media/strokes/:itemKey (issue #51): FR-071, FR-077.
@@ -50,12 +50,7 @@ describeWithDb('media API', () => {
 
   async function signedIn() {
     await seedUser(pool(), { username: 'learner', passwordHash: await hashPassword(PASSWORD) });
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/v1/auth/login',
-      payload: { identifier: 'learner', password: PASSWORD },
-    });
-    return { [SESSION_COOKIE]: response.cookies.find((c) => c.name === SESSION_COOKIE)!.value };
+    return (await sessionOf(app, 'learner', PASSWORD)).cookies;
   }
 
   const strokes = (key: string) => `/api/v1/media/strokes/${encodeURIComponent(key)}`;
