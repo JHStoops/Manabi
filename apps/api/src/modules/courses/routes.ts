@@ -124,19 +124,21 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
     '/courses/:id/practice-modes/:mode/session',
     {
       schema: {
-        summary: 'Start a 10-exercise practice mode session, or resume the unexpired one',
+        summary: 'Start a practice mode session, or resume the unexpired one',
         description:
-          "Exercises the course's language plugin generates for the mode. Completed through " +
+          "Exercises the course's language plugin generates for the mode: 10, unless the mode says " +
+          'otherwise or practises learned items and there are fewer (FR-266). Completed through ' +
           'POST /lesson-sessions/:id/complete with drill XP; no review answers or path ' +
           'progress. A session is kept for 24 hours; starting again within that time with the ' +
           'same `options` returns it. A mode with options (FR-249) needs `options`, the picked ' +
           'option ids; a mode without takes none (400 otherwise, and for unknown ids). 404 for ' +
-          'an unknown mode or a course the caller is not enrolled in.',
+          'an unknown mode or a course the caller is not enrolled in. 409 when nothing the ' +
+          'learner has learned suits the mode (FR-266).',
         tags: ['courses'],
         params: practiceModeParamsSchema,
         querystring: emptyQuerySchema,
         body: practiceModeStartSchema,
-        response: { 200: practiceModeSessionSchema, ...errors },
+        response: { 200: practiceModeSessionSchema, ...errors, 409: apiErrorSchema },
       },
     },
     async (request) =>

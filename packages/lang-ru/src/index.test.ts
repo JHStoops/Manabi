@@ -2,6 +2,7 @@ import {
   choicePayloadSchema,
   conjugatePayloadSchema,
   dictationPayloadSchema,
+  pickPartPayloadSchema,
   typedAnswerPayloadSchema,
 } from '@manabi/core';
 import type { AnalyzerToken, AnswerText, GeneratorContext, Item, PracticeMode } from '@manabi/core';
@@ -501,6 +502,63 @@ test('the alphabet mode covers all 33 letters with one right option each', () =>
       expect(new Set(options.map((o) => o.text)).size).toBe(4);
     }
   }
+});
+
+describe('word emphasis (FR-266)', () => {
+  const mode = russian.practiceModes!.find((m) => m.id === 'emphasis')!;
+  const milk = word('молоко́', 'noun', 'milk');
+  const session = (items: Item[]) =>
+    mode
+      .generate(mode.exercises!, {
+        options: [],
+        items: items.map((i) => ({ item: i, learned: true })),
+      })
+      .exercises.map((e) => ({ ...e, payload: pickPartPayloadSchema.parse(e.payload) }));
+  const right = (form: string) => {
+    const [exercise] = session([word(form, 'noun', 'x')]);
+    const { parts, correct } = exercise!.payload;
+    return correct.map((at) => parts.map((p, i) => (i === at ? `[${p.text}]` : p.text)).join(''));
+  };
+
+  it('makes every vowel, and nothing else, a part to pick', () => {
+    const [{ payload, answerClip }] = session([milk]) as [ReturnType<typeof session>[number]];
+    expect(payload.parts.map((p) => p.text)).toEqual(['м', 'о', 'л', 'о', 'к', 'о']);
+    expect(payload.parts.filter((p) => p.pick).map((p) => p.text)).toEqual(['о', 'о', 'о']);
+    expect(payload).toMatchObject({ meaning: 'milk', answer: { text: 'молоко́' } });
+    expect(answerClip).toEqual({ type: 'item', id: milk.id });
+    // The answer line shows the tiles, then what is left of the text: no second mark.
+    expect(payload.answer.tiles[0]).toMatchObject({ surface: 'молоко́', base: 'молоко' });
+    // Nothing the learner sees before answering has the mark.
+    expect(JSON.stringify([payload.prompt, payload.parts])).not.toContain('\u0301');
+  });
+
+  it('knows which of two equal vowels is stressed', () => {
+    expect(right('молоко́')).toEqual(['молок[о]']);
+    expect(right('хорошо́')).toEqual(['хорош[о]']);
+    expect(right('о́блако')).toEqual(['[о]блако']);
+    expect(right('Аме́рика')).toEqual(['Ам[е]рика']);
+    expect(right('музе́й')).toEqual(['муз[е]й']);
+  });
+
+  it('takes either stress of a word that has two, and shows both', () => {
+    expect(right('творо́г')).toEqual(['тв[о]рог', 'твор[о]г']);
+    const [exercise] = session([word('ина́че', 'adverb', 'otherwise')]);
+    expect(exercise!.payload.answer.text).toBe('ина́че or и́наче');
+  });
+
+  it('leaves out one vowel, ё, phrases, two stresses, and what is no word', () => {
+    const point = item('grammar', { pattern: 'у меня́ есть' });
+    const none = ['дом', 'дочь', 'ребёнок', 'в це́лом', 'ко́е-что́'];
+    expect(session([...none.map((w) => word(w, 'noun', 'x')), point])).toEqual([]);
+    expect(mode.generate(15).exercises).toEqual([]);
+  });
+
+  it('asks 15 different words, or as many as there are', () => {
+    const words = Array.from({ length: 20 }, (_, i) => word('молоко́', 'noun', `milk ${i}`));
+    const meanings = session(words).map((e) => e.payload.meaning);
+    expect(new Set(meanings).size).toBe(15);
+    expect(session(words.slice(0, 3))).toHaveLength(3);
+  });
 });
 
 describe('forms practice (FR-249)', () => {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DRILL_EXERCISES, drillBeyondSchema } from './drill';
+import { drillBeyondSchema } from './drill';
 import {
   lessonCompletionSchema,
   lessonSessionStateSchema,
@@ -68,7 +68,8 @@ export const practiceModeCardSchema = z.object({
 export type PracticeModeCard = z.infer<typeof practiceModeCardSchema>;
 
 /**
- * What `lesson_sessions.state` holds for a practice mode session: 10 exercises the plugin made,
+ * What `lesson_sessions.state` holds for a practice mode session: the exercises the plugin made
+ * (10, unless the mode says otherwise or the learner has learned too few items, FR-266),
  * graded from their payloads alone. `teachingCards` are the plugin's cards when `beyond` is set
  * (FR-041), else empty; a mode with options always shows its cards (FR-249: they teach only the
  * picked options the learner has not learned).
@@ -76,7 +77,7 @@ export type PracticeModeCard = z.infer<typeof practiceModeCardSchema>;
 export const practiceModeStateSchema = lessonSessionStateSchema.extend({
   practiceMode: z.literal(true),
   teachingCards: z.array(practiceModeCardSchema),
-  exercises: z.array(sessionExerciseSchema).length(DRILL_EXERCISES),
+  exercises: z.array(sessionExerciseSchema).min(1),
   beyond: drillBeyondSchema.nullable(),
   /** FR-249: the picked option ids, in the mode's order; part of the resume key. */
   options: z.array(practiceModeIdSchema).default([]),

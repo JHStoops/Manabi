@@ -101,6 +101,7 @@ Leaving mid-lesson saves every answer for 24 hours: coming back, also after a re
 | EX-10 | Conjugate | Types a requested form (for example te-form of a verb) | Normalized kana or kanji match |
 | EX-11 | Stroke trace | Traces each stroke over a guide in order | Stroke order and direction |
 | EX-12 | Draw from memory | Draws the character with no guide, given meaning or reading | Stroke count, order and rough shape; hint after 2 misses |
+| EX-13 | Pick the part | Picks the right part of a word, shown with the parts that can be picked as buttons (for example the stressed vowel) | Exact; either part where the language allows two |
 
 **Answer checking rules** (*language-specific*)
 
@@ -225,6 +226,12 @@ The plugin carries a curated list of over 500 loanwords in categories (food and 
 - choose the katakana word for an English meaning from 4.
 
 A learner who has not reached the last katakana unit sees a teaching card for each of the session's words first (the katakana, its hiragana reading, the meaning and, for a false friend, its English source) and the dismissible beyond-your-path note. Nothing is locked. Like the other practice modes, each completed session earns drill XP (5 XP) and adds no review entries, review answers or path progress.
+
+**Word emphasis practice**
+
+Russian spelling does not show which vowel of a word is stressed (ударение), and the stress can tell two words apart: за́мок is a castle, замо́к a lock. The Library's "Practice" list offers "Word emphasis" for Russian, and for no other language (FR-266). The name is plain English so that a learner at any level understands it.
+
+A session has 15 different words at random from the ones the learner has learned, or fewer when they have learned fewer; when none suits, the page says to do a lesson first. Each is an EX-13 exercise: the word large and without its stress mark, its meaning under it, and every vowel a button. The learner picks a vowel and checks it, with a second try like every exercise; then the word shows with its stress mark and can be heard. A word with two accepted stresses (творо́г, тво́рог) takes either. Words with one vowel, words with ё (always stressed), phrases, and compounds with two stresses are left out. Like the other practice modes, a completed session earns drill XP and adds no review entries, review answers or path progress.
 
 ## 7. Reviews
 

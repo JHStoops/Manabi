@@ -6,6 +6,7 @@ import {
   FILL_BLANK_TYPE,
   LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
+  PICK_PART_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
   STROKE_TRACE_TYPE,
@@ -23,6 +24,7 @@ registerExerciseRenderer(FILL_BLANK_TYPE, () => import('./FillBlankRenderer'));
 registerExerciseRenderer(REORDER_TYPE, () => import('./ReorderRenderer'));
 registerExerciseRenderer(READING_IN_CONTEXT_TYPE, () => import('./ReadingInContextRenderer'));
 registerExerciseRenderer(CONJUGATE_TYPE, () => import('./ConjugateRenderer'));
+registerExerciseRenderer(PICK_PART_TYPE, () => import('./PickPartRenderer'));
 registerExerciseRenderer(STROKE_TRACE_TYPE, () => import('./StrokeTraceRenderer'));
 registerExerciseRenderer(DRAW_MEMORY_TYPE, () => import('./DrawMemoryRenderer'));
 registerExerciseRenderer(LISTEN_CHOOSE_TYPE, () => import('./ListenChooseRenderer'));

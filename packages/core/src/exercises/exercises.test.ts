@@ -7,6 +7,7 @@ import {
   LISTEN_CHOOSE_TYPE,
   gradeResponse,
   MATCH_PAIRS_TYPE,
+  PICK_PART_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
   STROKE_TRACE_TYPE,
@@ -381,6 +382,33 @@ describe('EX-10 conjugate grader', () => {
     expect(() => conjugate({ ...payload, accept: [] }, '食べて')).toThrow();
     expect(() => conjugate({ ...payload, word: '' }, '食べて')).toThrow();
     expect(() => conjugate(payload, 0)).toThrow();
+  });
+});
+
+describe('EX-13 pick the part grader (FR-266)', () => {
+  const parts = [
+    { text: 'т' },
+    { text: 'в' },
+    { text: 'о', pick: true },
+    { text: 'р' },
+    { text: 'о', pick: true },
+    { text: 'г' },
+  ];
+  const payload = { prompt: 'Which?', parts, correct: [4], answer: { text: 'творо́г', tiles: [] } };
+
+  it('takes a right part and answers a wrong one with the marked text', () => {
+    expect(grade(PICK_PART_TYPE, payload, 4)).toEqual({ result: 'correct' });
+    expect(grade(PICK_PART_TYPE, payload, 2)).toEqual({ result: 'wrong', feedback: 'творо́г' });
+    expect(grade(PICK_PART_TYPE, { ...payload, correct: [2, 4] }, 2)).toEqual({
+      result: 'correct',
+    });
+  });
+
+  it('rejects a right part that cannot be picked, and a malformed answer', () => {
+    expect(() => grade(PICK_PART_TYPE, { ...payload, correct: [0] }, 4)).toThrow();
+    expect(() => grade(PICK_PART_TYPE, { ...payload, correct: [9] }, 4)).toThrow();
+    expect(() => grade(PICK_PART_TYPE, { ...payload, correct: [] }, 4)).toThrow();
+    expect(() => grade(PICK_PART_TYPE, payload, 'о')).toThrow();
   });
 });
 

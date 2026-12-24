@@ -8,6 +8,7 @@ import {
   learnerSettingsSchema,
   LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
+  PICK_PART_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
   TYPED_ANSWER_TYPE,
@@ -738,6 +739,50 @@ describe('EX-10 conjugate renderer', () => {
     renderExercise(conjugate);
     await screen.findByRole('textbox', { name: 'Te-form 食べる' });
     expect(screen.queryByText('to eat')).toBeNull();
+  });
+});
+
+describe('EX-13 pick the part renderer (FR-266)', () => {
+  const exercise: Exercise = {
+    type: PICK_PART_TYPE,
+    payload: {
+      prompt: 'Which vowel is emphasized?',
+      parts: [
+        { text: 'м' },
+        { text: 'о', pick: true },
+        { text: 'л' },
+        { text: 'о', pick: true },
+        { text: 'к' },
+        { text: 'о', pick: true },
+      ],
+      correct: [5],
+      meaning: 'milk',
+      answer: { text: 'молоко́', tiles: [] },
+    },
+  };
+
+  it('makes only the marked parts buttons, each with its place, and grades the picked one', async () => {
+    const { onAnswer, grade } = renderExercise(exercise);
+    await screen.findByRole('group', { name: 'Which vowel is emphasized? молоко' });
+    const vowels = screen.getAllByRole('button');
+    expect(vowels.map((b) => b.textContent)).toEqual(['о, 1 of 3', 'о, 2 of 3', 'о, 3 of 3']);
+    fireEvent.click(vowels[0]!);
+    expect(onAnswer).toHaveBeenLastCalledWith(1);
+    expect(grade()).toBe('wrong');
+    fireEvent.click(vowels[2]!);
+    expect(grade()).toBe('correct');
+    expect(vowels.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
+    expect(parseInt(getComputedStyle(vowels[0]!).minWidth)).toBeGreaterThanOrEqual(44);
+    expect(parseInt(getComputedStyle(vowels[0]!).minHeight)).toBeGreaterThanOrEqual(44);
+  });
+
+  it('shows the marked word and the meaning once checked, and no mark before', async () => {
+    const { check } = renderExercise(exercise);
+    expect(await screen.findByText('milk')).toBeTruthy();
+    expect(screen.queryByText('молоко́')).toBeNull();
+    check();
+    expect(await screen.findByText('молоко́')).toBeTruthy();
+    expect(screen.queryByRole('button')).toBeNull();
   });
 });
 

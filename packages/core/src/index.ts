@@ -22,6 +22,7 @@ export * from './contentPack';
 export * from './exerciseRegistry';
 export * from './exercises/choice';
 export * from './exercises/conjugate';
+export * from './exercises/pick_part';
 export * from './exercises/dictation';
 export * from './exercises/draw_memory';
 export * from './exercises/fill_blank';

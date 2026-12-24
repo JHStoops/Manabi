@@ -255,7 +255,15 @@ export interface PracticeMode {
    */
   options?: readonly PracticeModeOption[];
   /**
-   * `count` exercises of registered types (FR-094: a drill is 10), each graded from its payload
+   * FR-266: for a mode without `options`, the item types it practises: `generate` gets the
+   * learner's learned items of these types in `context`, and may return fewer exercises than
+   * asked (none: the learner is told to learn some first).
+   */
+  learnedItemTypes?: readonly string[];
+  /** How many exercises a session has. Absent: as many as a drill (FR-094). */
+  exercises?: number;
+  /**
+   * `count` exercises of registered types (`exercises`, FR-094: a drill is 10), each graded from its payload
    * alone. Random: whoever starts the session stores them, so the server re-grades the same ones.
    * `cards` teach what the exercises use; FR-041: a learner who has not reached
    * `recommendedFrom` sees them first, so nothing is quizzed cold. A mode with `options` gets the
@@ -283,12 +291,16 @@ export interface PracticeModeOption {
   itemTypes: readonly string[];
 }
 
-/** FR-249 (#289): what a mode with `options` generates from. */
+/** FR-249 (#289), FR-266: what a mode with `options` or `learnedItemTypes` generates from. */
 export interface PracticeModeContext {
-  /** The picked options (at least one), in the mode's order, each with whether it is learned. */
+  /**
+   * The picked options (at least one), in the mode's order, each with whether it is learned; none
+   * for a mode with `learnedItemTypes`.
+   */
   options: readonly { id: string; learned: boolean }[];
   /**
-   * Active items of the picked options' item types, learned ones (with review entries) first.
+   * Active items of the picked options' item types, learned ones (with review entries) first; for
+   * a mode with `learnedItemTypes` only learned ones, at random.
    * Not every one fits (a noun has no te-form): the plugin keeps the ones it can use.
    */
   items: readonly { item: Item; learned: boolean }[];

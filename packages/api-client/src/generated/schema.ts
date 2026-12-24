@@ -3002,8 +3002,8 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Start a 10-exercise practice mode session, or resume the unexpired one
-     * @description Exercises the course's language plugin generates for the mode. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time with the same `options` returns it. A mode with options (FR-249) needs `options`, the picked option ids; a mode without takes none (400 otherwise, and for unknown ids). 404 for an unknown mode or a course the caller is not enrolled in.
+     * Start a practice mode session, or resume the unexpired one
+     * @description Exercises the course's language plugin generates for the mode: 10, unless the mode says otherwise or practises learned items and there are fewer (FR-266). Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time with the same `options` returns it. A mode with options (FR-249) needs `options`, the picked option ids; a mode without takes none (400 otherwise, and for unknown ids). 404 for an unknown mode or a course the caller is not enrolled in. 409 when nothing the learner has learned suits the mode (FR-266).
      */
     post: {
       parameters: {
@@ -3173,6 +3173,34 @@ export interface paths {
         };
         /** @description Default Response */
         404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        409: {
           headers: {
             [name: string]: unknown;
           };
