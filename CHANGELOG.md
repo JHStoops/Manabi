@@ -6,6 +6,8 @@ Add changes under "Unreleased" as they are made. [Releasing a version](README.md
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
 ### Added
 
 - **Japanese course from N5 to N1:** the N4, N3, N2 and N1 levels, N5 reorganized into three sections with a review in every unit, and an example sentence for nearly every word.
@@ -193,7 +195,8 @@ Tagged, but no image was published. Use 0.5.1.
 - The web app shell and the course path API.
 - Docker Compose deployment with a public image, nightly database backups and automatic migrations.
 
-[Unreleased]: https://github.com/JHStoops/Manabi/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/JHStoops/Manabi/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/JHStoops/Manabi/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/JHStoops/Manabi/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/JHStoops/Manabi/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/JHStoops/Manabi/compare/v0.5.1...v0.6.0
