@@ -24,11 +24,13 @@ export function loadHanziWriter(): HanziWriterInternals {
   );
   if (!src.includes('module.exports = { strokeMatches')) throw new Error('hanzi-writer changed');
   const mod = { exports: {} };
-  new Function('module', 'exports', 'require', 'global', src)(
+  // Math as an argument: looked up as a global inside Jest it is some 40 times slower.
+  new Function('module', 'exports', 'require', 'global', 'Math', src)(
     mod,
     mod.exports,
     require,
     globalThis,
+    Math,
   );
   return mod.exports as HanziWriterInternals;
 }

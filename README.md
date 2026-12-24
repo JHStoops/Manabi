@@ -139,7 +139,7 @@ CI (`.github/workflows/ci.yml`) runs these on every pull request and on every pu
 | `npm run test:coverage`   | Jest with coverage; fails if `packages/core` or a `packages/lang-*` plugin drop below 85% line coverage (NFR-51)                           |
 | `npm run generate:client` | Rewrites `packages/api-client/openapi.json` and its generated types from the API routes. CI fails when the committed output is out of date |
 
-On a pull request CI runs only the checks and tests that the changed files affect; every push to `main` runs all of them. `scripts/affected.ts` decides, from which file imports which. See what your branch affects with `npm run affected -- plan origin/main`, and run it with `npm run affected -- all origin/main`.
+On a pull request CI runs only the checks and tests that the changed files affect; every push to `main` runs all of them. A pull request that only changes the app's version and documentation runs no tests, since the merge runs them all before the release. `scripts/affected.ts` decides, from which file imports which. See what your branch affects with `npm run affected -- plan origin/main`, and run it with `npm run affected -- all origin/main`.
 
 Run one workspace with `npm test --workspace @manabi/core` (or `npm run test:coverage --workspace @manabi/lang-ja`).
 

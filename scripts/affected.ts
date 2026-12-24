@@ -238,6 +238,23 @@ export function plan(repo: Repo, changed: readonly string[]): Plan {
   };
 }
 
+/**
+ * Whether two versions of the root package.json or package-lock.json differ only in the app's own
+ * version, which no check depends on. In the lock file that is the root's, not a dependency's.
+ */
+export function onlyVersionChanged(before: string, after: string): boolean {
+  const unversioned = (text: string) => {
+    const json = JSON.parse(text) as {
+      version?: string;
+      packages?: Record<string, { version?: string }>;
+    };
+    delete json.version;
+    delete json.packages?.['']?.version;
+    return JSON.stringify(json);
+  };
+  return unversioned(before) === unversioned(after);
+}
+
 /** Whether a changed file is imported by `file`, languages listed in a registry included. */
 function affectsTypes(
   repo: Repo,
@@ -273,7 +290,19 @@ function main([check = 'plan', base]: string[]): void {
     git('ls-files', '-z').filter((f) => existsSync(f)),
     (f) => readFileSync(f, 'utf8'),
   );
-  const todo = changed ? plan(repo, changed) : whole(repo);
+  // A release changes only the version in these two: the merge to `main` still runs everything.
+  const bumped = (file: string) =>
+    (file === 'package.json' || file === 'package-lock.json') &&
+    onlyVersionChanged(
+      execFileSync('git', ['show', `${from}:${file}`], { encoding: 'utf8', maxBuffer: 1 << 28 }),
+      readFileSync(file, 'utf8'),
+    );
+  const todo = changed
+    ? plan(
+        repo,
+        changed.filter((f) => !bumped(f)),
+      )
+    : whole(repo);
 
   const checks: Record<string, () => void> = {
     plan() {
@@ -309,11 +338,10 @@ function main([check = 'plan', base]: string[]): void {
     test() {
       // Always: it checks that the files named above are where this script expects them.
       run('npx', ['jest', '--config', 'scripts/jest.config.js']);
-      if (todo.everything) {
-        return run('npm', ['run', 'test:coverage']);
-      }
       for (const [workspace, tests] of Object.entries(todo.tests)) {
-        if (tests === 'all') run('npm', ['run', 'test:coverage', '--if-present'], workspace);
+        // Only packages have a coverage gate (NFR-51); measuring it slows the apps' tests.
+        const script = workspace.startsWith('packages/') ? 'test:coverage' : 'test';
+        if (tests === 'all') run('npm', ['run', script, '--if-present'], workspace);
         else {
           const paths = tests.map((t) => t.slice(workspace.length + 1));
           run('npx', ['jest', '--runTestsByPath', ...paths], workspace);

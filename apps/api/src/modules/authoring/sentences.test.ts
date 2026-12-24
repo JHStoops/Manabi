@@ -2,13 +2,13 @@ import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import { query, queryOne } from '../../db/db';
 import { testApp } from '../../test/app';
+import { course as readCourse } from '../../test/courses';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
 import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import { findCourseByKey } from '../content/queries';
-import { readPack } from '../content/packFiles';
 import { exportPack, importPack } from '../content/service';
 import { upsertLevelListWords } from '../imports/queries';
 import { importTatoeba } from '../imports/service';
@@ -17,7 +17,6 @@ import { updateItemOverrides } from './itemsService';
 // API tests for /authoring/sentences (#62): FR-059, FR-236, FR-237, FR-238, DR-11, FR-006.
 
 const PASSWORD = 'correct horse battery';
-const PACK = join(__dirname, '../../../../../content/ja-en');
 const TATOEBA = join(__dirname, '../../../../../packages/importers/fixtures/tatoeba-grammar');
 
 // `seed` reads the whole pack, which grows with each level.
@@ -50,7 +49,7 @@ describeWithDb('sentence editor API', () => {
 
   /** The ja-en grammar points and N5 words for two Tatoeba sentences, imported unreviewed. */
   async function seed() {
-    const pack = await readPack(PACK);
+    const pack = await readCourse('content/ja-en');
     const items = pack.items.filter((item) => item.type === 'grammar');
     await importPack(pool(), { ...pack, units: [], sentences: [], stories: [], items });
     const course = (await findCourseByKey(pool(), 'ja-en'))!;

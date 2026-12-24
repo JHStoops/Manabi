@@ -141,10 +141,12 @@ async function lint(dir: string): Promise<void> {
   const pool = url ? createPool(url) : null;
   try {
     if (!pool) console.error('DATABASE_URL is not set: skipping the database checks');
-    const problems = await lintPack(dir, pool);
+    // Read once for both, which takes seconds; a pack with errors is left to lintPack to report.
+    const source = await readPack(dir).catch(() => dir);
+    const problems = await lintPack(source, pool);
     for (const problem of problems) console.log(problem);
     // FR-253: warnings do not count toward the exit code.
-    for (const warning of await lintWarnings(dir)) console.log(warning);
+    for (const warning of await lintWarnings(source)) console.log(warning);
     console.error(`${dir}: ${problems.length} problem(s)`);
     if (problems.length > 0) process.exitCode = 1;
   } finally {
