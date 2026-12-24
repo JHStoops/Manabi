@@ -547,24 +547,13 @@ export function listStudyListPracticeItems(
   db: Queryable,
   userId: number,
   listId: number,
-): Promise<(ItemRow & { lesson_id: number; due: boolean })[]> {
+): Promise<PracticeItemRow[]> {
   return query(
     db,
-    `SELECT i.*, t.lesson_id,
-            EXISTS (SELECT 1 FROM item_progress p
-                     WHERE p.user_id = $1 AND p.item_id = i.id AND p.due_at <= now()) AS due
+    `${PRACTICE_ITEM}
        FROM study_list_items sli
        JOIN items i ON i.id = sli.item_id AND i.archived_at IS NULL
-       JOIN LATERAL (
-         SELECT l.id AS lesson_id
-           FROM lesson_items li
-           JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published'
-                         AND l.archived_at IS NULL
-           JOIN units u ON u.id = l.unit_id AND u.status = 'published' AND u.archived_at IS NULL
-           JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
-          WHERE li.item_id = i.id
-          ORDER BY s.position, u.position, l.position
-          LIMIT 1) t ON true
+       ${FIRST_LESSON}
       WHERE sli.list_id = $2
         AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)
       ORDER BY sli.added_at, i.id`,

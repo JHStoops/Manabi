@@ -425,6 +425,296 @@ export interface ImportSummary {
   acceptedAnswersKept: KeptAnswer[];
 }
 
+/** An import under way: its transaction, its course and how to find an item by its key. */
+interface Import {
+  db: Queryable;
+  courseId: number;
+  pack: ContentPack;
+  plugin: LanguagePlugin;
+  /** The id of an active item of the course; `where` says who asked, if there is none. */
+  idOf: (key: string, where: string) => number;
+}
+
+/** The course's sections, by key. */
+async function importSections(
+  db: Queryable,
+  courseId: number,
+  course: ContentPack['course'],
+): Promise<Map<string, number>> {
+  const sectionIds = new Map<string, number>();
+  for (const [position, s] of course.sections.entries()) {
+    const id = await upsertSection(db, { courseId, position, levelCode: s.level, ...s });
+    sectionIds.set(s.key, id ?? fail(`section ${s.key} belongs to another course`));
+  }
+  await archiveSectionsExcept(db, courseId, [...sectionIds.keys()]);
+  return sectionIds;
+}
+
+/** The course's topics, by key. */
+async function importTopics(
+  db: Queryable,
+  courseId: number,
+  course: ContentPack['course'],
+): Promise<Map<string, number>> {
+  // FR-245: topics are content; tags are written with the items below.
+  const topicIds = new Map<string, number>();
+  for (const [position, t] of (course.topics ?? []).entries()) {
+    const id = await upsertTopic(db, { courseId, position, ...t });
+    topicIds.set(t.key, id ?? fail(`topic ${t.key} belongs to another course`));
+  }
+  await archiveTopicsExcept(db, courseId, [...topicIds.keys()]);
+  return topicIds;
+}
+
+/** The pack's own items, and its overrides of the ones a dataset brought. */
+async function importItems(
+  db: Queryable,
+  courseId: number,
+  pack: ContentPack,
+  plugin: LanguagePlugin,
+): Promise<void> {
+  const storedItems = new Map(
+    (
+      await listItemsByKeys(
+        db,
+        courseId,
+        pack.items.map((i) => i.key),
+      )
+    ).map((i) => [i.key, i]),
+  );
+  for (const packItem of pack.items) {
+    const stored = storedItems.get(packItem.key);
+    const data = packItem.data ?? stored?.data;
+    const item = data
+      ? {
+          ...packItem,
+          overrides: keepAlsoAccepted(plugin, packItem.type, data, packItem.overrides, stored),
+        }
+      : packItem;
+    if (item.data) {
+      const id = await upsertAuthoredItem(db, {
+        courseId,
+        levelCode: item.level,
+        ...item,
+        data: item.data,
+      });
+      if (id === null) fail(`item ${item.key}: key belongs to an imported item or another course`);
+    } else {
+      const row = await setImportedItemOverrides(db, { courseId, ...item });
+      if (!row) fail(`item ${item.key}: no imported ${item.type} item with this key`);
+      const dataProblems = itemDataProblems(plugin, item, row.data);
+      if (dataProblems.length > 0) throw new ContentPackError(dataProblems);
+    }
+  }
+  await archiveAuthoredItemsExcept(
+    db,
+    courseId,
+    pack.items.filter((i) => i.data).map((i) => i.key),
+  );
+  await refreshLibraryFields(
+    db,
+    courseId,
+    pack.items.map((i) => i.key),
+  );
+  // #282: owner-approved exception to "imports never write progress": entries follow the
+  // edited items' facets (rows added or deleted only; no stage, XP or review log change).
+  await syncEditedItemFacets(
+    db,
+    courseId,
+    pack.items.map((i) => i.key),
+  );
+}
+
+/** What the items are related to and their topics. */
+async function importItemLinks(
+  { db, pack, idOf }: Import,
+  topicIds: ReadonlyMap<string, number>,
+): Promise<void> {
+  for (const item of pack.items) {
+    if (item.related) {
+      const ids = item.related.map((key) => idOf(key, `item ${item.key} related`));
+      await replaceRelatedLinks(db, idOf(item.key, 'item'), ids);
+    }
+    // FR-245: the pack lists the item, so the pack decides its tags; items it leaves out keep
+    // theirs (set in the item editor).
+    await replaceItemTopics(
+      db,
+      idOf(item.key, 'item'),
+      (item.topics ?? []).map((key) => topicIds.get(key)!),
+    );
+  }
+}
+
+/** The units with their lessons; gives the units by key and the accepted answers kept. */
+async function importUnits(ctx: Import, sectionIds: ReadonlyMap<string, number>) {
+  const { db, courseId, pack, idOf } = ctx;
+  const acceptedAnswersKept: KeptAnswer[] = [];
+  const unitIds = new Map<string, number>();
+  const unitsPerSection = new Map<string, number>();
+  for (const unit of pack.units) {
+    const sectionId =
+      sectionIds.get(unit.section) ?? fail(`unit ${unit.key}: unknown section ${unit.section}`);
+    const position = unitsPerSection.get(unit.section) ?? 0;
+    unitsPerSection.set(unit.section, position + 1);
+    const unitId =
+      (await upsertUnit(db, { sectionId, position, ...unit })) ??
+      fail(`unit ${unit.key} belongs to another course`);
+    unitIds.set(unit.key, unitId);
+    for (const [lessonPosition, lesson] of unit.lessons.entries()) {
+      const lessonId =
+        (await upsertLesson(db, {
+          unitId,
+          ...lesson,
+          position: lessonPosition,
+          rounds: lesson.rounds ?? defaultLessonRounds(lesson.type),
+        })) ?? fail(`lesson ${lesson.key} belongs to another course`);
+      const ids = lesson.items.map((key) => idOf(key, `lesson ${lesson.key}`));
+      await replaceLessonItems(db, lessonId, ids);
+      await replaceLessonRefreshers(
+        db,
+        lessonId,
+        (lesson.refresherItems ?? []).map((key) => idOf(key, `lesson ${lesson.key} refresher`)),
+      );
+
+      acceptedAnswersKept.push(...(await importExercises(ctx, lesson, lessonId)));
+    }
+  }
+  await archiveUnitsExcept(
+    db,
+    courseId,
+    pack.units.map((u) => u.key),
+  );
+  await archiveLessonsExcept(
+    db,
+    courseId,
+    pack.units.flatMap((u) => u.lessons.map((l) => l.key)),
+  );
+  return { unitIds, acceptedAnswersKept };
+}
+
+/** A lesson's exercises; gives the accepted answers kept from the ones they replace (FR-229). */
+async function importExercises(
+  { db, plugin, idOf }: Import,
+  lesson: ContentPack['units'][number]['lessons'][number],
+  lessonId: number,
+): Promise<KeptAnswer[]> {
+  const acceptedAnswersKept: KeptAnswer[] = [];
+  const before = new Map((await listAuthoredExercisePayloads(db, lessonId)).map((r) => [r.key, r]));
+  for (const [position, e] of lesson.exercises.entries()) {
+    const label = `lesson ${lesson.key} exercise ${e.key}`;
+    const { payload, untiled } = storedPayload(e, (key) => idOf(key, label));
+    const kept = storedTiles(before.get(e.key)?.payload);
+    for (const answer of untiled) {
+      // FR-238: tiles stored for the same text are kept, since an author may have edited
+      // them; new text is segmented.
+      answer.tiles =
+        kept.get(answer.text) ??
+        (await segmentText(plugin, answer.text)).map(({ counted: _, ...tile }) => tile);
+    }
+    const merged = mergeAcceptedAnswers(payload, e.type, before.get(e.key));
+    const result = getExerciseType(e.type).payloadSchema.safeParse(payload);
+    if (!result.success)
+      throw new ContentPackError(
+        payloadProblems(label, e, result.error.issues).map((p) => p.message),
+      );
+    acceptedAnswersKept.push(
+      ...merged.map((text) => ({ lesson: lesson.key, exercise: e.key, text })),
+    );
+    await upsertAuthoredExercise(db, {
+      lessonId,
+      key: e.key,
+      position,
+      type: e.type,
+      payload,
+    });
+  }
+  await archiveAuthoredExercisesExcept(
+    db,
+    lessonId,
+    lesson.exercises.map((e) => e.key),
+  );
+  return acceptedAnswersKept;
+}
+
+/** The course's own sentences. */
+async function importSentences({ db, courseId, pack, idOf }: Import): Promise<void> {
+  const sentenceIds: number[] = [];
+  for (const s of pack.sentences) {
+    const values = {
+      ...s,
+      tokens: storedTokens(s.tiles, (key) => idOf(key, `sentence "${s.text}" tile`)),
+      vocabLevelCode: s.vocabLevel,
+      grammarLevelCode: s.grammarLevel,
+    };
+    const existing = await findSentenceId(db, courseId, s);
+    const stored =
+      existing === null
+        ? await insertPackSentence(db, courseId, values)
+        : await updatePackSentence(db, existing, values);
+    sentenceIds.push(stored.id);
+    const linked = stored.tokens.flatMap((t) => (t.itemId ? [t.itemId] : []));
+    await replaceSentenceItems(db, stored.id, linked);
+  }
+  await archiveAuthoredSentencesExcept(db, courseId, sentenceIds);
+}
+
+/** FR-253: stories. Their sentences are authored rows tied to the story; never progress rows. */
+async function importStories(
+  { db, courseId, pack, idOf }: Import,
+  unitIds: ReadonlyMap<string, number>,
+): Promise<void> {
+  const storyKeys: string[] = [];
+  for (const story of pack.stories ?? []) {
+    const storyId =
+      (await upsertStory(db, {
+        courseId,
+        ...story,
+        recommendedUnitId:
+          unitIds.get(story.recommendedFrom) ??
+          fail(`story ${story.key}: unknown unit ${story.recommendedFrom}`),
+      })) ?? fail(`story ${story.key} belongs to another course`);
+    storyKeys.push(story.key);
+    const kept: number[] = [];
+    let position = 0;
+    for (const [paragraph, sentences] of story.paragraphs.entries()) {
+      for (const s of sentences) {
+        const values = {
+          text: s.text,
+          translation: s.translation,
+          tokens: storedTokens(s.tiles, (key) =>
+            idOf(key, `story ${story.key} sentence "${s.text}" tile`),
+          ),
+          source: null,
+          sourceId: null,
+          attribution: null,
+          reviewStatus: 'unreviewed' as const,
+          grammar: s.grammar,
+          vocabLevelCode: null,
+          grammarLevelCode: null,
+          challengeOverride: null,
+          edited: false,
+          translationEdited: false,
+          tokensEdited: false,
+        };
+        const existing = await findStorySentenceId(db, storyId, s.text);
+        const stored =
+          existing === null
+            ? await insertPackSentence(db, courseId, values)
+            : await updatePackSentence(db, existing, values, true);
+        await placeStorySentence(db, stored.id, storyId, paragraph, position++);
+        await replaceSentenceItems(
+          db,
+          stored.id,
+          stored.tokens.flatMap((t) => (t.itemId ? [t.itemId] : [])),
+        );
+        kept.push(stored.id);
+      }
+    }
+    await archiveStorySentencesExcept(db, storyId, kept);
+  }
+  await archiveStoriesExcept(db, courseId, storyKeys);
+}
+
 /**
  * Imports a pack in one transaction; nothing is written when any part fails. `structureOnly`
  * stores only the course, sections and lists: the first pass on an empty database, so the
@@ -445,22 +735,8 @@ export async function importPack(
   await withTransaction(pool, async (db) => {
     await deferPositionChecks(db);
     const courseId = await upsertCourse(db, course);
-
-    const sectionIds = new Map<string, number>();
-    for (const [position, s] of course.sections.entries()) {
-      const id = await upsertSection(db, { courseId, position, levelCode: s.level, ...s });
-      sectionIds.set(s.key, id ?? fail(`section ${s.key} belongs to another course`));
-    }
-    await archiveSectionsExcept(db, courseId, [...sectionIds.keys()]);
-
-    // FR-245: topics are content; tags are written with the items below.
-    const topicIds = new Map<string, number>();
-    for (const [position, t] of (course.topics ?? []).entries()) {
-      const id = await upsertTopic(db, { courseId, position, ...t });
-      topicIds.set(t.key, id ?? fail(`topic ${t.key} belongs to another course`));
-    }
-    await archiveTopicsExcept(db, courseId, [...topicIds.keys()]);
-
+    const sectionIds = await importSections(db, courseId, course);
+    const topicIds = await importTopics(db, courseId, course);
     // shortcut: the blocklist is per language, so the last imported pack of a language sets it
     // for every course in that language; fine while each language has one course (FR-237).
     await replaceBlockedWords(db, course.targetLang, pack.blockedWords);
@@ -468,221 +744,21 @@ export async function importPack(
     if (structureOnly) return;
 
     // Items first: lessons, links and tiles refer to them.
-    const storedItems = new Map(
-      (
-        await listItemsByKeys(
-          db,
-          courseId,
-          pack.items.map((i) => i.key),
-        )
-      ).map((i) => [i.key, i]),
-    );
-    for (const packItem of pack.items) {
-      const stored = storedItems.get(packItem.key);
-      const data = packItem.data ?? stored?.data;
-      const item = data
-        ? {
-            ...packItem,
-            overrides: keepAlsoAccepted(plugin, packItem.type, data, packItem.overrides, stored),
-          }
-        : packItem;
-      if (item.data) {
-        const id = await upsertAuthoredItem(db, {
-          courseId,
-          levelCode: item.level,
-          ...item,
-          data: item.data,
-        });
-        if (id === null)
-          fail(`item ${item.key}: key belongs to an imported item or another course`);
-      } else {
-        const row = await setImportedItemOverrides(db, { courseId, ...item });
-        if (!row) fail(`item ${item.key}: no imported ${item.type} item with this key`);
-        const dataProblems = itemDataProblems(plugin, item, row.data);
-        if (dataProblems.length > 0) throw new ContentPackError(dataProblems);
-      }
-    }
-    await archiveAuthoredItemsExcept(
-      db,
-      courseId,
-      pack.items.filter((i) => i.data).map((i) => i.key),
-    );
-    await refreshLibraryFields(
-      db,
-      courseId,
-      pack.items.map((i) => i.key),
-    );
-    // #282: owner-approved exception to "imports never write progress": entries follow the
-    // edited items' facets (rows added or deleted only; no stage, XP or review log change).
-    await syncEditedItemFacets(
-      db,
-      courseId,
-      pack.items.map((i) => i.key),
-    );
+    await importItems(db, courseId, pack, plugin);
     const itemIds = new Map((await listActiveItemKeys(db, courseId)).map((r) => [r.key, r.id]));
-    const idOf = (key: string, where: string) =>
-      itemIds.get(key) ?? fail(`${where}: no active item ${key} in the course`);
-
-    for (const item of pack.items) {
-      if (item.related) {
-        const ids = item.related.map((key) => idOf(key, `item ${item.key} related`));
-        await replaceRelatedLinks(db, idOf(item.key, 'item'), ids);
-      }
-      // FR-245: the pack lists the item, so the pack decides its tags; items it leaves out keep
-      // theirs (set in the item editor).
-      await replaceItemTopics(
-        db,
-        idOf(item.key, 'item'),
-        (item.topics ?? []).map((key) => topicIds.get(key)!),
-      );
-    }
-
-    const unitIds = new Map<string, number>();
-    const unitsPerSection = new Map<string, number>();
-    for (const unit of pack.units) {
-      const sectionId =
-        sectionIds.get(unit.section) ?? fail(`unit ${unit.key}: unknown section ${unit.section}`);
-      const position = unitsPerSection.get(unit.section) ?? 0;
-      unitsPerSection.set(unit.section, position + 1);
-      const unitId =
-        (await upsertUnit(db, { sectionId, position, ...unit })) ??
-        fail(`unit ${unit.key} belongs to another course`);
-      unitIds.set(unit.key, unitId);
-      for (const [lessonPosition, lesson] of unit.lessons.entries()) {
-        const lessonId =
-          (await upsertLesson(db, {
-            unitId,
-            ...lesson,
-            position: lessonPosition,
-            rounds: lesson.rounds ?? defaultLessonRounds(lesson.type),
-          })) ?? fail(`lesson ${lesson.key} belongs to another course`);
-        const ids = lesson.items.map((key) => idOf(key, `lesson ${lesson.key}`));
-        await replaceLessonItems(db, lessonId, ids);
-        await replaceLessonRefreshers(
-          db,
-          lessonId,
-          (lesson.refresherItems ?? []).map((key) => idOf(key, `lesson ${lesson.key} refresher`)),
-        );
-
-        const before = new Map(
-          (await listAuthoredExercisePayloads(db, lessonId)).map((r) => [r.key, r]),
-        );
-        for (const [position, e] of lesson.exercises.entries()) {
-          const label = `lesson ${lesson.key} exercise ${e.key}`;
-          const { payload, untiled } = storedPayload(e, (key) => idOf(key, label));
-          const kept = storedTiles(before.get(e.key)?.payload);
-          for (const answer of untiled) {
-            // FR-238: tiles stored for the same text are kept, since an author may have edited
-            // them; new text is segmented.
-            answer.tiles =
-              kept.get(answer.text) ??
-              (await segmentText(plugin, answer.text)).map(({ counted: _, ...tile }) => tile);
-          }
-          const merged = mergeAcceptedAnswers(payload, e.type, before.get(e.key));
-          const result = getExerciseType(e.type).payloadSchema.safeParse(payload);
-          if (!result.success)
-            throw new ContentPackError(
-              payloadProblems(label, e, result.error.issues).map((p) => p.message),
-            );
-          summary.acceptedAnswersKept.push(
-            ...merged.map((text) => ({ lesson: lesson.key, exercise: e.key, text })),
-          );
-          await upsertAuthoredExercise(db, {
-            lessonId,
-            key: e.key,
-            position,
-            type: e.type,
-            payload,
-          });
-        }
-        await archiveAuthoredExercisesExcept(
-          db,
-          lessonId,
-          lesson.exercises.map((e) => e.key),
-        );
-      }
-    }
-    await archiveUnitsExcept(
+    const ctx: Import = {
       db,
       courseId,
-      pack.units.map((u) => u.key),
-    );
-    await archiveLessonsExcept(
-      db,
-      courseId,
-      pack.units.flatMap((u) => u.lessons.map((l) => l.key)),
-    );
-
-    const sentenceIds: number[] = [];
-    for (const s of pack.sentences) {
-      const values = {
-        ...s,
-        tokens: storedTokens(s.tiles, (key) => idOf(key, `sentence "${s.text}" tile`)),
-        vocabLevelCode: s.vocabLevel,
-        grammarLevelCode: s.grammarLevel,
-      };
-      const existing = await findSentenceId(db, courseId, s);
-      const stored =
-        existing === null
-          ? await insertPackSentence(db, courseId, values)
-          : await updatePackSentence(db, existing, values);
-      sentenceIds.push(stored.id);
-      const linked = stored.tokens.flatMap((t) => (t.itemId ? [t.itemId] : []));
-      await replaceSentenceItems(db, stored.id, linked);
-    }
-    await archiveAuthoredSentencesExcept(db, courseId, sentenceIds);
-
-    // FR-253: stories. Their sentences are authored rows tied to the story; never progress rows.
-    const storyKeys: string[] = [];
-    for (const story of pack.stories ?? []) {
-      const storyId =
-        (await upsertStory(db, {
-          courseId,
-          ...story,
-          recommendedUnitId:
-            unitIds.get(story.recommendedFrom) ??
-            fail(`story ${story.key}: unknown unit ${story.recommendedFrom}`),
-        })) ?? fail(`story ${story.key} belongs to another course`);
-      storyKeys.push(story.key);
-      const kept: number[] = [];
-      let position = 0;
-      for (const [paragraph, sentences] of story.paragraphs.entries()) {
-        for (const s of sentences) {
-          const values = {
-            text: s.text,
-            translation: s.translation,
-            tokens: storedTokens(s.tiles, (key) =>
-              idOf(key, `story ${story.key} sentence "${s.text}" tile`),
-            ),
-            source: null,
-            sourceId: null,
-            attribution: null,
-            reviewStatus: 'unreviewed' as const,
-            grammar: s.grammar,
-            vocabLevelCode: null,
-            grammarLevelCode: null,
-            challengeOverride: null,
-            edited: false,
-            translationEdited: false,
-            tokensEdited: false,
-          };
-          const existing = await findStorySentenceId(db, storyId, s.text);
-          const stored =
-            existing === null
-              ? await insertPackSentence(db, courseId, values)
-              : await updatePackSentence(db, existing, values, true);
-          await placeStorySentence(db, stored.id, storyId, paragraph, position++);
-          await replaceSentenceItems(
-            db,
-            stored.id,
-            stored.tokens.flatMap((t) => (t.itemId ? [t.itemId] : [])),
-          );
-          kept.push(stored.id);
-        }
-      }
-      await archiveStorySentencesExcept(db, storyId, kept);
-    }
-    await archiveStoriesExcept(db, courseId, storyKeys);
+      pack,
+      plugin,
+      idOf: (key, where) =>
+        itemIds.get(key) ?? fail(`${where}: no active item ${key} in the course`),
+    };
+    await importItemLinks(ctx, topicIds);
+    const { unitIds, acceptedAnswersKept } = await importUnits(ctx, sectionIds);
+    summary.acceptedAnswersKept = acceptedAnswersKept;
+    await importSentences(ctx);
+    await importStories(ctx, unitIds);
   });
   return summary;
 }
