@@ -1,14 +1,18 @@
-import type { ChoicePayload } from './exercises/choice';
-import type { ReorderPayload } from './exercises/reorder';
-import { getExerciseType } from './exerciseRegistry';
-import type { PracticeMode, PracticeModeContext } from './languagePlugin';
-import type { Saying } from './sayings';
+import { getExerciseType } from '@manabi/core';
+import type {
+  ChoicePayload,
+  PracticeMode,
+  PracticeModeContext,
+  ReorderPayload,
+  Saying,
+} from '@manabi/core';
+import { SAYINGS as JAPANESE } from '@manabi/lang-ja/src/sayingList';
+import { languagePlugins } from './plugins';
 
-/**
- * FR-267: what every language's list of sayings has to hold, and its sessions with it. Shared by the
- * plugins' tests; not exported from the package.
- */
-export function describeSayings(
+// FR-267 (#604): what every language's list of sayings has to hold, and its sessions with it. Here
+// because only an app may import every language.
+
+function describeSayings(
   sayings: readonly Saying[],
   mode: PracticeMode,
   levels: readonly string[],
@@ -89,5 +93,22 @@ export function describeSayings(
         }
       },
     );
+  });
+}
+
+const context = (levels: readonly string[], options: string[] = []): PracticeModeContext => ({
+  levels,
+  options: options.map((id) => ({ id, learned: true })),
+  items: [],
+});
+
+const LISTS: Record<string, { sayings: readonly Saying[]; levels: string[] }> = {
+  ja: { sayings: JAPANESE, levels: ['N5', 'N4', 'N3', 'N2', 'N1'] },
+};
+
+for (const [code, { sayings, levels }] of Object.entries(LISTS)) {
+  describe(`the sayings of ${code}`, () => {
+    const mode = languagePlugins.get(code).practiceModes!.find((m) => m.id === 'sayings')!;
+    describeSayings(sayings, mode, levels, [context([]), context(levels)]);
   });
 }

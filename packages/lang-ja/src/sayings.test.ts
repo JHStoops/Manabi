@@ -1,16 +1,9 @@
-import { describeSayings } from '@manabi/core/src/testSayings';
 import japanese from './index';
 import { japaneseSayings } from './sayings';
 import { SAYINGS, write, writeExample } from './sayingList';
 import { japanese as onServer } from './server';
 
-// FR-267 (#605): common Japanese sayings.
-
-const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
-describeSayings(SAYINGS, japaneseSayings, LEVELS, [
-  { levels: [], options: [], items: [] },
-  { levels: LEVELS, options: [], items: [] },
-]);
+// FR-267 (#605): common Japanese sayings. apps/api tests what every language's list must hold.
 
 const HAN = /[\p{Script=Han}〆]/u;
 
