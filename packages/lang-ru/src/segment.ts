@@ -146,6 +146,7 @@ const RARE: ReadonlySet<string> = new Set([
   'а pronoun',
   'виски́ noun',
   'ве́сы noun',
+  'люби́мая noun',
   'бы́ли noun',
   'роды́ noun',
   'пожа́луй verb',
