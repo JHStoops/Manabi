@@ -6,7 +6,7 @@ import { query, queryOne } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import type { ContentPack } from '@manabi/core';
 import { withStory } from '../../test/stories';
-import { spanish } from '@manabi/lang-es';
+import { spanish } from '@manabi/lang-es/src/server';
 import { russian } from '@manabi/lang-ru/src/server';
 import { japanese } from '@manabi/lang-ja/src/server';
 import { lintPack, lintWarnings } from './lint';
