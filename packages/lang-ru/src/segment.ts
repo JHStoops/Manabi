@@ -32,6 +32,8 @@ const WITH_GENITIVE = words(
 );
 /** The cases a phrase takes: в соответствии с as с does, во время the genitive. */
 function phraseGoverns({ pos, baseForm }: AnalyzerToken): readonly string[] | undefined {
+  // Adverbs that also take a noun: вглубь ле́са.
+  if (baseForm === 'вглубь' || baseForm === 'вблизи') return ['genitive'];
   if (!baseForm?.includes(' ')) return undefined;
   const last = baseForm.slice(baseForm.lastIndexOf(' ') + 1);
   return (
@@ -159,6 +161,11 @@ const RARE: ReadonlySet<string> = new Set([
   'а pronoun',
   'виски́ noun',
   'ве́сы noun',
+  'весо́м adjective',
+  'заросли́ verb',
+  'замо́к verb',
+  'берёг verb',
+  'берег verb',
   'пари́ verb',
   'сто́ящий verb',
   'сто́ящая verb',
@@ -425,6 +432,11 @@ function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
       if (!/(?:^|[^1])1$/.test(digits)) amount = few ? 'two' : 'many';
     }
     if (!isInside(token)) break;
+  }
+  // About two hours, the number last: часа́ два, часа́ че́рез два.
+  if (/^(?:часа|года)$/.test(lower(tokens[i]!))) {
+    const next = tokens[i + 1]?.pos[0] === 'preposition' ? tokens[i + 2] : tokens[i + 1];
+    if (TWO.has(lower(next))) amount = 'two';
   }
   let hasVerb = false;
   let negated = false;
