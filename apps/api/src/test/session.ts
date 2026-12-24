@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import type { CoursePath } from '@manabi/core';
 import { SESSION_COOKIE } from '../modules/auth/guard';
 
 /** The options that make `app.inject` a request of this user: the cookie and the origin header. */
@@ -28,4 +29,10 @@ export async function sessionOf(
     cookies: { [SESSION_COOKIE]: cookie.value },
     headers: { origin: 'http://localhost:3000' },
   };
+}
+
+/** FR-020: the sections of the learner's path, as `GET /courses/:id/path` gives them. */
+export async function pathSections(app: FastifyInstance, courseId: number, session: object) {
+  const response = await app.inject({ url: `/api/v1/courses/${courseId}/path`, ...session });
+  return response.json<CoursePath>().sections;
 }

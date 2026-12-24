@@ -197,6 +197,52 @@ describeWithDb('courses API', () => {
     );
   });
 
+  it('gives the levels of the path and the one the caller is on, without lessons', async () => {
+    const { courseId, lesson } = await seedCourse('ja-en');
+    const learner = await as({ username: 'aiko' });
+    const other = await as({ username: 'ben' });
+    const users = await query<{ id: number }>(pool(), `SELECT id FROM users ORDER BY id`);
+    // A second section one level up, and a third with only a draft, which learners do not see.
+    await query(
+      pool(),
+      `WITH s AS (
+         INSERT INTO sections (course_id, key, title, level_code, position)
+         VALUES ($1, 'n4', 'N4', 'N4', 90), ($1, 'n3', 'N3', 'N3', 91) RETURNING id, key
+       ), u AS (
+         INSERT INTO units (section_id, key, title, position, status)
+         SELECT id, key || ':u', 'u', 1, 'published' FROM s RETURNING id, key
+       )
+       INSERT INTO lessons (unit_id, key, type, title, position, status)
+       SELECT id, key || ':l', 'vocabulary', 'l', 1,
+              CASE key WHEN 'n4:u' THEN 'published' ELSE 'draft' END FROM u`,
+      [courseId],
+    );
+    const levels = async (session: object) =>
+      (await get(`/courses/${courseId}/levels`, session)).json<{
+        levels: string[];
+        current: string;
+      }>();
+    const [first] = (await levels(learner)).levels;
+    expect(await levels(learner)).toEqual({ levels: [first, 'N4'], current: first });
+
+    for (const l of ['u1:l1', 'u1:l2', 'u2:l1', 'u2:l2']) {
+      await complete(users[0]!.id, lesson[l]!);
+    }
+    expect(await levels(learner)).toEqual({ levels: [first, 'N4'], current: 'N4' });
+    expect(await levels(other)).toMatchObject({ current: first });
+    // All done: the last one.
+    await query(
+      pool(),
+      `INSERT INTO lesson_progress (user_id, lesson_id, completed_at, best_accuracy)
+       SELECT $1, id, now(), 100 FROM lessons WHERE key = 'n4:l'`,
+      [users[0]!.id],
+    );
+    expect(await levels(learner)).toMatchObject({ current: 'N4' });
+
+    const draft = await seedCourse('zh-en', 'draft');
+    expect((await get(`/courses/${draft.courseId}/levels`, learner)).statusCode).toBe(404);
+  });
+
   it('keeps the next unit open when a lesson is added to a completed unit (FR-021, FR-232)', async () => {
     const { courseId, lesson } = await seedCourse('ja-en');
     const learner = await as({ username: 'aiko' });

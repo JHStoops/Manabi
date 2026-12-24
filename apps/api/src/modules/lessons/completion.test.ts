@@ -7,7 +7,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { sessionOf } from '../../test/session';
+import { pathSections, sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 import * as queries from './queries';
 
@@ -174,10 +174,9 @@ describeWithDb('lesson completion API', () => {
     expect(response.statusCode).toBe(200);
     const body = response.json<LessonCompletion>();
     expect(body).toMatchObject({ lessonId: lesson.a, accuracy: 90, xpEarned: 15, totalXp: 15 });
-    expect(body.path.sections[0]!.units[0]!.lessons.map((l) => l.state)).toEqual([
-      'completed',
-      'available',
-    ]);
+    expect(
+      (await pathSections(app, courseId, session))[0]!.units[0]!.lessons.map((l) => l.state),
+    ).toEqual(['completed', 'available']);
     expect(
       await sql(`SELECT best_accuracy, times_completed FROM lesson_progress WHERE user_id = $1`, [
         userId,
@@ -192,7 +191,7 @@ describeWithDb('lesson completion API', () => {
       responses: responses(5),
     });
     expect(done.json<LessonCompletion>()).toMatchObject({ accuracy: 50, xpEarned: 10 });
-    expect(done.json<LessonCompletion>().path.sections[0]!.units[1]!.lessons[0]!.state).toBe(
+    expect((await pathSections(app, courseId, session))[0]!.units[1]!.lessons[0]!.state).toBe(
       'available',
     );
     expect(await sql(`SELECT unit_id AS id FROM unit_completions`)).toHaveLength(1);

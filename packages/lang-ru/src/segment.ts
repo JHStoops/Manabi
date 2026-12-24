@@ -1,4 +1,5 @@
 import type { AnalyzerToken, SegmentedTile } from '@manabi/core';
+import { oncePer } from '@manabi/core';
 import { stressed } from './stress';
 
 // FR-238, #564: from the lexicon's tokens to tiles. The lexicon gives every reading of a word;
@@ -514,7 +515,7 @@ function morning(tokens: readonly AnalyzerToken[], i: number): string | undefine
 }
 
 /** The tokens with the reading that fits each one's place first, and the rest in `others`. */
-export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
+function chooseReadings(read: readonly AnalyzerToken[]): AnalyzerToken[] {
   const tokens = read.map((token, i) => asName(token, read[i - 1]));
   // For each reading of each word: the best total up to it, and the reading before that gave it.
   const best: { score: number; from: number }[][] = [];
@@ -556,6 +557,8 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
     return reading ? { ...token, reading } : token;
   });
 }
+/** Once per sentence: `segment` and `detectGrammar` both read its tokens so. */
+export const disambiguate = oncePer(chooseReadings);
 
 /**
  * Words a learner sorts otherwise than the lexicon: надо было is быть, извините a set phrase, and

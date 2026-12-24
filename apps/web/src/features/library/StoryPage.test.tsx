@@ -63,7 +63,7 @@ const detail = (extra: Partial<StoryDetail> = {}): StoryDetail => ({
     [sentence(11, 'ひとつ', 'First.', 'ひとつ'), sentence(12, 'ふたつ', 'Second.', 'ふたつ')],
     [sentence(13, 'みっつ', 'Third.', 'みっつ')],
   ],
-  learnedItems: [],
+  learnedKeys: [],
   ...extra,
 });
 

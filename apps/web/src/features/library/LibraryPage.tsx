@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import { css, useTheme, type Theme } from '@emotion/react';
 import styled from '@emotion/styled';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -6,9 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { BookA, BookOpen, ChevronRight, Component, Dumbbell, ListChecks, Tags } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
-import type { CoursePath, PracticeModeEntry } from '@manabi/core';
+import type { PracticeModeEntry } from '@manabi/core';
 import { ActivePluginContext, useFeatures } from '../../state/plugins';
-import { useApi, useSettings } from '../../state/session';
+import { useSettings } from '../../state/session';
 import { useLoaded } from '../useLoaded';
 import { fieldEdge, panel, tapTarget, wash } from '../../theme';
 import { Button, Input, MixedText } from '../../ui';
@@ -240,27 +240,16 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
  */
 function ListeningPicker({ courseId }: { courseId: number }) {
   const { t } = useTranslation();
-  const api = useApi();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [path, setPath] = useState<CoursePath | null>(null);
   const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
-  useEffect(() => {
-    let current = true;
-    // A failure only leaves the picker empty; it must not hide the Library.
-    api.GET('/api/v1/courses/{id}/path', { params: { path: { id: String(courseId) } } }).then(
-      (loaded) => current && setPath(loaded),
-      () => {},
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, courseId]);
-  const levels = [...new Set(path?.sections.map((s) => s.levelCode))];
-  // The first level with a lesson not completed yet; the last one when all are.
-  const here =
-    path?.sections.find((s) => s.units.some((u) => u.lessons.some((l) => l.state !== 'completed')))
-      ?.levelCode ?? levels.at(-1);
+  // A failure only leaves the picker empty; it must not hide the Library.
+  const { data } = useLoaded(
+    (api) => api.GET('/api/v1/courses/{id}/levels', { params: { path: { id: String(courseId) } } }),
+    [courseId],
+  );
+  const levels = data?.levels ?? [];
+  const here = data?.current;
   const ticked = picked ?? new Set(here ? [here] : []);
   const toggle = (level: string, on: boolean) => {
     const next = new Set(ticked);

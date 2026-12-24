@@ -127,7 +127,7 @@ async function itemPractice(
     db,
     lesson.course_id,
     lesson.level_code,
-    [item.id],
+    [item],
     taughtItems.map((i) => i.id),
   );
   const strokeKeys = await q.listStrokeItemKeys(db, [item.id]);

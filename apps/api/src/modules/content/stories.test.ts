@@ -88,9 +88,9 @@ describeWithDb('story import and export (FR-253, DR-12)', () => {
 
   it('stores story sentences as authored rows with tiles, place and links', async () => {
     await importPack(pool(), withStory(await readPack(FIXTURE)));
-    const water = await queryOne<{ id: number }>(
+    const water = await queryOne<{ id: number; key: string }>(
       pool(),
-      `SELECT id FROM items WHERE key = 'ja:word:水:みず'`,
+      `SELECT id, key FROM items WHERE key = 'ja:word:水:みず'`,
     );
     expect(
       await sql(`SELECT key, title, icon, source, licence, url, archived_at FROM stories`),
@@ -182,7 +182,7 @@ describeWithDb('story import and export (FR-253, DR-12)', () => {
   it('keeps story sentences out of lesson, challenge, example and pin sentence pools', async () => {
     await importPack(pool(), withStory(await readPack(FIXTURE)));
     const course = await queryOne<{ id: number }>(pool(), `SELECT id FROM courses`);
-    const water = await queryOne<{ id: number }>(
+    const water = await queryOne<{ id: number; key: string }>(
       pool(),
       `SELECT id FROM items WHERE key = 'ja:word:水:みず'`,
     );
@@ -192,13 +192,13 @@ describeWithDb('story import and export (FR-253, DR-12)', () => {
       (await sql(`SELECT id FROM sentences WHERE story_id IS NOT NULL`)).map((r) => r.id),
     );
     expect(inStory.size).toBe(3);
-    const challenge = (await listChallengeSentences(pool(), course!.id)).map((s) => s.id);
+    const challenge = (await listChallengeSentences(pool(), course!.id, ['N5'])).map((s) => s.id);
     expect(challenge).toHaveLength(2);
     expect(challenge.filter((id) => inStory.has(id))).toEqual([]);
 
     await sql(`UPDATE sentences SET challenge_override = NULL, grammar_level_code = NULL`);
     const ids = (rows: { id: number }[]) => rows.map((r) => r.id);
-    const lesson = await listSentences(pool(), course!.id, 'N5', [water!.id], [water!.id]);
+    const lesson = await listSentences(pool(), course!.id, 'N5', [water!], [water!.id]);
     const example = await listExampleSentences(pool(), {
       id: water!.id,
       key: 'ja:word:水:みず',

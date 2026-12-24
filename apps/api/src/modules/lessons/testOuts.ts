@@ -33,7 +33,7 @@ import {
 } from '../achievements/service';
 import type { ScopedUserId } from '../auth/service';
 import type { ExerciseRow } from '../content/rows';
-import { getPath, grantEarnedBoosters, recordTestOut } from '../courses/service';
+import { getLessonPath, grantEarnedBoosters, recordTestOut } from '../courses/service';
 import { createReviewEntries } from '../reviews/service';
 import { isChallenge } from './challenges';
 import { accuracyOf, completeOnce, drawnItemKeys, gradeAll, withSavedAnswers } from './completion';
@@ -122,13 +122,7 @@ async function testOutExercises(
     {
       sectionLevel: levelCode,
       taughtItems,
-      sentences: await q.listSentences(
-        db,
-        courseId,
-        levelCode,
-        newItems.map((i) => i.id),
-        taughtIds,
-      ),
+      sentences: await q.listSentences(db, courseId, levelCode, newItems, taughtIds),
     },
     newItems,
     inTurn(stored),
@@ -158,13 +152,10 @@ export async function startTestOut(
   db: Pool,
   userId: ScopedUserId,
   unitId: number,
-  challengeMinSentences: number,
 ): Promise<TestOutSession> {
   const unit = await q.findUnit(db, unitId);
   if (!unit) throw new AppError('not_found', 'Unit not found');
-  const pathUnit = (
-    await getPath(db, userId, unit.course_id, false, challengeMinSentences)
-  ).sections
+  const pathUnit = (await getLessonPath(db, userId, unit.course_id)).sections
     .flatMap((s) => s.units)
     .find((u) => u.id === unitId);
   if (!pathUnit) throw new AppError('not_found', 'Unit not found');
@@ -208,13 +199,12 @@ export async function startSectionTestOut(
   db: Pool,
   userId: ScopedUserId,
   sectionId: number,
-  challengeMinSentences: number,
 ): Promise<SectionTestOutSession> {
   const section = await q.findSection(db, sectionId);
   if (!section) throw new AppError('not_found', 'Section not found');
-  const pathSection = (
-    await getPath(db, userId, section.course_id, false, challengeMinSentences)
-  ).sections.find((s) => s.id === sectionId);
+  const pathSection = (await getLessonPath(db, userId, section.course_id)).sections.find(
+    (s) => s.id === sectionId,
+  );
   if (!pathSection) throw new AppError('not_found', 'Section not found');
   if (pathSection.units[0]!.lessons[0]!.state === 'locked') {
     throw new AppError('forbidden', 'This section is still locked');
@@ -290,7 +280,6 @@ export async function completeTestOut(
   body: TestOutCompletionRequest,
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
-  challengeMinSentences: number,
 ): Promise<TestOutCompletion | SectionTestOutCompletion> {
   return completeOnce(
     db,
@@ -355,7 +344,6 @@ export async function completeTestOut(
         accuracy,
         passed,
         ...xp,
-        path: await getPath(client, userId, context.course_id, false, challengeMinSentences),
         achievements,
       };
     },

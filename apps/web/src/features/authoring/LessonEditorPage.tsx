@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { exerciseTypeIds } from '@manabi/core';
 import type { LessonEditor, SessionExercise } from '@manabi/core';
-import { plugins } from '../../state/plugins';
+import { loadPlugins, plugins } from '../../state/plugins';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
@@ -51,7 +51,11 @@ export default function LessonEditorPage() {
   const load = () =>
     api
       .GET('/api/v1/authoring/lessons/{id}/editor', { params })
-      .then(setEditor, (err: unknown) => setMessage(apiErrorMessage(t, err)));
+      .then(async (found) => {
+        await loadPlugins([found.lesson.plugin]);
+        setEditor(found);
+      })
+      .catch((err: unknown) => setMessage(apiErrorMessage(t, err)));
   useEffect(() => {
     void load();
   }, [api, lessonId]);

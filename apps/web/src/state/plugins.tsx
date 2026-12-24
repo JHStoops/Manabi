@@ -1,14 +1,40 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { createLanguagePluginRegistry } from '@manabi/core';
+import { UnknownLanguagePluginError } from '@manabi/core';
 import type { CourseListEntry, LanguageFeatures, LanguagePlugin } from '@manabi/core';
-import { japanese } from '@manabi/lang-ja';
-import { spanish } from '@manabi/lang-es';
-import { russian } from '@manabi/lang-ru';
 import { useApi, useSettings } from './session';
 
-/** The language plugins the web app ships; a course names its plugin (FR-242). */
-export const plugins = createLanguagePluginRegistry([japanese, spanish, russian]);
+/**
+ * The language plugins the web app ships; a course names its plugin (FR-242). NFR-04: each is
+ * downloaded when a course first needs it, so a learner does not wait for languages they do not
+ * study.
+ */
+const shipped: Record<string, () => Promise<LanguagePlugin>> = {
+  ja: () => import('@manabi/lang-ja').then((m) => m.japanese),
+  es: () => import('@manabi/lang-es').then((m) => m.spanish),
+  ru: () => import('@manabi/lang-ru').then((m) => m.russian),
+};
+const loaded = new Map<string, LanguagePlugin>();
+
+/** The plugins loaded so far. Whoever reads one by its code awaits `loadPlugins` first. */
+export const plugins = {
+  has: (code: string) => loaded.has(code),
+  get(code: string): LanguagePlugin {
+    const plugin = loaded.get(code);
+    if (!plugin) throw new UnknownLanguagePluginError(code);
+    return plugin;
+  },
+};
+
+/** Loads these plugins; one the app does not ship stays unknown. Rejects when a download fails. */
+export async function loadPlugins(codes: Iterable<string>): Promise<void> {
+  await Promise.all(
+    [...new Set(codes)].map(async (code) => {
+      if (loaded.has(code) || !Object.hasOwn(shipped, code)) return;
+      loaded.set(code, await shipped[code]!());
+    }),
+  );
+}
 
 /** The active course's plugin; null while loading, with no active course, or an unknown plugin. */
 export const ActivePluginContext = createContext<LanguagePlugin | null>(null);
@@ -43,20 +69,28 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let current = true;
     if (activeCourseId === null) return;
-    api.GET('/api/v1/courses').then(
-      ({ courses }) => {
+    api
+      .GET('/api/v1/courses')
+      .then(async ({ courses }) => {
         const code = courses.find((c) => c.id === activeCourseId)?.plugin;
+        const own = courses.filter((c) => c.enrolled);
+        await loadPlugins(code ? [code] : []);
         if (!current) return;
-        setEnrolled(courses.filter((c) => c.enrolled));
+        setEnrolled(own);
         setLooked({
           courseId: activeCourseId,
           plugin: code && plugins.has(code) ? plugins.get(code) : null,
           failed: false,
         });
-      },
-      // Features stay off when courses cannot be loaded; the Learn tab shows the error.
-      () => current && setLooked({ courseId: activeCourseId, plugin: null, failed: true }),
-    );
+        // The other courses' plugins only give the selector their flags, so nothing waits for them;
+        // it shows a course's title until then, and when one cannot be loaded.
+        await loadPlugins(own.map((c) => c.plugin)).catch(() => undefined);
+        if (current) setEnrolled([...own]);
+      })
+      .catch(
+        // Features stay off when courses cannot be loaded; the Learn tab shows the error.
+        () => current && setLooked({ courseId: activeCourseId, plugin: null, failed: true }),
+      );
     return () => {
       current = false;
     };

@@ -407,10 +407,15 @@ export interface LanguagePlugin {
   ): { start: number; end: number }[];
   /**
    * FR-140: reading annotations (furigana) for a sentence's stored tiles in the learner's mode.
-   * `learnedItems`: the learner's items at stage 4 or above, which `unlearned` mode leaves bare.
+   * `learnedKeys`: the keys of the learner's items at stage 4 or above, which `unlearned` mode
+   * leaves bare.
    * Offsets are into the tiles' surfaces joined.
    */
-  annotate(tiles: readonly Tile[], learnedItems: Item[], mode: ReadingAnnotationMode): Annotation[];
+  annotate(
+    tiles: readonly Tile[],
+    learnedKeys: readonly string[],
+    mode: ReadingAnnotationMode,
+  ): Annotation[];
   /**
    * The teaching-card fields of an item in a section at `sectionLevel` (FR-041, FR-141). Product
    * Spec section 5: `card.facet` asks for only the meaning or only the reading part of the card;

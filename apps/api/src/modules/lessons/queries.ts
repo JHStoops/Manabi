@@ -924,27 +924,15 @@ export function listStoredExercises(db: Queryable, lessonId: number): Promise<Ex
   );
 }
 
-/**
- * FR-056, FR-048: sentences of the lesson's items (linked by a tile, or a grammar point detected in
- * them) that generators and teaching cards may use. Vocabulary and grammar
- * levels are both at or below the section's level (a null level has nothing above it), ranking
- * levels by the course's section order; not marked challenging; and every linked item taught.
- * shortcut: capped at 100 sentences for NFR-02; pick by relevance when generators need more.
- */
-export function listSentences(
-  db: Queryable,
-  courseId: number,
-  levelCode: string,
-  lessonItemIds: readonly number[],
-  taughtItemIds: readonly number[],
-): Promise<
-  (Pick<SentenceRow, 'id' | 'text' | 'tokens' | 'translation' | 'grammar'> & {
-    credit: SentenceCredit | null;
-  })[]
-> {
-  return query(
-    db,
-    `WITH levels AS (
+type LessonSentenceRow = Pick<SentenceRow, 'id' | 'text' | 'tokens' | 'translation' | 'grammar'> & {
+  credit: SentenceCredit | null;
+};
+
+/** The most sentences `listSentences` returns. */
+const LESSON_SENTENCES = 100;
+
+/** `listSentences` for one way a sentence can belong to the items: `$5` limits it, `$4` is its own. */
+const lessonSentencesSql = (belongs: string) => `WITH levels AS (
        SELECT level_code, min(position) AS rank
          FROM sections
         WHERE course_id = $1 AND archived_at IS NULL
@@ -959,23 +947,58 @@ export function listSentences(
               'attribution', s.attribution, 'edited', s.edited,
               'translationEdited', s.translation_edited) END AS credit
        FROM sentences s
-      CROSS JOIN LATERAL (SELECT EXISTS (SELECT 1 FROM sentence_items si
-                                          WHERE si.sentence_id = s.id
-                                            AND si.item_id = ANY ($3::bigint[])) AS linked) l
       WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
         AND s.challenge_override IS NOT TRUE
         AND (s.vocab_level_code IS NULL OR s.vocab_level_code IN (SELECT level_code FROM allowed))
         AND (s.grammar_level_code IS NULL
              OR s.grammar_level_code IN (SELECT level_code FROM allowed))
-        -- Product Spec section 6: a grammar point's examples are sentences it was detected in;
-        -- sentences linked by a tile come first, so a common point cannot crowd them out.
-        AND (l.linked OR s.grammar ?| ARRAY(SELECT key FROM items WHERE id = ANY ($3::bigint[])))
+        AND ${belongs}
         AND NOT EXISTS (SELECT 1 FROM sentence_items si
-                         WHERE si.sentence_id = s.id AND si.item_id <> ALL ($4::bigint[]))
-      ORDER BY l.linked DESC, s.id
-      LIMIT 100`,
-    [courseId, levelCode, lessonItemIds, taughtItemIds],
-  );
+                         WHERE si.sentence_id = s.id AND si.item_id <> ALL ($3::bigint[]))
+      ORDER BY s.id
+      LIMIT $5`;
+const LINKED_SENTENCES_SQL = lessonSentencesSql(
+  `EXISTS (SELECT 1 FROM sentence_items si
+             WHERE si.sentence_id = s.id AND si.item_id = ANY ($4::bigint[]))`,
+);
+const GRAMMAR_SENTENCES_SQL = lessonSentencesSql(
+  `s.grammar ?| $4::text[] AND s.id <> ALL ($6::bigint[])`,
+);
+
+/**
+ * FR-056, FR-048: sentences of the lesson's items (linked by a tile, or a grammar point detected in
+ * them) that generators and teaching cards may use. Vocabulary and grammar
+ * levels are both at or below the section's level (a null level has nothing above it), ranking
+ * levels by the course's section order; not marked challenging; and every linked item taught.
+ * Product Spec section 6: a grammar point's examples are sentences it was detected in; sentences
+ * linked by a tile come first, so a common point cannot crowd them out.
+ * NFR-02: two queries, as one with an OR of the two would test every sentence of the course.
+ * shortcut: capped at 100 sentences for NFR-02; pick by relevance when generators need more.
+ */
+export async function listSentences(
+  db: Queryable,
+  courseId: number,
+  levelCode: string,
+  lessonItems: readonly { id: number; key: string }[],
+  taughtItemIds: readonly number[],
+): Promise<LessonSentenceRow[]> {
+  const linked = await query<LessonSentenceRow>(db, LINKED_SENTENCES_SQL, [
+    courseId,
+    levelCode,
+    taughtItemIds,
+    lessonItems.map((i) => i.id),
+    LESSON_SENTENCES,
+  ]);
+  if (linked.length === LESSON_SENTENCES) return linked;
+  const detected = await query<LessonSentenceRow>(db, GRAMMAR_SENTENCES_SQL, [
+    courseId,
+    levelCode,
+    taughtItemIds,
+    lessonItems.map((i) => i.key),
+    LESSON_SENTENCES - linked.length,
+    linked.map((s) => s.id),
+  ]);
+  return [...linked, ...detected];
 }
 
 /**

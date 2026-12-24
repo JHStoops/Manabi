@@ -62,7 +62,7 @@ function mount(body: unknown, plugin: LanguagePlugin = japanese) {
   const GET = jest.fn((url: string) =>
     url === '/api/v1/me'
       ? Promise.resolve(user)
-      : Promise.resolve(url === '/api/v1/items/learned' ? { items: [] } : body),
+      : Promise.resolve(url === '/api/v1/items/learned' ? { keys: [] } : body),
   );
   render(
     <ApiContext.Provider value={{ GET } as unknown as ApiClient}>

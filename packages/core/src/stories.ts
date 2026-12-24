@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { itemSchema } from './content';
 import { STORY_MAX_QUESTIONS, storyCreditSchema } from './contentPack';
 import { drillBeyondSchema } from './drill';
 import {
@@ -63,7 +62,7 @@ export const storyDetailSchema = storySummarySchema.extend({
   plugin: z.string(),
   paragraphs: z.array(z.array(storySentenceSchema).min(1)),
   /** FR-140: the learner's items at stage 4 or above among the story's tiles ("learned" furigana). */
-  learnedItems: z.array(itemSchema),
+  learnedKeys: z.array(stableKeySchema),
 });
 export type StoryDetail = z.infer<typeof storyDetailSchema>;
 
@@ -101,6 +100,6 @@ export type StorySession = z.infer<typeof storySessionSchema>;
  * drill XP only, no review answers and no path progress.
  */
 export const storyCompletionSchema = lessonCompletionSchema
-  .omit({ lessonId: true, path: true })
+  .omit({ lessonId: true })
   .extend({ storyKey: stableKeySchema });
 export type StoryCompletion = z.infer<typeof storyCompletionSchema>;

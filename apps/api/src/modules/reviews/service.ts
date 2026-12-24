@@ -224,7 +224,7 @@ export async function getSummary(
   let dueNow = await q.countDueItems(db, userId, now);
   // #353, FR-113: items with no servable exercise (FR-112) are not due to the learner.
   // shortcut: dueNow still counts unservable items while some servable item is due, count only servable items if learners notice the drop
-  if (dueNow > 0 && (await buildState(db, userId, now, 1)).exercises.length === 0) dueNow = 0;
+  if (dueNow > 0 && !(await hasServableItem(db, userId, now))) dueNow = 0;
   return {
     dueNow,
     forecast: await q.forecastDueItems(db, userId, now),
@@ -311,17 +311,43 @@ export function pinsByOriginal(rows: readonly ExerciseRow[]): Map<string, Sessio
   return pins;
 }
 
+/**
+ * #353, FR-112: whether any due item has a servable exercise. The oldest due items serve as the
+ * learner's items first (more items only make more exercises possible), which nearly always answers
+ * it without loading everything the learner knows; only a "no" is checked against all of it.
+ */
+async function hasServableItem(db: Queryable, userId: number, now: Date): Promise<boolean> {
+  const due = await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, 0);
+  if (due.length === 0) return false;
+  const sample = new Map<number, Map<number, Item>>();
+  for (const row of due) {
+    const items = sample.get(row.course_id) ?? new Map<number, Item>();
+    sample.set(row.course_id, items.set(row.id, items.get(row.id) ?? toItem(row)));
+  }
+  const learned = new Map([...sample].map(([course, items]) => [course, [...items.values()]]));
+  return (
+    (await buildState(db, userId, now, 1, { learned, due })).exercises.length > 0 ||
+    (await buildState(db, userId, now, 1)).exercises.length > 0
+  );
+}
+
+/**
+ * Exercises for up to `maxItems` due items. `only` limits it to these due facets, with `learned`
+ * as the learner's items by course; otherwise it pages through all due ones and loads the items.
+ */
 async function buildState(
   db: Queryable,
   userId: number,
   now: Date,
   maxItems: number,
+  only?: { due: readonly q.DueFacetRow[]; learned: Map<number, Item[]> },
 ): Promise<ReviewSessionState> {
-  const learned = new Map<number, Item[]>();
+  const learned = only?.learned ?? new Map<number, Item[]>();
   const exercises: ReviewSessionState['exercises'] = [];
   let items = 0;
   for (let offset = 0; items < maxItems; offset += DUE_PAGE_ITEMS) {
-    const due = await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, offset);
+    if (only && offset > 0) break;
+    const due = only?.due ?? (await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, offset));
     if (due.length === 0) break;
     const byItem = new Map<number, q.DueFacetRow[]>();
     for (const row of due) byItem.set(row.id, [...(byItem.get(row.id) ?? []), row]);
@@ -501,7 +527,7 @@ async function answerIn(
     if (finished) await q.deleteReviewSession(client, session.id);
     else await q.saveReviewSessionState(client, session.id, state);
     // #353: only servable items count as left due, or unservable ones block the booster forever.
-    const cleared = finished && (await buildState(client, userId, now, 1)).exercises.length === 0;
+    const cleared = finished && !(await hasServableItem(client, userId, now));
     await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
   };
 

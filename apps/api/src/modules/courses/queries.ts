@@ -74,15 +74,12 @@ export async function insertUnitCompletion(
 /** One lesson on the path with its unit and section, and whether the user completed them. */
 export interface PathRow {
   section_id: number;
-  section_key: string;
   section_title: string;
   level_code: string;
   unit_id: number;
-  unit_key: string;
   unit_title: string;
   unit_status: PublishStatus;
   lesson_id: number;
-  lesson_key: string;
   lesson_type: LessonType;
   lesson_title: string;
   lesson_status: PublishStatus;
@@ -106,10 +103,10 @@ export function listPathRows(
 ): Promise<PathRow[]> {
   return query<PathRow>(
     db,
-    `SELECT s.id AS section_id, s.key AS section_key, s.title AS section_title, s.level_code,
-            u.id AS unit_id, u.key AS unit_key, u.title AS unit_title, u.status AS unit_status,
-            l.id AS lesson_id, l.key AS lesson_key, l.type AS lesson_type,
-            l.title AS lesson_title, l.status AS lesson_status,
+    `SELECT s.id AS section_id, s.title AS section_title, s.level_code,
+            u.id AS unit_id, u.title AS unit_title, u.status AS unit_status,
+            l.id AS lesson_id, l.type AS lesson_type, l.title AS lesson_title,
+            l.status AS lesson_status,
             l.rounds, COALESCE(r.rounds_done, 0) AS rounds_done,
             p.user_id IS NOT NULL AS completed, uc.user_id IS NOT NULL AS unit_completed,
             COALESCE(uc.tested_out, false) AS unit_tested_out
@@ -123,6 +120,26 @@ export function listPathRows(
         AND ($3 OR (u.status = 'published' AND l.status = 'published'))
       ORDER BY s.position, u.position, l.position`,
     [courseId, userId, includeDrafts],
+  );
+}
+
+/** The sections of a learner's path in order (those with a published lesson), and which are done. */
+export function listPathSections(
+  db: Queryable,
+  courseId: number,
+  userId: number,
+): Promise<{ level_code: string; completed: boolean }[]> {
+  return query(
+    db,
+    `SELECT s.level_code, bool_and(p.user_id IS NOT NULL) AS completed
+       FROM sections s
+       JOIN units u ON u.section_id = s.id AND u.archived_at IS NULL AND u.status = 'published'
+       JOIN lessons l ON l.unit_id = u.id AND l.archived_at IS NULL AND l.status = 'published'
+       LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = $2
+      WHERE s.course_id = $1 AND s.archived_at IS NULL
+      GROUP BY s.id
+      ORDER BY s.position`,
+    [courseId, userId],
   );
 }
 
@@ -322,14 +339,14 @@ export interface ChallengeSentenceRow {
 
 /**
  * FR-057, DR-13: the course's active sentences that are challenging: marked so by an author, or
- * with no override and a grammar level above the vocabulary level (by section order). The unit
- * pools are picked from these by `unitChallengePool` in core. Ids only: every path load reads it.
- * shortcut: reads the whole course's challenging sentences per path load; filter by the levels
- * one above completed units' sections in SQL if large imports make the path slow (NFR-02).
+ * with no override and a grammar level above the vocabulary level (by section order) that is one
+ * of `grammarLevels`. The unit pools are picked from these by `unitChallengePools` in core. Ids
+ * only: every path load reads it.
  */
 export function listChallengeSentences(
   db: Queryable,
   courseId: number,
+  grammarLevels: readonly string[],
 ): Promise<ChallengeSentenceRow[]> {
   return query<ChallengeSentenceRow>(
     db,
@@ -347,23 +364,25 @@ export function listChallengeSentences(
        LEFT JOIN levels g ON g.level_code = s.grammar_level_code
       WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
         AND (s.challenge_override
-             OR (s.challenge_override IS NULL AND g.rank > COALESCE(v.rank, -1)))
+             OR (s.challenge_override IS NULL AND s.grammar_level_code = ANY($2::text[])
+                 AND g.rank > COALESCE(v.rank, -1)))
       ORDER BY s.id`,
-    [courseId],
+    [courseId, grammarLevels],
   );
 }
 
-/** FR-057: the active items of these lessons, by lesson. */
+/** FR-057: the active items of each of these lessons that has any. */
 export function listLessonItemIds(
   db: Queryable,
   lessonIds: readonly number[],
-): Promise<{ lesson_id: number; item_id: number }[]> {
+): Promise<{ lesson_id: number; item_ids: number[] }[]> {
   return query(
     db,
-    `SELECT li.lesson_id, li.item_id
+    `SELECT li.lesson_id, jsonb_agg(li.item_id) AS item_ids
        FROM lesson_items li
        JOIN items i ON i.id = li.item_id AND i.archived_at IS NULL
-      WHERE li.lesson_id = ANY($1::bigint[])`,
+      WHERE li.lesson_id = ANY($1::bigint[])
+      GROUP BY li.lesson_id`,
     [lessonIds],
   );
 }

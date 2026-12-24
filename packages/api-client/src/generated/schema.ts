@@ -2671,13 +2671,11 @@ export interface paths {
               };
               sections: {
                 id: number;
-                key: string;
                 title: string;
                 levelCode: string;
                 testOutAvailable: boolean;
                 units: {
                   id: number;
-                  key: string;
                   title: string;
                   /** @enum {string} */
                   status: 'draft' | 'published';
@@ -2686,7 +2684,6 @@ export interface paths {
                   challengeCompleted: boolean;
                   lessons: {
                     id: number;
-                    key: string;
                     /** @enum {string} */
                     type: 'kana' | 'vocabulary' | 'kanji' | 'grammar' | 'listening' | 'unit_review';
                     title: string;
@@ -2699,6 +2696,162 @@ export interface paths {
                   }[];
                 }[];
               }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/courses/{id}/levels': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * The levels of the caller's path in order, and the one they are on
+     * @description For pickers and filters that need no lessons. `current` is the level of the first section not completed, or of the last one; null for a course without published lessons.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              levels: string[];
+              current: string | null;
             };
           };
         };
@@ -3932,54 +4085,6 @@ export interface paths {
                   xpEarned: number;
                   totalXp: number;
                   level: number;
-                  path: {
-                    course: {
-                      id: number;
-                      key: string;
-                      targetLang: string;
-                      baseLang: string;
-                      plugin: string;
-                      title: string;
-                      /** @enum {string} */
-                      status: 'draft' | 'published';
-                    };
-                    sections: {
-                      id: number;
-                      key: string;
-                      title: string;
-                      levelCode: string;
-                      testOutAvailable: boolean;
-                      units: {
-                        id: number;
-                        key: string;
-                        title: string;
-                        /** @enum {string} */
-                        status: 'draft' | 'published';
-                        testOutAvailable: boolean;
-                        challengeAvailable: boolean;
-                        challengeCompleted: boolean;
-                        lessons: {
-                          id: number;
-                          key: string;
-                          /** @enum {string} */
-                          type:
-                            | 'kana'
-                            | 'vocabulary'
-                            | 'kanji'
-                            | 'grammar'
-                            | 'listening'
-                            | 'unit_review';
-                          title: string;
-                          /** @enum {string} */
-                          status: 'draft' | 'published';
-                          /** @enum {string} */
-                          state: 'locked' | 'available' | 'completed';
-                          rounds: number;
-                          roundsDone: number;
-                        }[];
-                      }[];
-                    }[];
-                  };
                   achievements: {
                     key: string;
                     language: string | null;
@@ -4003,54 +4108,6 @@ export interface paths {
                   xpEarned: number;
                   totalXp: number;
                   level: number;
-                  path: {
-                    course: {
-                      id: number;
-                      key: string;
-                      targetLang: string;
-                      baseLang: string;
-                      plugin: string;
-                      title: string;
-                      /** @enum {string} */
-                      status: 'draft' | 'published';
-                    };
-                    sections: {
-                      id: number;
-                      key: string;
-                      title: string;
-                      levelCode: string;
-                      testOutAvailable: boolean;
-                      units: {
-                        id: number;
-                        key: string;
-                        title: string;
-                        /** @enum {string} */
-                        status: 'draft' | 'published';
-                        testOutAvailable: boolean;
-                        challengeAvailable: boolean;
-                        challengeCompleted: boolean;
-                        lessons: {
-                          id: number;
-                          key: string;
-                          /** @enum {string} */
-                          type:
-                            | 'kana'
-                            | 'vocabulary'
-                            | 'kanji'
-                            | 'grammar'
-                            | 'listening'
-                            | 'unit_review';
-                          title: string;
-                          /** @enum {string} */
-                          status: 'draft' | 'published';
-                          /** @enum {string} */
-                          state: 'locked' | 'available' | 'completed';
-                          rounds: number;
-                          roundsDone: number;
-                        }[];
-                      }[];
-                    }[];
-                  };
                   achievements: {
                     key: string;
                     language: string | null;
@@ -5374,54 +5431,6 @@ export interface paths {
                   xpEarned: number;
                   totalXp: number;
                   level: number;
-                  path: {
-                    course: {
-                      id: number;
-                      key: string;
-                      targetLang: string;
-                      baseLang: string;
-                      plugin: string;
-                      title: string;
-                      /** @enum {string} */
-                      status: 'draft' | 'published';
-                    };
-                    sections: {
-                      id: number;
-                      key: string;
-                      title: string;
-                      levelCode: string;
-                      testOutAvailable: boolean;
-                      units: {
-                        id: number;
-                        key: string;
-                        title: string;
-                        /** @enum {string} */
-                        status: 'draft' | 'published';
-                        testOutAvailable: boolean;
-                        challengeAvailable: boolean;
-                        challengeCompleted: boolean;
-                        lessons: {
-                          id: number;
-                          key: string;
-                          /** @enum {string} */
-                          type:
-                            | 'kana'
-                            | 'vocabulary'
-                            | 'kanji'
-                            | 'grammar'
-                            | 'listening'
-                            | 'unit_review';
-                          title: string;
-                          /** @enum {string} */
-                          status: 'draft' | 'published';
-                          /** @enum {string} */
-                          state: 'locked' | 'available' | 'completed';
-                          rounds: number;
-                          roundsDone: number;
-                        }[];
-                      }[];
-                    }[];
-                  };
                   achievements: {
                     key: string;
                     language: string | null;
@@ -5447,54 +5456,6 @@ export interface paths {
                   xpEarned: number;
                   totalXp: number;
                   level: number;
-                  path: {
-                    course: {
-                      id: number;
-                      key: string;
-                      targetLang: string;
-                      baseLang: string;
-                      plugin: string;
-                      title: string;
-                      /** @enum {string} */
-                      status: 'draft' | 'published';
-                    };
-                    sections: {
-                      id: number;
-                      key: string;
-                      title: string;
-                      levelCode: string;
-                      testOutAvailable: boolean;
-                      units: {
-                        id: number;
-                        key: string;
-                        title: string;
-                        /** @enum {string} */
-                        status: 'draft' | 'published';
-                        testOutAvailable: boolean;
-                        challengeAvailable: boolean;
-                        challengeCompleted: boolean;
-                        lessons: {
-                          id: number;
-                          key: string;
-                          /** @enum {string} */
-                          type:
-                            | 'kana'
-                            | 'vocabulary'
-                            | 'kanji'
-                            | 'grammar'
-                            | 'listening'
-                            | 'unit_review';
-                          title: string;
-                          /** @enum {string} */
-                          status: 'draft' | 'published';
-                          /** @enum {string} */
-                          state: 'locked' | 'available' | 'completed';
-                          rounds: number;
-                          roundsDone: number;
-                        }[];
-                      }[];
-                    }[];
-                  };
                   achievements: {
                     key: string;
                     language: string | null;
@@ -7430,7 +7391,7 @@ export interface paths {
     };
     /**
      * The caller's learned kanji in a course, for "learned" furigana
-     * @description Kanji items at stage 4 or above, the input of the plugin’s `annotate`.
+     * @description Keys of the kanji items at stage 4 or above, the input of the plugin’s `annotate`.
      */
     get: {
       parameters: {
@@ -7450,23 +7411,7 @@ export interface paths {
           };
           content: {
             'application/json': {
-              items: {
-                id: number;
-                courseId: number;
-                key: string;
-                type: string;
-                levelCode: string | null;
-                data: {
-                  [key: string]: unknown;
-                };
-                overrides: {
-                  [key: string]: unknown;
-                };
-                source: string | null;
-                datasetVersion: string | null;
-                /** Format: date-time */
-                archivedAt: string | null;
-              }[];
+              keys: string[];
             };
           };
         };
@@ -8876,7 +8821,7 @@ export interface paths {
     };
     /**
      * A story's sentences with tiles and translations, and the caller's position
-     * @description 404 when the story is archived or not in a course the caller is enrolled in. `learnedItems` are the story's items at stage 4 or above, for "learned" furigana.
+     * @description 404 when the story is archived or not in a course the caller is enrolled in. `learnedKeys` are the keys of the story's items at stage 4 or above, for "learned" furigana.
      */
     get: {
       parameters: {
@@ -8928,23 +8873,7 @@ export interface paths {
                   pattern?: true;
                 }[];
               }[][];
-              learnedItems: {
-                id: number;
-                courseId: number;
-                key: string;
-                type: string;
-                levelCode: string | null;
-                data: {
-                  [key: string]: unknown;
-                };
-                overrides: {
-                  [key: string]: unknown;
-                };
-                source: string | null;
-                datasetVersion: string | null;
-                /** Format: date-time */
-                archivedAt: string | null;
-              }[];
+              learnedKeys: string[];
             };
           };
         };

@@ -1,4 +1,5 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -27,6 +28,32 @@ describe('initial JS budget (NFR-04)', () => {
 
   it('exceeds the limit for an oversized entry chunk', () => {
     expect(initialGzipBytes(dist(260_000)).total).toBeGreaterThan(LIMIT);
+  });
+});
+
+describe('precompressed files (NFR-04)', () => {
+  const { precompress } = jest.requireActual('../scripts/precompress.cjs');
+
+  it('writes a .br and a .gz of each text file over 1 kB, and of nothing else', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'dist-'));
+    mkdirSync(join(dir, 'assets'));
+    const script = 'export const a = 1;\n'.repeat(200);
+    writeFileSync(join(dir, 'assets/index-abc.js'), script);
+    writeFileSync(join(dir, 'assets/tiny-abc.js'), 'export {};');
+    writeFileSync(join(dir, 'assets/font-abc.woff2'), randomBytes(5000));
+    writeFileSync(join(dir, 'index.html'), '<p>x</p>'.repeat(200));
+    expect(precompress(dir)).toBe(2);
+    expect(readdirSync(join(dir, 'assets')).sort()).toEqual([
+      'font-abc.woff2',
+      'index-abc.js',
+      'index-abc.js.br',
+      'index-abc.js.gz',
+      'tiny-abc.js',
+    ]);
+    const read = (name: string) => readFileSync(join(dir, name));
+    expect(brotliDecompressSync(read('assets/index-abc.js.br')).toString()).toBe(script);
+    expect(gunzipSync(read('assets/index-abc.js.gz')).toString()).toBe(script);
+    expect(existsSync(join(dir, 'index.html.br'))).toBe(true);
   });
 });
 

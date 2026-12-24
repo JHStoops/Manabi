@@ -5,6 +5,9 @@
   "description": "Shared domain types, Zod schemas and the LanguagePlugin interface.",
   "main": "src/index.ts",
   "types": "src/index.ts",
+  "sideEffects": [
+    "./src/exercises/*.ts"
+  ],
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",

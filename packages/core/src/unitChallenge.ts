@@ -41,36 +41,63 @@ export interface ChallengeCandidate {
   challengeOverride: boolean | null;
 }
 
+/** A path unit as the pool rule reads it, with the ids of the items its lessons teach. */
+export interface ChallengePoolUnit {
+  sectionLevel: string;
+  itemIds: readonly number[];
+  /** Only a completed unit gets a pool. */
+  completed: boolean;
+}
+
 /**
- * FR-057: the unit's challenging sentences. Every linked item is taught by the end of the unit
+ * FR-057: the challenging sentences of each completed unit, by the unit's index in `units` (path
+ * order), in the order of `sentences`. Every item a sentence links is taught by the end of the unit
  * and at least one is taught in it; then `challengeOverride` true is in and false is out, and
  * otherwise the vocabulary level is at or below the section's level (none counts as lowest) and
  * the grammar level exactly one above it. `levels` are the course's level codes in section order.
+ *
+ * NFR-01: a sentence is only tried on the units that teach one of its items, so the work grows
+ * with the sentences' links, not with units times sentences.
  */
-export function unitChallengePool<T extends ChallengeCandidate>(
+export function unitChallengePools<T extends ChallengeCandidate>(
   sentences: readonly T[],
-  unit: {
-    levels: readonly string[];
-    sectionLevel: string;
-    unitItemIds: ReadonlySet<number>;
-    taughtItemIds: ReadonlySet<number>;
-  },
-): T[] {
-  const rank = unit.levels.indexOf(unit.sectionLevel);
-  return sentences.filter((s) => {
-    if (s.challengeOverride === false) return false;
-    if (!s.itemIds.every((id) => unit.taughtItemIds.has(id))) return false;
-    if (!s.itemIds.some((id) => unit.unitItemIds.has(id))) return false;
+  levels: readonly string[],
+  units: readonly ChallengePoolUnit[],
+): Map<number, T[]> {
+  // The units that teach each item, in path order: the first one is when it becomes known.
+  const taughtIn = new Map<number, number[]>();
+  const pools = new Map<number, T[]>();
+  units.forEach((unit, k) => {
+    if (unit.completed) pools.set(k, []);
+    for (const id of new Set(unit.itemIds)) {
+      const at = taughtIn.get(id);
+      if (at) at.push(k);
+      else taughtIn.set(id, [k]);
+    }
+  });
+  const ranks = units.map((u) => levels.indexOf(u.sectionLevel));
+
+  const levelFits = (s: T, rank: number) => {
     if (s.challengeOverride === true) return true;
-    const vocab = s.vocabLevelCode === null ? -1 : unit.levels.indexOf(s.vocabLevelCode);
-    const vocabFits = s.vocabLevelCode === null || (vocab >= 0 && vocab <= rank);
+    const vocab = s.vocabLevelCode === null ? -1 : levels.indexOf(s.vocabLevelCode);
     return (
       rank >= 0 &&
-      vocabFits &&
+      (s.vocabLevelCode === null || (vocab >= 0 && vocab <= rank)) &&
       s.grammarLevelCode !== null &&
-      unit.levels.indexOf(s.grammarLevelCode) === rank + 1
+      levels.indexOf(s.grammarLevelCode) === rank + 1
     );
-  });
+  };
+
+  for (const s of sentences) {
+    if (s.challengeOverride === false) continue;
+    const places = s.itemIds.map((id) => taughtIn.get(id));
+    if (!places.every((at) => at !== undefined)) continue;
+    const allKnownFrom = Math.max(...places.map((at) => at[0]!));
+    for (const k of new Set(places.flat())) {
+      if (k >= allKnownFrom && levelFits(s, ranks[k]!)) pools.get(k)?.push(s);
+    }
+  }
+  return pools;
 }
 
 const challengeExercisesSchema = z

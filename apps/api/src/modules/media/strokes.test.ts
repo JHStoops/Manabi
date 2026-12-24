@@ -59,6 +59,7 @@ describeWithDb('media API', () => {
     const response = await app.inject({ url: strokes('ja:kanji:水'), cookies: await signedIn() });
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual(WATER);
+    expect(response.headers['cache-control']).toBe('private, max-age=86400');
   });
 
   it('answers 404 for an item without stroke data or an unknown key', async () => {
@@ -66,6 +67,7 @@ describeWithDb('media API', () => {
     for (const key of ['ja:kanji:火', 'ja:kanji:木']) {
       const response = await app.inject({ url: strokes(key), cookies });
       expect(response.statusCode).toBe(404);
+      expect(response.headers['cache-control']).toBeUndefined();
       expect(response.json().error.code).toBe('not_found');
     }
   });

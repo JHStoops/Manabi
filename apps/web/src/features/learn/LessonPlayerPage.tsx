@@ -14,7 +14,7 @@ import {
 import type { ActiveBooster, CompletionResponse, ReviewExercise } from '@manabi/core';
 import { PageTitle } from '../../state/pageTitle';
 import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
-import { ActivePluginContext, plugins } from '../../state/plugins';
+import { ActivePluginContext, loadPlugins, plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
 import { useSound } from '../../theme';
 import { MixedText, isImeKeyEvent } from '../../ui';
@@ -40,6 +40,7 @@ import type { PlayerModeId } from './playerModes';
 import {
   missedAnswers,
   pluginOf,
+  pluginsOf,
   previewAccuracy,
   sessionTitle,
   unknownPlugin,
@@ -98,7 +99,12 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
   const [playing, setPlaying] = useState(0);
   useEffect(() => {
     let current = true;
-    start(api, address).then(
+    const load = async () => {
+      const loaded = await start(api, address);
+      await loadPlugins(pluginsOf(loaded));
+      return loaded;
+    };
+    load().then(
       (loaded) => {
         if (!current) return;
         const unknown = unknownPlugin(loaded);

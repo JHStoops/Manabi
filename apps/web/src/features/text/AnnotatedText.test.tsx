@@ -20,14 +20,7 @@ const tiles: Tile[] = [
   { surface: 'を', base: 'を', reading: 'を' },
   { surface: '飲む', base: '飲む', reading: 'のむ' },
 ];
-const learned = [
-  {
-    id: 1,
-    type: 'kanji',
-    data: { character: '水', meanings: ['water'], onReadings: [], kunReadings: [], strokeCount: 4 },
-    overrides: {},
-  } as unknown as Item,
-];
+const learned = ['ja:kanji:水'];
 
 async function mount(settings: Partial<LearnerSettings>, plugin = japanese, shown = tiles) {
   const user = { id: 1, settings: learnerSettingsSchema.parse(settings) } as User;
@@ -36,7 +29,7 @@ async function mount(settings: Partial<LearnerSettings>, plugin = japanese, show
     <ApiContext.Provider value={api}>
       <ThemeProvider theme={sakuraLight}>
         <SessionProvider>
-          <AnnotatedText plugin={plugin} tiles={shown} learnedItems={learned} />
+          <AnnotatedText plugin={plugin} tiles={shown} learnedKeys={learned} />
         </SessionProvider>
       </ThemeProvider>
     </ApiContext.Provider>,
@@ -94,7 +87,7 @@ describe('AnnotatedText', () => {
   });
 });
 
-// FR-140 (#403): without a `learnedItems` prop the text loads the learner's learned kanji.
+// FR-140 (#403): without a `learnedKeys` prop the text loads the learner's learned kanji.
 describe('AnnotatedText learned items', () => {
   function mountLoaded(settings: object, learnedGet: () => Promise<unknown>) {
     const user = { id: 1, settings: learnerSettingsSchema.parse(settings) } as User;
@@ -119,7 +112,7 @@ describe('AnnotatedText learned items', () => {
 
   it('hides learned readings, loading the items once for every text', async () => {
     const { get, view } = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 7 }, () =>
-      Promise.resolve({ items: learned }),
+      Promise.resolve({ keys: learned }),
     );
     await act(() => Promise.resolve());
     await act(() => Promise.resolve());
@@ -133,13 +126,13 @@ describe('AnnotatedText learned items', () => {
 
   it('asks nothing in other modes or without an active course', async () => {
     const always = mountLoaded({ readingAnnotations: 'always', activeCourseId: 7 }, () =>
-      Promise.resolve({ items: [] }),
+      Promise.resolve({ keys: [] }),
     );
     await act(() => Promise.resolve());
     expect(learnedCalls(always.get)).toHaveLength(0);
     cleanup();
     const none = mountLoaded({ readingAnnotations: 'unlearned' }, () =>
-      Promise.resolve({ items: [] }),
+      Promise.resolve({ keys: [] }),
     );
     await act(() => Promise.resolve());
     expect(learnedCalls(none.get)).toHaveLength(0);
@@ -154,7 +147,7 @@ describe('AnnotatedText learned items', () => {
     expect(failing.view.container.querySelectorAll('ruby')).toHaveLength(4);
     cleanup();
     const retry = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 8 }, () =>
-      Promise.resolve({ items: learned }),
+      Promise.resolve({ keys: learned }),
     );
     await act(() => Promise.resolve());
     await act(() => Promise.resolve());
@@ -165,13 +158,13 @@ describe('AnnotatedText learned items', () => {
     const now = jest.spyOn(Date, 'now');
     now.mockReturnValue(1_000_000);
     const first = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 9 }, () =>
-      Promise.resolve({ items: [] }),
+      Promise.resolve({ keys: [] }),
     );
     await act(() => Promise.resolve());
     cleanup();
     now.mockReturnValue(1_000_000 + 61_000);
     const second = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 9 }, () =>
-      Promise.resolve({ items: [] }),
+      Promise.resolve({ keys: [] }),
     );
     await act(() => Promise.resolve());
     expect(learnedCalls(first.get)).toHaveLength(1);
@@ -218,7 +211,7 @@ describe('AnnotatedText word cards', () => {
                   plugin={japanese}
                   tiles={tiles}
                   text={stored}
-                  learnedItems={[]}
+                  learnedKeys={[]}
                 />
               ))}
             </MemoryRouter>

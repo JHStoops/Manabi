@@ -6,7 +6,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { sessionOf } from '../../test/session';
+import { pathSections, sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for lessons played in rounds (issue #457): FR-257, FR-021, FR-051, FR-055, FR-110.
@@ -165,8 +165,8 @@ describeWithDb('lesson rounds API (FR-257)', () => {
     return response.json<LessonCompletion>();
   }
 
-  const placeOf = (body: LessonCompletion, id: number) =>
-    body.path.sections[0]!.units[0]!.lessons.find((l) => l.id === id)!;
+  const placeOf = async (courseId: number, session: object, id: number) =>
+    (await pathSections(app, courseId, session))[0]!.units[0]!.lessons.find((l) => l.id === id)!;
 
   it('completes the lesson, and opens the next one, only after its last round', async () => {
     const { courseId, lesson, fresh } = await seed();
@@ -183,8 +183,11 @@ describeWithDb('lesson rounds API (FR-257)', () => {
       expect(played).toMatchObject({ round, rounds: 3 });
       const done = await complete(played, session);
       expect(done).toMatchObject({ roundsDone: round, rounds: 3 });
-      expect(placeOf(done, lesson.v)).toMatchObject({ state: 'available', roundsDone: round });
-      expect(placeOf(done, lesson.g).state).toBe('locked');
+      expect(await placeOf(courseId, session, lesson.v)).toMatchObject({
+        state: 'available',
+        roundsDone: round,
+      });
+      expect((await placeOf(courseId, session, lesson.g)).state).toBe('locked');
       expect((await startRaw(lesson.g, session)).statusCode).toBe(403);
       // A repeat with the same key counts no second round (FR-052).
       expect(await complete(played, session)).toEqual(done);
@@ -207,8 +210,15 @@ describeWithDb('lesson rounds API (FR-257)', () => {
 
     const last = await complete(await start(lesson.v, session), session);
     expect(last).toMatchObject({ roundsDone: 3, rounds: 3, accuracy: 100 });
-    expect(placeOf(last, lesson.v)).toMatchObject({ state: 'completed', roundsDone: 3 });
-    expect(placeOf(last, lesson.g)).toMatchObject({ state: 'available', rounds: 3, roundsDone: 0 });
+    expect(await placeOf(courseId, session, lesson.v)).toMatchObject({
+      state: 'completed',
+      roundsDone: 3,
+    });
+    expect(await placeOf(courseId, session, lesson.g)).toMatchObject({
+      state: 'available',
+      rounds: 3,
+      roundsDone: 0,
+    });
     expect(await sql(`SELECT 1 FROM lesson_rounds`)).toEqual([]);
     expect((await xpReasons()).slice(2).map((x) => x.reason)).toEqual([
       'lesson_new',
@@ -370,17 +380,19 @@ describeWithDb('lesson rounds API (FR-257)', () => {
     await sql(`UPDATE lessons SET rounds = 3 WHERE id = $1`, [lesson.v]);
     const played = await start(lesson.v, session);
     expect(played).toMatchObject({ round: 3, rounds: 3 });
-    const done = await complete(played, session);
-    expect(placeOf(done, lesson.v)).toMatchObject({ state: 'completed', roundsDone: 3 });
+    await complete(played, session);
+    expect(await placeOf(courseId, session, lesson.v)).toMatchObject({
+      state: 'completed',
+      roundsDone: 3,
+    });
 
     // More rounds later re-lock nothing (FR-232).
     await sql(`UPDATE lessons SET rounds = 6 WHERE id = $1`, [lesson.v]);
-    const path = await app.inject({ url: `/api/v1/courses/${courseId}/path`, ...session });
-    expect(placeOf({ path: path.json() } as LessonCompletion, lesson.v)).toMatchObject({
+    expect(await placeOf(courseId, session, lesson.v)).toMatchObject({
       state: 'completed',
       rounds: 6,
       roundsDone: 6,
     });
-    expect(placeOf({ path: path.json() } as LessonCompletion, lesson.g).state).toBe('available');
+    expect((await placeOf(courseId, session, lesson.g)).state).toBe('available');
   });
 });

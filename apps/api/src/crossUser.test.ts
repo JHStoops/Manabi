@@ -33,6 +33,7 @@ const ID_ROUTES: Record<string, string> = {
   'GET /media/audio/:ownerType/:ownerId': 'course media, shared by all learners',
   'GET /media/strokes/:itemKey': 'course stroke data, shared by all learners',
   'POST /courses/:id/enroll': "a course; writes the caller's own enrollment",
+  'GET /courses/:id/levels': "a course; the level is the caller's own",
   'GET /courses/:id/path': "a course; progress on it is the caller's own",
   'POST /lessons/:id/sessions': 'course content; starts a session for the caller',
   'POST /units/:id/test-out': 'course content; starts a session for the caller',

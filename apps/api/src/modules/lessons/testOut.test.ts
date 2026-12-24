@@ -13,7 +13,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
-import { sessionOf } from '../../test/session';
+import { pathSections, sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
 
 // API tests for the unit test-out (issue #96) and the section one (#450): FR-024, FR-259, FR-021,
@@ -199,7 +199,7 @@ describeWithDb('unit test-out API', () => {
       xpEarned: 30,
       totalXp: 30,
     });
-    const [u1, u2] = result.path.sections[0]!.units;
+    const [u1, u2] = (await pathSections(app, courseId, session))[0]!.units;
     expect(u1!.lessons.map((l) => l.state)).toEqual(['available', 'available']);
     expect(u1!.testOutAvailable).toBe(false);
     expect(u2!.lessons[0]!.state).toBe('available');
@@ -236,7 +236,7 @@ describeWithDb('unit test-out API', () => {
       totalXp: 0,
       level: 1,
     });
-    const [u1, u2] = response.json<TestOutCompletion>().path.sections[0]!.units;
+    const [u1, u2] = (await pathSections(app, courseId, session))[0]!.units;
     expect(u1!.lessons.map((l) => l.state)).toEqual(['available', 'locked']);
     expect(u1!.testOutAvailable).toBe(true);
     expect(u2!.lessons[0]!.state).toBe('locked');
@@ -493,7 +493,7 @@ describeWithDb('unit test-out API', () => {
         xpEarned: 60,
         totalXp: 60,
       });
-      const [s1, s2] = result.path.sections;
+      const [s1, s2] = await pathSections(app, courseId, session);
       expect(s1!.testOutAvailable).toBe(false);
       expect(s2!.units[0]!.lessons[0]!.state).toBe('available');
       // One unit left there: it has its own test-out.

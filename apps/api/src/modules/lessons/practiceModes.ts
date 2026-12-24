@@ -1,7 +1,6 @@
 import type { Pool } from 'pg';
 import { DRILL_EXERCISES, practiceModeSessionSchema, practiceModeStateSchema } from '@manabi/core';
 import type {
-  CoursePath,
   DrillState,
   PracticeMode,
   PracticeModeCompletion,
@@ -15,7 +14,8 @@ import { AppError } from '../../errors';
 import { languagePlugins } from '../../plugins';
 import type { ScopedUserId } from '../auth/service';
 import { findCourse } from '../courses/queries';
-import { getPath } from '../courses/service';
+import { getLessonPath } from '../courses/service';
+import type { LessonPath } from '../courses/service';
 import { finishPractice, practisedCourse } from './completion';
 import type { Finishing } from './completion';
 import { toItem, withSessionClips } from './exercises';
@@ -36,7 +36,7 @@ export async function enrolledCourse(db: Queryable, userId: number, courseId: nu
  * Owner decision on #290: nothing is locked. A mode whose recommended unit the learner has not
  * reached (every lesson in it still locked) says where the path recommends it.
  */
-function modeBeyond(path: CoursePath, mode: PracticeMode): DrillState['beyond'] {
+function modeBeyond(path: LessonPath, mode: PracticeMode): DrillState['beyond'] {
   const { levelCode, unit: n } = mode.recommendedFrom;
   // #449: a level can span several sections; its units are counted across them.
   const unit = path.sections.filter((s) => s.levelCode === levelCode).flatMap((s) => s.units)[
@@ -52,12 +52,11 @@ export async function listPracticeModes(
   db: Pool,
   userId: ScopedUserId,
   courseId: number,
-  challengeMinSentences: number,
 ): Promise<PracticeModeList> {
   const { plugin } = await enrolledCourse(db, userId, courseId);
   const modes = plugin.practiceModes ?? [];
   if (modes.length === 0) return { modes: [] };
-  const path = await getPath(db, userId, courseId, false, challengeMinSentences);
+  const path = await getLessonPath(db, userId, courseId);
   return {
     modes: await Promise.all(
       modes.map(async (mode) => {
@@ -114,7 +113,6 @@ export async function startPracticeModeSession(
   courseId: number,
   modeId: string,
   body: PracticeModeStart,
-  challengeMinSentences: number,
 ): Promise<PracticeModeSession> {
   const { course, plugin } = await enrolledCourse(db, userId, courseId);
   const mode = plugin.practiceModes?.find((m) => m.id === modeId);
@@ -134,7 +132,7 @@ export async function startPracticeModeSession(
   const picked = options.filter((o) => ids?.includes(o.id));
   const learned = await learnedOptions(db, userId, courseId, mode);
   const unlearned = picked.filter((o) => o.ticked === undefined && !learned.has(o.id));
-  const path = await getPath(db, userId, courseId, false, challengeMinSentences);
+  const path = await getLessonPath(db, userId, courseId);
   let beyond = modeBeyond(path, mode);
   // FR-267: the levels with a lesson open or done.
   const levels = [

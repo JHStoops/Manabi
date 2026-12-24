@@ -20,7 +20,12 @@ import { languagePlugins } from '../../plugins';
 import { evaluateAchievements, REVIEW_METRICS } from '../achievements/service';
 import type { ScopedUserId } from '../auth/service';
 import type { ChallengeSentenceRow } from '../courses/queries';
-import { awardChallengeXp, challengePools, getPath, grantEarnedBoosters } from '../courses/service';
+import {
+  awardChallengeXp,
+  challengePools,
+  getLessonPath,
+  grantEarnedBoosters,
+} from '../courses/service';
 import { listStoredReviewExercises } from '../reviews/queries';
 import { pinsByOriginal } from '../reviews/service';
 import { accuracyOf, gradeAll, reviewDueItems } from './completion';
@@ -122,10 +127,13 @@ export async function startChallenge(
 ): Promise<UnitChallengeSession> {
   const unit = await q.findUnit(db, unitId);
   if (!unit) throw new AppError('not_found', 'Unit not found');
-  const path = await getPath(db, userId, unit.course_id, false, challengeMinSentences);
+  const path = await getLessonPath(db, userId, unit.course_id);
   const pathUnit = path.sections.flatMap((s) => s.units).find((u) => u.id === unitId);
   if (!pathUnit) throw new AppError('not_found', 'Unit not found');
-  if (!pathUnit.challengeAvailable) {
+  // The unit's own pool, when it is completed.
+  const wanted = new Set(path.finished.has(unitId) ? [unitId] : []);
+  const pool = (await challengePools(db, path, wanted)).get(unitId) ?? [];
+  if (pool.length < challengeMinSentences) {
     throw new AppError('conflict', 'This unit offers no challenge');
   }
   if (!(await q.isEnrolled(db, userId, unit.course_id))) {
@@ -142,16 +150,6 @@ export async function startChallenge(
       SESSION_RESUME_HOURS,
     );
     if (resumed) return resumed;
-    // Only this unit's pool is needed, so only it counts as completed here.
-    const units = path.sections.flatMap((s) =>
-      s.units.map((u) => ({
-        id: u.id,
-        levelCode: s.levelCode,
-        lessonIds: u.lessons.map((l) => l.id),
-        completed: u.id === unitId,
-      })),
-    );
-    const pool = (await challengePools(client, unit.course_id, units)).get(unitId) ?? [];
     return q.insertUnitSession(
       client,
       userId,
@@ -179,10 +177,7 @@ export async function startChallenge(
  * like a lesson, 1.5 times a lesson's XP, and answers on the learner's due items applied as review
  * answers. It writes no lesson progress or unit completion, so unlocking never depends on it.
  */
-export async function completeChallenge(
-  finishing: Finishing,
-  challengeMinSentences: number,
-): Promise<UnitChallengeCompletion> {
+export async function completeChallenge(finishing: Finishing): Promise<UnitChallengeCompletion> {
   const { client, userId, session, body } = finishing;
   const unit = await q.findUnit(client, session.unit_id!);
   if (!unit) throw new AppError('not_found', 'Unit not found');
@@ -207,7 +202,6 @@ export async function completeChallenge(
     unitId: unit.id,
     accuracy,
     ...xp,
-    path: await getPath(client, userId, unit.course_id, false, challengeMinSentences),
     achievements,
   };
 }

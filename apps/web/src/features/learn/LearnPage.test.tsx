@@ -34,7 +34,6 @@ const course = (id: number, title: string, active: boolean): CourseListEntry => 
 
 const lesson = (id: number, title: string, state: 'locked' | 'available' | 'completed') => ({
   id,
-  key: `l${id}`,
   type: 'vocabulary' as const,
   title,
   status: 'published' as const,
@@ -48,14 +47,12 @@ const pathOf = (c: CourseListEntry, lessons: ReturnType<typeof lesson>[]): Cours
   sections: [
     {
       id: c.id * 10,
-      key: 's',
       title: `${c.title} section`,
       levelCode: 'N5',
       testOutAvailable: false,
       units: [
         {
           id: c.id * 100,
-          key: 'u',
           title: 'Unit 1',
           status: 'published',
           testOutAvailable: false,

@@ -225,10 +225,8 @@ describeWithDb('library API', () => {
     const get = (session: object, url = `/api/v1/items/learned?courseId=${courseId}`) =>
       app.inject({ method: 'GET', url, ...session });
     const mine = await get(ann.session);
-    expect(mine.json<{ items: { key: string }[] }>().items.map((i) => i.key)).toEqual([
-      'ja:kanji:水',
-    ]);
-    expect((await get(bob.session)).json<{ items: unknown[] }>().items).toEqual([]);
+    expect(mine.json()).toEqual({ keys: ['ja:kanji:水'] });
+    expect((await get(bob.session)).json()).toEqual({ keys: [] });
     expect((await get(ann.session, '/api/v1/items/learned?courseId=999')).statusCode).toBe(404);
   });
 

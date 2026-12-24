@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import type { Writable } from 'node:stream';
 import Fastify from 'fastify';
 import type { FastifyInstance, FastifyRequest, FastifyServerOptions } from 'fastify';
@@ -25,6 +25,7 @@ import { featureModules } from './modules';
 import { authGuard } from './modules/auth/guard';
 import { kokoroProvider } from './modules/media/kokoro';
 import { AttemptLimiter } from './rateLimit';
+import { sendLess } from './responses';
 import { API_PREFIX, missingRequestSchemas } from './routeSchemas';
 import type { RegisteredRoute } from './types';
 import './types';
@@ -205,6 +206,7 @@ export async function buildApp({
   });
 
   app.setErrorHandler(errorHandler);
+  sendLess(app);
 
   await app.register(
     async (api) => {
@@ -216,7 +218,21 @@ export async function buildApp({
 
   const hasWebApp = Boolean(config.webDistDir) && existsSync(config.webDistDir);
   if (hasWebApp) {
-    await app.register(fastifyStatic, { root: config.webDistDir });
+    await app.register(fastifyStatic, {
+      root: config.webDistDir,
+      // The build writes a .br and a .gz next to each file worth compressing.
+      preCompressed: true,
+      cacheControl: false,
+      // Vite puts a content hash in the name of everything under assets/, so a browser never needs
+      // to ask for one again; index.html, sw.js and the rest are checked on every use.
+      setHeaders: (reply, path) => {
+        const hashed = path.startsWith(resolve(config.webDistDir, 'assets') + sep);
+        reply.header(
+          'cache-control',
+          hashed ? 'public, max-age=31536000, immutable' : 'public, no-cache',
+        );
+      },
+    });
   }
   app.setNotFoundHandler((request, reply) => {
     // The web app does its own routing: unknown non-API paths get index.html.

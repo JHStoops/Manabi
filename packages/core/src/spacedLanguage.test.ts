@@ -7,6 +7,8 @@ import {
   drawWithoutRepeats,
   findPhrases,
   matchGrammar,
+  oncePer,
+  perItem,
   splitWords,
   tokenizeWords,
   wordExercises,
@@ -172,8 +174,80 @@ test('grammar is matched on the chosen reading of consecutive tokens (FR-236)', 
   expect(matchGrammar([token], points)).toEqual(['present', 'surface']);
 });
 
+// FR-236: the index by word finds what trying every pattern at every token finds.
+test('grammar matching agrees with the plain rule on random sentences', () => {
+  let seed = 7;
+  const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+  const some = <T>(values: T[]) => values[random(values.length)]!;
+  const words = ['a', 'b', 'C', 'd'];
+  const tags = [['noun'], ['verb', 'present'], ['verb', 'past'], []];
+  const matcher = () => ({
+    ...(random(3) > 0 && { surface: some(words).toLowerCase() }),
+    ...(random(3) === 0 && { base: some(words) }),
+    ...(random(3) === 0 && { pos: some(tags) }),
+  });
+  const list = <T>(most: number, make: () => T) => Array.from({ length: 1 + random(most) }, make);
+  let detected = 0;
+  for (let round = 0; round < 300; round++) {
+    const points = list(8, () => ({ key: '', detection: list(3, () => list(3, matcher)) }));
+    points.forEach((p, i) => (p.key = `p${i}`));
+    const tokens = list(6, () => ({
+      surface: some(words),
+      baseForm: some([...words, null]),
+      pos: some(tags),
+      conjugationType: null,
+      conjugationForm: null,
+      reading: null,
+    }));
+    const plain = points.filter(({ detection }) =>
+      detection.some((pattern) =>
+        tokens.some((_, start) =>
+          pattern.every((m, i) => {
+            const t = tokens[start + i];
+            return (
+              t !== undefined &&
+              (m.surface === undefined || t.surface.toLowerCase() === m.surface) &&
+              (m.base === undefined || t.baseForm === m.base) &&
+              (m.pos ?? []).every((tag, n) => t.pos[n] === tag)
+            );
+          }),
+        ),
+      ),
+    );
+    detected += plain.length;
+    expect(matchGrammar(tokens, points)).toEqual(plain.map((p) => p.key));
+  }
+  expect(detected).toBeGreaterThan(100);
+});
+
 test('draws repeat only when the pool runs out', () => {
   let n = 0;
   expect(drawWithoutRepeats(3, () => n++ % 5, String)).toEqual([0, 1, 2]);
   expect(drawWithoutRepeats(3, () => 1, String)).toEqual([1, 1, 1]);
+});
+
+// NFR-02: a session asks for the same cards for every exercise.
+describe('oncePer and perItem', () => {
+  it("makes each object's result once, also when it is undefined", () => {
+    const make = jest.fn((o: { n: number }) => (o.n > 1 ? { twice: 2 * o.n } : undefined));
+    const once = oncePer(make);
+    const [one, two] = [{ n: 1 }, { n: 2 }];
+    expect([once(one), once(one)]).toEqual([undefined, undefined]);
+    expect(once(two)).toEqual({ twice: 4 });
+    expect(once(two)).toBe(once(two));
+    expect(make).toHaveBeenCalledTimes(2);
+    // By object, not by value: an edited item is a new object.
+    once({ n: 2 });
+    expect(make).toHaveBeenCalledTimes(3);
+  });
+
+  it("keeps an item's result per section level", () => {
+    const make = jest.fn((i: Item, { sectionLevel }: { sectionLevel: string }) => ({
+      text: `${i.key} ${sectionLevel}`,
+    }));
+    const card = perItem(make);
+    expect(card(domo, { sectionLevel: 'A1' })).toBe(card(domo, { sectionLevel: 'A1' }));
+    expect(card(domo, { sectionLevel: 'A2' }).text).toBe('x:word:domo A2');
+    expect(make).toHaveBeenCalledTimes(2);
+  });
 });
