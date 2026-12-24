@@ -1,12 +1,11 @@
 import { ChevronRight } from 'lucide-react';
 import { LinkRows } from './layout';
-import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { StorySummary } from '@manabi/core';
-import { apiErrorMessage } from '../auth/ui';
-import { useApi, useSettings } from '../../state/session';
+import { useSettings } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
 import { PageTitle } from '../../state/pageTitle';
@@ -42,21 +41,12 @@ const Story = styled(Link)`
 
 export default function StoriesPage() {
   const { t } = useTranslation();
-  const api = useApi();
   const { activeCourseId } = useSettings();
-  const [stories, setStories] = useState<StorySummary[] | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    let current = true;
-    api.GET('/api/v1/stories').then(
-      (list) => current && setStories(list.stories),
-      (err) => current && setProblem(apiErrorMessage(t, err)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, t]);
+  const { data: stories, problem } = useLoaded(
+    (api) => api.GET('/api/v1/stories').then((list) => list.stories),
+    [],
+  );
 
   if (activeCourseId === null) return <p>{t('stories.noCourse')}</p>;
   if (problem) return <p role="alert">{problem}</p>;

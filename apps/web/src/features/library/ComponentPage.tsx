@@ -1,11 +1,10 @@
 import { Actions } from './layout';
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { ComponentDetail } from '@manabi/core';
-import { apiErrorMessage } from '../auth/ui';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
-import { useApi, useSettings } from '../../state/session';
+import { useSettings } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { BackLink } from './BackLink';
 import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
@@ -19,32 +18,21 @@ import { MixedText, VisuallyHidden } from '../../ui';
 
 export default function ComponentPage() {
   const { t } = useTranslation();
-  const api = useApi();
   const { activeCourseId } = useSettings();
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const { component = '' } = useParams();
   const { pathname } = useLocation();
-  const [detail, setDetail] = useState<ComponentDetail | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    setDetail(null);
-    setProblem(null);
-    if (activeCourseId === null) return;
-    let current = true;
-    api
-      .GET('/api/v1/courses/{id}/components/{component}', {
-        params: { path: { id: String(activeCourseId), component } },
-      })
-      .then(
-        (found) => current && setDetail(found),
-        (err) => current && setProblem(apiErrorMessage(t, err)),
-      );
-    return () => {
-      current = false;
-    };
-  }, [api, activeCourseId, component, t]);
+  const { data: detail, problem } = useLoaded(
+    (api) =>
+      activeCourseId === null
+        ? null
+        : api.GET('/api/v1/courses/{id}/components/{component}', {
+            params: { path: { id: String(activeCourseId), component } },
+          }),
+    [activeCourseId, component],
+  );
 
   if (activeCourseId === null) return <p>{t('components.noCourse')}</p>;
   if (problem) return <p role="alert">{problem}</p>;

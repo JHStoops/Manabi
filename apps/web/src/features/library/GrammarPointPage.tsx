@@ -1,14 +1,12 @@
 import { Actions, Chips, Header, ItemPage, Lines, WordLine } from './layout';
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import styled from '@emotion/styled';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { LibraryItemDetail } from '@manabi/core';
-import { useApi } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { ActivePluginContext } from '../../state/plugins';
 import { SpeechProvider } from '../audio/speech';
 import { SpeakerButtons } from '../audio/SpeakerButton';
-import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
@@ -66,24 +64,14 @@ export default function GrammarPointPage() {
 
 function GrammarPoint() {
   const { t } = useTranslation();
-  const api = useApi();
   const { key = '' } = useParams();
   const plugin = useContext(ActivePluginContext);
-  const [item, setItem] = useState<LibraryItemDetail | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    let current = true;
-    setItem(null);
-    setProblem(null);
-    api.GET('/api/v1/items/{key}', { params: { path: { key } } }).then(
-      (body) => current && setItem(body),
-      (err: unknown) => current && setProblem(apiErrorMessage(t, err)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, key, t]);
+  const {
+    data: item,
+    setData: setItem,
+    problem,
+  } = useLoaded((api) => api.GET('/api/v1/items/{key}', { params: { path: { key } } }), [key]);
 
   if (problem) return <p role="alert">{problem}</p>;
   if (!item) return <p>{t('app.loading')}</p>;

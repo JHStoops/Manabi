@@ -9,6 +9,7 @@ import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
 import type { CoursePath, PracticeModeEntry } from '@manabi/core';
 import { ActivePluginContext, useFeatures } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { fieldEdge, panel, tapTarget, wash } from '../../theme';
 import { Button, Input, MixedText } from '../../ui';
 import { lessonIcons } from '../learn/PathTrack';
@@ -301,10 +302,8 @@ function ListeningPicker({ courseId }: { courseId: number }) {
  */
 function PracticeModeEntries() {
   const { t } = useTranslation();
-  const api = useApi();
   const { activeCourseId } = useSettings();
   const { pathname } = useLocation();
-  const [modes, setModes] = useState<PracticeModeEntry[]>([]);
   // FR-254, FR-131, FR-135: listening practice needs a plugin that makes listening exercises. The
   // server is always set up to serve clips, so a voiceless device still gets the entry; the session
   // plays each exercise from its clip and skips it when the clip does not load (FR-135).
@@ -315,23 +314,17 @@ function PracticeModeEntries() {
     activeCourseId !== null &&
     !!plugin &&
     LISTENING_EXERCISE_TYPES.some((type) => Object.hasOwn(plugin.generators, type));
-  useEffect(() => {
-    setModes([]);
-    if (activeCourseId === null) return;
-    let current = true;
-    // A failure only leaves the entries out; it must not hide the Library.
-    api
-      .GET('/api/v1/courses/{id}/practice-modes', {
-        params: { path: { id: String(activeCourseId) } },
-      })
-      .then(
-        (list) => current && setModes(list.modes),
-        () => {},
-      );
-    return () => {
-      current = false;
-    };
-  }, [api, activeCourseId]);
+  // A failure only leaves the entries out; it must not hide the Library.
+  const { data } = useLoaded(
+    (api) =>
+      activeCourseId === null
+        ? null
+        : api.GET('/api/v1/courses/{id}/practice-modes', {
+            params: { path: { id: String(activeCourseId) } },
+          }),
+    [activeCourseId],
+  );
+  const modes = data?.modes ?? [];
   if (modes.length === 0 && !listening) return null;
   return (
     <Group aria-labelledby="practice-modes">

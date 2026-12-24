@@ -2,12 +2,11 @@ import { Actions, Glyph, Header, ItemPage, Lines } from './layout';
 import { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { LibraryItem, LibraryItemDetail } from '@manabi/core';
-import { useApi } from '../../state/session';
+import type { LibraryItem } from '@manabi/core';
+import { useLoaded } from '../useLoaded';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { SpeechProvider } from '../audio/speech';
-import { apiErrorMessage } from '../auth/ui';
 import { Button } from '../../ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AnnotatedText } from '../text/AnnotatedText';
@@ -30,26 +29,16 @@ const kanaOf = (item: LibraryItem) => item.data as unknown as Kana;
 export default function KanaDetailPage() {
   const { key = '' } = useParams();
   const { t } = useTranslation();
-  const api = useApi();
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
-  const [item, setItem] = useState<LibraryItemDetail | null>(null);
-  const [problem, setProblem] = useState('');
   const [practice, setPractice] = useState(false);
 
-  useEffect(() => {
-    let current = true;
-    setItem(null);
-    setProblem('');
-    setPractice(false);
-    api.GET('/api/v1/items/{key}', { params: { path: { key } } }).then(
-      (found) => current && setItem(found),
-      (error) => current && setProblem(apiErrorMessage(t, error)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, key, t]);
+  const {
+    data: item,
+    setData: setItem,
+    problem,
+  } = useLoaded((api) => api.GET('/api/v1/items/{key}', { params: { path: { key } } }), [key]);
+  useEffect(() => setPractice(false), [key]);
 
   if (problem) return <p role="alert">{problem}</p>;
   // FR-241: no plugin at all (no course, unknown plugin, courses failed) means character study is off.

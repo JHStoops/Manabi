@@ -1,13 +1,13 @@
 import { Actions } from './layout';
 import { panel } from '../../theme';
-import { useContext, useEffect, useState, useRef } from 'react';
+import { useContext, useRef } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { StudyListDetail } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useApi } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { Button, MixedText, VisuallyHidden } from '../../ui';
 import { BackLink } from './BackLink';
 import { ItemTile } from './ItemTile';
@@ -62,22 +62,14 @@ export default function StudyListPage() {
   const pluginStatus = useContext(ActivePluginStatusContext);
   const { id = '' } = useParams();
   const { pathname } = useLocation();
-  const [list, setList] = useState<StudyListDetail | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    let current = true;
-    setList(null);
-    setProblem(null);
-    api.GET('/api/v1/study-lists/{id}', { params: { path: { id } } }).then(
-      (found) => current && setList(found),
-      (err) => current && setProblem(apiErrorMessage(t, err)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, id, t]);
+  const {
+    data: list,
+    setData: setList,
+    problem,
+    setProblem,
+  } = useLoaded((api) => api.GET('/api/v1/study-lists/{id}', { params: { path: { id } } }), [id]);
 
   if (!list) return problem ? <p role="alert">{problem}</p> : <p>{t('app.loading')}</p>;
   if (pluginStatus === 'error') return <p role="alert">{t('app.courseLoadFailed')}</p>;

@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2 } from 'lucide-react';
-import type { ReviewSummary } from '@manabi/core';
-import { useApi } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { panel, wash, well } from '../../theme';
 import { Button } from '../../ui';
 import { PageTitle } from '../../state/pageTitle';
@@ -107,22 +105,10 @@ const Start = Button.withComponent(Link);
 /** FR-113: items due now, a way into the session (FR-115: while the daily cap allows), and a 7-day forecast. */
 export default function ReviewPage() {
   const { t } = useTranslation();
-  const api = useApi();
-  const [summary, setSummary] = useState<ReviewSummary | null>(null);
-  const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
-    let current = true;
-    api.GET('/api/v1/reviews/summary').then(
-      (loaded) => current && setSummary(loaded),
-      () => current && setFailed(true),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api]);
+  const { data: summary, problem } = useLoaded((api) => api.GET('/api/v1/reviews/summary'), []);
 
-  if (failed) return <p role="alert">{t('review.loadFailed')}</p>;
+  if (problem) return <p role="alert">{t('review.loadFailed')}</p>;
   if (!summary) return <p>{t('app.loading')}</p>;
   const max = Math.max(1, ...summary.forecast.map((day) => day.count));
   return (

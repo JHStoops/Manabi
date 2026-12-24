@@ -1,12 +1,10 @@
 import { Actions, Chips, Header, ItemPage } from './layout';
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import styled from '@emotion/styled';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { LibraryItemDetail } from '@manabi/core';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { SpeechProvider } from '../audio/speech';
-import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { AddToList } from './AddToList';
@@ -16,7 +14,7 @@ import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { SentenceCredit } from './SentenceCredit';
 import { PracticeLink } from './PracticeLink';
-import { useApi } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { PageTitle } from '../../state/pageTitle';
 
 // FR-100: reading, meanings, part of speech, audio, an example sentence and links to the
@@ -43,25 +41,15 @@ const Senses = styled.ol`
 
 export default function WordPage() {
   const { t } = useTranslation();
-  const api = useApi();
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const { key = '' } = useParams();
-  const [item, setItem] = useState<LibraryItemDetail | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    let current = true;
-    setItem(null);
-    setProblem(null);
-    api.GET('/api/v1/items/{key}', { params: { path: { key } } }).then(
-      (found) => current && setItem(found),
-      (err) => current && setProblem(apiErrorMessage(t, err)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, key, t]);
+  const {
+    data: item,
+    setData: setItem,
+    problem,
+  } = useLoaded((api) => api.GET('/api/v1/items/{key}', { params: { path: { key } } }), [key]);
 
   if (problem) return <p role="alert">{problem}</p>;
   // The page needs the course plugin (its voice and reading annotations); without one it says so.
