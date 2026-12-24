@@ -135,6 +135,10 @@ interface Place {
   names: boolean;
   /** The sentence is a question. */
   asks: boolean;
+  /** The sentence speaks of a price, or an infinitive follows: сколько стоит, стоит подождать. */
+  worth: boolean;
+  /** Nothing else is said, as in a list of words. */
+  alone: boolean;
 }
 
 /** Readings that hardly any sentence means, by the form with its stress. */
@@ -153,6 +157,9 @@ const RARE: ReadonlySet<string> = new Set([
   'сыр adjective',
   'сыра́ adjective',
   'хлеба́ noun',
+  'благодаря́ verb',
+  'молча́ verb',
+  'пра́вила verb',
   'остальны́е noun',
   'остальны́х noun',
   'остальны́м noun',
@@ -161,15 +168,33 @@ const RARE: ReadonlySet<string> = new Set([
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
 const RARE_BASES = words(
-  'деть чаять гот воздуха урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
+  'деть чаять гот воздуха усталь леса старое урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
+);
+
+/** Present participles that are words of their own; the others are forms of their verb. */
+const OWN_WORDS = words(
+  'следующий начинающий блестящий желающий подходящий учащийся проживающий отсутствующий соответствующий действующий окружающий текущий существующий выдающийся служащий верующий предстоящий развивающийся заведующий правящий присутствующий захватывающий предшествующий ведущий управляющий решающий составляющая командующий трудящийся преобладающий грядущий надлежащий настоящий будущий курящий',
 );
 
 const TWO = words('два две три четыре полтора полторы');
 
 /** How well a reading fits its place, before its neighbours' readings are known. */
 function fit(reading: Reading, place: Place): number {
-  const { small, surface, before, after, ahead, starts, governed, amount, hasVerb, negated, asks } =
-    place;
+  const {
+    small,
+    surface,
+    before,
+    after,
+    ahead,
+    starts,
+    governed,
+    amount,
+    hasVerb,
+    negated,
+    asks,
+    worth,
+    alone,
+  } = place;
   const [tag] = reading.pos;
   const is = caseOf(reading);
   let score = small && (tag === 'noun' || tag === 'verb') ? -10 : 0;
@@ -192,10 +217,20 @@ function fit(reading: Reading, place: Place): number {
     score += 14;
   // Я уже́ до́ма: at home; houses have a word that says so.
   if (reading.reading === 'дома́') score -= 3;
+  // Танцу́ющая же́нщина: of танцевать, though dictionaries list some as adjectives or nouns too.
+  if (
+    (tag === 'adjective' || tag === 'noun') &&
+    /[уюая]щий(?:ся)?$/.test(reading.baseForm ?? '') &&
+    !OWN_WORDS.has(reading.baseForm!)
+  )
+    score -= 8;
+  // На дне мо́ря: the bottom; на дне рожде́ния: the day.
+  if (surface === 'дне' && before === 'на' && lower(after) !== 'рождения')
+    score += reading.baseForm === 'дно' ? 4 : 0;
   // Стои́т на мосту́, but сто́ит до́рого.
-  if (/^сто(?:ит|ят|ишь|им|ю)$/.test(surface)) {
+  if (/^сто(?:ит|ят|ишь|им|ю)$/.test(surface) && !alone) {
     const somewhere = /^(?:[вкуо]|во|на|под|за|перед|около|там|тут|здесь|рядом|где)$/;
-    const stands = somewhere.test(lower(after)) || somewhere.test(before);
+    const stands = !worth || somewhere.test(lower(after)) || somewhere.test(before);
     score += (reading.baseForm === 'стоять') === stands ? 4 : 0;
   }
   // Надо идти; but надо мной.
@@ -313,6 +348,18 @@ const startsSentence = (before: AnalyzerToken | undefined) =>
 const isInside = (token: AnalyzerToken) =>
   readingsOf(token).some((r) => isDescribing(r) || r.pos[0] === 'number' || r.pos[0] === 'adverb');
 
+const PRICE =
+  /^(?:сколько|столько|(?:не)?дорог[ои]|дороже|д[её]шево|дешевле|рубл|копе[ей]|доллар|евро$|тысяч|миллион|миллиард|ден[ье]г|труда$)/;
+const isWorth = (tokens: readonly AnalyzerToken[], i: number) => {
+  const next = tokens.slice(i + 1).filter((t) => lower(t) !== 'ли');
+  return (
+    tokens.some((t) => PRICE.test(lower(t))) ||
+    (isWord(next[0]) && readingsOf(next[0])[0]!.pos[1] === 'infinitive') ||
+    // Э́то сто́ит сто: a number alone.
+    (isWord(next[0]) && readingsOf(next[0])[0]!.pos[0] === 'number' && !isWord(next[1]))
+  );
+};
+
 /** What stands before each word and decides its case. */
 function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
   let governed: readonly string[] | undefined;
@@ -360,6 +407,8 @@ function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
     negated,
     names: rest.length > 0 && isNoun(rest.at(-1)!) && !rest.some(isFinite),
     asks: tokens.some((t) => t.surface.includes('?')),
+    worth: isWorth(tokens, i),
+    alone: tokens.filter(isWord).length === 1,
   };
 }
 
@@ -428,13 +477,15 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
 
 /**
  * Words a learner sorts otherwise than the lexicon: надо было is быть, извините a set phrase, and
- * ничего a word of its own, часы mostly a clock (hours are counted: два часа, пять часов).
+ * ничего a word of its own, часы mostly a clock (hours are counted: два часа, пять часов), цветы
+ * flowers (colours are цвета).
  */
 const LEARNED_AS: Readonly<Record<string, string>> = {
   'было particle': 'быть',
   извините: 'извините',
   здравствуйте: 'здравствуйте',
   часы: 'часы',
+  цветы: 'цветок',
   ничего: 'ничего',
   разведённый: 'разведённый',
 };
