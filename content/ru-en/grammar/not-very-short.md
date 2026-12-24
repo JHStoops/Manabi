@@ -22,9 +22,6 @@ formation:
     example: ма́ленькая су́мка
 detection:
   - - base: малый
-  - - base: великий
-  - - base: узкий
-  - - base: короткий
 ---
 
 For size, the short form of an adjective means "**too** …" for the person in the **dative**:

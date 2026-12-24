@@ -20,9 +20,6 @@ formation:
     form: вы́расти, сни́зиться + в, на
     example: сни́зиться на де́сять проце́нтов
 detection:
-  - - base: раз
-      pos:
-        - noun
   - - base: вдвое
 ---
 

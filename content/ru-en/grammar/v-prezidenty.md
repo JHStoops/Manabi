@@ -21,9 +21,6 @@ formation:
     form: на посту́ + genitive
     example: на посту́ мини́стра
 detection:
-  - - base: избрать
-      pos:
-        - verb
   - - base: преобладать
       pos:
         - verb

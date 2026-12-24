@@ -21,9 +21,6 @@ formation:
     form: ду́мать, размышля́ть о + prepositional
     example: размышля́ть о жи́зни
 detection:
-  - - base: сомневаться
-      pos:
-        - verb
   - - base: убедиться
       pos:
         - verb

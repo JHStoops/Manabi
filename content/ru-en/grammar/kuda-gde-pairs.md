@@ -27,12 +27,6 @@ detection:
   - - base: повесить
       pos:
         - verb
-  - - base: висеть
-      pos:
-        - verb
-  - - base: положить
-      pos:
-        - verb
 ---
 
 Putting a thing somewhere asks **куда́?** (accusative); being there asks **где?** (prepositional).

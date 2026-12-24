@@ -19,13 +19,6 @@ formation:
   - wordType: same person only
     form: the subject does both
     example: Возвраща́ясь домо́й, я пел.
-detection:
-  - - base: путешествовать
-      pos:
-        - verb
-  - - base: возвращаться
-      pos:
-        - verb
 ---
 
 A gerund in **-я** shows a second action going on at the same time. Take the **они́**-form of an imperfective verb, drop the ending and add **-я**:

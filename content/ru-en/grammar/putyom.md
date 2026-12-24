@@ -21,7 +21,6 @@ formation:
     example: крути́ть руко́й
 detection:
   - - base: путём
-  - - base: помощь
 ---
 
 How something is done, in instructions and technical texts, always with the **genitive**:

@@ -23,7 +23,6 @@ formation:
 detection:
   - - base: бы
     - base: ни
-  - - base: ни
 ---
 
 Question word + **бы** + **ни** + **past** means "whatever, however, no matter…":

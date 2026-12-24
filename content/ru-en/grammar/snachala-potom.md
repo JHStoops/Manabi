@@ -21,7 +21,6 @@ formation:
     example: Он встал, оде́лся и вы́шел.
 detection:
   - - base: сначала
-  - - base: потом
 ---
 
 To tell a story, line up your events in the perfective and tie them together.

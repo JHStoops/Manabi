@@ -20,7 +20,6 @@ formation:
     form: ми́мо + genitive
     example: ми́мо Луны́
 detection:
-  - - base: вокруг
   - - base: вдоль
   - - base: сквозь
 ---

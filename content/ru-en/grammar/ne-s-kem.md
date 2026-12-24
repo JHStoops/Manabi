@@ -19,9 +19,6 @@ formation:
   - wordType: past, future
     form: бы́ло, бу́дет
     example: Мне бы́ло не́куда пойти́.
-detection:
-  - - base: некого
-  - - base: нечего
 ---
 
 "There is nobody to …", "there is nothing to …" is one word with **не-**, plus the **infinitive**. The person is in the **dative**:

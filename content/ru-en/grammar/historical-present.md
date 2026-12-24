@@ -20,8 +20,6 @@ formation:
   - wordType: back to the past
     form: perfective past
     example: Война́ зако́нчилась.
-detection:
-  - - base: год
 ---
 
 To make history vivid, Russian retells it in the **present tense**. Only the **imperfective** has a present, so perfective verbs change to their partners:

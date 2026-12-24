@@ -20,11 +20,7 @@ formation:
     form: де́йствие происхо́дит в + prepositional
     example: де́йствие происхо́дит в Москве́
 detection:
-  - - base: говорить
-      pos:
-        - verb
   - - base: роман
-  - - base: речь
 ---
 
 A book can't speak, so Russian says **"in the novel it is spoken about"**:

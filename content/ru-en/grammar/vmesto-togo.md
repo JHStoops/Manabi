@@ -23,7 +23,6 @@ detection:
   - - base: вместо
     - base: то
     - base: чтобы
-  - - base: вместо
 ---
 
 **Вме́сто** + **genitive** is "instead of" a thing: **вме́сто хле́ба** instead of bread.

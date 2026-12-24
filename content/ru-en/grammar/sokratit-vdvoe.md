@@ -20,13 +20,6 @@ formation:
   - wordType: size of a thing
     form: в + accusative; разме́ром с + accusative
     example: дом в пять этаже́й
-detection:
-  - - base: увеличиться
-      pos:
-        - verb
-  - - base: уменьшиться
-      pos:
-        - verb
 ---
 
 All the ways to say how much something changed:

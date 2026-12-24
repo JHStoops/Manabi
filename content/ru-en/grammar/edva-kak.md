@@ -23,7 +23,6 @@ formation:
 detection:
   - - base: едва
     - base: как
-  - - base: только
 ---
 
 Three ways to say that one thing came right after another:

@@ -22,9 +22,6 @@ formation:
 detection:
   - - base: что-то
     - base: с
-  - - base: болеть
-      pos:
-        - verb
 ---
 
 To say that something is wrong with a part of the body, use **что́-то с** + **instrumental**, and no verb:

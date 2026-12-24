@@ -19,13 +19,6 @@ formation:
   - wordType: agrees like an adjective
     form: чита́ющего, чита́ющей
     example: со спя́щим ребёнком
-detection:
-  - - base: читать
-      pos:
-        - verb
-  - - base: говорить
-      pos:
-        - verb
 ---
 
 "The girl reading a book" is one word more formal than **де́вушка, кото́рая чита́ет кни́гу**: **де́вушка, чита́ющая кни́гу**.

@@ -19,19 +19,6 @@ formation:
   - wordType: buy; give back
     form: покупа́ть, купи́ть; отдава́ть, отда́ть
     example: покупа́ю; купи́л
-detection:
-  - - base: класть
-      pos:
-        - verb
-  - - base: положить
-      pos:
-        - verb
-  - - base: брать
-      pos:
-        - verb
-  - - base: взять
-      pos:
-        - verb
 ---
 
 In a few very common pairs the two aspects come from different roots or change their shape. Learn them as couples:

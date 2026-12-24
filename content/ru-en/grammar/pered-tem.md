@@ -21,7 +21,6 @@ formation:
     form: по́сле того́ как + sentence
     example: по́сле того́ как все ушли́
 detection:
-  - - base: перед
   - - base: до
     - base: приезд
   - - base: после

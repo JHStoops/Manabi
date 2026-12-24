@@ -19,9 +19,6 @@ formation:
   - wordType: half of
     form: полови́на + genitive
     example: полови́на люде́й
-detection:
-  - - base: оба
-  - - base: полтора
 ---
 
 **О́ба** (both) goes with masculine and neuter nouns, **о́бе** with feminine. Like **два**, they take the **genitive singular**: **о́ба бра́та, о́ба окна́, о́бе сестры́**. The verb is plural: **О́ба бра́та живу́т здесь.**

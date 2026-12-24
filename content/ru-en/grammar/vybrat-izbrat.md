@@ -26,9 +26,6 @@ detection:
   - - base: избирать
       pos:
         - verb
-  - - base: выбрать
-      pos:
-        - verb
 ---
 
 Both mean "choose". **Выбира́ть, вы́брать** is for everything: a dress, a book, a road. **Избира́ть, избра́ть** is for people chosen by a vote.

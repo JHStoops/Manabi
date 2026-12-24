@@ -20,8 +20,6 @@ formation:
   - wordType: only, precisely
     form: и́менно, то́лько + word
     example: И́менно он её написа́л.
-detection:
-  - - base: именно
 ---
 
 Russian word order follows the news. What we already talk about comes **first**; what is **new** comes **last**:

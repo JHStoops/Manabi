@@ -18,10 +18,6 @@ formation:
   - wordType: long or short?
     form: Он весёлый. Он ве́сел.
     example: always / right now
-detection:
-  - - pos:
-        - adjective
-        - short
 ---
 
 You know **рад, гото́в, за́нят, согла́сен**. More short forms that people use all the time:

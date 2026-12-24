@@ -20,13 +20,6 @@ formation:
   - wordType: given, stated
     form: да́нный, ука́занный + noun
     example: в да́нном слу́чае
-detection:
-  - - base: представлять
-      pos:
-        - verb
-  - - base: являться
-      pos:
-        - verb
 ---
 
 Everyday Russian leaves "is" out: **Э́то больша́я пробле́ма.** Reports want a verb:

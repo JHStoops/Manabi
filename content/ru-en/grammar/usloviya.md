@@ -20,7 +20,6 @@ formation:
     form: е́сли …, то
     example: Е́сли вы согла́сны, то подпи́шем.
 detection:
-  - - base: условие
   - - base: сделка
 ---
 

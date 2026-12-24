@@ -21,7 +21,6 @@ formation:
     form: нападе́ние на + acc., побе́да над + instr.
     example: побе́да над враго́м
 detection:
-  - - base: борьба
   - - base: битва
   - - base: победа
     - base: над

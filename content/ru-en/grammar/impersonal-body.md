@@ -20,9 +20,6 @@ formation:
     form: зарази́ться + instrumental; зарази́ть
     example: заража́ть други́х
 detection:
-  - - base: тошнить
-      pos:
-        - verb
   - - base: заражать
       pos:
         - verb

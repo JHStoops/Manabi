@@ -24,12 +24,6 @@ detection:
   - - base: закричать
       pos:
         - verb
-  - - base: заплакать
-      pos:
-        - verb
-  - - base: засмеяться
-      pos:
-        - verb
 ---
 
 **За-** can mean that something suddenly starts, mostly a sound, a light or a movement:

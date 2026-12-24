@@ -22,12 +22,6 @@ formation:
     example: усто́йчив к хо́лоду
 detection:
   - - base: подверженный
-  - - base: подвергаться
-      pos:
-        - verb
-  - - base: подвергнуть
-      pos:
-        - verb
 ---
 
 Medical and formal texts have a family of words built on "being put under" something. They all take the **dative**:

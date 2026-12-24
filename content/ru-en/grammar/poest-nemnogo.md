@@ -21,12 +21,6 @@ formation:
     form: genitive
     example: пое́сть су́па
 detection:
-  - - base: почитать
-      pos:
-        - verb
-  - - base: посидеть
-      pos:
-        - verb
   - - base: поговорить
       pos:
         - verb

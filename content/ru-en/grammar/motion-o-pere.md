@@ -26,12 +26,6 @@ detection:
   - - base: заезжать
       pos:
         - verb
-  - - base: переехать
-      pos:
-        - verb
-  - - base: проехать
-      pos:
-        - verb
 ---
 
 The prefix draws the route:

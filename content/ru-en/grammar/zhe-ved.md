@@ -19,9 +19,6 @@ formation:
   - wordType: as for …
     form: -то
     example: Я-то зна́ю!
-detection:
-  - - base: же
-  - - base: ведь
 ---
 
 Little words give a sentence its tone:

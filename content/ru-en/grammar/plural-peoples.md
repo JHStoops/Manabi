@@ -22,7 +22,6 @@ formation:
 detection:
   - - base: христианин
   - - base: мусульманин
-  - - base: гражданин
   - - base: крестьянин
 ---
 

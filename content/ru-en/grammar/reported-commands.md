@@ -29,9 +29,6 @@ detection:
       pos:
         - verb
     - base: чтобы
-  - - base: просить
-      pos:
-        - verb
 ---
 
 A command turns into **что́бы** + **past** when you report it:

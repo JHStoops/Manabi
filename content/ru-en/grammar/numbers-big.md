@@ -21,7 +21,6 @@ formation:
 detection:
   - - base: миллион
   - - base: миллиард
-  - - base: тысяча
 ---
 
 **Ты́сяча**, **миллио́н** and **миллиа́рд** are nouns and count like nouns.

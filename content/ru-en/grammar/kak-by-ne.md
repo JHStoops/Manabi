@@ -21,9 +21,6 @@ formation:
     form: боя́ться + genitive
     example: боя́ться соба́к
 detection:
-  - - base: бояться
-      pos:
-        - verb
   - - base: как
     - base: бы
     - base: не

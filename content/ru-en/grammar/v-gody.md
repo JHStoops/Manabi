@@ -20,9 +20,6 @@ formation:
   - wordType: by, since
     form: к, с + ordinal
     example: к двадца́тому ве́ку
-detection:
-  - - base: год
-  - - base: век
 ---
 
 Dates in history:

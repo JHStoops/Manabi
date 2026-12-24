@@ -22,7 +22,6 @@ formation:
 detection:
   - - base: даже
     - base: если
-  - - base: если
 ---
 
 - **да́же е́сли** even if: **Да́же е́сли ты прав, не критику́й его́.** Even if you are right, don't criticize him.

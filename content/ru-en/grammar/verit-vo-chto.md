@@ -24,9 +24,6 @@ detection:
   - - base: верить
       pos:
         - verb
-  - - base: верить
-      pos:
-        - verb
     - base: в
 ---
 

@@ -19,8 +19,6 @@ formation:
     form: был, бу́дет
     example: Он был рад.
 detection:
-  - - base: должен
-  - - base: рад
   - - base: похожий
     - pos:
         - adjective

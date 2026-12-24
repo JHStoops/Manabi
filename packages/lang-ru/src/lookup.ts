@@ -8,6 +8,18 @@ export const wordKey = ({ written }: { written: string }): string =>
   `ru:word:${written.replace(/ /g, '_')}`;
 
 /**
+ * FR-235: the dictionary form of медленно is медленный, and of лучше it is хорошо, but such words
+ * can be course words of their own: those are looked for first.
+ */
+export function tileForms({ surface, base }: Tile): string[] {
+  const written = surface.toLowerCase();
+  const isAdverb = /[ыио]й$/.test(base)
+    ? /(?:(?<![ое]г)о|[шжчщлн]е|ски)$/.test(written)
+    : /о$/.test(base) && /[шжчщ]е$/.test(written);
+  return isAdverb && written !== base ? [written, base] : [base];
+}
+
+/**
  * FR-093: a tile by its base form, then as written; several by their surfaces joined, with the
  * first one's base form (имел в виду is иметь в виду), or with every one's.
  */
@@ -15,9 +27,10 @@ export function lookupKeys(tiles: readonly Tile[]): string[] {
   if (tiles.length === 0 || !tiles.every((t) => /\p{L}/u.test(t.surface))) return [];
   const surfaces = tiles.map((t) => t.surface.toLowerCase());
   const bases = tiles.map((t) => t.base);
+  const [first] = tiles as readonly [Tile];
   const forms =
     tiles.length === 1
-      ? [bases[0]!, surfaces[0]!]
+      ? [...tileForms(first), surfaces[0]!]
       : [surfaces, [bases[0]!, ...surfaces.slice(1)], bases].map((words) => words.join(' '));
   return [...new Set(forms)].map((written) => wordKey({ written }));
 }

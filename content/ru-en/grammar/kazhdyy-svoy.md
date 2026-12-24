@@ -20,8 +20,6 @@ formation:
     form: ка́ждый + singular
     example: ка́ждый наро́д
 detection:
-  - - base: каждый
-  - - base: свой
   - - base: чужой
       pos:
         - adjective

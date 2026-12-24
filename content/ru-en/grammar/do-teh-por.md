@@ -22,7 +22,6 @@ formation:
 detection:
   - - base: пока
     - base: не
-  - - base: пока
 ---
 
 **Пока́** has two lives:
