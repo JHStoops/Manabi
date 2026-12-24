@@ -4182,9 +4182,10 @@
                               "properties": {
                                 "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
                                 "label": { "type": "string", "minLength": 1 },
-                                "learned": { "type": "boolean" }
+                                "learned": { "type": "boolean" },
+                                "ticked": { "type": "boolean" }
                               },
-                              "required": ["id", "label", "learned"],
+                              "required": ["id", "label", "learned", "ticked"],
                               "additionalProperties": false
                             }
                           }
@@ -4457,6 +4458,68 @@
                                 "example": { "type": "string" }
                               },
                               "required": ["wordType", "form", "example"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "termTiles": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "surface": { "type": "string", "minLength": 1 },
+                                "base": { "type": "string", "minLength": 1 },
+                                "reading": { "type": "string", "minLength": 1 },
+                                "itemId": {
+                                  "nullable": true,
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "pattern": { "type": "boolean", "enum": [true] }
+                              },
+                              "required": ["surface", "base", "reading"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "details": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": { "type": "string", "minLength": 1 },
+                                "text": { "type": "string", "minLength": 1 },
+                                "target": {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": { "type": "string", "minLength": 1 },
+                                    "tiles": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "surface": { "type": "string", "minLength": 1 },
+                                          "base": { "type": "string", "minLength": 1 },
+                                          "reading": { "type": "string", "minLength": 1 },
+                                          "itemId": {
+                                            "nullable": true,
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "exclusiveMinimum": true,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "pattern": { "type": "boolean", "enum": [true] }
+                                        },
+                                        "required": ["surface", "base", "reading"],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": ["text", "tiles"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["label", "text"],
                               "additionalProperties": false
                             }
                           },

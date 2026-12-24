@@ -2461,7 +2461,9 @@ export async function listPracticeModes(
           options: (mode.options ?? []).map((o) => ({
             id: o.id,
             label: o.label,
-            learned: learned.has(o.id),
+            // FR-268: a choice that nothing teaches is not marked as not learned.
+            learned: o.ticked !== undefined || learned.has(o.id),
+            ticked: o.ticked ?? learned.has(o.id),
           })),
         };
       }),
@@ -2522,8 +2524,17 @@ export async function startPracticeModeSession(
   // In the mode's order, so the same pick in any order resumes the same session.
   const picked = options.filter((o) => ids?.includes(o.id));
   const learned = await learnedOptions(db, userId, courseId, mode);
-  const unlearned = picked.filter((o) => !learned.has(o.id));
-  let beyond = modeBeyond(await getPath(db, userId, courseId, false, challengeMinSentences), mode);
+  const unlearned = picked.filter((o) => o.ticked === undefined && !learned.has(o.id));
+  const path = await getPath(db, userId, courseId, false, challengeMinSentences);
+  let beyond = modeBeyond(path, mode);
+  // FR-267: the levels with a lesson open or done.
+  const levels = [
+    ...new Set(
+      path.sections
+        .filter((s) => s.units.some((u) => u.lessons.some((l) => l.state !== 'locked')))
+        .map((s) => s.levelCode),
+    ),
+  ];
   // Owner decision on #289: a picked option not learned yet says where the path teaches it.
   // shortcut: an option whose teaching item no published lesson teaches shows no notice (its
   // card still teaches it); name the section alone if that turns out confusing.
@@ -2544,34 +2555,35 @@ export async function startPracticeModeSession(
     );
     if (resumed) return resumed;
     // Only a new session loads candidates and generates.
-    const context =
-      picked.length > 0
-        ? {
-            options: picked.map((o) => ({ id: o.id, learned: learned.has(o.id) })),
-            items: (
+    const itemTypes = [...new Set(picked.flatMap((o) => o.itemTypes))];
+    const context = {
+      levels,
+      options: picked.map((o) => ({
+        id: o.id,
+        learned: o.ticked !== undefined || learned.has(o.id),
+      })),
+      items: mode.learnedItemTypes
+        ? (
+            await q.listLearnedItems(
+              client,
+              userId,
+              courseId,
+              mode.learnedItemTypes,
+              PRACTICE_CANDIDATES,
+            )
+          ).map((r) => ({ item: toItem(r), learned: true }))
+        : itemTypes.length > 0
+          ? (
               await q.listPracticeCandidates(
                 client,
                 userId,
                 courseId,
-                [...new Set(picked.flatMap((o) => o.itemTypes))],
+                itemTypes,
                 PRACTICE_CANDIDATES,
               )
-            ).map((r) => ({ item: toItem(r), learned: r.learned })),
-          }
-        : mode.learnedItemTypes
-          ? {
-              options: [],
-              items: (
-                await q.listLearnedItems(
-                  client,
-                  userId,
-                  courseId,
-                  mode.learnedItemTypes,
-                  PRACTICE_CANDIDATES,
-                )
-              ).map((r) => ({ item: toItem(r), learned: true })),
-            }
-          : undefined;
+            ).map((r) => ({ item: toItem(r), learned: r.learned }))
+          : [],
+    };
     const { exercises, cards } = mode.generate(mode.exercises ?? DRILL_EXERCISES, context);
     // FR-266: a mode on learned items has none to ask about yet.
     if (exercises.length === 0) {
@@ -2588,8 +2600,9 @@ export async function startPracticeModeSession(
       practiceModeStateSchema.parse({
         practiceMode: true,
         // FR-041: not reached on the path yet, so the plugin's cards teach first. A mode with
-        // options (FR-249) only has cards for picked options not learned, always shown.
-        teachingCards: beyond || context ? cards : [],
+        // options (FR-249) only has cards for picked options not learned, always shown, and a mode
+        // may teach things the path never does (FR-267).
+        teachingCards: beyond || picked.length > 0 || mode.alwaysTeach ? cards : [],
         exercises,
         beyond,
         options: pickedIds,

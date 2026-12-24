@@ -6,6 +6,7 @@ import {
   sessionExerciseSchema,
 } from './lessonSession';
 import { idSchema, idParamSchema, nonEmptyTextSchema, timestampSchema } from './primitives';
+import { tileSchema } from './sentence';
 
 /**
  * Language-specific practice modes (FR-246, Product Spec section 6, #290). The course's language
@@ -25,10 +26,17 @@ export const practiceModeSchema = z.object({
   beyond: drillBeyondSchema.nullable(),
   /**
    * FR-249 (#289): what the learner picks before starting, in the plugin's order; empty for a
-   * mode without a picker. `learned`: the learner has learned what teaches it (ticked by default).
+   * mode without a picker. `learned`: the learner has learned what teaches it.
    */
   options: z.array(
-    z.object({ id: practiceModeIdSchema, label: nonEmptyTextSchema, learned: z.boolean() }),
+    z.object({
+      id: practiceModeIdSchema,
+      label: nonEmptyTextSchema,
+      /** True too for an option that is a choice and not something to learn (FR-268). */
+      learned: z.boolean(),
+      /** Whether the picker starts with it ticked. */
+      ticked: z.boolean(),
+    }),
   ),
 });
 export type PracticeModeEntry = z.infer<typeof practiceModeSchema>;
@@ -63,6 +71,17 @@ export const practiceModeCardSchema = z.object({
   formation: z
     .array(z.object({ wordType: z.string(), form: z.string(), example: z.string() }))
     .optional(),
+  /** FR-267: the term's words, and more labelled lines. */
+  termTiles: z.array(tileSchema).optional(),
+  details: z
+    .array(
+      z.object({
+        label: nonEmptyTextSchema,
+        text: nonEmptyTextSchema,
+        target: z.object({ text: nonEmptyTextSchema, tiles: z.array(tileSchema) }).optional(),
+      }),
+    )
+    .optional(),
   before: z.literal(0).default(0),
 });
 export type PracticeModeCard = z.infer<typeof practiceModeCardSchema>;
@@ -72,7 +91,7 @@ export type PracticeModeCard = z.infer<typeof practiceModeCardSchema>;
  * (10, unless the mode says otherwise or the learner has learned too few items, FR-266),
  * graded from their payloads alone. `teachingCards` are the plugin's cards when `beyond` is set
  * (FR-041), else empty; a mode with options always shows its cards (FR-249: they teach only the
- * picked options the learner has not learned).
+ * picked options the learner has not learned), and so does a mode that says so (FR-267).
  */
 export const practiceModeStateSchema = lessonSessionStateSchema.extend({
   practiceMode: z.literal(true),

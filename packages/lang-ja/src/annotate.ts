@@ -5,6 +5,8 @@ import { kanjiDataSchema } from './itemSchemas';
 
 // As in tokenize: Han (with 々 and 〇) plus 〆, which is Common script but reads as a kanji.
 const KANJI = /[\p{Script=Han}〆]/u;
+/** Kanji with their reading in brackets, as the sayings are written: 食[た]. */
+export const KANJI_RUN = /[\p{Script=Han}〆]+\[(.*?)\]/gu;
 /** Marks with no kanji item of their own; a word's furigana does not wait on them. */
 const MARKS = new Set(['々', '〆', '〇']);
 
