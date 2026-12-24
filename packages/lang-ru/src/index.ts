@@ -8,6 +8,7 @@ import {
 } from '@manabi/core';
 import { alphabetMode } from './alphabet';
 import { checkAnswer, normalizeAnswer } from './answer';
+import { emphasisMode } from './emphasisMode';
 import { exampleSentences } from './exampleSentences';
 import { casesMode, conjugationMode } from './formsMode';
 import { itemSchemas } from './itemSchemas';
@@ -74,7 +75,7 @@ export const russian: LanguagePlugin = {
   wantedForms,
   tileForms,
   detectGrammar: (tokens, points) => matchGrammar(disambiguate(tokens), points),
-  practiceModes: [alphabetMode, casesMode, conjugationMode, numbersMode],
+  practiceModes: [alphabetMode, emphasisMode, casesMode, conjugationMode, numbersMode],
 };
 
 export default russian;

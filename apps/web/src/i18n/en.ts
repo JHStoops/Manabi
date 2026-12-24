@@ -289,7 +289,8 @@ export const en = {
   // FR-246: language-specific practice modes; each mode's title and description come from the API.
   practiceModes: {
     heading: 'Practice',
-    intro: '{{count}} exercises. Earn XP.',
+    intro_one: '{{count}} exercise. Earn XP.',
+    intro_other: '{{count}} exercises. Earn XP.',
     beyond:
       "This is beyond where you are on your path (recommended from {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
@@ -1040,6 +1041,8 @@ export const en = {
     /** The buttons for letters a keyboard may lack (á, ñ). */
     letters: 'Letters',
     matchPairs: 'Tap the matching pairs',
+    // FR-266: read out after a part of a word that can be picked, as a letter can occur twice.
+    pickPart: ', {{position}} of {{total}}',
     notAPair: 'Not a pair. Try again.',
     paired: '{{term}} and {{match}} match. {{done}} of {{total}} pairs found.',
     matched: ', matched',

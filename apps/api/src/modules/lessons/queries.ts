@@ -722,6 +722,25 @@ export function listPracticeCandidates(
   );
 }
 
+/** FR-266: up to `limit` active course items of these types the learner has learned, at random. */
+export function listLearnedItems(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  types: readonly string[],
+  limit: number,
+): Promise<ItemRow[]> {
+  return query(
+    db,
+    `SELECT i.* FROM items i
+      WHERE i.course_id = $2 AND i.type = ANY($3::text[]) AND i.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)
+      ORDER BY random()
+      LIMIT $4`,
+    [userId, courseId, types, limit],
+  );
+}
+
 /** FR-246, FR-050: a new practice mode session, resumable for 24 hours. */
 export function insertPracticeModeSession(
   db: Queryable,

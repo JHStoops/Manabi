@@ -2490,12 +2490,12 @@ async function learnedOptions(
   );
 }
 
-/** FR-249: the most candidate items a mode with options is given (learned ones first). */
+/** FR-249, FR-266: the most candidate items a mode is given (learned ones first). */
 const PRACTICE_CANDIDATES = 1000;
 
 /**
- * FR-246, FR-050: the learner's unexpired session on the course's practice mode, or a new one of
- * 10 exercises the plugin generates. They are stored, so completion re-grades the same ones.
+ * FR-246, FR-050: the learner's unexpired session on the course's practice mode, or a new one
+ * with the exercises the plugin generates. They are stored, so completion re-grades the same ones.
  */
 export async function startPracticeModeSession(
   db: Pool,
@@ -2558,8 +2558,28 @@ export async function startPracticeModeSession(
               )
             ).map((r) => ({ item: toItem(r), learned: r.learned })),
           }
-        : undefined;
-    const { exercises, cards } = mode.generate(DRILL_EXERCISES, context);
+        : mode.learnedItemTypes
+          ? {
+              options: [],
+              items: (
+                await q.listLearnedItems(
+                  client,
+                  userId,
+                  courseId,
+                  mode.learnedItemTypes,
+                  PRACTICE_CANDIDATES,
+                )
+              ).map((r) => ({ item: toItem(r), learned: true })),
+            }
+          : undefined;
+    const { exercises, cards } = mode.generate(mode.exercises ?? DRILL_EXERCISES, context);
+    // FR-266: a mode on learned items has none to ask about yet.
+    if (exercises.length === 0) {
+      throw new AppError(
+        'conflict',
+        'Nothing you have learned so far suits this practice. Do a lesson first, then come back.',
+      );
+    }
     return q.insertPracticeModeSession(
       client,
       userId,
