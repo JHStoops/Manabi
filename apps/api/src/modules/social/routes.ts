@@ -162,7 +162,12 @@ export const socialRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     async (request) => {
       requireAuth(request);
-      return social.getLeaderboard(app.db);
+      return social.getLeaderboard(
+        app.db,
+        new Date(),
+        social.serverTimeZone(),
+        app.config.leaderboardCacheSeconds,
+      );
     },
   );
 

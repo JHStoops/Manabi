@@ -23,6 +23,7 @@ describe('loadConfig', () => {
       lessonCardDensity: { cards: 3, exercises: 5 },
       refresherMaxStage: 4,
       challengeMinSentences: 5,
+      leaderboardCacheSeconds: 30,
       smtp: null,
     });
   });

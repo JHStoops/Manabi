@@ -40,6 +40,8 @@ export interface Config {
   refresherMaxStage: number;
   /** FR-057: a completed unit offers a challenge with at least this many challenging sentences. */
   challengeMinSentences: number;
+  /** FR-180: how long the leaderboard is cached; 0, for the end-to-end tests, turns it off. */
+  leaderboardCacheSeconds: number;
   /** Folder of downloaded open datasets; admin-started imports only read files inside it. */
   datasetsDir: string;
   /** FR-202: folder of database dumps (nightly and on request); read for the last backup time. */
@@ -137,6 +139,7 @@ const envSchema = z
       .int()
       .min(1)
       .default(DEFAULT_CHALLENGE_MIN_SENTENCES),
+    LEADERBOARD_CACHE_SECONDS: z.coerce.number().int().min(0).default(30),
     SMTP_HOST: z.string().optional(),
     SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
     SMTP_USER: optionalText,
@@ -200,6 +203,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     lessonCardDensity: e.LESSON_CARDS_PER_EXERCISES,
     refresherMaxStage: e.REFRESHER_MAX_STAGE,
     challengeMinSentences: e.CHALLENGE_MIN_SENTENCES,
+    leaderboardCacheSeconds: e.LEADERBOARD_CACHE_SECONDS,
     smtp: e.SMTP_HOST
       ? {
           host: e.SMTP_HOST,

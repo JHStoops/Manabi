@@ -120,15 +120,17 @@ test('every learner screen fits 320 px without scrolling sideways', async ({ pag
   expect(tooWide).toEqual([]);
 });
 
-test('every theme has enough contrast (NFR-30)', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === 'mobile', 'The colors are the same at every size.');
-  const problems: string[] = [];
-  await createLearner(page, uniqueUsername('contrast', testInfo));
-  await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
-  await expect(page.getByRole('button', { name: /Kana lesson, available/ })).toBeVisible();
-  const origin = new URL(page.url()).origin;
-  for (const theme of themeSchema.options) {
-    for (const colorMode of ['light', 'dark']) {
+for (const colorMode of ['light', 'dark']) {
+  test(`every theme has enough contrast in ${colorMode} mode (NFR-30)`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'The colors are the same at every size.');
+    const problems: string[] = [];
+    await createLearner(page, uniqueUsername(`contrast-${colorMode}`, testInfo));
+    await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
+    await expect(page.getByRole('button', { name: /Kana lesson, available/ })).toBeVisible();
+    const origin = new URL(page.url()).origin;
+    for (const theme of themeSchema.options) {
       const saved = await page.request.patch('/api/v1/me', {
         data: { settings: { theme, colorMode } },
         headers: { origin },
@@ -139,9 +141,9 @@ test('every theme has enough contrast (NFR-30)', async ({ page }, testInfo) => {
         await visit(page, path, found);
       problems.push(...found.map((problem) => `${theme} ${colorMode} ${problem}`));
     }
-  }
-  expect(problems).toEqual([]);
-});
+    expect(problems).toEqual([]);
+  });
+}
 
 test('the admin’s screens have no accessibility problem', async ({ page }) => {
   const problems: string[] = [];

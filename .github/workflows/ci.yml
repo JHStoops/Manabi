@@ -115,6 +115,7 @@ jobs:
         if: steps.affected.outputs.api_tests == 'true'
         timeout-minutes: 12
         run: |
+          sudo rm -f /var/lib/man-db/auto-update # no manual index: saves some seconds
           # Time out and retry stalled mirror connections instead of hanging.
           echo 'Acquire::Retries "3"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-retries
           # A mirror can also be alive and far too slow: give each try two minutes, then leave
@@ -176,7 +177,10 @@ jobs:
         if: steps.affected.outputs.e2e == 'true'
         # Usually under a minute; a slow apt mirror fails the job fast instead of eating its budget.
         timeout-minutes: 2
-        run: npx playwright install --with-deps chromium
+        # The tests run headless, so the full browser is not needed; nor are the packages' manuals.
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          npx playwright install --with-deps --only-shell chromium
       - name: End-to-end tests
         if: steps.affected.outputs.e2e == 'true'
         env:
