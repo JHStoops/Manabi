@@ -92,7 +92,7 @@ The sections below cover the stack and the local development setup.
 - API: Fastify, Zod schemas shared from `packages/core`, REST under `/api/v1`, OpenAPI at `/api/v1/openapi.json`
 - Database: PostgreSQL, hand-written parameterized SQL via `pg` (no ORM), plain SQL migrations with node-pg-migrate
 - Background jobs: pg-boss
-- Tests: Jest + ts-jest, @testing-library/react, Playwright (end-to-end: `E2E_DATABASE_URL=<scratch database URL> npm run e2e --workspace @manabi/web`; it wipes that database; runs in CI on release tags)
+- Tests: Jest + ts-jest, @testing-library/react, Playwright (end-to-end: `E2E_DATABASE_URL=<scratch database URL> npm run e2e --workspace @manabi/web`; it wipes that database; runs in CI)
 - Deployment: Docker Compose, or a script that installs Manabi directly in a Proxmox LXC; both behind a reverse proxy such as Nginx Proxy Manager
 
 ### Layout
@@ -139,7 +139,7 @@ CI (`.github/workflows/ci.yml`) runs these on every pull request and on every pu
 | `npm run test:coverage`   | Jest with coverage; fails if `packages/core` or a `packages/lang-*` plugin drop below 85% line coverage (NFR-51)                           |
 | `npm run generate:client` | Rewrites `packages/api-client/openapi.json` and its generated types from the API routes. CI fails when the committed output is out of date |
 
-On a pull request CI runs only the checks and tests that the changed files affect; every push to `main` and every release tag runs all of them. `scripts/affected.ts` decides, from which file imports which. See what your branch affects with `npm run affected -- plan origin/main`, and run it with `npm run affected -- all origin/main`.
+On a pull request CI runs only the checks and tests that the changed files affect; every push to `main` runs all of them. `scripts/affected.ts` decides, from which file imports which. See what your branch affects with `npm run affected -- plan origin/main`, and run it with `npm run affected -- all origin/main`.
 
 Run one workspace with `npm test --workspace @manabi/core` (or `npm run test:coverage --workspace @manabi/lang-ja`).
 
@@ -152,6 +152,16 @@ Apply database migrations with `npm run migrate` (needs `DATABASE_URL`). Migrati
 `npm run manabi -- pack lint content/ja-en` lints a content pack (FR-228) and prints each problem as `file:line: message`. CI runs only its file checks. With `DATABASE_URL` pointing at a database where the pack and datasets are imported, it also checks stroke data, links to imported items and imported word readings. `npm install` sets `core.hooksPath` to `.githooks`, whose pre-push hook runs this lint when the pushed commits change `content/`, and the format check, type check and tests that the pushed commits affect. Set `DATABASE_URL` for the database tests; without it they are skipped. `git push --no-verify` skips the hook.
 
 `docs/` and `spikes/` are not linted, format-checked, type-checked or tested.
+
+### Releasing a version
+
+Merging a new version number to `main` is the release; there is no tag to push. In a pull request, set the version and commit the changed `package.json` and `package-lock.json`:
+
+```sh
+npm version 0.9.0 --no-git-tag-version
+```
+
+After the merge, once all checks pass on `main`, CI publishes the Docker image (`0.9.0` and `latest`), then the `v0.9.0` tag and GitHub release that the Proxmox script installs. A version such as `0.9.0-rc.1` is a pre-release: `latest` and the Proxmox script skip it. Merges that leave the version alone release nothing.
 
 ## Docs
 

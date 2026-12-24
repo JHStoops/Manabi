@@ -416,7 +416,7 @@ The app is deployed in one of two ways (PR-85), with the same parts in each:
 - `GET /healthz` for the proxy or an uptime monitor; structured JSON logs to stdout.
 - Backups have two layers: Proxmox Backup Server backs up the whole LXC, and Backrest (restic) backs up the database dumps folder and the media volume on its schedule. A restore script and a tested restore from the Backrest copy are part of the v1 checklist.
 - Upgrades: with Docker, pull the new image and restart; in a Proxmox script install, run `update`, which dumps the database, then installs and builds the latest GitHub release. Either way migrations are forward-only and run automatically. The first admin account is created by a one-time CLI command.
-- Release images are built by CI and tagged by version, so the server can pin and roll back. CI then publishes the GitHub release that the Proxmox script installs.
+- A merge to `main` that changes the version in the root `package.json` is a release. CI builds the image, tagged by version so the server can pin and roll back, then creates the version tag and the GitHub release that the Proxmox script installs.
 
 ## 13. Testing
 
@@ -431,7 +431,7 @@ Tests concentrate where mistakes hurt learners most: answer checking, scheduling
 | Content lint | Custom CLI in CI | Pack validity: schemas, every exercise uses only items taught so far, every character has strokes, every word and sentence has a kana reading (so audio can be generated) or an uploaded clip (counted only when lint runs with a database), no blocked words, no broken links |
 | Stroke matching | Recorded stroke fixtures | Hanzi Writer's matcher, at the configured leniency and with our converted KanjiVG data, over the spike's synthetic fixtures and the owner's recorded attempts, so leniency changes cause no regressions |
 
-CI runs lint, type check, unit and integration tests and the content lint on every push and pull request. The end-to-end suite runs once per change in its own job, skipped when a change touches only documentation (`docs/` and Markdown files); a release image is built only after both jobs pass on the version tag.
+CI runs lint, type check, unit and integration tests and the content lint on every push and pull request. The end-to-end suite runs once per change in its own job, skipped when a change touches only documentation (`docs/` and Markdown files); a release image is built only after both jobs pass on `main` for a new version.
 
 ## 14. Spikes and open questions
 

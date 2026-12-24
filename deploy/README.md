@@ -17,7 +17,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/JHStoops/Manabi/main/dep
 
 It warns that the source is not an official community-scripts repository, and asks for the public HTTPS URL. Then set up [Nginx Proxy Manager](#nginx-proxy-manager) with the container's IP and port 3000. The admin login is in `~/manabi.creds` in the container.
 
-- **Update:** type `update` in the container. It installs the latest GitHub release (CI publishes one for every `v*` tag, after its checks pass): it dumps the database, replaces and rebuilds the app, and starts it, which applies migrations. Kokoro changes only when the version pinned in `docker-compose.yml` does. An update does not import course content again, because that would overwrite lessons edited on the server.
+- **Update:** type `update` in the container. It installs the latest GitHub release (CI publishes one for every [new version](../README.md#releasing-a-version)): it dumps the database, replaces and rebuilds the app, and starts it, which applies migrations. Kokoro changes only when the version pinned in `docker-compose.yml` does. An update does not import course content again, because that would overwrite lessons edited on the server.
 - **Settings:** `/opt/manabi_data/.env`, then `systemctl restart manabi manabi-worker`.
 - **Data:** `/opt/manabi_data` (`media`, `dumps`, `datasets`). Back up `media` and `dumps`; the nightly dump runs at 03:00 and keeps 14 days.
 - **Services:** `manabi`, `manabi-worker`, `kokoro`, `postgresql` and `manabi-backup.timer`. Logs: `journalctl -u manabi`.
@@ -54,7 +54,7 @@ To submit the script, copy `ct/`, `install/` and `json/` into a fork of [DevScri
 1. In a Proxmox LXC only: enable nesting (and keyctl) in the container's Options > Features so Docker can run.
 2. Install Docker and the Compose plugin.
 3. Clone this repo (only the `deploy` folder and, for the first course import, `content` are needed), `cd deploy`, `cp .env.example .env`, and fill in the values. `MEDIA_DIR`, `DUMPS_DIR` and `DATASETS_DIR` may point to a separate HDD mount.
-4. `docker compose pull && docker compose up -d`. This pulls the public release image `ghcr.io/jhstoops/manabi:$MANABI_VERSION` (no login needed). CI publishes one for every `v*` tag: for example, `v0.1.0` gives `0.1.0` and `latest`. To build the image from your checkout instead, run `docker compose build`. The app applies database migrations on start.
+4. `docker compose pull && docker compose up -d`. This pulls the public release image `ghcr.io/jhstoops/manabi:$MANABI_VERSION` (no login needed). CI publishes one for every [new version](../README.md#releasing-a-version): for example, `0.1.0` gives the tags `0.1.0` and `latest`. To build the image from your checkout instead, run `docker compose build`. The app applies database migrations on start.
 5. Create the first admin: `docker compose exec app node dist/cli.js create-admin <username>`. It asks for the password twice (or reads one line from stdin) and applies the sign-up rules: at least 10 characters, not a common password.
 6. Only `APP_PORT` is published. Check from another machine with `nmap -p- <server IP>`: only `APP_PORT` (and SSH, if enabled) should be open.
 

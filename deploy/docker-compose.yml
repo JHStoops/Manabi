@@ -7,7 +7,7 @@ x-app: &app
   build:
     context: ..
     dockerfile: deploy/Dockerfile
-  # Release images are built by CI on version tags (NFR-41). `docker compose build` builds one
+  # Release images are built by CI for each new version (NFR-41). `docker compose build` builds one
   # locally under the same name instead.
   image: ghcr.io/jhstoops/manabi:${MANABI_VERSION:-latest}
   restart: unless-stopped
