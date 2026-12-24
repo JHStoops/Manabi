@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 /**
  * #544: what a change affects, so that CI on a pull request and the pre-push hook run only that.
- * `main` and release tags always run everything, so a wrong choice here is caught there.
+ * `main` always runs everything, so a wrong choice here is caught there.
  *
  *   node scripts/affected.ts plan [<base>]        prints the plan, and sets CI step outputs
  *   node scripts/affected.ts <check> [<base>]     runs one check: format, typecheck, test or e2e

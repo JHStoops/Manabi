@@ -4,7 +4,7 @@ Source: https://claude.ai/artifact/1YC78Sq4BHtxvQGXjHWbnS, exported 2026-11-11
 
 ## 1. Design summary
 
-Manabi is a TypeScript monorepo: a React single-page app talking to a Node API over versioned REST, with PostgreSQL as the only stateful service, deployed with Docker Compose on the home server. Language-specific behavior lives in plugin packages shared by client and server.
+Manabi is a TypeScript monorepo: a React single-page app talking to a Node API over versioned REST, with PostgreSQL as the only stateful service, deployed on the home server with Docker Compose or a Proxmox install script. Language-specific behavior lives in plugin packages shared by client and server.
 
 | Area | Decision | Why |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Manabi is a TypeScript monorepo: a React single-page app talking to a Node API o
 | Stroke data | KanjiVG converted at import to Hanzi Writer data, animated and checked in the browser by Hanzi Writer (MIT) | Open data; proven matcher with animation and hints built in; no server round-trip while drawing |
 | Sentence tiles | Segmented in Node at import and when an author saves (a generic kuromoji adapter in `packages/importers`, the merge rules in the language plugin) and stored with each sentence and with authored exercise answer text, with base form and reading per tile | The analyzer is too large for the browser; language rules stay in the plugin; tiles never change after review |
 | Mobile readiness | Everything through `/api/v1`, documented by OpenAPI; installable PWA now | A native or React Native client can reuse the API and shared packages |
-| Deployment | Docker Compose in one Proxmox LXC, behind the existing Nginx Proxy Manager | One command up; fits the existing server |
+| Deployment | Docker Compose, or a script that installs directly in one Proxmox LXC; behind the existing Nginx Proxy Manager | One command up either way; Compose runs on any Docker host, the script fits a Proxmox server |
 
 Principles: the server is the source of truth for progress; courses are data; anything that differs by language sits behind the plugin interface; prefer one boring dependency over two clever ones.
 
@@ -46,7 +46,7 @@ Apps depend on packages; packages never depend on apps; language plugins depend 
 | `packages/api-client` | Typed client generated from the OpenAPI document; used by web and, later, mobile |
 | `packages/importers` | Dataset parsers and import jobs (KANJIDIC2, JMdict, KanjiVG, Tatoeba, level lists, Wiktionary); the committed copies of the level lists and of the Wiktionary dictionary; a generic, Node-only analyzer adapter registry (kuromoji with its IPADIC dictionary loading, and a lookup in a committed list of word forms) with no language rules, and the segmentation path that runs a plugin's declared analyzer and then the plugin's own rules |
 | `content/ja-en` | The Japanese course content pack: YAML and Markdown under version control |
-| `deploy` | Dockerfile, Compose file, example environment file, database dump script, Nginx Proxy Manager setup notes |
+| `deploy` | Dockerfile, Compose file, example environment file, Proxmox install and update script (`community-scripts`), database dump script, Nginx Proxy Manager setup notes |
 | `docs` | These four documents, exported |
 
 Inside `apps/api`, code is organized by feature module (auth, courses, lessons, reviews, social, admin, content), each with its routes, service and queries. `apps/web` mirrors the same feature names.
@@ -376,8 +376,8 @@ The app is internet-facing but invite-only, so the design aims at keeping strang
 | Headers | Strict Content Security Policy, HSTS, no-sniff and frame-deny set by the API. Account exports and admin pages are sent `no-store`, so a shared browser keeps no copy |
 | Uploads | Audio only, size-capped, type-checked, stored outside the web root under generated names. `PUT /authoring/audio/:ownerType/:ownerId` takes the raw file as the body with an audio type (Ogg, Opus, MP3, WAV, WebM, M4A, FLAC), at most 5 MB. The leading bytes must name one of those containers, and ffmpeg is told which demuxer to use and may only read the file, so a playlist posing as audio is never followed. ffprobe must find an audio stream of at most 30 s. The file is then transcoded to the same mono Opus as generated clips; only that output is stored, as `audio/<owner type>/<id>-uploaded-<random>.opus` on the media volume, which Backrest backs up with the dumps |
 | Secrets | Supplied by environment file on the server, never committed |
-| Network | Only the app's HTTP port is published, for Nginx Proxy Manager to reach; the database and TTS engine are on an internal Docker network. A client gets two minutes to send a request |
-| Containers | No container can gain privileges (`no-new-privileges`). `app` and `worker` run with every capability dropped but `DAC_OVERRIDE`, which writing to the mounted folders needs when another user owns them |
+| Network | Only the app's HTTP port is published, for Nginx Proxy Manager to reach; the database and TTS engine are on an internal Docker network, or listen on localhost only in a Proxmox script install. A client gets two minutes to send a request |
+| Containers | With Docker Compose, no container can gain privileges (`no-new-privileges`). `app` and `worker` run with every capability dropped but `DAC_OVERRIDE`, which writing to the mounted folders needs when another user owns them |
 | CI | The workflow token can only read the repository; only the release job may write packages |
 | Privacy | Email used only for invites and password resets; no analytics or third-party requests from the client; export and delete endpoints for each learner |
 | Updates | Dependency audit in CI; base images rebuilt monthly |
@@ -393,7 +393,10 @@ Public registration does not exist as a route; without a valid invite token ther
 
 ## 12. Deployment and operations
 
-The whole app runs from one Compose file in a Proxmox LXC (nesting enabled so Docker can run), started with `docker compose up -d` (PR-85).
+The app is deployed in one of two ways (PR-85), with the same parts in each:
+
+- **Docker Compose:** one Compose file, started with `docker compose up -d`, on any Docker host (a Proxmox LXC needs nesting enabled). The table below lists its services.
+- **Proxmox script** (`deploy/community-scripts`): creates a Debian 13 LXC and installs the parts directly in it as systemd services, without Docker: `manabi` (app), `manabi-worker`, `postgresql`, `kokoro` (TTS, at the version the Compose file pins) and the nightly `manabi-backup.timer`. Settings are in `/opt/manabi_data/.env`.
 
 | Service | Image | Role |
 | --- | --- | --- |
@@ -412,8 +415,8 @@ The whole app runs from one Compose file in a Proxmox LXC (nesting enabled so Do
 - Configuration through one `.env` file: public URL, database password, session secret, SMTP settings, time zone for the weekly rollover.
 - `GET /healthz` for the proxy or an uptime monitor; structured JSON logs to stdout.
 - Backups have two layers: Proxmox Backup Server backs up the whole LXC, and Backrest (restic) backs up the database dumps folder and the media volume on its schedule. A restore script and a tested restore from the Backrest copy are part of the v1 checklist.
-- Upgrades: pull the new image and restart; migrations are forward-only and run automatically. The first admin account is created by a one-time CLI command.
-- Release images are built by CI and tagged by version, so the server can pin and roll back.
+- Upgrades: with Docker, pull the new image and restart; in a Proxmox script install, run `update`, which dumps the database, then installs and builds the latest GitHub release. Either way migrations are forward-only and run automatically. The first admin account is created by a one-time CLI command.
+- A merge to `main` that changes the version in the root `package.json` is a release. CI builds the image, tagged by version so the server can pin and roll back, then creates the version tag and the GitHub release that the Proxmox script installs.
 
 ## 13. Testing
 
@@ -428,7 +431,7 @@ Tests concentrate where mistakes hurt learners most: answer checking, scheduling
 | Content lint | Custom CLI in CI | Pack validity: schemas, every exercise uses only items taught so far, every character has strokes, every word and sentence has a kana reading (so audio can be generated) or an uploaded clip (counted only when lint runs with a database), no blocked words, no broken links |
 | Stroke matching | Recorded stroke fixtures | Hanzi Writer's matcher, at the configured leniency and with our converted KanjiVG data, over the spike's synthetic fixtures and the owner's recorded attempts, so leniency changes cause no regressions |
 
-CI runs lint, type check, unit and integration tests and the content lint on every push and pull request. The end-to-end suite runs once per change in its own job, skipped when a change touches only documentation (`docs/` and Markdown files); a release image is built only after both jobs pass on the version tag.
+CI runs lint, type check, unit and integration tests and the content lint on every push and pull request. The end-to-end suite runs once per change in its own job, skipped when a change touches only documentation (`docs/` and Markdown files); a release image is built only after both jobs pass on `main` for a new version.
 
 ## 14. Spikes and open questions
 

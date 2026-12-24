@@ -1,8 +1,47 @@
 # Deployment
 
-Manabi runs with Docker Compose inside a Proxmox LXC, behind your existing Nginx Proxy Manager (NPM). There is no bundled reverse proxy. Any Linux host with Docker works too (skip step 1 below), as does any reverse proxy that serves the app over HTTPS.
+There are two ways to run Manabi, both behind a reverse proxy that serves it over HTTPS, such as Nginx Proxy Manager (NPM). Neither brings a proxy of its own.
 
-## Services
+- [The Proxmox script](#proxmox-script) creates a Debian 13 LXC and installs everything directly in it, without Docker. Proxmox VE only.
+- [Docker Compose](#docker-compose) runs the public release image on any Linux host with Docker, including an LXC you set up yourself.
+
+There is no automatic move from one to the other. The [datasets](#datasets), [proxy](#nginx-proxy-manager), [backups](#backups) and [restore](#restore) sections are written for Docker Compose; the Proxmox section says what differs.
+
+## Proxmox script
+
+`community-scripts/` holds an install and update script in the format of [community-scripts.org](https://community-scripts.org), run from this repository. It installs PostgreSQL 17, the app, the worker, Kokoro (text-to-speech) and the Japanese course, in an LXC with 4 vCPU, 4 GB RAM and 20 GB disk unless you choose otherwise. In the Proxmox host's shell:
+
+```sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/JHStoops/Manabi/main/deploy/community-scripts/ct/manabi.sh)"
+```
+
+It warns that the source is not an official community-scripts repository, and asks for the public HTTPS URL. Then set up [Nginx Proxy Manager](#nginx-proxy-manager) with the container's IP and port 3000. The admin login is in `~/manabi.creds` in the container.
+
+- **Update:** type `update` in the container. It installs the latest GitHub release (CI publishes one for every [new version](../README.md#releasing-a-version)): it dumps the database, replaces and rebuilds the app, and starts it, which applies migrations. Kokoro changes only when the version pinned in `docker-compose.yml` does. An update does not import course content again, because that would overwrite lessons edited on the server.
+- **Settings:** `/opt/manabi_data/.env`, then `systemctl restart manabi manabi-worker`.
+- **Data:** `/opt/manabi_data` (`media`, `dumps`, `datasets`). Back up `media` and `dumps`; the nightly dump runs at 03:00 and keeps 14 days.
+- **Services:** `manabi`, `manabi-worker`, `kokoro`, `postgresql` and `manabi-backup.timer`. Logs: `journalctl -u manabi`.
+- **Commands:** where this page says `docker compose exec app node dist/cli.js ...`, run this in the container, with paths in `/opt/manabi/content` and `/opt/manabi_data/datasets`:
+
+  ```sh
+  cd /opt/manabi/apps/api
+  node --env-file=/opt/manabi_data/.env dist/cli.js pack import /opt/manabi/content/ja-en
+  ```
+
+- **Restore:** `restore.sh` is for Docker only. In the container, with the dump's file name in the third command:
+
+  ```sh
+  systemctl stop manabi manabi-worker
+  su postgres -c "psql -c 'DROP DATABASE manabi WITH (FORCE)' -c 'CREATE DATABASE manabi OWNER manabi'"
+  (set -a; . /opt/manabi_data/.env; zcat /opt/manabi_data/dumps/manabi-YYYYMMDD-HHMMSS.sql.gz | psql -q -v ON_ERROR_STOP=1)
+  systemctl start manabi manabi-worker
+  ```
+
+To submit the script, copy `ct/`, `install/` and `json/` into a fork of [DevScripts](https://github.com/community-scripts/DevScripts) and change `_CS_DEFAULT_URL` in `ct/manabi.sh` to `https://raw.githubusercontent.com/community-scripts/DevScripts/main`.
+
+## Docker Compose
+
+### Services
 
 - `app`: API, serves the built web app, runs database migrations on start.
 - `worker`: same image, runs background and scheduled jobs with pg-boss, whose queue lives in the `pgboss` schema of the same database (pg-boss creates and upgrades it; our migrations never touch it). Its first job purges expired sessions, invites, reset links and lesson sessions nightly at 03:30 in `TZ`. The app keeps working while the worker is stopped; jobs sent meanwhile wait in the queue.
@@ -10,16 +49,18 @@ Manabi runs with Docker Compose inside a Proxmox LXC, behind your existing Nginx
 - `tts`: Kokoro-FastAPI CPU, pinned by version and digest, on the internal network only (no published port). Holds about 1.35 GB of RAM; set `OMP_NUM_THREADS` to the LXC's vCPU count. Study keeps working while it is stopped (`docker compose stop tts`).
 - `backup`: nightly `pg_dump` into `DUMPS_DIR`, keeping 14 days.
 
-## Setup
+### Setup
 
-1. LXC: enable nesting (and keyctl) in the container's Options > Features so Docker can run.
-2. Install Docker and the Compose plugin in the LXC.
+1. In a Proxmox LXC only: enable nesting (and keyctl) in the container's Options > Features so Docker can run.
+2. Install Docker and the Compose plugin.
 3. Clone this repo (only the `deploy` folder and, for the first course import, `content` are needed), `cd deploy`, `cp .env.example .env`, and fill in the values. `MEDIA_DIR`, `DUMPS_DIR` and `DATASETS_DIR` may point to a separate HDD mount.
-4. `docker compose pull && docker compose up -d`. This pulls the public release image `ghcr.io/jhstoops/manabi:$MANABI_VERSION` (no login needed). CI publishes one for every `v*` tag: for example, `v0.1.0` gives `0.1.0` and `latest`. To build the image from your checkout instead, run `docker compose build`. The app applies database migrations on start.
+4. `docker compose pull && docker compose up -d`. This pulls the public release image `ghcr.io/jhstoops/manabi:$MANABI_VERSION` (no login needed). CI publishes one for every [new version](../README.md#releasing-a-version): for example, `0.1.0` gives the tags `0.1.0` and `latest`. To build the image from your checkout instead, run `docker compose build`. The app applies database migrations on start.
 5. Create the first admin: `docker compose exec app node dist/cli.js create-admin <username>`. It asks for the password twice (or reads one line from stdin) and applies the sign-up rules: at least 10 characters, not a common password.
-6. Only `APP_PORT` is published. Check from another machine with `nmap -p- <LXC IP>`: only `APP_PORT` (and SSH, if enabled) should be open.
+6. Only `APP_PORT` is published. Check from another machine with `nmap -p- <server IP>`: only `APP_PORT` (and SSH, if enabled) should be open.
 
-To upgrade, set `MANABI_VERSION` to the new tag and run `docker compose build db && docker compose up -d` (the `db` image is `postgres:17` plus `tzdata-legacy`, built from `db/Dockerfile`; the existing `pgdata` volume is reused); set the old tag to roll back (migrations are forward-only, so restore a dump from before the upgrade if a rollback needs the old schema).
+### Update
+
+Set `MANABI_VERSION` to the new tag (or leave it at `latest`) and run `docker compose pull && docker compose build db && docker compose up -d` (the `db` image is `postgres:17` plus `tzdata-legacy`, built from `db/Dockerfile`; the existing `pgdata` volume is reused); set the old tag to roll back (migrations are forward-only, so restore a dump from before the upgrade if a rollback needs the old schema).
 
 ## Datasets
 
@@ -57,7 +98,7 @@ Admins can also run or re-run an import from Admin > Imports; its file path is r
 
 ## Nginx Proxy Manager
 
-Add a Proxy Host: domain = your `PUBLIC_URL` host, forward to the LXC's IP on `APP_PORT` (default 3000), scheme http, enable WebSocket support and request an SSL certificate. Turn on Force SSL: the app sends HSTS and requires an `https://` `PUBLIC_URL` in production.
+Add a Proxy Host: domain = your `PUBLIC_URL` host, forward to the IP of the LXC or Docker host on `APP_PORT` (default 3000), scheme http, enable WebSocket support and request an SSL certificate. Turn on Force SSL: the app sends HSTS and requires an `https://` `PUBLIC_URL` in production.
 
 The app trusts the proxy's `X-Forwarded-*` headers (`TRUST_PROXY`). The default, `1`, trusts one hop (Nginx Proxy Manager), so the client address is the one the proxy saw and clients cannot spoof it. Better: set `TRUST_PROXY` to Nginx Proxy Manager's IP address, so other machines on the LAN that can reach `APP_PORT` cannot fake `X-Forwarded-Proto` or their address either. Point an uptime monitor at `GET /api/v1/healthz`: 200 when the API and database are up, 503 when the database is unreachable. The `app` service's Compose healthcheck uses the same endpoint.
 
@@ -72,7 +113,9 @@ The app refuses to start with an invalid `.env` and names each problem (for exam
 
 ## Restore
 
-1. On a fresh LXC, do Setup steps 1 to 3 with the old `.env` (same `POSTGRES_PASSWORD`).
+For Docker Compose (the [Proxmox section](#proxmox-script) has its own steps):
+
+1. On a fresh machine, do Setup steps 1 to 3 with the old `.env` (same `POSTGRES_PASSWORD`).
 2. Restore `DUMPS_DIR` and `MEDIA_DIR` from Backrest to the paths in `.env`.
 3. From the `deploy` folder: `./restore.sh <path to manabi-YYYYMMDD-HHMMSS.sql.gz>`. It starts the database, replaces the `manabi` database with the dump and starts the stack; the app applies any newer migrations.
 4. Check `GET /api/v1/healthz` returns 200 and sign in.

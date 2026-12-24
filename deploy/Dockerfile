@@ -27,7 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg bzip2 \
   && apt-get install -y --no-install-recommends postgresql-client-17 \
   && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
-# FR-202: the release shown in Admin > System; CI passes the version tag.
+# FR-202: the release shown in Admin > System; CI passes the version.
 ARG APP_VERSION=dev
 ENV APP_VERSION=$APP_VERSION
 WORKDIR /app

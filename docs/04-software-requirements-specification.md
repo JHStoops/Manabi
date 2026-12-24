@@ -35,7 +35,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | --- | --- |
 | Users | Up to 50 accounts; learners of mixed ages and technical skill; one or two admins |
 | Client environment | Current and previous major versions of Chrome, Edge, Firefox and Safari on desktop, Android and iOS; screens from 360 px wide |
-| Server environment | Linux LXC on Proxmox with Docker Engine and Compose; 2 vCPU, 4 GB RAM (about 1.4 GB of it for the TTS engine), 10 GB disk minimum, 4 vCPU recommended for audio generated on first play; media files may be placed on a separate, larger disk |
+| Server environment | Linux with Docker Engine and Compose, or a Proxmox VE host for the install script (which defaults to a Debian 13 LXC with 4 vCPU, 4 GB RAM and 20 GB disk); with Docker, 2 vCPU, 4 GB RAM (about 1.4 GB of it for the TTS engine), 10 GB disk minimum, 4 vCPU recommended for audio generated on first play; media files may be placed on a separate, larger disk |
 | Network | Reached over the public internet only through the existing Nginx Proxy Manager, which terminates HTTPS |
 | Design constraints | React frontend built with Vite, styled with Emotion, state in useReducer and useContext; Node backend with Fastify; TypeScript; npm; PostgreSQL through plain SQL with no ORM; Jest for unit and API tests; REST API under `/api/v1`; no required paid or cloud services |
 | Assumptions | Learners are online while studying; English is the base and interface language; open datasets remain available under their current licences |
@@ -289,7 +289,7 @@ Performance targets assume the minimum server in section 2 and 10 learners activ
 | NFR-12 | Security | Login, invite and reset routes shall be rate limited to 10 attempts per 15 minutes per IP and per username |
 | NFR-13 | Security | Every request body, query and path parameter shall be validated against a schema |
 | NFR-14 | Security | A learner shall be unable to read or change another learner's progress, notes or settings |
-| NFR-15 | Security | Only the app's HTTP port shall be reachable from outside the Docker network, and it shall be exposed to the internet only through Nginx Proxy Manager |
+| NFR-15 | Security | Only the app's HTTP port shall be reachable from outside the server (the Docker network, or the LXC of a Proxmox script install), and it shall be exposed to the internet only through Nginx Proxy Manager |
 | NFR-20 | Reliability | Progress writes shall be atomic: a failed request leaves no partial lesson, XP or review state |
 | NFR-21 | Reliability | A database dump shall be written nightly and kept 14 days, in a folder that the server's Backrest schedule backs up together with the media files |
 | NFR-22 | Reliability | Restore from backup to a working system shall take under 30 minutes following the documented steps |
@@ -298,7 +298,7 @@ Performance targets assume the minimum server in section 2 and 10 learners activ
 | NFR-31 | Accessibility | Correctness and item stage shall never be conveyed by color alone |
 | NFR-32 | Usability | A new learner shall be able to accept an invite and finish a first lesson in under 5 minutes without help |
 | NFR-40 | Compatibility | The web app shall work on the current and previous major versions of Chrome, Edge, Firefox and Safari, desktop and mobile |
-| NFR-41 | Portability | The server shall run from published container images with one Compose file and one environment file |
+| NFR-41 | Portability | The server shall run from published container images with one Compose file and one environment file, or be installed and updated directly in a Proxmox LXC by one script |
 | NFR-50 | Maintainability | All code shall be TypeScript in strict mode, linted and formatted in CI |
 | NFR-51 | Maintainability | `core` and language plugin packages shall have at least 85% line coverage; answer-checking rules shall be covered by table-driven tests |
 | NFR-52 | Maintainability | Database changes shall be made only through versioned, forward-only migrations |
@@ -337,7 +337,7 @@ Each requirement is verified by the cheapest method that gives confidence.
 | End-to-end tests | Invite to first lesson, review session, kanji drawing, leaderboard, author and publish |
 | Load script | NFR-01, 02, 06 with 10 simulated learners |
 | Manual check on real devices | Stroke drawing, audio, themes, accessibility (FR-072, NFR-05, 30 to 32, 40) |
-| Operational drill | Fresh install from the Compose file; backup and restore (NFR-21, 22, 41) |
+| Operational drill | Fresh install from the Compose file and with the Proxmox script; update; backup and restore (NFR-21, 22, 41) |
 
 **v1.0 acceptance checklist**
 
@@ -410,7 +410,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-82 | Translatable interface | FR-243 |
 | PR-83 | Responsive, installable | IF-01, IF-02, IF-12, NFR-40 |
 | PR-84 | API for a mobile client | FR-052, IF-04 to IF-07 |
-| PR-85 | Container deployment and backups | FR-009, FR-203, IF-08, NFR-21, NFR-22, NFR-41 |
+| PR-85 | Docker and Proxmox deployment, and backups | FR-009, FR-203, IF-08, NFR-21, NFR-22, NFR-41 |
 | PR-86 | Safe on the internet | NFR-10 to NFR-15 |
 | PR-77 | Content authoring guide | FR-231 |
 | PR-67 | XP boosters | FR-169, FR-170 |
