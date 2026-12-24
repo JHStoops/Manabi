@@ -4,6 +4,7 @@ import {
   idSchema,
   jsonObjectSchema,
   levelCodeSchema,
+  nonEmptyTextSchema,
   stableKeySchema,
   timestampSchema,
   typeIdSchema,
@@ -108,12 +109,16 @@ export type ItemNoteRequest = z.infer<typeof itemNoteRequestSchema>;
 export const itemNoteSchema = z.object({ note: z.string().nullable() });
 export type ItemNote = z.infer<typeof itemNoteSchema>;
 
+/** NFR-13: a tile as a learner may send it: a word, never an endless text. */
+const wordText = nonEmptyTextSchema.max(200);
+const wordTileSchema = tileSchema.extend({ surface: wordText, base: wordText, reading: wordText });
+
 /**
  * FR-093, DR-12: `POST /define` body: a text's tiles (stored, or one tile for a single item) in a
  * course language's plugin, looked up once per text when a learner first taps it.
  */
 export const defineRequestSchema = z
-  .object({ plugin: z.string().min(1), tiles: z.array(tileSchema).min(1).max(100) })
+  .object({ plugin: z.string().min(1).max(50), tiles: z.array(wordTileSchema).min(1).max(100) })
   .strict();
 export type DefineRequest = z.infer<typeof defineRequestSchema>;
 

@@ -53,4 +53,37 @@ describe('buildOpenApiDocument', () => {
     });
     expect(put.responses).toHaveProperty('415');
   });
+
+  // NFR-13: the API is one process, so no learner request may carry text or lists without a limit.
+  it('limits every text and list a learner sends', () => {
+    type Schema = { [key: string]: unknown };
+    const open: string[] = [];
+    const walk = (schema: Schema, at: string): void => {
+      const { type, pattern } = schema as { type?: string; pattern?: string };
+      const anyLength = !pattern || /[*+]\$?$/.test(pattern);
+      if (type === 'string' && !schema.maxLength && !schema.enum && anyLength) open.push(at);
+      if (type === 'array') {
+        if (!schema.maxItems) open.push(`${at}[]`);
+        walk((schema.items ?? {}) as Schema, `${at}[]`);
+      }
+      for (const key of ['anyOf', 'oneOf', 'allOf']) {
+        ((schema[key] ?? []) as Schema[]).forEach((part) => walk(part, at));
+      }
+      for (const [name, part] of Object.entries((schema.properties ?? {}) as Schema)) {
+        walk(part as Schema, `${at}.${name}`);
+      }
+    };
+    for (const [path, methods] of Object.entries(document.paths as Record<string, object>)) {
+      if (/^\/api\/v1\/(admin|authoring)\//.test(path)) continue;
+      for (const [method, op] of Object.entries(methods as Record<string, Operation>)) {
+        for (const p of op.parameters ?? []) walk(p.schema, `${method} ${path} ?${p.name}`);
+        for (const { schema } of Object.values(op.requestBody?.content ?? {})) {
+          walk(schema as Schema, `${method} ${path}`);
+        }
+      }
+    }
+    // Checked to be one character. Answers (`attempts`) are any value here and are limited by
+    // their exercise type's own schema.
+    expect(open).toEqual(['patch /api/v1/me.settings.avatarInitial']);
+  });
 });

@@ -281,7 +281,9 @@ describeWithDb('admin console API', () => {
          VALUES ($1, 4, 9, '2026-11-20')`,
         [hana.id],
       );
-      const users = (await as('GET', '/admin/users')).json().users;
+      const response = await as('GET', '/admin/users');
+      expect(response.headers['cache-control']).toBe('no-store');
+      const users = response.json().users;
       expect(users).toEqual([
         expect.objectContaining({ username: 'boss', currentStreak: 0, lastActiveDate: null }),
         expect.objectContaining({

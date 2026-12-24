@@ -12,7 +12,10 @@ import { topicCompletionSchema, topicStateSchema } from './topics';
 export const CHARACTER_PRACTICE_MIN = 3;
 
 /** A plugin script id: no whitespace or colon. */
-export const characterScriptSchema = z.string().regex(/^[^\s:]+$/u);
+export const characterScriptSchema = z
+  .string()
+  .max(100)
+  .regex(/^[^\s:]+$/u);
 
 export const characterScriptEntrySchema = z.object({
   id: characterScriptSchema,

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
-import { idSchema, nonEmptyTextSchema } from '../primitives';
+import { idSchema, nonEmptyTextSchema, typedTextSchema } from '../primitives';
 import { answerCheckPayloadSchema } from '../sentence';
 
 /**
@@ -41,7 +41,7 @@ export const fillBlankPayloadSchema = answerCheckPayloadSchema
 export type FillBlankPayload = z.infer<typeof fillBlankPayloadSchema>;
 
 /** The text chosen or typed into the blank. */
-export const fillBlankAnswerSchema = z.string();
+export const fillBlankAnswerSchema = typedTextSchema;
 
 registerExerciseType({
   id: FILL_BLANK_TYPE,

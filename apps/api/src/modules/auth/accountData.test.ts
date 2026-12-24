@@ -144,6 +144,7 @@ describeWithDb('account data API', () => {
     await seedActivity(ann.userId, courseId, itemId, lessonId, storyId);
 
     const response = await app.inject({ method: 'GET', url: '/api/v1/me/export', ...ann.session });
+    expect(response.headers['cache-control']).toBe('no-store');
     expect(response.statusCode).toBe(200);
     expect(response.headers['content-disposition']).toBe(
       'attachment; filename="manabi-export.json"',

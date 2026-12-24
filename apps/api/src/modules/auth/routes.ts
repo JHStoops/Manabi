@@ -241,6 +241,8 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     async (request, reply) => {
       reply.header('content-disposition', 'attachment; filename="manabi-export.json"');
+      // Everything about one person: never kept in the browser's cache.
+      reply.header('cache-control', 'no-store');
       return auth.exportMe(app.db, requireAuth(request));
     },
   );

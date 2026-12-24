@@ -2823,7 +2823,11 @@
                         "type": "object",
                         "properties": {
                           "item": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "facet": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "facet": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "stage": { "type": "integer", "minimum": 1, "maximum": 8 },
                           "dueAt": {
                             "nullable": true,
@@ -4719,7 +4723,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -5090,7 +5098,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -5270,7 +5282,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -5340,7 +5356,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -5697,7 +5717,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -5877,7 +5901,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -5947,7 +5975,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -6911,7 +6943,7 @@
                             "additionalProperties": false
                           }
                         },
-                        "script": { "type": "string", "pattern": "^[^\\s:]+$" }
+                        "script": { "type": "string", "maxLength": 100, "pattern": "^[^\\s:]+$" }
                       },
                       "required": [
                         "accuracy",
@@ -7193,7 +7225,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -7524,7 +7560,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -8898,7 +8938,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -9216,7 +9260,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -9396,7 +9444,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -9466,7 +9518,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -9523,7 +9579,11 @@
                           "maximum": 9007199254740991
                         },
                         "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                        "type": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "pattern": "^[a-z][a-z0-9_]*$"
+                        },
                         "levelCode": {
                           "nullable": true,
                           "type": "string",
@@ -10691,7 +10751,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -10713,7 +10777,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "facet": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "facet": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
                           "correct": { "nullable": true, "type": "boolean" },
                           "retry": { "type": "boolean" },
@@ -11173,7 +11241,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "facet": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "facet": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "stage": { "type": "integer", "minimum": 1, "maximum": 8 },
                           "dueAt": {
                             "nullable": true,
@@ -11346,7 +11418,7 @@
             "required": true
           },
           {
-            "schema": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+            "schema": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
             "in": "query",
             "name": "type",
             "required": false
@@ -11405,7 +11477,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -11746,7 +11822,7 @@
                       "maximum": 9007199254740991
                     },
                     "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                    "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                    "type": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
                     "levelCode": {
                       "nullable": true,
                       "type": "string",
@@ -11761,7 +11837,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "facet": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "facet": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "stage": { "type": "integer", "minimum": 1, "maximum": 8 },
                           "dueAt": {
                             "nullable": true,
@@ -11794,7 +11874,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -12248,7 +12332,7 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "plugin": { "type": "string", "minLength": 1 },
+                  "plugin": { "type": "string", "minLength": 1, "maxLength": 50 },
                   "tiles": {
                     "minItems": 1,
                     "maxItems": 100,
@@ -12256,9 +12340,9 @@
                     "items": {
                       "type": "object",
                       "properties": {
-                        "surface": { "type": "string", "minLength": 1 },
-                        "base": { "type": "string", "minLength": 1 },
-                        "reading": { "type": "string", "minLength": 1 },
+                        "surface": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "base": { "type": "string", "minLength": 1, "maxLength": 200 },
+                        "reading": { "type": "string", "minLength": 1, "maxLength": 200 },
                         "itemId": {
                           "nullable": true,
                           "type": "integer",
@@ -12306,7 +12390,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -12361,7 +12449,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -12971,7 +13063,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -13226,7 +13322,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -13406,7 +13506,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -13476,7 +13580,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -14387,7 +14495,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -14567,7 +14679,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -14637,7 +14753,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -15424,7 +15544,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -16713,7 +16837,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -16893,7 +17021,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -16963,7 +17095,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -17448,7 +17584,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -17709,7 +17849,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -17889,7 +18033,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -17959,7 +18107,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -18221,7 +18373,7 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "id": { "type": "string", "pattern": "^[^\\s:]+$" },
+                          "id": { "type": "string", "maxLength": 100, "pattern": "^[^\\s:]+$" },
                           "title": { "type": "string" },
                           "learned": {
                             "type": "integer",
@@ -18384,7 +18536,7 @@
             "required": true
           },
           {
-            "schema": { "type": "string", "pattern": "^[^\\s:]+$" },
+            "schema": { "type": "string", "maxLength": 100, "pattern": "^[^\\s:]+$" },
             "in": "path",
             "name": "script",
             "required": true
@@ -18447,7 +18599,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -18627,7 +18783,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -18697,7 +18857,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -18732,7 +18896,7 @@
                       "additionalProperties": false
                     },
                     "sectionLevel": { "type": "string" },
-                    "script": { "type": "string", "pattern": "^[^\\s:]+$" },
+                    "script": { "type": "string", "maxLength": 100, "pattern": "^[^\\s:]+$" },
                     "id": {
                       "type": "integer",
                       "minimum": 0,
@@ -29472,7 +29636,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -29522,7 +29690,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -29565,7 +29737,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "origin": { "type": "string", "enum": ["authored", "pinned"] },
                           "key": { "nullable": true, "type": "string" },
@@ -29952,7 +30128,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -30002,7 +30182,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -30045,7 +30229,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "origin": { "type": "string", "enum": ["authored", "pinned"] },
                           "key": { "nullable": true, "type": "string" },
@@ -30433,7 +30621,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -30483,7 +30675,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -30526,7 +30722,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "origin": { "type": "string", "enum": ["authored", "pinned"] },
                           "key": { "nullable": true, "type": "string" },
@@ -30771,7 +30971,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -31080,7 +31284,11 @@
                                 "maximum": 9007199254740991
                               },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 100,
+                                "pattern": "^[a-z][a-z0-9_]*$"
+                              },
                               "levelCode": {
                                 "nullable": true,
                                 "type": "string",
@@ -31260,7 +31468,11 @@
                                   "maximum": 9007199254740991
                                 },
                                 "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "type": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "pattern": "^[a-z][a-z0-9_]*$"
+                                },
                                 "levelCode": {
                                   "nullable": true,
                                   "type": "string",
@@ -31330,7 +31542,11 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "answerClip": {
                             "type": "object",
@@ -31600,7 +31816,7 @@
                     "exclusiveMinimum": true,
                     "maximum": 9007199254740991
                   },
-                  "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                  "type": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
                   "origin": { "type": "string", "enum": ["authored", "pinned"] },
                   "payload": { "type": "object", "additionalProperties": {} },
                   "original": { "type": "object", "additionalProperties": {} },
@@ -31628,7 +31844,11 @@
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
                         },
-                        "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                        "type": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "pattern": "^[a-z][a-z0-9_]*$"
+                        },
                         "payload": { "type": "object", "additionalProperties": {} },
                         "origin": { "type": "string", "enum": ["authored", "pinned"] },
                         "key": { "nullable": true, "type": "string" },
@@ -31896,7 +32116,11 @@
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
                         },
-                        "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                        "type": {
+                          "type": "string",
+                          "maxLength": 100,
+                          "pattern": "^[a-z][a-z0-9_]*$"
+                        },
                         "payload": { "type": "object", "additionalProperties": {} },
                         "origin": { "type": "string", "enum": ["authored", "pinned"] },
                         "key": { "nullable": true, "type": "string" },
@@ -32261,7 +32485,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -32311,7 +32539,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -32354,7 +32586,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "origin": { "type": "string", "enum": ["authored", "pinned"] },
                           "key": { "nullable": true, "type": "string" },
@@ -32586,7 +32822,7 @@
             "required": true
           },
           {
-            "schema": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+            "schema": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
             "in": "query",
             "name": "type",
             "required": false
@@ -32618,7 +32854,11 @@
                             "maximum": 9007199254740991
                           },
                           "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "levelCode": {
                             "nullable": true,
                             "type": "string",
@@ -32856,7 +33096,7 @@
                     "exclusiveMinimum": true,
                     "maximum": 9007199254740991
                   },
-                  "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                  "type": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
                   "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
                   "level": {
                     "nullable": true,
@@ -32885,7 +33125,7 @@
                       "maximum": 9007199254740991
                     },
                     "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                    "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                    "type": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
                     "levelCode": {
                       "nullable": true,
                       "type": "string",
@@ -33171,7 +33411,7 @@
                       "maximum": 9007199254740991
                     },
                     "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                    "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                    "type": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
                     "levelCode": {
                       "nullable": true,
                       "type": "string",
@@ -33484,7 +33724,7 @@
                       "maximum": 9007199254740991
                     },
                     "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                    "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                    "type": { "type": "string", "maxLength": 100, "pattern": "^[a-z][a-z0-9_]*$" },
                     "levelCode": {
                       "nullable": true,
                       "type": "string",
@@ -33775,7 +34015,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "origin": { "type": "string", "enum": ["authored", "pinned"] },
                           "key": { "nullable": true, "type": "string" },
@@ -34032,7 +34276,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "origin": { "type": "string", "enum": ["authored", "pinned"] },
                           "key": { "nullable": true, "type": "string" },
@@ -36609,7 +36857,11 @@
                   "exercise": {
                     "type": "object",
                     "properties": {
-                      "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                      "type": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[a-z][a-z0-9_]*$"
+                      },
                       "payload": { "type": "object", "additionalProperties": {} },
                       "answerClip": {
                         "type": "object",
@@ -36940,7 +37192,11 @@
                             "maximum": 9007199254740991
                           },
                           "status": { "type": "string", "enum": ["open", "accepted", "dismissed"] },
-                          "exerciseType": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "exerciseType": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "exercisePayload": { "type": "object", "additionalProperties": {} },
                           "givenAnswer": { "type": "string" },
                           "exerciseId": {
@@ -37272,7 +37528,11 @@
                       "maximum": 9007199254740991
                     },
                     "status": { "type": "string", "enum": ["open", "accepted", "dismissed"] },
-                    "exerciseType": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                    "exerciseType": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    },
                     "exercisePayload": { "type": "object", "additionalProperties": {} },
                     "givenAnswer": { "type": "string" },
                     "exerciseId": {
@@ -37588,7 +37848,11 @@
                       "maximum": 9007199254740991
                     },
                     "status": { "type": "string", "enum": ["open", "accepted", "dismissed"] },
-                    "exerciseType": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                    "exerciseType": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    },
                     "exercisePayload": { "type": "object", "additionalProperties": {} },
                     "givenAnswer": { "type": "string" },
                     "exerciseId": {
@@ -37893,7 +38157,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "itemId": {
                             "nullable": true,
@@ -38178,7 +38446,11 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 100,
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
                           "payload": { "type": "object", "additionalProperties": {} },
                           "itemId": {
                             "nullable": true,
