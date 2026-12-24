@@ -50,7 +50,7 @@ const spanishCourse: Course = {
 const russianCourse: Course = {
   pack: 'content/ru-en',
   planned: ['ru-en:a1:', 'ru-en:a2:', 'ru-en:b1:', 'ru-en:b2:', 'ru-en:c1:'],
-  complete: { 'ru-en:a1:': 47, 'ru-en:a2:': 48, 'ru-en:b1:': 55, 'ru-en:b2:': 90 },
+  complete: { 'ru-en:a1:': 47, 'ru-en:a2:': 48, 'ru-en:b1:': 55, 'ru-en:b2:': 90, 'ru-en:c1:': 39 },
   analyzer: 'lexicon-ru',
   words: (tokens) => russian.segment(tokens).flatMap((t) => (t.counted ? [[t.base]] : [])),
 };
