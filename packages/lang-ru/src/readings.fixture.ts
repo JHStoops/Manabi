@@ -24,6 +24,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   все: 'pronoun nominative p/все/|pronoun/всё/всё|determiner nominative n/весь/всё|determiner nominative p/весь/|determiner/все/|determiner accusative n/весь/всё|determiner accusative p/весь/|adverb/все/|adverb/всё/всё|adjective/все/|adjective/всё/всё|interjection/все/|interjection/всё/всё',
   всего:
     'determiner accusative m/весь/всего́|determiner genitive m/весь/всего́|determiner genitive n/весь/всего́|adverb/всего/всего́',
+  всеми: 'pronoun instrumental p/все/все́ми|determiner instrumental p/весь/все́ми',
   второе:
     'adjective nominative n/второй/второ́е|adjective accusative n/второй/второ́е|noun nominative s n inanimate/второе/второ́е|noun accusative s n inanimate/второе/второ́е|adjective/второе/второ́е',
   вы: 'pronoun nominative/вы/|pronoun nominative p/Вы/',
@@ -84,6 +85,8 @@ export const READINGS: Readonly<Record<string, string>> = {
     'adjective accusative m/лучший/лу́чшего|adjective genitive m/лучший/лу́чшего|adjective genitive n/лучший/лу́чшего|noun genitive s n inanimate/лучшее/лу́чшего',
   лучшие:
     'adjective nominative p/лучший/лу́чшие|adjective accusative p/лучший/лу́чшие|noun nominative p n inanimate/лучшее/лу́чшие|noun accusative p n inanimate/лучшее/лу́чшие',
+  любимая:
+    'verb participle present passive nominative f/любить/люби́мая|adjective nominative f/любимый/люби́мая|noun nominative s f animate/любимая/люби́мая',
   любите: 'verb imperative p imperfective/любить/люби́те|verb present 2p imperfective/любить/лю́бите',
   магазине: 'noun prepositional s m inanimate/магазин/магази́не',
   машину: 'noun accusative s f inanimate/машина/маши́ну',
@@ -129,6 +132,7 @@ export const READINGS: Readonly<Record<string, string>> = {
     'noun nominative p f inanimate/ошибка/оши́бки|noun accusative p f inanimate/ошибка/оши́бки|noun genitive s f inanimate/ошибка/оши́бки',
   пахнет: 'verb present 3s imperfective/пахнуть/па́хнет|verb future 3s perfective/пахнуть/пахнёт',
   перенесли: 'verb past p perfective/перенести/перенесли́',
+  песня: 'noun nominative s f inanimate/песня/пе́сня',
   пещере: 'noun prepositional s f inanimate/пещера/пеще́ре|noun dative s f inanimate/пещера/пеще́ре',
   по: 'preposition/по/|noun nominative s n inanimate proper/По/',
   поезд: 'noun nominative s m inanimate/поезд/по́езд|noun accusative s m inanimate/поезд/по́езд',
@@ -217,6 +221,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   четыре: 'number nominative/четыре/четы́ре|number accusative/четыре/четы́ре',
   читать: 'verb infinitive imperfective/читать/чита́ть',
   что: 'pronoun nominative/что/|pronoun accusative/что/',
+  эта: 'determiner nominative f/этот/э́та|noun nominative s f inanimate/эта/э́та',
   это: 'pronoun/это/э́то|determiner nominative n/этот/э́то|determiner accusative n/этот/э́то|particle/это/э́то|interjection/это/э́то',
   этом: 'determiner prepositional m/этот/э́том|determiner prepositional n/этот/э́том',
   этот: 'determiner nominative m/этот/э́тот|determiner accusative m/этот/э́тот',
