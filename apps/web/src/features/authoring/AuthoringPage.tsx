@@ -1,58 +1,59 @@
-import { useEffect, useState } from 'react';
+import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import type { CourseListEntry } from '@manabi/core';
-import { useApi } from '../../state/session';
-import { apiErrorMessage } from '../auth/ui';
-import { AnswerReportsInbox } from './AnswerReportsInbox';
-import { PinsToReview } from './PinsToReview';
-import { CourseTreeEditor } from './CourseTreeEditor';
-import { ItemEditor } from './ItemEditor';
-import { SentenceEditor } from './SentenceEditor';
+import { Link } from 'react-router-dom';
 import { PageTitle } from '../../state/pageTitle';
+import { MixedText } from '../../ui';
+import { Section } from '../admin/ui';
+import { TOOLS } from './tools';
+import { useCourses } from './useCourses';
 
-// Product Spec section 11 (Content editor). The course tree comes with #41; the item and lesson
-// editors with #42 and #43; the answer reports inbox with #63.
+const Links = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+`;
+
+/**
+ * Product Spec section 11 (Content editor), #520: the authoring home. The courses, each edited one
+ * level at a time, and the tools that belong to no level.
+ */
 export default function AuthoringPage() {
   const { t } = useTranslation();
-  const api = useApi();
-  const [courses, setCourses] = useState<CourseListEntry[]>([]);
-  const [courseId, setCourseId] = useState<number | null>(null);
-  const [message, setMessage] = useState('');
-
-  useEffect(() => {
-    // Admins get draft courses in this list too.
-    api.GET('/api/v1/courses').then(
-      (body) => {
-        setCourses(body.courses);
-        setCourseId((id) => id ?? body.courses[0]?.id ?? null);
-      },
-      (err: unknown) => setMessage(apiErrorMessage(t, err)),
-    );
-  }, [api, t]);
-
+  const { courses, error } = useCourses();
   return (
     <>
       <PageTitle title={t('area.authoring')} />
       <h1>{t('area.authoring')}</h1>
-      {message && <p role="alert">{message}</p>}
-      {courses.length > 1 && (
-        <label>
-          {t('authoring.course')}{' '}
-          <select value={courseId ?? ''} onChange={(e) => setCourseId(Number(e.target.value))}>
-            {courses.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.title}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {courseId !== null && <CourseTreeEditor key={`t${courseId}`} courseId={courseId} />}
-      {courseId !== null && <ItemEditor key={courseId} courseId={courseId} />}
-      {courseId !== null && <SentenceEditor key={`s${courseId}`} courseId={courseId} />}
-      {/* FR-229: reports from every course, oldest first. */}
-      <AnswerReportsInbox />
-      <PinsToReview />
+      <Section aria-labelledby="authoring-courses">
+        <h2 id="authoring-courses">{t('authoring.courses')}</h2>
+        {error && <p role="alert">{error}</p>}
+        {!courses && !error && <p>{t('app.loading')}</p>}
+        <Links>
+          {courses?.map((course) => (
+            <li key={course.id}>
+              <Link to={`/authoring/courses/${course.id}`}>
+                <MixedText text={course.title} />
+              </Link>
+            </li>
+          ))}
+        </Links>
+      </Section>
+      <Section aria-labelledby="authoring-tools">
+        <h2 id="authoring-tools">{t('authoring.tools')}</h2>
+        <Links>
+          {TOOLS.map((tool) => (
+            <li key={tool}>
+              <Link to={`/authoring/${tool}`}>{t(`authoring.${tool}.heading`)}</Link>
+            </li>
+          ))}
+        </Links>
+      </Section>
     </>
   );
 }

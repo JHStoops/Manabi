@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { lessonParentsSchema } from './authoring';
 import { exerciseOriginSchema, itemSchema, lessonSchema } from './content';
 import { lessonSessionSchema, sessionExerciseSchema } from './lessonSession';
 import {
@@ -39,6 +40,8 @@ export const lessonEditorSchema = z.object({
     /** The section's level, which the plugin's teaching cards depend on (FR-141). */
     sectionLevel: z.string(),
   }),
+  /** Where the lesson is, for the way back up (#520). */
+  parents: lessonParentsSchema,
   items: z.array(itemSchema),
   /** FR-041 (#270): items taught in earlier lessons that the author re-presents, in order. */
   refreshers: z.array(itemSchema),

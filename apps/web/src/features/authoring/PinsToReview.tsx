@@ -9,11 +9,11 @@ import { Button, MixedText } from '../../ui';
 // FR-229 (#305): report pins that moved to item-level answers but were kept, because an author
 // also edited more than their accepted answers. An admin keeps each one or removes it.
 
-/** The pins marked for review, with keep and remove. Renders nothing while there are none. */
+/** The pins marked for review, with keep and remove. */
 export function PinsToReview() {
   const { t } = useTranslation();
   const api = useApi();
-  const [pins, setPins] = useState<PinToReview[]>([]);
+  const [pins, setPins] = useState<PinToReview[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -44,7 +44,7 @@ export function PinsToReview() {
       await load();
       // The focused button goes with its pin; the heading keeps keyboard users in the list.
       headingRef.current?.focus();
-      setMessage(t(`authoring.pinsToReview.${action === 'keep' ? 'kept' : 'removed'}`));
+      setMessage(t(`authoring.pins.${action === 'keep' ? 'kept' : 'removed'}`));
     } catch (err) {
       setError(apiErrorMessage(t, err));
     } finally {
@@ -52,17 +52,17 @@ export function PinsToReview() {
     }
   }
 
-  if (pins.length === 0 && !message && !error) return null;
   return (
     <Section aria-labelledby="pins-to-review">
-      <h2 id="pins-to-review" ref={headingRef} tabIndex={-1}>
-        {t('authoring.pinsToReview.heading')}
-      </h2>
-      <p>{t('authoring.pinsToReview.hint')}</p>
+      <h1 id="pins-to-review" ref={headingRef} tabIndex={-1}>
+        {t('authoring.pins.heading')}
+      </h1>
+      <p>{t('authoring.pins.hint')}</p>
       <p role="status">{message}</p>
       {error && <p role="alert">{error}</p>}
+      {pins?.length === 0 && <p>{t('authoring.pins.none')}</p>}
       <ul>
-        {pins.map((pin) => {
+        {pins?.map((pin) => {
           const prompt = typeof pin.payload.prompt === 'string' ? pin.payload.prompt : '';
           const where = pin.itemKey ?? pin.lessonTitle ?? '';
           const label = `${pin.type} ${prompt}`;
@@ -80,34 +80,34 @@ export function PinsToReview() {
                 </p>
               )}
               <p>
-                {t('authoring.pinsToReview.acceptList')}{' '}
+                {t('authoring.pins.acceptList')}{' '}
                 <span>
                   <MixedText text={accept.join(', ')} />
                 </span>
               </p>
-              <p>{t(`authoring.pinsToReview.reasons.${pin.reason}`)}</p>
+              <p>{t(`authoring.pins.reasons.${pin.reason}`)}</p>
               {/* #286: a pin without its sentence never stands for a generated question again. */}
               {pin.reason !== 'no_sentence' && (
                 <>
                   <Button
                     variant="secondary"
                     type="button"
-                    aria-label={t('authoring.pinsToReview.keep', { label })}
+                    aria-label={t('authoring.pins.keep', { label })}
                     aria-disabled={busy}
                     onClick={() => void act(pin, 'keep')}
                   >
-                    {t('authoring.pinsToReview.keepShort')}
+                    {t('authoring.pins.keepShort')}
                   </Button>{' '}
                 </>
               )}
               <Button
                 variant="secondary"
                 type="button"
-                aria-label={t('authoring.pinsToReview.remove', { label })}
+                aria-label={t('authoring.pins.remove', { label })}
                 aria-disabled={busy}
                 onClick={() => void act(pin, 'remove')}
               >
-                {t('authoring.pinsToReview.removeShort')}
+                {t('authoring.pins.removeShort')}
               </Button>
             </li>
           );

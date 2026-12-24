@@ -111,7 +111,7 @@ export function SentenceEditor({ courseId }: { courseId: number }) {
 
   return (
     <Section aria-labelledby="authoring-sentences">
-      <h2 id="authoring-sentences">{t('authoring.sentences.heading')}</h2>
+      <h1 id="authoring-sentences">{t('authoring.sentences.heading')}</h1>
       <Form onSubmit={find} role="search" aria-labelledby="authoring-sentences">
         <label>
           {t('authoring.sentences.search')}
@@ -320,9 +320,9 @@ function SentenceForm({
   return (
     <form onSubmit={submit} aria-labelledby="authoring-sentence">
       {/* WCAG 2.4.3: opening a sentence, and each save, shows a new form; it starts here. */}
-      <h3 id="authoring-sentence" ref={focusOnMount} tabIndex={-1}>
+      <h2 id="authoring-sentence" ref={focusOnMount} tabIndex={-1}>
         <MixedText text={sentence.text} />
-      </h3>
+      </h2>
       {sentence.attribution ? (
         <ul>
           <li>
@@ -389,7 +389,7 @@ function SentenceForm({
           </select>
         </label>
       </Form>
-      <h4>{t('authoring.sentences.tiles')}</h4>
+      <h3>{t('authoring.sentences.tiles')}</h3>
       <TileList ref={list}>
         {tiles.map((tile, i) => (
           <li

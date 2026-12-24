@@ -9,7 +9,7 @@ import {
 } from './primitives';
 
 /**
- * The course tree editor (`/authoring/courses`, `/authoring/sections`, `/authoring/units`,
+ * The editor of a course's sections, units and lessons (`/authoring/courses`, `/authoring/sections`, `/authoring/units`,
  * `/authoring/lessons`; FR-220, FR-225, Product Spec section 11). Admin only.
  */
 
@@ -27,23 +27,39 @@ const positionSchema = z.number().int().min(0);
 
 const nothingToChange = (body: object) => Object.values(body).some((v) => v !== undefined);
 
-/** One course's active (not archived) sections, units and lessons in order, drafts included. */
-export const courseTreeSchema = z.object({
+// #520: the editor shows one level at a time, each with the levels above it. Only active (not
+// archived) rows are listed and counted, in order, drafts included.
+
+const levelAboveSchema = z.object({ id: idSchema, title: z.string() });
+const countSchema = z.number().int().min(0);
+
+/** `GET /authoring/courses/:id`: a course and its sections. */
+export const courseLevelSchema = z.object({
   course: courseSchema,
-  sections: z.array(
-    sectionSchema.omit({ archivedAt: true }).extend({
-      units: z.array(
-        unitSchema.omit({ archivedAt: true }).extend({
-          lessons: z.array(lessonSchema.omit({ archivedAt: true })),
-        }),
-      ),
-    }),
-  ),
+  sections: z.array(sectionSchema.omit({ archivedAt: true }).extend({ unitCount: countSchema })),
 });
-export type CourseTree = z.infer<typeof courseTreeSchema>;
-export type TreeSection = CourseTree['sections'][number];
-export type TreeUnit = TreeSection['units'][number];
-export type TreeLesson = TreeUnit['lessons'][number];
+export type CourseLevel = z.infer<typeof courseLevelSchema>;
+
+/** `GET /authoring/sections/:id`: a section and its units. */
+export const sectionLevelSchema = z.object({
+  course: levelAboveSchema,
+  section: levelAboveSchema,
+  units: z.array(unitSchema.omit({ archivedAt: true }).extend({ lessonCount: countSchema })),
+});
+export type SectionLevel = z.infer<typeof sectionLevelSchema>;
+
+/** The course, section and unit that a lesson is in. */
+export const lessonParentsSchema = z.object({
+  course: levelAboveSchema,
+  section: levelAboveSchema,
+  unit: levelAboveSchema,
+});
+
+/** `GET /authoring/units/:id`: a unit and its lessons. */
+export const unitLevelSchema = lessonParentsSchema.extend({
+  lessons: z.array(lessonSchema.omit({ archivedAt: true })),
+});
+export type UnitLevel = z.infer<typeof unitLevelSchema>;
 
 /** `POST /authoring/courses/:id/sections`: added as the course's last section. */
 export const createSectionRequestSchema = z.object({

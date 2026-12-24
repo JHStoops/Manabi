@@ -87,6 +87,11 @@ export async function getLessonEditor(db: Queryable, lessonId: number): Promise<
       plugin: l.plugin,
       sectionLevel: l.level_code,
     },
+    parents: {
+      course: { id: l.course_id, title: l.course_title },
+      section: { id: l.section_id, title: l.section_title },
+      unit: { id: l.unit_id, title: l.unit_title },
+    },
     items: (await listLessonItems(db, lessonId)).map(toItem),
     refreshers: (await listLessonRefreshers(db, lessonId)).map(toItem),
     exercises: await toEditorExercises(db, await listStoredExercises(db, lessonId)),

@@ -8,6 +8,7 @@ import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
 import { Button, MixedText, StatusLine } from '../../ui';
+import { Breadcrumbs } from './Breadcrumbs';
 import { DetachedPin } from './DetachedPin';
 import { ExerciseForm, exerciseSummary as summary } from './ExerciseForm';
 import { ItemPicker } from './ItemPicker';
@@ -86,9 +87,7 @@ export default function LessonEditorPage() {
 
   return (
     <>
-      <p>
-        <Link to="/authoring">{t('lessonEditor.back')}</Link>
-      </p>
+      <Breadcrumbs {...editor.parents} />
       <PageTitle title={lesson.title} />
       <h1>
         <MixedText text={lesson.title} />

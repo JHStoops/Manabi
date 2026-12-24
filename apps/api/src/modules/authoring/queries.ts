@@ -3,45 +3,76 @@ import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
 import type { LessonRow, SectionRow, UnitRow } from '../content/rows';
 
-// Hand-written, parameterized SQL for the course tree editor (FR-220, FR-225). Nothing here
+// Hand-written, parameterized SQL for the course editor (FR-220, FR-225). Nothing here
 // writes to a progress table.
 
-/** The course's active lessons (in active units and sections), in path order. */
-export function listTreeLessons(db: Queryable, courseId: number): Promise<LessonRow[]> {
-  return query<LessonRow>(
+/** The course's active sections in order, each with its number of active units. */
+export function listSectionsWithCounts(
+  db: Queryable,
+  courseId: number,
+): Promise<(SectionRow & { unit_count: number })[]> {
+  return query(
     db,
-    `SELECT l.*
-       FROM lessons l JOIN units u ON u.id = l.unit_id JOIN sections s ON s.id = u.section_id
-      WHERE s.course_id = $1 AND l.archived_at IS NULL
-      ORDER BY l.unit_id, l.position`,
+    `SELECT s.*, (SELECT count(*)::int FROM units u
+                   WHERE u.section_id = s.id AND u.archived_at IS NULL) AS unit_count
+       FROM sections s WHERE s.course_id = $1 AND s.archived_at IS NULL ORDER BY s.position`,
     [courseId],
   );
 }
 
-type WithCourse = { course_id: number };
-
-export function findSection(db: Queryable, id: number): Promise<SectionRow | null> {
-  return queryOne<SectionRow>(db, `SELECT * FROM sections WHERE id = $1 AND archived_at IS NULL`, [
-    id,
-  ]);
+/** The section's active units in order, each with its number of active lessons. */
+export function listUnitsWithCounts(
+  db: Queryable,
+  sectionId: number,
+): Promise<(UnitRow & { lesson_count: number })[]> {
+  return query(
+    db,
+    `SELECT u.*, (SELECT count(*)::int FROM lessons l
+                   WHERE l.unit_id = u.id AND l.archived_at IS NULL) AS lesson_count
+       FROM units u WHERE u.section_id = $1 AND u.archived_at IS NULL ORDER BY u.position`,
+    [sectionId],
+  );
 }
 
-/** An active unit in an active section, with its course id. */
-export function findUnit(db: Queryable, id: number): Promise<(UnitRow & WithCourse) | null> {
+/** The unit's active lessons in order. */
+export function listUnitLessons(db: Queryable, unitId: number): Promise<LessonRow[]> {
+  return query<LessonRow>(
+    db,
+    `SELECT * FROM lessons WHERE unit_id = $1 AND archived_at IS NULL ORDER BY position`,
+    [unitId],
+  );
+}
+
+type WithCourse = { course_id: number; course_title: string };
+type WithSection = WithCourse & { section_title: string };
+
+/** An active section, with its course. */
+export function findSection(db: Queryable, id: number): Promise<(SectionRow & WithCourse) | null> {
   return queryOne(
     db,
-    `SELECT u.*, s.course_id
-       FROM units u JOIN sections s ON s.id = u.section_id
+    `SELECT s.*, c.title AS course_title
+       FROM sections s JOIN courses c ON c.id = s.course_id
+      WHERE s.id = $1 AND s.archived_at IS NULL`,
+    [id],
+  );
+}
+
+/** An active unit in an active section, with its section and course. */
+export function findUnit(db: Queryable, id: number): Promise<(UnitRow & WithSection) | null> {
+  return queryOne(
+    db,
+    `SELECT u.*, s.course_id, s.title AS section_title, c.title AS course_title
+       FROM units u JOIN sections s ON s.id = u.section_id JOIN courses c ON c.id = s.course_id
       WHERE u.id = $1 AND u.archived_at IS NULL AND s.archived_at IS NULL`,
     [id],
   );
 }
 
-/** An active lesson in an active unit and section, with its course id. */
-export function findLesson(db: Queryable, id: number): Promise<(LessonRow & WithCourse) | null> {
+/** An active lesson in an active unit and section. */
+export function findLesson(db: Queryable, id: number): Promise<LessonRow | null> {
   return queryOne(
     db,
-    `SELECT l.*, s.course_id
+    `SELECT l.*
        FROM lessons l JOIN units u ON u.id = l.unit_id JOIN sections s ON s.id = u.section_id
       WHERE l.id = $1 AND l.archived_at IS NULL AND u.archived_at IS NULL
         AND s.archived_at IS NULL`,
@@ -253,9 +284,9 @@ export async function archiveLesson(db: Queryable, id: number): Promise<void> {
 }
 
 export async function savepoint(db: Queryable): Promise<void> {
-  await query(db, `SAVEPOINT tree_delete`);
+  await query(db, `SAVEPOINT authoring_delete`);
 }
 
 export async function rollbackToSavepoint(db: Queryable): Promise<void> {
-  await query(db, `ROLLBACK TO SAVEPOINT tree_delete`);
+  await query(db, `ROLLBACK TO SAVEPOINT authoring_delete`);
 }

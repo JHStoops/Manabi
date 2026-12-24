@@ -103,7 +103,7 @@ export function ItemEditor({ courseId }: { courseId: number }) {
 
   return (
     <Section aria-labelledby="authoring-items">
-      <h2 id="authoring-items">{t('authoring.items.heading')}</h2>
+      <h1 id="authoring-items">{t('authoring.items.heading')}</h1>
       <Form onSubmit={find} role="search" aria-labelledby="authoring-items">
         <label>
           {t('authoring.items.search')}
@@ -194,7 +194,7 @@ function AlsoAccepted({
         const draft = (drafts[key] ?? '').trim();
         return (
           <div key={key}>
-            <h4>{key}</h4>
+            <h3>{key}</h3>
             <ul aria-label={t('authoring.items.alsoAcceptedFor', { facet: key })}>
               {list.map((answer) => (
                 <li key={answer}>
@@ -336,9 +336,9 @@ function ItemForm({
   return (
     <Fields ref={form} onSubmit={submit} aria-labelledby="authoring-item">
       {/* WCAG 2.4.3: opening an item, and each save, shows a new form; it starts here. */}
-      <h3 id="authoring-item" ref={focusOnMount} tabIndex={-1}>
+      <h2 id="authoring-item" ref={focusOnMount} tabIndex={-1}>
         <MixedText text={item.key} />
-      </h3>
+      </h2>
       <p>
         {item.source
           ? t('authoring.items.imported', {

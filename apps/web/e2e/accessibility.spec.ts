@@ -146,5 +146,16 @@ test('every theme has enough contrast (NFR-30)', async ({ page }, testInfo) => {
 test('the admin’s screens have no accessibility problem', async ({ page }) => {
   const problems: string[] = [];
   for (const path of ['/admin', '/authoring']) await visit(page, path, problems);
+  for (const tool of ['items', 'sentences', 'reports', 'pins']) {
+    await visit(page, `/authoring/${tool}`, problems);
+  }
+  // #520: a course, its first section, that section's first unit and the unit's first lesson.
+  const read = async (path: string) => (await page.request.get(`/api/v1${path}`)).json();
+  const { courses } = await read('/courses');
+  const course = `/authoring/courses/${courses[0].id}`;
+  const section = `/authoring/sections/${(await read(course)).sections[0].id}`;
+  const unit = `/authoring/units/${(await read(section)).units[0].id}`;
+  const lesson = `/authoring/lessons/${(await read(unit)).lessons[0].id}`;
+  for (const path of [course, section, unit, lesson]) await visit(page, path, problems);
   expect(problems).toEqual([]);
 });

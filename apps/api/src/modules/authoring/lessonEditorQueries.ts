@@ -11,13 +11,18 @@ export interface EditorLessonRow extends LessonRow {
   plugin: string;
   target_lang: string;
   level_code: string;
+  course_title: string;
+  section_id: number;
+  section_title: string;
+  unit_title: string;
 }
 
 /** An active lesson in an active unit and section, with its course's plugin and language. */
 export function findEditorLesson(db: Queryable, id: number): Promise<EditorLessonRow | null> {
   return queryOne(
     db,
-    `SELECT l.*, s.course_id, c.plugin, c.target_lang, s.level_code
+    `SELECT l.*, s.course_id, c.plugin, c.target_lang, s.level_code, c.title AS course_title,
+            u.section_id, s.title AS section_title, u.title AS unit_title
        FROM lessons l
        JOIN units u ON u.id = l.unit_id
        JOIN sections s ON s.id = u.section_id

@@ -435,7 +435,8 @@ There is no separate author role. Where this spec says "author", it means an adm
 
 **Content editor**
 
-- A course tree (sections, units, lessons) with drag to reorder.
+- One page per level of a course: a home with the courses, a course's sections, a section's units, a unit's lessons, and the lesson editor. Each page shows only its own level, with breadcrumbs back up. Rows can be added, renamed, deleted, published and reordered, by drag or with buttons.
+- The tools that belong to no level (items, sentences, answer reports, pins to review) each have a page of their own, linked from the home.
 - Item editors for words, kanji and grammar points; imported fields are pre-filled and can be overridden without being lost on re-import.
 - Grammar point editor with the blocks from section 6 and a sentence editor that splits and joins tiles, marks furigana and highlights the pattern. Imported sentences arrive with tiles already filled in and marked unreviewed; an author's tiles are never overwritten. Each sentence shows its grammar level and whether it is a challenge sentence, and the author can override that.
 - Word lists: a supplementary list of common words per level that the level lists lack, and a word blocklist per language (empty at start) that keeps imported sentences containing those words out and flags them in authored content.
@@ -450,7 +451,7 @@ A new language is a content pack plus a small language plugin; the learner exper
 
 | Part | What it provides | Japanese | A language like Spanish |
 | --- | --- | --- | --- |
-| Content pack | Course tree, items, sentences, grammar points | Kana, N5 to N1 | A1 to C2 |
+| Content pack | Course structure, items, sentences, grammar points | Kana, N5 to N1 | A1 to C2 |
 | Scripts | Which writing systems exist and how to show readings | Hiragana, katakana, kanji, furigana | Latin only, no readings |
 | Character study | Whether character pages, stroke animation and drawing are on | On | Off |
 | Input help | How typed answers are assisted | Romaji-to-kana | Accent-key helper |

@@ -1,45 +1,30 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import '../../i18n';
 import { ApiContext } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
 import AuthoringPage from './AuthoringPage';
+import ToolPage from './ToolPage';
+import { TOOLS } from './tools';
 
-// Regression for #378: a late response for the old course must not replace the new course's tree.
+// The authoring home and the pages of its tools (#520).
 
-const treeOf = (id: number, title: string) => ({
-  course: {
-    id,
-    key: `c${id}`,
-    targetLang: 'ja',
-    baseLang: 'en',
-    plugin: 'ja',
-    title,
-    status: 'published',
-  },
-  sections: [],
-});
+const courses = [
+  { id: 1, title: 'Japanese' },
+  { id: 2, title: 'Spanish' },
+];
+const Address = () => {
+  const { pathname, search } = useLocation();
+  return <output>{pathname + search}</output>;
+};
 
-it('shows only the selected course tree when the first response lands last', async () => {
-  let resolveA: (v: unknown) => void = () => {};
-  const GET = jest.fn((path: string, opts?: { params?: { path: { id: string } } }) => {
-    if (path === '/api/v1/courses') {
-      return Promise.resolve({
-        courses: [
-          { id: 1, title: 'Course A' },
-          { id: 2, title: 'Course B' },
-        ],
-      });
-    }
-    if (path === '/api/v1/authoring/courses/{id}') {
-      return opts?.params?.path.id === '1'
-        ? new Promise((r) => (resolveA = r))
-        : Promise.resolve(treeOf(2, 'Tree B'));
-    }
-    return new Promise(() => {}); // other panels stay loading
-  });
-  const api = { GET, POST: jest.fn(), PATCH: jest.fn(), PUT: jest.fn(), DELETE: jest.fn() };
+function show(address: string, list: Promise<unknown> = Promise.resolve({ courses })) {
+  const api = {
+    GET: jest.fn((path: string, _options?: unknown) =>
+      path === '/api/v1/courses' ? list : Promise.resolve({ items: [], nextCursor: null }),
+    ),
+  };
   window.matchMedia = (() => ({
     matches: false,
     addEventListener() {},
@@ -48,17 +33,62 @@ it('shows only the selected course tree when the first response lands last', asy
   render(
     <ApiContext.Provider value={api as unknown as ApiClient}>
       <AppThemeProvider>
-        <MemoryRouter>
-          <AuthoringPage />
+        <MemoryRouter initialEntries={[address]}>
+          <Address />
+          <Routes>
+            <Route path="/authoring" element={<AuthoringPage />} />
+            {TOOLS.map((tool) => (
+              <Route key={tool} path={`/authoring/${tool}`} element={<ToolPage tool={tool} />} />
+            ))}
+          </Routes>
         </MemoryRouter>
       </AppThemeProvider>
     </ApiContext.Provider>,
   );
-  const select = await screen.findByLabelText('Course');
-  await waitFor(() => expect((select as HTMLSelectElement).value).toBe('1'));
-  fireEvent.change(select, { target: { value: '2' } });
-  await screen.findByText('Tree B');
-  await act(async () => resolveA(treeOf(1, 'Tree A')));
-  expect(screen.queryByText('Tree A')).toBeNull();
-  expect(screen.getByText('Tree B')).toBeTruthy();
+  return api;
+}
+
+it('links to every course and tool, and loads nothing else', async () => {
+  const api = show('/authoring');
+  await screen.findByRole('link', { name: 'Japanese' });
+  expect(screen.getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+    ['Japanese', '/authoring/courses/1'],
+    ['Spanish', '/authoring/courses/2'],
+    ['Items', '/authoring/items'],
+    ['Sentences', '/authoring/sentences'],
+    ['Answer reports', '/authoring/reports'],
+    ['Pins to review', '/authoring/pins'],
+  ]);
+  expect(api.GET.mock.calls.map(([path]) => path)).toEqual(['/api/v1/courses']);
+});
+
+it.each([
+  ['items', 'Items'],
+  ['sentences', 'Sentences'],
+  ['reports', 'Answer reports'],
+  ['pins', 'Pins to review'],
+])('gives %s a page of its own, with one main heading', async (tool, name) => {
+  show(`/authoring/${tool}`);
+  expect(await screen.findByRole('heading', { level: 1, name })).toBeTruthy();
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  expect(screen.getByRole('link', { name: 'Authoring' }).getAttribute('href')).toBe('/authoring');
+});
+
+it('keeps the chosen course of a tool in the address', async () => {
+  show('/authoring/items?course=2');
+  const select = (await screen.findByLabelText('Course')) as HTMLSelectElement;
+  expect(select.value).toBe('2');
+  fireEvent.change(select, { target: { value: '1' } });
+  await waitFor(() =>
+    expect(screen.getByText('/authoring/items?course=1', { selector: 'output' })).toBeTruthy(),
+  );
+  expect((screen.getByLabelText('Course') as HTMLSelectElement).value).toBe('1');
+});
+
+it('says when there is no course, or when they cannot be loaded', async () => {
+  show('/authoring/items', Promise.resolve({ courses: [] }));
+  expect(await screen.findByText('Nothing here yet.')).toBeTruthy();
+  show('/authoring', Promise.reject(new Error('down')));
+  show('/authoring/items', Promise.reject(new Error('down')));
+  expect(await screen.findAllByRole('alert')).toHaveLength(2);
 });
