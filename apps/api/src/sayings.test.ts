@@ -7,6 +7,7 @@ import type {
   Saying,
 } from '@manabi/core';
 import { SAYINGS as JAPANESE } from '@manabi/lang-ja/src/sayingList';
+import { SAYINGS as RUSSIAN } from '@manabi/lang-ru/src/sayingList';
 import { languagePlugins } from './plugins';
 
 // FR-267 (#604): what every language's list of sayings has to hold, and its sessions with it. Here
@@ -104,6 +105,7 @@ const context = (levels: readonly string[], options: string[] = []): PracticeMod
 
 const LISTS: Record<string, { sayings: readonly Saying[]; levels: string[] }> = {
   ja: { sayings: JAPANESE, levels: ['N5', 'N4', 'N3', 'N2', 'N1'] },
+  ru: { sayings: RUSSIAN, levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] },
 };
 
 for (const [code, { sayings, levels }] of Object.entries(LISTS)) {
