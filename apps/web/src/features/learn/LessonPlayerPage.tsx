@@ -26,15 +26,12 @@ import {
 } from '@manabi/core';
 import type {
   ActiveBooster,
-  UnlockedAchievement,
   AnswerText,
   ChoicePayload,
   CompletionResponse,
-  ExerciseResponse,
   LanguagePlugin,
   PromptWord,
   ReviewExercise,
-  ReviewSession,
   TeachingCard as TeachingCardData,
   TeachingCardFields,
 } from '@manabi/core';
@@ -62,6 +59,7 @@ import { playerMode } from './playerModes';
 import type { PlayerModeId } from './playerModes';
 import { PlayerIntro } from './PlayerIntro';
 import { ReportAnswerButton } from './ReportAnswerButton';
+import { useKeptAnswers, useReviewAnswers } from './savingAnswers';
 import { itemTile, newItems } from './teachingItems';
 
 import {
@@ -632,9 +630,6 @@ function sessionTitle(t: TFunction, session: PlayerSession, plugin?: LanguagePlu
   return t('area.review');
 }
 
-/** FR-052, #369: one key per review exercise, so a retried save is applied once. */
-const reviewAnswerKey = (sessionId: number, index: number) =>
-  `review-session-${sessionId}-${index}`;
 /** A review mixes courses, so each of its exercises names its own plugin. */
 const pluginOf = (exercise: object) => (exercise as Partial<ReviewExercise>).plugin;
 const unknownPlugin = (session: PlayerSession) =>
@@ -736,116 +731,12 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     };
   }, [api, phase, error, session, responses, celebrate]);
 
-  // FR-260, FR-262 (#456, #477): each answer is kept on the server as soon as it is final, so a
-  // refresh loses none (a review saves its answers itself, below). A save that fails is sent again
-  // with the next answer; completion sends every answer anyway, so a failure never stops the
-  // learner.
-  const keptAnswers = useRef(new Set<string>());
-  useEffect(() => {
-    if (review || !session || !('id' in session)) return;
-    const already = savedAnswers(session);
-    const path = isTestOut(session)
-      ? '/api/v1/test-out-sessions/{id}/answers/{index}'
-      : '/api/v1/lesson-sessions/{id}/answers/{index}';
-    responses.forEach((body, index) => {
-      // The session is in the key: a lesson's next round plays in the same page (FR-257).
-      const key = `${session.id}/${index}`;
-      if (!body || already[index] || keptAnswers.current.has(key)) return;
-      keptAnswers.current.add(key);
-      api
-        .PUT(path, { params: { path: { id: String(session.id), index } }, body })
-        .catch(() => keptAnswers.current.delete(key));
-    });
-  }, [api, review, session, responses]);
-
   const exerciseIndex = state.queue[0];
   const exercise = exerciseIndex === undefined ? undefined : session?.exercises[exerciseIndex];
   const pluginId =
     (exercise && pluginOf(exercise)) || (session && 'plugin' in session ? session.plugin : '');
   const plugin = pluginId ? plugins.get(pluginId) : undefined;
 
-  // FR-114, FR-117: a review answer is saved as soon as it is final; the server grades it again
-  // and says whether the exercise comes back at the end. The ref keeps StrictMode from posting twice.
-  const [tally, setTally] = useState({ first: 0, right: 0, xp: 0 });
-  const [savedAt, setSavedAt] = useState(-1); // the step whose answer the server has
-  const [saveTry, setSaveTry] = useState(0);
-  const savedStep = useRef<string | null>(null);
-  // FR-165: a review's unlocks wait for the end of the session (or leaving it), so a celebration
-  // never interrupts answering.
-  const reviewUnlocks = useRef<UnlockedAchievement[]>([]);
-  const reviewOver = review && (phase === 'completing' || phase === 'results');
-  useEffect(() => {
-    const flush = () => {
-      celebrate(reviewUnlocks.current);
-      reviewUnlocks.current = [];
-    };
-    if (reviewOver) flush();
-    return flush;
-  }, [reviewOver, celebrate]);
-  // FR-134, FR-135: a skipped review exercise is saved as a skip, so the item moves on its other
-  // facets (owner decision on #68). Skips are saved in order, and answer saves wait for them, so
-  // the server sees a word's listening skip before its other answers settle the word. A failed
-  // skip is sent again on the next change (an answer, or Retry).
-  const postedSkips = useRef(new Set<number>());
-  const skipsSaved = useRef<Promise<unknown>>(Promise.resolve());
-  useEffect(() => {
-    if (!review || !session || !('id' in session)) return;
-    responses.forEach((response, index) => {
-      if (!response || !('skipped' in response) || postedSkips.current.has(index)) return;
-      postedSkips.current.add(index);
-      const post = skipsSaved.current
-        .catch(() => undefined)
-        .then(() =>
-          api.POST('/api/v1/review-sessions/{id}/answers', {
-            params: { path: { id: String(session.id) } },
-            body: { index, skipped: true },
-            idempotencyKey: reviewAnswerKey(session.id, index),
-          }),
-        );
-      skipsSaved.current = post;
-      post.catch((err: unknown) => {
-        postedSkips.current.delete(index);
-        dispatch({ type: 'failed', error: err });
-      });
-    });
-  }, [api, review, session, responses, saveTry]);
-  useEffect(() => {
-    if (!review || phase !== 'feedback' || !session || !exercise || exerciseIndex === undefined)
-      return;
-    const key = `${state.step}:${saveTry}`;
-    if (savedStep.current === key) return;
-    savedStep.current = key;
-    skipsSaved.current
-      .then(() =>
-        api.POST('/api/v1/review-sessions/{id}/answers', {
-          params: { path: { id: String((session as ReviewSession).id) } },
-          body: { index: exerciseIndex, response: responses[exerciseIndex] as ExerciseResponse },
-          // #369: "Try again" after a lost response gets the saved result back, not a 409.
-          idempotencyKey: reviewAnswerKey((session as ReviewSession).id, exerciseIndex),
-        }),
-      )
-      .then(
-        (result) => {
-          setSavedAt(state.step);
-          reviewUnlocks.current.push(...result.achievements);
-          const retry = 'retry' in exercise && exercise.retry;
-          setTally((t) => ({
-            first: t.first + (retry ? 0 : 1),
-            right: t.right + (!retry && result.correct ? 1 : 0),
-            xp: t.xp + result.xpEarned,
-          }));
-          if (result.retryIndex !== null) {
-            dispatch({
-              type: 'retryQueued',
-              exercise: { ...(exercise as ReviewExercise), correct: null, retry: true },
-            });
-          }
-        },
-        (err: unknown) => {
-          dispatch({ type: 'failed', error: err });
-        },
-      );
-  }, [api, review, phase, state.step, saveTry]);
   // FR-135 (owner decision on #68): without a device voice, a listening exercise plays if its
   // server clip loads. Only the exercise up next is tried, so a voice that loads a moment late
   // (Chrome) costs at most one clip; the browser keeps the clip for the play.
@@ -869,6 +760,10 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     };
   }, [state.canSpeak, clipTried, exercise, exerciseIndex]);
 
+  // FR-114: a review saves its answers itself, one by one; any other session keeps them.
+  const saving = useReviewAnswers(review, state, exercise as ReviewExercise | undefined, dispatch);
+  useKeptAnswers(review ? null : session, responses);
+
   usePreloadedClips(upcomingClips(state, plugin));
 
   const onAnswer = useCallback((answer: unknown) => dispatch({ type: 'answered', answer }), []);
@@ -880,18 +775,9 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
   }, [phase, state.step, state.card]);
 
   function act() {
-    if (review && phase === 'completing') {
-      // A failed last skip save: the skip effect sends it again on the next saveTry.
-      setSaveTry((n) => n + 1);
-      return dispatch({ type: 'failed', error: null });
-    }
-    if (review && phase === 'feedback' && (savedAt !== state.step || error)) {
-      // Continue waits for the save; after a failed save it tries again.
-      if (error) {
-        savedStep.current = null;
-        setSaveTry((n) => n + 1);
-        dispatch({ type: 'failed', error: null });
-      }
+    // A review's Continue waits for the save; after a failed one, it tries again.
+    if (review && (phase === 'completing' || (phase === 'feedback' && (saving.waiting || error)))) {
+      if (error) saving.retry();
       return;
     }
     if (phase !== 'answering') return dispatch({ type: 'next' });
@@ -1116,10 +1002,10 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
         <Confetti />
         <h1>{t('review.done')}</h1>
         <Stats>
-          <Stat kind="xp">{t('results.xpEarned', { count: tally.xp })}</Stat>
+          <Stat kind="xp">{t('results.xpEarned', { count: saving.tally.xp })}</Stat>
           <Stat kind="accuracy">
             {t('player.accuracy', {
-              accuracy: Math.round((100 * tally.right) / Math.max(1, tally.first)),
+              accuracy: Math.round((100 * saving.tally.right) / Math.max(1, saving.tally.first)),
             })}
           </Stat>
         </Stats>
@@ -1201,7 +1087,7 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     (phase === 'completing' && !!error);
   const actionDisabled =
     (phase === 'answering' && state.answer === undefined) ||
-    (review && phase === 'feedback' && savedAt !== state.step && !error);
+    (review && phase === 'feedback' && saving.waiting && !error);
 
   // FR-054: a wrong typed answer can be reported as one that should be accepted. A preview has no
   // session to report from.
