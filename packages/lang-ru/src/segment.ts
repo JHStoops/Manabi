@@ -145,6 +145,7 @@ interface Place {
 const RARE: ReadonlySet<string> = new Set([
   'а pronoun',
   'виски́ noun',
+  'ве́сы noun',
   'вра́чу noun',
   'солью́ verb',
   'сине́й verb',
@@ -168,7 +169,7 @@ const RARE: ReadonlySet<string> = new Set([
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
 const RARE_BASES = words(
-  'деть чаять гот воздуха усталь леса старое урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
+  'деть чаять гот воздуха усталь леса старое новое зубрила урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
 );
 
 /** Present participles that are words of their own; the others are forms of their verb. */
@@ -204,8 +205,12 @@ function fit(reading: Reading, place: Place): number {
     score -= 8;
   // Свеже́й for свежее is only said; све́жей рыбы is what is written.
   if (reading.pos.includes('comparative') && surface.endsWith('ей')) score -= 8;
-  // Са́мого лучшего is of самый; самого́ stands alone.
-  if (reading.baseForm === 'сам' && isWord(after) && readingsOf(after).some(isDescribing))
+  // Са́мого лучшего, с са́мого утра is of самый; самого́ stands alone.
+  if (
+    reading.baseForm === 'сам' &&
+    isWord(after) &&
+    (/^(?:утра|начала|конца|детства)$/.test(lower(after)) || readingsOf(after).some(isDescribing))
+  )
     score -= 8;
   // На второе рыба: a course of a meal; на второе место is second.
   if (
@@ -434,6 +439,22 @@ const asName = (token: AnalyzerToken, before: AnalyzerToken | undefined): Analyz
   return { ...token, ...as(is), others: is === 'genitive' ? [as('accusative')] : undefined };
 };
 
+/** У́тро moves its stress when it tells the time: с утра, семь часов утра, к утру, по утрам. */
+function morning(tokens: readonly AnalyzerToken[], i: number): string | undefined {
+  const surface = lower(tokens[i]);
+  if (!/^утр(?:а|у|ам)$/.test(surface)) return undefined;
+  let k = i - 1;
+  // С са́мого утра́.
+  while (isWord(tokens[k]) && isDescribing(readingsOf(tokens[k]!)[0]!)) k--;
+  const before = lower(tokens[k]);
+  const moves = {
+    утра: i === 0 || /^(?:с|до|от|час(?:а|ов)?)$/.test(before) || tokens[k]?.pos[0] === 'number',
+    утру: before === 'к',
+    утрам: before === 'по',
+  }[surface];
+  return moves ? surface.replace(/[ау](?=м?$)/, '$&\u0301') : undefined;
+}
+
 /** The tokens with the reading that fits each one's place first, and the rest in `others`. */
 export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
   const tokens = read.map((token, i) => asName(token, read[i - 1]));
@@ -472,7 +493,10 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
     });
     at = best[i]![at]!.from;
   }
-  return chosen;
+  return chosen.map((token, i) => {
+    const reading = morning(chosen, i);
+    return reading ? { ...token, reading } : token;
+  });
 }
 
 /**

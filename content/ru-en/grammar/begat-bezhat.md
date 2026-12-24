@@ -36,7 +36,7 @@ detection:
 
 The next pair of motion verbs: **бе́гать** (in general, around) and **бежа́ть** (now, in one direction).
 
-- По у́трам он **бе́гает** в па́рке. In the mornings he runs in the park.
+- По утра́м он **бе́гает** в па́рке. In the mornings he runs in the park.
 - Смотри́, соба́ка **бежи́т** к нам! Look, a dog is running towards us!
 
 **Бежа́ть** is irregular, a mix of two types: **я бегу́, ты бежи́шь, он бежи́т, мы бежи́м, вы бежи́те, они́ бегу́т**.
