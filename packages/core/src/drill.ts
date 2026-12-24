@@ -43,6 +43,6 @@ export type DrillSession = z.infer<typeof drillSessionSchema>;
  * only (owner decision on #76: practising changes no reviews and no path progress).
  */
 export const drillCompletionSchema = lessonCompletionSchema
-  .omit({ lessonId: true, path: true })
+  .omit({ lessonId: true })
   .extend({ itemKey: stableKeySchema });
 export type DrillCompletion = z.infer<typeof drillCompletionSchema>;

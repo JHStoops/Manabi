@@ -1,16 +1,9 @@
-import type { Item, Tile } from '@manabi/core';
+import type { Tile } from '@manabi/core';
 import japanese from './index';
 
 // FR-140, Product Spec section 8: furigana always, for unlearned kanji only, or never.
 
-const kanji = (character: string) =>
-  ({
-    id: 1,
-    key: `ja:kanji:${character}`,
-    type: 'kanji',
-    data: { character, meanings: ['x'], onReadings: [], kunReadings: [], strokeCount: 1 },
-    overrides: {},
-  }) as unknown as Item;
+const kanji = (character: string) => `ja:kanji:${character}`;
 
 // 私は日本語を食べる。 as stored tiles.
 const tiles: Tile[] = [

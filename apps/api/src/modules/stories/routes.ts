@@ -38,7 +38,7 @@ export const storiesRoutes: FastifyPluginAsyncZod = async (app) => {
         summary: "A story's sentences with tiles and translations, and the caller's position",
         description:
           '404 when the story is archived or not in a course the caller is enrolled in. ' +
-          '`learnedItems` are the story\'s items at stage 4 or above, for "learned" furigana.',
+          '`learnedKeys` are the keys of the story\'s items at stage 4 or above, for "learned" furigana.',
         tags: ['library'],
         params: storyKeyParamsSchema,
         querystring: emptyQuerySchema,

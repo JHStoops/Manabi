@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { useContext } from 'react';
 import type { ApiClient } from '@manabi/api-client';
 import { ApiContext } from './session';
-import { ActivePluginProvider, ActivePluginStatusContext } from './plugins';
+import { ActivePluginProvider, ActivePluginStatusContext, loadPlugins, plugins } from './plugins';
 
 // FR-241, #260: the provider tells a plugin that is still loading apart from one known to be absent.
 
@@ -86,5 +86,15 @@ describe('ActivePluginProvider status', () => {
     rerender(tree());
     screen.getByText('status:loading');
     await screen.findByText('status:ready');
+  });
+});
+
+describe('loadPlugins (NFR-04)', () => {
+  it('makes shipped plugins available by code, and leaves unknown ones unknown', async () => {
+    await loadPlugins(['es', 'es', 'xx', 'toString']);
+    expect(plugins.get('es').code).toBe('es');
+    expect(plugins.has('xx')).toBe(false);
+    expect(plugins.has('toString')).toBe(false);
+    expect(() => plugins.get('xx')).toThrow('xx');
   });
 });

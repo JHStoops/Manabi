@@ -1,7 +1,6 @@
 import type { Tile } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { query, queryOne } from '../../db/db';
-import type { ItemRow } from '../content/rows';
 
 // Hand-written SQL for short stories (FR-253, SDD section 8). Question sessions live in the
 // lessons module, with the other sessions.
@@ -75,10 +74,10 @@ export function listLearnedStoryItems(
   db: Queryable,
   userId: number,
   storyId: number,
-): Promise<ItemRow[]> {
+): Promise<{ key: string }[]> {
   return query(
     db,
-    `SELECT i.* FROM items i
+    `SELECT i.key FROM items i
       WHERE i.archived_at IS NULL
         AND EXISTS (SELECT 1 FROM sentence_items si JOIN sentences s ON s.id = si.sentence_id
                      WHERE si.item_id = i.id AND s.story_id = $2 AND s.archived_at IS NULL)

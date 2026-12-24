@@ -8,30 +8,36 @@ const require = createRequire(import.meta.url);
 const { stampServiceWorker } = require('./scripts/serviceWorkerBuild.cjs') as {
   stampServiceWorker: (dist: string, template: string) => string;
 };
+const { precompress } = require('./scripts/precompress.cjs') as {
+  precompress: (dist: string) => number;
+};
 
 /**
- * IF-02, #362: gives each build's sw.js its own id, so a deploy installs a new worker. It runs in
+ * IF-02, #362: gives each build's sw.js its own id, so a deploy installs a new worker, and
+ * NFR-04: compresses the built files. It runs in
  * writeBundle, which a failed build never reaches, so a compile error is never hidden behind a
  * stamping error; a missing placeholder still fails a build that worked.
  */
-function serviceWorkerBuildId(): Plugin {
+function afterBuild(): Plugin {
   let outDir = '';
   let template = '';
   return {
-    name: 'manabi-sw-build-id',
+    name: 'manabi-after-build',
     apply: 'build',
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
       template = resolve(config.publicDir, 'sw.js');
     },
     writeBundle() {
+      // Stamped first: the id hashes the names of the built files, not of their compressed copies.
       stampServiceWorker(outDir, template);
+      precompress(outDir);
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react({ jsxImportSource: '@emotion/react' }), serviceWorkerBuildId()],
+  plugins: [react({ jsxImportSource: '@emotion/react' }), afterBuild()],
   server: {
     port: 5173,
     proxy: {

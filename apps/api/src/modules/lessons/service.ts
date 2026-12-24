@@ -29,7 +29,7 @@ import {
   recordDrawnCharacters,
 } from '../achievements/service';
 import type { ScopedUserId } from '../auth/service';
-import { awardLessonXp, awardXp, getPath, grantEarnedBoosters } from '../courses/service';
+import { awardLessonXp, awardXp, getLessonPath, grantEarnedBoosters } from '../courses/service';
 import type { XpAward } from '../courses/service';
 import { spokenClip } from '../media/service';
 import { createReviewEntries } from '../reviews/service';
@@ -91,11 +91,10 @@ export async function startSession(
   userId: ScopedUserId,
   lessonId: number,
   refreshers: RefresherOptions,
-  challengeMinSentences: number,
 ): Promise<LessonSession> {
   const lesson = await q.findLesson(db, lessonId);
   if (!lesson) throw new AppError('not_found', 'Lesson not found');
-  const path = await getPath(db, userId, lesson.course_id, false, challengeMinSentences);
+  const path = await getLessonPath(db, userId, lesson.course_id);
   const place = path.sections
     .flatMap((s) => s.units)
     .flatMap((u) => u.lessons)
@@ -154,7 +153,6 @@ export async function completeSession(
   request: LessonCompletionRequest,
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
-  challengeMinSentences: number,
 ): Promise<
   | LessonCompletion
   | UnitChallengeCompletion
@@ -189,7 +187,7 @@ export async function completeSession(
         }
         if (session.course_id) return completePracticeMode(finishing);
         if (session.study_list_id) return completeStudyList(finishing);
-        if (isChallenge(session)) return completeChallenge(finishing, challengeMinSentences);
+        if (isChallenge(session)) return completeChallenge(finishing);
       }
       if (!session?.lesson_id) throw new AppError('not_found', 'Lesson session not found');
       const lesson = await q.findLesson(client, session.lesson_id);
@@ -247,7 +245,6 @@ export async function completeSession(
         roundsDone: completed ? lesson.rounds : counted,
         rounds: lesson.rounds,
         ...xp,
-        path: await getPath(client, userId, lesson.course_id, false, challengeMinSentences),
         achievements,
       };
     },

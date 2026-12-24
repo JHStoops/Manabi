@@ -1,32 +1,28 @@
-import type { Annotation, Item, ReadingAnnotationMode, Tile } from '@manabi/core';
+import type { Annotation, ReadingAnnotationMode, Tile } from '@manabi/core';
 import { toHiragana } from './answer';
-import { effective } from './generators';
-import { kanjiDataSchema } from './itemSchemas';
 
 // As in tokenize: Han (with 々 and 〇) plus 〆, which is Common script but reads as a kanji.
 const KANJI = /[\p{Script=Han}〆]/u;
 /** Kanji with their reading in brackets, as the sayings are written: 食[た]. */
 export const KANJI_RUN = /[\p{Script=Han}〆]+\[(.*?)\]/gu;
+/** DR-02: a kanji's key is this and its character. */
+const KANJI_KEY = 'ja:kanji:';
 /** Marks with no kanji item of their own; a word's furigana does not wait on them. */
 const MARKS = new Set(['々', '〆', '〇']);
 
 /**
  * FR-140, Product Spec section 8: furigana for a sentence's stored tiles. Each annotation covers
  * a tile's kanji with the tile's stored reading, minus the kana the surface already shows at its
- * start and end (食べる → 食: た). `learnedItems` are the learner's items at stage 4 or above; in
- * `unlearned` mode a tile is annotated only when it holds a kanji not among them.
+ * start and end (食べる → 食: た). `learnedKeys` are the keys of the learner's items at stage
+ * 4 or above; in `unlearned` mode a tile is annotated only when it holds a kanji not among them.
  */
 export function annotate(
   tiles: readonly Tile[],
-  learnedItems: Item[],
+  learnedKeys: readonly string[],
   mode: ReadingAnnotationMode,
 ): Annotation[] {
   if (mode === 'never') return [];
-  const learned = new Set(
-    learnedItems
-      .filter((item) => item.type === 'kanji')
-      .map((item) => kanjiDataSchema.safeParse(effective(item)).data?.character),
-  );
+  const learned = new Set(learnedKeys);
   const annotations: Annotation[] = [];
   let offset = 0;
   for (const { surface, reading } of tiles) {
@@ -35,7 +31,8 @@ export function annotate(
     const show =
       kanji.length > 0 &&
       reading !== surface &&
-      (mode === 'always' || kanji.some((char) => !MARKS.has(char) && !learned.has(char)));
+      (mode === 'always' ||
+        kanji.some((char) => !MARKS.has(char) && !learned.has(KANJI_KEY + char)));
     if (show) {
       let start = 0;
       let end = surface.length;

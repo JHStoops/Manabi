@@ -15,6 +15,7 @@ import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
 import { sessionOf } from '../../test/session';
 import { hashPassword } from '../auth/passwords';
+import { clearContentCache } from '../courses/service';
 
 // API tests for unit challenges (issue #114): FR-057, FR-058, DR-13, NFR-20.
 
@@ -184,6 +185,31 @@ describeWithDb('unit challenge API', () => {
     return response.json<CoursePath>().sections[0]!.units;
   }
 
+  it('keeps course content for 10 minutes, but never progress, and starts from the database (NFR-01)', async () => {
+    const { courseId, unit, lesson, item } = await seed(4);
+    const aiko = await learner('aiko', courseId);
+    await finishUnit(aiko.userId, unit.u1!, lesson.a!);
+    const offered = async (who: typeof aiko) =>
+      (await pathUnits(courseId, who.session))[0]!.challengeAvailable;
+    expect(await offered(aiko)).toBe(false);
+
+    // A fifth sentence: the path shows it later, but the challenge itself starts at once.
+    await sentence(courseId, [item.w5!], 'N5', 'N4');
+    expect(await offered(aiko)).toBe(false);
+    expect((await start(unit.u1!, aiko.session)).statusCode).toBe(200);
+    const later = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 10 * 60_000);
+    try {
+      expect(await offered(aiko)).toBe(true);
+      // Another learner's path has their own progress, read each time.
+      const ben = await learner('ben', courseId);
+      expect(await offered(ben)).toBe(false);
+      await finishUnit(ben.userId, unit.u1!, lesson.a!);
+      expect(await offered(ben)).toBe(true);
+    } finally {
+      later.mockRestore();
+    }
+  });
+
   it('is not offered before the unit is completed, nor with fewer than 5 sentences (FR-057)', async () => {
     const few = await seed(4);
     const aiko = await learner('aiko', few.courseId);
@@ -202,6 +228,7 @@ describeWithDb('unit challenge API', () => {
     await sentence(few.courseId, [few.item.w5!], 'N5', 'N4');
     // Not challenging: vocabulary above the section level, or grammar at it.
     await sentence(few.courseId, [few.item.w6!], 'N4', 'N4');
+    clearContentCache();
     const units = await pathUnits(few.courseId, aiko.session);
     expect(units.map((u) => u.challengeAvailable)).toEqual([true, false]);
     const started = await start(few.unit.u1!, aiko.session);
@@ -223,7 +250,7 @@ describeWithDb('unit challenge API', () => {
     expect(done.statusCode).toBe(200);
     const result = done.json<UnitChallengeCompletion>();
     expect(result).toMatchObject({ unitId: unit.u1, accuracy: 100, xpEarned: 23, totalXp: 23 });
-    expect(result.path.sections[0]!.units[0]!.challengeCompleted).toBe(true);
+    expect((await pathUnits(courseId, session))[0]!.challengeCompleted).toBe(true);
     // A retry replays the first response and changes nothing.
     const again = await complete(first.id, session, answers(first), 'key-1');
     expect(again.json()).toEqual(done.json());
@@ -355,10 +382,8 @@ describeWithDb('unit challenge API', () => {
     expect(before[1]!.lessons[0]!.state).toBe('available');
 
     const body = (await start(unit.u1!, session)).json<UnitChallengeSession>();
-    const result = (
-      await complete(body.id, session, answers(body))
-    ).json<UnitChallengeCompletion>();
-    const after = result.path.sections[0]!.units;
+    expect((await complete(body.id, session, answers(body))).statusCode).toBe(200);
+    const after = await pathUnits(courseId, session);
     expect(after.map((u) => u.lessons.map((l) => l.state))).toEqual(
       before.map((u) => u.lessons.map((l) => l.state)),
     );

@@ -119,6 +119,6 @@ export type PracticeModeSession = z.infer<typeof practiceModeSessionSchema>;
  * `POST /lesson-sessions/:id/complete`: drill XP only, no review answers and no path progress.
  */
 export const practiceModeCompletionSchema = lessonCompletionSchema
-  .omit({ lessonId: true, path: true })
+  .omit({ lessonId: true })
   .extend({ modeId: practiceModeIdSchema });
 export type PracticeModeCompletion = z.infer<typeof practiceModeCompletionSchema>;

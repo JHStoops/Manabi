@@ -113,6 +113,6 @@ export type StudyListSession = z.infer<typeof studyListSessionSchema>;
  * answers (FR-058). No path progress.
  */
 export const studyListCompletionSchema = lessonCompletionSchema
-  .omit({ lessonId: true, path: true })
+  .omit({ lessonId: true })
   .extend({ studyListId: idSchema });
 export type StudyListCompletion = z.infer<typeof studyListCompletionSchema>;

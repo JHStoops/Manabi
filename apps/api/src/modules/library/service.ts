@@ -54,8 +54,8 @@ export function decodeCursor(cursor: string): number {
 }
 
 /**
- * FR-140: the learner's learned kanji, all in one list: `annotate` reads only kanji, and a course
- * has a few thousand at most.
+ * FR-140: the keys of the learner's learned kanji, all in one list: `annotate` reads only kanji, and
+ * a course has a few thousand at most.
  */
 export async function listLearnedItems(
   db: Queryable,
@@ -63,7 +63,7 @@ export async function listLearnedItems(
   courseId: number,
 ): Promise<LearnedItems> {
   const course = await visibleCourse(db, auth, courseId);
-  return { items: (await q.listLearnedKanji(db, auth.userId, course.id)).map(toFullItem) };
+  return { keys: (await q.listLearnedKanji(db, auth.userId, course.id)).map((r) => r.key) };
 }
 
 /** FR-075, FR-092: one page of a course's items, oldest first, with the learner's stages. */

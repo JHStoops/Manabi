@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Writable } from 'node:stream';
@@ -431,6 +431,32 @@ describe('serving the web app', () => {
     const response = await app.inject({ method: 'GET', url: '/learn/unit/1' });
     expect(response.statusCode).toBe(200);
     expect(response.body).toContain('<title>Manabi</title>');
+  });
+
+  it('serves the precompressed copy of a file, hashed ones to keep for good (NFR-04)', async () => {
+    mkdirSync(join(dir, 'assets'));
+    writeFileSync(join(dir, 'assets/app-abc123.js'), 'plain');
+    writeFileSync(join(dir, 'assets/app-abc123.js.br'), 'brotli');
+    writeFileSync(join(dir, 'assets/app-abc123.js.gz'), 'gzip');
+    const { app } = await start({ env: { WEB_DIST_DIR: dir } });
+    const get = (url: string, encoding = '') =>
+      app.inject({ url, headers: { 'accept-encoding': encoding } });
+
+    const brotli = await get('/assets/app-abc123.js', 'gzip, deflate, br');
+    expect(brotli.body).toBe('brotli');
+    expect(brotli.headers).toMatchObject({
+      'content-encoding': 'br',
+      'cache-control': 'public, max-age=31536000, immutable',
+    });
+    expect(String(brotli.headers['content-type'])).toContain('javascript');
+    expect((await get('/assets/app-abc123.js', 'gzip')).body).toBe('gzip');
+    const plain = await get('/assets/app-abc123.js');
+    expect(plain.body).toBe('plain');
+    expect(plain.headers['content-encoding']).toBeUndefined();
+    // The page names the current files, so it is checked on every use, whatever route it is for.
+    for (const url of ['/', '/learn/unit/1', '/assets/gone-abc123.js']) {
+      expect((await get(url)).headers['cache-control']).toBe('public, no-cache');
+    }
   });
 
   it('still answers unknown API routes with JSON', async () => {

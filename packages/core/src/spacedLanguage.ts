@@ -27,6 +27,7 @@ import {
 import { WORD_BANK_TYPE, wordBankPayloadSchema, type WordBankPayload } from './exercises/word_bank';
 import type {
   AnalyzerToken,
+  DetectionPattern,
   ExerciseGenerator,
   GeneratorContext,
   GrammarPointPatterns,
@@ -74,6 +75,34 @@ export const effectiveData = (item: Pick<Item, 'data' | 'overrides'>) => ({
   ...item.data,
   ...item.overrides,
 });
+
+/** `make` with its result kept for as long as the object it was made from lives. */
+export function oncePer<K extends object, T>(make: (key: K) => T): (key: K) => T {
+  const made = new WeakMap<K, { value: T }>();
+  return (key) => {
+    let entry = made.get(key);
+    if (!entry) made.set(key, (entry = { value: make(key) }));
+    return entry.value;
+  };
+}
+
+/**
+ * NFR-02: `make` with its result kept per item object and section level. A session's generators ask
+ * for the card of every item the learner knows once per exercise, and making one validates the
+ * item's data. Items are never changed in place, so a result stays right for as long as the object
+ * lives; it is dropped with it.
+ */
+export function perItem<C extends Pick<GeneratorContext, 'sectionLevel'>, T>(
+  make: (item: Item, context: C) => T,
+): (item: Item, context: C) => T {
+  const levelsOf = oncePer((_item: Item) => new Map<string, { value: T }>());
+  return (item, context) => {
+    const levels = levelsOf(item);
+    let entry = levels.get(context.sectionLevel);
+    if (!entry) levels.set(context.sectionLevel, (entry = { value: make(item, context) }));
+    return entry.value;
+  };
+}
 
 /** A word as exercises show it. */
 export interface WordCard {
@@ -145,6 +174,33 @@ export const findPhrases =
     return found;
   };
 
+/** A detection pattern, listed under a word it needs; `at` is where in the pattern that word is. */
+interface PatternEntry {
+  point: number;
+  pattern: DetectionPattern;
+  at: number;
+}
+
+/**
+ * The patterns by a surface or base form that their match must contain; '' lists those that name no
+ * word. A sentence then tries only the patterns of its own words: an import matches thousands of
+ * patterns against each of several hundred thousand sentences.
+ */
+const patternsByWord = oncePer((points: readonly GrammarPointPatterns[]) => {
+  const byWord = new Map<string, PatternEntry[]>();
+  points.forEach(({ detection }, point) => {
+    for (const pattern of detection) {
+      const named = pattern.findIndex((m) => m.surface !== undefined || m.base !== undefined);
+      const at = Math.max(named, 0);
+      const word = pattern[named]?.surface ?? pattern[named]?.base ?? '';
+      const entries = byWord.get(word);
+      if (entries) entries.push({ point, pattern, at });
+      else byWord.set(word, [{ point, pattern, at }]);
+    }
+  });
+  return byWord;
+});
+
 /**
  * FR-236: keys of the points with a detection pattern that matches a run of consecutive tokens, by
  * the reading the plugin chose for each (`others` do not count). Surfaces are in lower case.
@@ -153,18 +209,26 @@ export function matchGrammar(
   tokens: readonly AnalyzerToken[],
   points: readonly GrammarPointPatterns[],
 ): string[] {
-  const matches = (token: AnalyzerToken | undefined, m: TokenMatcher): boolean =>
-    token !== undefined &&
-    (m.surface === undefined || token.surface.toLowerCase() === m.surface) &&
-    (m.base === undefined || token.baseForm === m.base) &&
-    (m.pos === undefined || m.pos.every((tag, i) => token.pos[i] === tag));
-  return points
-    .filter(({ detection }) =>
-      detection.some((pattern) =>
-        tokens.some((_, start) => pattern.every((m, i) => matches(tokens[start + i], m))),
-      ),
-    )
-    .map(({ key }) => key);
+  const surfaces = tokens.map((t) => t.surface.toLowerCase());
+  const matches = (i: number, m: TokenMatcher): boolean => {
+    const token = tokens[i];
+    return (
+      token !== undefined &&
+      (m.surface === undefined || surfaces[i] === m.surface) &&
+      (m.base === undefined || token.baseForm === m.base) &&
+      (m.pos === undefined || m.pos.every((tag, n) => token.pos[n] === tag))
+    );
+  };
+  const byWord = patternsByWord(points);
+  const found = new Set<number>();
+  tokens.forEach((token, i) => {
+    for (const word of new Set([surfaces[i]!, token.baseForm ?? '', ''])) {
+      for (const { point, pattern, at } of byWord.get(word) ?? []) {
+        if (!found.has(point) && pattern.every((m, n) => matches(i - at + n, m))) found.add(point);
+      }
+    }
+  });
+  return points.filter((_, point) => found.has(point)).map(({ key }) => key);
 }
 
 /** FR-229 (#287): the exercise types whose questions are tied to a sentence. */
@@ -207,10 +271,18 @@ function blanks(sentence: { text: string }, tiles: readonly Tile[], pick: (tile:
 }
 
 /** The exercise generators and the clips of their answers, for a language's `card`. */
-export function wordExercises({ card, soundKey, written = (term) => term }: SpacedLanguage): {
+export function wordExercises({
+  card: makeCard,
+  soundKey,
+  written = (term) => term,
+}: SpacedLanguage): {
   generators: Record<string, ExerciseGenerator>;
   answerClip: NonNullable<LanguagePlugin['answerClip']>;
 } {
+  const card = perItem(makeCard);
+  /** How the card's base form and term sound. */
+  const sounds = oncePer((c: WordCard) => ({ base: soundKey(c.base), term: soundKey(c.term) }));
+
   /**
    * `count` taught words of the target's level whose terms differ and whose meanings do not
    * overlap; the same part of speech first. Undefined when there are not enough.
@@ -428,8 +500,8 @@ export function wordExercises({ card, soundKey, written = (term) => term }: Spac
       };
       return [{ type: LISTEN_CHOOSE_TYPE, payload }];
     }
-    const sound = soundKey(target.base);
-    const others = distractors(target, context, 3, (c) => soundKey(c.base) !== sound);
+    const sound = sounds(target).base;
+    const others = distractors(target, context, 3, (c) => sounds(c).base !== sound);
     if (!others) return [];
     const options = shuffle([target, ...others]);
     const said = Math.random() < 0.5;
@@ -457,7 +529,7 @@ export function wordExercises({ card, soundKey, written = (term) => term }: Spac
           distinct(
             [
               target,
-              ...others(target, context, (c) => soundKey(c.term) === soundKey(target.term)),
+              ...others(target, context, (c) => sounds(c).term === sounds(target).term),
             ].flatMap((c) => typedTerm(c, c.typed)),
           ),
     };

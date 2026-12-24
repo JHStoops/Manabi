@@ -2,6 +2,7 @@ import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
   apiErrorSchema,
   courseIdParamsSchema,
+  courseLevelsSchema,
   courseListEntrySchema,
   courseListSchema,
   coursePathQuerySchema,
@@ -94,6 +95,24 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
     },
   );
 
+  // FR-091, FR-254
+  app.get(
+    '/courses/:id/levels',
+    {
+      schema: {
+        summary: "The levels of the caller's path in order, and the one they are on",
+        description:
+          'For pickers and filters that need no lessons. `current` is the level of the first ' +
+          'section not completed, or of the last one; null for a course without published lessons.',
+        tags: ['courses'],
+        querystring: emptyQuerySchema,
+        params: courseIdParamsSchema,
+        response: { 200: courseLevelsSchema, ...errors },
+      },
+    },
+    async (request) => courses.getLevels(app.db, scopedUserId(request), request.params.id),
+  );
+
   // FR-246, FR-249
   app.get(
     '/courses/:id/practice-modes',
@@ -111,13 +130,7 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         response: { 200: practiceModeListSchema, ...errors },
       },
     },
-    async (request) =>
-      listPracticeModes(
-        app.db,
-        scopedUserId(request),
-        request.params.id,
-        app.config.challengeMinSentences,
-      ),
+    async (request) => listPracticeModes(app.db, scopedUserId(request), request.params.id),
   );
   // FR-246, FR-249, FR-050
   app.post(
@@ -148,7 +161,6 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         request.params.id,
         request.params.mode,
         request.body,
-        app.config.challengeMinSentences,
       ),
   );
   // FR-254, FR-050

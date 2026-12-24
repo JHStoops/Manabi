@@ -134,10 +134,8 @@ function mount(items = course, options: MountOptions | number = {}) {
           ? Promise.reject(new Error('boom'))
           : Promise.resolve({ scripts });
       }
-      if (url === '/api/v1/courses/{id}/path') {
-        return Promise.resolve({
-          sections: [{ levelCode: 'N5' }, { levelCode: 'N5' }, { levelCode: 'N4' }],
-        });
+      if (url === '/api/v1/courses/{id}/levels') {
+        return Promise.resolve({ levels: ['N5', 'N4'], current: 'N5' });
       }
       const query = opts!.params.query;
       queries.push(query);

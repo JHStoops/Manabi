@@ -124,9 +124,9 @@ export function useCourseLevels(courseId: number | null): string[] {
   useEffect(() => {
     if (courseId === null) return;
     let current = true;
-    api.GET('/api/v1/courses/{id}/path', { params: { path: { id: String(courseId) } } }).then(
-      (path) => current && setLevels([...new Set(path.sections.map((s) => s.levelCode))]),
-      // Without the path the level filter only offers "all levels"; the list still works.
+    api.GET('/api/v1/courses/{id}/levels', { params: { path: { id: String(courseId) } } }).then(
+      (found) => current && setLevels(found.levels),
+      // Without the levels the level filter only offers "all levels"; the list still works.
       () => current && setLevels([]),
     );
     return () => {

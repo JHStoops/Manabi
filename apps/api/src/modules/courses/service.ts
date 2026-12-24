@@ -7,13 +7,14 @@ import {
   lessonStates,
   lessonXpReasons,
   levelForXp,
-  unitChallengePool,
+  unitChallengePools,
   unitChallengeXp,
 } from '@manabi/core';
 import type {
   BoosterTrigger,
   Course,
   CourseList,
+  CourseLevels,
   CourseListEntry,
   CoursePath,
   XpReason,
@@ -71,17 +72,25 @@ export async function enroll(
   return { ...toCourse(course), enrolled: true, active: true };
 }
 
-/**
- * FR-020 to FR-022: the course path with the caller's lesson states. FR-057: a completed unit
- * offers its challenge when its pool has at least `challengeMinSentences` sentences.
- */
-export async function getPath(
+type PathSection = CoursePath['sections'][number];
+
+/** The path without what only its page shows: whether each unit offers a challenge (FR-057). */
+export interface LessonPath {
+  course: Course;
+  sections: (Omit<PathSection, 'units'> & {
+    units: Omit<PathSection['units'][number], 'challengeAvailable' | 'challengeCompleted'>[];
+  })[];
+  /** The units the learner has finished. */
+  finished: ReadonlySet<number>;
+}
+
+/** FR-020 to FR-022: the course's sections, units and lessons with the caller's lesson states. */
+export async function getLessonPath(
   db: Queryable,
   userId: ScopedUserId,
   courseId: number,
-  preview: boolean,
-  challengeMinSentences: number,
-): Promise<CoursePath> {
+  preview = false,
+): Promise<LessonPath> {
   const course = await q.findCourse(db, courseId);
   if (!course || (course.status !== 'published' && !preview)) {
     throw new AppError('not_found', 'Course not found');
@@ -102,25 +111,12 @@ export async function getPath(
     })),
   );
 
-  const pools = await challengePools(
-    db,
-    courseId,
-    units.map((lessons) => ({
-      id: lessons[0]!.unit_id,
-      levelCode: lessons[0]!.level_code,
-      lessonIds: lessons.map((l) => l.lesson_id),
-      completed: lessons[0]!.unit_completed,
-    })),
-  );
-  const challenged = pools.size > 0 ? await q.listChallengedUnitIds(db, userId, courseId) : null;
-
-  const sections: CoursePath['sections'] = [];
+  const sections: LessonPath['sections'] = [];
   units.forEach((lessons, k) => {
     const first = lessons[0]!;
     if (sections.at(-1)?.id !== first.section_id) {
       sections.push({
         id: first.section_id,
-        key: first.section_key,
         title: first.section_title,
         levelCode: first.level_code,
         testOutAvailable: false,
@@ -129,7 +125,6 @@ export async function getPath(
     }
     sections.at(-1)!.units.push({
       id: first.unit_id,
-      key: first.unit_key,
       title: first.unit_title,
       status: first.unit_status,
       // FR-024: open (its first lesson is not locked), not finished, and a lesson still to do.
@@ -137,11 +132,8 @@ export async function getPath(
         !first.unit_completed &&
         states[k]![0] !== 'locked' &&
         states[k]!.some((state) => state !== 'completed'),
-      challengeAvailable: (pools.get(first.unit_id)?.length ?? 0) >= challengeMinSentences,
-      challengeCompleted: challenged?.has(first.unit_id) ?? false,
       lessons: lessons.map((l, i) => ({
         id: l.lesson_id,
-        key: l.lesson_key,
         type: l.lesson_type,
         title: l.lesson_title,
         status: l.lesson_status,
@@ -160,31 +152,132 @@ export async function getPath(
     const left = section.units.filter((u) => !finished.has(u.id));
     section.testOutAvailable = left.length > 1 && left[0]!.lessons[0]!.state !== 'locked';
   }
-  return { course: toCourse(course), sections };
-}
-
-/** A path unit, in path order, as `challengePools` reads it. */
-export interface ChallengeUnit {
-  id: number;
-  levelCode: string;
-  lessonIds: readonly number[];
-  completed: boolean;
+  return { course: toCourse(course), sections, finished };
 }
 
 /**
- * FR-057: the challenge pool of every completed unit among `units` (the path's units in order),
- * by unit id. The items taught by the end of a unit are those of its lessons and every earlier
- * one on the path. Nothing is read when no unit is completed.
+ * `GET /courses/:id/path`: the path, and per unit its challenge. FR-057: a completed unit offers
+ * one when its pool has at least `challengeMinSentences` sentences.
+ */
+export async function getPath(
+  db: Queryable,
+  userId: ScopedUserId,
+  courseId: number,
+  preview: boolean,
+  challengeMinSentences: number,
+): Promise<CoursePath> {
+  const { finished, ...path } = await getLessonPath(db, userId, courseId, preview);
+  const pools = await challengePools(db, path, finished, cachedChallengeContent(db));
+  const challenged = pools.size > 0 ? await q.listChallengedUnitIds(db, userId, courseId) : null;
+  return {
+    course: path.course,
+    sections: path.sections.map((section) => ({
+      ...section,
+      units: section.units.map((unit) => ({
+        ...unit,
+        challengeAvailable: (pools.get(unit.id)?.length ?? 0) >= challengeMinSentences,
+        challengeCompleted: challenged?.has(unit.id) ?? false,
+      })),
+    })),
+  };
+}
+
+/** `GET /courses/:id/levels`: the path's levels and the learner's current one, without its lessons. */
+export async function getLevels(
+  db: Queryable,
+  userId: ScopedUserId,
+  courseId: number,
+): Promise<CourseLevels> {
+  const course = await q.findCourse(db, courseId);
+  if (course?.status !== 'published') throw new AppError('not_found', 'Course not found');
+  const sections = await q.listPathSections(db, courseId, userId);
+  const current = sections.find((s) => !s.completed) ?? sections.at(-1);
+  return {
+    levels: [...new Set(sections.map((s) => s.level_code))],
+    current: current?.level_code ?? null,
+  };
+}
+
+/** What `challengePools` reads of a course: the same for every learner. */
+export interface ChallengeContent {
+  sentences(courseId: number, grammarLevels: readonly string[]): Promise<q.ChallengeSentenceRow[]>;
+  lessonItems(lessonIds: readonly number[]): ReturnType<typeof q.listLessonItemIds>;
+}
+
+const challengeContent = (db: Queryable): ChallengeContent => ({
+  sentences: (courseId, grammarLevels) => q.listChallengeSentences(db, courseId, grammarLevels),
+  lessonItems: (lessonIds) => q.listLessonItemIds(db, lessonIds),
+});
+
+const CONTENT_CACHE_MS = 10 * 60_000;
+/** About 1 MB each; one per course and set of finished levels, so a home server has a few. */
+const CONTENT_CACHE_ENTRIES = 20;
+// shortcut: per-process and by time only, as imports run in the worker and cannot clear it. Use a
+// content version in the database if authors need an edit to show in the path at once.
+const contentCache = new Map<string, { at: number; value: Promise<unknown> }>();
+
+/** Tests only: forgets the cached course content. */
+export const clearContentCache = () => contentCache.clear();
+
+function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const now = Date.now();
+  const hit = contentCache.get(key);
+  if (hit && now - hit.at < CONTENT_CACHE_MS && now >= hit.at) return hit.value as Promise<T>;
+  const value = load();
+  contentCache.delete(key);
+  contentCache.set(key, { at: now, value });
+  // Oldest first: a Map keeps the order of insertion.
+  for (const old of contentCache.keys()) {
+    if (contentCache.size <= CONTENT_CACHE_ENTRIES) break;
+    contentCache.delete(old);
+  }
+  // A failed load is not kept; a newer entry under the key is.
+  value.catch(() => contentCache.get(key)?.value === value && contentCache.delete(key));
+  return value;
+}
+
+/**
+ * NFR-01: the same content, up to 10 minutes old. These two queries are nine tenths of the path's
+ * database time, and nothing of a learner's is in them. Only for showing whether a unit offers a
+ * challenge: starting one reads the database.
+ */
+const cachedChallengeContent = (db: Queryable): ChallengeContent => {
+  const fresh = challengeContent(db);
+  return {
+    sentences: (courseId, levels) =>
+      cached(`sentences ${courseId} ${levels.join(' ')}`, () => fresh.sentences(courseId, levels)),
+    // By the lessons themselves, so a lesson added to the path is never missing.
+    lessonItems: (ids) => cached(`items ${ids.join(' ')}`, () => fresh.lessonItems(ids)),
+  };
+};
+
+/**
+ * FR-057: the challenge pools of the units in `wanted`, by unit id. The items taught by the end of
+ * a unit are those of its lessons and every earlier one on the path. Nothing is read when no unit
+ * is wanted, nor about lessons after the last one that is.
  */
 export async function challengePools(
   db: Queryable,
-  courseId: number,
-  units: readonly ChallengeUnit[],
+  path: Pick<LessonPath, 'course' | 'sections'>,
+  wanted: ReadonlySet<number>,
+  content = challengeContent(db),
 ): Promise<Map<number, q.ChallengeSentenceRow[]>> {
-  const pools = new Map<number, q.ChallengeSentenceRow[]>();
-  if (!units.some((u) => u.completed)) return pools;
-  const levels = await q.listCourseLevels(db, courseId);
-  const candidates = (await q.listChallengeSentences(db, courseId)).map((row) => ({
+  const all = path.sections.flatMap((s) =>
+    s.units.map((u) => ({
+      id: u.id,
+      levelCode: s.levelCode,
+      lessonIds: u.lessons.map((l) => l.id),
+      completed: wanted.has(u.id),
+    })),
+  );
+  const units = all.slice(0, all.findLastIndex((u) => u.completed) + 1);
+  if (units.length === 0) return new Map();
+  const levels = await q.listCourseLevels(db, path.course.id);
+  // The pool's grammar is one level above the unit's section, so no other level is read.
+  const above = new Set(
+    units.flatMap((u) => (u.completed ? (levels[levels.indexOf(u.levelCode) + 1] ?? []) : [])),
+  );
+  const candidates = (await content.sentences(path.course.id, [...above])).map((row) => ({
     row,
     itemIds: row.item_ids,
     vocabLevelCode: row.vocab_level_code,
@@ -192,27 +285,19 @@ export async function challengePools(
     challengeOverride: row.challenge_override,
   }));
   const itemsOf = new Map<number, number[]>();
-  const lessonIds = units.flatMap((u) => u.lessonIds);
-  for (const link of await q.listLessonItemIds(db, lessonIds)) {
-    itemsOf.set(link.lesson_id, [...(itemsOf.get(link.lesson_id) ?? []), link.item_id]);
+  for (const link of await content.lessonItems(units.flatMap((u) => u.lessonIds))) {
+    itemsOf.set(link.lesson_id, link.item_ids);
   }
-  const taughtItemIds = new Set<number>();
-  for (const unit of units) {
-    const unitItemIds = new Set(unit.lessonIds.flatMap((id) => itemsOf.get(id) ?? []));
-    for (const id of unitItemIds) taughtItemIds.add(id);
-    if (!unit.completed) continue;
-    const pool = unitChallengePool(candidates, {
-      levels,
-      sectionLevel: unit.levelCode,
-      unitItemIds,
-      taughtItemIds,
-    });
-    pools.set(
-      unit.id,
-      pool.map((c) => c.row),
-    );
-  }
-  return pools;
+  const pools = unitChallengePools(
+    candidates,
+    levels,
+    units.map((u) => ({
+      sectionLevel: u.levelCode,
+      itemIds: u.lessonIds.flatMap((id) => itemsOf.get(id) ?? []),
+      completed: u.completed,
+    })),
+  );
+  return new Map([...pools].map(([k, pool]) => [units[k]!.id, pool.map((c) => c.row)]));
 }
 
 /** The learner's course XP after an award (FR-162), for the results screen. */

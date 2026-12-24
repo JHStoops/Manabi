@@ -8,7 +8,7 @@ import { SpeakerButtons } from '../audio/SpeakerButton';
 import { SpeechProvider } from '../audio/speech';
 import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
-import { plugins } from '../../state/plugins';
+import { loadPlugins, plugins } from '../../state/plugins';
 import { useApi } from '../../state/session';
 import { Button, Segmented } from '../../ui';
 import { BackLink } from './BackLink';
@@ -64,11 +64,11 @@ const Block = styled.div`
 function Sentence({
   sentence,
   plugin,
-  learnedItems,
+  learnedKeys,
 }: {
   sentence: StorySentence;
   plugin: LanguagePlugin;
-  learnedItems: StoryDetail['learnedItems'];
+  learnedKeys: StoryDetail['learnedKeys'];
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -80,7 +80,7 @@ function Sentence({
           plugin={plugin}
           tiles={sentence.tiles}
           text={sentence.text}
-          learnedItems={learnedItems}
+          learnedKeys={learnedKeys}
         />
       </span>{' '}
       <SpeakerButtons
@@ -130,7 +130,12 @@ export default function StoryPage() {
     setStory(null);
     setProblem(null);
     setDone(false);
-    api.GET('/api/v1/stories/{key}', { params: { path: { key } } }).then(
+    const load = async () => {
+      const found = await api.GET('/api/v1/stories/{key}', { params: { path: { key } } });
+      await loadPlugins([found.plugin]);
+      return found;
+    };
+    load().then(
       (found) => {
         if (!current) return;
         setStory(found);
@@ -210,7 +215,7 @@ export default function StoryPage() {
                     key={sentence.id}
                     sentence={sentence}
                     plugin={plugin}
-                    learnedItems={story.learnedItems}
+                    learnedKeys={story.learnedKeys}
                   />
                 ))}
               </section>
@@ -226,7 +231,7 @@ export default function StoryPage() {
               key={sentences[index]!.id}
               sentence={sentences[index]!}
               plugin={plugin}
-              learnedItems={story.learnedItems}
+              learnedKeys={story.learnedKeys}
             />
             <Steps>
               <Button

@@ -11,6 +11,7 @@ import {
   strokeItemKeyParamsSchema,
   z,
 } from '@manabi/core';
+import { etagMatches } from '../../responses';
 import { requireAuth } from '../auth/guard';
 import {
   readClip,
@@ -20,15 +21,6 @@ import {
   uploadClip,
   uploadStatus,
 } from './service';
-
-/** RFC 9110 If-None-Match: `*` or a list of tags, weak ones (W/) compared weakly. */
-function etagMatches(header: string | undefined, etag: string): boolean {
-  if (!header) return false;
-  return header.split(',').some((tag) => {
-    const t = tag.trim();
-    return t === '*' || t.replace(/^W\//, '') === etag;
-  });
-}
 
 const authoringErrors = {
   400: apiErrorSchema,
@@ -110,9 +102,13 @@ export const mediaRoutes: FastifyPluginAsyncZod = async (app) => {
         },
       },
     },
-    async (request) => {
+    async (request, reply) => {
       requireAuth(request);
-      return getStrokes(app.db, request.params.itemKey);
+      const strokes = await getStrokes(app.db, request.params.itemKey);
+      // A character is drawn many times in a lesson and changes only when a dataset is imported,
+      // so the browser asks for it once a day (but always for one that is missing).
+      reply.header('cache-control', 'private, max-age=86400');
+      return strokes;
     },
   );
 

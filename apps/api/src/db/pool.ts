@@ -39,6 +39,9 @@ const typeParsers = {
  * Creates the shared pg connection pool. All SQL is hand-written and parameterized.
  * An idle client that loses its connection (for example a database restart) emits 'error' on
  * the pool; without a listener Node would crash, so it is logged and the pool replaces the client.
+ *
+ * NFR-01: JIT compilation is off on these connections. PostgreSQL turns it on by estimated cost,
+ * and on these queries compiling took up to 440 ms of a 580 ms query (docs/perf/2026-12-report.md).
  */
 export function createPool(
   databaseUrl: string,
@@ -51,6 +54,7 @@ export function createPool(
   const pool = new Pool({
     connectionString: databaseUrl,
     types: typeParsers,
+    options: '-c jit=off',
     ...(options.max ? { max: options.max } : {}),
     ...(options.applicationName ? { application_name: options.applicationName } : {}),
   });

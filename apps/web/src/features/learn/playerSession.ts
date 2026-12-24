@@ -72,7 +72,8 @@ export function sessionTitle(
 
 /** A review mixes courses, so each of its exercises names its own plugin. */
 export const pluginOf = (exercise: object) => (exercise as Partial<ReviewExercise>).plugin;
+/** The plugins a session is played with, by code. */
+export const pluginsOf = (session: PlayerSession): string[] =>
+  'plugin' in session ? [session.plugin] : session.exercises.map((e) => pluginOf(e)!);
 export const unknownPlugin = (session: PlayerSession) =>
-  ('plugin' in session ? [session.plugin] : session.exercises.map(pluginOf)).find(
-    (id) => !plugins.has(id!),
-  );
+  pluginsOf(session).find((id) => !plugins.has(id));

@@ -27,6 +27,8 @@ import {
   FILL_BLANK_TYPE,
   LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
+  oncePer,
+  perItem,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
   STROKE_TRACE_TYPE,
@@ -110,6 +112,10 @@ export const readingsOf = (kanji: KanjiData) => [
   ),
 ];
 
+// Parsing is most of a session's work when every generator reads every learned item (NFR-02).
+const wordData = oncePer((item: Item) => wordDataSchema.safeParse(effective(item)).data);
+const kanjiData = oncePer((item: Item) => kanjiDataSchema.safeParse(effective(item)).data);
+
 /** An item as exercises show it: its term (か, 水) and gloss (ka, water), with prompts for both. */
 export interface Card {
   item: Item;
@@ -142,9 +148,11 @@ function promptWord(item: Item, { sectionLevel }: GeneratorContext): PromptWord 
   };
 }
 
+export const card: (item: Item, context: GeneratorContext) => Card | undefined = perItem(makeCard);
+
 // shortcut: prompts are English, the only base language so far; upgrade when a course from
 // another base language ships.
-export function card(item: Item, context: GeneratorContext): Card | undefined {
+function makeCard(item: Item, context: GeneratorContext): Card | undefined {
   if (item.type === 'kana') {
     const kana = kanaDataSchema.safeParse(effective(item)).data;
     // A kana's gloss is its romaji, so kana exercises exist only in the kana section (FR-141).
@@ -163,7 +171,7 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
     };
   }
   if (item.type === 'word') {
-    const word = wordDataSchema.safeParse(effective(item)).data;
+    const word = wordData(item);
     if (!word) return undefined;
     const glosses = word.senses.flatMap((sense) => sense.meanings);
     return {
@@ -179,7 +187,7 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
     };
   }
   if (item.type === 'kanji') {
-    const kanji = kanjiDataSchema.safeParse(effective(item)).data;
+    const kanji = kanjiData(item);
     if (!kanji) return undefined;
     const { character, meanings } = kanji;
     return {
@@ -313,8 +321,7 @@ const wordBank: ExerciseGenerator = (item, { sentences, taughtItems }) => {
   if (!sentence) return [];
   const tiles = tokenize({ text: sentence.text, tiles: sentence.tokens });
   const extra = shuffled(taughtItems).flatMap((other): Tile[] => {
-    const word =
-      other.type === 'word' ? wordDataSchema.safeParse(effective(other)).data : undefined;
+    const word = other.type === 'word' ? wordData(other) : undefined;
     return word && !tiles.some((t) => t.surface === word.written)
       ? [{ surface: word.written, base: word.written, reading: word.reading, itemId: other.id }]
       : [];
@@ -440,8 +447,7 @@ const reorder: ExerciseGenerator = (item, { sentences }) =>
  */
 export function kanjiUses(kanji: KanjiData, taughtItems: readonly Item[]) {
   return shuffled(taughtItems).flatMap((other) => {
-    const word =
-      other.type === 'word' ? wordDataSchema.safeParse(effective(other)).data : undefined;
+    const word = other.type === 'word' ? wordData(other) : undefined;
     const reading = word && readingInWord(kanji, word.written, word.reading);
     return word && reading ? [{ item: other, written: word.written, reading }] : [];
   });
@@ -507,7 +513,7 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
     return typedKanjiReading(item, target.kanji, context);
   }
   if (item.type === 'word' && context.facet === 'reading') {
-    const word = wordDataSchema.safeParse(effective(item)).data;
+    const word = wordData(item);
     return word ? typedWordReading(item, word) : [];
   }
   const toTerm = item.type === 'word' && Math.random() < 0.5;
@@ -558,8 +564,7 @@ export const sentenceAudio = (
   sentenceId: sentence.id,
 });
 
-export const wordOf = (item: Item) =>
-  item.type === 'word' ? wordDataSchema.safeParse(effective(item)).data : undefined;
+export const wordOf = (item: Item) => (item.type === 'word' ? wordData(item) : undefined);
 
 /**
  * EX-07 (FR-045): hear a sentence of the word and pick its translation among those of 3 other
@@ -675,7 +680,7 @@ export function readingInWord(kanji: KanjiData, written: string, reading: string
  * kanji's own other readings first, then readings of other taught kanji of its level.
  */
 const readingInContext: ExerciseGenerator = (item, { taughtItems }) => {
-  const kanji = item.type === 'kanji' ? kanjiDataSchema.safeParse(effective(item)).data : undefined;
+  const kanji = item.type === 'kanji' ? kanjiData(item) : undefined;
   if (!kanji) return [];
   const use = kanjiUses(kanji, taughtItems)[0];
   if (!use) return [];
@@ -683,7 +688,7 @@ const readingInContext: ExerciseGenerator = (item, { taughtItems }) => {
     taughtItems.flatMap((other) => {
       const data =
         other.id !== item.id && other.type === 'kanji' && other.levelCode === item.levelCode
-          ? kanjiDataSchema.safeParse(effective(other)).data
+          ? kanjiData(other)
           : undefined;
       return data ? readingsOf(data) : [];
     }),
@@ -710,7 +715,7 @@ const readingInContext: ExerciseGenerator = (item, { taughtItems }) => {
 // shortcut: the form is picked at random from those the word's class supports; a grammar point
 // cannot yet name the forms it drills (its formation rows), upgrade with the grammar drills.
 const conjugateGenerator: ExerciseGenerator = (item) => {
-  const word = item.type === 'word' ? wordDataSchema.safeParse(effective(item)).data : undefined;
+  const word = item.type === 'word' ? wordData(item) : undefined;
   const pos = word?.senses.flatMap((s) => s.partsOfSpeech).find((code) => formsFor(code).length);
   if (!word || !pos) return [];
   const form = shuffled(formsFor(pos))[0]!;
@@ -750,7 +755,7 @@ const strokeTrace: ExerciseGenerator = (item) => {
 // shortcut: kanji only; a kana would be asked by its romaji, which only the kana section shows
 // (FR-141). Add it if kana lessons get a drawing step.
 const drawMemory: ExerciseGenerator = (item) => {
-  const kanji = item.type === 'kanji' ? kanjiDataSchema.safeParse(effective(item)).data : undefined;
+  const kanji = item.type === 'kanji' ? kanjiData(item) : undefined;
   if (!kanji) return [];
   const payload: DrawMemoryPayload = {
     itemKey: item.key,

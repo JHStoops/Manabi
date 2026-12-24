@@ -6,7 +6,6 @@ import {
   levelCodeSchema,
   nonEmptyTextSchema,
   publishStatusSchema,
-  stableKeySchema,
 } from './primitives';
 
 /** Course list, enrollment and the learning path (`/courses`; FR-020 to FR-023, SDD section 8). */
@@ -66,9 +65,10 @@ export type CourseListEntry = z.infer<typeof courseListEntrySchema>;
 export const courseListSchema = z.object({ courses: z.array(courseListEntrySchema) });
 export type CourseList = z.infer<typeof courseListSchema>;
 
+// The path is the largest regular response (thousands of lessons), so it carries only what a client
+// shows; stable keys stay on the server.
 export const pathLessonSchema = z.object({
   id: idSchema,
-  key: stableKeySchema,
   type: lessonTypeSchema,
   title: nonEmptyTextSchema,
   status: publishStatusSchema,
@@ -80,7 +80,6 @@ export const pathLessonSchema = z.object({
 
 export const pathUnitSchema = z.object({
   id: idSchema,
-  key: stableKeySchema,
   title: nonEmptyTextSchema,
   status: publishStatusSchema,
   /** FR-024: the unit is open and not finished, so the learner may test out of it. */
@@ -94,13 +93,22 @@ export const pathUnitSchema = z.object({
 
 export const pathSectionSchema = z.object({
   id: idSchema,
-  key: stableKeySchema,
   title: nonEmptyTextSchema,
   levelCode: levelCodeSchema,
   /** FR-259: the section is open and has at least two units not finished to test out of. */
   testOutAvailable: z.boolean(),
   units: z.array(pathUnitSchema),
 });
+
+/**
+ * `GET /courses/:id/levels`: the level codes of the caller's path in section order, and the level
+ * they are on (the first section not completed, else the last). For pickers that need no lessons.
+ */
+export const courseLevelsSchema = z.object({
+  levels: z.array(levelCodeSchema),
+  current: levelCodeSchema.nullable(),
+});
+export type CourseLevels = z.infer<typeof courseLevelsSchema>;
 
 /** FR-020: `GET /courses/:id/path`, sections, units and lessons in order with the caller's state. */
 export const coursePathSchema = z.object({

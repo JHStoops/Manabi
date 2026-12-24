@@ -83,6 +83,6 @@ export type TopicSession = z.infer<typeof topicSessionSchema>;
  * drill XP, and answers on due items applied as review answers (FR-058). No path progress.
  */
 export const topicCompletionSchema = lessonCompletionSchema
-  .omit({ lessonId: true, path: true })
+  .omit({ lessonId: true })
   .extend({ topicKey: stableKeySchema });
 export type TopicCompletion = z.infer<typeof topicCompletionSchema>;

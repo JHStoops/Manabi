@@ -1,7 +1,6 @@
 import type { StoryDetail, StoryList, StoryProgress, StorySummary } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { AppError } from '../../errors';
-import { toItem } from '../lessons/service';
 import * as q from './queries';
 
 // Short stories (FR-253): the Stories list, a story's sentences and the reading position.
@@ -53,7 +52,7 @@ export async function getStory(db: Queryable, userId: number, key: string): Prom
     ...toSummary(row),
     plugin: row.plugin,
     paragraphs,
-    learnedItems: (await q.listLearnedStoryItems(db, userId, row.id)).map(toItem),
+    learnedKeys: (await q.listLearnedStoryItems(db, userId, row.id)).map((r) => r.key),
   };
 }
 

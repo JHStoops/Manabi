@@ -70,7 +70,7 @@ async function lessonInputs(db: Queryable, lesson: q.LessonContextRow) {
     db,
     lesson.course_id,
     lesson.level_code,
-    newItems.map((i) => i.id),
+    newItems,
     taughtItems.map((i) => i.id),
   );
   const context: GeneratorContext = { sectionLevel: lesson.level_code, taughtItems, sentences };
@@ -393,13 +393,7 @@ async function earlierExercises(
     ...inTurn(ordered.filter((i) => !sameType(i))),
   ].slice(0, 6 * count);
   const ids = context.taughtItems.map((i) => i.id);
-  const sentences = await q.listSentences(
-    db,
-    lesson.course_id,
-    lesson.level_code,
-    picked.map((i) => i.id),
-    ids,
-  );
+  const sentences = await q.listSentences(db, lesson.course_id, lesson.level_code, picked, ids);
   const taught = new Set(ids);
   const usable = (type: string) =>
     Object.hasOwn(plugin.generators, type) && (drawing || !DRAWING_EXERCISE_TYPES.includes(type));

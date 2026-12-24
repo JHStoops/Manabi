@@ -1,5 +1,7 @@
 # Load test
 
+A before and after comparison of every endpoint, the queries, the bundle and the imports is in the [December 2026 performance report](2026-12-report.md).
+
 Checks NFR-01 (95% of API requests under 300 ms at the server), NFR-02 (starting a lesson or review session under 1 second) and NFR-06 (50 accounts, 5,000 items per course, 5 million review-log rows) with 10 learners active at once, on the minimum server (SRS sections 2 and 7, issue #84).
 
 ## The dataset

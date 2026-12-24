@@ -90,5 +90,5 @@ it('says when there is no course, or when they cannot be loaded', async () => {
   expect(await screen.findByText('Nothing here yet.')).toBeTruthy();
   show('/authoring', Promise.reject(new Error('down')));
   show('/authoring/items', Promise.reject(new Error('down')));
-  expect(await screen.findAllByRole('alert')).toHaveLength(2);
+  await waitFor(() => expect(screen.getAllByRole('alert')).toHaveLength(2));
 });

@@ -145,7 +145,7 @@ describeWithDb('stories API', () => {
     const courseId = await seed();
     const { userId, call } = await learner('aiko', courseId);
     const detail = (await call('GET', url())).json<StoryDetail>();
-    expect(detail).toMatchObject({ key: KEY, plugin: 'ja', sentenceCount: 3, learnedItems: [] });
+    expect(detail).toMatchObject({ key: KEY, plugin: 'ja', sentenceCount: 3, learnedKeys: [] });
     expect(
       detail.paragraphs.map((p) => p.map((s) => [s.text, s.translation, s.tiles.length])),
     ).toEqual([
@@ -165,10 +165,10 @@ describeWithDb('stories API', () => {
        VALUES ($1, $2, 'meaning', 4, now()), ($1, $2, 'reading', 3, now())`,
       [userId, water!.id],
     );
-    expect((await call('GET', url())).json<StoryDetail>().learnedItems).toEqual([]);
+    expect((await call('GET', url())).json<StoryDetail>().learnedKeys).toEqual([]);
     await sql(`UPDATE item_progress SET stage = 5 WHERE facet = 'reading'`);
-    const learned = (await call('GET', url())).json<StoryDetail>().learnedItems;
-    expect(learned.map((i) => i.key)).toEqual(['ja:word:水:みず']);
+    const learned = (await call('GET', url())).json<StoryDetail>().learnedKeys;
+    expect(learned).toEqual(['ja:word:水:みず']);
   });
 
   it('keeps the furthest position, at most the sentence count, per learner (FR-253)', async () => {

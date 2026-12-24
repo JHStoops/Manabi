@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { unlockedAchievementsSchema } from './achievements';
 import type { LessonType } from './content';
 import { itemSchema, lessonTypeSchema } from './content';
-import { coursePathSchema } from './coursePath';
 import { completionResponseSchema } from './exerciseRegistry';
 import { DICTATION_TYPE } from './exercises/dictation';
 import { LISTEN_CHOOSE_TYPE } from './exercises/listen_choose';
@@ -380,7 +379,10 @@ export const lessonCompletionRequestSchema = z.object({
 });
 export type LessonCompletionRequest = z.infer<typeof lessonCompletionRequestSchema>;
 
-/** FR-051: the result of completing a lesson, with the updated path for the path provider. */
+/**
+ * FR-051: the result of completing a lesson. Not the path, which can hold thousands of lessons: the
+ * results screen does not show it, and the Learn page reads it when it opens.
+ */
 export const lessonCompletionSchema = z.object({
   lessonId: idSchema,
   /** Whole percentage of exercises right before the retry round, as the server graded them. */
@@ -392,7 +394,6 @@ export const lessonCompletionSchema = z.object({
   /** The course's XP total and level after the award (FR-162). */
   totalXp: z.number().int().min(0),
   level: z.number().int().min(1),
-  path: coursePathSchema,
   /** FR-165: achievements this completion unlocked, to celebrate once. */
   achievements: unlockedAchievementsSchema,
 });

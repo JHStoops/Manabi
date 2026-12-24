@@ -9,6 +9,10 @@ CI builds the app and fails when the initial JavaScript is over 250 kB gzip
 npm run build --workspace @manabi/web && node apps/web/scripts/checkBundleSize.cjs
 ```
 
+The build also writes a `.br` and a `.gz` next to each text file (`scripts/precompress.cjs`), which the
+API serves in place of the file. The files a course does not need are not in the first load: each
+language plugin is its own chunk (`src/state/plugins.tsx`).
+
 Lighthouse run (mobile emulation and throttling are its defaults; the installable and
 service-worker checks are in its PWA category). Serve the production build, then audit it:
 

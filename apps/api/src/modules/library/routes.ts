@@ -45,7 +45,8 @@ export const libraryRoutes: FastifyPluginAsyncZod = async (app) => {
     {
       schema: {
         summary: 'The caller\'s learned kanji in a course, for "learned" furigana',
-        description: 'Kanji items at stage 4 or above, the input of the plugin’s `annotate`.',
+        description:
+          'Keys of the kanji items at stage 4 or above, the input of the plugin’s `annotate`.',
         tags: ['library'],
         querystring: learnedItemsQuerySchema,
         response: {

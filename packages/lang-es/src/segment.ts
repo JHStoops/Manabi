@@ -1,4 +1,5 @@
 import type { AnalyzerToken, SegmentedTile } from '@manabi/core';
+import { oncePer } from '@manabi/core';
 
 // FR-238, #524: from the lexicon's tokens to tiles. The lexicon gives every reading of a word;
 // here the words around it choose between them.
@@ -281,7 +282,7 @@ const asName = (token: AnalyzerToken): AnalyzerToken => ({
 });
 
 /** The tokens with the reading that fits each one's place first, and the rest in `others`. */
-export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
+function chooseReadings(read: readonly AnalyzerToken[]): AnalyzerToken[] {
   const tokens = read.map((t, i) => (isGivenName(t, read[i - 1], read[i + 1]) ? asName(t) : t));
   const chosen: AnalyzerToken[] = [];
   const exclaimed = tokens.some((t) => /[¡!]/.test(t.surface));
@@ -319,6 +320,8 @@ export function disambiguate(read: readonly AnalyzerToken[]): AnalyzerToken[] {
   });
   return chosen;
 }
+/** Once per sentence: `segment` and `detectGrammar` both read its tokens so. */
+export const disambiguate = oncePer(chooseReadings);
 
 /** Words the lexicon and a learner sort differently: ella is a word, not a form of él. */
 const LEARNED_AS: Readonly<Record<string, string>> = {

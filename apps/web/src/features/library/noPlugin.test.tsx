@@ -58,7 +58,8 @@ function mount(page: 'characters' | 'word', which: Case) {
         ? Promise.reject(new Error('offline'))
         : Promise.resolve({ courses: [{ id: 3, plugin: 'xx' }] });
     }
-    if (url === '/api/v1/courses/{id}/path') return Promise.resolve({ sections: [] });
+    if (url === '/api/v1/courses/{id}/levels')
+      return Promise.resolve({ levels: [], current: null });
     if (url === '/api/v1/items/{key}') return Promise.resolve(word);
     return Promise.resolve({ items: [], nextCursor: null });
   };

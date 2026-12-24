@@ -51,16 +51,10 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) =>
-      lessons.startSession(
-        app.db,
-        scopedUserId(request),
-        request.params.id,
-        {
-          density: app.config.lessonCardDensity,
-          maxStage: app.config.refresherMaxStage,
-        },
-        app.config.challengeMinSentences,
-      ),
+      lessons.startSession(app.db, scopedUserId(request), request.params.id, {
+        density: app.config.lessonCardDensity,
+        maxStage: app.config.refresherMaxStage,
+      }),
   );
   // FR-051, FR-052, FR-053, NFR-20
   app.post(
@@ -99,7 +93,6 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         request.body,
         request.headers['idempotency-key'],
         app.config.srsIntervalHours,
-        app.config.challengeMinSentences,
       ),
   );
   // FR-024, FR-050
@@ -126,13 +119,7 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         },
       },
     },
-    async (request) =>
-      lessons.startTestOut(
-        app.db,
-        scopedUserId(request),
-        request.params.id,
-        app.config.challengeMinSentences,
-      ),
+    async (request) => lessons.startTestOut(app.db, scopedUserId(request), request.params.id),
   );
   // FR-259, FR-050
   app.post(
@@ -160,12 +147,7 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) =>
-      lessons.startSectionTestOut(
-        app.db,
-        scopedUserId(request),
-        request.params.id,
-        app.config.challengeMinSentences,
-      ),
+      lessons.startSectionTestOut(app.db, scopedUserId(request), request.params.id),
   );
   // FR-260
   app.put(
@@ -295,7 +277,6 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         request.body,
         request.headers['idempotency-key'],
         app.config.srsIntervalHours,
-        app.config.challengeMinSentences,
       ),
   );
   // FR-057, FR-050

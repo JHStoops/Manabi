@@ -76,10 +76,10 @@ export function listLearnedKanji(
   db: Queryable,
   userId: number,
   courseId: number,
-): Promise<ItemRow[]> {
+): Promise<{ key: string }[]> {
   return query(
     db,
-    `SELECT i.* FROM items i
+    `SELECT i.key FROM items i
       WHERE i.course_id = $2 AND i.type = 'kanji' AND i.archived_at IS NULL
         AND (SELECT min(p.stage) FROM item_progress p
               WHERE p.user_id = $1 AND p.item_id = i.id) >= 4
@@ -173,18 +173,20 @@ export function listExampleSentences(
        SELECT $2::bigint AS item_id
        UNION SELECT l.from_item_id FROM item_links l JOIN items w ON w.id = l.from_item_id
               WHERE l.to_item_id = $2 AND l.kind = 'contains' AND w.archived_at IS NULL
+     ), candidates AS (
+       -- By index, one kind at a time: an OR of the two would scan every sentence (NFR-01).
+       SELECT si.sentence_id AS id FROM sentence_items si JOIN uses u ON u.item_id = si.item_id
+       UNION SELECT id FROM sentences WHERE grammar ? $3
      )
      -- FR-239: the source credit shown with each sentence.
      SELECT s.id, s.text, s.translation, s.tokens,
             CASE WHEN s.source IS NOT NULL THEN jsonb_build_object('source', s.source,
               'attribution', s.attribution, 'edited', s.edited,
               'translationEdited', s.translation_edited) END AS credit
-       FROM sentences s
+       FROM candidates c
+       JOIN sentences s ON s.id = c.id
       WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
         AND s.review_status <> 'flagged'
-        AND (s.grammar ? $3
-             OR EXISTS (SELECT 1 FROM sentence_items si JOIN uses u ON u.item_id = si.item_id
-                         WHERE si.sentence_id = s.id))
         AND NOT coalesce(s.challenge_override,
               (SELECT rank FROM levels WHERE level_code = s.grammar_level_code)
               > coalesce((SELECT rank FROM levels WHERE level_code = s.vocab_level_code), -1),
