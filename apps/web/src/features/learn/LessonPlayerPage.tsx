@@ -26,8 +26,6 @@ import {
 } from '@manabi/core';
 import type {
   ActiveBooster,
-  Item,
-  Tile,
   UnlockedAchievement,
   AnswerText,
   ChoicePayload,
@@ -60,10 +58,11 @@ import { AnnotatedText } from '../text/AnnotatedText';
 import { LibraryLinksContext } from '../text/WordCard';
 import { BoosterChip } from './BoosterChip';
 import { LessonResults, Stat, Stats } from './LessonResults';
-import { lessonIcons } from './PathTrack';
 import { playerMode } from './playerModes';
 import type { PlayerModeId } from './playerModes';
+import { PlayerIntro } from './PlayerIntro';
 import { ReportAnswerButton } from './ReportAnswerButton';
+import { itemTile, newItems } from './teachingItems';
 
 import {
   LISTENING_SKIP_MS,
@@ -298,52 +297,6 @@ const SkipButton = styled(Button)`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
-/** What a lesson is, before it starts: its type's icon, its title and what it brings. */
-const Intro = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: ${({ theme }) => theme.spacing(4)};
-  text-align: center;
-  > span {
-    display: grid;
-    place-items: center;
-    width: 88px;
-    height: 88px;
-    margin-bottom: ${({ theme }) => theme.spacing(4)};
-    border-radius: 50%;
-    background: ${({ theme }) => wash(theme, theme.colors.primary, 14)};
-    color: ${({ theme }) => theme.colors.primary};
-  }
-  h1 {
-    margin-bottom: ${({ theme }) => theme.spacing(1)};
-  }
-  p {
-    margin: 0 0 ${({ theme }) => theme.spacing(2)};
-    color: ${({ theme }) => theme.colors.textMuted};
-  }
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: ${({ theme }) => theme.spacing(2)};
-    margin: ${({ theme }) => theme.spacing(3)} 0 ${({ theme }) => theme.spacing(5)};
-    padding: 0;
-    list-style: none;
-  }
-  li {
-    ${({ theme }) => panel(theme)};
-    padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
-    border-radius: ${({ theme }) => theme.radii.medium};
-    font-size: 1.375rem;
-    text-align: center;
-  }
-  li > span,
-  li [role='button'] {
-    justify-content: center;
-  }
-`;
-
 const Saved = styled.div`
   text-align: center;
 `;
@@ -358,25 +311,6 @@ const WordList = styled.ul`
     gap: ${({ theme }) => theme.spacing(2)};
   }
 `;
-
-/**
- * The distinct new items of these teaching cards, in card order. Refresher cards re-present items
- * from earlier lessons, so they are left out (FR-041, #256).
- */
-/**
- * FR-093 (owner decision on #76): text that is exactly one item is tappable as that item. Its
- * reading is its surface, so it gets no furigana (a meaning card does not show the reading).
- */
-const itemTile = (item: Item, term: string): Tile => ({
-  surface: term,
-  base: term,
-  reading: term,
-  itemId: item.id,
-});
-
-const newItems = (cards: readonly TeachingCardData[]) => [
-  ...new Map(cards.filter((c) => !c.refresher).map((c) => [c.item.id, c.item])).values(),
-];
 
 /** Product Spec section 6, FR-090: a teaching card's formation table; nothing when it has none. */
 function Formation({ rows, lang }: { rows: TeachingCardFields['formation']; lang: string }) {
@@ -729,8 +663,6 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
   const bodyRef = useRef<HTMLElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
 
-  // FR-245, FR-246: the topic or mode intro's beyond-the-path note, once dismissed, stays hidden.
-  const [beyondDismissed, setBeyondDismissed] = useState(false);
   // FR-169: the active booster's countdown; read again on the results, which may have earned one.
   const [booster, setBooster] = useState<ActiveBooster | null>(null);
   const atResults = phase === 'results';
@@ -1040,232 +972,13 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
     );
   } else if (phase === 'loading') {
     content = <p role="status">{t('app.loading')}</p>;
-  } else if (phase === 'intro' && review && session) {
+  } else if (phase === 'intro' && session) {
     content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('review.intro', { count: state.queue.length })}</p>
-      </>
+      <PlayerIntro session={session} heading={heading} plugin={plugin} left={state.queue.length} />
     );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'drill' in session && plugin) {
-    // Owner decision on #76: nothing is locked; an item beyond the learner's path says so here,
-    // once per drill, and its teaching card comes first.
-    content = (
-      <>
-        <h1>
-          {t('drill.title')}{' '}
-          <span lang={plugin.code}>
-            <AnnotatedText
-              plugin={plugin}
-              tiles={[
-                itemTile(
-                  session.item,
-                  plugin.teachingCard(session.item, session.sectionLevel).term,
-                ),
-              ]}
-            />
-          </span>
-        </h1>
-        <p>{t('drill.intro', { count: session.exercises.length })}</p>
-        {session.beyond && (
-          <p role="note">
-            {t('drill.beyond', { level: session.beyond.levelCode, unit: session.beyond.unitTitle })}
-          </p>
-        )}
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'topic' in session) {
-    // Owner decision on #288: nothing is locked; once per session, a dismissible note says
-    // when the session has words beyond the learner's path. Their teaching cards come first.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('topics.intro', { count: session.exercises.length })}</p>
-        {session.beyond && !beyondDismissed && (
-          <p role="note">
-            {t('topics.beyond', {
-              level: session.beyond.levelCode,
-              unit: session.beyond.unitTitle,
-            })}{' '}
-            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
-              {t('topics.dismiss')}
-            </Button>
-          </p>
-        )}
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'storyTitle' in session) {
-    // FR-253: nothing to teach first; the beyond note was shown on the story itself.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('stories.intro', { count: session.exercises.length })}</p>
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'studyList' in session) {
-    // FR-250, owner decision on #293: only learned items, so no teaching cards and no note.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('studyLists.intro', { count: session.exercises.length })}</p>
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'component' in session) {
-    // FR-248, owner decision on #294: as a topic session's intro, for a component's family.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('components.intro', { count: session.exercises.length })}</p>
-        {session.beyond && !beyondDismissed && (
-          <p role="note">
-            {t('components.beyond', {
-              level: session.beyond.levelCode,
-              unit: session.beyond.unitTitle,
-            })}{' '}
-            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
-              {t('components.dismiss')}
-            </Button>
-          </p>
-        )}
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'listening' in session) {
-    // FR-254, owner decision on #295: as a topic session's intro; the Japanese stays hidden
-    // until each answer, and words not learned yet get their teaching card first.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('listening.intro', { count: session.exercises.length })}</p>
-        {session.beyond && !beyondDismissed && (
-          <p role="note">
-            {t('listening.beyond', {
-              level: session.beyond.levelCode,
-              unit: session.beyond.unitTitle,
-            })}{' '}
-            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
-              {t('listening.dismiss')}
-            </Button>
-          </p>
-        )}
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'script' in session) {
-    // FR-252: only learned characters, so no teaching cards and no beyond note. The title is the
-    // plugin's, as given.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('characterPractice.intro', { count: session.exercises.length })}</p>
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'practiceMode' in session) {
-    // FR-246, owner decision on #290: nothing is locked; once per session, a dismissible note
-    // says when the path recommends the mode further on. The title is the plugin's, as given.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('practiceModes.intro', { count: session.exercises.length })}</p>
-        {session.beyond && !beyondDismissed && (
-          <p role="note">
-            {t('practiceModes.beyond', {
-              level: session.beyond.levelCode,
-              unit: session.beyond.unitTitle,
-            })}{' '}
-            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
-              {t('practiceModes.dismiss')}
-            </Button>
-          </p>
-        )}
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'challenge' in session) {
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>{t('challenge.intro', { count: session.exercises.length })}</p>
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'unitId' in session) {
-    // FR-024: a test-out names its unit, length and pass mark.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>
-          {t('testOut.intro', { count: session.exercises.length, pass: TEST_OUT_PASS_ACCURACY })}
-        </p>
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'sectionId' in session) {
-    // FR-259: a section test-out also says how many units it covers.
-    content = (
-      <>
-        <h1>{heading}</h1>
-        <p>
-          {t('testOut.sectionIntro', {
-            count: session.unitIds.length,
-            exercises: session.exercises.length,
-            pass: TEST_OUT_PASS_ACCURACY,
-          })}
-        </p>
-      </>
-    );
-    actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'lessonTitle' in session && plugin) {
-    // Product Spec section 4: the lesson's title, type and the items it will teach (a kanji has
-    // two cards, one item).
-    const items = newItems(session.teachingCards);
-    // FR-041 (#256): refreshers are not taught, so the intro only counts them.
-    const refreshers = new Set(
-      session.teachingCards.filter((c) => c.refresher).map((c) => c.item.id),
-    ).size;
-    const LessonIcon = lessonIcons[session.lessonType];
-    content = (
-      <Intro>
-        <span aria-hidden="true">
-          <LessonIcon size={44} />
-        </span>
-        <h1>{heading}</h1>
-        <p>{t(`learn.lessonType.${session.lessonType}`)}</p>
-        {/* FR-257: which of the lesson's rounds this is; the later ones only practise. */}
-        {'rounds' in session && (session.rounds ?? 1) > 1 && (
-          <>
-            <p>{t('player.round', { round: session.round, total: session.rounds })}</p>
-            {items.length === 0 && (
-              <p>{t('player.introPractice', { count: session.exercises.length })}</p>
-            )}
-          </>
-        )}
-        {/* A listening or unit review lesson teaches no new items. */}
-        {items.length > 0 && (
-          <>
-            <p>{t('player.intro', { count: items.length })}</p>
-            <ul lang={plugin.code}>
-              {items.map((item) => (
-                <li key={item.id}>
-                  <AnnotatedText
-                    plugin={plugin}
-                    tiles={[itemTile(item, plugin.teachingCard(item, session.sectionLevel).term)]}
-                  />
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {refreshers > 0 && <p>{t('player.introRefreshers', { count: refreshers })}</p>}
-      </Intro>
-    );
-    actionLabel = t('player.start');
+    // FR-260, FR-262: a resumed session has answers the server kept.
+    const resumed = Object.keys(savedAnswers(session)).length > 0;
+    actionLabel = t(resumed ? 'player.resume' : 'player.start');
   } else if (phase === 'teaching' && session && 'practiceMode' in session && plugin) {
     // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path (FR-249: or for
     // a picked option not learned yet), as given.
@@ -1389,19 +1102,6 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
       </Suspense>
     );
     actionLabel = phase === 'feedback' ? t('player.continue') : t('player.check');
-  }
-  // FR-260, FR-262: a resumed session says how far the learner had come.
-  const answered = session ? Object.keys(savedAnswers(session)).length : 0;
-  if (phase === 'intro' && !error && session && answered > 0) {
-    content = (
-      <>
-        {content}
-        <p role="note">
-          {t('player.resumed', { count: answered, total: session.exercises.length })}
-        </p>
-      </>
-    );
-    actionLabel = t('player.resume');
   }
   if (review && phase === 'feedback' && error) {
     actionLabel = t('player.retry');
