@@ -280,7 +280,11 @@ def participle(entry):
 
 
 # Two words written the same, where Wiktionary puts the less common one first.
-FIRST = {('засыпать', 'verb'): 'засыпа́ть'}  # to fall asleep; засы́пать is to cover
+FIRST = {
+    ('засыпать', 'verb'): 'засыпа́ть',  # to fall asleep; засы́пать is to cover
+    ('тупик', 'noun'): 'тупи́к',  # a dead end; ту́пик is a puffin
+    ('ведение', 'noun'): 'веде́ние',  # leading; ве́дение is knowledge
+}
 
 
 def common_first(entries):
@@ -418,8 +422,6 @@ def add_by_hand(lemmas, primary, level):
                     x.forms.append((bare(new) + form[len(bare(old)):], row))
             if pos == 'adjective':
                 x.forms = [(form, row) for form, row in x.forms if row[0] in CASES]
-        elif how.startswith('and '):  # чей-нибудь: чей with something after it
-            x.forms = [(form + how[4:], row) for form, row in lemmas[of, pos, False].forms]
     for w, pos in primary:
         if ' ' in w and (w, pos, False) not in lemmas:
             lemmas[w, pos, False] = Lemma(w, pos, False)
