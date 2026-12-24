@@ -24450,7 +24450,7 @@
     },
     "/api/v1/authoring/courses/{id}": {
       "get": {
-        "summary": "A course's sections, units and lessons in order, drafts included",
+        "summary": "A course's sections in order, each with its number of units",
         "tags": ["authoring"],
         "parameters": [
           {
@@ -24523,96 +24523,10 @@
                             "type": "string",
                             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
                           },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
+                          "unitCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
                           }
                         },
                         "required": [
@@ -24622,13 +24536,1857 @@
                           "position",
                           "title",
                           "levelCode",
-                          "units"
+                          "unitCount"
                         ],
                         "additionalProperties": false
                       }
                     }
                   },
                   "required": ["course", "sections"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authoring/sections/{id}": {
+      "get": {
+        "summary": "A section's units in order, drafts included, each with its number of lessons",
+        "tags": ["authoring"],
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "course": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "section": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "units": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "sectionId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "title": { "type": "string", "minLength": 1 },
+                          "status": { "type": "string", "enum": ["draft", "published"] },
+                          "lessonCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "sectionId",
+                          "key",
+                          "position",
+                          "title",
+                          "status",
+                          "lessonCount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["course", "section", "units"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Rename a section, change its level or move it to another position",
+        "tags": ["authoring"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string", "minLength": 1 },
+                  "levelCode": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$" },
+                  "position": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "course": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                        "title": { "type": "string", "minLength": 1 },
+                        "status": { "type": "string", "enum": ["draft", "published"] }
+                      },
+                      "required": [
+                        "id",
+                        "key",
+                        "targetLang",
+                        "baseLang",
+                        "plugin",
+                        "title",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sections": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "courseId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "title": { "type": "string", "minLength": 1 },
+                          "levelCode": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                          },
+                          "unitCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "courseId",
+                          "key",
+                          "position",
+                          "title",
+                          "levelCode",
+                          "unitCount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["course", "sections"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a section with its units and lessons; archived instead if it has progress",
+        "tags": ["authoring"],
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "course": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                        "title": { "type": "string", "minLength": 1 },
+                        "status": { "type": "string", "enum": ["draft", "published"] }
+                      },
+                      "required": [
+                        "id",
+                        "key",
+                        "targetLang",
+                        "baseLang",
+                        "plugin",
+                        "title",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sections": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "courseId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "title": { "type": "string", "minLength": 1 },
+                          "levelCode": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                          },
+                          "unitCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "courseId",
+                          "key",
+                          "position",
+                          "title",
+                          "levelCode",
+                          "unitCount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["course", "sections"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authoring/units/{id}": {
+      "get": {
+        "summary": "A unit's lessons in order, drafts included",
+        "tags": ["authoring"],
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "course": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "section": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "unit": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "lessons": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "unitId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "kana",
+                              "vocabulary",
+                              "kanji",
+                              "grammar",
+                              "listening",
+                              "unit_review"
+                            ]
+                          },
+                          "title": { "type": "string", "minLength": 1 },
+                          "status": { "type": "string", "enum": ["draft", "published"] }
+                        },
+                        "required": ["id", "unitId", "key", "position", "type", "title", "status"],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["course", "section", "unit", "lessons"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Rename, publish or unpublish a unit, or move it to another position",
+        "tags": ["authoring"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string", "minLength": 1 },
+                  "status": { "type": "string", "enum": ["draft", "published"] },
+                  "position": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "course": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "section": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "units": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "sectionId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "title": { "type": "string", "minLength": 1 },
+                          "status": { "type": "string", "enum": ["draft", "published"] },
+                          "lessonCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "sectionId",
+                          "key",
+                          "position",
+                          "title",
+                          "status",
+                          "lessonCount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["course", "section", "units"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a unit with its lessons; archived instead if it has progress",
+        "tags": ["authoring"],
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "course": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "section": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "units": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "sectionId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "title": { "type": "string", "minLength": 1 },
+                          "status": { "type": "string", "enum": ["draft", "published"] },
+                          "lessonCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "sectionId",
+                          "key",
+                          "position",
+                          "title",
+                          "status",
+                          "lessonCount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["course", "section", "units"],
                   "additionalProperties": false
                 }
               }
@@ -24928,96 +26686,10 @@
                             "type": "string",
                             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
                           },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
+                          "unitCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
                           }
                         },
                         "required": [
@@ -25027,798 +26699,7 @@
                           "position",
                           "title",
                           "levelCode",
-                          "units"
-                        ],
-                        "additionalProperties": false
-                      }
-                    }
-                  },
-                  "required": ["course", "sections"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/authoring/sections/{id}": {
-      "patch": {
-        "summary": "Rename a section, change its level or move it to another position",
-        "tags": ["authoring"],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "title": { "type": "string", "minLength": 1 },
-                  "levelCode": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$" },
-                  "position": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
-            "in": "path",
-            "name": "id",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "course": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "exclusiveMinimum": true,
-                          "maximum": 9007199254740991
-                        },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
-                      },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "sections": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "courseId": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "position": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
-                          },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "courseId",
-                          "key",
-                          "position",
-                          "title",
-                          "levelCode",
-                          "units"
-                        ],
-                        "additionalProperties": false
-                      }
-                    }
-                  },
-                  "required": ["course", "sections"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete a section with its units and lessons; archived instead if it has progress",
-        "tags": ["authoring"],
-        "parameters": [
-          {
-            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
-            "in": "path",
-            "name": "id",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "course": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "exclusiveMinimum": true,
-                          "maximum": 9007199254740991
-                        },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
-                      },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "sections": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "courseId": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "position": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
-                          },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "courseId",
-                          "key",
-                          "position",
-                          "title",
-                          "levelCode",
-                          "units"
+                          "unitCount"
                         ],
                         "additionalProperties": false
                       }
@@ -26075,402 +26956,12 @@
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
                         },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
+                        "title": { "type": "string" }
                       },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
+                      "required": ["id", "title"],
                       "additionalProperties": false
                     },
-                    "sections": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "courseId": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "position": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
-                          },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "courseId",
-                          "key",
-                          "position",
-                          "title",
-                          "levelCode",
-                          "units"
-                        ],
-                        "additionalProperties": false
-                      }
-                    }
-                  },
-                  "required": ["course", "sections"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/authoring/units/{id}": {
-      "patch": {
-        "summary": "Rename, publish or unpublish a unit, or move it to another position",
-        "tags": ["authoring"],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "title": { "type": "string", "minLength": 1 },
-                  "status": { "type": "string", "enum": ["draft", "published"] },
-                  "position": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
-            "in": "path",
-            "name": "id",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "course": {
+                    "section": {
                       "type": "object",
                       "properties": {
                         "id": {
@@ -26479,25 +26970,12 @@
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
                         },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
+                        "title": { "type": "string" }
                       },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
+                      "required": ["id", "title"],
                       "additionalProperties": false
                     },
-                    "sections": {
+                    "units": {
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -26508,7 +26986,7 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "courseId": {
+                          "sectionId": {
                             "type": "integer",
                             "minimum": 0,
                             "exclusiveMinimum": true,
@@ -26521,503 +26999,27 @@
                             "maximum": 9007199254740991
                           },
                           "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
-                          },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
+                          "status": { "type": "string", "enum": ["draft", "published"] },
+                          "lessonCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
                           }
                         },
                         "required": [
                           "id",
-                          "courseId",
+                          "sectionId",
                           "key",
                           "position",
                           "title",
-                          "levelCode",
-                          "units"
+                          "status",
+                          "lessonCount"
                         ],
                         "additionalProperties": false
                       }
                     }
                   },
-                  "required": ["course", "sections"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "bad_request",
-                            "validation_failed",
-                            "unauthenticated",
-                            "password_change_required",
-                            "forbidden",
-                            "not_found",
-                            "conflict",
-                            "idempotency_conflict",
-                            "payload_too_large",
-                            "rate_limited",
-                            "internal_error",
-                            "service_unavailable"
-                          ]
-                        },
-                        "message": { "type": "string", "minLength": 1 },
-                        "details": {}
-                      },
-                      "required": ["code", "message"],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["error"],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete a unit with its lessons; archived instead if it has progress",
-        "tags": ["authoring"],
-        "parameters": [
-          {
-            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
-            "in": "path",
-            "name": "id",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "course": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "exclusiveMinimum": true,
-                          "maximum": 9007199254740991
-                        },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
-                      },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "sections": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "courseId": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "exclusiveMinimum": true,
-                            "maximum": 9007199254740991
-                          },
-                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "position": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
-                          },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "courseId",
-                          "key",
-                          "position",
-                          "title",
-                          "levelCode",
-                          "units"
-                        ],
-                        "additionalProperties": false
-                      }
-                    }
-                  },
-                  "required": ["course", "sections"],
+                  "required": ["course", "section", "units"],
                   "additionalProperties": false
                 }
               }
@@ -27272,25 +27274,40 @@
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
                         },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
+                        "title": { "type": "string" }
                       },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
+                      "required": ["id", "title"],
                       "additionalProperties": false
                     },
-                    "sections": {
+                    "section": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "unit": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "lessons": {
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -27301,7 +27318,7 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "courseId": {
+                          "unitId": {
                             "type": "integer",
                             "minimum": 0,
                             "exclusiveMinimum": true,
@@ -27313,117 +27330,26 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
-                          "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
+                          "type": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                            "enum": [
+                              "kana",
+                              "vocabulary",
+                              "kanji",
+                              "grammar",
+                              "listening",
+                              "unit_review"
+                            ]
                           },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
-                          }
+                          "title": { "type": "string", "minLength": 1 },
+                          "status": { "type": "string", "enum": ["draft", "published"] }
                         },
-                        "required": [
-                          "id",
-                          "courseId",
-                          "key",
-                          "position",
-                          "title",
-                          "levelCode",
-                          "units"
-                        ],
+                        "required": ["id", "unitId", "key", "position", "type", "title", "status"],
                         "additionalProperties": false
                       }
                     }
                   },
-                  "required": ["course", "sections"],
+                  "required": ["course", "section", "unit", "lessons"],
                   "additionalProperties": false
                 }
               }
@@ -27680,25 +27606,40 @@
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
                         },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
+                        "title": { "type": "string" }
                       },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
+                      "required": ["id", "title"],
                       "additionalProperties": false
                     },
-                    "sections": {
+                    "section": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "unit": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "lessons": {
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -27709,7 +27650,7 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "courseId": {
+                          "unitId": {
                             "type": "integer",
                             "minimum": 0,
                             "exclusiveMinimum": true,
@@ -27721,117 +27662,26 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
-                          "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
+                          "type": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                            "enum": [
+                              "kana",
+                              "vocabulary",
+                              "kanji",
+                              "grammar",
+                              "listening",
+                              "unit_review"
+                            ]
                           },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
-                          }
+                          "title": { "type": "string", "minLength": 1 },
+                          "status": { "type": "string", "enum": ["draft", "published"] }
                         },
-                        "required": [
-                          "id",
-                          "courseId",
-                          "key",
-                          "position",
-                          "title",
-                          "levelCode",
-                          "units"
-                        ],
+                        "required": ["id", "unitId", "key", "position", "type", "title", "status"],
                         "additionalProperties": false
                       }
                     }
                   },
-                  "required": ["course", "sections"],
+                  "required": ["course", "section", "unit", "lessons"],
                   "additionalProperties": false
                 }
               }
@@ -28067,25 +27917,40 @@
                           "exclusiveMinimum": true,
                           "maximum": 9007199254740991
                         },
-                        "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                        "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                        "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                        "title": { "type": "string", "minLength": 1 },
-                        "status": { "type": "string", "enum": ["draft", "published"] }
+                        "title": { "type": "string" }
                       },
-                      "required": [
-                        "id",
-                        "key",
-                        "targetLang",
-                        "baseLang",
-                        "plugin",
-                        "title",
-                        "status"
-                      ],
+                      "required": ["id", "title"],
                       "additionalProperties": false
                     },
-                    "sections": {
+                    "section": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "unit": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "title": { "type": "string" }
+                      },
+                      "required": ["id", "title"],
+                      "additionalProperties": false
+                    },
+                    "lessons": {
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -28096,7 +27961,7 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
-                          "courseId": {
+                          "unitId": {
                             "type": "integer",
                             "minimum": 0,
                             "exclusiveMinimum": true,
@@ -28108,117 +27973,26 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
-                          "title": { "type": "string", "minLength": 1 },
-                          "levelCode": {
+                          "type": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                            "enum": [
+                              "kana",
+                              "vocabulary",
+                              "kanji",
+                              "grammar",
+                              "listening",
+                              "unit_review"
+                            ]
                           },
-                          "units": {
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "properties": {
-                                "id": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "sectionId": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "exclusiveMinimum": true,
-                                  "maximum": 9007199254740991
-                                },
-                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                                "position": {
-                                  "type": "integer",
-                                  "minimum": 0,
-                                  "maximum": 9007199254740991
-                                },
-                                "title": { "type": "string", "minLength": 1 },
-                                "status": { "type": "string", "enum": ["draft", "published"] },
-                                "lessons": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "object",
-                                    "properties": {
-                                      "id": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "unitId": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "exclusiveMinimum": true,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "key": {
-                                        "type": "string",
-                                        "maxLength": 200,
-                                        "pattern": "^\\S+$"
-                                      },
-                                      "position": {
-                                        "type": "integer",
-                                        "minimum": 0,
-                                        "maximum": 9007199254740991
-                                      },
-                                      "type": {
-                                        "type": "string",
-                                        "enum": [
-                                          "kana",
-                                          "vocabulary",
-                                          "kanji",
-                                          "grammar",
-                                          "listening",
-                                          "unit_review"
-                                        ]
-                                      },
-                                      "title": { "type": "string", "minLength": 1 },
-                                      "status": { "type": "string", "enum": ["draft", "published"] }
-                                    },
-                                    "required": [
-                                      "id",
-                                      "unitId",
-                                      "key",
-                                      "position",
-                                      "type",
-                                      "title",
-                                      "status"
-                                    ],
-                                    "additionalProperties": false
-                                  }
-                                }
-                              },
-                              "required": [
-                                "id",
-                                "sectionId",
-                                "key",
-                                "position",
-                                "title",
-                                "status",
-                                "lessons"
-                              ],
-                              "additionalProperties": false
-                            }
-                          }
+                          "title": { "type": "string", "minLength": 1 },
+                          "status": { "type": "string", "enum": ["draft", "published"] }
                         },
-                        "required": [
-                          "id",
-                          "courseId",
-                          "key",
-                          "position",
-                          "title",
-                          "levelCode",
-                          "units"
-                        ],
+                        "required": ["id", "unitId", "key", "position", "type", "title", "status"],
                         "additionalProperties": false
                       }
                     }
                   },
-                  "required": ["course", "sections"],
+                  "required": ["course", "section", "unit", "lessons"],
                   "additionalProperties": false
                 }
               }
@@ -30207,6 +29981,55 @@
                       ],
                       "additionalProperties": false
                     },
+                    "parents": {
+                      "type": "object",
+                      "properties": {
+                        "course": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "section": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "unit": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["course", "section", "unit"],
+                      "additionalProperties": false
+                    },
                     "items": {
                       "type": "array",
                       "items": {
@@ -30329,7 +30152,7 @@
                       }
                     }
                   },
-                  "required": ["lesson", "items", "refreshers", "exercises"],
+                  "required": ["lesson", "parents", "items", "refreshers", "exercises"],
                   "additionalProperties": false
                 }
               }
@@ -30638,6 +30461,55 @@
                       ],
                       "additionalProperties": false
                     },
+                    "parents": {
+                      "type": "object",
+                      "properties": {
+                        "course": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "section": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "unit": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["course", "section", "unit"],
+                      "additionalProperties": false
+                    },
                     "items": {
                       "type": "array",
                       "items": {
@@ -30760,7 +30632,7 @@
                       }
                     }
                   },
-                  "required": ["lesson", "items", "refreshers", "exercises"],
+                  "required": ["lesson", "parents", "items", "refreshers", "exercises"],
                   "additionalProperties": false
                 }
               }
@@ -31070,6 +30942,55 @@
                       ],
                       "additionalProperties": false
                     },
+                    "parents": {
+                      "type": "object",
+                      "properties": {
+                        "course": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "section": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "unit": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["course", "section", "unit"],
+                      "additionalProperties": false
+                    },
                     "items": {
                       "type": "array",
                       "items": {
@@ -31192,7 +31113,7 @@
                       }
                     }
                   },
-                  "required": ["lesson", "items", "refreshers", "exercises"],
+                  "required": ["lesson", "parents", "items", "refreshers", "exercises"],
                   "additionalProperties": false
                 }
               }
@@ -32849,6 +32770,55 @@
                       ],
                       "additionalProperties": false
                     },
+                    "parents": {
+                      "type": "object",
+                      "properties": {
+                        "course": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "section": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        },
+                        "unit": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "title": { "type": "string" }
+                          },
+                          "required": ["id", "title"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["course", "section", "unit"],
+                      "additionalProperties": false
+                    },
                     "items": {
                       "type": "array",
                       "items": {
@@ -32971,7 +32941,7 @@
                       }
                     }
                   },
-                  "required": ["lesson", "items", "refreshers", "exercises"],
+                  "required": ["lesson", "parents", "items", "refreshers", "exercises"],
                   "additionalProperties": false
                 }
               }

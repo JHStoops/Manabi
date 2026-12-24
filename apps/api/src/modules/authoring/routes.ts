@@ -2,11 +2,13 @@ import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
   apiErrorSchema,
   authoringIdParamsSchema,
-  courseTreeSchema,
+  courseLevelSchema,
   createLessonRequestSchema,
   createSectionRequestSchema,
   createUnitRequestSchema,
   emptyQuerySchema,
+  sectionLevelSchema,
+  unitLevelSchema,
   updateLessonRequestSchema,
   updateSectionRequestSchema,
   updateUnitRequestSchema,
@@ -24,25 +26,55 @@ const errors = {
 const tags = ['authoring'];
 const querystring = emptyQuerySchema;
 const params = authoringIdParamsSchema;
-const response = { 200: courseTreeSchema, ...errors };
+const courseLevel = { 200: courseLevelSchema, ...errors };
+const sectionLevel = { 200: sectionLevelSchema, ...errors };
+const unitLevel = { 200: unitLevelSchema, ...errors };
 
 /**
- * FR-220, FR-225: the course tree editor. The auth guard requires the admin role for everything
- * under /authoring (FR-006). Every change answers with the course's whole tree.
+ * FR-220, FR-225, #520: the editor of a course, one level at a time. The auth guard requires the admin role for everything
+ * under /authoring (FR-006). Every change answers with the level it changed.
  */
 export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get(
     '/authoring/courses/:id',
     {
       schema: {
-        summary: "A course's sections, units and lessons in order, drafts included",
+        summary: "A course's sections in order, each with its number of units",
         tags,
         querystring,
         params,
-        response,
+        response: courseLevel,
       },
     },
-    async (request) => authoring.getTree(app.db, request.params.id),
+    async (request) => authoring.getCourseLevel(app.db, request.params.id),
+  );
+
+  app.get(
+    '/authoring/sections/:id',
+    {
+      schema: {
+        summary: "A section's units in order, drafts included, each with its number of lessons",
+        tags,
+        querystring,
+        params,
+        response: sectionLevel,
+      },
+    },
+    async (request) => authoring.getSectionLevel(app.db, request.params.id),
+  );
+
+  app.get(
+    '/authoring/units/:id',
+    {
+      schema: {
+        summary: "A unit's lessons in order, drafts included",
+        tags,
+        querystring,
+        params,
+        response: unitLevel,
+      },
+    },
+    async (request) => authoring.getUnitLevel(app.db, request.params.id),
   );
 
   app.post(
@@ -54,7 +86,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         querystring,
         params,
         body: createSectionRequestSchema,
-        response,
+        response: courseLevel,
       },
     },
     async (request) => authoring.createSection(app.db, request.params.id, request.body),
@@ -69,7 +101,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         querystring,
         params,
         body: updateSectionRequestSchema,
-        response,
+        response: courseLevel,
       },
     },
     async (request) => authoring.updateSection(app.db, request.params.id, request.body),
@@ -83,7 +115,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         tags,
         querystring,
         params,
-        response,
+        response: courseLevel,
       },
     },
     async (request) => authoring.deleteSection(app.db, request.params.id),
@@ -97,7 +129,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         tags,
         querystring,
         body: createUnitRequestSchema,
-        response,
+        response: sectionLevel,
       },
     },
     async (request) => authoring.createUnit(app.db, request.body),
@@ -112,7 +144,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         querystring,
         params,
         body: updateUnitRequestSchema,
-        response,
+        response: sectionLevel,
       },
     },
     async (request) => authoring.updateUnit(app.db, request.params.id, request.body),
@@ -126,7 +158,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         tags,
         querystring,
         params,
-        response,
+        response: sectionLevel,
       },
     },
     async (request) => authoring.deleteUnit(app.db, request.params.id),
@@ -140,7 +172,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         tags,
         querystring,
         body: createLessonRequestSchema,
-        response,
+        response: unitLevel,
       },
     },
     async (request) => authoring.createLesson(app.db, request.body),
@@ -155,7 +187,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         querystring,
         params,
         body: updateLessonRequestSchema,
-        response,
+        response: unitLevel,
       },
     },
     async (request) => authoring.updateLesson(app.db, request.params.id, request.body),
@@ -169,7 +201,7 @@ export const authoringRoutes: FastifyPluginAsyncZod = async (app) => {
         tags,
         querystring,
         params,
-        response,
+        response: unitLevel,
       },
     },
     async (request) => authoring.deleteLesson(app.db, request.params.id),

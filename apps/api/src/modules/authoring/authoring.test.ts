@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import type { CourseTree } from '@manabi/core';
+import type { CourseLevel, SectionLevel, UnitLevel } from '@manabi/core';
 import { query } from '../../db/db';
 import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
@@ -9,11 +9,11 @@ import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 import type { NewUser } from '../auth/queries';
 
-// API tests for the course tree editor (issue #41): FR-006, FR-022, FR-220, FR-225.
+// API tests for the course editor (#41, #520): FR-006, FR-022, FR-220, FR-225.
 
 const PASSWORD = 'correct horse battery';
 
-describeWithDb('authoring course tree API', () => {
+describeWithDb('authoring course API', () => {
   const pool = useTestDatabase();
   let current: TestApp | undefined;
   let app: FastifyInstance;
@@ -58,51 +58,64 @@ describeWithDb('authoring course tree API', () => {
     return app.inject({ method, url: `/api/v1${url}`, payload, ...session });
   }
 
-  /** Sends a change as the admin, expects 200 and returns the tree it answers with. */
+  /** Sends a request as the admin, expects 200 and returns the level it answers with. */
   let admin: object;
-  async function ok(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', url: string, payload?: object) {
+  async function ok<Level = UnitLevel>(
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    url: string,
+    payload?: object,
+  ) {
     const response = await call(admin, method, url, payload);
     expect([response.statusCode, response.statusCode === 200 || response.json()]).toEqual([
       200,
       true,
     ]);
-    return response.json<CourseTree>();
+    return response.json<Level>();
   }
 
-  /** "section/unit/lesson (status)" for every row of the tree, in order. */
-  const outline = (tree: CourseTree) =>
-    tree.sections.flatMap((s) => [
-      s.title,
-      ...s.units.flatMap((u) => [
-        `${s.title}/${u.title} (${u.status})`,
-        ...u.lessons.map((l) => `${s.title}/${u.title}/${l.title} (${l.status})`),
-      ]),
-    ]);
+  /** "section/unit/lesson (status)" for every row of the course, in order, level by level. */
+  async function outline(courseId: number): Promise<string[]> {
+    const rows: string[] = [];
+    const { sections } = await ok<CourseLevel>('GET', `/authoring/courses/${courseId}`);
+    for (const s of sections) {
+      rows.push(s.title);
+      const { units } = await ok<SectionLevel>('GET', `/authoring/sections/${s.id}`);
+      expect(units).toHaveLength(s.unitCount);
+      for (const u of units) {
+        rows.push(`${s.title}/${u.title} (${u.status})`);
+        const { lessons } = await ok('GET', `/authoring/units/${u.id}`);
+        expect(lessons).toHaveLength(u.lessonCount);
+        rows.push(...lessons.map((l) => `${s.title}/${u.title}/${l.title} (${l.status})`));
+      }
+    }
+    return rows;
+  }
 
   /** A course with section N5, unit Greetings and lessons a, b, c; returns the ids. */
   async function buildTree() {
     const courseId = await seedCourse(pool());
-    let tree = await ok('POST', `/authoring/courses/${courseId}/sections`, {
+    const { sections } = await ok<CourseLevel>('POST', `/authoring/courses/${courseId}/sections`, {
       slug: 'n5',
       title: 'N5',
       levelCode: 'N5',
     });
-    const sectionId = tree.sections[0]!.id;
-    tree = await ok('POST', '/authoring/units', {
+    const sectionId = sections[0]!.id;
+    const { units } = await ok<SectionLevel>('POST', '/authoring/units', {
       sectionId,
       slug: 'greetings',
       title: 'Greetings',
     });
-    const unitId = tree.sections[0]!.units[0]!.id;
+    const unitId = units[0]!.id;
+    let lessons: UnitLevel['lessons'] = [];
     for (const slug of ['a', 'b', 'c']) {
-      tree = await ok('POST', '/authoring/lessons', {
+      ({ lessons } = await ok('POST', '/authoring/lessons', {
         unitId,
         slug,
         type: 'vocabulary',
         title: slug,
-      });
+      }));
     }
-    const [a, b, c] = tree.sections[0]!.units[0]!.lessons.map((l) => l.id);
+    const [a, b, c] = lessons.map((l) => l.id);
     return { courseId, sectionId, unitId, a: a!, b: b!, c: c! };
   }
 
@@ -115,6 +128,8 @@ describeWithDb('authoring course tree API', () => {
     const { session } = await as({ username: 'aiko' });
     const attempts = [
       call(session, 'GET', `/authoring/courses/${ids.courseId}`),
+      call(session, 'GET', `/authoring/sections/${ids.sectionId}`),
+      call(session, 'GET', `/authoring/units/${ids.unitId}`),
       call(session, 'POST', `/authoring/courses/${ids.courseId}/sections`, {
         slug: 'n4',
         title: 'N4',
@@ -139,7 +154,7 @@ describeWithDb('authoring course tree API', () => {
       call(session, 'DELETE', `/authoring/lessons/${ids.a}`),
     ];
     for (const response of await Promise.all(attempts)) expect(response.statusCode).toBe(403);
-    expect(outline(await ok('GET', `/authoring/courses/${ids.courseId}`))).toEqual([
+    expect(await outline(ids.courseId)).toEqual([
       'N5',
       'N5/Greetings (draft)',
       'N5/Greetings/a (draft)',
@@ -157,11 +172,31 @@ describeWithDb('authoring course tree API', () => {
     );
     expect(lesson).toEqual({ key: 'ja-en:n5:greetings:c', position: 2 });
 
-    await ok('PATCH', `/authoring/sections/${ids.sectionId}`, { title: 'Basics', levelCode: 'N4' });
-    await ok('PATCH', `/authoring/units/${ids.unitId}`, { title: 'Hello' });
-    let tree = await ok('PATCH', `/authoring/lessons/${ids.b}`, { title: 'B', type: 'grammar' });
-    expect(tree.sections[0]).toMatchObject({ title: 'Basics', levelCode: 'N4' });
-    expect(tree.sections[0]!.units[0]!.lessons[1]).toMatchObject({ title: 'B', type: 'grammar' });
+    // Each change answers with the level it changed (#520).
+    const inCourse = await ok<CourseLevel>('PATCH', `/authoring/sections/${ids.sectionId}`, {
+      title: 'Basics',
+      levelCode: 'N4',
+    });
+    expect(inCourse.course.id).toBe(ids.courseId);
+    expect(inCourse.sections).toMatchObject([{ title: 'Basics', levelCode: 'N4', unitCount: 1 }]);
+    const inSection = await ok<SectionLevel>('PATCH', `/authoring/units/${ids.unitId}`, {
+      title: 'Hello',
+    });
+    expect(inSection).toMatchObject({
+      course: { id: ids.courseId },
+      section: { id: ids.sectionId, title: 'Basics' },
+      units: [{ title: 'Hello', lessonCount: 3 }],
+    });
+    const inUnit = await ok('PATCH', `/authoring/lessons/${ids.b}`, {
+      title: 'B',
+      type: 'grammar',
+    });
+    expect(inUnit).toMatchObject({
+      course: { id: ids.courseId },
+      section: { id: ids.sectionId, title: 'Basics' },
+      unit: { id: ids.unitId, title: 'Hello' },
+    });
+    expect(inUnit.lessons[1]).toMatchObject({ title: 'B', type: 'grammar' });
     // FR-257: a new type brings its number of rounds; keeping the type keeps the lesson's own.
     const rounds = () => query(pool(), `SELECT rounds FROM lessons WHERE id = $1`, [ids.b]);
     expect(await rounds()).toEqual([{ rounds: 3 }]);
@@ -182,15 +217,18 @@ describeWithDb('authoring course tree API', () => {
     ).toBe(404);
 
     // Without progress, deleting removes the rows.
-    tree = await ok('DELETE', `/authoring/lessons/${ids.a}`);
-    expect(outline(tree)).toEqual([
+    await ok('DELETE', `/authoring/lessons/${ids.a}`);
+    expect(await outline(ids.courseId)).toEqual([
       'Basics',
       'Basics/Hello (draft)',
       'Basics/Hello/B (draft)',
       'Basics/Hello/c (draft)',
     ]);
-    tree = await ok('DELETE', `/authoring/sections/${ids.sectionId}`);
-    expect(tree.sections).toEqual([]);
+    const emptied = await ok<CourseLevel>('DELETE', `/authoring/sections/${ids.sectionId}`);
+    expect(emptied.sections).toEqual([]);
+    for (const gone of [`sections/${ids.sectionId}`, `units/${ids.unitId}`, 'courses/999999']) {
+      expect((await call(admin, 'GET', `/authoring/${gone}`)).statusCode).toBe(404);
+    }
     const [left] = await query<{ n: number }>(
       pool(),
       `SELECT (SELECT count(*) FROM sections) + (SELECT count(*) FROM units)
@@ -201,19 +239,21 @@ describeWithDb('authoring course tree API', () => {
 
   it('reorders siblings and stores positions in the new order (FR-220)', async () => {
     const ids = await buildTree();
-    let tree = await ok('PATCH', `/authoring/lessons/${ids.c}`, { position: 0 });
-    expect(tree.sections[0]!.units[0]!.lessons.map((l) => [l.title, l.position])).toEqual([
+    let level = await ok('PATCH', `/authoring/lessons/${ids.c}`, { position: 0 });
+    expect(level.lessons.map((l) => [l.title, l.position])).toEqual([
       ['c', 0],
       ['a', 1],
       ['b', 2],
     ]);
     // A position past the end moves to the end.
-    tree = await ok('PATCH', `/authoring/lessons/${ids.c}`, { position: 99 });
-    expect(tree.sections[0]!.units[0]!.lessons.map((l) => l.title)).toEqual(['a', 'b', 'c']);
+    level = await ok('PATCH', `/authoring/lessons/${ids.c}`, { position: 99 });
+    expect(level.lessons.map((l) => l.title)).toEqual(['a', 'b', 'c']);
 
     await ok('POST', '/authoring/units', { sectionId: ids.sectionId, slug: 'food', title: 'Food' });
-    tree = await ok('PATCH', `/authoring/units/${ids.unitId}`, { position: 1 });
-    expect(tree.sections[0]!.units.map((u) => [u.title, u.position])).toEqual([
+    const { units } = await ok<SectionLevel>('PATCH', `/authoring/units/${ids.unitId}`, {
+      position: 1,
+    });
+    expect(units.map((u) => [u.title, u.position])).toEqual([
       ['Food', 0],
       ['Greetings', 1],
     ]);
@@ -223,8 +263,10 @@ describeWithDb('authoring course tree API', () => {
       title: 'Kana',
       levelCode: 'kana',
     });
-    tree = await ok('PATCH', `/authoring/sections/${ids.sectionId}`, { position: 1 });
-    expect(tree.sections.map((s) => [s.title, s.position])).toEqual([
+    const { sections } = await ok<CourseLevel>('PATCH', `/authoring/sections/${ids.sectionId}`, {
+      position: 1,
+    });
+    expect(sections.map((s) => [s.title, s.position])).toEqual([
       ['Kana', 0],
       ['N5', 1],
     ]);
@@ -369,9 +411,9 @@ describeWithDb('authoring course tree API', () => {
 
     it('archives a lesson with progress instead of deleting it (FR-225)', async () => {
       const before = await progress();
-      let tree = await ok('DELETE', `/authoring/lessons/${ids.a}`);
-      tree = await ok('DELETE', `/authoring/lessons/${ids.b}`);
-      expect(tree.sections[0]!.units[0]!.lessons.map((l) => l.title)).toEqual(['c']);
+      let level = await ok('DELETE', `/authoring/lessons/${ids.a}`);
+      level = await ok('DELETE', `/authoring/lessons/${ids.b}`);
+      expect(level.lessons.map((l) => l.title)).toEqual(['c']);
       const rows = await query<{ id: number; archived: boolean }>(
         pool(),
         `SELECT id, archived_at IS NOT NULL AS archived FROM lessons ORDER BY id`,
@@ -390,11 +432,11 @@ describeWithDb('authoring course tree API', () => {
         type: 'kana',
         title: 'd',
       });
-      tree = await ok('PATCH', `/authoring/lessons/${ids.c}`, { position: 1 });
-      expect(tree.sections[0]!.units[0]!.lessons.map((l) => l.title)).toEqual(['d', 'c']);
+      level = await ok('PATCH', `/authoring/lessons/${ids.c}`, { position: 1 });
+      expect(level.lessons.map((l) => l.title)).toEqual(['d', 'c']);
       // A unit holding archived progress is archived too.
-      tree = await ok('DELETE', `/authoring/units/${ids.unitId}`);
-      expect(tree.sections[0]!.units).toEqual([]);
+      const { units } = await ok<SectionLevel>('DELETE', `/authoring/units/${ids.unitId}`);
+      expect(units).toEqual([]);
       const [unit] = await query<{ archived: boolean }>(
         pool(),
         `SELECT archived_at IS NOT NULL AS archived FROM units WHERE id = $1`,

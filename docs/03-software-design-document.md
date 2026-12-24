@@ -291,8 +291,10 @@ The web app uses only the public REST API under `/api/v1`, so a mobile client ge
 | Profile | `GET /me/stats`, `GET /me/achievements`, `POST /me/achievements/seen`, `GET /me/export`, `DELETE /me` |
 | Reports | `POST /answer-reports` |
 | Admin | `/admin/users`, `/admin/invites`, `/admin/imports`, `GET /admin/activity`, `GET /admin/system` (version, storage, last backup), `POST /admin/backups` (a pg_dump into the dumps folder, in the worker) |
-| Authoring | `/authoring/courses`, `/authoring/units`, `/authoring/lessons`, `/authoring/items`, `/authoring/exercises`, `/authoring/sentences`, `/authoring/word-lists`, `/authoring/audio`, `/authoring/reports`, `/authoring/pack/import`, `/authoring/pack/export` |
+| Authoring | `/authoring/courses`, `/authoring/sections`, `/authoring/units`, `/authoring/lessons`, `/authoring/items`, `/authoring/exercises`, `/authoring/sentences`, `/authoring/word-lists`, `/authoring/audio`, `/authoring/reports`, `/authoring/pack/import`, `/authoring/pack/export` |
 | Health | `GET /healthz` (no auth) |
+
+The content editor reads a course one level at a time: `GET /authoring/courses/:id` gives its sections, `/authoring/sections/:id` a section's units and `/authoring/units/:id` a unit's lessons, each with the titles above it and, for sections and units, a count of their children. A write on a section, unit or lesson answers with the level that lists it.
 
 Role checks are enforced per route group: `/admin` needs admin, `/authoring` needs admin as well; there is no separate author role.
 

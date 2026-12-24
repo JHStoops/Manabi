@@ -78,9 +78,9 @@ export function AnswerReportsInbox() {
 
   return (
     <Section aria-labelledby="answer-reports">
-      <h2 id="answer-reports" ref={headingRef} tabIndex={-1}>
+      <h1 id="answer-reports" ref={headingRef} tabIndex={-1}>
         {t('authoring.reports.heading')}
-      </h2>
+      </h1>
       {/* One live region, there from the start, so each outcome is announced. */}
       <p role="status">{message}</p>
       {error && <p role="alert">{error}</p>}

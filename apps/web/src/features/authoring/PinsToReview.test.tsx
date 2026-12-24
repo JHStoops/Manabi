@@ -52,10 +52,9 @@ function show(lists: PinToReview[][]) {
   return api;
 }
 
-it('shows nothing while no pin needs review', async () => {
-  const api = show([[]]);
-  await waitFor(() => expect(api.GET).toHaveBeenCalled());
-  expect(screen.queryByRole('heading', { name: 'Pins to review' })).toBeNull();
+it('says when no pin needs a review', async () => {
+  show([[]]);
+  expect(await screen.findByText('No pins need a review.')).toBeTruthy();
 });
 
 it('keeps a pin, and removes item and lesson pins through their own delete', async () => {

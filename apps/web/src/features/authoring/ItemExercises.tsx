@@ -60,9 +60,9 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
   const headingId = `item-exercises-${itemId}`;
   return (
     <Section aria-labelledby={headingId}>
-      <h4 id={headingId} ref={heading} tabIndex={-1}>
+      <h3 id={headingId} ref={heading} tabIndex={-1}>
         <MixedText text={t('authoring.items.exercises', { key: itemKey })} />
-      </h4>
+      </h3>
       <p>{t('authoring.items.exercisesHint')}</p>
       {message && <p role="alert">{message}</p>}
       <p role="status">{status}</p>

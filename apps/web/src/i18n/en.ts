@@ -532,7 +532,7 @@ export const en = {
     },
   },
   // Admin console and password reset (#23).
-  // FR-220, FR-225: the course tree editor.
+  // FR-220, FR-225, #520: the content editor.
   authoring: {
     recording: {
       heading: 'Recording',
@@ -554,9 +554,16 @@ export const en = {
     },
     course: 'Course',
     sections: 'Sections',
-    unitsOf: 'Units of {{title}}',
-    lessonsOf: 'Lessons of {{title}}',
-    unit: 'Unit',
+    units: 'Units',
+    lessons: 'Lessons',
+    unitCount_one: '{{count}} unit',
+    unitCount_other: '{{count}} units',
+    lessonCount_one: '{{count}} lesson',
+    lessonCount_other: '{{count}} lessons',
+    courses: 'Courses',
+    tools: 'Tools',
+    breadcrumbs: 'Breadcrumbs',
+    empty: 'Nothing here yet.',
     dragHint: 'Drag a row, or use the arrow buttons, to change its order.',
     status: { draft: 'Draft', published: 'Published' },
     publish: 'Publish',
@@ -577,9 +584,7 @@ export const en = {
     title: 'Title',
     type: 'Type',
     level: 'Level',
-    addSection: 'Add section',
-    addUnitTo: 'Add unit to {{title}}',
-    addLessonTo: 'Add lesson to {{title}}',
+    add: { sections: 'Add section', units: 'Add unit', lessons: 'Add lesson' },
     items: {
       heading: 'Items',
       search: 'Key contains',
@@ -666,8 +671,6 @@ export const en = {
       confirmResegment: 'Replace the tiles with a fresh segmentation of the text?',
       saved: 'Saved.',
     },
-    editLesson: 'Edit {{title}}',
-    editShort: 'Edit',
     // FR-229: the answer reports inbox.
     reports: {
       heading: 'Answer reports',
@@ -695,8 +698,9 @@ export const en = {
       more: 'Show more reports',
     },
     // #305: report pins kept with author edits when their answers moved to the item.
-    pinsToReview: {
+    pins: {
       heading: 'Pins to review',
+      none: 'No pins need a review.',
       hint: 'These report pins could not move to item-level answers without losing something. Keep a pin if it is still wanted, or remove it.',
       reasons: {
         edited:
@@ -715,7 +719,6 @@ export const en = {
   },
   // FR-223, FR-224, Product Spec section 11: the lesson editor.
   lessonEditor: {
-    back: 'Back to the course tree',
     preview: 'Preview',
     previewNote: 'Preview: nothing is recorded.',
     typeAndStatus: '{{type}}, {{status}}.',

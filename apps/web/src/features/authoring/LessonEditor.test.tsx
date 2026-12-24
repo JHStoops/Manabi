@@ -245,7 +245,23 @@ describe('ExerciseForm', () => {
   });
 });
 
+/** Where the lesson is, for the breadcrumbs (#520). */
+const parents = {
+  course: { id: 7, title: 'Japanese' },
+  section: { id: 5, title: 'N5' },
+  unit: { id: 1, title: 'Greetings' },
+};
+
 describe('LessonEditorPage', () => {
+  it('leads back to its unit (#520)', async () => {
+    const editor = { lesson, parents, items: [], refreshers: [], exercises: [] };
+    page({ GET: jest.fn(() => Promise.resolve(editor)) });
+    const nav = await screen.findByRole('navigation', { name: 'Breadcrumbs' });
+    expect(within(nav).getByRole('link', { name: 'Greetings' }).getAttribute('href')).toBe(
+      '/authoring/units/1',
+    );
+  });
+
   const lesson = {
     id: 3,
     unitId: 1,
@@ -289,6 +305,7 @@ describe('LessonEditorPage', () => {
           lesson,
           items: [],
           refreshers: [],
+          parents,
           exercises: [pin(8, false), pin(9, true)],
         }),
       ),
@@ -319,6 +336,7 @@ describe('LessonEditorPage', () => {
           lesson: { ...lesson, plugin: 'es', sectionLevel: 'A1' },
           items: [agua],
           refreshers: [],
+          parents,
           exercises: [],
         }),
       ),
@@ -330,7 +348,7 @@ describe('LessonEditorPage', () => {
 
   // #270: refresher items, apart from the new items, sent to their own endpoint.
   it('orders and removes refresher items, and shows why one was refused', async () => {
-    const editor = { lesson, items: [fire], refreshers: [water, fire], exercises: [] };
+    const editor = { lesson, parents, items: [fire], refreshers: [water, fire], exercises: [] };
     const api = {
       GET: jest.fn(() => Promise.resolve(editor)),
       PUT: jest
@@ -363,7 +381,7 @@ describe('LessonEditorPage', () => {
 
   // #391: a second tap while the first move is saving must not be computed from the old order.
   it('disables the item pickers while a move is saving (#391)', async () => {
-    const editor = { lesson, items: [water, fire], refreshers: [], exercises: [] };
+    const editor = { lesson, parents, items: [water, fire], refreshers: [], exercises: [] };
     let finish: (value: unknown) => void = () => {};
     const api = {
       GET: jest.fn(() => Promise.resolve(editor)),
@@ -398,6 +416,7 @@ describe('LessonEditorPage', () => {
       },
       items: [],
       refreshers: [],
+      parents,
       exercises: [],
     };
     const api = {

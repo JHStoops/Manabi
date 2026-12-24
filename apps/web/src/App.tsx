@@ -22,6 +22,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import './i18n';
 import { CelebrationHost } from './features/achievements/CelebrationHost';
+import { TOOLS } from './features/authoring/tools';
 import { CelebrationProvider, CelebrationScope } from './state/celebrations';
 import { PathSectionProvider } from './state/pathSection';
 import { CourseSelector } from './CourseSelector';
@@ -58,6 +59,8 @@ const SocialPage = lazy(() => import('./features/social/SocialPage'));
 const ProfilePage = lazy(() => import('./features/profile/ProfilePage'));
 const AdminPage = lazy(() => import('./features/admin/AdminPage'));
 const AuthoringPage = lazy(() => import('./features/authoring/AuthoringPage'));
+const AuthoringLevelPage = lazy(() => import('./features/authoring/LevelPage'));
+const AuthoringToolPage = lazy(() => import('./features/authoring/ToolPage'));
 const LessonEditorPage = lazy(() => import('./features/authoring/LessonEditorPage'));
 // Password reset by emailed link (#23).
 const ForgotPasswordPage = lazy(() => import('./features/auth/ForgotPasswordPage'));
@@ -394,6 +397,21 @@ export function App() {
               <Route element={<RequireAdmin />}>
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/authoring" element={<AuthoringPage />} />
+                {/* #520: one page per level of a course, and one per tool. */}
+                {(['course', 'section', 'unit'] as const).map((level) => (
+                  <Route
+                    key={level}
+                    path={`/authoring/${level}s/:id`}
+                    element={<AuthoringLevelPage of={level} />}
+                  />
+                ))}
+                {TOOLS.map((tool) => (
+                  <Route
+                    key={tool}
+                    path={`/authoring/${tool}`}
+                    element={<AuthoringToolPage key={tool} tool={tool} />}
+                  />
+                ))}
                 <Route path="/authoring/lessons/:lessonId" element={<LessonEditorPage />} />
               </Route>
               <Route path="*" element={<Navigate to="/learn" replace />} />

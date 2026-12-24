@@ -44,9 +44,9 @@ function progressOf(username: string) {
   });
 }
 
-/** Fills and submits one of the course tree's add forms. */
+/** Fills and submits a page's add form. */
 async function add(page: Page, form: string, fields: Record<string, string>) {
-  const scope = page.getByRole('group', { name: form });
+  const scope = page.getByRole('form', { name: form });
   for (const [label, value] of Object.entries(fields)) {
     if (label === 'Type') await scope.getByRole('combobox', { name: label }).selectOption(value);
     else await scope.getByLabel(label, { exact: true }).fill(value);
@@ -62,20 +62,30 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   const adminCookies = await page.context().cookies();
 
   // FR-220: a new section, unit and lesson; units and lessons start as drafts.
+  // Each level is a page of its own (#520).
   await page.goto('/authoring');
+  await page.getByRole('link', { name: 'Japanese for English speakers' }).click();
   await add(page, 'Add section', { Key: key, Title: section, Level: 'kana' });
-  await add(page, `Add unit to ${section}`, { Key: key, Title: unit });
-  await add(page, `Add lesson to ${unit}`, { Key: key, Title: lesson, Type: 'kana' });
-  const lessonRow = page.getByRole('listitem', { name: lesson, exact: true });
-  await expect(lessonRow).toContainText('Draft');
+  await page.getByRole('link', { name: section }).click();
+  await add(page, 'Add unit', { Key: key, Title: unit });
   // FR-225: the unit is published first, so the lesson's own draft state is what hides it.
   const unitRow = page.getByRole('listitem', { name: unit, exact: true });
-  // The unit's own button comes before its lessons' in the row.
-  await unitRow.getByRole('button', { name: 'Publish', exact: true }).first().click();
-  await expect(unitRow.getByRole('button', { name: 'Unpublish' })).toHaveCount(1);
+  await unitRow.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(unitRow.getByRole('button', { name: 'Unpublish' })).toBeVisible();
+  await unitRow.getByRole('link', { name: unit }).click();
+  await add(page, 'Add lesson', { Key: key, Title: lesson, Type: 'kana' });
+  const lessonRow = page.getByRole('listitem', { name: lesson, exact: true });
+  await expect(lessonRow).toContainText('Draft');
+  const unitPage = page.url();
 
   // FR-223: two of the fixture's kana as its new items.
-  await lessonRow.getByRole('link', { name: `Edit ${lesson}` }).click();
+  await lessonRow.getByRole('link', { name: lesson }).click();
+  await page.waitForURL(/\/authoring\/lessons\/\d+$/);
+  // The breadcrumbs lead back up, and the back button returns to the lesson.
+  const breadcrumbs = page.getByRole('navigation', { name: 'Breadcrumbs' });
+  await breadcrumbs.getByRole('link', { name: section }).click();
+  await expect(page.getByRole('heading', { level: 1, name: section })).toBeVisible();
+  await page.goBack();
   const lessonId = Number(/\/authoring\/lessons\/(\d+)$/.exec(page.url())![1]);
   const newItems = page.getByRole('region', { name: 'New items' });
   await newItems.getByLabel('Find items by key').fill('ja:kana:');
@@ -123,7 +133,7 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   // FR-225: the admin publishes the lesson.
   await page.context().clearCookies();
   await page.context().addCookies(adminCookies);
-  await page.goto('/authoring');
+  await page.goto(unitPage);
   await lessonRow.getByRole('button', { name: 'Publish', exact: true }).click();
   await expect(lessonRow.getByRole('button', { name: 'Unpublish' })).toBeVisible();
 
