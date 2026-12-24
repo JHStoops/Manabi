@@ -16,11 +16,11 @@ the day the extract was downloaded.
 | File                   | What it is                                                           |
 | ---------------------- | -------------------------------------------------------------------- |
 | `manifest.json`        | Version, licence, attribution and homepage (stored on every run)     |
-| `forms.tsv.gz`         | 320,780 forms with 545,367 readings of 42,948 base words             |
+| `forms.tsv.gz`         | 320,780 forms with 545,336 readings of 42,948 base words             |
 | `entries.jsonl.gz`     | 57,741 entries for 56,850 words, 15,554 entries marked common        |
 | `extra-entries.tsv`    | By hand: listed words that Wiktionary lacks or has only as a form    |
 | `phrase-stress.tsv`    | By hand: the stress of words in phrases where two are possible       |
-| `primary-meanings.tsv` | By hand: the first meanings of 1,682 entries                         |
+| `primary-meanings.tsv` | By hand: the first meanings of 1,683 entries                         |
 | `build.py`             | Makes the two `.gz` files; shares its code for meanings with Spanish |
 
 "Listed" below means in `../kelly-ru/` (9,636 words).
