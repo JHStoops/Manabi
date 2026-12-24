@@ -155,17 +155,19 @@ Apply database migrations with `npm run migrate` (needs `DATABASE_URL`). Migrati
 
 ### Releasing a version
 
-Merging a new version number to `main` is the release; there is no tag to push. In a pull request, set the version and commit the changed `package.json` and `package-lock.json`:
+Merging a new version number to `main` is the release; there is no tag to push. In a pull request, set the version:
 
 ```sh
 npm version 0.9.0 --no-git-tag-version
 ```
 
+In [CHANGELOG.md](CHANGELOG.md), rename "Unreleased" to the version and its date, add an empty "Unreleased" above it, and update the links at the bottom. Commit it with the changed `package.json` and `package-lock.json`.
+
 After the merge, once all checks pass on `main`, CI publishes the Docker image (`0.9.0` and `latest`), then the `v0.9.0` tag and GitHub release that the Proxmox script installs. A version such as `0.9.0-rc.1` is a pre-release: `latest` and the Proxmox script skip it. Merges that leave the version alone release nothing.
 
 ## Docs
 
-Planning documents (PRD, Product Spec, SDD, SRS) are indexed in [docs/README.md](docs/README.md). Deployment is described in [deploy/README.md](deploy/README.md). Coding agents: read [CLAUDE.md](CLAUDE.md).
+[CHANGELOG.md](CHANGELOG.md) lists what changed in each version. Planning documents (PRD, Product Spec, SDD, SRS) are indexed in [docs/README.md](docs/README.md). Deployment is described in [deploy/README.md](deploy/README.md). Coding agents: read [CLAUDE.md](CLAUDE.md).
 
 ## License
 
