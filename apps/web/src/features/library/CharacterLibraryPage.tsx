@@ -1,12 +1,13 @@
 import { Button, MixedText, Segmented, VisuallyHidden } from '../../ui';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CHARACTER_PRACTICE_MIN, STAGE_BANDS } from '@manabi/core';
-import type { CharacterScriptEntry, LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
+import type { LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
-import { useApi, useSettings } from '../../state/session';
+import { useSettings } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
 import { Practice } from './PracticeLink';
@@ -112,27 +113,20 @@ const characterOf = (item: LibraryItem) =>
 
 export default function CharacterLibraryPage() {
   const { t } = useTranslation();
-  const api = useApi();
   const { pathname } = useLocation();
   const { activeCourseId } = useSettings();
   // FR-252: the plugin's scripts to practise; a failed load shows no section.
-  const [scripts, setScripts] = useState<CharacterScriptEntry[]>([]);
-  useEffect(() => {
-    setScripts([]);
-    if (activeCourseId === null) return;
-    let current = true;
-    api
-      .GET('/api/v1/courses/{id}/character-practice', {
-        params: { path: { id: String(activeCourseId) } },
-      })
-      .then(
-        (list) => current && setScripts(list.scripts),
-        () => undefined,
-      );
-    return () => {
-      current = false;
-    };
-  }, [api, activeCourseId]);
+  const { data: scripts } = useLoaded(
+    (api) =>
+      activeCourseId === null
+        ? null
+        : api
+            .GET('/api/v1/courses/{id}/character-practice', {
+              params: { path: { id: String(activeCourseId) } },
+            })
+            .then((list) => list.scripts),
+    [activeCourseId],
+  );
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const [kind, setKind] = useState<Kind>('kanji');
@@ -173,7 +167,7 @@ export default function CharacterLibraryPage() {
       <PageTitle title={t(`characters.title.${kind}`)} />
       <h1>{t(`characters.title.${kind}`)}</h1>
       {/* FR-252: practise a script's learned characters; the title is the plugin's, as given. */}
-      {scripts.length > 0 && (
+      {scripts && scripts.length > 0 && (
         <Practising aria-labelledby="character-practice">
           <h2 id="character-practice">{t('characterPractice.heading')}</h2>
           {scripts.map((script) =>

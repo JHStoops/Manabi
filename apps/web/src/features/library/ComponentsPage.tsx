@@ -1,9 +1,8 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ComponentEntry } from '@manabi/core';
-import { apiErrorMessage } from '../auth/ui';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
-import { useApi, useSettings } from '../../state/session';
+import { useSettings } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { BackLink } from './BackLink';
 import { Card, Grid } from './TopicsPage';
 import { PageTitle } from '../../state/pageTitle';
@@ -15,28 +14,21 @@ import { MixedText } from '../../ui';
 
 export default function ComponentsPage() {
   const { t } = useTranslation();
-  const api = useApi();
   const { activeCourseId } = useSettings();
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
-  const [components, setComponents] = useState<ComponentEntry[] | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    setComponents(null);
-    setProblem(null);
-    if (activeCourseId === null) return;
-    let current = true;
-    api
-      .GET('/api/v1/courses/{id}/components', { params: { path: { id: String(activeCourseId) } } })
-      .then(
-        (list) => current && setComponents(list.components),
-        (err) => current && setProblem(apiErrorMessage(t, err)),
-      );
-    return () => {
-      current = false;
-    };
-  }, [api, activeCourseId, t]);
+  const { data: components, problem } = useLoaded(
+    (api) =>
+      activeCourseId === null
+        ? null
+        : api
+            .GET('/api/v1/courses/{id}/components', {
+              params: { path: { id: String(activeCourseId) } },
+            })
+            .then((list) => list.components),
+    [activeCourseId],
+  );
 
   if (activeCourseId === null) return <p>{t('components.noCourse')}</p>;
   if (problem) return <p role="alert">{problem}</p>;

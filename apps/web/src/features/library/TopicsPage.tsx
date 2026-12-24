@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { Topic } from '@manabi/core';
-import { apiErrorMessage } from '../auth/ui';
-import { useApi, useSettings } from '../../state/session';
+import { useSettings } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { fieldEdge, panel, tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
 import { PageTitle } from '../../state/pageTitle';
@@ -51,21 +49,12 @@ export const Card = styled(Link)`
 
 export default function TopicsPage() {
   const { t } = useTranslation();
-  const api = useApi();
   const { activeCourseId } = useSettings();
-  const [topics, setTopics] = useState<Topic[] | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    let current = true;
-    api.GET('/api/v1/topics').then(
-      (list) => current && setTopics(list.topics),
-      (err) => current && setProblem(apiErrorMessage(t, err)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, t]);
+  const { data: topics, problem } = useLoaded(
+    (api) => api.GET('/api/v1/topics').then((list) => list.topics),
+    [],
+  );
 
   if (activeCourseId === null) return <p>{t('topics.noCourse')}</p>;
   if (problem) return <p role="alert">{problem}</p>;

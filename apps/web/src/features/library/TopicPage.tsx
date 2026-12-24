@@ -1,13 +1,11 @@
 import { Actions } from './layout';
 import { panel } from '../../theme';
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { TopicDetail } from '@manabi/core';
-import { apiErrorMessage } from '../auth/ui';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
-import { useApi } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { BackLink } from './BackLink';
 import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
@@ -49,26 +47,15 @@ export const Words = styled.ul`
 
 export default function TopicPage() {
   const { t } = useTranslation();
-  const api = useApi();
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const { key = '' } = useParams();
   const { pathname } = useLocation();
-  const [topic, setTopic] = useState<TopicDetail | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    let current = true;
-    setTopic(null);
-    setProblem(null);
-    api.GET('/api/v1/topics/{key}', { params: { path: { key } } }).then(
-      (found) => current && setTopic(found),
-      (err) => current && setProblem(apiErrorMessage(t, err)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, key, t]);
+  const { data: topic, problem } = useLoaded(
+    (api) => api.GET('/api/v1/topics/{key}', { params: { path: { key } } }),
+    [key],
+  );
 
   if (problem) return <p role="alert">{problem}</p>;
   if (plugin === null && pluginStatus === 'none') return <p>{t('topics.noCourse')}</p>;

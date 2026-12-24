@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
@@ -7,6 +7,7 @@ import { STUDY_LIST_NAME_MAX } from '@manabi/core';
 import type { StudyListSummary } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { panel, tapTarget } from '../../theme';
 import { Button, Field, focusOnMount } from '../../ui';
 import { BackLink } from './BackLink';
@@ -162,21 +163,22 @@ export default function StudyListsPage() {
   const api = useApi();
   const { activeCourseId } = useSettings();
   const heading = useRef<HTMLHeadingElement>(null);
-  const [lists, setLists] = useState<StudyListSummary[] | null>(null);
   const [name, setName] = useState('');
-  const [problem, setProblem] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (activeCourseId === null) return;
-    let current = true;
-    api.GET('/api/v1/study-lists', { params: { query: { courseId: activeCourseId } } }).then(
-      (found) => current && setLists(found.lists),
-      (err) => current && setProblem(apiErrorMessage(t, err)),
-    );
-    return () => {
-      current = false;
-    };
-  }, [api, activeCourseId, t]);
+  const {
+    data: lists,
+    setData: setLists,
+    problem,
+    setProblem,
+  } = useLoaded(
+    (api) =>
+      activeCourseId === null
+        ? null
+        : api
+            .GET('/api/v1/study-lists', { params: { query: { courseId: activeCourseId } } })
+            .then((found) => found.lists),
+    [activeCourseId],
+  );
 
   if (activeCourseId === null) return <p>{t('studyLists.noCourse')}</p>;
   if (!lists) return problem ? <p role="alert">{problem}</p> : <p>{t('app.loading')}</p>;

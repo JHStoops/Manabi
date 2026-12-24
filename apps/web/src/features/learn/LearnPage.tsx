@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTheme } from '@emotion/react';
 import { Link } from 'react-router-dom';
@@ -6,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, CheckCircle2, Flame, Snowflake } from 'lucide-react';
 import type { CoursePath, ReviewSummary } from '@manabi/core';
 import { useApi } from '../../state/session';
+import { useLoaded } from '../useLoaded';
 import { useSwitchCourse } from '../../state/switchCourse';
 import { ledgeOf, panel, pressable, readableOn, tapTarget, useMediaQuery, well } from '../../theme';
 import { Button, MixedText, Select } from '../../ui';
@@ -354,21 +354,7 @@ function DailyGoal() {
 }
 
 /** The review summary; null while loading. A failure leaves its cards out; the path still shows. */
-function useReviewSummary() {
-  const api = useApi();
-  const [summary, setSummary] = useState<ReviewSummary | null>(null);
-  useEffect(() => {
-    let current = true;
-    api.GET('/api/v1/reviews/summary').then(
-      (loaded) => current && setSummary(loaded),
-      () => {},
-    );
-    return () => {
-      current = false;
-    };
-  }, [api]);
-  return summary;
-}
+const useReviewSummary = () => useLoaded((api) => api.GET('/api/v1/reviews/summary'), []).data;
 
 /** FR-113, FR-115, FR-168: the reviews due and a way in; it suggests, and never blocks a lesson. */
 function DueReviews({ summary }: { summary: ReviewSummary }) {
