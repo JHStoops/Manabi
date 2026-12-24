@@ -9,7 +9,8 @@ export const READINGS: Readonly<Record<string, string>> = {
   был: 'verb past m imperfective/быть/',
   были: 'verb past p imperfective/быть/бы́ли|noun nominative p f inanimate/быль/бы́ли|noun accusative p f inanimate/быль/бы́ли|noun genitive s f inanimate/быль/бы́ли|noun prepositional s f inanimate/быль/бы́ли|noun dative s f inanimate/быль/бы́ли',
   было: 'verb past n imperfective/быть/бы́ло|particle/было/бы́ло',
-  в: 'preposition/в/|noun nominative s m inanimate/в/',
+  в: 'preposition/в/|noun nominative s m inanimate/в/|noun nominative s m inanimate/В/',
+  ведёт: 'verb present 3s imperfective/вести/',
   весна: 'noun nominative s f inanimate/весна/весна́',
   весы: 'noun nominative p m inanimate/вес/ве́сы|noun accusative p m inanimate/вес/ве́сы|noun nominative p m inanimate/весы/весы́|noun accusative p m inanimate/весы/весы́|noun nominative p m inanimate proper/Весы/Весы́|noun accusative p m inanimate proper/Весы/Весы́',
   вечер: 'noun nominative s m inanimate/вечер/ве́чер|noun accusative s m inanimate/вечер/ве́чер',
@@ -124,8 +125,11 @@ export const READINGS: Readonly<Record<string, string>> = {
     'adjective nominative p/остальной/остальны́е|adjective accusative p/остальной/остальны́е|noun nominative p n inanimate/остальное/остальны́е|noun accusative p n inanimate/остальное/остальны́е',
   открытие:
     'noun nominative s n inanimate/открытие/откры́тие|noun accusative s n inanimate/открытие/откры́тие',
+  ошибки:
+    'noun nominative p f inanimate/ошибка/оши́бки|noun accusative p f inanimate/ошибка/оши́бки|noun genitive s f inanimate/ошибка/оши́бки',
   пахнет: 'verb present 3s imperfective/пахнуть/па́хнет|verb future 3s perfective/пахнуть/пахнёт',
   перенесли: 'verb past p perfective/перенести/перенесли́',
+  пещере: 'noun prepositional s f inanimate/пещера/пеще́ре|noun dative s f inanimate/пещера/пеще́ре',
   по: 'preposition/по/|noun nominative s n inanimate proper/По/',
   поезд: 'noun nominative s m inanimate/поезд/по́езд|noun accusative s m inanimate/поезд/по́езд',
   пожалуй: 'adverb/пожалуй/пожа́луй|verb imperative s perfective/пожаловать/пожа́луй',
@@ -175,10 +179,12 @@ export const READINGS: Readonly<Record<string, string>> = {
   там: 'particle/там/|adverb/там/',
   танцующая:
     'verb participle present active nominative f/танцевать/танцу́ющая|adjective nominative f/танцующий/танцу́ющая',
+  тексте: 'noun prepositional s m inanimate/текст/те́ксте',
   том: 'determiner prepositional m/тот/|determiner prepositional n/тот/|noun nominative s m inanimate/том/|noun accusative s m inanimate/том/',
   тома: 'noun nominative p m inanimate/том/тома́|noun accusative p m inanimate/том/тома́|noun genitive s m inanimate/том/то́ма',
   тренировку: 'noun accusative s f inanimate/тренировка/трениро́вку',
   три: 'number nominative/три/|number accusative/три/|verb imperative s imperfective/тереть/',
+  тропа: 'noun nominative s f inanimate/тропа/тропа́|noun genitive s m inanimate/троп/тро́па',
   ты: 'pronoun nominative/ты/',
   тётя: 'noun nominative s f animate/тётя/',
   у: 'preposition/у/|noun nominative s n inanimate/у/',
@@ -197,6 +203,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   ходите: 'verb imperative p imperfective/ходить/ходи́те|verb present 2p imperfective/ходить/хо́дите',
   хорошо: 'adverb/хорошо/хорошо́|adjective short n/хороший/хорошо́',
   хочу: 'verb present 1s imperfective/хотеть/хочу́',
+  цветут: 'verb present 3p imperfective/цвести/цвету́т',
   цветы:
     'noun nominative p m inanimate/цвет/цветы́|noun nominative p m inanimate/цветок/цветы́|noun accusative p m inanimate/цвет/цветы́|noun accusative p m inanimate/цветок/цветы́',
   чай: 'noun nominative s m inanimate/чай/|noun accusative s m inanimate/чай/|interjection/чай/|verb imperative s imperfective/чаять/',
@@ -216,4 +223,6 @@ export const READINGS: Readonly<Record<string, string>> = {
   эту: 'determiner accusative f/этот/э́ту|noun accusative s f inanimate/эта/э́ту',
   я: 'pronoun nominative/я/',
   яблоко: 'noun nominative s n inanimate/яблоко/я́блоко|noun accusative s n inanimate/яблоко/я́блоко',
+  яблони:
+    'noun nominative p f inanimate/яблонь/я́блони|noun nominative p f inanimate/яблоня/я́блони|noun accusative p f inanimate/яблонь/я́блони|noun accusative p f inanimate/яблоня/я́блони|noun genitive s f inanimate/яблонь/я́блони|noun genitive s f inanimate/яблоня/я́блони|noun prepositional s f inanimate/яблонь/я́блони|noun dative s f inanimate/яблонь/я́блони',
 };

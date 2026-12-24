@@ -146,6 +146,7 @@ const RARE: ReadonlySet<string> = new Set([
   'а pronoun',
   'виски́ noun',
   'ве́сы noun',
+  'бы́ли noun',
   'роды́ noun',
   'пожа́луй verb',
   'уби́т adjective',
@@ -175,7 +176,7 @@ const RARE: ReadonlySet<string> = new Set([
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
 const RARE_BASES = words(
-  'деть чаять гот воздуха усталь леса старое новое зубрила урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
+  'деть чаять гот воздуха усталь леса старое новое зубрила урка минуть лучшее находятся лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный троп яблонь',
 );
 
 /** Present participles that are words of their own; the others are forms of their verb. */
