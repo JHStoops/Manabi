@@ -1,0 +1,1114 @@
+# B1 unit 109. Plan: content/ru-en/plan/b1.md.
+key: ru-en:b1:accident
+section: ru-en:b1-2
+title: Accidents
+status: published
+lessons:
+  - key: ru-en:b1:accident:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:травма
+      - ru:word:перелом
+      - ru:word:синяк
+      - ru:word:несчастный_случай
+      - ru:word:происшествие
+      - ru:word:удар
+      - ru:word:ударить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: страх
+              match: awfully
+              item: ru:word:страх
+            - term: стра́шный
+              match: terrible
+              item: ru:word:страшный
+            - term: боя́ться
+              match: to fear
+              item: ru:word:бояться
+            - term: испу́г
+              match: fright
+              item: ru:word:испуг
+            - term: напуга́ть
+              match: to frighten
+              item: ru:word:напугать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: оби́деться
+              match: to take offense
+              item: ru:word:обидеться
+            - term: оби́да
+              match: resentment
+              item: ru:word:обида
+            - term: оби́дно
+              match: offensively
+              item: ru:word:обидно
+            - term: разочарова́ние
+              match: disappointment
+              item: ru:word:разочарование
+            - term: уста́лость
+              match: weariness
+              item: ru:word:усталость
+  - key: ru-en:b1:accident:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:ударять
+      - ru:word:спасти
+      - ru:word:спасать
+      - ru:word:спастись
+      - ru:word:спасаться
+      - ru:word:экстренный
+      - ru:word:срочно
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ужа́сный
+              match: terrible
+              item: ru:word:ужасный
+            - term: ужа́сно
+              match: terribly
+              item: ru:word:ужасно
+            - term: печа́льный
+              match: sad
+              item: ru:word:печальный
+            - term: сты́дно
+              match: one is ashamed
+              item: ru:word:стыдно
+            - term: волнова́ться
+              match: to worry
+              item: ru:word:волноваться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: одино́кий
+              match: solitary
+              item: ru:word:одинокий
+            - term: жале́ть
+              match: to feel sorry
+              item: ru:word:жалеть
+            - term: неприя́тность
+              match: slovenliness
+              item: ru:word:неприятность
+            - term: надое́сть
+              match: to bore
+              item: ru:word:надоесть
+            - term: сомнева́ться
+              match: to doubt
+              item: ru:word:сомневаться
+  - key: ru-en:b1:accident:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:немедленно
+      - ru:word:немедленный
+      - ru:word:страдать
+      - ru:word:зубной_врач
+      - ru:word:разбить
+      - ru:word:разбиться
+      - ru:word:разбивать
+      - ru:word:разбиваться
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: волнова́ть
+              match: to agitate
+              item: ru:word:волновать
+            - term: беспоко́иться
+              match: to worry
+              item: ru:word:беспокоиться
+            - term: беспоко́ить
+              match: to bother
+              item: ru:word:беспокоить
+            - term: серди́ться
+              match: to be angry
+              item: ru:word:сердиться
+            - term: обижа́ться
+              match: to take offense
+              item: ru:word:обижаться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: надоеда́ть
+              match: to bore
+              item: ru:word:надоедать
+            - term: отверну́ться
+              match: to turn away
+              item: ru:word:отвернуться
+            - term: страх
+              match: awfully
+              item: ru:word:страх
+            - term: стра́шный
+              match: terrible
+              item: ru:word:страшный
+            - term: боя́ться
+              match: to fear
+              item: ru:word:бояться
+  - key: ru-en:b1:accident:razbil-razbilsya
+    type: grammar
+    title: He broke the cup, the cup broke
+    status: published
+    items:
+      - ru:grammar:razbil-razbilsya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Anton broke the cup.”?
+          options:
+            - text: Анто́н разби́л ча́шку.
+            - text: Анто́н разби́лся ча́шку.
+            - text: Анто́н разби́л ча́шка.
+            - text: Анто́н разби́лась ча́шку.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The cup broke.”?
+          options:
+            - text: Ча́шка разби́лась.
+            - text: Ча́шка разби́ла.
+            - text: Ча́шка разби́лся.
+            - text: Ча́шку разби́лась.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “My glass broke. (стака́н: it happened to me)”?'
+          options:
+            - text: Мне разби́л стака́н.
+            - text: Я разби́лся стака́н.
+            - text: У меня́ разби́лся стака́н.
+            - text: У меня́ разби́л стака́н.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “All the people were saved. (escaped)”?
+          options:
+            - text: Все лю́ди спасли́.
+            - text: Все лю́ди спа́сся.
+            - text: Всех люде́й спасли́сь.
+            - text: Все лю́ди спасли́сь.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Врачи́ спасли́ ребёнка.” mean?
+          options:
+            - text: The child was looking for the doctors.
+            - text: The doctors saved the child.
+            - text: The doctors' child was saved.
+            - text: The child became a doctor.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Дверь сама́ откры́лась.” mean?
+          options:
+            - text: She opened the door herself.
+            - text: The door was open.
+            - text: He opened the door himself.
+            - text: The door opened by itself.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Окно́ ___!” Which form fits?
+          options:
+            - text: разби́ло
+            - text: разби́лась
+            - text: разби́лось
+            - text: разби́ть
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Кто ___ таре́лку?” Which form fits?
+          options:
+            - text: разби́лся
+            - text: разби́л
+            - text: разби́лась
+            - text: разби́ться
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Он ___ но́гу.” Which verb fits?
+          options:
+            - text: слома́л
+            - text: разби́лся
+            - text: слома́лся
+            - text: спа́сся
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “У меня́ разби́лась ча́шка” sounds as if you…
+          options:
+            - text: did it on purpose
+            - text: didn't mean to
+            - text: are very glad
+            - text: bought a new one
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Who broke the window?
+          before: 'Кто '
+          after: ' окно́?'
+          accept:
+            - text: разби́л
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The plate fell and broke.
+          before: 'Таре́лка упа́ла и '
+          after: .
+          accept:
+            - text: разби́лась
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She saved my life.
+          before: 'Она́ '
+          after: ' мне жизнь.'
+          accept:
+            - text: спасла́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We rescued a kitten.
+          before: 'Мы '
+          after: ' котёнка.'
+          accept:
+            - text: спасли́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My mirror broke.
+          before: 'У меня́ разби́лось '
+          after: .
+          accept:
+            - text: зе́ркало
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Be careful, don't break the glasses! (to a friend, once)
+          before: 'Осторо́жно, не '
+          after: ' стака́ны!'
+          accept:
+            - text: разбе́й
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (зе́ркало, вчера́)
+          word: разби́ться
+          accept:
+            - text: разби́лось
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (мы, вчера́, … ча́шку)
+          word: разби́ть
+          accept:
+            - text: разби́ли
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (она́, вчера́, … соба́ку)
+          word: спасти́
+          accept:
+            - text: спасла́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The children broke our window.
+          answer:
+            text: Дети разбили наше окно.
+            tiles:
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: разбили
+                base: разбить
+                reading: разби́ли
+                item: ru:word:разбить
+              - surface: наше
+                base: наш
+                reading: на́ше
+                item: ru:word:наш
+              - surface: окно
+                base: окно
+                reading: окно́
+                item: ru:word:окно
+          distractors:
+            - surface: разбились
+              base: разбиться
+              reading: разби́лись
+              item: ru:word:разбиться
+            - surface: окна
+              base: окно
+              reading: о́кна
+              item: ru:word:окно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Grandma's favorite cup broke.
+          answer:
+            text: У бабушки разбилась любимая чашка.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: бабушки
+                base: бабушка
+                reading: ба́бушки
+                item: ru:word:бабушка
+              - surface: разбилась
+                base: разбиться
+                reading: разби́лась
+                item: ru:word:разбиться
+              - surface: любимая
+                base: любимый
+                reading: люби́мая
+                item: ru:word:любимый
+              - surface: чашка
+                base: чашка
+                reading: ча́шка
+                item: ru:word:чашка
+          distractors:
+            - surface: разбила
+              base: разбить
+              reading: разби́ла
+              item: ru:word:разбить
+            - surface: бабушка
+              base: бабушка
+              reading: ба́бушка
+              item: ru:word:бабушка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The police saved the boy.
+          answer:
+            text: Полиция спасла мальчика.
+            tiles:
+              - surface: полиция
+                base: полиция
+                reading: поли́ция
+                item: ru:word:полиция
+              - surface: спасла
+                base: спасти
+                reading: спасла́
+                item: ru:word:спасти
+              - surface: мальчика
+                base: мальчик
+                reading: ма́льчика
+                item: ru:word:мальчик
+          distractors:
+            - surface: спаслась
+              base: спастись
+              reading: спасла́сь
+              item: ru:word:спастись
+            - surface: мальчик
+              base: мальчик
+              reading: ма́льчик
+              item: ru:word:мальчик
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 1
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bottle fell from the table and broke.
+          answer:
+            text: Бутылка упала со стола и разбилась.
+            tiles:
+              - surface: бутылка
+                base: бутылка
+                reading: буты́лка
+                item: ru:word:бутылка
+              - surface: упала
+                base: упасть
+                reading: упа́ла
+                item: ru:word:упасть
+              - surface: со
+                base: с
+                reading: со
+                item: ru:word:с
+              - surface: стола
+                base: стол
+                reading: стола́
+                item: ru:word:стол
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: разбилась
+                base: разбиться
+                reading: разби́лась
+                item: ru:word:разбиться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ru-en:b1:accident:nuzhen-nuzhna
+    type: grammar
+    title: I need a doctor, I need help
+    status: published
+    items:
+      - ru:grammar:nuzhen-nuzhna
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I need a doctor.”?
+          options:
+            - text: Я ну́жен врача́.
+            - text: Мне ну́жен врач.
+            - text: Мне ну́жно врач.
+            - text: Меня́ ну́жен врач.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We need help.”?
+          options:
+            - text: Нам нужна́ по́мощь.
+            - text: Нам ну́жен по́мощь.
+            - text: Мы нужна́ по́мощь.
+            - text: Нам ну́жно по́мощи.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He needs time.”?
+          options:
+            - text: Ему́ ну́жен вре́мя.
+            - text: Он ну́жно вре́мя.
+            - text: Ему́ нужна́ вре́мя.
+            - text: Ему́ ну́жно вре́мя.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you need money? (polite)”?
+          options:
+            - text: Вам ну́жно де́ньги?
+            - text: Вы нужны́ де́ньги?
+            - text: Вам нужны́ де́ньги?
+            - text: Вам ну́жен де́ньги?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мне нужна́ была́ твоя́ по́мощь.” mean?
+          options:
+            - text: You needed my help.
+            - text: I need your help now.
+            - text: I needed your help.
+            - text: I helped you a lot.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Кому́ ну́жен э́тот слова́рь?” mean?
+          options:
+            - text: Whose dictionary is this?
+            - text: Where is this dictionary?
+            - text: Which dictionary does he need?
+            - text: Who needs this dictionary?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Мне ___ но́вая маши́на.” Which form fits?
+          options:
+            - text: ну́жен
+            - text: ну́жно
+            - text: нужна́
+            - text: нужны́
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Мне ___ отдохну́ть.” Which form fits?
+          options:
+            - text: ну́жен
+            - text: ну́жно
+            - text: нужна́
+            - text: нужны́
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ нужны́ очки́.” (Dad) Which form fits?
+          options:
+            - text: Па́па
+            - text: Па́пу
+            - text: Па́пе
+            - text: Па́пой
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “ну́жен” agrees with…
+          options:
+            - text: the person
+            - text: the verb
+            - text: the thing
+            - text: nothing
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She needs a doctor.
+          before: 'Ей '
+          after: ' врач.'
+          accept:
+            - text: ну́жен
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you need these books? (to a friend)
+          before: 'Тебе́ '
+          after: ' э́ти кни́ги?'
+          accept:
+            - text: нужны́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: An ambulance is needed urgently!
+          before: 'Сро́чно '
+          after: ' ско́рая по́мощь!'
+          accept:
+            - text: нужна́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The patient needs a treatment.
+          before: ''
+          after: ' ну́жно лече́ние.'
+          accept:
+            - text: Пацие́нту
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I need to ask you. (polite)
+          before: 'Мне '
+          after: ' вас спроси́ть.'
+          accept:
+            - text: ну́жно
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They will need an apartment.
+          before: 'Им нужна́ '
+          after: ' кварти́ра.'
+          accept:
+            - text: бу́дет
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (… биле́т)
+          word: ну́жный
+          accept:
+            - text: ну́жен
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (… табле́тки)
+          word: ну́жный
+          accept:
+            - text: нужны́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (кому́?)
+          word: мой сын
+          accept:
+            - text: моему́ сы́ну
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I urgently need a doctor.
+          answer:
+            text: Мне срочно нужен врач.
+            tiles:
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: срочно
+                base: срочный
+                reading: сро́чно
+                item: ru:word:срочный
+              - surface: нужен
+                base: нужный
+                reading: ну́жен
+                item: ru:word:нужный
+              - surface: врач
+                base: врач
+                reading: врач
+                item: ru:word:врач
+          distractors:
+            - surface: врача
+              base: врач
+              reading: врача́
+              item: ru:word:врач
+            - surface: нужно
+              base: нужно
+              reading: ну́жно
+              item: ru:word:нужно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Children need fresh air.
+          answer:
+            text: Детям нужен свежий воздух.
+            tiles:
+              - surface: детям
+                base: дети
+                reading: де́тям
+                item: ru:word:дети
+              - surface: нужен
+                base: нужный
+                reading: ну́жен
+                item: ru:word:нужный
+              - surface: свежий
+                base: свежий
+                reading: све́жий
+                item: ru:word:свежий
+              - surface: воздух
+                base: воздух
+                reading: во́здух
+                item: ru:word:воздух
+          distractors:
+            - surface: дети
+              base: дети
+              reading: де́ти
+              item: ru:word:дети
+            - surface: нужно
+              base: нужно
+              reading: ну́жно
+              item: ru:word:нужно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We needed a big table.
+          answer:
+            text: Нам нужен был большой стол.
+            tiles:
+              - surface: нам
+                base: мы
+                reading: нам
+                item: ru:word:мы
+              - surface: нужен
+                base: нужный
+                reading: ну́жен
+                item: ru:word:нужный
+              - surface: был
+                base: быть
+                reading: был
+                item: ru:word:быть
+              - surface: большой
+                base: большой
+                reading: большо́й
+                item: ru:word:большой
+              - surface: стол
+                base: стол
+                reading: стол
+                item: ru:word:стол
+          distractors:
+            - surface: нас
+              base: мы
+              reading: нас
+              item: ru:word:мы
+            - surface: была
+              base: быть
+              reading: была́
+              item: ru:word:быть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 2
+              - 1
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everybody needs friends.
+          answer:
+            text: Всем нужны друзья.
+            tiles:
+              - surface: всем
+                base: все
+                reading: всем
+                item: ru:word:все
+              - surface: нужны
+                base: нужный
+                reading: нужны́
+                item: ru:word:нужный
+              - surface: друзья
+                base: друг
+                reading: друзья́
+                item: ru:word:друг
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 1
+              - 0
+  - key: ru-en:b1:accident:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:b1:accident:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: After he fell, he had a blue … on his arm.
+          options:
+            - text: перело́м
+            - text: уда́р
+            - text: уко́л
+            - text: синя́к
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who looks at your teeth?
+          options:
+            - text: воспита́тель
+            - text: пацие́нт
+            - text: води́тель
+            - text: зубно́й врач
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It was an accident. (несча́стный слу́чай)”?
+          options:
+            - text: Э́то был несча́стный слу́чая.
+            - text: Э́то был несча́стный слу́чай.
+            - text: Э́то была́ несча́стный слу́чай.
+            - text: Э́то был несча́стного слу́чая.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Он страда́ет от бо́ли.” mean?
+          options:
+            - text: He suffers from pain.
+            - text: He isn't afraid of pain.
+            - text: He has no pain.
+            - text: The pain is over.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Come immediately! (polite)
+          before: 'Приезжа́йте '
+          after: '!'
+          accept:
+            - text: неме́дленно
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He hit the ball.
+          before: 'Он '
+          after: ' мяч.'
+          accept:
+            - text: уда́рил
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The doctors save people every day.
+          before: 'Врачи́ ка́ждый день '
+          after: ' люде́й.'
+          accept:
+            - text: спаса́ют
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: After the injury he didn't play for a year. (тра́вма)
+          answer:
+            text: После травмы он год не играл.
+            tiles:
+              - surface: после
+                base: после
+                reading: по́сле
+                item: ru:word:после
+              - surface: травмы
+                base: травма
+                reading: тра́вмы
+                item: ru:word:травма
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: год
+                base: год
+                reading: год
+                item: ru:word:год
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: играл
+                base: играть
+                reading: игра́л
+                item: ru:word:играть
+          distractors:
+            - surface: травму
+              base: травма
+              reading: тра́вму
+              item: ru:word:травма
+            - surface: играть
+              base: играть
+              reading: игра́ть
+              item: ru:word:играть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 3
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Help was needed urgently.
+          answer:
+            text: Срочно нужна была помощь.
+            tiles:
+              - surface: срочно
+                base: срочный
+                reading: сро́чно
+                item: ru:word:срочный
+              - surface: нужна
+                base: нужный
+                reading: нужна́
+                item: ru:word:нужный
+              - surface: была
+                base: быть
+                reading: была́
+                item: ru:word:быть
+              - surface: помощь
+                base: помощь
+                reading: по́мощь
+                item: ru:word:помощь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+            - - 0
+              - 2
+              - 1
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: заболева́ние
+              match: disease
+              item: ru:word:заболевание
+            - term: симпто́м
+              match: symptom
+              item: ru:word:симптом
+            - term: воспале́ние
+              match: inflammation
+              item: ru:word:воспаление
+            - term: просту́да
+              match: cold
+              item: ru:word:простуда
+            - term: простуди́ться
+              match: to catch a cold
+              item: ru:word:простудиться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ви́рус
+              match: virus
+              item: ru:word:вирус
+            - term: высо́кая температу́ра
+              match: fever
+              item: ru:word:высокая_температура
+            - term: тошнота́
+              match: sickness
+              item: ru:word:тошнота
+            - term: тошни́ть
+              match: to cause nausea
+              item: ru:word:тошнить
+            - term: испы́тывать
+              match: to try
+              item: ru:word:испытывать
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: испыта́ть
+              match: to try
+              item: ru:word:испытать
+            - term: испы́тывать боль
+              match: to be in pain
+              item: ru:word:испытывать_боль
+            - term: аллерги́ческий
+              match: allergic
+              item: ru:word:аллергический
+            - term: воспаля́ться
+              match: to become inflamed
+              item: ru:word:воспаляться
+            - term: су́тки
+              match: 24 hours
+              item: ru:word:сутки
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: самочу́вствие
+              match: health
+              item: ru:word:самочувствие
+            - term: пацие́нт
+              match: patient
+              item: ru:word:пациент
+            - term: диа́гноз
+              match: diagnosis
+              item: ru:word:диагноз
+            - term: лече́ние
+              match: treatment
+              item: ru:word:лечение
+            - term: антибио́тик
+              match: antibiotic
+              item: ru:word:антибиотик
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: уко́л
+              match: prick
+              item: ru:word:укол
+            - term: реце́пт
+              match: recipe
+              item: ru:word:рецепт
+            - term: выздора́вливать
+              match: to recover
+              item: ru:word:выздоравливать
+            - term: кровотече́ние
+              match: bleeding
+              item: ru:word:кровотечение
+            - term: ра́на
+              match: wound
+              item: ru:word:рана
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: улучше́ние
+              match: improvement
+              item: ru:word:улучшение
+            - term: ча́стый
+              match: dense
+              item: ru:word:частый
+            - term: потерпе́ть
+              match: to be patient
+              item: ru:word:потерпеть
+            - term: нева́жный
+              match: unimportant
+              item: ru:word:неважный
+            - term: те́ло
+              match: body
+              item: ru:word:тело

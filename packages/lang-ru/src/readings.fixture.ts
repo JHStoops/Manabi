@@ -10,6 +10,8 @@ export const READINGS: Readonly<Record<string, string>> = {
     'noun nominative p m inanimate/вечер/вечера́|noun accusative p m inanimate/вечер/вечера́|noun genitive s m inanimate/вечер/ве́чера',
   вижу: 'verb present 1s imperfective/видеть/ви́жу',
   воды: 'noun nominative p f inanimate/вода/во́ды|noun accusative p f inanimate/вода/во́ды|noun genitive s f inanimate/вода/воды́',
+  воздух:
+    'noun nominative s m inanimate/воздух/во́здух|noun accusative s m inanimate/воздух/во́здух|noun genitive p f inanimate/воздуха/возду́х',
   все: 'pronoun nominative p/все/|pronoun/всё/всё|determiner nominative n/весь/всё|determiner nominative p/весь/|determiner/все/|determiner accusative n/весь/всё|determiner accusative p/весь/|adverb/все/|adverb/всё/всё|adjective/все/|adjective/всё/всё|interjection/все/|interjection/всё/всё',
   всего:
     'determiner accusative m/весь/всего́|determiner genitive m/весь/всего́|determiner genitive n/весь/всего́|adverb/всего/всего́',
@@ -25,6 +27,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   две: 'number nominative f/два/|number accusative f/два/',
   двух: 'number accusative/два/|number genitive/два/|number prepositional/два/',
   дети: 'noun nominative p m animate/дети/де́ти',
+  дождя: 'noun genitive s m inanimate/дождь/дождя́',
   дом: 'noun nominative s m inanimate/дом/|noun accusative s m inanimate/дом/',
   дома: 'adverb/дома/до́ма|noun nominative p m inanimate/дом/дома́|noun accusative p m inanimate/дом/дома́|noun genitive s m inanimate/дом/до́ма',
   домах: 'noun prepositional p m inanimate/дом/дома́х',
@@ -88,7 +91,13 @@ export const READINGS: Readonly<Record<string, string>> = {
   окно: 'noun nominative s n inanimate/окно/окно́|noun accusative s n inanimate/окно/окно́',
   он: 'pronoun nominative/он/',
   она: 'pronoun nominative/она/она́|determiner short f/оный/о́на',
+  остальные:
+    'adjective nominative p/остальной/остальны́е|adjective accusative p/остальной/остальны́е|noun nominative p n inanimate/остальное/остальны́е|noun accusative p n inanimate/остальное/остальны́е',
+  пахнет: 'verb present 3s imperfective/пахнуть/па́хнет|verb future 3s perfective/пахнуть/пахнёт',
+  позже: 'adverb comparative/поздно/по́зже|adverb/позже/по́зже|adjective comparative/поздний/по́зже',
   полкило: 'noun nominative s n inanimate/полкило/полкило́',
+  после: 'preposition/после/по́сле|adverb/после/по́сле|noun prepositional s m animate/посол/после́',
+  придут: 'verb future 3p perfective/прийти/приду́т|verb future 3p/придти/приду́т',
   пришла: 'verb past f perfective/прийти/пришла́|verb past f/придти/пришла́',
   пришли:
     'verb past p perfective/прийти/пришли́|verb imperative s perfective/прислать/пришли́|verb past p/придти/пришли́',
