@@ -37,6 +37,8 @@ export const READINGS: Readonly<Record<string, string>> = {
   два: 'number nominative m/два/|number accusative m/два/',
   две: 'number nominative f/два/|number accusative f/два/',
   двух: 'number accusative/два/|number genitive/два/|number prepositional/два/',
+  деньги:
+    'noun nominative p f inanimate/деньги/де́ньги|noun accusative p f inanimate/деньги/де́ньги|noun nominative p f inanimate/деньга/де́ньги|noun accusative p f inanimate/деньга/де́ньги|noun genitive s f inanimate/деньга/де́ньги',
   дети: 'noun nominative p m animate/дети/де́ти',
   дне: 'noun prepositional s m inanimate/день/|noun prepositional s n inanimate/дно/',
   доброго:
@@ -55,6 +57,8 @@ export const READINGS: Readonly<Record<string, string>> = {
   женщина: 'noun nominative s f animate/женщина/же́нщина',
   замок:
     'noun nominative s m inanimate/замок/за́мок|noun accusative s m inanimate/замок/за́мок|verb past m perfective/замокнуть/замо́к',
+  запрет:
+    'verb future 3s perfective/запереть/запрёт|noun nominative s m inanimate/запрет/запре́т|noun accusative s m inanimate/запрет/запре́т',
   здесь: 'adverb/здесь/',
   здоров: 'adjective short m/здоровый/здоро́в',
   знает: 'verb present 3s imperfective/знать/зна́ет',
@@ -78,6 +82,8 @@ export const READINGS: Readonly<Record<string, string>> = {
   красивые: 'adjective nominative p/красивый/краси́вые|adjective accusative p/красивый/краси́вые',
   купила: 'verb past f perfective/купить/купи́ла',
   купить: 'verb infinitive perfective/купить/купи́ть',
+  курение:
+    'noun nominative s n inanimate/курение/куре́ние|noun accusative s n inanimate/курение/куре́ние',
   лежала: 'verb past f imperfective/лежать/лежа́ла',
   лежит: 'verb present 3s imperfective/лежать/лежи́т',
   лес: 'noun nominative s m inanimate/лес/|noun accusative s m inanimate/лес/|noun genitive p f inanimate/леса/',
@@ -112,6 +118,7 @@ export const READINGS: Readonly<Record<string, string>> = {
     'verb past m perfective/начать/на́чал|noun genitive p n inanimate/начало/нача́л|noun nominative s m inanimate/начал/нача́л|noun accusative s m inanimate/начал/нача́л',
   начался: 'verb past m perfective/начаться/начался́',
   наши: 'determiner nominative p/наш/на́ши|determiner accusative p/наш/на́ши',
+  нашли: 'verb past p perfective/найти/нашли́|verb imperative s perfective/наслать/нашли́',
   не: 'particle/не/|interjection/не/',
   несколько:
     'pronoun nominative p/несколько/не́сколько|pronoun accusative p/несколько/не́сколько|adverb/несколько/не́сколько',
