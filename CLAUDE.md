@@ -16,7 +16,7 @@ Manabi is a self-hosted, Duolingo-style language learning web app, served from a
 - Schema changes are numbered plain SQL migrations in `apps/api/migrations`, run by node-pg-migrate. Never edit a merged migration.
 - Background jobs: pg-boss.
 - Tests: Jest with ts-jest (not Vitest). @testing-library/react for components. Playwright for end-to-end.
-- Deployment: Docker Compose in a Proxmox LXC, reached only through the owner's existing Nginx Proxy Manager. Do not add Caddy, Traefik or any bundled reverse proxy.
+- Deployment, two supported ways: Docker Compose (any Docker host), and the Proxmox script in `deploy/community-scripts`, which installs directly in an LXC without Docker. A change to services, environment variables, build steps or system packages must be made in both. Manabi is reached only through the owner's existing Nginx Proxy Manager. Do not add Caddy, Traefik or any bundled reverse proxy.
 - Only two account types: `admin` and `learner`. Do not add more roles.
 
 ## Repo layout and dependency rule

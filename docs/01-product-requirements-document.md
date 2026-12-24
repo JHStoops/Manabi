@@ -167,7 +167,7 @@ Each requirement has an ID that the Product Spec, SDD and SRS trace back to. Pri
 | PR-82 | The interface text is translatable | Should |
 | PR-83 | Responsive web app that works on phones, tablets and desktops, installable to the home screen | Must |
 | PR-84 | All features are reachable through a documented API so a mobile client can be built later | Must |
-| PR-85 | Deploys on the home server as containers, with one command to start and automated backups | Must |
+| PR-85 | Deploys on the home server with one command, either as Docker containers or directly in a Proxmox LXC, with automated backups | Must |
 | PR-86 | Safe to expose to the internet: HTTPS, rate-limited sign-in, no public registration | Must |
 | PR-87 | Updating or expanding a content pack (for example adding N4 to a course that had kana and N5) never resets or changes a learner's existing progress, reviews, XP, level or streak | Must |
 
