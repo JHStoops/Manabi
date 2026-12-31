@@ -67,11 +67,6 @@ const reviewStateSchema = z.object({
   ),
 });
 
-/**
- * The server's copy of the exercise, found in the learner's own session by type and payload, so
- * a report never carries a payload the client made up. Null when the session is not theirs or
- * has no such exercise.
- */
 /** FR-144: a session's random wrong words are not part of the question that is matched or stored. */
 function unplayed(e: SessionExercise) {
   const payload = { ...e.payload };
@@ -79,6 +74,11 @@ function unplayed(e: SessionExercise) {
   return { type: e.type, payload };
 }
 
+/**
+ * The server's copy of the exercise, found in the learner's own session by type and payload, so
+ * a report never carries a payload the client made up. Null when the session is not theirs or
+ * has no such exercise.
+ */
 async function findPlayed(
   db: Queryable,
   userId: number,
