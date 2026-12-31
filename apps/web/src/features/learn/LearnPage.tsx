@@ -8,12 +8,13 @@ import { useApi, useSettings } from '../../state/session';
 import { useLoaded } from '../useLoaded';
 import { useSwitchCourse } from '../../state/switchCourse';
 import { ledgeOf, panel, pressable, readableOn, tapTarget, useMediaQuery, well } from '../../theme';
-import { Button, MixedText, Select } from '../../ui';
+import { Button, MixedText } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { BoosterChip } from './BoosterChip';
 import { CoursePathProvider, useCoursePath, useCoursePathDispatch } from './coursePath';
 import { RoundPips, UnitTrack, lessonIcons } from './PathTrack';
 import type { PathLesson, PathSection, PathUnit } from './PathTrack';
+import { CourseSelector } from '../../CourseSelector';
 import { PageTitle } from '../../state/pageTitle';
 
 // FR-265: Today, the Learn tab's page: the next lesson, the reviews due, the daily goal and
@@ -552,19 +553,7 @@ function Today() {
       <Header>
         <PageTitle title={t('learn.today')} />
         <h1>{t('learn.today')}</h1>
-        {!wide && enrolled.length > 1 && (
-          <Select
-            aria-label={t('learn.course')}
-            value={activeId ?? ''}
-            onChange={(e) => void switchTo(Number(e.target.value))}
-          >
-            {enrolled.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.title}
-              </option>
-            ))}
-          </Select>
-        )}
+        {!wide && enrolled.length > 1 && <CourseSelector />}
       </Header>
       {error ? <p role="alert">{apiErrorMessage(t, error)}</p> : null}
       {!error && courses && activeId === null && <p>{t('learn.noCourse')}</p>}

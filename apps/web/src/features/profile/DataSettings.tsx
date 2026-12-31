@@ -9,6 +9,7 @@ import { Button, Field } from '../../ui';
 
 const Export = styled(Button.withComponent('a'))`
   width: 100%;
+  margin-bottom: ${({ theme }) => theme.spacing(4)};
 `;
 
 /** Deleting is outlined in the warning color, and never the filled button of the panel. */
