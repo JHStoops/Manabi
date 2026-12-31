@@ -256,10 +256,13 @@ export default function KanjiDetailPage() {
           {activeCourseId !== null && (
             <section aria-labelledby="k-dictionary">
               <h2 id="k-dictionary">{t('dictionary.moreWords')}</h2>
-              <DictionaryWords
-                query={{ courseId: activeCourseId, character: kanji.character }}
-                lang={plugin.code}
-              />
+              <SpeechProvider locale={plugin.ttsVoice.locale}>
+                <DictionaryWords
+                  query={{ courseId: activeCourseId, character: kanji.character }}
+                  lang={plugin.code}
+                  backLabel={kanji.character}
+                />
+              </SpeechProvider>
             </section>
           )}
 

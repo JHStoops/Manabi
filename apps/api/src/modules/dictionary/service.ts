@@ -19,7 +19,10 @@ function toEntry(row: q.EntryRow): DictionaryEntry {
     ...data,
     senses: row.exact_form ? senses : senses.filter((s) => !s.crude),
     common: row.common,
-    item: row.item_key === null ? null : { key: row.item_key, levelCode: row.item_level },
+    item:
+      row.item_key === null
+        ? null
+        : { id: row.item_id!, key: row.item_key, levelCode: row.item_level },
   };
 }
 

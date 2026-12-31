@@ -301,7 +301,7 @@ Every word and sentence has a speaker button, tapping a word in a match pairs ex
 
 - Kana answer fields convert romaji to hiragana as the learner types ("ka" becomes か); holding shift or typing in capitals gives katakana.
 - A device IME works too; the field accepts kana directly.
-- On phones, exercises that need typing offer a "use word bank instead" toggle, which the learner can make the default.
+- Typed sentence exercises open as a word bank at every width, with 2 to 4 wrong words from the lesson; a "type instead" toggle switches to typing and back, and the Profile setting picks which form starts.
 
 ## 9. Gamification and social
 
@@ -410,7 +410,7 @@ Sign-in is by username or email and password, and a device stays signed in for 3
 | Group | Settings |
 | --- | --- |
 | Profile | Display name, avatar color and initial, password |
-| Study | Daily goal, new-item cap, review cap, drawing exercises on or off, prefer word bank on phones, number keys pick an answer on or off |
+| Study | Daily goal, new-item cap, review cap, drawing exercises on or off, start typed answers as a word bank, number keys pick an answer on or off |
 | Display | Theme, light, dark or follow the device (default), furigana mode, Japanese text size |
 | Sound and motion | Sound effects, audio auto-play, reduced motion |
 | Social | Appear on leaderboard, allow nudges |

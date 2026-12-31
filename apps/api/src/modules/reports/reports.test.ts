@@ -170,6 +170,27 @@ describeWithDb('answer reports API', () => {
       `SELECT exercise_id, item_id, lesson_id FROM answer_reports ORDER BY id`,
     );
 
+  it("files a report without the session's wrong words (FR-144)", async () => {
+    const learner = await signIn('learner');
+    const session = await startLesson(learner);
+    const exercise = generatedTyped(session);
+    const [row0] = await sql<{ state: { exercises: SessionExercise[] } }>(
+      `SELECT state FROM lesson_sessions WHERE id = $1`,
+      [session.id],
+    );
+    const state = row0!.state;
+    const played = state.exercises.find((e) => e.payload.prompt === exercise.payload.prompt)!;
+    played.payload.wrongWords = [{ surface: 'x', base: 'x', reading: 'x', itemId: 1 }];
+    await sql(`UPDATE lesson_sessions SET state = $2 WHERE id = $1`, [session.id, state]);
+    const withWords = { ...exercise, payload: { ...played.payload } };
+
+    expect((await report(learner, session.id, withWords, 'H2O')).statusCode).toBe(201);
+    const [row] = await sql<{ exercise_payload: object }>(
+      `SELECT exercise_payload FROM answer_reports`,
+    );
+    expect(row!.exercise_payload).toEqual(exercise.payload);
+  });
+
   it('files a report on a generated exercise once, from the server copy', async () => {
     const learner = await signIn('learner');
     const session = await startLesson(learner);

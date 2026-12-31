@@ -1,7 +1,7 @@
 import { Actions, Chips, Header, ItemPage } from './layout';
 import { useContext } from 'react';
 import styled from '@emotion/styled';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { SpeechProvider } from '../audio/speech';
@@ -44,6 +44,13 @@ export default function WordPage() {
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const { key = '' } = useParams();
+  // FR-263: the page that opened this one (with its search) says where back leads.
+  const state = useLocation().state as { back?: { to?: unknown; label?: unknown } } | null;
+  const { to, label } = state?.back ?? {};
+  const back =
+    typeof to === 'string' && /^\/(?!\/)/.test(to) && typeof label === 'string'
+      ? { to, label }
+      : null;
 
   const {
     data: item,
@@ -69,7 +76,7 @@ export default function WordPage() {
   return (
     <SpeechProvider locale={plugin.ttsVoice.locale}>
       <ItemPage>
-        <BackLink to="/library/words">{t('words.title')}</BackLink>
+        <BackLink to={back?.to ?? '/library/words'}>{back?.label ?? t('words.title')}</BackLink>
         <Header>
           <div>
             <PageTitle title={card.term} />

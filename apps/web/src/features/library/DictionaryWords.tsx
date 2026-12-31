@@ -1,14 +1,14 @@
-import { useState } from 'react';
 import styled from '@emotion/styled';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { DictionaryEntry, DictionaryQuery } from '@manabi/core';
 import { tapTarget } from '../../theme';
+import { SpeakerButtons } from '../audio/SpeakerButton';
 import { Button, Segmented } from '../../ui';
 import { useDictionaryList } from './itemList';
 
 // FR-263, FR-264: the words the dictionary has for a search or a character, with the switch
-// between common words and all words.
+// between common words and all words (kept in the address as `words=all`, so a return restores it).
 
 const PAGE = 30;
 
@@ -45,23 +45,41 @@ const Entries = styled.ul`
   }
 `;
 
-function Entry({ entry, lang }: { entry: DictionaryEntry; lang?: string }) {
+function Entry({
+  entry,
+  lang,
+  backLabel,
+}: {
+  entry: DictionaryEntry;
+  lang?: string;
+  backLabel: string;
+}) {
   const { t } = useTranslation();
+  const { pathname, search } = useLocation();
   const { item, written, reading, senses } = entry;
   const others = [...entry.spellings, ...entry.readings];
   return (
     <li>
       <strong lang={lang}>
         {item ? (
-          <Link to={`/library/words/${encodeURIComponent(item.key)}`}>{written}</Link>
+          // FR-263: the word page's back link returns here, with this search.
+          <Link
+            to={`/library/words/${encodeURIComponent(item.key)}`}
+            state={{ back: { to: pathname + search, label: backLabel } }}
+          >
+            {written}
+          </Link>
         ) : (
           written
         )}
       </strong>{' '}
       {reading !== written && <span lang={lang}>{reading}</span>}{' '}
-      <small>
-        {item ? (item.levelCode ?? t('dictionary.inCourse')) : t('dictionary.notInCourse')}
-      </small>
+      {item && <small>{item.levelCode ?? t('dictionary.inCourse')}</small>}{' '}
+      <SpeakerButtons
+        reading={reading}
+        what="word"
+        owner={item ? { type: 'item', id: item.id } : { type: 'entry', id: entry.id }}
+      />
       <ol>
         {senses.map((s, i) => (
           <li key={i}>
@@ -84,16 +102,32 @@ function Entry({ entry, lang }: { entry: DictionaryEntry; lang?: string }) {
   );
 }
 
-/** `query` null shows only the switch: nothing has been searched yet. */
+/**
+ * `query` null shows only the switch: nothing has been searched yet. Needs a SpeechProvider
+ * above it. `backLabel` names this page on the word pages it opens.
+ */
 export function DictionaryWords({
   query,
   lang,
+  backLabel,
 }: {
   query: Pick<DictionaryQuery, 'courseId' | 'q' | 'character'> | null;
   lang?: string;
+  backLabel: string;
 }) {
   const { t } = useTranslation();
-  const [words, setWords] = useState<DictionaryQuery['words']>('common');
+  const [params, setParams] = useSearchParams();
+  const words: DictionaryQuery['words'] = params.get('words') === 'all' ? 'all' : 'common';
+  const setWords = (choice: DictionaryQuery['words']) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (choice === 'all') next.set('words', 'all');
+        else next.delete('words');
+        return next;
+      },
+      { replace: true },
+    );
   const { list, loadMore, retry } = useDictionaryList(query && { ...query, words, limit: PAGE });
   const searched = query !== null && list.generation > 0;
   const empty = searched && !list.loading && !list.problem && list.items.length === 0;
@@ -114,7 +148,7 @@ export function DictionaryWords({
       {searched && list.items.length > 0 && (
         <Entries>
           {list.items.map((entry) => (
-            <Entry key={entry.id} entry={entry} lang={lang} />
+            <Entry key={entry.id} entry={entry} lang={lang} backLabel={backLabel} />
           ))}
         </Entries>
       )}

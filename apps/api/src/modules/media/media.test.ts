@@ -335,6 +335,46 @@ describeWithDb('media audio API', () => {
     expect((await get(url)).statusCode).toBe(200);
   });
 
+  it('speaks the reading of a dictionary entry no course word stands for (FR-263, FR-130)', async () => {
+    const tts = fakeTts();
+    const get = await start(tts.provider);
+    await seedWord('水', 'みず');
+    const [entry] = await query<{ id: number }>(
+      pool(),
+      `INSERT INTO dictionary_entries (course_id, source_id, written, reading, data, common, crude,
+                                       characters, meanings, meaning_words)
+       SELECT course_id, 'x1', '紅葉鳥', 'もみじどり', '{}', false, false, '{}', '{}', ''
+         FROM items LIMIT 1 RETURNING id`,
+    );
+    const url = `/api/v1/media/audio/entry/${entry!.id}`;
+    const res = await get(url);
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toBe('audio/ogg');
+    expect(tts.calls).toEqual([
+      {
+        text: '紅葉鳥',
+        reading: 'もみじどり',
+        provider: 'kokoro',
+        voice: 'jf_alpha',
+        language: 'j',
+      },
+    ]);
+    expect(await assets()).toEqual([
+      {
+        origin: 'generated',
+        path: `audio/entry/${entry!.id}-jf_alpha.opus`,
+        text_hash: sha256('もみじどり'),
+      },
+    ]);
+
+    // A draft course hides it from learners, not from admins; an unknown id is 404.
+    await query(pool(), `UPDATE courses SET status = 'draft'`);
+    expect((await get(url)).statusCode).toBe(404);
+    await query(pool(), `UPDATE users SET role = 'admin'`);
+    expect((await get(url)).statusCode).toBe(200);
+    expect((await get('/api/v1/media/audio/entry/999')).statusCode).toBe(404);
+  });
+
   it('answers 404 for an unknown item', async () => {
     const get = await start(fakeTts().provider);
     expect((await get('/api/v1/media/audio/item/999')).json()).toMatchObject({

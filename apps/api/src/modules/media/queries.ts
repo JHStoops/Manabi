@@ -19,6 +19,10 @@ const OWNER_SQL: Record<AudioOwnerType, string> = {
                FROM sentences s JOIN courses c ON c.id = s.course_id
               WHERE s.id = $1
                 AND ($2 OR (c.status = 'published' AND s.archived_at IS NULL))`,
+  // FR-263: a dictionary entry no course word stands for; it has no draft or archived state.
+  entry: `SELECT c.plugin, e.written AS text, e.reading, NULL AS item, NULL AS tiles
+            FROM dictionary_entries e JOIN courses c ON c.id = e.course_id
+           WHERE e.id = $1 AND ($2 OR c.status = 'published')`,
 };
 
 export function findAudioOwner(
@@ -39,7 +43,7 @@ export function lockAudioOwner(
   ownerType: AudioOwnerType,
   ownerId: number,
 ): Promise<AudioOwnerRow | null> {
-  const table = ownerType === 'item' ? 'i' : 's';
+  const table = { item: 'i', sentence: 's', entry: 'e' }[ownerType];
   return queryOne<AudioOwnerRow>(db, `${OWNER_SQL[ownerType]} FOR UPDATE OF ${table}`, [
     ownerId,
     true,

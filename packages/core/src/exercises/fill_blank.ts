@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
 import { idSchema, nonEmptyTextSchema, typedTextSchema } from '../primitives';
-import { answerCheckPayloadSchema } from '../sentence';
+import { answerCheckPayloadSchema, tileSchema } from '../sentence';
 
 /**
  * EX-05 fill the blank (FR-042): choose or type the missing particle or word in a sentence;
@@ -28,6 +28,8 @@ export const fillBlankPayloadSchema = answerCheckPayloadSchema
      */
     sentenceId: idSchema.optional(),
     itemId: idSchema.optional(),
+    /** FR-144: wrong words the word-bank form adds, set by the server; grading ignores them. */
+    wrongWords: z.array(tileSchema).max(4).optional(),
   })
   .strict()
   .refine((p) => !p.options || new Set(p.options).size === p.options.length, {

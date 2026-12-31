@@ -135,7 +135,7 @@ export interface paths {
                   reviewCap: number;
                   /** @default true */
                   drawingExercises: boolean;
-                  /** @default false */
+                  /** @default true */
                   preferWordBank: boolean;
                   /** @default true */
                   answerShortcuts: boolean;
@@ -419,7 +419,7 @@ export interface paths {
                   reviewCap: number;
                   /** @default true */
                   drawingExercises: boolean;
-                  /** @default false */
+                  /** @default true */
                   preferWordBank: boolean;
                   /** @default true */
                   answerShortcuts: boolean;
@@ -788,7 +788,7 @@ export interface paths {
                   reviewCap: number;
                   /** @default true */
                   drawingExercises: boolean;
-                  /** @default false */
+                  /** @default true */
                   preferWordBank: boolean;
                   /** @default true */
                   answerShortcuts: boolean;
@@ -1388,7 +1388,7 @@ export interface paths {
                 reviewCap: number;
                 /** @default true */
                 drawingExercises: boolean;
-                /** @default false */
+                /** @default true */
                 preferWordBank: boolean;
                 /** @default true */
                 answerShortcuts: boolean;
@@ -1727,7 +1727,7 @@ export interface paths {
                 reviewCap: number;
                 /** @default true */
                 drawingExercises: boolean;
-                /** @default false */
+                /** @default true */
                 preferWordBank: boolean;
                 /** @default true */
                 answerShortcuts: boolean;
@@ -1910,7 +1910,7 @@ export interface paths {
                 reviewCap: number;
                 /** @default true */
                 drawingExercises: boolean;
-                /** @default false */
+                /** @default true */
                 preferWordBank: boolean;
                 /** @default true */
                 answerShortcuts: boolean;
@@ -8062,6 +8062,7 @@ export interface paths {
                 reading: string;
                 common: boolean;
                 item: {
+                  id: number;
                   key: string;
                   levelCode: string | null;
                 } | null;
@@ -13354,7 +13355,7 @@ export interface paths {
                   reviewCap: number;
                   /** @default true */
                   drawingExercises: boolean;
-                  /** @default false */
+                  /** @default true */
                   preferWordBank: boolean;
                   /** @default true */
                   answerShortcuts: boolean;
@@ -13613,7 +13614,7 @@ export interface paths {
                 reviewCap: number;
                 /** @default true */
                 drawingExercises: boolean;
-                /** @default false */
+                /** @default true */
                 preferWordBank: boolean;
                 /** @default true */
                 answerShortcuts: boolean;
@@ -22967,7 +22968,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          ownerType: 'item' | 'sentence';
+          ownerType: 'item' | 'sentence' | 'entry';
           ownerId: string;
         };
         cookie?: never;

@@ -67,6 +67,13 @@ const reviewStateSchema = z.object({
   ),
 });
 
+/** FR-144: a session's random wrong words are not part of the question that is matched or stored. */
+function unplayed(e: SessionExercise) {
+  const payload = { ...e.payload };
+  delete payload.wrongWords;
+  return { type: e.type, payload };
+}
+
 /**
  * The server's copy of the exercise, found in the learner's own session by type and payload, so
  * a report never carries a payload the client made up. Null when the session is not theirs or
@@ -87,7 +94,7 @@ async function findPlayed(
     if (index < 0) return null;
     const exercise = state.exercises[index]!;
     return {
-      exercise: { type: exercise.type, payload: exercise.payload },
+      exercise: unplayed(exercise),
       courseId: session.course_id,
       plugin: session.plugin,
       // A unit test-out has no lesson: accepting pins its exercise at item level.
@@ -103,7 +110,7 @@ async function findPlayed(
   const exercise = reviewStateSchema.parse(session.state).exercises.find(same);
   if (!exercise) return null;
   return {
-    exercise: { type: exercise.type, payload: exercise.payload },
+    exercise: unplayed(exercise),
     courseId: exercise.courseId,
     plugin: exercise.plugin,
     lessonId: null,
