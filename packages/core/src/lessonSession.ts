@@ -399,12 +399,19 @@ export const lessonCompletionSchema = z.object({
 });
 export type LessonCompletion = z.infer<typeof lessonCompletionSchema>;
 
-/** FR-048: every `itemId` named anywhere in an exercise payload (tiles, option refs). */
+/**
+ * FR-048: every `itemId` named anywhere in an exercise payload (tiles, option refs). Not the
+ * `wrongWords` of a word-bank form (FR-144): they are not tested or answered.
+ */
 export function payloadItemIds(payload: unknown): number[] {
   if (Array.isArray(payload)) return payload.flatMap(payloadItemIds);
   if (typeof payload !== 'object' || payload === null) return [];
   return Object.entries(payload).flatMap(([key, value]) =>
-    key === 'itemId' && typeof value === 'number' ? [value] : payloadItemIds(value),
+    key === 'wrongWords'
+      ? []
+      : key === 'itemId' && typeof value === 'number'
+        ? [value]
+        : payloadItemIds(value),
   );
 }
 

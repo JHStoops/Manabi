@@ -27,7 +27,7 @@ describe('learner setting defaults (Product Spec sections 7, 8, 10, 11)', () => 
     ['dailyGoal', 20],
     ['drawingExercises', true],
     ['answerShortcuts', true],
-    ['preferWordBank', false],
+    ['preferWordBank', true],
     ['colorMode', 'system'],
     ['targetTextSize', 'normal'],
     ['soundEffects', true],

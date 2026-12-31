@@ -3,7 +3,7 @@ import { registerExerciseType } from '../exerciseRegistry';
 import type { GradeResult } from '../exerciseRegistry';
 import type { LanguagePlugin } from '../languagePlugin';
 import { idSchema, nonEmptyTextSchema, typedTextSchema } from '../primitives';
-import { answerCheckPayloadSchema } from '../sentence';
+import { answerCheckPayloadSchema, tileSchema } from '../sentence';
 import type { AnswerCheckPayload } from '../sentence';
 import { promptWordSchema } from './promptWord';
 
@@ -21,6 +21,8 @@ export const typedAnswerPayloadSchema = answerCheckPayloadSchema
     answerLanguage: z.enum(['target', 'base']),
     /** #286: the item a generated question asks about, where no accept tile names it. */
     itemId: idSchema.optional(),
+    /** FR-144: wrong words the word-bank form adds, set by the server; grading ignores them. */
+    wrongWords: z.array(tileSchema).max(4).optional(),
   })
   .strict();
 export type TypedAnswerPayload = z.infer<typeof typedAnswerPayloadSchema>;

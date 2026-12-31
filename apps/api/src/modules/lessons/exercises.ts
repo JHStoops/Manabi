@@ -9,6 +9,7 @@ import {
   LESSON_MIN_EXERCISES,
   listeningAudioSchema,
   payloadItemIds,
+  pickWrongWords,
 } from '@manabi/core';
 import type {
   GeneratorContext,
@@ -65,8 +66,8 @@ export function originalKey(e: Pick<ExerciseRow, 'type' | 'payload' | 'original_
 
 /**
  * FR-130 (#322): the exercises with the clip that says their answer, for those a generator did
- * not make (pins, authored, saved before #276). Derived here, never stored, so no id reaches a
- * payload or a pack.
+ * not make (pins, authored, saved before #276). FR-144: and the wrong words of a typed sentence's
+ * word bank. Derived here, never stored, so no id reaches a payload or a pack.
  */
 export function withAnswerClips(
   plugin: LanguagePlugin,
@@ -77,9 +78,28 @@ export function withAnswerClips(
   for (const e of exercises) {
     const answerClip = e.answerClip ?? plugin.answerClip?.(e, context);
     if (answerClip) e.answerClip = answerClip;
+    // FR-144: wrong words for the word-bank form of a typed sentence.
+    const p = e.payload as { wrongWords?: unknown };
+    if (!p.wrongWords) {
+      const wrongWords = pickWrongWords(e.type, e.payload, plugin, context);
+      if (wrongWords.length) p.wrongWords = wrongWords;
+    }
   }
   return exercises;
 }
+
+/**
+ * FR-144: the exercises without `wrongWords`. The lesson editor's generated exercises are pinned
+ * into authored content and compared to fresh ones by question key, so they carry no random words.
+ */
+export function withoutWrongWords(exercises: SessionExercise[]): SessionExercise[] {
+  for (const e of exercises) delete (e.payload as { wrongWords?: unknown }).wrongWords;
+  return exercises;
+}
+
+/** FR-144: an exercise's identity for dedupe: fresh wrong words do not make a question another. */
+export const exerciseKey = (e: SessionExercise): string =>
+  stableJson(withoutWrongWords([structuredClone(e)])[0]);
 
 /** The question keys of the generated originals of the pinned exercises among `stored`. */
 const pinnedQuestions = (stored: readonly ExerciseRow[]) =>

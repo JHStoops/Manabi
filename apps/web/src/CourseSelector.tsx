@@ -15,8 +15,12 @@ import { floating, tapTarget, well } from './theme';
 const Root = styled.div`
   position: relative;
   margin-bottom: ${({ theme }) => theme.spacing(4)};
+  /* In the mobile header (centred in a row) it needs no space below. */
+  @media (max-width: 767px) {
+    margin-bottom: 0;
+  }
   /* On the narrow rail the language sits under its flag. */
-  @media (max-width: 1119px) {
+  @media (min-width: 768px) and (max-width: 1119px) {
     > button {
       flex-direction: column;
       gap: 2px;
@@ -77,6 +81,10 @@ const List = styled.ul`
   margin: ${({ theme }) => theme.spacing(1)} 0 0;
   padding: ${({ theme }) => theme.spacing(1)};
   list-style: none;
+  /* The mobile header puts the selector at the right edge. */
+  @media (max-width: 767px) {
+    right: 0;
+  }
   @media (max-height: 480px) {
     position: static;
   }

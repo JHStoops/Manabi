@@ -58,21 +58,13 @@ test('second language lesson', async ({ page }, testInfo) => {
   // FR-261 (#447): from 768 px the side rail switches the course; below, the Learn tab does.
   await nav.getByRole('link', { name: 'Learn' }).click();
   await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
-  // The active course, as the switch shows it.
+  // The active course, as the switch shows it: the same flag and language selector at every width.
   const expectActive = (language: string) =>
-    testInfo.project.name === 'desktop'
-      ? expect(nav.getByRole('button', { name: language })).toBeVisible()
-      : expect(page.getByLabel('Course').locator('option:checked')).toHaveText(
-          `${language} for English speakers`,
-        );
+    expect(page.getByRole('button', { name: language })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
   await expectActive('Japanese');
-  if (testInfo.project.name === 'desktop') {
-    await nav.getByRole('button', { name: 'Japanese' }).click();
-    await nav.getByRole('button', { name: 'Spanish' }).click();
-  } else {
-    await page.getByLabel('Course').selectOption({ label: 'Spanish for English speakers' });
-  }
+  await page.getByRole('button', { name: 'Japanese' }).click();
+  await page.getByRole('button', { name: 'Spanish' }).click();
   await expectActive('Spanish');
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
 });

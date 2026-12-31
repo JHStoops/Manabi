@@ -306,7 +306,7 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
           type={exercise.type}
           payload={exercise.payload}
           plugin={plugin}
-          preferred={user?.settings.preferWordBank ?? false}
+          preferred={user?.settings.preferWordBank ?? true}
           onAnswer={onAnswer}
         >
           <Renderer
