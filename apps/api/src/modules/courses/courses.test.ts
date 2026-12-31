@@ -174,6 +174,25 @@ describeWithDb('courses API', () => {
     expect((await enroll(999_999)).statusCode).toBe(404);
   });
 
+  it('hides the courses of a disabled language and keeps their enrollments (#567)', async () => {
+    const ja = await seedCourse('ja-en');
+    const learner = await as({ username: 'aiko' });
+    const enroll = () =>
+      app.inject({ method: 'POST', url: `/api/v1/courses/${ja.courseId}/enroll`, ...learner });
+    expect((await enroll()).statusCode).toBe(200);
+
+    await current!.close();
+    current = await testApp({ pool: pool(), env: { DISABLED_LANGUAGES: 'ja' } });
+    app = current.app;
+    const again = await sessionOf(app, 'aiko', PASSWORD);
+    expect((await get('/courses', again)).json()).toEqual({ courses: [] });
+    expect(
+      (await app.inject({ method: 'POST', url: `/api/v1/courses/${ja.courseId}/enroll`, ...again }))
+        .statusCode,
+    ).toBe(404);
+    expect(await query(pool(), `SELECT count(*)::int AS n FROM enrollments`)).toEqual([{ n: 1 }]);
+  });
+
   it("never shows learner A learner B's lesson states", async () => {
     const { courseId, lesson } = await seedCourse('ja-en');
     const a = await as({ username: 'aiko' });

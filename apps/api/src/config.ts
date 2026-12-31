@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { CardDensity } from '@manabi/core';
 import { DEFAULT_CHALLENGE_MIN_SENTENCES, DEFAULT_SRS_INTERVAL_HOURS } from '@manabi/core';
+import { languagePlugins } from './plugins';
 
 export type NodeEnv = 'development' | 'test' | 'production';
 
@@ -24,6 +25,13 @@ export interface Config {
   mediaDir: string;
   /** IF-09: base URL of the Kokoro-FastAPI TTS engine, on the internal network only. */
   ttsUrl: string;
+  /** IF-09 (#567): base URL of the Silero TTS engine (Russian), on the internal network only. */
+  sileroUrl: string;
+  /**
+   * FR-270 (#567): language codes switched off on this server. Their courses are hidden and their engine
+   * voices are not loaded; their data is kept, so switching one back on restores it.
+   */
+  disabledLanguages: string[];
   /** Built web app to serve; empty string disables static serving (dev mode). */
   webDistDir: string;
   logLevel: 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent';
@@ -108,6 +116,19 @@ const envSchema = z
       }),
     MEDIA_DIR: z.string().min(1).default('./media'),
     TTS_URL: z.string().url().default('http://localhost:8880'),
+    SILERO_URL: z.string().url().default('http://localhost:8881'),
+    DISABLED_LANGUAGES: z
+      .string()
+      .default('')
+      .transform((v) =>
+        v
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean),
+      )
+      .refine((codes) => codes.every((c) => languagePlugins.has(c)), {
+        message: `Expected language codes from: ${languagePlugins.codes().join(', ')}`,
+      }),
     WEB_DIST_DIR: optionalText,
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
     // IF-08: by default trust one hop, Nginx Proxy Manager, so request.ip is the address it saw
@@ -193,6 +214,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     databaseUrl: e.DATABASE_URL ?? '',
     mediaDir: e.MEDIA_DIR,
     ttsUrl: e.TTS_URL,
+    sileroUrl: e.SILERO_URL,
+    disabledLanguages: e.DISABLED_LANGUAGES,
     webDistDir: e.WEB_DIST_DIR,
     logLevel: e.LOG_LEVEL ?? (e.NODE_ENV === 'test' ? 'silent' : 'info'),
     trustProxy: e.TRUST_PROXY,

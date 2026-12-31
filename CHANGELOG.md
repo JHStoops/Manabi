@@ -6,6 +6,22 @@ Add changes under "Unreleased" as they are made. [Releasing a version](README.md
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-30
+
+### Added
+
+- **Russian voices:** Silero 5.6 speaks the Russian course, following its stress marks, in five voices. It is built on the server the first time (`deploy/silero`).
+- **More voices:** each new clip gets one of its language's voices at random and keeps it: Japanese `jf_alpha` and `jf_tebukuro`, Spanish `ef_dora`, `em_alex` and `em_santa`.
+- `DISABLED_LANGUAGES` in `.env` switches languages off to save memory: their courses are hidden, their speech engine loads nothing for them, and their data is kept. See "Languages and memory" in `deploy/README.md`.
+
+### Changed
+
+- The Proxmox script now makes a 6 GB LXC by default, and installs and updates Silero.
+
+### Upgrading
+
+- Docker Compose: run `docker compose pull && docker compose build db silero && docker compose up -d`. Building Silero downloads about 2 GB once.
+
 ## [0.9.0] - 2026-12-24
 
 ### Added
@@ -195,7 +211,8 @@ Tagged, but no image was published. Use 0.5.1.
 - The web app shell and the course path API.
 - Docker Compose deployment with a public image, nightly database backups and automatic migrations.
 
-[Unreleased]: https://github.com/JHStoops/Manabi/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/JHStoops/Manabi/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/JHStoops/Manabi/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/JHStoops/Manabi/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/JHStoops/Manabi/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/JHStoops/Manabi/compare/v0.6.0...v0.7.0

@@ -47,7 +47,7 @@ const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
  */
 function spoken(owner: AudioOwnerRow) {
   const plugin = languagePlugins.get(owner.plugin);
-  const { voice, providerLanguage, input, respell } = plugin.ttsVoice;
+  const { provider, voices, providerLanguage, input, respell } = plugin.ttsVoice;
   const text =
     input === 'written'
       ? owner.text
@@ -55,7 +55,7 @@ function spoken(owner: AudioOwnerRow) {
         ? plugin.readingOf(owner.tiles)
         : ((owner.item && plugin.itemReading(owner.item)) ?? '');
   const reading = respell ? respell(text) : text;
-  return { voice, providerLanguage, reading, textHash: sha256(reading) };
+  return { provider, voices, providerLanguage, reading, textHash: sha256(reading) };
 }
 
 // FR-131: one generation per clip file at a time; concurrent requests wait for it. The API is a
@@ -97,21 +97,25 @@ export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
   const { db, ownerType, ownerId } = req;
   const owner = await findAudioOwner(db, ownerType, ownerId, req.drafts);
   if (!owner) throw new AppError('not_found', `No such ${ownerType}`);
-  const { voice, providerLanguage, reading, textHash } = spoken(owner);
+  const { provider, voices, providerLanguage, reading, textHash } = spoken(owner);
   if (reading === '') throw new AppError('not_found', `This ${ownerType} has no reading to speak`);
 
   const assets = await listAudioAssets(db, ownerType, ownerId);
   const current =
     assets.find((a) => a.origin === 'uploaded' && a.text_hash === textHash) ??
-    assets.find((a) => a.origin === 'generated' && a.voice === voice && a.text_hash === textHash);
+    assets.find(
+      (a) => a.origin === 'generated' && voices.includes(a.voice ?? '') && a.text_hash === textHash,
+    );
   if (current) return clipFile(current.path, textHash);
-  if (voice === null) throw noSpeech();
+  // FR-269: a new clip gets one of the language's voices at random, and keeps it.
+  const voice = voices[Math.floor(Math.random() * voices.length)];
+  if (voice === undefined) throw noSpeech();
 
   const path = `audio/${ownerType}/${ownerId}-${voice}.opus`;
   await generateOnce(
     req,
     path,
-    { text: owner.text, reading, voice, language: providerLanguage },
+    { text: owner.text, reading, provider, voice, language: providerLanguage },
     () => upsertGeneratedAudio(db, { ownerType, ownerId, voice, path, textHash }),
   );
   return clipFile(path, textHash);
@@ -155,17 +159,20 @@ export async function spokenClip(
   plugin: Pick<LanguagePlugin, 'ttsVoice'>,
   audio: Pick<ListeningAudio, 'text' | 'reading'>,
 ): Promise<Buffer> {
-  const { voice, providerLanguage: language, input, respell } = plugin.ttsVoice;
+  const { provider, voices, providerLanguage: language, input, respell } = plugin.ttsVoice;
   const text = input === 'written' ? audio.text : audio.reading;
   const reading = respell ? respell(text) : text;
-  if (voice === null) throw noSpeech();
-  const path = `audio/spoken/${voice}-${sha256(reading)}.opus`;
+  const hash = sha256(reading);
+  // #567: the file is found by name, so its voice is picked from the hash: random but fixed.
+  const voice = voices[parseInt(hash.slice(0, 8), 16) % voices.length];
+  if (voice === undefined) throw noSpeech();
+  const path = `audio/spoken/${voice}-${hash}.opus`;
   try {
     return await readClip(req.mediaDir, path);
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
   }
-  await generateOnce(req, path, { text: audio.text, reading, voice, language });
+  await generateOnce(req, path, { text: audio.text, reading, provider, voice, language });
   return readClip(req.mediaDir, path);
 }
 

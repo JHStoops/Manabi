@@ -42,16 +42,25 @@ function toCourse(row: CourseRow): Course {
   };
 }
 
-/** FR-023: published courses (admins also see drafts, marked by status), marking the caller's enrollments and active course. */
-export async function listCourses(db: Pool, auth: AuthContext): Promise<CourseList> {
+/**
+ * FR-023: published courses (admins also see drafts, marked by status), marking the caller's
+ * enrollments and active course. #567: courses of `disabled` languages are left out.
+ */
+export async function listCourses(
+  db: Pool,
+  auth: AuthContext,
+  disabled: readonly string[],
+): Promise<CourseList> {
   const { activeCourseId } = learnerSettingsSchema.parse(auth.user.settings);
   const rows = await q.listCourses(db, auth.userId, auth.user.role === 'admin');
   return {
-    courses: rows.map((row) => ({
-      ...toCourse(row),
-      enrolled: row.enrolled,
-      active: row.id === activeCourseId,
-    })),
+    courses: rows
+      .filter((row) => !disabled.includes(row.plugin))
+      .map((row) => ({
+        ...toCourse(row),
+        enrolled: row.enrolled,
+        active: row.id === activeCourseId,
+      })),
   };
 }
 
@@ -60,9 +69,10 @@ export async function enroll(
   db: Pool,
   userId: ScopedUserId,
   courseId: number,
+  disabled: readonly string[],
 ): Promise<CourseListEntry> {
   const course = await q.findCourse(db, courseId);
-  if (!course || course.status !== 'published') {
+  if (!course || course.status !== 'published' || disabled.includes(course.plugin)) {
     throw new AppError('not_found', 'Course not found');
   }
   await withTransaction(db, async (client) => {

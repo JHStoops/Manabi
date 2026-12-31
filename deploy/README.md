@@ -5,11 +5,11 @@ There are two ways to run Manabi, both behind a reverse proxy that serves it ove
 - [The Proxmox script](#proxmox-script) creates a Debian 13 LXC and installs everything directly in it, without Docker. Proxmox VE only.
 - [Docker Compose](#docker-compose) runs the public release image on any Linux host with Docker, including an LXC you set up yourself.
 
-There is no automatic move from one to the other. The [datasets](#datasets), [proxy](#nginx-proxy-manager), [backups](#backups) and [restore](#restore) sections are written for Docker Compose; the Proxmox section says what differs.
+There is no automatic move from one to the other. The [languages](#languages-and-memory), [datasets](#datasets), [proxy](#nginx-proxy-manager), [backups](#backups) and [restore](#restore) sections are written for Docker Compose; the Proxmox section says what differs.
 
 ## Proxmox script
 
-`community-scripts/` holds an install and update script in the format of [community-scripts.org](https://community-scripts.org), run from this repository. It installs PostgreSQL 17, the app, the worker, Kokoro (text-to-speech) and the Japanese course, in an LXC with 4 vCPU, 4 GB RAM and 20 GB disk unless you choose otherwise. In the Proxmox host's shell:
+`community-scripts/` holds an install and update script in the format of [community-scripts.org](https://community-scripts.org), run from this repository. It installs PostgreSQL 17, the app, the worker, Kokoro and Silero (text-to-speech) and the Japanese course, in an LXC with 4 vCPU, 6 GB RAM and 20 GB disk unless you choose otherwise. In the Proxmox host's shell:
 
 ```sh
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/JHStoops/Manabi/main/deploy/community-scripts/ct/manabi.sh)"
@@ -17,10 +17,10 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/JHStoops/Manabi/main/dep
 
 It warns that the source is not an official community-scripts repository, and asks for the public HTTPS URL. Then set up [Nginx Proxy Manager](#nginx-proxy-manager) with the container's IP and port 3000. The admin login is in `~/manabi.creds` in the container.
 
-- **Update:** type `update` in the container. It installs the latest GitHub release (CI publishes one for every [new version](../README.md#releasing-a-version)): it dumps the database, replaces and rebuilds the app, and starts it, which applies migrations. Kokoro changes only when the version pinned in `docker-compose.yml` does. An update does not import course content again, because that would overwrite lessons edited on the server.
-- **Settings:** `/opt/manabi_data/.env`, then `systemctl restart manabi manabi-worker`.
+- **Update:** type `update` in the container. It installs the latest GitHub release (CI publishes one for every [new version](../README.md#releasing-a-version)): it dumps the database, replaces and rebuilds the app, and starts it, which applies migrations. Kokoro changes only when the version pinned in `docker-compose.yml` does, Silero only when `silero/Dockerfile` pins a new one. An update does not import course content again, because that would overwrite lessons edited on the server.
+- **Settings:** `/opt/manabi_data/.env`, then `systemctl restart manabi manabi-worker` (and `kokoro` after changing `DISABLED_LANGUAGES`).
 - **Data:** `/opt/manabi_data` (`media`, `dumps`, `datasets`). Back up `media` and `dumps`; the nightly dump runs at 03:00 and keeps 14 days.
-- **Services:** `manabi`, `manabi-worker`, `kokoro`, `postgresql` and `manabi-backup.timer`. Logs: `journalctl -u manabi`.
+- **Services:** `manabi`, `manabi-worker`, `kokoro`, `silero`, `postgresql` and `manabi-backup.timer`. Logs: `journalctl -u manabi`.
 - **Commands:** where this page says `docker compose exec app node dist/cli.js ...`, run this in the container, with paths in `/opt/manabi/content` and `/opt/manabi_data/datasets`:
 
   ```sh
@@ -46,7 +46,8 @@ To submit the script, copy `ct/`, `install/` and `json/` into a fork of [DevScri
 - `app`: API, serves the built web app, runs database migrations on start.
 - `worker`: same image, runs background and scheduled jobs with pg-boss, whose queue lives in the `pgboss` schema of the same database (pg-boss creates and upgrades it; our migrations never touch it). Its first job purges expired sessions, invites, reset links and lesson sessions nightly at 03:30 in `TZ`. The app keeps working while the worker is stopped; jobs sent meanwhile wait in the queue.
 - `db`: `postgres:17` plus `tzdata-legacy` (`db/Dockerfile`, built by `docker compose up` the first time) with a named volume.
-- `tts`: Kokoro-FastAPI CPU, pinned by version and digest, on the internal network only (no published port). Holds about 1.35 GB of RAM; set `OMP_NUM_THREADS` to the LXC's vCPU count. Study keeps working while it is stopped (`docker compose stop tts`).
+- `tts`: Kokoro-FastAPI CPU, pinned by version and digest, on the internal network only (no published port): the Japanese and Spanish voices. Holds about 1.35 GB of RAM; set `OMP_NUM_THREADS` to the LXC's vCPU count. Study keeps working while it is stopped (`docker compose stop tts`).
+- `silero`: Silero 5.6, the Russian voices (`silero/Dockerfile`, built by `docker compose up` the first time: about 2 GB of downloads and a few minutes, then kept in Docker's cache), on the internal network only. About 10 MB until the first Russian clip, then about 0.6 GB.
 - `backup`: nightly `pg_dump` into `DUMPS_DIR`, keeping 14 days.
 
 ### Setup
@@ -60,7 +61,40 @@ To submit the script, copy `ct/`, `install/` and `json/` into a fork of [DevScri
 
 ### Update
 
-Set `MANABI_VERSION` to the new tag (or leave it at `latest`) and run `docker compose pull && docker compose build db && docker compose up -d` (the `db` image is `postgres:17` plus `tzdata-legacy`, built from `db/Dockerfile`; the existing `pgdata` volume is reused); set the old tag to roll back (migrations are forward-only, so restore a dump from before the upgrade if a rollback needs the old schema).
+Set `MANABI_VERSION` to the new tag (or leave it at `latest`) and run `docker compose pull && docker compose build db silero && docker compose up -d` (the `db` image is `postgres:17` plus `tzdata-legacy`, built from `db/Dockerfile`; the existing `pgdata` volume is reused; `silero` comes from Docker's cache unless its Dockerfile changed); set the old tag to roll back (migrations are forward-only, so restore a dump from before the upgrade if a rollback needs the old schema).
+
+## Languages and memory
+
+Each language's voices come from one speech engine. Clips are made the first time a word or sentence is played, in one of the language's voices picked at random, and stored; later plays send the stored clip.
+
+| Language | Code | Engine            | Voices                                        | Engine memory                      |
+| -------- | ---- | ----------------- | --------------------------------------------- | ---------------------------------- |
+| Japanese | `ja` | Kokoro (`tts`)    | `jf_alpha`, `jf_tebukuro`                     | about 1.35 GB, shared with Spanish |
+| Spanish  | `es` | Kokoro (`tts`)    | `ef_dora`, `em_alex`, `em_santa`              | shared with Japanese               |
+| Russian  | `ru` | Silero (`silero`) | `aidar`, `baya`, `eugene`, `kseniya`, `xenia` | about 0.6 GB once used             |
+
+All languages are on by default. With all three on, plan on about 6 GB of RAM for the LXC: the engines, PostgreSQL, the app and worker take about 3 GB, and a sentence import needs up to 1.5 GB more for a few minutes.
+
+To save memory, switch languages off in `.env` (Proxmox: `/opt/manabi_data/.env`) with their codes:
+
+```sh
+DISABLED_LANGUAGES=ru
+```
+
+Then run `docker compose up -d` (Proxmox: `systemctl restart manabi manabi-worker kokoro`). What happens:
+
+- Their courses no longer show, and nobody can enroll in them. A learner who had one active picks another course.
+- Nothing is deleted: enrollments, progress, reviews, XP and stored clips stay in the database and on disk. Remove the code from `DISABLED_LANGUAGES` to bring the course back as it was.
+- The engine loads no voices for them. Silero takes no model memory until a Russian clip is asked for, so `ru` alone frees about 0.6 GB. Kokoro stays idle only when both `ja` and `es` are off, which frees about 1.35 GB.
+- The engine and its model stay installed, so switching a language back on needs no download.
+
+Other ways to use less memory:
+
+- Lower `OMP_NUM_THREADS` to fewer than the LXC's vCPUs. Clips take longer the first time; memory barely changes.
+- Stop an engine for a while: `docker compose stop tts` or `docker compose stop silero` (Proxmox: `systemctl stop kokoro` or `systemctl stop silero`). Lessons go on with the device's own voice where it has one.
+- Run imports when nobody is studying; the `tatoeba` imports use the most memory.
+
+The Silero model may be used for non-commercial purposes only (CC BY-NC 4.0); Kokoro's is Apache-2.0.
 
 ## Datasets
 

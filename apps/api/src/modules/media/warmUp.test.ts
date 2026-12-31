@@ -5,10 +5,8 @@ import { warmUpTts } from './warmUp';
 
 // FR-139 (#454).
 describe('warmUpTts', () => {
-  const voices = languagePlugins
-    .codes()
-    .map((code) => languagePlugins.get(code).ttsVoice.voice)
-    .filter((voice) => voice !== null);
+  const voicesOf = (code: string) => languagePlugins.get(code).ttsVoice.voices;
+  const voices = languagePlugins.codes().flatMap(voicesOf);
   const log = { info: jest.fn(), warn: jest.fn() };
   const logger = log as unknown as FastifyBaseLogger;
   beforeEach(() => jest.resetAllMocks());
@@ -22,6 +20,17 @@ describe('warmUpTts', () => {
     await warmUpTts({ synthesize }, logger, {});
     expect(calls.map((c) => c.voice)).toEqual(voices);
     expect(log.info).toHaveBeenCalledTimes(1);
+  });
+
+  it('skips disabled languages, so their engine never loads (#567)', async () => {
+    const calls: TtsRequest[] = [];
+    const synthesize = (req: TtsRequest) => {
+      calls.push(req);
+      return Promise.resolve(new Uint8Array());
+    };
+    await warmUpTts({ synthesize }, logger, { disabled: ['ru'] });
+    expect(calls.map((c) => c.voice)).toEqual(voices.filter((v) => !voicesOf('ru').includes(v)));
+    expect(calls.some((c) => c.provider === 'silero')).toBe(false);
   });
 
   it('waits for an engine that is still starting, without repeating a voice', async () => {

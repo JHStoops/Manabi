@@ -95,6 +95,8 @@ export const en = {
     hanziWriter: 'Stroke animations use Hanzi Writer by David Chanin, under the MIT licence:',
     kokoro:
       'Generated audio uses the Kokoro-82M voice model by hexgrad, under the Apache 2.0 licence.',
+    silero:
+      'Russian audio uses the Silero text-to-speech models by the Silero team, under the CC BY-NC 4.0 licence (non-commercial use).',
   },
   // FR-239: the source credit next to an imported sentence and its translation.
   credit: {

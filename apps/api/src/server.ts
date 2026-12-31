@@ -33,7 +33,10 @@ async function main(): Promise<void> {
   // Connect the job queue now rather than on the first enqueue; failure is logged, not fatal.
   void app.jobs.start();
   // FR-139: in the background; a stopped engine never delays or fails the start.
-  void warmUpTts(app.tts, app.log, { signal: stopping.signal });
+  void warmUpTts(app.tts, app.log, {
+    signal: stopping.signal,
+    disabled: config.disabledLanguages,
+  });
 }
 
 main().catch((err: unknown) => {

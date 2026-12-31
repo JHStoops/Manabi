@@ -8,6 +8,8 @@ import { idParamSchema } from './primitives';
 export interface TtsRequest {
   text: string;
   reading: string;
+  /** The plugin's `ttsVoice.provider`: which engine speaks it. */
+  provider: 'kokoro' | 'silero';
   /** Provider voice id, e.g. "jf_alpha". */
   voice: string;
   /** The plugin's `ttsVoice.providerLanguage`, e.g. Kokoro's lang_code "j". */

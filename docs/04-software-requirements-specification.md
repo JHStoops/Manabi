@@ -163,6 +163,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-137 | Speak the course-language term of a match pairs exercise (EX-02) when the learner taps it, as its speaker button would; tapping a meaning is silent | PR-50 | v1.0 |
 | FR-138 | Never print the reading of a word in an exercise prompt; when a generated prompt asks what a word or kanji means, mark that word with a dashed underline and open, on click or by keyboard, a popover with its reading (romaji in the kana section, FR-141), normal and slow playback, and its meaning hidden until the learner asks for it; Escape or a click outside closes it | PR-3, PR-50 | v1.0 |
 | FR-139 | Keep the wait for a clip's first playback short: load the TTS engine's voices when the server starts, without delaying or failing the start when the engine is down; in a session, fetch the clips of the next few cards and exercises ahead, one at a time; and show a speaker button as busy until its sound starts | PR-52, NFR-08 | v1.0 |
+| FR-269 | Give each language a list of TTS voices; a clip generated for the first time gets one of them at random and keeps it, and a stored clip in any of the list's voices is current | PR-52 | v1.0 |
 
 ### 3.9 Text display and input
 
@@ -241,6 +242,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-240 | Route all language-specific behavior (normalizing, answer checking, input conversion, tokenizing, segmentation rules, grammar detection, annotation, exercise generation, review facets, voice) through the language plugin interface; Node-only analyzers are generic adapters that the plugin selects and that hold no language rules | PR-80 | M0 |
 | FR-241 | Show character study, stroke drawing and reading-annotation features only when the active course's plugin enables them | PR-81 | M2 |
 | FR-242 | Allow a second course to be added by registering a plugin and importing a content pack, with no change to core, API or web application code (a new analyzer adapter in the importers package is allowed if the language needs one) | PR-80 | v1.0 |
+| FR-270 | Let the server's owner switch languages off in the environment file: their courses are hidden and closed to enrollment, their speech engine loads none of their voices, and none of their data is deleted, so switching a language back on restores it | PR-80 | v1.0 |
 | FR-243 | Keep all interface text in a translation catalog | PR-82 | M1 |
 | FR-244 | Treat levels and sections as data, so that N2 and N1 sections can be added to the Japanese course by importing content alone | PR-80 | v1.0 |
 | FR-256 | Let a level span several sections, each with its own title and size: a level counts as completed when all its sections are, and a unit number that a practice mode recommends is counted across them. Plan repetition in the pack: each word taught in a level comes back in the exercises of the next 3 units and again 5 or more units later, and each unit ends with a unit review | PR-80 | v1.0 |
@@ -389,7 +391,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-43 | Daily caps | FR-115 |
 | PR-50 | Audio everywhere | FR-130, FR-137, FR-138 |
 | PR-51 | Listening exercises | FR-045, FR-134, FR-254 |
-| PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, FR-139, IF-09, NFR-08 |
+| PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, FR-139, FR-269, IF-09, NFR-08 |
 | PR-53 | Slow playback | FR-133 |
 | PR-60 | XP, goal, levels | FR-055, FR-160, FR-161, FR-162, FR-257 |
 | PR-61 | Streak and freeze | FR-163, FR-164 |
@@ -405,7 +407,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-74 | Content editor | FR-022, FR-049, FR-220 to FR-225, FR-228, FR-229, FR-234, FR-237, FR-238, FR-059 |
 | PR-75 | Dataset importer | FR-226, FR-230, FR-233 to FR-239, DR-11, DR-12, DR-13, NFR-62 |
 | PR-76 | Export and delete | FR-008, DR-07, DR-10 |
-| PR-80 | Languages as packs and plugins | FR-023, FR-227, FR-240, FR-242, FR-244, FR-256, FR-261 |
+| PR-80 | Languages as packs and plugins | FR-023, FR-227, FR-240, FR-242, FR-244, FR-256, FR-261, FR-270 |
 | PR-81 | Script features per language | FR-241 |
 | PR-82 | Translatable interface | FR-243 |
 | PR-83 | Responsive, installable | IF-01, IF-02, IF-12, NFR-40 |

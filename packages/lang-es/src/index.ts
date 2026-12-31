@@ -57,7 +57,7 @@ export const spanish: LanguagePlugin = {
   // The owner can pick another voice by ear (#542); the locale is the device voice's.
   ttsVoice: {
     provider: 'kokoro',
-    voice: 'ef_dora',
+    voices: ['ef_dora', 'em_alex', 'em_santa'],
     providerLanguage: 'e',
     locale: 'es-MX',
     input: 'written',

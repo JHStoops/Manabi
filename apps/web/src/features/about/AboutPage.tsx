@@ -63,7 +63,7 @@ const Page = styled.div`
 
 /**
  * FR-230, NFR-62, PRD section 6: the imported datasets with the version, licence and attribution
- * stored on their latest import run, then the Hanzi Writer licence and the Kokoro credit.
+ * stored on their latest import run, then the Hanzi Writer licence and the Kokoro and Silero credits.
  */
 export default function AboutPage() {
   const { t } = useTranslation();
@@ -136,6 +136,7 @@ export default function AboutPage() {
         <Licence>{LUCIDE_LICENCE}</Licence>
         <p>{t('about.rubik')}</p>
         <p>{t('about.kokoro')}</p>
+        <p>{t('about.silero')}</p>
       </section>
     </Page>
   );

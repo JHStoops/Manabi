@@ -418,8 +418,9 @@ describeWithDb('practice modes API', () => {
       for (const index of [1, 2, 3]) {
         expect((await clip(started.id, index, session)).statusCode).toBe(200);
       }
+      // FR-269: the voice is picked from the reading's hash, so each value keeps its own.
       expect(tts.synthesize.mock.calls.map(([r]) => [r.reading, r.voice])).toEqual([
-        ['いちえん', 'jf_alpha'],
+        ['いちえん', 'jf_tebukuro'],
         ['にえん', 'jf_alpha'],
       ]);
 

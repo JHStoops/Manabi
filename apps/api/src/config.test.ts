@@ -13,6 +13,8 @@ describe('loadConfig', () => {
       databaseUrl: '',
       mediaDir: './media',
       ttsUrl: 'http://localhost:8880',
+      sileroUrl: 'http://localhost:8881',
+      disabledLanguages: [],
       webDistDir: '',
       logLevel: 'silent',
       trustProxy: 1,
@@ -26,6 +28,15 @@ describe('loadConfig', () => {
       leaderboardCacheSeconds: 30,
       smtp: null,
     });
+  });
+
+  it('reads DISABLED_LANGUAGES and refuses unknown codes (#567)', () => {
+    expect(
+      loadConfig({ NODE_ENV: 'test', DISABLED_LANGUAGES: 'ru, es' }).disabledLanguages,
+    ).toEqual(['ru', 'es']);
+    expect(() => loadConfig({ NODE_ENV: 'test', DISABLED_LANGUAGES: 'russian' })).toThrow(
+      /DISABLED_LANGUAGES: Expected language codes from: ja, es, ru/,
+    );
   });
 
   it('ignores a leftover SESSION_SECRET in an old .env', () => {

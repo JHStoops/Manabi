@@ -46,7 +46,7 @@ function mount(found: DatasetList, stories: StorySummary[] | Promise<never> = []
   );
 }
 
-it('lists every dataset with its version and licence, then Hanzi Writer and Kokoro', async () => {
+it('lists every dataset with its version and licence, then Hanzi Writer, Kokoro and Silero', async () => {
   mount({
     datasets: [
       dataset('jmdict', 'JMdict, EDRDG', 'CC BY-SA 4.0'),
@@ -64,6 +64,7 @@ it('lists every dataset with its version and licence, then Hanzi Writer and Koko
   screen.getByText(/Copyright \(c\) 2014 David Chanin/);
   screen.getByText(/Hanzi Writer by David Chanin, under the MIT licence/);
   screen.getByText(/Kokoro-82M voice model by hexgrad/);
+  screen.getByText(/Silero text-to-speech models by the Silero team, under the CC BY-NC 4.0/);
 });
 
 it('says when nothing has been imported', async () => {

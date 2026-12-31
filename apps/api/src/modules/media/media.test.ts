@@ -12,8 +12,10 @@ import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
 import { sessionOf } from '../../test/session';
+import { languagePlugins } from '../../plugins';
 import { hashPassword } from '../auth/passwords';
 import { kokoroProvider } from './kokoro';
+import { spokenClip } from './service';
 
 // Issue #65: FR-131, FR-136, IF-09, NFR-07, NFR-23. Needs ffmpeg and ffprobe on the PATH.
 
@@ -40,9 +42,12 @@ describeWithDb('media audio API', () => {
 
   beforeEach(async () => {
     mediaDir = await mkdtemp(join(tmpdir(), 'manabi-media-'));
+    // #567: a new clip's voice is random; 0 picks each language's first voice.
+    jest.spyOn(Math, 'random').mockReturnValue(0);
   });
 
   afterEach(async () => {
+    jest.restoreAllMocks();
     await current?.close();
     current = undefined;
     await rm(mediaDir, { recursive: true, force: true });
@@ -122,8 +127,14 @@ describeWithDb('media audio API', () => {
     expect((await get(`/api/v1/media/audio/item/${itemId}`)).statusCode).toBe(200);
     expect((await get(`/api/v1/media/audio/sentence/${sentence!.id}`)).statusCode).toBe(200);
     expect(tts.calls).toEqual([
-      { text: '水', reading: 'みず', voice: 'jf_alpha', language: 'j' },
-      { text: '水を飲みます', reading: 'みずをのみます', voice: 'jf_alpha', language: 'j' },
+      { text: '水', reading: 'みず', provider: 'kokoro', voice: 'jf_alpha', language: 'j' },
+      {
+        text: '水を飲みます',
+        reading: 'みずをのみます',
+        provider: 'kokoro',
+        voice: 'jf_alpha',
+        language: 'j',
+      },
     ]);
   });
 
@@ -134,19 +145,73 @@ describeWithDb('media audio API', () => {
     await query(pool(), `UPDATE courses SET plugin = 'es', target_lang = 'es'`);
     expect((await get(`/api/v1/media/audio/item/${id}`)).statusCode).toBe(200);
     expect(tts.calls).toEqual([
-      { text: 'zapato', reading: 'sapato', voice: 'ef_dora', language: 'e' },
+      { text: 'zapato', reading: 'sapato', provider: 'kokoro', voice: 'ef_dora', language: 'e' },
     ]);
   });
 
-  it('leaves a language without a voice to the device (#567, NFR-23)', async () => {
+  it('sends Silero Russian with its stress mark, in a random voice (#567)', async () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.99);
+    const tts = fakeTts();
+    const get = await start(tts.provider);
+    const id = await seedWord('дом', 'дом');
+    await query(pool(), `UPDATE courses SET plugin = 'ru', target_lang = 'ru'`);
+    const data = { written: 'замок', stressed: 'замо\u0301к', senses: [{ meanings: ['lock'] }] };
+    await query(pool(), `UPDATE items SET data = $1`, [JSON.stringify(data)]);
+    expect((await get(`/api/v1/media/audio/item/${id}`)).statusCode).toBe(200);
+    expect(tts.calls).toEqual([
+      { text: 'замок', reading: 'замо\u0301к', provider: 'silero', voice: 'xenia' },
+    ]);
+  });
+
+  it('leaves a language without voices to the device (NFR-23)', async () => {
+    const ru = languagePlugins.get('ru');
+    jest.replaceProperty(ru, 'ttsVoice', { ...ru.ttsVoice, voices: [] });
     const tts = fakeTts();
     const get = await start(tts.provider);
     const id = await seedWord('дом', 'дом');
     await query(pool(), `UPDATE courses SET plugin = 'ru', target_lang = 'ru'`);
     const data = { written: 'дом', senses: [{ meanings: ['house'] }] };
     await query(pool(), `UPDATE items SET data = $1`, [JSON.stringify(data)]);
-    const response = await get(`/api/v1/media/audio/item/${id}`);
-    expect(response.statusCode).toBe(503);
+    expect((await get(`/api/v1/media/audio/item/${id}`)).statusCode).toBe(503);
+    await expect(
+      spokenClip({ tts: tts.provider, mediaDir, log: current!.app.log }, ru, {
+        text: '1',
+        reading: 'оди\u0301н',
+      }),
+    ).rejects.toMatchObject({ code: 'service_unavailable' });
+    expect(tts.calls).toEqual([]);
+  });
+
+  it('sends each provider to its own engine (#567)', async () => {
+    current = await testApp({
+      pool: pool(),
+      env: { TTS_URL: 'http://tts:8880', SILERO_URL: 'http://silero:8881' },
+    });
+    const fetchMock = jest
+      .spyOn(global, 'fetch')
+      .mockImplementation(() => Promise.resolve(new Response(new Uint8Array([1]))));
+    for (const provider of ['kokoro', 'silero'] as const) {
+      await current.app.tts.synthesize({ text: 'a', reading: 'a', provider, voice: 'v' });
+    }
+    expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
+      'http://tts:8880/v1/audio/speech',
+      'http://silero:8881/v1/audio/speech',
+    ]);
+  });
+
+  it("keeps a stored clip in any of the language's voices (#567)", async () => {
+    const tts = fakeTts();
+    const get = await start(tts.provider);
+    const id = await seedWord('水', 'みず');
+    await mkdir(join(mediaDir, 'audio/item'), { recursive: true });
+    await writeFile(join(mediaDir, `audio/item/${id}-jf_tebukuro.opus`), 'tebukuro');
+    await query(
+      pool(),
+      `INSERT INTO audio_assets (owner_type, owner_id, voice, path, origin, text_hash)
+       VALUES ('item', $1, 'jf_tebukuro', $2, 'generated', $3)`,
+      [id, `audio/item/${id}-jf_tebukuro.opus`, sha256('みず')],
+    );
+    expect((await get(`/api/v1/media/audio/item/${id}`)).payload).toBe('tebukuro');
     expect(tts.calls).toEqual([]);
   });
 
@@ -164,7 +229,7 @@ describeWithDb('media audio API', () => {
 
     expect((await get(`/api/v1/media/audio/item/${kana!.id}`)).statusCode).toBe(200);
     expect(tts.calls).toEqual([
-      { text: 'ja:kana:sa', reading: 'さ', voice: 'jf_alpha', language: 'j' },
+      { text: 'ja:kana:sa', reading: 'さ', provider: 'kokoro', voice: 'jf_alpha', language: 'j' },
     ]);
   });
 
@@ -318,6 +383,7 @@ describe('kokoroProvider (IF-09)', () => {
     const bytes = await kokoroProvider('http://tts:8880').synthesize({
       text: '水',
       reading: 'みず',
+      provider: 'kokoro',
       voice: 'jf_alpha',
       language: 'j',
     });
@@ -338,7 +404,12 @@ describe('kokoroProvider (IF-09)', () => {
   it('throws when Kokoro fails', async () => {
     jest.spyOn(global, 'fetch').mockResolvedValue(new Response('boom', { status: 500 }));
     await expect(
-      kokoroProvider('http://tts:8880').synthesize({ text: '', reading: 'a', voice: 'v' }),
+      kokoroProvider('http://tts:8880').synthesize({
+        text: '',
+        reading: 'a',
+        provider: 'kokoro',
+        voice: 'v',
+      }),
     ).rejects.toThrow('Kokoro answered 500');
   });
 });
