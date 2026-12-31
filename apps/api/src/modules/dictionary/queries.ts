@@ -223,7 +223,7 @@ export function listCharacterEntries(
   );
 }
 
-/** One entry by its dataset id, every sense included; undefined when the course has none. */
+/** One entry by its dataset id; undefined when the course has none. */
 export async function findEntry(
   db: Queryable,
   courseId: number,
@@ -242,7 +242,9 @@ export async function findEntry(
 /**
  * Up to 5 sentences with a tile whose base is one of `forms`, filtered and ordered as the library's
  * examples are (see `listExampleSentences`).
- * shortcut: scans the course's sentences; add a GIN index on sentences.tokens when it gets slow.
+ * shortcut: a tile's base is matched against the written form and spellings only, so a homograph
+ * with another reading (上手 うわて and じょうず) can show the other word's sentences; match the
+ * reading too when learners notice.
  */
 export function listEntrySentences(
   db: Queryable,
@@ -260,11 +262,13 @@ export function listEntrySentences(
             CASE WHEN s.source IS NOT NULL THEN jsonb_build_object('source', s.source,
               'attribution', s.attribution, 'edited', s.edited,
               'translationEdited', s.translation_edited) END AS credit
-       FROM sentences s
+       FROM (SELECT DISTINCT m.id FROM unnest($2::text[]) AS f (form)
+             -- One containment per form, so the GIN index on tokens can serve it.
+             CROSS JOIN LATERAL (SELECT id FROM sentences
+               WHERE tokens @> jsonb_build_array(jsonb_build_object('base', f.form))) m) hit
+       JOIN sentences s ON s.id = hit.id
       WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
         AND s.review_status <> 'flagged'
-        AND EXISTS (SELECT 1 FROM unnest($2::text[]) AS f (form)
-              WHERE s.tokens @> jsonb_build_array(jsonb_build_object('base', f.form)))
         AND NOT coalesce(s.challenge_override,
               (SELECT rank FROM levels WHERE level_code = s.grammar_level_code)
               > coalesce((SELECT rank FROM levels WHERE level_code = s.vocab_level_code), -1),

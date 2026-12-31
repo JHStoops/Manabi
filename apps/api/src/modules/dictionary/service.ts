@@ -76,7 +76,8 @@ export async function getEntry(
   const course = await visibleCourse(db, auth, courseId);
   const row = await q.findEntry(db, course.id, sourceId);
   if (!row) throw new AppError('not_found', 'Entry not found');
-  const entry = toEntry(row);
+  // FR-263: crude senses stay out, unless all are (then the exact form is the only way to find it).
+  const entry = toEntry({ ...row, exact_form: row.data.senses.every((s) => s.crude) });
   return {
     entry,
     sentences: await q.listEntrySentences(db, course.id, [entry.written, ...entry.spellings]),

@@ -218,12 +218,24 @@ describeWithDb('dictionary API (FR-263, FR-264)', () => {
       ]);
     });
 
-    it('returns an entry with every sense, crude ones too, and its course word', async () => {
-      const crude = await detail(SOURCE.swimsuit);
-      expect(crude.entry).toMatchObject({ written: '水着', sourceId: SOURCE.swimsuit, item: null });
-      expect(crude.entry.senses).toHaveLength(2);
-      expect(crude.sentences).toEqual([]);
+    it('returns an entry without its crude senses, and its course word', async () => {
+      const swimsuit = await detail(SOURCE.swimsuit);
+      expect(swimsuit.entry).toMatchObject({
+        written: '水着',
+        sourceId: SOURCE.swimsuit,
+        item: null,
+      });
+      expect(swimsuit.entry.senses).toHaveLength(1);
+      expect(swimsuit.sentences).toEqual([]);
       expect((await detail(SOURCE.water)).entry.item).toMatchObject({ key: 'ja:word:水:みず' });
+    });
+
+    it('keeps the senses of an entry whose senses are all crude', async () => {
+      const [row] = await query<{ source_id: string }>(
+        pool(),
+        `SELECT source_id FROM dictionary_entries WHERE written = '糞'`,
+      );
+      expect((await detail(row!.source_id)).entry.senses.length).toBeGreaterThan(0);
     });
 
     it('is 404 for an unknown entry or a course a learner cannot see, 401 without a session', async () => {
@@ -264,6 +276,16 @@ describeWithDb('dictionary API (FR-263, FR-264)', () => {
       );
       const ids = (await detail(SOURCE.day)).sentences.map((s) => s.id);
       expect(ids).toEqual([spelled, short, long, unreviewed]);
+    });
+
+    it('gives a sentence once when it has the word and a spelling', async () => {
+      await query(
+        pool(),
+        `INSERT INTO sentences (course_id, text, translation, tokens)
+         VALUES ($1, '日陽', 't', '[{"surface":"日","base":"日","reading":"x"},{"surface":"陽","base":"陽","reading":"x"}]')`,
+        [courseId],
+      );
+      expect((await detail(SOURCE.day)).sentences.map((s) => s.text)).toEqual(['日陽']);
     });
 
     it('gives at most 5 sentences', async () => {
