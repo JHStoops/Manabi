@@ -58,7 +58,12 @@ export async function upsertEntries(
   return row!;
 }
 
-/** Deletes the course's entries that the dataset no longer has. Returns how many. */
+/**
+ * Deletes the course's entries that the dataset no longer has, with their clip rows (FR-263).
+ * Returns how many entries.
+ * shortcut: their clip files stay on the media volume (a few KB each); remove them here once a
+ * dataset update drops many played entries.
+ */
 export async function deleteEntriesExcept(
   db: Queryable,
   courseId: number,
@@ -69,7 +74,10 @@ export async function deleteEntriesExcept(
     `WITH removed AS (
        DELETE FROM dictionary_entries e WHERE e.course_id = $1
          AND NOT EXISTS (SELECT 1 FROM unnest($2::text[]) AS k (id) WHERE k.id = e.source_id)
-       RETURNING 1)
+       RETURNING e.id),
+     clips AS (
+       DELETE FROM audio_assets a USING removed r
+        WHERE a.owner_type = 'entry' AND a.owner_id = r.id)
      SELECT count(*)::int AS removed FROM removed`,
     [courseId, sourceIds],
   );

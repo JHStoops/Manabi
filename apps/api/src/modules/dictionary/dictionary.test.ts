@@ -144,4 +144,41 @@ describeWithDb('dictionary API (FR-263, FR-264)', () => {
     expect(await words({ q: 'day', words: 'all' })).toEqual(['日']);
     expect(await words({ q: 'mizu' })).toEqual(['水']);
   });
+
+  it("deletes a dropped entry's clip rows and leaves the kept entry's and other owners' rows (FR-263)", async () => {
+    await query(pool(), `UPDATE dictionary_entries SET source_id = 'gone' WHERE written = '日'`);
+    const ids = async (written: string) =>
+      (
+        await query<{ id: string }>(
+          pool(),
+          `SELECT id FROM dictionary_entries WHERE written = $1`,
+          [written],
+        )
+      )[0]!.id;
+    const dropped = await ids('日');
+    const kept = await ids('水');
+    for (const [type, id] of [
+      ['entry', dropped],
+      ['entry', kept],
+      ['item', dropped],
+      ['sentence', dropped],
+    ]) {
+      await query(
+        pool(),
+        `INSERT INTO audio_assets (owner_type, owner_id, voice, path, origin, text_hash)
+         VALUES ($1, $2, 'v', $3, 'generated', 'h')`,
+        [type, id, `${type}-${id}.mp3`],
+      );
+    }
+    await importJmdict(pool(), { courseKey: 'ja-en', file });
+    const left = await query<{ owner_type: string; owner_id: string }>(
+      pool(),
+      `SELECT owner_type, owner_id FROM audio_assets ORDER BY owner_type`,
+    );
+    expect(left).toEqual([
+      { owner_type: 'entry', owner_id: kept },
+      { owner_type: 'item', owner_id: dropped },
+      { owner_type: 'sentence', owner_id: dropped },
+    ]);
+  });
 });
