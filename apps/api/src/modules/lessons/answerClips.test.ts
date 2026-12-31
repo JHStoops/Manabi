@@ -1,6 +1,6 @@
 import type { GeneratorContext, LanguagePlugin, SessionExercise } from '@manabi/core';
 import { withAnswerClips } from './service';
-import { withoutWrongWords } from './exercises';
+import { exerciseKey, withoutWrongWords } from './exercises';
 
 // FR-130 (#322): clips for exercises a generator did not make; derived, never stored.
 
@@ -70,5 +70,13 @@ describe('wrong words', () => {
   it('leaves none for the lesson editor to pin', () => {
     const [e] = withoutWrongWords(withAnswerClips(words, ctx, [typed()]));
     expect(e!.payload).not.toHaveProperty('wrongWords');
+  });
+
+  it('dedupes by a key that ignores them, without touching the exercise', () => {
+    const [a] = withAnswerClips(words, ctx, [typed()]);
+    const [b] = withAnswerClips(words, ctx, [typed()]);
+    (b!.payload as { wrongWords: unknown[] }).wrongWords = [tile('z')];
+    expect(exerciseKey(a!)).toBe(exerciseKey(b!));
+    expect(b!.payload).toHaveProperty('wrongWords');
   });
 });

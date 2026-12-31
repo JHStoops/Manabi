@@ -97,6 +97,10 @@ export function withoutWrongWords(exercises: SessionExercise[]): SessionExercise
   return exercises;
 }
 
+/** FR-144: an exercise's identity for dedupe: fresh wrong words do not make a question another. */
+export const exerciseKey = (e: SessionExercise): string =>
+  stableJson(withoutWrongWords([structuredClone(e)])[0]);
+
 /** The question keys of the generated originals of the pinned exercises among `stored`. */
 const pinnedQuestions = (stored: readonly ExerciseRow[]) =>
   new Set(stored.filter((e) => e.origin === 'pinned').map(originalKey));

@@ -34,9 +34,9 @@ import {
   fillFlow,
   grammarExercises,
   shuffled,
-  stableJson,
   toItem,
   withAnswerClips,
+  exerciseKey,
   withoutWrongWords,
 } from './exercises';
 import * as q from './queries';
@@ -333,8 +333,8 @@ async function buildRound(
     const from = Math.floor((whole.length * (round - 1)) / rounds);
     const more =
       kind === 'final' ? whole.reverse() : [...whole.slice(from), ...whole.slice(0, from)];
-    const seen = new Set(own.map(stableJson));
-    own = [...own, ...more.filter((e) => !seen.has(stableJson(e))).slice(0, min - own.length)];
+    const seen = new Set(own.map(exerciseKey));
+    own = [...own, ...more.filter((e) => !seen.has(exerciseKey(e))).slice(0, min - own.length)];
   }
   if (grammar) {
     const rank = (e: SessionExercise) => GRAMMAR_EXERCISE_ORDER.indexOf(e.type);

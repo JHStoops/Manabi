@@ -53,6 +53,17 @@ describe('pickWrongWords', () => {
     expect(words.map((w) => w.surface).sort()).toEqual(['d', 'e']);
   });
 
+  it('skips a word that occurs inside an answer stored without tiles', () => {
+    const p = { ...typed, accept: [{ text: 'abc de', tiles: [tile('abc de'), tile('x')] }] };
+    const words = pickWrongWords(
+      'typed_answer',
+      p,
+      plugin,
+      context([tile('abc'), tile('de'), tile('f'), tile('g')]),
+    );
+    expect(words.map((w) => w.surface).sort()).toEqual(['f', 'g']);
+  });
+
   it('serves fill_blank without options only', () => {
     const blank = { ...typed, before: '', after: '' };
     const ctx = context(pool);

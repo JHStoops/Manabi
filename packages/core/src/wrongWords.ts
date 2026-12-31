@@ -26,6 +26,10 @@ export function pickWrongWords(
   if (plugin.tokenize(p.accept[0]!).length < 2) return [];
   const testsKanji = p.testsKanji ?? false;
   const answerTiles = p.accept.flatMap((a) => plugin.tokenize(a));
+  // A stored answer may have no tiles, so its words come from a coarse tokenization (Japanese: one
+  // kana run): a word that occurs in an answer's text is ruled out too, in any language.
+  const inAnswer = (t: Tile) =>
+    p.accept.some((a) => a.text.includes(t.surface) || a.text.includes(t.reading));
   const fitsAnswer = (surface: string) =>
     plugin.checkAnswer(surface, p.accept, testsKanji).result !== 'wrong' ||
     answerTiles.some(
@@ -39,7 +43,7 @@ export function pickWrongWords(
     if (picked.length === WRONG_WORDS_MAX) break;
     if (tile.itemId == null || seen.has(tile.surface)) continue;
     seen.add(tile.surface);
-    if (!fitsAnswer(tile.surface)) picked.push(tile);
+    if (!inAnswer(tile) && !fitsAnswer(tile.surface)) picked.push(tile);
   }
   return picked.length < WRONG_WORDS_MIN ? [] : picked;
 }
