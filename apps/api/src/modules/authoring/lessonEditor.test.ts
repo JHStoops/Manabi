@@ -421,6 +421,8 @@ describeWithDb('lesson editor API', () => {
       `/authoring/lessons/${lessonId}/generated`,
     );
     expect(generated.exercises).toHaveLength(15);
+    // FR-144: no random wrong words, which a pin would store.
+    expect(JSON.stringify(generated.exercises)).not.toContain('wrongWords');
 
     const preview = await ok<LessonPreview>('POST', `/authoring/lessons/${lessonId}/preview`, {});
     expect(preview).toMatchObject({ lessonId, lessonTitle: 'Lesson 1', plugin: 'ja' });
