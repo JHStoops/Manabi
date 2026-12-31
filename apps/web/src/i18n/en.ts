@@ -319,7 +319,6 @@ export const en = {
     none: 'No words found.',
     noneCommon: 'No common words found.',
     tryAll: 'Look in all words',
-    notInCourse: "Not on the course's lists",
     inCourse: 'In the course',
     also: 'Also:',
     more: 'Show more',

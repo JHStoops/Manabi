@@ -12739,6 +12739,12 @@
                             "nullable": true,
                             "type": "object",
                             "properties": {
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
                               "levelCode": {
                                 "nullable": true,
@@ -12746,7 +12752,7 @@
                                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
                               }
                             },
-                            "required": ["key", "levelCode"],
+                            "required": ["id", "key", "levelCode"],
                             "additionalProperties": false
                           }
                         },
@@ -35810,7 +35816,7 @@
         "tags": ["media"],
         "parameters": [
           {
-            "schema": { "type": "string", "enum": ["item", "sentence"] },
+            "schema": { "type": "string", "enum": ["item", "sentence", "entry"] },
             "in": "path",
             "name": "ownerType",
             "required": true

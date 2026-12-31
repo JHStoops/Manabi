@@ -111,6 +111,14 @@ describeWithDb('authoring audio uploads API', () => {
     expect(await assets()).toEqual([]);
   });
 
+  it('has no uploads for a dictionary entry (FR-132)', async () => {
+    const admin = await as('admin');
+    const body = { type: 'audio/wav', bytes: wav() };
+    expect((await admin('PUT', '/authoring/audio/entry/1', body)).statusCode).toBe(400);
+    expect((await admin('GET', '/authoring/audio/entry/1')).statusCode).toBe(400);
+    expect((await admin('DELETE', '/authoring/audio/entry/1')).statusCode).toBe(400);
+  });
+
   it('replaces the generated clip with an upload for the same word', async () => {
     const tts = fakeTts();
     const admin = await as('admin', tts.provider);

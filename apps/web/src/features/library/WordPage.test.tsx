@@ -58,7 +58,7 @@ const detail = (links: unknown[], stage: number | null = 3) => ({
   ],
 });
 
-function mount(body: unknown, plugin: LanguagePlugin = japanese) {
+function mount(body: unknown, plugin: LanguagePlugin = japanese, state?: unknown) {
   const GET = jest.fn((url: string) =>
     url === '/api/v1/me'
       ? Promise.resolve(user)
@@ -69,7 +69,9 @@ function mount(body: unknown, plugin: LanguagePlugin = japanese) {
       <SessionProvider>
         <ActivePluginContext.Provider value={plugin}>
           <AppThemeProvider>
-            <MemoryRouter initialEntries={['/library/words/ja:word:日本:にほん']}>
+            <MemoryRouter
+              initialEntries={[{ pathname: '/library/words/ja:word:日本:にほん', state }]}
+            >
               <Routes>
                 <Route path="/library/words/:key" element={<WordPage />} />
               </Routes>
@@ -120,6 +122,31 @@ describe('WordPage', () => {
     mount(detail([kanjiLink('日')]));
     expectTapTarget(await screen.findByRole('link', { name: 'Words' }));
     expectTapTarget(screen.getByRole('link', { name: '日' }));
+  });
+
+  // FR-263: the page that opened this one says where back leads.
+  it('leads back to the page that opened it, search included', async () => {
+    mount(detail([]), japanese, {
+      back: { to: '/library/dictionary?q=mizu&words=all', label: 'Dictionary' },
+    });
+    const back = await screen.findByRole('link', { name: 'Dictionary' });
+    expect(back.getAttribute('href')).toBe('/library/dictionary?q=mizu&words=all');
+  });
+
+  it.each([
+    ['no state', undefined],
+    ['a non-string address', { back: { to: 5, label: 'Dictionary' } }],
+    ['a protocol-relative address', { back: { to: '//evil.example', label: 'Dictionary' } }],
+    [
+      'an address that is not a path',
+      { back: { to: 'https://evil.example', label: 'Dictionary' } },
+    ],
+    ['no label', { back: { to: '/library/dictionary' } }],
+    ['a non-string label', { back: { to: '/library/dictionary', label: 3 } }],
+  ])('leads back to the words list for %s', async (_name, state) => {
+    mount(detail([]), japanese, state);
+    const back = await screen.findByRole('link', { name: 'Words' });
+    expect(back.getAttribute('href')).toBe('/library/words');
   });
 
   it('offers Add to list for the word (FR-250)', async () => {
