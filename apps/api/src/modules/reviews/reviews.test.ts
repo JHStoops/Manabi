@@ -601,6 +601,91 @@ describeWithDb('reviews API', () => {
     expect(summary.forecast.map((d) => d.count)).toEqual([0, 0, 1, 0, 0, 0, 0]);
   });
 
+  /** #639: the learner has reviews in two courses: A (2 due, 1 in 2 days) and B (1 due, 1 in 3 days). */
+  async function twoCourses() {
+    const { courseId: a } = await seed();
+    const { userId, session } = await learner('aiko', a);
+    const [course] = await sql(
+      `INSERT INTO courses (key, target_lang, base_lang, plugin, title, status)
+       VALUES ('test-b', 'ja', 'en', 'test', 'B', 'published') RETURNING id`,
+    );
+    const b = course!.id;
+    const add = async (courseId: number, key: string, due: string) => {
+      const [row] = await sql(
+        `INSERT INTO items (course_id, key, type, level_code) VALUES ($1, $2, 'word', 'N5')
+         RETURNING id`,
+        [courseId, key],
+      );
+      await sql(
+        `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+         VALUES ($1, $2, 'meaning', 2, now() + $3::interval)`,
+        [userId, row!.id, due],
+      );
+      await sql(
+        `INSERT INTO exercises (item_id, type, payload, origin)
+         VALUES ($1, 'test_echo', '{"prompt": "p", "answer": "Water"}', 'generated')`,
+        [row!.id],
+      );
+      return row!.id;
+    };
+    const ids = {
+      a: [await add(a, 'a1', '-2 hours'), await add(a, 'a2', '-1 hour')],
+      b: [await add(b, 'b1', '-1 hour')],
+    };
+    await add(a, 'a3', '2 days');
+    await add(b, 'b2', '3 days');
+    return { a, b, ids, session };
+  }
+
+  const scopedSummary = async (session: object, courseId: string) =>
+    app.inject({
+      method: 'GET',
+      url: `/api/v1/reviews/summary?courseId=${courseId}`,
+      ...session,
+    });
+
+  it('counts only the requested course in the summary, across all without courseId (#639)', async () => {
+    const { a, b, session } = await twoCourses();
+    const all = await summaryOf(session);
+    const onlyA = (await scopedSummary(session, String(a))).json<ReviewSummary>();
+    const onlyB = (await scopedSummary(session, String(b))).json<ReviewSummary>();
+    expect([all.dueNow, onlyA.dueNow, onlyB.dueNow]).toEqual([3, 2, 1]);
+    expect(all.forecast.map((d) => d.count)).toEqual([0, 0, 1, 1, 0, 0, 0]);
+    expect(onlyA.forecast.map((d) => d.count)).toEqual([0, 0, 1, 0, 0, 0, 0]);
+    expect(onlyB.forecast.map((d) => d.count)).toEqual([0, 0, 0, 1, 0, 0, 0]);
+  });
+
+  it('serves only the requested course; another course replaces the open session, the same resumes it (#639)', async () => {
+    const { a, b, ids, session } = await twoCourses();
+    const start = async (courseId: number) =>
+      (
+        await app.inject({
+          method: 'POST',
+          url: `/api/v1/reviews/sessions?courseId=${courseId}`,
+          ...session,
+        })
+      ).json<ReviewSession>();
+    const first = await start(a);
+    expect(first.exercises.map((e) => e.itemId).sort()).toEqual([...ids.a].sort());
+    expect((await start(a)).id).toBe(first.id);
+    const other = await start(b);
+    expect(other.id).not.toBe(first.id);
+    expect(other.exercises.map((e) => e.itemId)).toEqual(ids.b);
+    // Without courseId an open session is resumed whatever its course.
+    expect((await startReviews(session)).json<ReviewSession>().id).toBe(other.id);
+  });
+
+  it('rejects a courseId that is not a positive whole number (#639)', async () => {
+    const { session } = await twoCourses();
+    for (const bad of ['0', 'x']) expect((await scopedSummary(session, bad)).statusCode).toBe(400);
+    const start = await app.inject({
+      method: 'POST',
+      url: '/api/v1/reviews/sessions?courseId=x',
+      ...session,
+    });
+    expect(start.statusCode).toBe(400);
+  });
+
   const summaryOf = async (session: object) =>
     (
       await app.inject({ method: 'GET', url: '/api/v1/reviews/summary', ...session })

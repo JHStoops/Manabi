@@ -219,15 +219,16 @@ async function todaysAllowance(db: Queryable, userId: number, now: Date) {
 export async function getSummary(
   db: Pool,
   userId: ScopedUserId,
+  courseId?: number,
   now = new Date(),
 ): Promise<ReviewSummary> {
-  let dueNow = await q.countDueItems(db, userId, now);
+  let dueNow = await q.countDueItems(db, userId, now, courseId);
   // #353, FR-113: items with no servable exercise (FR-112) are not due to the learner.
   // shortcut: dueNow still counts unservable items while some servable item is due, count only servable items if learners notice the drop
-  if (dueNow > 0 && !(await hasServableItem(db, userId, now))) dueNow = 0;
+  if (dueNow > 0 && !(await hasServableItem(db, userId, now, courseId))) dueNow = 0;
   return {
     dueNow,
-    forecast: await q.forecastDueItems(db, userId, now),
+    forecast: await q.forecastDueItems(db, userId, now, courseId),
     ...(await todaysAllowance(db, userId, now)),
     reviewFirst: dueNow > REVIEW_FIRST_DUE,
   };
@@ -256,12 +257,21 @@ function toSession(row: ReviewSessionRow, state: ReviewSessionState): ReviewSess
 export async function startSession(
   db: Pool,
   userId: ScopedUserId,
+  courseId?: number,
   now = new Date(),
 ): Promise<ReviewSession> {
   return withTransaction(db, async (client) => {
     await q.lockReviewSessions(client, userId);
     const open = await q.resumeReviewSession(client, userId);
-    if (open) return toSession(open, reviewSessionStateSchema.parse(open.state));
+    const openState = open && reviewSessionStateSchema.parse(open.state);
+    // #639: a session holding another course's exercises is replaced; answers are saved as given.
+    if (
+      open &&
+      openState &&
+      !openState.exercises.some((e) => courseId && e.courseId !== courseId)
+    ) {
+      return toSession(open, openState);
+    }
 
     // FR-115: no more items than the daily review cap leaves.
     const { reviewsLeftToday } = await todaysAllowance(client, userId, now);
@@ -273,6 +283,8 @@ export async function startSession(
       userId,
       now,
       Math.min(REVIEW_SESSION_ITEMS, reviewsLeftToday),
+      undefined,
+      courseId,
     );
     if (state.exercises.length === 0) throw new AppError('conflict', 'No reviews are due');
     return toSession(await q.replaceReviewSession(client, userId, state), state);
@@ -316,8 +328,13 @@ export function pinsByOriginal(rows: readonly ExerciseRow[]): Map<string, Sessio
  * learner's items first (more items only make more exercises possible), which nearly always answers
  * it without loading everything the learner knows; only a "no" is checked against all of it.
  */
-async function hasServableItem(db: Queryable, userId: number, now: Date): Promise<boolean> {
-  const due = await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, 0);
+async function hasServableItem(
+  db: Queryable,
+  userId: number,
+  now: Date,
+  courseId?: number,
+): Promise<boolean> {
+  const due = await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, 0, courseId);
   if (due.length === 0) return false;
   const sample = new Map<number, Map<number, Item>>();
   for (const row of due) {
@@ -327,7 +344,7 @@ async function hasServableItem(db: Queryable, userId: number, now: Date): Promis
   const learned = new Map([...sample].map(([course, items]) => [course, [...items.values()]]));
   return (
     (await buildState(db, userId, now, 1, { learned, due })).exercises.length > 0 ||
-    (await buildState(db, userId, now, 1)).exercises.length > 0
+    (await buildState(db, userId, now, 1, undefined, courseId)).exercises.length > 0
   );
 }
 
@@ -341,13 +358,15 @@ async function buildState(
   now: Date,
   maxItems: number,
   only?: { due: readonly q.DueFacetRow[]; learned: Map<number, Item[]> },
+  courseId?: number,
 ): Promise<ReviewSessionState> {
   const learned = only?.learned ?? new Map<number, Item[]>();
   const exercises: ReviewSessionState['exercises'] = [];
   let items = 0;
   for (let offset = 0; items < maxItems; offset += DUE_PAGE_ITEMS) {
     if (only && offset > 0) break;
-    const due = only?.due ?? (await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, offset));
+    const due =
+      only?.due ?? (await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, offset, courseId));
     if (due.length === 0) break;
     const byItem = new Map<number, q.DueFacetRow[]>();
     for (const row of due) byItem.set(row.id, [...(byItem.get(row.id) ?? []), row]);

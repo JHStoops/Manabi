@@ -5,7 +5,8 @@ import { TEST_EXERCISE_TYPE } from '@manabi/core/src/testExerciseType';
 import type * as TestType from '@manabi/core/src/testExerciseType';
 import type * as LangJa from '@manabi/lang-ja';
 import '../../i18n';
-import { ApiContext, SessionProvider } from '../../state/session';
+import type { ReactNode } from 'react';
+import { ApiContext, SessionProvider, useSession } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
 import { registerExerciseRenderer } from '../exercises/registry';
 import '../exercises/renderers';
@@ -44,21 +45,28 @@ const session = {
   exercises: [exercise(1), exercise(2)],
 };
 
-function show(answers: jest.Mock, started: object = session) {
+/** Like the app, mounts the player only once the learner's settings are loaded. */
+function SignedIn({ children }: { children: ReactNode }) {
+  return useSession().status === 'signedIn' ? <>{children}</> : null;
+}
+
+function show(answers: jest.Mock, started: object = session, settings: object = {}) {
   const post = jest.fn((path: string, opts: { body: { index: number } }) =>
     path === '/api/v1/reviews/sessions' ? Promise.resolve(started) : answers(opts.body),
   );
-  const api = { POST: post, GET: jest.fn(() => Promise.resolve({ settings: {} })) };
+  const api = { POST: post, GET: jest.fn(() => Promise.resolve({ settings })) };
   render(
     <ApiContext.Provider value={api as unknown as ApiClient}>
       <AppThemeProvider>
         <SessionProvider>
-          <MemoryRouter initialEntries={['/review/session']}>
-            <Routes>
-              <Route path="/review/session" element={<LessonPlayerPage mode="review" />} />
-              <Route path="/review" element={<h1>Review tab</h1>} />
-            </Routes>
-          </MemoryRouter>
+          <SignedIn>
+            <MemoryRouter initialEntries={['/review/session']}>
+              <Routes>
+                <Route path="/review/session" element={<LessonPlayerPage mode="review" />} />
+                <Route path="/review" element={<h1>Review tab</h1>} />
+              </Routes>
+            </MemoryRouter>
+          </SignedIn>
         </SessionProvider>
       </AppThemeProvider>
     </ApiContext.Provider>,
@@ -78,6 +86,19 @@ async function answer(text: string) {
 }
 
 describe('review session', () => {
+  // #639, FR-114
+  it.each([
+    [{ activeCourseId: 4 }, 4],
+    [{ activeCourseId: null }, undefined],
+  ])('starts the session for the active course %p', async (settings, courseId) => {
+    const post = show(jest.fn(), session, settings);
+    await screen.findByRole('button', { name: 'Start' });
+    expect(post).toHaveBeenCalledWith('/api/v1/reviews/sessions', {
+      params: { query: { courseId } },
+      body: {},
+    });
+  });
+
   it('saves a listening exercise as skipped when the device has no voice (FR-135, #68)', async () => {
     const answers = jest.fn().mockResolvedValue({
       correct: true,

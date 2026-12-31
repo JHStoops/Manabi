@@ -54,7 +54,8 @@ test('review session after the first lesson', async ({ page }, testInfo) => {
   expect(stagesBefore.size).toBe(due);
 
   const sessionResponse = page.waitForResponse(
-    (r) => r.url().endsWith('/api/v1/reviews/sessions') && r.request().method() === 'POST',
+    (r) =>
+      new URL(r.url()).pathname === '/api/v1/reviews/sessions' && r.request().method() === 'POST',
   );
   await page.getByRole('link', { name: 'Start review' }).click();
   const session = (await (await sessionResponse).json()) as ReviewSession;
