@@ -78,7 +78,7 @@ describe('ProfilePage', () => {
     expect((study.getByLabelText('New items per day') as HTMLInputElement).value).toBe('20');
     expect((study.getByLabelText('Reviews per day') as HTMLInputElement).value).toBe('100');
     expect((study.getByLabelText('Drawing exercises') as HTMLInputElement).checked).toBe(true);
-    expect((study.getByLabelText(/word bank/) as HTMLInputElement).checked).toBe(false);
+    expect((study.getByLabelText(/word bank/) as HTMLInputElement).checked).toBe(true);
     const display = group('Display');
     expect((display.getByRole('radio', { name: 'Sakura' }) as HTMLInputElement).checked).toBe(true);
     expect(display.getAllByRole('radio')).toHaveLength(5);

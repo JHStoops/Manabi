@@ -71,6 +71,10 @@ export async function answer(page: Page, exercise: AnswerableExercise) {
   } else if (exercise.type === 'typed_answer') {
     // shortcut: types the first accepted answer as is, which a kana-field exercise would reject;
     // type its romaji instead once an e2e flow reaches one.
+    // FR-144: a sentence answer opens as a word bank; "Type instead" is its toggle.
+    const typeInstead = page.getByRole('button', { name: 'Type instead' });
+    await expect(page.getByRole('textbox').or(typeInstead)).toBeVisible();
+    if (await typeInstead.isVisible()) await typeInstead.click();
     await page.getByRole('textbox').fill(payload.accept![0]!.text);
   } else if (exercise.type === 'match_pairs') {
     for (const { term, match } of payload.pairs!) {

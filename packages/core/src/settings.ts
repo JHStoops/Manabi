@@ -56,7 +56,7 @@ export const defaultLearnerSettings = {
   newItemCap: 20,
   reviewCap: 100,
   drawingExercises: true,
-  preferWordBank: false,
+  preferWordBank: true,
   answerShortcuts: true,
   // Display.
   theme: 'sakura',
