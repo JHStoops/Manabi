@@ -46,7 +46,9 @@ export const dictionaryEntrySchema = dictionaryDataSchema.extend({
   reading: nonEmptyTextSchema,
   common: z.boolean(),
   /** The course word this entry stands for, with its level; null when the course has none. */
-  item: z.object({ key: stableKeySchema, levelCode: levelCodeSchema.nullable() }).nullable(),
+  item: z
+    .object({ id: idSchema, key: stableKeySchema, levelCode: levelCodeSchema.nullable() })
+    .nullable(),
 });
 export type DictionaryEntry = z.infer<typeof dictionaryEntrySchema>;
 

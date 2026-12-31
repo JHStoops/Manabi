@@ -1,6 +1,7 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { SpeechProvider } from '../audio/speech';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
 import { BackLink } from './BackLink';
@@ -16,9 +17,23 @@ export default function DictionaryPage() {
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   // The Library's look-up box hands its word over in the address.
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const [search, setSearch] = useState(() => params.get('q') ?? '');
   const q = useDebounced(search, SEARCH_DELAY_MS).trim();
+
+  // The search stays in the address, so a word page's back link returns to it.
+  useEffect(() => {
+    setParams(
+      (prev) => {
+        if ((prev.get('q') ?? '') === q) return prev;
+        const next = new URLSearchParams(prev);
+        if (q) next.set('q', q);
+        else next.delete('q');
+        return next;
+      },
+      { replace: true },
+    );
+  }, [q, setParams]);
 
   if (activeCourseId === null) return <p>{t('dictionary.noCourse')}</p>;
   // Entries carry the course language (`lang`), so wait for the plugin; a failed load says so.
@@ -42,7 +57,13 @@ export default function DictionaryPage() {
           />
         </label>
       </Controls>
-      <DictionaryWords query={q ? { courseId: activeCourseId, q } : null} lang={plugin?.code} />
+      <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
+        <DictionaryWords
+          query={q ? { courseId: activeCourseId, q } : null}
+          lang={plugin?.code}
+          backLabel={t('dictionary.title')}
+        />
+      </SpeechProvider>
       {!q && <p>{t('dictionary.intro')}</p>}
     </>
   );

@@ -51,9 +51,11 @@ function spoken(owner: AudioOwnerRow) {
   const text =
     input === 'written'
       ? owner.text
-      : owner.tiles
-        ? plugin.readingOf(owner.tiles)
-        : ((owner.item && plugin.itemReading(owner.item)) ?? '');
+      : owner.reading !== undefined
+        ? owner.reading
+        : owner.tiles
+          ? plugin.readingOf(owner.tiles)
+          : ((owner.item && plugin.itemReading(owner.item)) ?? '');
   const reading = respell ? respell(text) : text;
   return { provider, voices, providerLanguage, reading, textHash: sha256(reading) };
 }

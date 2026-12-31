@@ -26,7 +26,7 @@ export interface TtsProvider {
 
 /** FR-131: `GET /media/audio/:ownerType/:ownerId`. */
 export const audioParamsSchema = z.object({
-  ownerType: z.enum(['item', 'sentence']),
+  ownerType: z.enum(['item', 'sentence', 'entry']),
   ownerId: idParamSchema,
 });
 
@@ -55,7 +55,9 @@ export const AUDIO_UPLOAD_MAX_BYTES = 5 * 1024 * 1024;
 export const AUDIO_UPLOAD_MAX_SECONDS = 30;
 
 /** `/authoring/audio/:ownerType/:ownerId`. */
-export const authoringAudioParamsSchema = audioParamsSchema;
+export const authoringAudioParamsSchema = audioParamsSchema.extend({
+  ownerType: z.enum(['item', 'sentence']),
+});
 
 /** FR-132: whether an item or sentence has an uploaded recording, and whether it is current. */
 export const authoringAudioStatusSchema = z.object({

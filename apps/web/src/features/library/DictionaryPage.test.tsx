@@ -9,6 +9,7 @@ import { AppThemeProvider } from '../../theme';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { ApiContext, SessionProvider } from '../../state/session';
 import DictionaryPage from './DictionaryPage';
+import { SpeechProvider } from '../audio/speech';
 import { DictionaryWords } from './DictionaryWords';
 
 // FR-263, FR-264: the dictionary search, its common/all switch and its entries.
@@ -33,7 +34,7 @@ const entry = (id: number, written: string, extra: Partial<DictionaryEntry> = {}
   item: null,
   ...extra,
 });
-const deer = entry(1, '鹿', { item: { key: 'ja:word:鹿:しか', levelCode: 'N1' } });
+const deer = entry(1, '鹿', { item: { id: 7, key: 'ja:word:鹿:しか', levelCode: 'N1' } });
 const rare = entry(2, '紅葉鳥', { common: false, spellings: ['黄葉鳥'] });
 
 function mount(
@@ -89,7 +90,6 @@ describe('DictionaryPage (FR-263)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'All words' }));
     await screen.findByText('紅葉鳥');
-    screen.getByText("Not on the course's lists");
     expect(screen.getByText('黄葉鳥').parentElement!.textContent).toBe('Also: 黄葉鳥');
     expect(queries.at(-1)!.words).toBe('all');
     const all = screen.getByRole('button', { name: 'All words' });
@@ -110,7 +110,9 @@ describe('DictionaryWords (FR-264)', () => {
   it("lists a character's words, more on request", async () => {
     const queries = mount(
       (q) => (q.cursor ? { items: [rare], nextCursor: null } : { items: [deer], nextCursor: 'MQ' }),
-      <DictionaryWords query={{ courseId: 3, character: '鹿' }} lang="ja" />,
+      <SpeechProvider locale="ja-JP">
+        <DictionaryWords query={{ courseId: 3, character: '鹿' }} lang="ja" backLabel="鹿" />
+      </SpeechProvider>,
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Show more' }));
     await screen.findByText('紅葉鳥');

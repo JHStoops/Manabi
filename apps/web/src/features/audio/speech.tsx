@@ -15,7 +15,8 @@ export function findVoice(voices: readonly SpeechSynthesisVoice[], locale: strin
  * session about a value that is no item, such as a price (#394).
  */
 export type ClipOwner =
-  { type: 'item' | 'sentence'; id: number } | { type: 'session'; sessionId: number; index: number };
+  | { type: 'item' | 'sentence' | 'entry'; id: number }
+  | { type: 'session'; sessionId: number; index: number };
 
 /**
  * FR-131, FR-132: the clip's URL: the uploaded recording, or the generated clip (made on the

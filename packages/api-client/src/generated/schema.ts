@@ -8058,6 +8058,7 @@ export interface paths {
                 reading: string;
                 common: boolean;
                 item: {
+                  id: number;
                   key: string;
                   levelCode: string | null;
                 } | null;
@@ -22963,7 +22964,7 @@ export interface paths {
         query?: never;
         header?: never;
         path: {
-          ownerType: 'item' | 'sentence';
+          ownerType: 'item' | 'sentence' | 'entry';
           ownerId: string;
         };
         cookie?: never;

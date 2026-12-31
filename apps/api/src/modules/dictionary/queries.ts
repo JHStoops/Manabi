@@ -109,6 +109,7 @@ export interface EntryRow {
   reading: string;
   data: DictionaryData;
   common: boolean;
+  item_id: number | null;
   item_key: string | null;
   item_level: string | null;
   /** The search matched one of its forms exactly. */
@@ -119,12 +120,12 @@ export interface EntryRow {
 // search matched, course words by level, common words, and the dataset's order. `$1` is the course,
 // `$2` whether to keep common words only, `$3` the limit and `$4` the offset.
 const PAGE = `
-  SELECT e.id, e.written, e.reading, e.data, e.common, w.key AS item_key,
+  SELECT e.id, e.written, e.reading, e.data, e.common, w.id AS item_id, w.key AS item_key,
          w.level_code AS item_level, h.rank <= 0 AS exact_form
     FROM hits h
     JOIN dictionary_entries e ON e.id = h.id
     LEFT JOIN LATERAL (
-      SELECT i.key, i.level_code, l.position
+      SELECT i.id, i.key, i.level_code, l.position
         FROM dictionary_items d
         JOIN items i ON i.id = d.item_id AND i.archived_at IS NULL
         LEFT JOIN levels l ON l.level_code = i.level_code
