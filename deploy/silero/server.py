@@ -37,7 +37,10 @@ def speak(text: str, voice: str) -> bytes:
             _model = torch.package.PackageImporter(MODEL).load_pickle("tts_models", "model")
         if voice not in _model.speakers:
             raise ValueError(f"Unknown voice {voice!r}; this model has {', '.join(_model.speakers)}")
-        audio = _model.apply_tts(text=to_silero(text), speaker=voice, sample_rate=RATE)
+        try:
+            audio = _model.apply_tts(text=to_silero(text), speaker=voice, sample_rate=RATE)
+        except ValueError as err:  # Silero raises a bare ValueError for text with no Cyrillic
+            raise ValueError(str(err) or "Silero reads only Cyrillic text") from err
     pcm = (audio.clamp(-1, 1) * 32767).short().numpy().tobytes()
     out = io.BytesIO()
     with wave.open(out, "wb") as w:

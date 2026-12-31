@@ -19,6 +19,10 @@ describe('warmUpTts', () => {
     };
     await warmUpTts({ synthesize }, logger, {});
     expect(calls.map((c) => c.voice)).toEqual(voices);
+    // #567: Silero speaks only Cyrillic.
+    expect(new Set(calls.map((c) => `${c.provider}:${c.reading}`))).toEqual(
+      new Set(['kokoro:1', 'silero:да']),
+    );
     expect(log.info).toHaveBeenCalledTimes(1);
   });
 
