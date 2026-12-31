@@ -61,17 +61,17 @@ function Entry({
   return (
     <li>
       <strong lang={lang}>
-        {item ? (
-          // FR-263: the word page's back link returns here, with this search.
-          <Link
-            to={`/library/words/${encodeURIComponent(item.key)}`}
-            state={{ back: { to: pathname + search, label: backLabel } }}
-          >
-            {written}
-          </Link>
-        ) : (
-          written
-        )}
+        {/* FR-263: the word page's back link returns here, with this search. */}
+        <Link
+          to={
+            item
+              ? `/library/words/${encodeURIComponent(item.key)}`
+              : `/library/dictionary/${encodeURIComponent(entry.sourceId)}`
+          }
+          state={{ back: { to: pathname + search, label: backLabel } }}
+        >
+          {written}
+        </Link>
       </strong>{' '}
       {reading !== written && <span lang={lang}>{reading}</span>}{' '}
       {item && <small>{item.levelCode ?? t('dictionary.inCourse')}</small>}{' '}

@@ -254,6 +254,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-262 | Keep every checked answer of an unfinished lesson, unit challenge or practice session (every session FR-050 keeps) on the server, for 24 hours after the learner last opened it or answered. Reopening it says how far the learner had come and goes on with the exercises not answered yet; teaching cards already passed do not show again, and exercises answered wrong still come back at the end (FR-047). The first answer saved for an exercise is the one graded on completion | PR-1 | v1.0 |
 | FR-263 | Let a learner look up any word of the course's full dictionary (Japanese: every JMdict entry; Spanish and Russian: the English Wiktionary entries), by its written form, reading (kana or romaji), inflected form (Spanish: hablo finds hablar) or English meaning. Best matches come first, then course words by level, then common words. A switch shows common words (the dataset's, and every course word) or all words, and starts on common words. An entry that is a course word shows its level and links to it; every entry has the speech buttons (FR-130 to FR-135). The search and the switch stay in the address, and the back link of a word page opened from here returns to the page that opened it, with its search. Vulgar and derogatory senses show only when the word itself is searched | PR-32 | v1.0 |
 | FR-264 | List, on a kanji's page, after the course's words (each with its level), the other dictionary words written with it: common words, or all words with the switch of FR-263 | PR-30 | v1.0 |
+| FR-271 | Give every dictionary entry a word page: a course word's is its full Word page; any other entry's is view only (meanings, readings, examples and speech, with no adding to a list or practice) | PR-32 | v1.0 |
 | FR-265 | Open the Learn tab on a Today page that shows the daily goal, the streak, the next lesson with a button that starts or continues it, the number of reviews due and the next stretch of the path, and link from it to the whole path on a page of its own (FR-020, FR-258) | PR-1 | v1.0 |
 
 ## 4. External interface requirements
@@ -383,7 +384,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-23 | Graded short stories for reading | FR-253 |
 | PR-30, PR-31 | Word entries and kanji links | FR-100, FR-264 |
 | PR-30 | Words in themed sets: study by topic | FR-245 |
-| PR-32 | Vocabulary dictionary | FR-101, FR-263 |
+| PR-32 | Vocabulary dictionary | FR-101, FR-263, FR-271 |
 | PR-32 | Personal study lists | FR-250 |
 | PR-40 | Items enter reviews | FR-051, FR-110 |
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |

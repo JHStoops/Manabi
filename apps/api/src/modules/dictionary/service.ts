@@ -1,7 +1,13 @@
-import type { DictionaryEntry, DictionaryPage, DictionaryQuery } from '@manabi/core';
+import type {
+  DictionaryEntry,
+  DictionaryEntryDetail,
+  DictionaryPage,
+  DictionaryQuery,
+} from '@manabi/core';
 import type { DictionaryImport } from '@manabi/importers';
 import type { Queryable } from '../../db/db';
 import { languagePlugins } from '../../plugins';
+import { AppError } from '../../errors';
 import type { AuthContext } from '../auth/service';
 import { decodeCursor, encodeCursor, visibleCourse } from '../library/service';
 import * as q from './queries';
@@ -14,6 +20,7 @@ function toEntry(row: q.EntryRow): DictionaryEntry {
   const { senses, ...data } = row.data;
   return {
     id: row.id,
+    sourceId: row.source_id,
     written: row.written,
     reading: row.reading,
     ...data,
@@ -56,6 +63,24 @@ export async function listDictionary(
   return {
     items: rows.slice(0, query.limit).map(toEntry),
     nextCursor: rows.length > query.limit ? encodeCursor(offset + query.limit) : null,
+  };
+}
+
+/** One entry of the course by its dataset id, with its example sentences. */
+export async function getEntry(
+  db: Queryable,
+  auth: AuthContext,
+  courseId: number,
+  sourceId: string,
+): Promise<DictionaryEntryDetail> {
+  const course = await visibleCourse(db, auth, courseId);
+  const row = await q.findEntry(db, course.id, sourceId);
+  if (!row) throw new AppError('not_found', 'Entry not found');
+  // FR-263: crude senses stay out, unless all are (then the exact form is the only way to find it).
+  const entry = toEntry({ ...row, exact_form: row.data.senses.every((s) => s.crude) });
+  return {
+    entry,
+    sentences: await q.listEntrySentences(db, course.id, [entry.written, ...entry.spellings]),
   };
 }
 

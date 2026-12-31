@@ -1,14 +1,14 @@
 import { Actions, Chips, Header, ItemPage } from './layout';
 import { useContext } from 'react';
 import styled from '@emotion/styled';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { SpeechProvider } from '../audio/speech';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { AddToList } from './AddToList';
-import { BackLink } from './BackLink';
+import { BackLink, useBackState } from './BackLink';
 import { LIBRARY_SECTION, cardItem } from './cardItem';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
@@ -44,13 +44,7 @@ export default function WordPage() {
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const { key = '' } = useParams();
-  // FR-263: the page that opened this one (with its search) says where back leads.
-  const state = useLocation().state as { back?: { to?: unknown; label?: unknown } } | null;
-  const { to, label } = state?.back ?? {};
-  const back =
-    typeof to === 'string' && /^\/(?!\/)/.test(to) && typeof label === 'string'
-      ? { to, label }
-      : null;
+  const back = useBackState();
 
   const {
     data: item,
