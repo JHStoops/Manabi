@@ -73,16 +73,21 @@ export async function lastDumpAt(dir: string): Promise<Date | null> {
 }
 
 /**
- * FR-202: total size of the files under `dir`; 0 when it does not exist.
+ * FR-202: count and total size of the files under `dir`; zero when it does not exist.
  * shortcut: stats every file on each System page load; cache it if the media folder ever holds
  * enough clips to make the page slow.
  */
-export async function folderBytes(dir: string): Promise<number> {
-  let total = 0;
+export async function folderStats(dir: string): Promise<{ files: number; bytes: number }> {
+  let files = 0;
+  let bytes = 0;
   for (const entry of await orEmpty(readdir(dir, { recursive: true, withFileTypes: true }))) {
-    if (entry.isFile()) total += (await statOrNull(join(entry.parentPath, entry.name)))?.size ?? 0;
+    const stats = entry.isFile() ? await statOrNull(join(entry.parentPath, entry.name)) : null;
+    if (stats) {
+      files += 1;
+      bytes += stats.size;
+    }
   }
-  return total;
+  return { files, bytes };
 }
 
 /** #387: a file removed after the listing (a clip or dump renamed or pruned) is skipped. */

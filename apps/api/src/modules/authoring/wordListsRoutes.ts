@@ -43,7 +43,7 @@ export const wordListsRoutes: FastifyPluginAsyncZod = async (app) => {
         response: { 200: supplementaryWordListSchema, ...errors },
       },
     },
-    async (request) => ({ words: await authoring.listSupplementaryWords(app.db, request.query) }),
+    async (request) => authoring.listSupplementaryWords(app.db, request.query),
   );
 
   app.post(

@@ -159,6 +159,7 @@ export const adminSystemSchema = z.object({
   storage: z.object({
     databaseBytes: z.number().int().nonnegative(),
     mediaBytes: z.number().int().nonnegative(),
+    mediaFiles: z.number().int().nonnegative(),
     backupsBytes: z.number().int().nonnegative(),
   }),
   /** The newest dump in the dumps folder (nightly or on request); null when there is none. */

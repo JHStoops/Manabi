@@ -5,6 +5,7 @@ import type {
   SupplementaryWord,
   UpdateSupplementaryWordRequest,
 } from '@manabi/core';
+import { SUPPLEMENTARY_PAGE_SIZE } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { AppError } from '../../errors';
 import * as q from './wordListsQueries';
@@ -24,11 +25,26 @@ async function unlessDuplicate<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
-export const listSupplementaryWords = (
+/** FR-234: one page of the words, with the count of all that match and the levels to filter by. */
+export async function listSupplementaryWords(
   db: Queryable,
-  filter: { course?: string; level?: string },
-): Promise<SupplementaryWord[]> =>
-  q.listSupplementaryWords(db, filter.course ?? null, filter.level ?? null);
+  filter: { course?: string; level?: string; page: number },
+) {
+  const course = filter.course ?? null;
+  const level = filter.level ?? null;
+  const [words, total, levels] = await Promise.all([
+    q.listSupplementaryWords(
+      db,
+      course,
+      level,
+      SUPPLEMENTARY_PAGE_SIZE,
+      (filter.page - 1) * SUPPLEMENTARY_PAGE_SIZE,
+    ),
+    q.countSupplementaryWords(db, course, level),
+    q.supplementaryLevels(db),
+  ]);
+  return { words, total, levels };
+}
 
 export async function addSupplementaryWord(
   db: Queryable,

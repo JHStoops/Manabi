@@ -61,8 +61,13 @@ export function SystemPanel() {
           <dd>{system.version}</dd>
           <dt>{t('admin.system.database')}</dt>
           <dd>{size(system.storage.databaseBytes)}</dd>
-          <dt>{t('admin.system.media')}</dt>
-          <dd>{size(system.storage.mediaBytes)}</dd>
+          <dt>{t('admin.system.mediaLabel')}</dt>
+          <dd>
+            {t('admin.system.media', {
+              count: system.storage.mediaFiles,
+              size: size(system.storage.mediaBytes),
+            })}
+          </dd>
           <dt>{t('admin.system.backups')}</dt>
           <dd>{size(system.storage.backupsBytes)}</dd>
           <dt>{t('admin.system.lastBackup')}</dt>

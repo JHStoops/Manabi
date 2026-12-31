@@ -1,7 +1,7 @@
 import * as fsp from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { folderBytes, lastDumpAt } from './backup';
+import { folderStats, lastDumpAt } from './backup';
 
 // Lets a test replace readdir (the fs/promises exports cannot be spied on).
 jest.mock('node:fs/promises', () => ({
@@ -25,13 +25,13 @@ describe('folder scans racing file removal', () => {
     await fsp.rm(dir, { recursive: true, force: true });
   });
 
-  it('skips a file removed after folderBytes listed it', async () => {
+  it('skips a file removed after folderStats listed it', async () => {
     readdirMock.mockImplementation(async (...args: Parameters<typeof realReaddir>) => {
       const entries = (await realReaddir(...args)) as unknown as object[];
       // 'gone.opus' is in the listing but not on disk.
       return [...entries, { name: 'gone.opus', parentPath: dir, isFile: () => true }];
     });
-    expect(await folderBytes(dir)).toBe(3);
+    expect(await folderStats(dir)).toEqual({ files: 1, bytes: 3 });
   });
 
   it('skips a dump removed after lastDumpAt listed it', async () => {

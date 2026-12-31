@@ -29,7 +29,7 @@ import {
   toUser,
 } from '../auth/service';
 import { defaultDatasetFile } from '../imports/service';
-import { folderBytes, lastDumpAt } from './backup';
+import { folderStats, lastDumpAt } from './backup';
 import * as q from './queries';
 import type { AdminUserRow } from './queries';
 import type { ImportRunRow } from './rows';
@@ -210,15 +210,20 @@ export async function getSystem(
   db: Queryable,
   config: { appVersion: string; mediaDir: string; dumpsDir: string },
 ): Promise<AdminSystem> {
-  const [databaseBytes, mediaBytes, backupsBytes, last] = await Promise.all([
+  const [databaseBytes, media, backups, last] = await Promise.all([
     q.databaseBytes(db),
-    folderBytes(config.mediaDir),
-    folderBytes(config.dumpsDir),
+    folderStats(config.mediaDir),
+    folderStats(config.dumpsDir),
     lastDumpAt(config.dumpsDir),
   ]);
   return {
     version: config.appVersion,
-    storage: { databaseBytes, mediaBytes, backupsBytes },
+    storage: {
+      databaseBytes,
+      mediaBytes: media.bytes,
+      mediaFiles: media.files,
+      backupsBytes: backups.bytes,
+    },
     lastBackupAt: last?.toISOString() ?? null,
   };
 }

@@ -52,7 +52,12 @@ describe('ActivityPanel', () => {
 describe('SystemPanel', () => {
   const system: AdminSystem = {
     version: '1.0.0',
-    storage: { databaseBytes: 12.5 * 1024 * 1024, mediaBytes: 0, backupsBytes: 3 * 1024 * 1024 },
+    storage: {
+      databaseBytes: 12.5 * 1024 * 1024,
+      mediaBytes: 0,
+      mediaFiles: 0,
+      backupsBytes: 3 * 1024 * 1024,
+    },
     lastBackupAt: null,
   };
 
@@ -77,6 +82,23 @@ describe('SystemPanel', () => {
     expect(
       await screen.findByText(new Date('2026-12-04T03:00:00.000Z').toLocaleString()),
     ).toBeTruthy();
+  });
+
+  it('shows the audio file count and size, singular for one file', async () => {
+    const api = { GET: jest.fn().mockResolvedValue(system), POST: jest.fn() };
+    api.GET.mockResolvedValue({
+      ...system,
+      storage: { ...system.storage, mediaFiles: 3, mediaBytes: 2 * 1024 * 1024 },
+    });
+    show(<SystemPanel />, api);
+    expect(await screen.findByText('3 files, 2 MB')).toBeTruthy();
+
+    api.GET.mockResolvedValueOnce({
+      ...system,
+      storage: { ...system.storage, mediaFiles: 1, mediaBytes: 1024 * 1024 },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
+    expect(await screen.findByText('1 file, 1 MB')).toBeTruthy();
   });
 
   it('says when the job queue is down', async () => {
