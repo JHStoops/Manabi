@@ -88,6 +88,15 @@ export function withAnswerClips(
   return exercises;
 }
 
+/**
+ * FR-144: the exercises without `wrongWords`. The lesson editor's generated exercises are pinned
+ * into authored content and compared to fresh ones by question key, so they carry no random words.
+ */
+export function withoutWrongWords(exercises: SessionExercise[]): SessionExercise[] {
+  for (const e of exercises) delete (e.payload as { wrongWords?: unknown }).wrongWords;
+  return exercises;
+}
+
 /** The question keys of the generated originals of the pinned exercises among `stored`. */
 const pinnedQuestions = (stored: readonly ExerciseRow[]) =>
   new Set(stored.filter((e) => e.origin === 'pinned').map(originalKey));

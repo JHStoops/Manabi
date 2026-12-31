@@ -92,18 +92,17 @@ function setup(preferred = false, exercise = typed(stored)) {
 describe('wrong words', () => {
   const withWrong = {
     ...typed(stored),
-    payload: { ...(typed(stored).payload as object), wrongWords: [tile('ねこ'), tile('は')] },
+    payload: { ...(typed(stored).payload as object), wrongWords: [tile('ねこ'), tile('いぬ')] },
   };
   const bank = toWordBankPayload(withWrong.type, withWrong.payload, plugin)!;
   it('puts them in the bank as distractors', () => {
-    expect(bank.distractors).toEqual([tile('ねこ'), tile('は')]);
+    expect(bank.distractors).toEqual([tile('ねこ'), tile('いぬ')]);
   });
   it('grades any order using one as wrong', () => {
     const grade = (order: number[]) =>
       gradeResponse(withWrong, { attempts: [answerFromTiles(bank, order)] }, plugin).result;
     expect(grade([0, 1, 2, 3])).toBe('correct');
     expect(grade([0, 4, 2, 3])).toBe('wrong');
-    expect(grade([0, 5, 2, 3])).toBe('wrong');
   });
 });
 

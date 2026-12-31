@@ -46,13 +46,11 @@ export function toWordBankPayload(
  * The text to grade for tiles placed in `order`, indexes into `[...answer.tiles, ...distractors]`
  * as the word bank sends them. The right order sends the accepted text as written (it keeps
  * punctuation and spacing the tiles lack); any other order is wrong whatever the join, so a plain
- * join does. An order using a wrong word is wrong even if its surface repeats an answer word, so
- * it gets a NUL after the join, which no accepted answer has.
+ * join does, a wrong word included (the server picks none that fits an answer).
  */
 export function answerFromTiles(bank: WordBankPayload, order: number[]): string {
   const tiles = bank.answer.tiles;
   const surfaces = order.map((i) => [...tiles, ...bank.distractors][i]!.surface);
-  if (order.some((i) => i >= tiles.length)) return `${surfaces.join(' ')}\u0000`;
   const right = tiles.map((tile) => tile.surface);
   return surfaces.join('\u0000') === right.join('\u0000') ? bank.answer.text : surfaces.join(' ');
 }

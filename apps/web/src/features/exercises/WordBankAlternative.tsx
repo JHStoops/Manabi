@@ -9,8 +9,8 @@ import { getExerciseRenderer } from './registry';
 import { answerFromTiles, toWordBankPayload } from './wordBankAlternative';
 
 // FR-144, Product Spec section 8: at every width a typed exercise offers a word bank, by default
-// or as the learner's setting says, with a toggle to type. The answer still goes to the player as the typed exercise's own
-// answer, so grading is unchanged.
+// or as the learner's setting says, with a toggle to type. The answer still goes to the player as
+// the typed exercise's own answer, so grading is unchanged.
 
 const Toggle = styled(Button)`
   margin-top: ${({ theme }) => theme.spacing(4)};

@@ -37,6 +37,7 @@ import {
   stableJson,
   toItem,
   withAnswerClips,
+  withoutWrongWords,
 } from './exercises';
 import * as q from './queries';
 
@@ -456,17 +457,21 @@ export async function generateExercises(
   const { plugin, newItems, context, strokeKeys, containing } = await lessonInputs(db, lesson);
   const flow = lessonFlows[lesson.type];
   if (flow) {
-    return fillFlow(plugin, context, newItems, [], flow, containing, true, strokeKeys).exercises;
+    return withoutWrongWords(
+      fillFlow(plugin, context, newItems, [], flow, containing, true, strokeKeys).exercises,
+    );
   }
-  return fillExercises(
-    plugin,
-    context,
-    newItems,
-    [],
-    lessonRecipes[lesson.type],
-    LESSON_MAX_EXERCISES,
-    LESSON_MAX_EXERCISES,
-    true,
-    strokeKeys,
+  return withoutWrongWords(
+    fillExercises(
+      plugin,
+      context,
+      newItems,
+      [],
+      lessonRecipes[lesson.type],
+      LESSON_MAX_EXERCISES,
+      LESSON_MAX_EXERCISES,
+      true,
+      strokeKeys,
+    ),
   );
 }
