@@ -1,12 +1,13 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
+import { learnerSettingsSchema } from '@manabi/core';
 import type { LanguagePlugin, LibraryItem, LibraryItemDetail } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
 import '../../i18n';
 import type { ActivePluginStatus } from '../../state/plugins';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
-import { ApiContext } from '../../state/session';
+import { ApiContext, SessionProvider } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
 import KanjiDetailPage from './KanjiDetailPage';
 
@@ -97,6 +98,59 @@ function mount(
 }
 
 describe('KanjiDetailPage', () => {
+  // FR-263: the dictionary words under the kanji open with a back link to this page.
+  it('opens a dictionary word with a back link to the kanji page', async () => {
+    const deer = {
+      id: 1,
+      written: '食べる',
+      reading: 'たべる',
+      spellings: [],
+      readings: [],
+      senses: [{ partsOfSpeech: ['v1'], meanings: ['to eat'] }],
+      common: true,
+      item: { id: 7, key: 'ja:word:食べる:たべる', levelCode: 'N5' },
+    };
+    const api = {
+      GET: (url: string) => {
+        if (url === '/api/v1/me') {
+          return Promise.resolve({
+            id: 1,
+            role: 'learner',
+            settings: learnerSettingsSchema.parse({ activeCourseId: 3 }),
+          });
+        }
+        return Promise.resolve(
+          url === '/api/v1/dictionary' ? { items: [deer], nextCursor: null } : detail,
+        );
+      },
+    } as unknown as ApiClient;
+    const Where = () => <output data-testid="where">{JSON.stringify(useLocation().state)}</output>;
+    render(
+      <ApiContext.Provider value={api}>
+        <SessionProvider>
+          <AppThemeProvider>
+            <ActivePluginStatusContext.Provider value="ready">
+              <ActivePluginContext.Provider value={japanese}>
+                <MemoryRouter initialEntries={['/library/kanji/ja:kanji:食']}>
+                  <Routes>
+                    <Route path="/library/kanji/:key" element={<KanjiDetailPage />} />
+                    <Route path="*" element={<Where />} />
+                  </Routes>
+                </MemoryRouter>
+              </ActivePluginContext.Provider>
+            </ActivePluginStatusContext.Provider>
+          </AppThemeProvider>
+        </SessionProvider>
+      </ApiContext.Provider>,
+    );
+    const section = (await screen.findByRole('heading', { name: 'More words in the dictionary' }))
+      .parentElement!;
+    fireEvent.click(await within(section).findByRole('link', { name: '食べる' }));
+    expect(JSON.parse(screen.getByTestId('where').textContent!)).toEqual({
+      back: { to: '/library/kanji/ja:kanji:食', label: '食' },
+    });
+  });
+
   it('says the course could not be loaded when the courses failed (#263)', async () => {
     mount(detail, null, 'error');
     expect((await screen.findByRole('alert')).textContent).toBe(

@@ -78,7 +78,7 @@ describeWithDb('dictionary API (FR-263, FR-264)', () => {
         written: '水',
         reading: 'みず',
         senses: [{ meanings: ['water', 'cold water'] }],
-        item: { key: 'ja:word:水:みず', levelCode: 'N5' },
+        item: { id: expect.any(Number), key: 'ja:word:水:みず', levelCode: 'N5' },
       });
     }
     // An exact meaning, without its "to", and an unfinished word.
