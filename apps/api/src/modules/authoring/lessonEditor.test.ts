@@ -424,6 +424,16 @@ describeWithDb('lesson editor API', () => {
     // FR-144: no random wrong words, which a pin would store.
     expect(JSON.stringify(generated.exercises)).not.toContain('wrongWords');
 
+    // Also in a flow lesson (kanji), which generates through the other path.
+    await query(pool(), `UPDATE lessons SET type = 'kanji' WHERE id = $1`, [lessonId]);
+    const flow = await ok<{ exercises: unknown[] }>(
+      'GET',
+      `/authoring/lessons/${lessonId}/generated`,
+    );
+    expect(flow.exercises.length).toBeGreaterThan(0);
+    expect(JSON.stringify(flow.exercises)).not.toContain('wrongWords');
+    await query(pool(), `UPDATE lessons SET type = 'vocabulary' WHERE id = $1`, [lessonId]);
+
     const preview = await ok<LessonPreview>('POST', `/authoring/lessons/${lessonId}/preview`, {});
     expect(preview).toMatchObject({ lessonId, lessonTitle: 'Lesson 1', plugin: 'ja' });
     expect(preview.teachingCards.map((c) => c.item.id)).toEqual(itemIds.slice(0, 2));
