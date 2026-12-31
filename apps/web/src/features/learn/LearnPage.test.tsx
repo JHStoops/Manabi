@@ -5,6 +5,7 @@ import { learnerSettingsSchema } from '@manabi/core';
 import type { CourseListEntry, CoursePath, ReviewSummary, User, UserStats } from '@manabi/core';
 import '../../i18n';
 import { PathSectionProvider } from '../../state/pathSection';
+import { ActivePluginProvider } from '../../state/plugins';
 import { ApiContext, SessionProvider, useSettings } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
 import LearnPage from './LearnPage';
@@ -101,7 +102,7 @@ function fakeApi(courses: CourseListEntry[], userStats = stats, summary = quiet)
         path === '/api/v1/reviews/summary'
           ? summary
           : path === '/api/v1/me'
-            ? ({ id: 1, settings: learnerSettingsSchema.parse({}) } as User)
+            ? ({ id: 1, settings: learnerSettingsSchema.parse({ activeCourseId: 1 }) } as User)
             : path === '/api/v1/courses'
               ? { courses }
               : path === '/api/v1/me/stats'
@@ -111,6 +112,12 @@ function fakeApi(courses: CourseListEntry[], userStats = stats, summary = quiet)
     ),
     POST: jest.fn(() => Promise.resolve({ ...spanish, active: true })),
   };
+}
+
+/** FR-261: the selector below 768 px opens its list and picks the course. */
+async function switchTo(title: string) {
+  fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
+  fireEvent.click(screen.getByRole('button', { name: title }));
 }
 
 /** The session's active course, which drives the course plugin's features (FR-241). */
@@ -125,23 +132,25 @@ function show(api: ReturnType<typeof fakeApi>, at = '/learn') {
         <ActiveCourse />
         <AppThemeProvider>
           <MemoryRouter initialEntries={[at]}>
-            <PathSectionProvider>
-              <Routes>
-                <Route path="/learn" element={<LearnPage />} />
-                <Route path="/learn/path" element={<PathPage />} />
-                <Route
-                  path="/lesson/:lessonId"
-                  element={
-                    <p>
-                      lesson intro <Link to="/learn/path">back</Link>
-                    </p>
-                  }
-                />
-                <Route path="/section/:sectionId/test-out" element={<p>section test-out</p>} />
-                <Route path="/unit/:unitId/test-out" element={<p>test-out</p>} />
-                <Route path="/unit/:unitId/challenge" element={<p>challenge</p>} />
-              </Routes>
-            </PathSectionProvider>
+            <ActivePluginProvider>
+              <PathSectionProvider>
+                <Routes>
+                  <Route path="/learn" element={<LearnPage />} />
+                  <Route path="/learn/path" element={<PathPage />} />
+                  <Route
+                    path="/lesson/:lessonId"
+                    element={
+                      <p>
+                        lesson intro <Link to="/learn/path">back</Link>
+                      </p>
+                    }
+                  />
+                  <Route path="/section/:sectionId/test-out" element={<p>section test-out</p>} />
+                  <Route path="/unit/:unitId/test-out" element={<p>test-out</p>} />
+                  <Route path="/unit/:unitId/challenge" element={<p>challenge</p>} />
+                </Routes>
+              </PathSectionProvider>
+            </ActivePluginProvider>
           </MemoryRouter>
         </AppThemeProvider>
       </SessionProvider>
@@ -177,7 +186,7 @@ describe('LearnPage', () => {
     expect(locked.getAttribute('at')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Japanese section' })).toBeTruthy();
     // One enrolled course: no switcher.
-    expect(screen.queryByRole('combobox', { name: 'Course' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Course' })).toBeNull();
   });
 
   // FR-161, FR-163, FR-164
@@ -390,9 +399,7 @@ describe('LearnPage', () => {
     show(api);
     await screen.findByRole('button', { name: /^Greetings/ });
 
-    fireEvent.change(screen.getByRole('combobox', { name: 'Course' }), {
-      target: { value: '2' },
-    });
+    await switchTo('Spanish');
 
     expect(await screen.findByRole('button', { name: /^Hola/ })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /^Greetings/ })).toBeNull();
@@ -405,8 +412,7 @@ describe('LearnPage', () => {
         params: { path: { id: '2' } },
       }),
     );
-    const select = screen.getByRole('combobox', { name: 'Course' }) as HTMLSelectElement;
-    expect(select.value).toBe('2');
+    expect(screen.getByRole('button', { name: 'Spanish' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Spanish section' })).toBeTruthy();
   });
 
@@ -423,12 +429,11 @@ describe('LearnPage', () => {
         : get(path, init as never)) as never);
     show(api);
     expect(await screen.findByRole('heading', { name: '3 reviews due' })).toBeTruthy();
-    // Settings carry no active course here, so the param is left out.
     expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
-      params: { query: { courseId: undefined } },
+      params: { query: { courseId: '1' } },
     });
 
-    fireEvent.change(screen.getByRole('combobox', { name: 'Course' }), { target: { value: '2' } });
+    await switchTo('Spanish');
 
     expect(await screen.findByRole('heading', { name: '7 reviews due' })).toBeTruthy();
     expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
@@ -483,7 +488,7 @@ describe('LearnPage', () => {
       }),
     );
     expect(await screen.findByRole('heading', { name: 'No reviews due' })).toBeTruthy();
-    expect(screen.getByText('5 come due on Thursday.')).toBeTruthy();
+    expect(await screen.findByText('5 come due on Thursday.')).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Start review' })).toBeNull();
   });
 
