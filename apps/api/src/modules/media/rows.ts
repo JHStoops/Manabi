@@ -8,6 +8,8 @@ export interface AudioOwnerRow {
   text: string;
   /** Items only: what the plugin picks the reading from. */
   item: Pick<Item, 'type' | 'data' | 'overrides'> | null;
+  /** Dictionary entries only: the kana reading. */
+  reading?: string;
   /** Sentences only. */
   tiles: Tile[] | null;
 }

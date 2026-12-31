@@ -16,7 +16,7 @@ import type {
   Tile,
 } from '@manabi/core';
 
-export type AudioOwnerType = 'item' | 'sentence';
+export type AudioOwnerType = 'item' | 'sentence' | 'entry';
 export type AudioOrigin = 'generated' | 'uploaded';
 
 export type JsonObject = { [key: string]: unknown };

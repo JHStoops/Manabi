@@ -142,7 +142,7 @@ One PostgreSQL database holds content, accounts and progress. There is no ORM: e
 | `blocked_words` | id, lang, word | Admin-editable blocklist per language; empty at start |
 | `sentence_items` | sentence_id, item_id | For "example sentences using this item" |
 | `exercises` | id, lesson_id (nullable), item_id (nullable), type, payload (JSONB), origin, key, position, archived_at, original_payload (JSONB, pins only), pin_review | Origin: authored, generated or pinned; a pin records its generated original (section 6) and why it is listed for review, if it is (#305); item-level exercises feed reviews and drills; authored exercises from a pack have a key unique within their lesson and a position, and are archived instead of deleted when dropped from the pack |
-| `audio_assets` | id, owner_type, owner_id, voice, path, origin, text_hash | Generated on first request or uploaded; hash of the reading sent detects stale audio; voice is null only for uploaded clips |
+| `audio_assets` | id, owner_type, owner_id, voice, path, origin, text_hash | `owner_type` is `item`, `sentence` or `entry` (a dictionary entry no course word stands for, FR-263; no uploads); generated on first request or uploaded; hash of the reading sent detects stale audio; voice is null only for uploaded clips |
 | `stroke_data` | item_id, strokes (JSONB) | Hanzi Writer character data converted from KanjiVG: an outline and a median per stroke |
 
 **Accounts**

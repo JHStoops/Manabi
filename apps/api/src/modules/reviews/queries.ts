@@ -121,14 +121,15 @@ export type DueFacetRow = ItemRow & { facet: string; plugin: string; section_lev
 /**
  * FR-114: the due facets of the learner's oldest due items (by their first due facet), `limit`
  * items from `offset`, oldest first, an item's facets together. Archived items are left out.
- * Served by item_progress_user_due_idx. Parameters: user id, now, limit, offset. Exported so
+ * Served by item_progress_user_due_idx. Parameters: user id, now, limit, offset, course id (null
+ * for every course; #639). Exported so
  * the schema test can EXPLAIN the production query (SDD section 7).
  */
 export const DUE_ITEM_FACETS_SQL = `WITH due AS (
     SELECT p.item_id, min(p.due_at) AS first_due
       FROM item_progress p
       JOIN items i ON i.id = p.item_id AND i.archived_at IS NULL
-     WHERE p.user_id = $1 AND p.due_at <= $2
+     WHERE p.user_id = $1 AND p.due_at <= $2 AND ($5::bigint IS NULL OR i.course_id = $5)
      GROUP BY p.item_id
      ORDER BY first_due, p.item_id
      LIMIT $3 OFFSET $4
@@ -154,8 +155,15 @@ export function listDueItemFacets(
   now: Date,
   limit: number,
   offset: number,
+  courseId?: number,
 ): Promise<DueFacetRow[]> {
-  return query<DueFacetRow>(db, DUE_ITEM_FACETS_SQL, [userId, now, limit, offset]);
+  return query<DueFacetRow>(db, DUE_ITEM_FACETS_SQL, [
+    userId,
+    now,
+    limit,
+    offset,
+    courseId ?? null,
+  ]);
 }
 
 /** FR-048: the learner's items in reviews in a course; review distractors come only from these. */
@@ -218,34 +226,40 @@ export async function lockReviewSessions(db: Queryable, userId: number): Promise
   ]);
 }
 
-/** FR-114: the learner's unexpired review session, kept for another 24 hours from now. */
+/** FR-114: the learner's unexpired review session for this course (null: all), kept for another 24 hours from now. */
 export function resumeReviewSession(
   db: Queryable,
   userId: number,
+  courseId: number | null,
 ): Promise<ReviewSessionRow | null> {
   return queryOne<ReviewSessionRow>(
     db,
     `UPDATE review_sessions
         SET expires_at = now() + interval '24 hours', updated_at = now()
-      WHERE user_id = $1 AND expires_at > now()
+      WHERE user_id = $1 AND course_id IS NOT DISTINCT FROM $2 AND expires_at > now()
       RETURNING *`,
-    [userId],
+    [userId, courseId],
   );
 }
 
-/** Replaces the learner's review session (expired, or finished) with a new one. */
+/** Replaces the learner's review session of this course (expired, or finished) with a new one. */
 export async function replaceReviewSession(
   db: Queryable,
   userId: number,
+  courseId: number | null,
   state: ReviewSessionState,
 ): Promise<ReviewSessionRow> {
-  await query(db, `DELETE FROM review_sessions WHERE user_id = $1`, [userId]);
+  await query(
+    db,
+    `DELETE FROM review_sessions WHERE user_id = $1 AND course_id IS NOT DISTINCT FROM $2`,
+    [userId, courseId],
+  );
   return insertReturning<ReviewSessionRow>(
     db,
-    `INSERT INTO review_sessions (user_id, state, expires_at)
-     VALUES ($1, $2, now() + interval '24 hours')
+    `INSERT INTO review_sessions (user_id, course_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
      RETURNING *`,
-    [userId, state],
+    [userId, courseId, state],
   );
 }
 
@@ -370,14 +384,19 @@ export function lockItemEntries(
 }
 
 /** FR-113: the learner's active items with a facet due at `now`. */
-export async function countDueItems(db: Queryable, userId: number, now: Date): Promise<number> {
+export async function countDueItems(
+  db: Queryable,
+  userId: number,
+  now: Date,
+  courseId?: number,
+): Promise<number> {
   const row = await queryOne<{ count: number }>(
     db,
     `SELECT count(DISTINCT p.item_id)::int AS count
        FROM item_progress p
        JOIN items i ON i.id = p.item_id AND i.archived_at IS NULL
-      WHERE p.user_id = $1 AND p.due_at <= $2`,
-    [userId, now],
+      WHERE p.user_id = $1 AND p.due_at <= $2 AND ($3::bigint IS NULL OR i.course_id = $3)`,
+    [userId, now, courseId ?? null],
   );
   return row?.count ?? 0;
 }
@@ -390,6 +409,7 @@ export function forecastDueItems(
   db: Queryable,
   userId: number,
   now: Date,
+  courseId?: number,
 ): Promise<{ date: string; count: number }[]> {
   return query<{ date: string; count: number }>(
     db,
@@ -399,7 +419,7 @@ export function forecastDueItems(
          FROM item_progress p
          JOIN items i ON i.id = p.item_id AND i.archived_at IS NULL
          CROSS JOIN tz
-        WHERE p.user_id = $1 AND p.due_at > $2
+        WHERE p.user_id = $1 AND p.due_at > $2 AND ($3::bigint IS NULL OR i.course_id = $3)
         GROUP BY p.item_id, tz.time_zone
      )
      SELECT to_char(today + n, 'YYYY-MM-DD') AS date,
@@ -407,7 +427,7 @@ export function forecastDueItems(
        FROM (SELECT ($2::timestamptz AT TIME ZONE tz.time_zone)::date AS today FROM tz) t,
             generate_series(0, 6) AS n
       ORDER BY n`,
-    [userId, now],
+    [userId, now, courseId ?? null],
   );
 }
 

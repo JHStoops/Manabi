@@ -6,6 +6,7 @@ import { useLoaded } from '../useLoaded';
 import { panel, wash, well } from '../../theme';
 import { Button } from '../../ui';
 import { PageTitle } from '../../state/pageTitle';
+import { useSettings } from '../../state/session';
 
 const Columns = styled.div`
   display: grid;
@@ -106,7 +107,14 @@ const Start = Button.withComponent(Link);
 export default function ReviewPage() {
   const { t } = useTranslation();
 
-  const { data: summary, problem } = useLoaded((api) => api.GET('/api/v1/reviews/summary'), []);
+  const { activeCourseId } = useSettings();
+  const { data: summary, problem } = useLoaded(
+    (api) =>
+      api.GET('/api/v1/reviews/summary', {
+        params: { query: { courseId: activeCourseId?.toString() } },
+      }),
+    [activeCourseId],
+  );
 
   if (problem) return <p role="alert">{t('review.loadFailed')}</p>;
   if (!summary) return <p>{t('app.loading')}</p>;
