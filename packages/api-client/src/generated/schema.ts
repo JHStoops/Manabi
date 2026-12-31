@@ -8058,6 +8058,7 @@ export interface paths {
                   crude?: true;
                 }[];
                 id: number;
+                sourceId: string;
                 written: string;
                 reading: string;
                 common: boolean;
@@ -8068,6 +8069,191 @@ export interface paths {
                 } | null;
               }[];
               nextCursor: string | null;
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/dictionary/entries/{sourceId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * One dictionary entry by its dataset id, with example sentences
+     * @description All its senses, and up to 5 sentences of the course that use the word, reviewed ones first. 404 when the course has no such entry.
+     */
+    get: {
+      parameters: {
+        query: {
+          courseId: number;
+        };
+        header?: never;
+        path: {
+          sourceId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              entry: {
+                spellings: string[];
+                readings: string[];
+                senses: {
+                  partsOfSpeech: string[];
+                  meanings: string[];
+                  /** @enum {boolean} */
+                  crude?: true;
+                }[];
+                id: number;
+                sourceId: string;
+                written: string;
+                reading: string;
+                common: boolean;
+                item: {
+                  id: number;
+                  key: string;
+                  levelCode: string | null;
+                } | null;
+              };
+              sentences: {
+                id: number;
+                text: string;
+                translation: string;
+                tokens: {
+                  surface: string;
+                  base: string;
+                  reading: string;
+                  itemId?: number | null;
+                  /** @enum {boolean} */
+                  pattern?: true;
+                }[];
+                credit: {
+                  source: string;
+                  attribution: {
+                    sentence: {
+                      sourceId: string;
+                      owner: string | null;
+                      /** Format: uri */
+                      url: string | null;
+                      licence: string;
+                      datasetVersion: string;
+                    };
+                    translation: {
+                      sourceId: string;
+                      owner: string | null;
+                      /** Format: uri */
+                      url: string | null;
+                      licence: string;
+                      datasetVersion: string;
+                    };
+                    otherTranslationIds?: string[];
+                  };
+                  edited: boolean;
+                  translationEdited: boolean;
+                } | null;
+              }[];
             };
           };
         };

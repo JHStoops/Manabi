@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { exampleSentenceSchema } from './library';
 import { paginationQuerySchema, pageSchema } from './pagination';
 import { idSchema, levelCodeSchema, nonEmptyTextSchema, stableKeySchema } from './primitives';
 
@@ -42,6 +43,8 @@ export type DictionaryQuery = z.infer<typeof dictionaryQuerySchema>;
 
 export const dictionaryEntrySchema = dictionaryDataSchema.extend({
   id: idSchema,
+  /** The dataset's own id (JMdict ent_seq): stable across imports, unlike `id`. */
+  sourceId: nonEmptyTextSchema,
   written: nonEmptyTextSchema,
   reading: nonEmptyTextSchema,
   common: z.boolean(),
@@ -54,3 +57,16 @@ export type DictionaryEntry = z.infer<typeof dictionaryEntrySchema>;
 
 export const dictionaryPageSchema = pageSchema(dictionaryEntrySchema);
 export type DictionaryPage = z.infer<typeof dictionaryPageSchema>;
+
+/** `GET /dictionary/entries/:sourceId`. */
+export const dictionaryEntryParamsSchema = z.object({ sourceId: z.string().min(1).max(64) });
+export const dictionaryEntryQuerySchema = z.object({
+  courseId: z.coerce.number().int().positive(),
+});
+
+/** The entry with all its senses, and up to 5 sentences of the course that use it. */
+export const dictionaryEntryDetailSchema = z.object({
+  entry: dictionaryEntrySchema,
+  sentences: z.array(exampleSentenceSchema),
+});
+export type DictionaryEntryDetail = z.infer<typeof dictionaryEntryDetailSchema>;

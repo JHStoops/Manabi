@@ -1,5 +1,6 @@
 import type { DictionaryData } from '@manabi/core';
 import type { DictionaryImport } from '@manabi/importers';
+import type { ExampleSentenceRow } from '../library/queries';
 import type { Queryable } from '../../db/db';
 import { query } from '../../db/db';
 
@@ -113,6 +114,7 @@ export async function linkItems(
 
 export interface EntryRow {
   id: number;
+  source_id: string;
   written: string;
   reading: string;
   data: DictionaryData;
@@ -128,7 +130,7 @@ export interface EntryRow {
 // search matched, course words by level, common words, and the dataset's order. `$1` is the course,
 // `$2` whether to keep common words only, `$3` the limit and `$4` the offset.
 const PAGE = `
-  SELECT e.id, e.written, e.reading, e.data, e.common, w.id AS item_id, w.key AS item_key,
+  SELECT e.id, e.source_id, e.written, e.reading, e.data, e.common, w.id AS item_id, w.key AS item_key,
          w.level_code AS item_level, h.rank <= 0 AS exact_form
     FROM hits h
     JOIN dictionary_entries e ON e.id = h.id
@@ -218,5 +220,57 @@ export function listCharacterEntries(
         WHERE characters @> ARRAY[$5::text] AND id NOT IN (SELECT entry_id FROM linked)
      ) ${PAGE}`,
     [o.courseId, o.commonOnly, o.limit, o.offset, o.character],
+  );
+}
+
+/** One entry by its dataset id, every sense included; undefined when the course has none. */
+export async function findEntry(
+  db: Queryable,
+  courseId: number,
+  sourceId: string,
+): Promise<EntryRow | undefined> {
+  const [row] = await query<EntryRow>(
+    db,
+    `WITH ${LEVELS}, hits AS (
+       SELECT id, 0 AS rank FROM dictionary_entries WHERE course_id = $1 AND source_id = $5
+     ) ${PAGE}`,
+    [courseId, false, 1, 0, sourceId],
+  );
+  return row;
+}
+
+/**
+ * Up to 5 sentences with a tile whose base is one of `forms`, filtered and ordered as the library's
+ * examples are (see `listExampleSentences`).
+ * shortcut: scans the course's sentences; add a GIN index on sentences.tokens when it gets slow.
+ */
+export function listEntrySentences(
+  db: Queryable,
+  courseId: number,
+  forms: string[],
+): Promise<ExampleSentenceRow[]> {
+  return query<ExampleSentenceRow>(
+    db,
+    `WITH levels AS (
+       SELECT level_code, min(position) AS rank FROM sections
+        WHERE course_id = $1 AND archived_at IS NULL
+        GROUP BY level_code
+     )
+     SELECT s.id, s.text, s.translation, s.tokens,
+            CASE WHEN s.source IS NOT NULL THEN jsonb_build_object('source', s.source,
+              'attribution', s.attribution, 'edited', s.edited,
+              'translationEdited', s.translation_edited) END AS credit
+       FROM sentences s
+      WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
+        AND s.review_status <> 'flagged'
+        AND EXISTS (SELECT 1 FROM unnest($2::text[]) AS f (form)
+              WHERE s.tokens @> jsonb_build_array(jsonb_build_object('base', f.form)))
+        AND NOT coalesce(s.challenge_override,
+              (SELECT rank FROM levels WHERE level_code = s.grammar_level_code)
+              > coalesce((SELECT rank FROM levels WHERE level_code = s.vocab_level_code), -1),
+              false)
+      ORDER BY s.review_status = 'reviewed' DESC, char_length(s.text), s.id
+      LIMIT 5`,
+    [courseId, forms],
   );
 }

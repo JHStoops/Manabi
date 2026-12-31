@@ -12732,6 +12732,7 @@
                             "exclusiveMinimum": true,
                             "maximum": 9007199254740991
                           },
+                          "sourceId": { "type": "string", "minLength": 1 },
                           "written": { "type": "string", "minLength": 1 },
                           "reading": { "type": "string", "minLength": 1 },
                           "common": { "type": "boolean" },
@@ -12761,6 +12762,7 @@
                           "readings",
                           "senses",
                           "id",
+                          "sourceId",
                           "written",
                           "reading",
                           "common",
@@ -12777,6 +12779,356 @@
                     }
                   },
                   "required": ["items", "nextCursor"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dictionary/entries/{sourceId}": {
+      "get": {
+        "summary": "One dictionary entry by its dataset id, with example sentences",
+        "tags": ["library"],
+        "description": "All its senses, and up to 5 sentences of the course that use the word, reviewed ones first. 404 when the course has no such entry.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 9007199254740991
+            },
+            "in": "query",
+            "name": "courseId",
+            "required": true
+          },
+          {
+            "schema": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "in": "path",
+            "name": "sourceId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entry": {
+                      "type": "object",
+                      "properties": {
+                        "spellings": {
+                          "type": "array",
+                          "items": { "type": "string", "minLength": 1 }
+                        },
+                        "readings": {
+                          "type": "array",
+                          "items": { "type": "string", "minLength": 1 }
+                        },
+                        "senses": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "partsOfSpeech": { "type": "array", "items": { "type": "string" } },
+                              "meanings": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": { "type": "string", "minLength": 1 }
+                              },
+                              "crude": { "type": "boolean", "enum": [true] }
+                            },
+                            "required": ["partsOfSpeech", "meanings"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "sourceId": { "type": "string", "minLength": 1 },
+                        "written": { "type": "string", "minLength": 1 },
+                        "reading": { "type": "string", "minLength": 1 },
+                        "common": { "type": "boolean" },
+                        "item": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                            "levelCode": {
+                              "nullable": true,
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                            }
+                          },
+                          "required": ["id", "key", "levelCode"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "spellings",
+                        "readings",
+                        "senses",
+                        "id",
+                        "sourceId",
+                        "written",
+                        "reading",
+                        "common",
+                        "item"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sentences": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "text": { "type": "string" },
+                          "translation": { "type": "string" },
+                          "tokens": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "surface": { "type": "string", "minLength": 1 },
+                                "base": { "type": "string", "minLength": 1 },
+                                "reading": { "type": "string", "minLength": 1 },
+                                "itemId": {
+                                  "nullable": true,
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "pattern": { "type": "boolean", "enum": [true] }
+                              },
+                              "required": ["surface", "base", "reading"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "credit": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "source": { "type": "string", "minLength": 1 },
+                              "attribution": {
+                                "type": "object",
+                                "properties": {
+                                  "sentence": {
+                                    "type": "object",
+                                    "properties": {
+                                      "sourceId": { "type": "string", "minLength": 1 },
+                                      "owner": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "url": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/",
+                                        "format": "uri"
+                                      },
+                                      "licence": { "type": "string", "minLength": 1 },
+                                      "datasetVersion": { "type": "string", "minLength": 1 }
+                                    },
+                                    "required": [
+                                      "sourceId",
+                                      "owner",
+                                      "url",
+                                      "licence",
+                                      "datasetVersion"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "translation": {
+                                    "type": "object",
+                                    "properties": {
+                                      "sourceId": { "type": "string", "minLength": 1 },
+                                      "owner": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "url": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/",
+                                        "format": "uri"
+                                      },
+                                      "licence": { "type": "string", "minLength": 1 },
+                                      "datasetVersion": { "type": "string", "minLength": 1 }
+                                    },
+                                    "required": [
+                                      "sourceId",
+                                      "owner",
+                                      "url",
+                                      "licence",
+                                      "datasetVersion"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "otherTranslationIds": {
+                                    "type": "array",
+                                    "items": { "type": "string", "minLength": 1 }
+                                  }
+                                },
+                                "required": ["sentence", "translation"],
+                                "additionalProperties": false
+                              },
+                              "edited": { "type": "boolean" },
+                              "translationEdited": { "type": "boolean" }
+                            },
+                            "required": ["source", "attribution", "edited", "translationEdited"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": ["id", "text", "translation", "tokens", "credit"],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["entry", "sentences"],
                   "additionalProperties": false
                 }
               }

@@ -25,6 +25,7 @@ afterEach(cleanup);
 
 const entry = (id: number, written: string, extra: Partial<DictionaryEntry> = {}) => ({
   id,
+  sourceId: String(id),
   written,
   reading: 'しか',
   spellings: [],

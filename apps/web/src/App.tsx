@@ -46,6 +46,7 @@ const GrammarPointPage = lazy(() => import('./features/library/GrammarPointPage'
 const WordPage = lazy(() => import('./features/library/WordPage'));
 const AboutPage = lazy(() => import('./features/about/AboutPage'));
 const VocabularyPage = lazy(() => import('./features/library/VocabularyPage'));
+const DictionaryEntryPage = lazy(() => import('./features/library/DictionaryEntryPage'));
 const DictionaryPage = lazy(() => import('./features/library/DictionaryPage'));
 const TopicsPage = lazy(() => import('./features/library/TopicsPage'));
 const TopicPage = lazy(() => import('./features/library/TopicPage'));
@@ -390,6 +391,7 @@ export function App() {
               <Route path="/library/grammar/:key" element={<GrammarPointPage />} />
               <Route path="/library/words" element={<VocabularyPage />} />
               <Route path="/library/dictionary" element={<DictionaryPage />} />
+              <Route path="/library/dictionary/:sourceId" element={<DictionaryEntryPage />} />
               {/* FR-245: study by topic. */}
               <Route path="/library/topics" element={<TopicsPage />} />
               <Route path="/library/topics/:key" element={<TopicPage />} />

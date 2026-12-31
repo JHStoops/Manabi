@@ -1,5 +1,12 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
-import { apiErrorSchema, dictionaryPageSchema, dictionaryQuerySchema } from '@manabi/core';
+import {
+  apiErrorSchema,
+  dictionaryEntryDetailSchema,
+  dictionaryEntryParamsSchema,
+  dictionaryEntryQuerySchema,
+  dictionaryPageSchema,
+  dictionaryQuerySchema,
+} from '@manabi/core';
 import { requireAuth } from '../auth/guard';
 import * as dictionary from './service';
 
@@ -27,5 +34,33 @@ export const dictionaryRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) => dictionary.listDictionary(app.db, requireAuth(request), request.query),
+  );
+
+  app.get(
+    '/dictionary/entries/:sourceId',
+    {
+      schema: {
+        summary: 'One dictionary entry by its dataset id, with example sentences',
+        description:
+          'All its senses, and up to 5 sentences of the course that use the word, reviewed ' +
+          'ones first. 404 when the course has no such entry.',
+        tags: ['library'],
+        params: dictionaryEntryParamsSchema,
+        querystring: dictionaryEntryQuerySchema,
+        response: {
+          200: dictionaryEntryDetailSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request) =>
+      dictionary.getEntry(
+        app.db,
+        requireAuth(request),
+        request.query.courseId,
+        request.params.sourceId,
+      ),
   );
 };
