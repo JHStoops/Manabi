@@ -64,7 +64,13 @@ export const russian: LanguagePlugin = {
   libraryFields,
   searchKey,
   // The speech engine has no Russian voice; the owner chooses another engine by ear (#567).
-  ttsVoice: { provider: 'kokoro', voice: null, locale: 'ru-RU', input: 'reading' },
+  // #567: Silero follows the stress marks of the reading.
+  ttsVoice: {
+    provider: 'silero',
+    voices: ['aidar', 'baya', 'eugene', 'kseniya', 'xenia'],
+    locale: 'ru-RU',
+    input: 'reading',
+  },
   readingOf: (tiles) => tiles.map((t) => t.reading).join(' '),
   itemReading,
   voicedItemTypes: ['word'],

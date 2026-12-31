@@ -10,23 +10,38 @@ const SAMPLE = '1';
  * voice and language before a learner waits for them. The tts container starts more slowly than
  * the API (13 s measured), so failures are retried for a while; then it gives up with a warning,
  * as study works without the engine (NFR-23). Never rejects. `signal` stops it with the app.
+ * #567: `disabled` languages are skipped, so their engine never loads its model.
  */
 export async function warmUpTts(
   tts: TtsProvider,
   log: FastifyBaseLogger,
-  { signal, tries = 24, waitMs = 5000 }: { signal?: AbortSignal; tries?: number; waitMs?: number },
+  {
+    signal,
+    tries = 24,
+    waitMs = 5000,
+    disabled = [],
+  }: { signal?: AbortSignal; tries?: number; waitMs?: number; disabled?: readonly string[] },
 ): Promise<void> {
   const started = Date.now();
-  const left = languagePlugins.codes().flatMap((code) => {
-    const { voice, providerLanguage } = languagePlugins.get(code).ttsVoice;
-    return voice === null ? [] : [{ voice, providerLanguage }];
-  });
+  const left = languagePlugins
+    .codes()
+    .filter((code) => !disabled.includes(code))
+    .flatMap((code) => {
+      const { provider, voices, providerLanguage } = languagePlugins.get(code).ttsVoice;
+      return voices.map((voice) => ({ provider, voice, providerLanguage }));
+    });
   let error: unknown;
   for (let i = 0; i < tries && !signal?.aborted; i++) {
     try {
       while (left[0]) {
-        const { voice, providerLanguage } = left[0];
-        await tts.synthesize({ text: SAMPLE, reading: SAMPLE, voice, language: providerLanguage });
+        const { provider, voice, providerLanguage } = left[0];
+        await tts.synthesize({
+          text: SAMPLE,
+          reading: SAMPLE,
+          provider,
+          voice,
+          language: providerLanguage,
+        });
         left.shift();
       }
       log.info({ ms: Date.now() - started }, 'Speech engine warmed up');

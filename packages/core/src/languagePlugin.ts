@@ -119,13 +119,13 @@ export interface ScriptInfo {
  * or its written form.
  */
 export interface TtsVoice {
-  /** TtsProvider adapter id, e.g. "kokoro". */
-  provider: string;
+  /** TtsProvider adapter id: "kokoro" or "silero". */
+  provider: 'kokoro' | 'silero';
   /**
-   * Provider voice id, e.g. "jf_alpha". Null: the engine has no voice for the language, so the
-   * server makes no clips and the learner's device speaks (NFR-23).
+   * FR-269 (#567): provider voice ids, e.g. "jf_alpha". A clip made for the first time gets one at
+   * random and keeps it. Empty: the server makes no clips and the learner's device speaks (NFR-23).
    */
-  voice: string | null;
+  voices: readonly string[];
   /** Provider-specific language option (Kokoro's `lang_code`), if the provider needs one. */
   providerLanguage?: string;
   /** BCP 47 locale for the browser speechSynthesis fallback, e.g. "ja-JP". */

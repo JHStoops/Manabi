@@ -1,6 +1,6 @@
 # Run from this folder: docker compose up -d (reads .env here)
 # There is deliberately no reverse proxy here; the owner's Nginx Proxy Manager fronts the app port.
-# NFR-15: only the app port is published; db and tts sit on the internal network alone.
+# NFR-15: only the app port is published; db, tts and silero sit on the internal network alone.
 name: manabi
 
 x-app: &app
@@ -27,6 +27,8 @@ x-app: &app
     CHALLENGE_MIN_SENTENCES: ${CHALLENGE_MIN_SENTENCES:-}
     MEDIA_DIR: /media
     TTS_URL: http://tts:8880
+    SILERO_URL: http://silero:8881
+    DISABLED_LANGUAGES: ${DISABLED_LANGUAGES:-}
     DATASETS_DIR: /datasets
     DUMPS_DIR: /dumps
     SMTP_HOST: ${SMTP_HOST:-}
@@ -92,14 +94,40 @@ services:
       timeout: 5s
       retries: 10
 
-  # Text-to-speech (Kokoro-FastAPI, spike #1), answering at http://tts:8880 on the internal network
-  # only. Holds about 1.35 GB of memory. Study keeps working while it is stopped (device voices).
+  # Text-to-speech for Japanese and Spanish (Kokoro-FastAPI, spike #1), answering at
+  # http://tts:8880 on the internal network only. Holds about 1.35 GB of memory. Study keeps
+  # working while it is stopped (device voices).
   tts:
     image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44
     restart: unless-stopped
     security_opt: ['no-new-privileges:true']
     environment:
       # Set to the LXC's vCPU count; Kokoro otherwise sizes its threads from the host's cores.
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}
+      DISABLED_LANGUAGES: ${DISABLED_LANGUAGES:-}
+    # #567: with both of its languages disabled, Kokoro idles instead of loading its model.
+    command:
+      - sh
+      - -c
+      - |
+        off=",$$(echo "$$DISABLED_LANGUAGES" | tr -d ' '),"
+        case "$$off" in *,ja,*) case "$$off" in *,es,*)
+          echo 'Japanese and Spanish are disabled: Kokoro stays idle'; exec sleep infinity;;
+        esac;; esac
+        exec ./entrypoint.sh
+    networks: [internal]
+
+  # Text-to-speech for Russian (Silero, #567), answering at http://silero:8881 on the internal
+  # network only. Built here on the first `up` (about 2 GB, a few minutes), then kept in Docker's
+  # cache. Takes about 10 MB until the first Russian clip, then about 0.6 GB.
+  silero:
+    build: ./silero
+    image: manabi-silero:5.6
+    pull_policy: build
+    restart: unless-stopped
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    environment:
       OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}
     networks: [internal]
 

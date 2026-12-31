@@ -72,6 +72,9 @@ MEDIA_DIR=/opt/manabi_data/media
 DUMPS_DIR=/opt/manabi_data/dumps
 DATASETS_DIR=/opt/manabi_data/datasets
 TTS_URL=http://127.0.0.1:8880
+SILERO_URL=http://127.0.0.1:8881
+# Language codes to switch off (ja, es, ru), comma-separated; see deploy/README.md
+DISABLED_LANGUAGES=
 SMTP_HOST=
 SMTP_PORT=
 SMTP_USER=
@@ -90,6 +93,10 @@ Password: ${var_admin_pass}
 EOF
 chmod 600 ~/manabi.creds
 msg_ok "Configured Manabi"
+
+msg_info "Setting up Silero"
+$STD bash /opt/manabi/deploy/community-scripts/tts.sh
+msg_ok "Set up Silero"
 
 msg_info "Importing Japanese Course"
 $STD node dist/download.js /opt/manabi_data/datasets
@@ -131,7 +138,7 @@ EOF
 cat <<EOF >/etc/systemd/system/manabi.service
 [Unit]
 Description=Manabi
-After=network-online.target postgresql.service kokoro.service
+After=network-online.target postgresql.service kokoro.service silero.service
 Wants=network-online.target
 
 [Service]

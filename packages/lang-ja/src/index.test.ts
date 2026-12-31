@@ -25,7 +25,7 @@ describe('japanese language plugin', () => {
   it('sends Kokoro jf_alpha the kana reading (FR-136)', () => {
     expect(japanese.ttsVoice).toEqual({
       provider: 'kokoro',
-      voice: 'jf_alpha',
+      voices: ['jf_alpha', 'jf_tebukuro'],
       providerLanguage: 'j',
       locale: 'ja-JP',
       input: 'reading',

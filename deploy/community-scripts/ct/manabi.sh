@@ -10,7 +10,7 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 APP="Manabi"
 var_tags="${var_tags:-education;languages}"
 var_cpu="${var_cpu:-4}"
-var_ram="${var_ram:-4096}"
+var_ram="${var_ram:-6144}"
 var_disk="${var_disk:-20}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
@@ -76,6 +76,11 @@ function update_script() {
       systemctl start kokoro
       msg_ok "Started Kokoro"
     fi
+
+    PYTHON_VERSION="3.12" setup_uv
+    msg_info "Updating Silero"
+    $STD bash /opt/manabi/deploy/community-scripts/tts.sh
+    msg_ok "Updated Silero"
 
     msg_info "Starting Manabi"
     systemctl start manabi manabi-worker

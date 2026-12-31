@@ -75,7 +75,7 @@ export const japanese: LanguagePlugin = {
   // FR-136, TTS spike: Kokoro misreads kanji, so it is always sent the kana reading.
   ttsVoice: {
     provider: 'kokoro',
-    voice: 'jf_alpha',
+    voices: ['jf_alpha', 'jf_tebukuro'],
     providerLanguage: 'j',
     locale: 'ja-JP',
     input: 'reading',

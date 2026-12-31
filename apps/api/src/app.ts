@@ -36,7 +36,7 @@ export interface AppOptions {
   pool: Pool;
   /** Where JSON logs go instead of stdout (tests). */
   logStream?: Writable;
-  /** The TTS engine; Kokoro at `config.ttsUrl` unless given (tests pass a fake). */
+  /** The TTS engines: Kokoro and Silero by `TtsRequest.provider` unless given (tests pass a fake). */
   tts?: TtsProvider;
 }
 
@@ -145,7 +145,11 @@ export async function buildApp({
   app.setSerializerCompiler(serializerCompiler);
   app.decorate('config', config);
   app.decorate('db', pool);
-  app.decorate('tts', tts ?? kokoroProvider(config.ttsUrl));
+  const engines = {
+    kokoro: kokoroProvider(config.ttsUrl),
+    silero: kokoroProvider(config.sileroUrl),
+  };
+  app.decorate('tts', tts ?? { synthesize: (req) => engines[req.provider].synthesize(req) });
   // NFR-23: jobs go into the pg-boss tables; the API never works them, so it keeps serving
   // whether or not the worker runs. The queue connects on first use and closes with the app.
   const jobs = createJobQueue({

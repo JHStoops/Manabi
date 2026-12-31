@@ -46,7 +46,8 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         response: { 200: courseListSchema, ...errors },
       },
     },
-    async (request) => courses.listCourses(app.db, requireAuth(request)),
+    async (request) =>
+      courses.listCourses(app.db, requireAuth(request), app.config.disabledLanguages),
   );
 
   // FR-023
@@ -62,7 +63,13 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         response: { 200: courseListEntrySchema, ...errors },
       },
     },
-    async (request) => courses.enroll(app.db, scopedUserId(request), request.params.id),
+    async (request) =>
+      courses.enroll(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        app.config.disabledLanguages,
+      ),
   );
 
   // FR-020, FR-021, FR-022
