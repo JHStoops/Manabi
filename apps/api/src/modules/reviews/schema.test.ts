@@ -230,7 +230,7 @@ describeWithDb('review schema (migration 0003)', () => {
       const [row] = await query<{ 'QUERY PLAN': [{ Plan: PlanNode }] }>(
         pool(),
         `EXPLAIN (FORMAT JSON) ${DUE_ITEM_FACETS_SQL}`,
-        [userId, new Date(), 20, 0],
+        [userId, new Date(), 20, 0, null],
       );
       // The `due` CTE picks the oldest due items: that scan must come from the index, not
       // only the outer join back to item_progress.

@@ -15,7 +15,7 @@ import type { ActiveBooster, CompletionResponse, ReviewExercise } from '@manabi/
 import { PageTitle } from '../../state/pageTitle';
 import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
 import { ActivePluginContext, loadPlugins, plugins } from '../../state/plugins';
-import { useApi, useSession } from '../../state/session';
+import { useApi, useSession, useSettings } from '../../state/session';
 import { useSound } from '../../theme';
 import { MixedText, isImeKeyEvent } from '../../ui';
 import { usePreloadedClips } from '../audio/preload';
@@ -71,7 +71,8 @@ export default function LessonPlayerPage({ mode }: { mode: PlayerModeId }) {
   const params = useParams();
   const { pathname, search, state: link } = useLocation();
   const { start, exit: exitOf, exitReplaces } = playerMode(mode);
-  const address = { params, search: new URLSearchParams(search) };
+  const { activeCourseId } = useSettings();
+  const address = { params, search: new URLSearchParams(search), activeCourseId };
   const review = mode === 'review';
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;

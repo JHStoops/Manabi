@@ -10,6 +10,7 @@ import {
   reviewAnswerRequestSchema,
   reviewAnswerResultSchema,
   reviewSessionIdParamsSchema,
+  reviewScopeQuerySchema,
   reviewSessionSchema,
   reviewSummarySchema,
 } from '@manabi/core';
@@ -28,11 +29,11 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
           'Also what the daily review cap leaves today, whether the new-item cap is reached (a ' +
           'notice only) and whether more than 150 are due, so the path suggests reviewing first.',
         tags: ['reviews'],
-        querystring: emptyQuerySchema,
+        querystring: reviewScopeQuerySchema,
         response: { 200: reviewSummarySchema, 400: apiErrorSchema, 401: apiErrorSchema },
       },
     },
-    async (request) => reviews.getSummary(app.db, scopedUserId(request)),
+    async (request) => reviews.getSummary(app.db, scopedUserId(request), request.query.courseId),
   );
   // FR-114, NFR-02
   app.post(
@@ -45,7 +46,7 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
           'than the daily review cap leaves. A session is kept for 24 hours; starting again ' +
           "within that time returns it. 409 when nothing is due or today's cap is reached.",
         tags: ['reviews'],
-        querystring: emptyQuerySchema,
+        querystring: reviewScopeQuerySchema,
         body: emptyBodySchema,
         response: {
           200: reviewSessionSchema,
@@ -55,7 +56,7 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
         },
       },
     },
-    async (request) => reviews.startSession(app.db, scopedUserId(request)),
+    async (request) => reviews.startSession(app.db, scopedUserId(request), request.query.courseId),
   );
   // FR-112, FR-114, FR-117, NFR-20
   app.post(
