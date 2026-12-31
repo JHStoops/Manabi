@@ -226,34 +226,40 @@ export async function lockReviewSessions(db: Queryable, userId: number): Promise
   ]);
 }
 
-/** FR-114: the learner's unexpired review session, kept for another 24 hours from now. */
+/** FR-114: the learner's unexpired review session for this course (null: all), kept for another 24 hours from now. */
 export function resumeReviewSession(
   db: Queryable,
   userId: number,
+  courseId: number | null,
 ): Promise<ReviewSessionRow | null> {
   return queryOne<ReviewSessionRow>(
     db,
     `UPDATE review_sessions
         SET expires_at = now() + interval '24 hours', updated_at = now()
-      WHERE user_id = $1 AND expires_at > now()
+      WHERE user_id = $1 AND course_id IS NOT DISTINCT FROM $2 AND expires_at > now()
       RETURNING *`,
-    [userId],
+    [userId, courseId],
   );
 }
 
-/** Replaces the learner's review session (expired, or finished) with a new one. */
+/** Replaces the learner's review session of this course (expired, or finished) with a new one. */
 export async function replaceReviewSession(
   db: Queryable,
   userId: number,
+  courseId: number | null,
   state: ReviewSessionState,
 ): Promise<ReviewSessionRow> {
-  await query(db, `DELETE FROM review_sessions WHERE user_id = $1`, [userId]);
+  await query(
+    db,
+    `DELETE FROM review_sessions WHERE user_id = $1 AND course_id IS NOT DISTINCT FROM $2`,
+    [userId, courseId],
+  );
   return insertReturning<ReviewSessionRow>(
     db,
-    `INSERT INTO review_sessions (user_id, state, expires_at)
-     VALUES ($1, $2, now() + interval '24 hours')
+    `INSERT INTO review_sessions (user_id, course_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
      RETURNING *`,
-    [userId, state],
+    [userId, courseId, state],
   );
 }
 

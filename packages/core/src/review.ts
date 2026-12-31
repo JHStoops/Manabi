@@ -25,7 +25,7 @@ export const REVIEW_FIRST_DUE = 150;
 
 /** #639, FR-113, FR-114: `courseId` limits the summary and the session to one course; every course when absent. */
 export const reviewScopeQuerySchema = z.object({
-  courseId: z.coerce.number().int().positive().optional(),
+  courseId: idParamSchema.optional(),
 });
 
 /** FR-113: `GET /reviews/summary`: items due now and items coming due on each of the next 7 days. */

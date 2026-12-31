@@ -144,7 +144,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-111 | Schedule each facet on the 8-stage ladder with the intervals in the Product Spec, read from configuration | PR-41 | M2 |
 | FR-112 | Advance an item one stage only when all its facets are answered correctly in a session; on a wrong answer drop it 1 stage (stages 1 to 4) or 2 stages (stage 5 and above) | PR-41 | M2 |
 | FR-113 | Show the count of items due now and a 7-day forecast, for the selected course only (the daily cap stays across all courses; #639) | PR-42 | M2 |
-| FR-114 | Serve review sessions of up to 20 items, oldest due first, of the selected course only (the daily cap stays across all courses; #639), and save each answer as it is given | PR-41 | M2 |
+| FR-114 | Serve review sessions of up to 20 items, oldest due first, of the selected course only, one open session per course (the daily cap stays across all courses; #639), and save each answer as it is given | PR-41 | M2 |
 | FR-115 | Honor per-learner daily caps on new items and reviews | PR-43 | v1.0 |
 | FR-116 | Let a learner reset an item to stage 1 or retire it | PR-42 | v1.0 |
 | FR-117 | Record every review answer in an append-only log | PR-41 | M2 |

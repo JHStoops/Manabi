@@ -262,16 +262,8 @@ export async function startSession(
 ): Promise<ReviewSession> {
   return withTransaction(db, async (client) => {
     await q.lockReviewSessions(client, userId);
-    const open = await q.resumeReviewSession(client, userId);
-    const openState = open && reviewSessionStateSchema.parse(open.state);
-    // #639: a session holding another course's exercises is replaced; answers are saved as given.
-    if (
-      open &&
-      openState &&
-      !openState.exercises.some((e) => courseId && e.courseId !== courseId)
-    ) {
-      return toSession(open, openState);
-    }
+    const open = await q.resumeReviewSession(client, userId, courseId ?? null);
+    if (open) return toSession(open, reviewSessionStateSchema.parse(open.state));
 
     // FR-115: no more items than the daily review cap leaves.
     const { reviewsLeftToday } = await todaysAllowance(client, userId, now);
@@ -287,7 +279,7 @@ export async function startSession(
       courseId,
     );
     if (state.exercises.length === 0) throw new AppError('conflict', 'No reviews are due');
-    return toSession(await q.replaceReviewSession(client, userId, state), state);
+    return toSession(await q.replaceReviewSession(client, userId, courseId ?? null, state), state);
   });
 }
 

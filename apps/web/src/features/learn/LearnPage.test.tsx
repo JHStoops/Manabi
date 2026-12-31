@@ -418,7 +418,7 @@ describe('LearnPage', () => {
       path === '/api/v1/reviews/summary'
         ? Promise.resolve({
             ...quiet,
-            dueNow: (init!.params.query as { courseId?: number }).courseId === 2 ? 7 : 3,
+            dueNow: (init!.params.query as { courseId?: string }).courseId === '2' ? 7 : 3,
           })
         : get(path, init as never)) as never);
     show(api);
@@ -432,7 +432,7 @@ describe('LearnPage', () => {
 
     expect(await screen.findByRole('heading', { name: '7 reviews due' })).toBeTruthy();
     expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
-      params: { query: { courseId: 2 } },
+      params: { query: { courseId: '2' } },
     });
   });
 

@@ -10586,12 +10586,7 @@
         "description": "Also what the daily review cap leaves today, whether the new-item cap is reached (a notice only) and whether more than 150 are due, so the path suggests reviewing first.",
         "parameters": [
           {
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true,
-              "maximum": 9007199254740991
-            },
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
             "in": "query",
             "name": "courseId",
             "required": false
@@ -10742,12 +10737,7 @@
         },
         "parameters": [
           {
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "exclusiveMinimum": true,
-              "maximum": 9007199254740991
-            },
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
             "in": "query",
             "name": "courseId",
             "required": false

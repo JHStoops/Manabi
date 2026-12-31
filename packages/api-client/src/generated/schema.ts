@@ -6674,7 +6674,7 @@ export interface paths {
     get: {
       parameters: {
         query?: {
-          courseId?: number;
+          courseId?: string;
         };
         header?: never;
         path?: never;
@@ -6783,7 +6783,7 @@ export interface paths {
     post: {
       parameters: {
         query?: {
-          courseId?: number;
+          courseId?: string;
         };
         header?: never;
         path?: never;

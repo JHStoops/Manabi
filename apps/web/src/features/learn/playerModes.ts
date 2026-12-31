@@ -127,7 +127,7 @@ export const playerModes = {
   review: {
     start: (api, { activeCourseId }) =>
       api.POST('/api/v1/reviews/sessions', {
-        params: { query: { courseId: activeCourseId ?? undefined } },
+        params: { query: { courseId: activeCourseId?.toString() } },
         body,
       }),
     exit: () => '/review',

@@ -111,7 +111,7 @@ export default function ReviewPage() {
   const { data: summary, problem } = useLoaded(
     (api) =>
       api.GET('/api/v1/reviews/summary', {
-        params: { query: { courseId: activeCourseId ?? undefined } },
+        params: { query: { courseId: activeCourseId?.toString() } },
       }),
     [activeCourseId],
   );

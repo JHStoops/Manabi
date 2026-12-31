@@ -88,7 +88,7 @@ async function answer(text: string) {
 describe('review session', () => {
   // #639, FR-114
   it.each([
-    [{ activeCourseId: 4 }, 4],
+    [{ activeCourseId: 4 }, '4'],
     [{ activeCourseId: null }, undefined],
   ])('starts the session for the active course %p', async (settings, courseId) => {
     const post = show(jest.fn(), session, settings);

@@ -655,7 +655,7 @@ describeWithDb('reviews API', () => {
     expect(onlyB.forecast.map((d) => d.count)).toEqual([0, 0, 0, 1, 0, 0, 0]);
   });
 
-  it('serves only the requested course; another course replaces the open session, the same resumes it (#639)', async () => {
+  it('serves only the requested course; another course gets its own session, and the first one can still be resumed (#639)', async () => {
     const { a, b, ids, session } = await twoCourses();
     const start = async (courseId: number) =>
       (
@@ -671,8 +671,25 @@ describeWithDb('reviews API', () => {
     const other = await start(b);
     expect(other.id).not.toBe(first.id);
     expect(other.exercises.map((e) => e.itemId)).toEqual(ids.b);
-    // Without courseId an open session is resumed whatever its course.
-    expect((await startReviews(session)).json<ReviewSession>().id).toBe(other.id);
+    expect((await start(a)).id).toBe(first.id);
+    // Without courseId the all-courses session is its own third one.
+    const all = (await startReviews(session)).json<ReviewSession>();
+    expect([all.id === first.id, all.id === other.id]).toEqual([false, false]);
+  });
+
+  it('keeps answering a course session after another course starts one (#639)', async () => {
+    const { a, b, session } = await twoCourses();
+    const start = async (courseId: number) =>
+      (
+        await app.inject({
+          method: 'POST',
+          url: `/api/v1/reviews/sessions?courseId=${courseId}`,
+          ...session,
+        })
+      ).json<ReviewSession>();
+    const first = await start(a);
+    await start(b);
+    expect((await answer(first.id, session, { index: 0, response: RIGHT })).statusCode).toBe(200);
   });
 
   it('rejects a courseId that is not a positive whole number (#639)', async () => {

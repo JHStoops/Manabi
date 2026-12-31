@@ -86,11 +86,11 @@ describe('ReviewPage course scope', () => {
   function showScoped(active: number | null) {
     const api = {
       GET: jest.fn(
-        (path: string, init?: { params: { query: { courseId?: number } } }) =>
+        (path: string, init?: { params: { query: { courseId?: string } } }) =>
           Promise.resolve(
             path === '/api/v1/me'
               ? userOf(active)
-              : summary(init!.params.query.courseId === 2 ? 5 : 12),
+              : summary(init!.params.query.courseId === '2' ? 5 : 12),
           ) as Promise<unknown>,
       ),
     };
@@ -113,12 +113,12 @@ describe('ReviewPage course scope', () => {
     const api = showScoped(1);
     expect(await screen.findByRole('heading', { name: '12 reviews due now' })).toBeTruthy();
     expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
-      params: { query: { courseId: 1 } },
+      params: { query: { courseId: '1' } },
     });
     fireEvent.click(screen.getByRole('button', { name: 'switch course' }));
     expect(await screen.findByRole('heading', { name: '5 reviews due now' })).toBeTruthy();
     expect(api.GET).toHaveBeenLastCalledWith('/api/v1/reviews/summary', {
-      params: { query: { courseId: 2 } },
+      params: { query: { courseId: '2' } },
     });
   });
 
