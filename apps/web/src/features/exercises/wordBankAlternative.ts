@@ -8,8 +8,8 @@ import type {
 
 // FR-144: the word-bank form of a typed exercise. shortcut: only EX-04 and EX-05 exist yet; add
 // EX-08 and EX-10 here when their types land. The bank holds the first accepted answer's tiles
-// and no distractors, so an answer of one tile (the bank would be the answer) gets no bank form;
-// upgrade when authors can supply distractors. Owner decision on #268.
+// plus the payload's wrong words (the server adds 2 to 4); an answer of one tile (the bank would
+// be the answer) gets no bank form. Owner decision on #268.
 
 /**
  * The tile form of a typed exercise, or null when it has none (a type that is not typed, a
@@ -30,24 +30,29 @@ export function toWordBankPayload(
   } else {
     return null;
   }
-  const first = (payload as TypedAnswerPayload).accept[0]!;
+  const { accept, wrongWords } = payload as TypedAnswerPayload;
+  const first = accept[0]!;
   const tiles = plugin.tokenize(first);
   if (tiles.length < 2) return null;
   return {
     prompt,
     answer: { text: first.text, tiles },
-    distractors: [],
+    distractors: wrongWords ?? [],
     acceptedOrders: [tiles.map((_, i) => i)],
   };
 }
 
 /**
- * The text to grade for tiles placed in `order`. The right order sends the accepted text as
- * written (it keeps punctuation and spacing the tiles lack); any other order is wrong whatever
- * the join, so a plain join does.
+ * The text to grade for tiles placed in `order`, indexes into `[...answer.tiles, ...distractors]`
+ * as the word bank sends them. The right order sends the accepted text as written (it keeps
+ * punctuation and spacing the tiles lack); any other order is wrong whatever the join, so a plain
+ * join does. An order using a wrong word is wrong even if its surface repeats an answer word, so
+ * it gets a NUL after the join, which no accepted answer has.
  */
 export function answerFromTiles(bank: WordBankPayload, order: number[]): string {
-  const surfaces = order.map((i) => bank.answer.tiles[i]!.surface);
-  const right = bank.answer.tiles.map((tile) => tile.surface);
+  const tiles = bank.answer.tiles;
+  const surfaces = order.map((i) => [...tiles, ...bank.distractors][i]!.surface);
+  if (order.some((i) => i >= tiles.length)) return `${surfaces.join(' ')}\u0000`;
+  const right = tiles.map((tile) => tile.surface);
   return surfaces.join('\u0000') === right.join('\u0000') ? bank.answer.text : surfaces.join(' ');
 }

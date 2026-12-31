@@ -173,7 +173,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-141 | Show romaji only within the kana section | PR-6 | M1 |
 | FR-142 | Convert romaji to kana as the learner types in kana answer fields, and accept direct kana input from an IME | PR-7 | M1 |
 | FR-143 | Normalize typed answers before comparison as specified in the Product Spec's answer checking rules | PR-7 | M1 |
-| FR-144 | Offer a word-bank alternative to typed exercises on small screens | PR-7 | v1.0 |
+| FR-144 | Typed sentence exercises open as a word bank at every width: the answer's words plus 2 to 4 wrong words from the lesson, never one that fits an accepted answer. Each exercise has a "Type instead" toggle (and back); the Profile setting picks which form starts, the bank by default | PR-7 | v1.0 |
 
 ### 3.10 Gamification
 

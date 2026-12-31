@@ -60,7 +60,7 @@ export const en = {
     newItemCap: 'New items per day',
     reviewCap: 'Reviews per day',
     drawingExercises: 'Drawing exercises',
-    preferWordBank: 'Prefer the word bank on phones',
+    preferWordBank: 'Start typed answers as a word bank',
     answerShortcuts: 'Number keys pick an answer',
     theme: 'Theme',
     themes: { sakura: 'Sakura', matcha: 'Matcha', umi: 'Umi', yuyake: 'Yūyake', sumi: 'Sumi' },

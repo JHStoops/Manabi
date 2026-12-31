@@ -4,13 +4,13 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { WORD_BANK_TYPE } from '@manabi/core';
 import type { LanguagePlugin } from '@manabi/core';
-import { useMediaQuery } from '../../theme';
 import { Button } from '../../ui';
 import { getExerciseRenderer } from './registry';
 import { answerFromTiles, toWordBankPayload } from './wordBankAlternative';
 
-// FR-144, Product Spec section 8: below 768 px a typed exercise offers a word bank instead. The
-// answer still goes to the player as the typed exercise's own answer, so grading is unchanged.
+// FR-144, Product Spec section 8: at every width a typed exercise offers a word bank, by default
+// or as the learner's setting says, with a toggle to type. The answer still goes to the player as the typed exercise's own
+// answer, so grading is unchanged.
 
 const Toggle = styled(Button)`
   margin-top: ${({ theme }) => theme.spacing(4)};
@@ -27,17 +27,16 @@ export function WordBankAlternative({
   type: string;
   payload: unknown;
   plugin: LanguagePlugin;
-  /** The learner's "prefer word bank on phones" setting: where the toggle starts. */
+  /** The learner's "start as a word bank" setting: where the toggle starts. */
   preferred: boolean;
   onAnswer(answer: unknown): void;
   /** The exercise's own renderer. */
   children: ReactNode;
 }) {
   const { t } = useTranslation();
-  const small = !useMediaQuery('(min-width: 768px)');
   const bank = useMemo(() => toWordBankPayload(type, payload, plugin), [type, payload, plugin]);
   const [on, setOn] = useState(preferred);
-  if (!small || !bank) return <>{children}</>;
+  if (!bank) return <>{children}</>;
   const WordBank = getExerciseRenderer(WORD_BANK_TYPE);
   return (
     <>

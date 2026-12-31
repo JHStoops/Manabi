@@ -9,7 +9,7 @@ import './renderers';
 import { WordBankAlternative } from './WordBankAlternative';
 import { answerFromTiles, toWordBankPayload } from './wordBankAlternative';
 
-// FR-144: the word-bank alternative to typed exercises below 768 px.
+// FR-144: the word-bank alternative to typed exercises at every width.
 
 const tile = (surface: string): Tile => ({ surface, base: surface, reading: surface });
 const typed = (tiles: Tile[], text = 'わたしはがくせいです'): Exercise => ({
@@ -64,9 +64,9 @@ describe('toWordBankPayload', () => {
   });
 });
 
-function setup(width: number, preferred = false, exercise = typed(stored)) {
-  window.matchMedia = ((query: string) => ({
-    matches: query === '(min-width: 768px)' && width >= 768,
+function setup(preferred = false, exercise = typed(stored)) {
+  window.matchMedia = (() => ({
+    matches: true,
     addEventListener() {},
     removeEventListener() {},
   })) as unknown as typeof window.matchMedia;
@@ -89,26 +89,38 @@ function setup(width: number, preferred = false, exercise = typed(stored)) {
   return onAnswer;
 }
 
+describe('wrong words', () => {
+  const withWrong = {
+    ...typed(stored),
+    payload: { ...(typed(stored).payload as object), wrongWords: [tile('ねこ'), tile('は')] },
+  };
+  const bank = toWordBankPayload(withWrong.type, withWrong.payload, plugin)!;
+  it('puts them in the bank as distractors', () => {
+    expect(bank.distractors).toEqual([tile('ねこ'), tile('は')]);
+  });
+  it('grades any order using one as wrong', () => {
+    const grade = (order: number[]) =>
+      gradeResponse(withWrong, { attempts: [answerFromTiles(bank, order)] }, plugin).result;
+    expect(grade([0, 1, 2, 3])).toBe('correct');
+    expect(grade([0, 4, 2, 3])).toBe('wrong');
+    expect(grade([0, 5, 2, 3])).toBe('wrong');
+  });
+});
+
 describe('WordBankAlternative', () => {
-  it('shows the toggle below 768 px only', () => {
-    setup(767);
+  it('shows the toggle', () => {
+    setup();
     expect(screen.getByRole('button', { name: 'Use word bank instead' })).toBeTruthy();
   });
 
   it('keeps typing, with no toggle, for a single-tile answer even when the word bank is preferred', () => {
-    setup(767, true, typed([tile('みず')], 'みず'));
-    expect(screen.queryByRole('button', { name: 'Use word bank instead' })).toBeNull();
-    expect(screen.getByLabelText('typed')).toBeTruthy();
-  });
-
-  it('shows no toggle at 768 px and above', () => {
-    setup(768, true);
+    setup(true, typed([tile('みず')], 'みず'));
     expect(screen.queryByRole('button', { name: 'Use word bank instead' })).toBeNull();
     expect(screen.getByLabelText('typed')).toBeTruthy();
   });
 
   it('starts typed by default and switches to tiles and back', async () => {
-    const onAnswer = setup(375);
+    const onAnswer = setup();
     expect(screen.getByLabelText('typed')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Use word bank instead' }));
     expect(await screen.findByRole('group', { name: 'Word bank' })).toBeTruthy();
@@ -118,7 +130,7 @@ describe('WordBankAlternative', () => {
   });
 
   it('starts as a word bank when the setting is on, and reports the typed answer', async () => {
-    const onAnswer = setup(375, true);
+    const onAnswer = setup(true);
     const bank = await screen.findByRole('group', { name: 'Word bank' });
     expect(screen.queryByLabelText('typed')).toBeNull();
     for (const surface of ['わたし', 'は', 'がくせい', 'です']) {
