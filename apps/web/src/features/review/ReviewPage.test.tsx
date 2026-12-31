@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
-import type { ReviewSummary } from '@manabi/core';
+import { learnerSettingsSchema } from '@manabi/core';
+import type { ReviewSummary, User } from '@manabi/core';
 import '../../i18n';
-import { ApiContext } from '../../state/session';
+import { ApiContext, SessionProvider, useSessionDispatch } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
 import ReviewPage from './ReviewPage';
 
@@ -67,5 +68,65 @@ describe('ReviewPage', () => {
   it('says so when the summary cannot be loaded', async () => {
     show(new Error('down'));
     expect((await screen.findByRole('alert')).textContent).toContain('could not be loaded');
+  });
+});
+
+// #639, FR-113: the summary is the active course's, and follows a course switch without a reload.
+describe('ReviewPage course scope', () => {
+  const userOf = (activeCourseId: number | null) =>
+    ({ id: 1, settings: learnerSettingsSchema.parse({ activeCourseId }) }) as User;
+
+  function Switch() {
+    const dispatch = useSessionDispatch();
+    return (
+      <button onClick={() => dispatch({ type: 'signedIn', user: userOf(2) })}>switch course</button>
+    );
+  }
+
+  function showScoped(active: number | null) {
+    const api = {
+      GET: jest.fn(
+        (path: string, init?: { params: { query: { courseId?: string } } }) =>
+          Promise.resolve(
+            path === '/api/v1/me'
+              ? userOf(active)
+              : summary(init!.params.query.courseId === '2' ? 5 : 12),
+          ) as Promise<unknown>,
+      ),
+    };
+    render(
+      <ApiContext.Provider value={api as unknown as ApiClient}>
+        <SessionProvider>
+          <AppThemeProvider>
+            <MemoryRouter>
+              <Switch />
+              <ReviewPage />
+            </MemoryRouter>
+          </AppThemeProvider>
+        </SessionProvider>
+      </ApiContext.Provider>,
+    );
+    return api;
+  }
+
+  it('sends the active course and refetches when it changes', async () => {
+    const api = showScoped(1);
+    expect(await screen.findByRole('heading', { name: '12 reviews due now' })).toBeTruthy();
+    expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
+      params: { query: { courseId: '1' } },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'switch course' }));
+    expect(await screen.findByRole('heading', { name: '5 reviews due now' })).toBeTruthy();
+    expect(api.GET).toHaveBeenLastCalledWith('/api/v1/reviews/summary', {
+      params: { query: { courseId: '2' } },
+    });
+  });
+
+  it('leaves the course out when none is active', async () => {
+    const api = showScoped(null);
+    await screen.findByRole('heading', { name: '12 reviews due now' });
+    expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
+      params: { query: { courseId: undefined } },
+    });
   });
 });

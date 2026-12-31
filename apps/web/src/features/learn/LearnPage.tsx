@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, CheckCircle2, Flame, Snowflake } from 'lucide-react';
 import type { CoursePath, ReviewSummary } from '@manabi/core';
-import { useApi } from '../../state/session';
+import { useApi, useSettings } from '../../state/session';
 import { useLoaded } from '../useLoaded';
 import { useSwitchCourse } from '../../state/switchCourse';
 import { ledgeOf, panel, pressable, readableOn, tapTarget, useMediaQuery, well } from '../../theme';
@@ -354,7 +354,16 @@ function DailyGoal() {
 }
 
 /** The review summary; null while loading. A failure leaves its cards out; the path still shows. */
-const useReviewSummary = () => useLoaded((api) => api.GET('/api/v1/reviews/summary'), []).data;
+const useReviewSummary = () => {
+  const { activeCourseId } = useSettings();
+  return useLoaded(
+    (api) =>
+      api.GET('/api/v1/reviews/summary', {
+        params: { query: { courseId: activeCourseId?.toString() } },
+      }),
+    [activeCourseId],
+  ).data;
+};
 
 /** FR-113, FR-115, FR-168: the reviews due and a way in; it suggests, and never blocks a lesson. */
 function DueReviews({ summary }: { summary: ReviewSummary }) {

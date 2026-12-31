@@ -6,6 +6,8 @@ interface PlayerAddress {
   /** The route's own parameters. */
   params: Readonly<Record<string, string | undefined>>;
   search: URLSearchParams;
+  /** The learner's selected course, if any (#639). */
+  activeCourseId: number | null;
   /** The page the learner came from, when its link said so. */
   from?: string;
 }
@@ -123,7 +125,11 @@ export const playerModes = {
   },
   /** FR-114: the due reviews, at /review/session; each answer is saved as it is given. */
   review: {
-    start: (api) => api.POST('/api/v1/reviews/sessions', { body }),
+    start: (api, { activeCourseId }) =>
+      api.POST('/api/v1/reviews/sessions', {
+        params: { query: { courseId: activeCourseId?.toString() } },
+        body,
+      }),
     exit: () => '/review',
   },
   /** FR-224: an author's preview, which records nothing. */

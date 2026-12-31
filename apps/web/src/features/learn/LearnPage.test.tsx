@@ -410,6 +410,32 @@ describe('LearnPage', () => {
     expect(screen.getByRole('heading', { name: 'Spanish section' })).toBeTruthy();
   });
 
+  // #639, FR-113: the reviews due card counts the active course only.
+  it('asks for the active course reviews and refetches them when the course changes', async () => {
+    const api = fakeApi([japanese, spanish]);
+    const get = api.GET.getMockImplementation()!;
+    api.GET.mockImplementation(((path: string, init?: { params: { query?: unknown } }) =>
+      path === '/api/v1/reviews/summary'
+        ? Promise.resolve({
+            ...quiet,
+            dueNow: (init!.params.query as { courseId?: string }).courseId === '2' ? 7 : 3,
+          })
+        : get(path, init as never)) as never);
+    show(api);
+    expect(await screen.findByRole('heading', { name: '3 reviews due' })).toBeTruthy();
+    // Settings carry no active course here, so the param is left out.
+    expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
+      params: { query: { courseId: undefined } },
+    });
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Course' }), { target: { value: '2' } });
+
+    expect(await screen.findByRole('heading', { name: '7 reviews due' })).toBeTruthy();
+    expect(api.GET).toHaveBeenCalledWith('/api/v1/reviews/summary', {
+      params: { query: { courseId: '2' } },
+    });
+  });
+
   // FR-115, FR-168: the notices suggest, but every open lesson still starts.
   it('suggests reviewing first above 150 due and notes the new-item cap, without locking lessons', async () => {
     show(

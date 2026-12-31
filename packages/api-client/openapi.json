@@ -10584,6 +10584,14 @@
         "summary": "Items due now, a 7-day forecast and the daily caps",
         "tags": ["reviews"],
         "description": "Also what the daily review cap leaves today, whether the new-item cap is reached (a notice only) and whether more than 150 are due, so the path suggests reviewing first.",
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "query",
+            "name": "courseId",
+            "required": false
+          }
+        ],
         "responses": {
           "200": {
             "description": "Default Response",
@@ -10727,6 +10735,14 @@
             }
           }
         },
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "query",
+            "name": "courseId",
+            "required": false
+          }
+        ],
         "responses": {
           "200": {
             "description": "Default Response",

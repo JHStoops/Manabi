@@ -6673,7 +6673,9 @@ export interface paths {
      */
     get: {
       parameters: {
-        query?: never;
+        query?: {
+          courseId?: string;
+        };
         header?: never;
         path?: never;
         cookie?: never;
@@ -6780,7 +6782,9 @@ export interface paths {
      */
     post: {
       parameters: {
-        query?: never;
+        query?: {
+          courseId?: string;
+        };
         header?: never;
         path?: never;
         cookie?: never;
