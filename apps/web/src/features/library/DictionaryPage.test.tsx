@@ -191,6 +191,24 @@ describe('DictionaryPage address, speech and back link (FR-263, FR-130..FR-135)'
     });
   });
 
+  it('links a dictionary-only word to its entry page by source id, with the same back link (FR-271)', async () => {
+    mount(
+      () => ({ items: [{ ...rare, id: 99, sourceId: 'a/b 1' }], nextCursor: null }),
+      <Routes>
+        <Route path="/library/dictionary" element={<DictionaryPage />} />
+        <Route path="*" element={null} />
+      </Routes>,
+      '/library/dictionary?q=x&words=all',
+    );
+    const link = await screen.findByRole('link', { name: '紅葉鳥' });
+    expect(link.getAttribute('href')).toBe('/library/dictionary/a%2Fb%201');
+    fireEvent.click(link);
+    expect(where().pathname).toBe('/library/dictionary/a%2Fb%201');
+    expect(where().state).toEqual({
+      back: { to: '/library/dictionary?q=x&words=all', label: 'Dictionary' },
+    });
+  });
+
   it("opens a character's word with a back link labelled by the character", async () => {
     mount(
       () => ({ items: [deer], nextCursor: null }),
