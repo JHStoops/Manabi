@@ -67,7 +67,7 @@ const pathOf = (c: CourseListEntry, lessons: ReturnType<typeof lesson>[]): Cours
 });
 
 const japanese = course(1, 'Japanese', true);
-const spanish = course(2, 'Spanish', false);
+const spanish: CourseListEntry = { ...course(2, 'Spanish', false), targetLang: 'es', plugin: 'es' };
 const paths: Record<string, CoursePath> = {
   '1': pathOf(japanese, [
     lesson(1, 'Greetings', 'completed'),
@@ -102,7 +102,12 @@ function fakeApi(courses: CourseListEntry[], userStats = stats, summary = quiet)
         path === '/api/v1/reviews/summary'
           ? summary
           : path === '/api/v1/me'
-            ? ({ id: 1, settings: learnerSettingsSchema.parse({ activeCourseId: 1 }) } as User)
+            ? ({
+                id: 1,
+                settings: learnerSettingsSchema.parse({
+                  activeCourseId: courses.find((c) => c.active)?.id ?? null,
+                }),
+              } as User)
             : path === '/api/v1/courses'
               ? { courses }
               : path === '/api/v1/me/stats'
@@ -557,6 +562,22 @@ describe('LearnPage', () => {
     });
     expect(screen.queryByRole('button', { name: 'Enroll in Spanish' })).toBeNull();
     screen.getByText('active course 2');
+  });
+
+  // FR-261: below 768 px the selector shows the flag and the language name, not the course title.
+  it('shows the flag and language name in the selector for courses of different languages', async () => {
+    show(
+      fakeApi([
+        { ...japanese, title: 'Japanese for English speakers' },
+        { ...spanish, title: 'Spanish for English speakers' },
+      ]),
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
+
+    screen.getByRole('button', { name: 'Spanish' });
+    expect(screen.queryByText(/for English speakers/)).toBeNull();
+    expect(screen.getAllByRole('img', { hidden: true }).length).toBeGreaterThanOrEqual(2);
   });
 
   it('offers no Enroll button for a draft course an admin can see', async () => {
