@@ -61,6 +61,15 @@ describe('SystemPanel', () => {
     lastBackupAt: null,
   };
 
+  it('formats the audio file count with a thousands separator', async () => {
+    const big = {
+      ...system,
+      storage: { ...system.storage, mediaFiles: 1204, mediaBytes: 5 * 1024 * 1024 },
+    };
+    show(<SystemPanel />, { GET: jest.fn().mockResolvedValue(big), POST: jest.fn() });
+    expect(await screen.findByText('1,204 files, 5 MB')).toBeTruthy();
+  });
+
   it('shows version, storage and last backup, and starts a backup', async () => {
     const api = { GET: jest.fn().mockResolvedValue(system), POST: jest.fn() };
     api.POST.mockResolvedValueOnce({ jobId: 'j1' });

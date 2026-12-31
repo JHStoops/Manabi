@@ -28,12 +28,14 @@ export function SupplementaryWordsPanel() {
 
   const fail = useCallback((err: unknown) => setMessage(apiErrorMessage(t, err)), [t]);
   const load = useCallback(
-    () =>
+    (stale?: { current: boolean }) =>
       api
         .GET('/api/v1/authoring/word-lists/supplementary-words', {
           params: { query: { page, ...(filter ? { level: filter } : {}) } },
         })
         .then((b) => {
+          // An older page's answer that lands after a newer request is dropped.
+          if (stale?.current) return;
           // The last word of the page was removed: step back (the page change reloads).
           if (b.words.length === 0 && page > 1) return setPage(page - 1);
           // #391: the filtered level has no words left: back to all levels.
@@ -44,7 +46,13 @@ export function SupplementaryWordsPanel() {
         }, fail),
     [api, fail, page, filter],
   );
-  useEffect(() => void load(), [load]);
+  useEffect(() => {
+    const stale = { current: false };
+    void load(stale);
+    return () => {
+      stale.current = true;
+    };
+  }, [load]);
 
   // WCAG 2.4.3: Edit opens the form above the table, so the focus goes there.
   const firstField = useRef<HTMLInputElement>(null);
@@ -232,11 +240,19 @@ export function SupplementaryWordsPanel() {
       )}
       {pages > 1 && (
         <nav aria-label={t('admin.wordLists.pages')}>
-          <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+          <Button
+            variant="secondary"
+            aria-disabled={page <= 1}
+            onClick={() => page > 1 && setPage(page - 1)}
+          >
             {t('admin.wordLists.previous')}
           </Button>{' '}
-          {t('admin.wordLists.pageOf', { page, pages })}{' '}
-          <Button variant="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>
+          <span role="status">{t('admin.wordLists.pageOf', { page, pages })}</span>{' '}
+          <Button
+            variant="secondary"
+            aria-disabled={page >= pages}
+            onClick={() => page < pages && setPage(page + 1)}
+          >
             {t('admin.wordLists.next')}
           </Button>
         </nav>
