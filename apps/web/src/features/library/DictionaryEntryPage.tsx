@@ -53,6 +53,7 @@ export default function DictionaryEntryPage() {
     [sourceId, activeCourseId],
   );
 
+  if (activeCourseId === null) return <p>{t('dictionary.noCourse')}</p>;
   if (problem) return <p role="alert">{problem}</p>;
   if (plugin === null && pluginStatus === 'none') return <p>{t('library.wordUnavailable')}</p>;
   if (plugin === null && pluginStatus === 'error')
