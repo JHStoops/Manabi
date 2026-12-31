@@ -68,6 +68,16 @@ export type LibraryItemPage = z.infer<typeof libraryItemPageSchema>;
 
 export const libraryItemKeyParamsSchema = z.object({ key: stableKeySchema });
 
+/** An example sentence with its tiles (shared by an item's page and a dictionary entry's). */
+export const exampleSentenceSchema = z.object({
+  id: idSchema,
+  text: z.string(),
+  translation: z.string(),
+  tokens: z.array(tileSchema),
+  /** FR-239: null for an authored sentence. */
+  credit: sentenceCreditSchema.nullable(),
+});
+
 /** `GET /items/:key`: the item, the learner's facets, linked items and example sentences. */
 export const libraryItemDetailSchema = libraryItemSchema.extend({
   /** FR-094: a published lesson teaches the item, so it has a drill. */
@@ -86,16 +96,7 @@ export const libraryItemDetailSchema = libraryItemSchema.extend({
     }),
   ),
   /** Up to 5 sentences using the item or a word that contains it; reviewed first, then shortest. */
-  sentences: z.array(
-    z.object({
-      id: idSchema,
-      text: z.string(),
-      translation: z.string(),
-      tokens: z.array(tileSchema),
-      /** FR-239: null for an authored sentence. */
-      credit: sentenceCreditSchema.nullable(),
-    }),
-  ),
+  sentences: z.array(exampleSentenceSchema),
 });
 export type LibraryItemDetail = z.infer<typeof libraryItemDetailSchema>;
 

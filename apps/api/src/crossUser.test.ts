@@ -29,6 +29,7 @@ const ID_ROUTES: Record<string, string> = {
     "probed in practiceModes.test.ts (another learner's clip is 404)",
   'PATCH /items/:key/progress': 'probed',
   'GET /items/:key': 'probed',
+  'GET /dictionary/entries/:sourceId': 'course reference data, shared by all learners',
   'PUT /items/:key/note': 'probed',
   'GET /media/audio/:ownerType/:ownerId': 'course media, shared by all learners',
   'GET /media/strokes/:itemKey': 'course stroke data, shared by all learners',
