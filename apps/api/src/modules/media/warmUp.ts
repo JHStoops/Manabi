@@ -2,8 +2,11 @@ import type { FastifyBaseLogger } from 'fastify';
 import type { TtsProvider } from '@manabi/core';
 import { languagePlugins } from '../../plugins';
 
-/** Said the same way by the engine whatever the language, so no plugin has to supply a text. */
-const SAMPLE = '1';
+/**
+ * Said the same way by each engine whatever the language, so no plugin has to supply a text.
+ * Silero reads only Cyrillic letters, so it says "да" (#567).
+ */
+const SAMPLE = { kokoro: '1', silero: 'да' } as const;
 
 /**
  * FR-139 (#454): one throwaway synthesis per language's voice, so the engine has loaded each
@@ -36,8 +39,8 @@ export async function warmUpTts(
       while (left[0]) {
         const { provider, voice, providerLanguage } = left[0];
         await tts.synthesize({
-          text: SAMPLE,
-          reading: SAMPLE,
+          text: SAMPLE[provider],
+          reading: SAMPLE[provider],
           provider,
           voice,
           language: providerLanguage,

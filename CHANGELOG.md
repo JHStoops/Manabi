@@ -6,6 +6,10 @@ Add changes under "Unreleased" as they are made. [Releasing a version](README.md
 
 ## [Unreleased]
 
+### Fixed
+
+- The speech warm-up at start-up says a Russian word to Silero, which reads only Cyrillic, instead of logging a false warning.
+
 ## [0.9.1] - 2026-12-30
 
 ### Added
