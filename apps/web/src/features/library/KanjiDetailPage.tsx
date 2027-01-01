@@ -275,9 +275,8 @@ export default function KanjiDetailPage() {
                     <p>
                       <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} />
                     </p>
-                    <SentenceCredit credit={s.credit} side="sentence" />
+                    <SentenceCredit credit={s.credit} />
                     <p>{s.translation}</p>
-                    <SentenceCredit credit={s.credit} side="translation" />
                   </li>
                 ))}
               </Lines>

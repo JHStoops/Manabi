@@ -125,10 +125,20 @@ describe('DictionaryEntryPage (FR-271)', () => {
     ]);
     screen.getByRole('heading', { name: 'Example' });
     screen.getByText('The sun rises.');
+    expect(document.body.textContent).not.toMatch(/Tatoeba #4704/);
+    fireEvent.click(screen.getByRole('button', { name: 'Sentence credits' }));
     expect(document.body.textContent).toMatch(/Tatoeba #4704 by yuki/);
     expect(document.body.textContent).toMatch(/Tatoeba #5012 by Tatoeba contributors/);
     expect(screen.queryByRole('button', { name: /Add to list|Practice|Mark|Retire/ })).toBeNull();
     expect(screen.queryByRole('link', { name: /Practice/ })).toBeNull();
+  });
+
+  it('puts the speech buttons on the word line, beside the heading (#649)', async () => {
+    mount(() => Promise.resolve(detail()));
+    const heading = await screen.findByRole('heading', { level: 1 });
+    const row = heading.parentElement!;
+    expect(row.contains(screen.getByRole('button', { name: 'Play word' }))).toBe(true);
+    expect(row.contains(screen.getByRole('button', { name: 'Play word slowly' }))).toBe(true);
   });
 
   it('speaks the word by its entry clip and the example by its sentence clip', async () => {

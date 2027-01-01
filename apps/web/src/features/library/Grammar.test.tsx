@@ -172,7 +172,27 @@ describe('GrammarPointPage', () => {
         text: '私は学生です。',
         translation: 'I am a student.',
         tokens: [{ surface: '私', base: '私', reading: 'わたし' }],
-        credit: null,
+        credit: {
+          source: 'tatoeba' as const,
+          attribution: {
+            sentence: {
+              sourceId: '1',
+              owner: 'yuki',
+              url: 'https://tatoeba.org/sentences/show/1',
+              licence: 'CC BY 2.0 FR',
+              datasetVersion: '2026-11-09',
+            },
+            translation: {
+              sourceId: '2',
+              owner: null,
+              url: 'https://tatoeba.org/sentences/show/2',
+              licence: 'CC BY 2.0 FR',
+              datasetVersion: '2026-11-09',
+            },
+          },
+          edited: false,
+          translationEdited: false,
+        },
       },
     ],
   };
@@ -186,6 +206,9 @@ describe('GrammarPointPage', () => {
     screen.getByRole('cell', { name: '学生です' });
     screen.getByText('A', { selector: 'strong' });
     screen.getByText('I am a student.');
+    // FR-239: the example's credit opens from its info button.
+    fireEvent.click(screen.getByRole('button', { name: 'Sentence credits' }));
+    screen.getByRole('link', { name: 'Tatoeba #1 by yuki' });
     expect(screen.getAllByRole('link', { name: 'Verb + はず' })).toHaveLength(1);
     expect(document.querySelector('script')).toBeNull();
     // FR-250: the point can be added to a list.

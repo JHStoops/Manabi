@@ -91,6 +91,14 @@ function expectTapTarget(link: HTMLElement) {
 }
 
 describe('WordPage', () => {
+  it('puts the speech buttons on the word line, beside the heading (#649)', async () => {
+    mount(detail([kanjiLink('日')]));
+    const heading = await screen.findByRole('heading', { level: 1 });
+    const row = heading.parentElement!;
+    expect(row.contains(screen.getByRole('button', { name: 'Play word' }))).toBe(true);
+    expect(row.contains(screen.getByRole('button', { name: 'Play word slowly' }))).toBe(true);
+  });
+
   it('shows the word with a link to each of its kanji', async () => {
     const GET = mount(detail([kanjiLink('日'), kanjiLink('本')]));
     await screen.findByRole('heading', { name: '日本' });

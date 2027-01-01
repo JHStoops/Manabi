@@ -158,9 +158,8 @@ function GrammarPoint() {
                       s.text
                     )}
                   </Text>
-                  <SentenceCredit credit={s.credit} side="sentence" />
+                  <SentenceCredit credit={s.credit} />
                   <div>{s.translation}</div>
-                  <SentenceCredit credit={s.credit} side="translation" />
                 </div>
                 {plugin && (
                   <SpeakerButtons
