@@ -13,6 +13,7 @@ import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
 import { sessionOf } from '../../test/session';
 import { languagePlugins } from '../../plugins';
+import { AttemptLimiter } from '../../rateLimit';
 import { hashPassword } from '../auth/passwords';
 import { kokoroProvider } from './kokoro';
 import { spokenClip } from './service';
@@ -380,6 +381,46 @@ describeWithDb('media audio API', () => {
     expect((await get('/api/v1/media/audio/item/999')).json()).toMatchObject({
       error: { code: 'not_found' },
     });
+  });
+
+  it('limits new clips per account, never stored ones (FR-272)', async () => {
+    const tts = fakeTts();
+    const amy = await start(tts.provider);
+    // A small limiter stands in for the production 60 a minute.
+    current!.app.ttsLimiter = new AttemptLimiter({ limit: 2, windowMs: 60_000 });
+    await seedUser(pool(), { username: 'bob', passwordHash: await hashPassword(PASSWORD) });
+    const bobSession = await sessionOf(current!.app, 'bob', PASSWORD);
+    const bob = (url: string) => current!.app.inject({ url, cookies: bobSession.cookies });
+    const a = await seedWord('水', 'みず');
+    const [b, c] = (
+      await query<{ id: number }>(
+        pool(),
+        `INSERT INTO items (course_id, key, type, data)
+         SELECT course_id, k, 'word', d::jsonb FROM items,
+           (VALUES ('ja:word:hi', '{"written":"火","reading":"ひ"}'),
+                   ('ja:word:ki', '{"written":"木","reading":"き"}')) AS v(k, d)
+         WHERE id = $1 RETURNING id`,
+        [a],
+      )
+    ).map((r) => r.id);
+
+    expect((await amy(`/api/v1/media/audio/item/${a}`)).statusCode).toBe(200);
+    expect((await amy(`/api/v1/media/audio/item/${b}`)).statusCode).toBe(200);
+
+    const refused = await amy(`/api/v1/media/audio/item/${c}`);
+    expect(refused.statusCode).toBe(429);
+    expect(refused.json()).toMatchObject({
+      error: { code: 'rate_limited', details: { retryAfterSeconds: expect.any(Number) } },
+    });
+    expect(tts.calls).toHaveLength(2);
+
+    // Stored clips still play, and do not count.
+    expect((await amy(`/api/v1/media/audio/item/${a}`)).statusCode).toBe(200);
+    expect(tts.calls).toHaveLength(2);
+
+    // Another account has its own count.
+    expect((await bob(`/api/v1/media/audio/item/${c}`)).statusCode).toBe(200);
+    expect(tts.calls).toHaveLength(3);
   });
 
   it('answers service_unavailable with the engine stopped, and study still works (NFR-23)', async () => {

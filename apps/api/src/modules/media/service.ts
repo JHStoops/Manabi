@@ -15,6 +15,7 @@ import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import { languagePlugins } from '../../plugins';
+import type { AttemptLimiter } from '../../rateLimit';
 import type { AudioOwnerType } from '../content/rows';
 import {
   AudioFileError,
@@ -71,6 +72,9 @@ interface ClipRequest {
   log: FastifyBaseLogger;
   ownerType: AudioOwnerType;
   ownerId: number;
+  /** FR-272: a new clip counts against this limiter, keyed by the account. */
+  limiter: AttemptLimiter;
+  userId: number;
   /** #384: admins may play clips of draft courses and archived owners. */
   drafts: boolean;
 }
@@ -113,6 +117,13 @@ export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
   const voice = voices[Math.floor(Math.random() * voices.length)];
   if (voice === undefined) throw noSpeech();
 
+  // FR-272: stored clips are never limited; only a request that reaches generation counts.
+  const allowed = req.limiter.attempt([`user:${req.userId}`]);
+  if (!allowed.allowed) {
+    throw new AppError('rate_limited', 'Too many new audio clips; try again later', {
+      retryAfterSeconds: allowed.retryAfterSeconds,
+    });
+  }
   const path = `audio/${ownerType}/${ownerId}-${voice}.opus`;
   await generateOnce(
     req,
