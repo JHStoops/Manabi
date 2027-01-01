@@ -91,6 +91,12 @@ const List = styled.ul`
   }
 `;
 
+const Offered = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+
 const flagUrl = (plugin: LanguagePlugin) => `data:image/svg+xml,${encodeURIComponent(plugin.flag)}`;
 
 /** The course's flag and language, or its title when another course has the same language. */
@@ -109,6 +115,7 @@ export function CourseSelector() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const listId = useId();
+  const offeredId = useId();
   const courses = useContext(EnrolledCoursesContext);
   const offered = useContext(AvailableCoursesContext);
   const { activeCourseId } = useSettings();
@@ -137,7 +144,9 @@ export function CourseSelector() {
     };
   }, [open]);
 
-  const active = courses.find((c) => c.id === activeCourseId);
+  // A course just added is not enrolled until the provider refetches; keep the selector mounted.
+  const all = [...courses, ...offered];
+  const active = all.find((c) => c.id === activeCourseId);
   if (!active) return null;
 
   async function choose(courseId: number) {
@@ -167,7 +176,7 @@ export function CourseSelector() {
           setAdding(false);
         }}
       >
-        <CourseName course={active} all={courses} />
+        <CourseName course={active} all={all} />
         <ChevronDown size={18} aria-hidden="true" />
       </Choice>
       {open && (
@@ -179,26 +188,34 @@ export function CourseSelector() {
                 aria-current={course.id === activeCourseId}
                 onClick={() => void choose(course.id)}
               >
-                <CourseName course={course} all={courses} />
+                <CourseName course={course} all={all} />
               </Choice>
             </li>
           ))}
           {offered.length > 0 && (
             <li>
-              <Choice type="button" aria-expanded={adding} onClick={() => setAdding(!adding)}>
+              <Choice
+                type="button"
+                aria-expanded={adding}
+                aria-controls={adding ? offeredId : undefined}
+                onClick={() => setAdding(!adding)}
+              >
                 <Plus size={18} aria-hidden="true" />
                 <span>{t('nav.addCourse')}</span>
               </Choice>
+              {adding && (
+                <Offered id={offeredId} aria-label={t('nav.addCourse')}>
+                  {offered.map((course) => (
+                    <li key={course.id}>
+                      <Choice type="button" onClick={() => void choose(course.id)}>
+                        <CourseName course={course} all={all} />
+                      </Choice>
+                    </li>
+                  ))}
+                </Offered>
+              )}
             </li>
           )}
-          {adding &&
-            offered.map((course) => (
-              <li key={course.id}>
-                <Choice type="button" onClick={() => void choose(course.id)}>
-                  <CourseName course={course} all={[...courses, ...offered]} />
-                </Choice>
-              </li>
-            ))}
         </List>
       )}
       {failed && <p role="alert">{t('nav.courseFailed')}</p>}

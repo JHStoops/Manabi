@@ -62,7 +62,7 @@ describe('CourseSelector', () => {
     );
 
   it('lists the enrolled courses with their flags and switches the active one', async () => {
-    const post = show([japanese, spanish, course(3, 'es', 'Not enrolled', false)]);
+    const post = show([japanese, spanish, course(3, 'ru', 'Not enrolled', false)]);
     // The plugin's own flag, whatever the web app knows of the language.
     fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
     const items = screen.getAllByRole('listitem').map((li) => li.textContent);
@@ -146,6 +146,36 @@ describe('CourseSelector', () => {
       });
       expect(await screen.findByRole('button', { name: 'Spanish' })).toBeTruthy();
       expect(screen.queryByRole('list')).toBeNull();
+    });
+
+    it('stays mounted on the chosen course, focused, before the course list refreshes', async () => {
+      // The refetch still lists the course as not enrolled.
+      show([japanese, offered]);
+      const button = await screen.findByRole('button', { name: 'Japanese' });
+      fireEvent.click(button);
+      fireEvent.click(entry());
+      fireEvent.click(screen.getByRole('button', { name: 'Spanish' }));
+      await screen.findByText('learn page');
+      const toggle = await screen.findByRole('button', { name: 'Spanish' });
+      expect(screen.queryByRole('list')).toBeNull();
+      expect(document.activeElement).toBe(toggle);
+      fireEvent.click(toggle);
+      expect(screen.getAllByRole('button', { name: 'Japanese' })).toHaveLength(1);
+    });
+
+    it('points aria-controls at the labelled nested list only while expanded', async () => {
+      show([japanese, offered]);
+      fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
+      expect(entry().hasAttribute('aria-controls')).toBe(false);
+
+      fireEvent.click(entry());
+      const list = screen.getByRole('list', { name: 'Add a course' });
+      expect(entry().getAttribute('aria-controls')).toBe(list.id);
+      expect(list.id).not.toBe('');
+      expect(list.textContent).toBe('Spanish');
+
+      fireEvent.click(entry());
+      expect(entry().hasAttribute('aria-controls')).toBe(false);
     });
 
     it('says so when enrolling fails', async () => {
