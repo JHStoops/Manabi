@@ -25,6 +25,8 @@ declare module 'fastify' {
     registeredRoutes: RegisteredRoute[];
     /** NFR-12: attempt counters for the sign-in, invite and password routes. */
     attemptLimiter: AttemptLimiter;
+    /** FR-272: attempt counter for generating new TTS clips, per account. */
+    ttsLimiter: AttemptLimiter;
     /** IF-09: the TTS engine, reached only through this provider. */
     tts: TtsProvider;
   }
