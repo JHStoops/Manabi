@@ -455,7 +455,7 @@ describe('LearnPage', () => {
       }),
     );
     expect((await screen.findByText(/151 reviews are due/)).getAttribute('role')).toBe('status');
-    expect(screen.getByRole('link', { name: 'Start review' }).getAttribute('href')).toBe(
+    expect((await screen.findByRole('link', { name: 'Start review' })).getAttribute('href')).toBe(
       '/review/session',
     );
     expect(await screen.findByText(/today's limit of new items/)).toBeTruthy();
