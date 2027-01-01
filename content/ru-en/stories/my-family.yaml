@@ -1,0 +1,93 @@
+key: ru-en:story:my-family
+title: My family
+icon: 👪
+recommendedFrom: ru-en:a1:where-we-live
+credit:
+  source: Written for Manabi by the course owner
+  licence: MIT
+paragraphs:
+  - - text: Меня зовут Анна.
+      translation: My name is Anna.
+      grammar: [ru:grammar:menya-zovut]
+      tiles:
+        - { surface: Меня, base: я, reading: Меня́, item: ru:word:я }
+        - { surface: зовут, base: звать, reading: зову́т, item: ru:word:звать }
+        - { surface: Анна, base: Анна, reading: А́нна }
+    - text: Я живу в Москве.
+      translation: I live in Moscow.
+      grammar: [ru:grammar:zhit, ru:grammar:present-tense, ru:grammar:prepositional-singular]
+      tiles:
+        - { surface: Я, base: я, reading: Я, item: ru:word:я }
+        - { surface: живу, base: жить, reading: живу́, item: ru:word:жить }
+        - { surface: в, base: в, reading: в, item: ru:word:в }
+        - { surface: Москве, base: Москва, reading: Москве́, item: ru:word:Москва }
+    - text: Это моя семья.
+      translation: This is my family.
+      grammar: [ru:grammar:eto, ru:grammar:possessives]
+      tiles:
+        - { surface: Это, base: это, reading: Э́то, item: ru:word:это }
+        - { surface: моя, base: мой, reading: моя́, item: ru:word:мой }
+        - { surface: семья, base: семья, reading: семья́, item: ru:word:семья }
+  - - text: Мой отец врач.
+      translation: My father is a doctor.
+      grammar: [ru:grammar:possessives]
+      tiles:
+        - { surface: Мой, base: мой, reading: Мой, item: ru:word:мой }
+        - { surface: отец, base: отец, reading: оте́ц, item: ru:word:отец }
+        - { surface: врач, base: врач, reading: врач, item: ru:word:врач }
+    - text: Моя мать учительница.
+      translation: My mother is a teacher.
+      grammar: [ru:grammar:possessives]
+      tiles:
+        - { surface: Моя, base: мой, reading: Моя́, item: ru:word:мой }
+        - { surface: мать, base: мать, reading: мать, item: ru:word:мать }
+        - {
+            surface: учительница,
+            base: учительница,
+            reading: учи́тельница,
+            item: ru:word:учительница,
+          }
+  - - text: Мой брат студент.
+      translation: My brother is a student.
+      grammar: [ru:grammar:possessives]
+      tiles:
+        - { surface: Мой, base: мой, reading: Мой, item: ru:word:мой }
+        - { surface: брат, base: брат, reading: брат, item: ru:word:брат }
+        - { surface: студент, base: студент, reading: студе́нт, item: ru:word:студент }
+    - text: Он живёт в общежитии.
+      translation: He lives in a dormitory.
+      grammar: [ru:grammar:zhit, ru:grammar:present-tense, ru:grammar:prepositional-singular]
+      tiles:
+        - { surface: Он, base: он, reading: Он, item: ru:word:он }
+        - { surface: живёт, base: жить, reading: живёт, item: ru:word:жить }
+        - { surface: в, base: в, reading: в, item: ru:word:в }
+        - { surface: общежитии, base: общежитие, reading: общежи́тии, item: ru:word:общежитие }
+  - - text: Моя сестра работает в больнице.
+      translation: My sister works in a hospital.
+      grammar: [ru:grammar:possessives, ru:grammar:present-tense, ru:grammar:prepositional-singular]
+      tiles:
+        - { surface: Моя, base: мой, reading: Моя́, item: ru:word:мой }
+        - { surface: сестра, base: сестра, reading: сестра́, item: ru:word:сестра }
+        - { surface: работает, base: работать, reading: рабо́тает, item: ru:word:работать }
+        - { surface: в, base: в, reading: в, item: ru:word:в }
+        - { surface: больнице, base: больница, reading: больни́це, item: ru:word:больница }
+    - text: Бабушка и дедушка живут в деревне.
+      translation: Grandmother and grandfather live in a village.
+      grammar: [ru:grammar:zhit, ru:grammar:present-tense, ru:grammar:prepositional-singular]
+      tiles:
+        - { surface: Бабушка, base: бабушка, reading: Ба́бушка, item: ru:word:бабушка }
+        - { surface: и, base: и, reading: и, item: ru:word:и }
+        - { surface: дедушка, base: дедушка, reading: де́душка, item: ru:word:дедушка }
+        - { surface: живут, base: жить, reading: живу́т, item: ru:word:жить }
+        - { surface: в, base: в, reading: в, item: ru:word:в }
+        - { surface: деревне, base: деревня, reading: дере́вне, item: ru:word:деревня }
+questions:
+  - prompt: Where does Anna live?
+    answer: In Moscow
+    wrong: [In a village, In a dormitory, In Petersburg]
+  - prompt: Who is a doctor?
+    answer: Anna's father
+    wrong: [Anna's mother, Anna's brother, Anna's sister]
+  - prompt: Where does Anna's sister work?
+    answer: In a hospital
+    wrong: [In a school, In a pharmacy, In a shop]

@@ -48,7 +48,7 @@ export interface Speech {
   speak(utterance: Utterance): Promise<void>;
 }
 
-const SpeechContext = createContext<Speech | null>(null);
+export const SpeechContext = createContext<Speech | null>(null);
 
 // Voices load asynchronously in most browsers, so keep them as reducer state fed by the event.
 function voicesReducer(_: SpeechSynthesisVoice[], voices: SpeechSynthesisVoice[]) {

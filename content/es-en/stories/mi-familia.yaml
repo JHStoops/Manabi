@@ -1,0 +1,106 @@
+key: es-en:story:mi-familia
+title: Mi familia
+icon: 👪
+recommendedFrom: es-en:a1:colors
+credit:
+  source: Written for Manabi by the course owner
+  licence: MIT
+paragraphs:
+  - - text: Me llamo Ana.
+      translation: My name is Ana.
+      grammar: [es:grammar:me-llamo]
+      tiles:
+        - { surface: Me, base: me, reading: Me, item: es:word:me }
+        - { surface: llamo, base: llamar, reading: llamo, item: es:word:llamar }
+        - { surface: Ana, base: ana, reading: Ana }
+    - text: Tengo doce años.
+      translation: I am twelve years old.
+      grammar: [es:grammar:tener-age, es:grammar:numbers-20]
+      tiles:
+        - { surface: Tengo, base: tener, reading: Tengo, item: es:word:tener }
+        - { surface: doce, base: doce, reading: doce, item: es:word:doce }
+        - { surface: años, base: año, reading: años, item: es:word:año }
+    - text: Mi familia es grande.
+      translation: My family is big.
+      grammar: [es:grammar:possessives, es:grammar:ser-present, es:grammar:adjective-agreement]
+      tiles:
+        - { surface: Mi, base: mi, reading: Mi, item: es:word:mi }
+        - { surface: familia, base: familia, reading: familia, item: es:word:familia }
+        - { surface: es, base: ser, reading: es, item: es:word:ser }
+        - { surface: grande, base: grande, reading: grande, item: es:word:grande }
+  - - text: Mi padre se llama Luis.
+      translation: My father is called Luis.
+      grammar: [es:grammar:possessives, es:grammar:me-llamo]
+      tiles:
+        - { surface: Mi, base: mi, reading: Mi, item: es:word:mi }
+        - { surface: padre, base: padre, reading: padre, item: es:word:padre }
+        - { surface: se, base: se, reading: se, item: es:word:se }
+        - { surface: llama, base: llamar, reading: llama, item: es:word:llamar }
+        - { surface: Luis, base: luis, reading: Luis }
+    - text: Él tiene cuarenta años.
+      translation: He is forty years old.
+      grammar: [es:grammar:tener-age]
+      tiles:
+        - { surface: Él, base: él, reading: Él, item: es:word:él }
+        - { surface: tiene, base: tener, reading: tiene, item: es:word:tener }
+        - { surface: cuarenta, base: cuarenta, reading: cuarenta, item: es:word:cuarenta }
+        - { surface: años, base: año, reading: años, item: es:word:año }
+    - text: Mi madre es alta y simpática.
+      translation: My mother is tall and nice.
+      grammar: [es:grammar:possessives, es:grammar:ser-present, es:grammar:adjective-agreement]
+      tiles:
+        - { surface: Mi, base: mi, reading: Mi, item: es:word:mi }
+        - { surface: madre, base: madre, reading: madre, item: es:word:madre }
+        - { surface: es, base: ser, reading: es, item: es:word:ser }
+        - { surface: alta, base: alto, reading: alta, item: es:word:alto }
+        - { surface: y, base: y, reading: y, item: es:word:y }
+        - { surface: simpática, base: simpático, reading: simpática, item: es:word:simpático }
+  - - text: Tengo un hermano y una prima.
+      translation: I have a brother and a cousin.
+      grammar: [es:grammar:tener-present, es:grammar:indefinite-article]
+      tiles:
+        - { surface: Tengo, base: tener, reading: Tengo, item: es:word:tener }
+        - { surface: un, base: un, reading: un, item: es:word:un }
+        - { surface: hermano, base: hermano, reading: hermano, item: es:word:hermano }
+        - { surface: y, base: y, reading: y, item: es:word:y }
+        - { surface: una, base: un, reading: una, item: es:word:un }
+        - { surface: prima, base: prima, reading: prima, item: es:word:prima }
+    - text: Mi hermano tiene un perro negro.
+      translation: My brother has a black dog.
+      grammar: [es:grammar:tener-present, es:grammar:adjective-agreement]
+      tiles:
+        - { surface: Mi, base: mi, reading: Mi, item: es:word:mi }
+        - { surface: hermano, base: hermano, reading: hermano, item: es:word:hermano }
+        - { surface: tiene, base: tener, reading: tiene, item: es:word:tener }
+        - { surface: un, base: un, reading: un, item: es:word:un }
+        - { surface: perro, base: perro, reading: perro, item: es:word:perro }
+        - { surface: negro, base: negro, reading: negro, item: es:word:negro }
+    - text: El perro no es grande.
+      translation: The dog is not big.
+      grammar: [es:grammar:no-negation, es:grammar:ser-present]
+      tiles:
+        - { surface: El, base: el, reading: El, item: es:word:el }
+        - { surface: perro, base: perro, reading: perro, item: es:word:perro }
+        - { surface: no, base: no, reading: no, item: es:word:no }
+        - { surface: es, base: ser, reading: es, item: es:word:ser }
+        - { surface: grande, base: grande, reading: grande, item: es:word:grande }
+    - text: Mi color favorito es el azul.
+      translation: My favorite color is blue.
+      grammar: [es:grammar:possessives, es:grammar:ser-present]
+      tiles:
+        - { surface: Mi, base: mi, reading: Mi, item: es:word:mi }
+        - { surface: color, base: color, reading: color, item: es:word:color }
+        - { surface: favorito, base: favorito, reading: favorito, item: es:word:favorito }
+        - { surface: es, base: ser, reading: es, item: es:word:ser }
+        - { surface: el, base: el, reading: el, item: es:word:el }
+        - { surface: azul, base: azul, reading: azul, item: es:word:azul }
+questions:
+  - prompt: How old is Ana?
+    answer: Twelve
+    wrong: [Ten, Thirteen, Forty]
+  - prompt: What is Ana's father called?
+    answer: Luis
+    wrong: [Juan, Pedro, Carlos]
+  - prompt: What color is her brother's dog?
+    answer: Black
+    wrong: [White, Gray, Red]
