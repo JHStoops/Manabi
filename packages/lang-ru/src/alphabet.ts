@@ -1,5 +1,11 @@
-import type { ChoicePayload, Exercise, PracticeMode, TeachingCardFields } from '@manabi/core';
-import { CHOICE_TYPE, drawWithoutRepeats, shuffle } from '@manabi/core';
+import type {
+  ChoicePayload,
+  Exercise,
+  PracticeMode,
+  StrokeTracePayload,
+  TeachingCardFields,
+} from '@manabi/core';
+import { CHOICE_TYPE, drawWithoutRepeats, shuffle, STROKE_TRACE_TYPE } from '@manabi/core';
 import { withoutStress } from './stress';
 
 // #564: the Cyrillic alphabet, for learners who start from nothing.
@@ -109,10 +115,17 @@ function choice(prompt: string, target: Letter, text: (letter: Letter) => string
   return { type: CHOICE_TYPE, payload };
 }
 
+/** FR-272: trace the letter, upper or lower case (print only; its strokes are the server plugin's). */
+function trace({ letter }: Letter): Exercise {
+  const character = shuffle(letter.split(' '))[0]!;
+  return { type: STROKE_TRACE_TYPE, payload: { itemKey: `ru:letter:${character}`, character } };
+}
+
 const ASKS: readonly ((letter: Letter) => Exercise)[] = [
   (l) => choice(`What does ${l.letter} sound like?`, l, (m) => m.sound),
   (l) => choice(`Which letter is this: ${l.sound}?`, l, (m) => m.letter),
   (l) => choice(`How do you read ${withoutStress(l.word)}?`, l, (m) => m.said),
+  trace,
 ];
 
 export const alphabetMode: PracticeMode = {
@@ -124,7 +137,7 @@ export const alphabetMode: PracticeMode = {
     exercises: drawWithoutRepeats(
       count,
       (i) => ASKS[i % ASKS.length]!(ALL[Math.floor(Math.random() * ALL.length)]!),
-      ({ payload }) => (payload as ChoicePayload).prompt,
+      ({ payload }) => ((payload as ChoicePayload).prompt ?? (payload as StrokeTracePayload).itemKey),
     ),
     cards: GROUPS.map(groupCard),
   }),

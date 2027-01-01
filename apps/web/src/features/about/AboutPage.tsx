@@ -135,6 +135,12 @@ export default function AboutPage() {
         <p>{t('about.lucide')}</p>
         <Licence>{LUCIDE_LICENCE}</Licence>
         <p>{t('about.rubik')}</p>
+        <p>
+          {t('about.andika')}{' '}
+          <WebLink href="https://openfontlicense.org" rel="noreferrer">
+            openfontlicense.org
+          </WebLink>
+        </p>
         <p>{t('about.kokoro')}</p>
         <p>{t('about.silero')}</p>
       </section>

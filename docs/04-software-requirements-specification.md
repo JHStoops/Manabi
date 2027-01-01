@@ -255,6 +255,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-263 | Let a learner look up any word of the course's full dictionary (Japanese: every JMdict entry; Spanish and Russian: the English Wiktionary entries), by its written form, reading (kana or romaji), inflected form (Spanish: hablo finds hablar) or English meaning. Best matches come first, then course words by level, then common words. A switch shows common words (the dataset's, and every course word) or all words, and starts on common words. An entry that is a course word shows its level and links to it; every entry has the speech buttons (FR-130 to FR-135). The search and the switch stay in the address, and the back link of a word page opened from here returns to the page that opened it, with its search. Vulgar and derogatory senses show only when the word itself is searched | PR-32 | v1.0 |
 | FR-264 | List, on a kanji's page, after the course's words (each with its level), the other dictionary words written with it: common words, or all words with the switch of FR-263 | PR-30 | v1.0 |
 | FR-271 | Give every dictionary entry a word page: a course word's is its full Word page; any other entry's is view only (meanings, readings, examples and speech, with no adding to a list or practice) | PR-32 | v1.0 |
+| FR-272 | Let a learner practise writing Russian letters: trace the print letters, upper and lower case, in the early alphabet lessons and in the alphabet practice of the Library; cursive letters are practised in the Library only, never in lessons. The letters' stroke paths are drawn for Manabi from an open-licence handwriting font, which the About page credits (FR-077 does not apply: they have no stroke data import) | PR-13 | v1.0 |
 | FR-265 | Open the Learn tab on a Today page that shows the daily goal, the streak, the next lesson with a button that starts or continues it, the number of reviews due and the next stretch of the path, and link from it to the whole path on a page of its own (FR-020, FR-258) | PR-1 | v1.0 |
 
 ## 4. External interface requirements
@@ -374,7 +375,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-10 | Kanji detail page | FR-070 |
 | PR-11 | Kanji lessons | FR-040, FR-043, FR-049 |
 | PR-12 | Stroke animation | FR-071, FR-077 |
-| PR-13 | Drawing practice | FR-044, FR-072, FR-073, FR-074, FR-077, IF-11 |
+| PR-13 | Drawing practice | FR-044, FR-072, FR-073, FR-074, FR-077, FR-272, IF-11 |
 | PR-14 | Kanji dictionary | FR-075, FR-248 |
 | PR-15 | Personal notes | FR-076 |
 | PR-20 | Grammar explanations | FR-090 |

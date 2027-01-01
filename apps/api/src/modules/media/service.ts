@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { FastifyBaseLogger } from 'fastify';
+import { kanjiVgToHanziWriter } from '@manabi/importers';
 import type { Pool } from 'pg';
 import type {
   AuthoringAudioStatus,
@@ -185,9 +186,20 @@ export async function audioClip(req: ClipRequest): Promise<Buffer> {
 
 /** FR-071, FR-077: a character's stroke data for the stroke canvas; 404 when it has none. */
 export async function getStrokes(db: Queryable, itemKey: string): Promise<StrokeData> {
-  const strokes = await findStrokeData(db, itemKey);
+  const strokes = (await findStrokeData(db, itemKey)) ?? pluginStrokes(itemKey);
   if (!strokes) throw new AppError('not_found', 'No stroke data for this item');
   return strokes;
+}
+
+const converted = new Map<string, StrokeData>();
+
+/** FR-272: the stroke data of a character that only the language's plugin draws (no database row). */
+function pluginStrokes(itemKey: string): StrokeData | undefined {
+  const code = itemKey.split(':')[0]!;
+  const paths = languagePlugins.has(code) ? languagePlugins.get(code).strokes?.[itemKey] : undefined;
+  if (!paths) return undefined;
+  if (!converted.has(itemKey)) converted.set(itemKey, kanjiVgToHanziWriter(paths));
+  return converted.get(itemKey);
 }
 
 /** FR-132: whether an owner has an uploaded clip, and whether it was made for today's reading. */

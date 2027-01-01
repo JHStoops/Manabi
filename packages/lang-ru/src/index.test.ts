@@ -497,7 +497,7 @@ test('the alphabet mode covers all 33 letters with one right option each', () =>
   for (let round = 0; round < 20; round++) {
     const { exercises, cards } = mode.generate(10);
     expect(cards).toHaveLength(4);
-    for (const { payload } of exercises) {
+    for (const { payload } of exercises.filter((e) => e.type === 'choice')) {
       const { options } = choicePayloadSchema.parse(payload);
       expect(new Set(options.map((o) => o.text)).size).toBe(4);
     }
