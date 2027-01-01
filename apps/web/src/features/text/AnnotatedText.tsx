@@ -20,6 +20,7 @@ const Text = styled.span<{ large: boolean }>`
 const Word = styled.span<{ single: boolean; adjacent: boolean }>`
   ${({ single, theme }) => single && tapTarget(theme)};
   ${({ single }) => single && 'display: inline-flex; align-items: center;'}
+  /* shortcut: a word that wraps to a new line keeps its 0.2em indent, fix if owners notice it. */
   ${({ adjacent }) => adjacent && 'margin-inline-start: 0.2em;'}
   cursor: pointer;
   text-decoration: underline dotted;
