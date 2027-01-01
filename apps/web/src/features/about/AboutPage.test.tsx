@@ -67,7 +67,10 @@ it('lists every dataset with its version and licence, then Hanzi Writer, Kokoro 
   screen.getByText(
     /Russian letter stroke paths are derived from Andika, Copyright SIL International/,
   );
-  screen.getByRole('link', { name: 'https://openfontlicense.org' });
+  screen.getByText(
+    /Russian cursive letter stroke paths are derived from Bad Script, Copyright 2011 The Bad Script Project Authors/,
+  );
+  expect(screen.getAllByRole('link', { name: 'https://openfontlicense.org' })).toHaveLength(2);
   screen.getByText(/Silero text-to-speech models by the Silero team, under the CC BY-NC 4.0/);
 });
 

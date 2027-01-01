@@ -96,6 +96,8 @@ export const en = {
     hanziWriter: 'Stroke animations use Hanzi Writer by David Chanin, under the MIT licence:',
     andika:
       'Russian letter stroke paths are derived from Andika, Copyright SIL International, under the SIL Open Font License 1.1:',
+    badScript:
+      'Russian cursive letter stroke paths are derived from Bad Script, Copyright 2011 The Bad Script Project Authors, under the SIL Open Font License 1.1:',
     kokoro:
       'Generated audio uses the Kokoro-82M voice model by hexgrad, under the Apache 2.0 licence.',
     silero:

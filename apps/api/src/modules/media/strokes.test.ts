@@ -84,6 +84,14 @@ describeWithDb('media API', () => {
     expect(again.json()).toEqual(response.json());
   });
 
+  it("serves a Russian cursive letter's stroke data from the plugin (FR-273)", async () => {
+    const response = await app.inject({ url: strokes('ru:cursive:ж'), cookies: await signedIn() });
+    expect(response.statusCode).toBe(200);
+    const { strokes: paths, medians } = response.json();
+    expect(paths.length).toBeGreaterThan(0);
+    expect(medians).toHaveLength(paths.length);
+  });
+
   it('answers 404 for a letter the plugin does not draw or a language it does not know', async () => {
     const cookies = await signedIn();
     for (const key of ['ru:letter:x', 'ru:word:мама', 'xx:letter:К']) {

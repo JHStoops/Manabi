@@ -115,10 +115,10 @@ function choice(prompt: string, target: Letter, text: (letter: Letter) => string
   return { type: CHOICE_TYPE, payload };
 }
 
-/** FR-273: trace the letter, upper or lower case (print only; its strokes are the server plugin's). */
-function trace({ letter }: Letter): Exercise {
+/** FR-273: trace the letter, upper or lower case (its strokes are the server plugin's). */
+function trace({ letter }: Letter, style = 'letter'): Exercise {
   const character = shuffle(letter.split(' '))[0]!;
-  return { type: STROKE_TRACE_TYPE, payload: { itemKey: `ru:letter:${character}`, character } };
+  return { type: STROKE_TRACE_TYPE, payload: { itemKey: `ru:${style}:${character}`, character } };
 }
 
 const ASKS: readonly ((letter: Letter) => Exercise)[] = [
@@ -140,5 +140,21 @@ export const alphabetMode: PracticeMode = {
       ({ payload }) => (payload as ChoicePayload).prompt ?? (payload as StrokeTracePayload).itemKey,
     ),
     cards: GROUPS.map(groupCard),
+  }),
+};
+
+/** FR-273: cursive letters, optional handwriting practice in the Library only (no cards: the alphabet teaches the letters). */
+export const cursiveMode: PracticeMode = {
+  id: 'cursive',
+  title: 'Cursive letters',
+  description: 'Optional: trace the handwritten (cursive) Russian letters, upper and lower case.',
+  recommendedFrom: { levelCode: 'A1', unit: 1 },
+  generate: (count) => ({
+    exercises: drawWithoutRepeats(
+      count,
+      () => trace(ALL[Math.floor(Math.random() * ALL.length)]!, 'cursive'),
+      ({ payload }) => (payload as StrokeTracePayload).itemKey,
+    ),
+    cards: [],
   }),
 };
