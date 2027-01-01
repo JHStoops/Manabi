@@ -143,6 +143,12 @@ export default function AboutPage() {
             {OFL_URL}
           </WebLink>
         </p>
+        <p>
+          {t('about.badScript')}{' '}
+          <WebLink href={OFL_URL} rel="noreferrer">
+            {OFL_URL}
+          </WebLink>
+        </p>
         <p>{t('about.kokoro')}</p>
         <p>{t('about.silero')}</p>
       </section>

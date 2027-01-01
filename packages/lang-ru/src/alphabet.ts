@@ -142,3 +142,25 @@ export const alphabetMode: PracticeMode = {
     cards: GROUPS.map(groupCard),
   }),
 };
+
+/** FR-273: cursive letters, optional handwriting practice in the Library only (no cards: the alphabet teaches the letters). */
+export const cursiveMode: PracticeMode = {
+  id: 'cursive',
+  title: 'Cursive letters',
+  description: 'Optional: trace the handwritten (cursive) Russian letters, upper and lower case.',
+  recommendedFrom: { levelCode: 'A1', unit: 1 },
+  generate: (count) => {
+    const chars = ALL.flatMap(({ letter }) => letter.split(' '));
+    // One shuffle of all 66 letters per 66 asked, so none repeats within a shuffle.
+    const order = Array.from({ length: Math.ceil(count / chars.length) }, () =>
+      shuffle(chars),
+    ).flat();
+    return {
+      exercises: order.slice(0, count).map((character) => ({
+        type: STROKE_TRACE_TYPE,
+        payload: { itemKey: `ru:cursive:${character}`, character },
+      })),
+      cards: [],
+    };
+  },
+};

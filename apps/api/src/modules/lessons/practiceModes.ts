@@ -205,9 +205,12 @@ export async function startPracticeModeSession(
       : generated.exercises.filter((e) => !DRAWING_EXERCISE_TYPES.includes(e.type));
     // FR-266: a mode on learned items has none to ask about yet.
     if (exercises.length === 0) {
+      // FR-074: a mode of drawing alone is empty when the learner has drawing off.
       throw new AppError(
         'conflict',
-        'Nothing you have learned so far suits this practice. Do a lesson first, then come back.',
+        generated.exercises.length > 0
+          ? 'This practice is all drawing. Turn on drawing exercises in your settings, then come back.'
+          : 'Nothing you have learned so far suits this practice. Do a lesson first, then come back.',
       );
     }
     return q.insertPracticeModeSession(

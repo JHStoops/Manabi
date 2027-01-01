@@ -35,30 +35,32 @@ jest.mock('../../plugins', () => {
     description: `About ${id}`,
     recommendedFrom: { levelCode, unit },
     generate: (count: number) => ({
-      exercises: Array.from({ length: count }, (_, n) =>
+      exercises: Array.from({ length: id === 'empty' ? 0 : count }, (_, n) =>
         // 'heard' asks about spoken values among other exercises, as Japanese numbers do (#394).
-        id === 'traced' && n < 4
-          ? { type: n % 2 ? 'draw_memory' : 'stroke_trace', payload: { character: '水' } }
-          : id === 'heard' && n < 8
-            ? {
-                type: 'dictation',
-                payload: {
-                  prompt: `${id}-${n}`,
-                  audio: { text: `¥${n}`, reading: n === 1 ? 'いちえん' : 'にえん' },
-                  accept: [{ text: 'Water', tiles: [] }],
-                },
-              }
-            : // 'typed' has an accept list, which an answer report needs.
-              id === 'typed'
+        id === 'drawn'
+          ? { type: 'stroke_trace', payload: { character: '水' } }
+          : id === 'traced' && n < 4
+            ? { type: n % 2 ? 'draw_memory' : 'stroke_trace', payload: { character: '水' } }
+            : id === 'heard' && n < 8
               ? {
-                  type: 'typed_answer',
+                  type: 'dictation',
                   payload: {
                     prompt: `${id}-${n}`,
-                    answerLanguage: 'target',
-                    accept: [{ text: 'みず', tiles: [] }],
+                    audio: { text: `¥${n}`, reading: n === 1 ? 'いちえん' : 'にえん' },
+                    accept: [{ text: 'Water', tiles: [] }],
                   },
                 }
-              : { type: 'test_echo', payload: { prompt: `${id}-${n}`, answer: 'Water' } },
+              : // 'typed' has an accept list, which an answer report needs.
+                id === 'typed'
+                ? {
+                    type: 'typed_answer',
+                    payload: {
+                      prompt: `${id}-${n}`,
+                      answerLanguage: 'target',
+                      accept: [{ text: 'みず', tiles: [] }],
+                    },
+                  }
+                : { type: 'test_echo', payload: { prompt: `${id}-${n}`, answer: 'Water' } },
       ),
       cards: [{ term: id, reading: null, meaning: `Meaning ${id}`, spoken: id }],
     }),
@@ -75,6 +77,8 @@ jest.mock('../../plugins', () => {
       mode('typed', 'N5', 1),
       mode('heard', 'N5', 1),
       mode('traced', 'N5', 1),
+      mode('drawn', 'N5', 1),
+      mode('empty', 'N5', 1),
     ],
   };
   const bare: LanguagePlugin = { ...test, code: 'bare', practiceModes: undefined };
@@ -208,6 +212,8 @@ describeWithDb('practice modes API', () => {
           beyond: null,
           options: [],
         },
+        { id: 'drawn', title: 'Mode drawn', description: 'About drawn', beyond: null, options: [] },
+        { id: 'empty', title: 'Mode empty', description: 'About empty', beyond: null, options: [] },
       ],
     });
   });
@@ -300,6 +306,25 @@ describeWithDb('practice modes API', () => {
       'draw_memory',
     ]);
     expect(await types(off)).toEqual(Array(6).fill('test_echo'));
+  });
+
+  it('says so when drawing is off and the mode is all drawing, but not when the mode has nothing (FR-074, FR-266)', async () => {
+    const { courseId } = await seed();
+    const on = await learner('aiko', [courseId]);
+    const off = await learner('bento', [courseId]);
+    await sql(
+      `UPDATE users SET settings = settings || '{"drawingExercises": false}' WHERE id = $1`,
+      [off.userId],
+    );
+    expect((await start(courseId, 'drawn', on.session)).statusCode).toBe(200);
+    const drawn = await start(courseId, 'drawn', off.session);
+    expect(drawn.statusCode).toBe(409);
+    expect(drawn.json().error.message).toMatch(/all drawing/);
+    for (const l of [on, off]) {
+      const empty = await start(courseId, 'empty', l.session);
+      expect(empty.statusCode).toBe(409);
+      expect(empty.json().error.message).toMatch(/Nothing you have learned/);
+    }
   });
 
   it('sends the plugin cards to teach first only when the mode is beyond the path (FR-041)', async () => {

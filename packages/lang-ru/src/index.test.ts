@@ -9,6 +9,7 @@ import type { AnalyzerToken, AnswerText, GeneratorContext, Item, PracticeMode } 
 import { GROUPS } from './alphabet';
 import { russian } from './index';
 import { russian as onServer } from './server';
+import { CURSIVE_STROKES } from './cursiveStrokes';
 import { PRINT_STROKES } from './strokes';
 import type { WordData } from './index';
 import { counted, readDate, readNumber, readPrice, readTime } from './numbers';
@@ -522,9 +523,30 @@ test('the alphabet mode asks to trace letters, each at most once a session (FR-2
   }
 });
 
+test('the cursive mode only asks to trace cursive letters, each at most once a session (FR-273)', () => {
+  const mode = russian.practiceModes!.find((m) => m.id === 'cursive')!;
+  for (let round = 0; round < 20; round++) {
+    const { exercises, cards } = mode.generate(40);
+    expect(cards).toEqual([]);
+    expect(exercises).toHaveLength(40);
+    for (const { type, payload } of exercises) {
+      expect(type).toBe('stroke_trace');
+      const { itemKey, character } = payload as { itemKey: string; character: string };
+      expect(itemKey).toBe(`ru:cursive:${character}`);
+      expect(CURSIVE_STROKES).toHaveProperty([itemKey]);
+    }
+    const keys = exercises.map((e) => (e.payload as { itemKey: string }).itemKey);
+    expect(new Set(keys).size).toBe(keys.length);
+  }
+  // Past 66 a second shuffle starts, so every letter comes once before any comes twice.
+  const long = mode.generate(70).exercises.map((e) => (e.payload as { itemKey: string }).itemKey);
+  expect(long).toHaveLength(70);
+  expect(new Set(long.slice(0, 66)).size).toBe(66);
+});
+
 test("only the server plugin carries the letters' stroke paths (FR-273)", () => {
   expect(russian.strokes).toBeUndefined();
-  expect(onServer.strokes).toBe(PRINT_STROKES);
+  expect(onServer.strokes).toEqual({ ...PRINT_STROKES, ...CURSIVE_STROKES });
 });
 
 describe('word emphasis (FR-266)', () => {
