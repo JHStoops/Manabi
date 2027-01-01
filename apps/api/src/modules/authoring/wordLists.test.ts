@@ -123,6 +123,44 @@ describeWithDb('word lists API', () => {
       expect((await admin('DELETE', `/supplementary-words/${word.id}`)).statusCode).toBe(404);
     });
 
+    it('pages the words, 20 per page, with the total and the levels (FR-234)', async () => {
+      await importPack(pool(), await readPack(FIXTURE));
+      await query(pool(), `DELETE FROM supplementary_words`);
+      const admin = await as('admin');
+      const writtens = Array.from({ length: 21 }, (_, i) => `語${String(i).padStart(2, '0')}`);
+      for (const written of writtens) {
+        await admin('POST', '/supplementary-words', {
+          course: 'ja-en',
+          level: 'N5',
+          written,
+          reading: 'ご',
+        });
+      }
+      const get = async (suffix: string) =>
+        (await admin('GET', `/supplementary-words${suffix}`)).json();
+
+      const first = await get('');
+      expect(first.words.map((w: { written: string }) => w.written)).toEqual(writtens.slice(0, 20));
+      expect(first).toMatchObject({ total: 21, levels: ['N5'] });
+      const second = await get('?page=2');
+      expect(second.words.map((w: { written: string }) => w.written)).toEqual(writtens.slice(20));
+      expect(second.total).toBe(21);
+      expect((await get('?page=3')).words).toEqual([]);
+
+      // Filters narrow both the page and the total; levels stay unfiltered.
+      expect(await get('?level=N4')).toEqual({ words: [], total: 0, levels: ['N5'] });
+      expect((await get('?course=ja-en&level=N5&page=2')).total).toBe(21);
+      expect((await get('?course=nope')).total).toBe(0);
+
+      for (const bad of ['?page=0', '?page=-1', '?page=abc', '?page=1.5']) {
+        const res = await admin('GET', `/supplementary-words${bad}`);
+        expect(res.statusCode).toBe(400);
+        expect(res.json().error).toEqual(
+          expect.objectContaining({ code: expect.any(String), message: expect.any(String) }),
+        );
+      }
+    });
+
     it('rejects a level whose section is archived (#389)', async () => {
       await importPack(pool(), await readPack(FIXTURE));
       await query(pool(), `UPDATE sections SET archived_at = now() WHERE level_code = 'N5'`);

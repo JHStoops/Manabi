@@ -23,11 +23,21 @@ export const supplementaryWordSchema = z.object({
 });
 export type SupplementaryWord = z.infer<typeof supplementaryWordSchema>;
 
-export const supplementaryWordListSchema = z.object({ words: z.array(supplementaryWordSchema) });
+/** FR-234: words per page of the supplementary-words list. */
+export const SUPPLEMENTARY_PAGE_SIZE = 20;
+
+/** FR-234: one page of the matching words; `total` counts all of them, `levels` every level that has a word. */
+export const supplementaryWordListSchema = z.object({
+  words: z.array(supplementaryWordSchema),
+  total: z.number().int().nonnegative(),
+  levels: z.array(levelCodeSchema),
+});
 
 export const supplementaryWordQuerySchema = z.object({
   course: stableKeySchema.optional(),
   level: levelCodeSchema.optional(),
+  /** 1-based page of SUPPLEMENTARY_PAGE_SIZE words. */
+  page: z.coerce.number().int().min(1).default(1),
 });
 
 export const createSupplementaryWordRequestSchema = z.object({

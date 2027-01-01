@@ -19,14 +19,40 @@ export function listSupplementaryWords(
   db: Queryable,
   course: string | null,
   level: string | null,
+  limit: number,
+  offset: number,
 ): Promise<SupplementaryWordRow[]> {
   return query(
     db,
     `${SUPPLEMENTARY}
      WHERE ($1::text IS NULL OR c.key = $1) AND ($2::text IS NULL OR w.level_code = $2)
-     ORDER BY c.key, w.level_code DESC, w.written COLLATE "C", w.reading COLLATE "C"`,
+     ORDER BY c.key, w.level_code DESC, w.written COLLATE "C", w.reading COLLATE "C", w.id
+     LIMIT $3 OFFSET $4`,
+    [course, level, limit, offset],
+  );
+}
+
+export async function countSupplementaryWords(
+  db: Queryable,
+  course: string | null,
+  level: string | null,
+): Promise<number> {
+  const row = await queryOne<{ n: number }>(
+    db,
+    `SELECT count(*)::int AS n FROM supplementary_words w JOIN courses c ON c.id = w.course_id
+      WHERE ($1::text IS NULL OR c.key = $1) AND ($2::text IS NULL OR w.level_code = $2)`,
     [course, level],
   );
+  return row!.n;
+}
+
+export async function supplementaryLevels(db: Queryable): Promise<string[]> {
+  const rows = await query<{ level: string }>(
+    db,
+    `SELECT DISTINCT level_code AS level FROM supplementary_words ORDER BY level_code`,
+    [],
+  );
+  return rows.map((r) => r.level);
 }
 
 export function findSupplementaryWord(

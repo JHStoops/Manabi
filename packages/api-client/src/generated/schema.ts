@@ -15329,6 +15329,7 @@ export interface paths {
               storage: {
                 databaseBytes: number;
                 mediaBytes: number;
+                mediaFiles: number;
                 backupsBytes: number;
               };
               /** Format: date-time */
@@ -18067,6 +18068,7 @@ export interface paths {
         query?: {
           course?: string;
           level?: string;
+          page?: number;
         };
         header?: never;
         path?: never;
@@ -18089,6 +18091,8 @@ export interface paths {
                 reading: string;
                 note: string | null;
               }[];
+              total: number;
+              levels: string[];
             };
           };
         };
