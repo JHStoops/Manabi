@@ -57,7 +57,9 @@ test('second language lesson', async ({ page }, testInfo) => {
 
   // FR-261 (#447): from 768 px the side rail switches the course; below, the Learn tab does.
   await nav.getByRole('link', { name: 'Learn' }).click();
-  await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
+  await page.getByRole('button', { name: 'Spanish' }).click();
+  await page.getByRole('button', { name: 'Add a course' }).click();
+  await page.getByRole('button', { name: 'Japanese' }).click();
   // The active course, as the switch shows it: the same flag and language selector at every width.
   const expectActive = (language: string) =>
     expect(page.getByRole('button', { name: language })).toBeVisible();

@@ -2,15 +2,16 @@ import { useContext, useEffect, useId, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Plus } from 'lucide-react';
 import type { CourseListEntry, LanguagePlugin } from '@manabi/core';
 import { useSettings } from './state/session';
-import { EnrolledCoursesContext, plugins } from './state/plugins';
+import { AvailableCoursesContext, EnrolledCoursesContext, plugins } from './state/plugins';
 import { useSwitchCourse } from './state/switchCourse';
 import { floating, tapTarget, well } from './theme';
 
 // FR-261 (#447): the course selector at the top of the side rail: the active course's language
-// with its flag, opening the list of the learner's other courses.
+// with its flag, opening the list of the learner's other courses. #638: the list ends with
+// "Add a course", which opens the published courses the learner is not enrolled in.
 
 const Root = styled.div`
   position: relative;
@@ -109,9 +110,11 @@ export function CourseSelector() {
   const navigate = useNavigate();
   const listId = useId();
   const courses = useContext(EnrolledCoursesContext);
+  const offered = useContext(AvailableCoursesContext);
   const { activeCourseId } = useSettings();
   const switchCourse = useSwitchCourse();
   const [open, setOpen] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [failed, setFailed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -139,6 +142,7 @@ export function CourseSelector() {
 
   async function choose(courseId: number) {
     setOpen(false);
+    setAdding(false);
     setFailed(false);
     button.current?.focus();
     if (courseId === activeCourseId) return;
@@ -158,7 +162,10 @@ export function CourseSelector() {
         type="button"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          setOpen(!open);
+          setAdding(false);
+        }}
       >
         <CourseName course={active} all={courses} />
         <ChevronDown size={18} aria-hidden="true" />
@@ -176,6 +183,22 @@ export function CourseSelector() {
               </Choice>
             </li>
           ))}
+          {offered.length > 0 && (
+            <li>
+              <Choice type="button" aria-expanded={adding} onClick={() => setAdding(!adding)}>
+                <Plus size={18} aria-hidden="true" />
+                <span>{t('nav.addCourse')}</span>
+              </Choice>
+            </li>
+          )}
+          {adding &&
+            offered.map((course) => (
+              <li key={course.id}>
+                <Choice type="button" onClick={() => void choose(course.id)}>
+                  <CourseName course={course} all={[...courses, ...offered]} />
+                </Choice>
+              </li>
+            ))}
         </List>
       )}
       {failed && <p role="alert">{t('nav.courseFailed')}</p>}

@@ -190,8 +190,6 @@ describe('LearnPage', () => {
     expect(locked.getAttribute('color')).toBeNull();
     expect(locked.getAttribute('at')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Japanese section' })).toBeTruthy();
-    // One enrolled course: no switcher.
-    expect(screen.queryByRole('group', { name: 'Course' })).toBeNull();
   });
 
   // FR-161, FR-163, FR-164
@@ -578,6 +576,19 @@ describe('LearnPage', () => {
     screen.getByRole('button', { name: 'Spanish' });
     expect(screen.queryByText(/for English speakers/)).toBeNull();
     expect(screen.getAllByRole('img', { hidden: true }).length).toBeGreaterThanOrEqual(2);
+  });
+
+  // #638: adding a course is done from the selector, not from a list on the page.
+  it('lists no courses to enroll in at the bottom when a course is active', async () => {
+    show(fakeApi([japanese, { ...spanish, enrolled: false }]));
+    await screen.findByRole('button', { name: /^Greetings/ });
+    expect(screen.queryByRole('button', { name: /^Enroll in/ })).toBeNull();
+  });
+
+  it('shows the selector below 768 px with a single enrolled course', async () => {
+    show(fakeApi([japanese]));
+    await screen.findByRole('button', { name: /^Greetings/ });
+    screen.getByRole('button', { name: 'Japanese' });
   });
 
   it('offers no Enroll button for a draft course an admin can see', async () => {

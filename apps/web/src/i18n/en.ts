@@ -9,6 +9,7 @@ export const en = {
   },
   nav: {
     // FR-261
+    addCourse: 'Add a course',
     course: 'Course',
     courseFailed: 'Could not switch the course.',
     label: 'Main',

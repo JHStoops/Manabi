@@ -66,7 +66,7 @@ describe('CourseSelector', () => {
     // The plugin's own flag, whatever the web app knows of the language.
     fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
     const items = screen.getAllByRole('listitem').map((li) => li.textContent);
-    expect(items).toEqual(['Japanese', 'Spanish']);
+    expect(items).toEqual(['Japanese', 'Spanish', 'Add a course']);
     expect(flagIn('Spanish')).toContain('#aa151b');
 
     fireEvent.click(screen.getByRole('button', { name: 'Spanish' }));
@@ -104,6 +104,87 @@ describe('CourseSelector', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Japanese for travel' }));
     await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
     expect(screen.getByText('word page')).toBeTruthy();
+  });
+
+  // #638
+  describe('Add a course', () => {
+    let offered = course(3, 'es', 'Spanish for English speakers', false);
+    beforeEach(() => {
+      offered = course(3, 'es', 'Spanish for English speakers', false);
+    });
+    const entry = () => screen.getByRole('button', { name: 'Add a course' });
+
+    it('expands to the published courses not enrolled in, with flag and name, and collapses', async () => {
+      show([japanese, offered, { ...course(4, 'ja', 'Draft', false), status: 'draft' }]);
+      fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
+      expect(entry().getAttribute('aria-expanded')).toBe('false');
+      expect(screen.queryByRole('button', { name: 'Spanish' })).toBeNull();
+
+      fireEvent.click(entry());
+      expect(entry().getAttribute('aria-expanded')).toBe('true');
+      expect(flagIn('Spanish')).toContain('#aa151b');
+      expect(screen.queryByRole('button', { name: 'Draft' })).toBeNull();
+
+      fireEvent.click(entry());
+      expect(entry().getAttribute('aria-expanded')).toBe('false');
+      expect(screen.queryByRole('button', { name: 'Spanish' })).toBeNull();
+    });
+
+    it('enrolls in the chosen course, makes it active and opens Learn', async () => {
+      // The server now lists the course as enrolled.
+      const post = show(
+        [japanese, offered],
+        jest.fn(() => Promise.resolve(Object.assign(offered, { enrolled: true }))),
+      );
+      fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
+      fireEvent.click(entry());
+      fireEvent.click(screen.getByRole('button', { name: 'Spanish' }));
+      await screen.findByText('learn page');
+      expect(post).toHaveBeenCalledWith('/api/v1/courses/{id}/enroll', {
+        params: { path: { id: '3' } },
+        body: {},
+      });
+      expect(await screen.findByRole('button', { name: 'Spanish' })).toBeTruthy();
+      expect(screen.queryByRole('list')).toBeNull();
+    });
+
+    it('says so when enrolling fails', async () => {
+      show(
+        [japanese, offered],
+        jest.fn(() => Promise.reject(new Error('offline'))),
+      );
+      fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
+      fireEvent.click(entry());
+      fireEvent.click(screen.getByRole('button', { name: 'Spanish' }));
+      await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
+      expect(screen.getByText('word page')).toBeTruthy();
+    });
+
+    it('is hidden when no course is available', async () => {
+      show([japanese, spanish, { ...offered, status: 'draft' }]);
+      fireEvent.click(await screen.findByRole('button', { name: 'Japanese' }));
+      expect(screen.queryByRole('button', { name: 'Add a course' })).toBeNull();
+    });
+
+    it('is collapsed again when the selector is reopened', async () => {
+      show([japanese, offered]);
+      const button = await screen.findByRole('button', { name: 'Japanese' });
+      fireEvent.click(button);
+      fireEvent.click(entry());
+      fireEvent.click(button);
+      fireEvent.click(button);
+      expect(entry().getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('closes on Escape with focus back on the selector', async () => {
+      show([japanese, offered]);
+      const button = await screen.findByRole('button', { name: 'Japanese' });
+      fireEvent.click(button);
+      fireEvent.click(entry());
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(screen.queryByRole('list')).toBeNull();
+      expect(document.activeElement).toBe(button);
+    });
   });
 
   it('shows nothing before the learner is enrolled in a course', async () => {

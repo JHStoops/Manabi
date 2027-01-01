@@ -2,7 +2,13 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { useContext } from 'react';
 import type { ApiClient } from '@manabi/api-client';
 import { ApiContext } from './session';
-import { ActivePluginProvider, ActivePluginStatusContext, loadPlugins, plugins } from './plugins';
+import {
+  ActivePluginProvider,
+  ActivePluginStatusContext,
+  AvailableCoursesContext,
+  loadPlugins,
+  plugins,
+} from './plugins';
 
 // FR-241, #260: the provider tells a plugin that is still loading apart from one known to be absent.
 
@@ -86,6 +92,42 @@ describe('ActivePluginProvider status', () => {
     rerender(tree());
     screen.getByText('status:loading');
     await screen.findByText('status:ready');
+  });
+});
+
+// #638
+describe('ActivePluginProvider available courses', () => {
+  it('holds the published courses not enrolled in, with their plugins loaded', async () => {
+    activeCourseId = 1;
+    const entry = (id: number, plugin: string, enrolled: boolean, status = 'published') => ({
+      id,
+      plugin,
+      enrolled,
+      status,
+    });
+    function Available() {
+      return <p>{`available:${useContext(AvailableCoursesContext).map((c) => c.id)}`}</p>;
+    }
+    const api = {
+      GET: () =>
+        Promise.resolve({
+          courses: [
+            entry(1, 'ja', true),
+            entry(2, 'es', false),
+            entry(3, 'es', false, 'draft'),
+            entry(4, 'ja', true),
+          ],
+        }),
+    } as unknown as ApiClient;
+    render(
+      <ApiContext.Provider value={api}>
+        <ActivePluginProvider>
+          <Available />
+        </ActivePluginProvider>
+      </ApiContext.Provider>,
+    );
+    await screen.findByText('available:2');
+    await waitFor(() => expect(plugins.has('es')).toBe(true));
   });
 });
 
