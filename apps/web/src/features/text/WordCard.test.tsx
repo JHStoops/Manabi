@@ -79,7 +79,7 @@ describe('WordCard add to list', () => {
     const { api } = mount(water);
     fireEvent.click(await screen.findByRole('button', { name: 'Add to list: 水' }));
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Food' }));
-    expect((await screen.findByRole('status')).textContent).toBe('Added to Food.');
+    await screen.findByText('Added to Food.');
     expect(api.PUT).toHaveBeenCalledWith('/api/v1/study-lists/{id}/items/{itemKey}', {
       params: { path: { id: '7', itemKey: 'ja:word:水:みず' } },
       body: {},

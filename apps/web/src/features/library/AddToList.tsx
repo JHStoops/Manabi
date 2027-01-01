@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import styled from '@emotion/styled';
-import { ListPlus } from 'lucide-react';
+import { ListPlus, X } from 'lucide-react';
 import { floating } from '../../theme';
 import { useTranslation } from 'react-i18next';
 import { STUDY_LIST_NAME_MAX } from '@manabi/core';
@@ -54,6 +54,26 @@ const Message = styled.span<{ error: boolean }>`
   color: ${({ theme, error }) => (error ? theme.colors.text : theme.colors.textMuted)};
 `;
 
+// FR-250: the "Added to" note, a status region that is always in the page (so screen readers
+// announce what lands in it), fixed at the top right and above the word card (z-index 20).
+const Snackbar = styled.div`
+  position: fixed;
+  top: ${({ theme }) => theme.spacing(3)};
+  right: ${({ theme }) => theme.spacing(3)};
+  z-index: 40;
+  max-width: calc(100vw - 2rem);
+`;
+
+const SnackbarBody = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)};
+  padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(3)};
+  ${({ theme }) => floating(theme)};
+`;
+
+const ADDED_MS = 8000;
+
 export function AddToList({
   itemKey,
   label,
@@ -81,6 +101,8 @@ export function AddToList({
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
+  // A new object each time, so adding again restarts the timer.
+  const [added, setAdded] = useState<{ text: string } | null>(null);
   const wrapRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
@@ -101,6 +123,12 @@ export function AddToList({
       current = false;
     };
   }, [api, open, activeCourseId, t]);
+
+  useEffect(() => {
+    if (!added) return;
+    const timer = setTimeout(() => setAdded(null), ADDED_MS);
+    return () => clearTimeout(timer);
+  }, [added]);
 
   // Focus the first menu item (or the name field) once shown.
   useEffect(() => {
@@ -141,7 +169,7 @@ export function AddToList({
       params: { path: { id: String(list.id), itemKey } },
       body: {},
     });
-    setMessage({ text: t('studyLists.added', { name: list.name }), error: false });
+    setAdded({ text: t('studyLists.added', { name: list.name }) });
     close();
   }
 
@@ -259,10 +287,25 @@ export function AddToList({
         </Popup>
       )}
       {message && !(open && naming && message.error) && (
-        <Message role={message.error ? 'alert' : 'status'} error={message.error}>
+        <Message role="alert" error>
           {message.text}
         </Message>
       )}
+      <Snackbar role="status">
+        {added && (
+          <SnackbarBody>
+            <span>{added.text}</span>
+            <Button
+              type="button"
+              variant="quiet"
+              aria-label={t('studyLists.dismiss')}
+              onClick={() => setAdded(null)}
+            >
+              <X size={18} aria-hidden="true" />
+            </Button>
+          </SnackbarBody>
+        )}
+      </Snackbar>
     </Wrap>
   );
 }

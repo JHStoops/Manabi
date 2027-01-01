@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ApiRequestError } from '@manabi/api-client';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
@@ -68,7 +68,7 @@ describe('AddToList', () => {
       params: { query: { courseId: 3 } },
     });
     fireEvent.click(screen.getByRole('menuitem', { name: 'Travel' }));
-    expect((await screen.findByRole('status')).textContent).toBe('Added to Travel.');
+    await screen.findByText('Added to Travel.');
     expect(api.PUT).toHaveBeenCalledWith('/api/v1/study-lists/{id}/items/{itemKey}', {
       params: { path: { id: '2', itemKey: 'ja:word:水:みず' } },
       body: {},
@@ -76,6 +76,37 @@ describe('AddToList', () => {
     expect(screen.queryByRole('menu')).toBeNull();
     // Focus returns to the button.
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Add to list: 水' }));
+  });
+
+  it('shows "Added to" in a status snackbar for 8 s, closable, restarted by adding again', async () => {
+    const api = mount();
+    // The live region is in the page before anything is added, so the note is announced.
+    await trigger();
+    const status = screen.getByRole('status');
+    expect(status.textContent).toBe('');
+    jest.useFakeTimers();
+    try {
+      fireEvent.click(await trigger());
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Travel' }));
+      await screen.findByText('Added to Travel.');
+      expect(status.textContent).toContain('Added to Travel.');
+      act(() => void jest.advanceTimersByTime(7000));
+      fireEvent.click(await trigger());
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Travel' }));
+      await act(async () => {}); // the second add lands, restarting the timer
+      expect(api.PUT).toHaveBeenCalledTimes(2);
+      act(() => void jest.advanceTimersByTime(7000)); // 14 s in, 7 s after the restart
+      screen.getByText('Added to Travel.');
+      act(() => void jest.advanceTimersByTime(1000));
+      expect(status.textContent).toBe('');
+      fireEvent.click(await trigger());
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Food' }));
+      await screen.findByText('Added to Food.');
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+      expect(status.textContent).toBe('');
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('shows the API message when adding fails (list limit, duplicate)', async () => {
@@ -95,7 +126,7 @@ describe('AddToList', () => {
     expect(submit.getAttribute('aria-disabled')).toBe('true');
     fireEvent.change(screen.getByLabelText('List name'), { target: { value: '  Fresh ' } });
     fireEvent.click(submit);
-    expect((await screen.findByRole('status')).textContent).toBe('Added to Fresh.');
+    await screen.findByText('Added to Fresh.');
     expect(api.POST).toHaveBeenCalledWith('/api/v1/study-lists', {
       body: { courseId: 3, name: 'Fresh' },
     });

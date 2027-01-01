@@ -458,6 +458,27 @@ describe('LessonPlayerPage', () => {
     const example = {
       text: '水をください。',
       translation: 'Water, please.',
+      credit: {
+        source: 'tatoeba' as const,
+        attribution: {
+          sentence: {
+            sourceId: '1',
+            owner: 'yuki',
+            url: 'https://tatoeba.org/sentences/show/1',
+            licence: 'CC BY 2.0 FR',
+            datasetVersion: '2026-11-09',
+          },
+          translation: {
+            sourceId: '2',
+            owner: null,
+            url: 'https://tatoeba.org/sentences/show/2',
+            licence: 'CC BY 2.0 FR',
+            datasetVersion: '2026-11-09',
+          },
+        },
+        edited: false,
+        translationEdited: false,
+      },
       tiles: [
         { surface: '水', base: '水', reading: 'みず' },
         { surface: 'を', base: 'を', reading: 'を' },
@@ -497,8 +518,12 @@ describe('LessonPlayerPage', () => {
     const sentence = screen.getByText('ください').closest('[lang="ja"]')!;
     expect(sentence.textContent).toBe('水みずをください。');
     expect(screen.getByText('Water, please.')).toBeTruthy();
+    // FR-239: the example's credit sits behind an info button.
+    fireEvent.click(screen.getByRole('button', { name: 'Sentence credits' }));
+    expect(screen.getByRole('link', { name: 'Tatoeba #1 by yuki' })).toBeTruthy();
     fireEvent.click(button('Next'));
     expect(screen.queryByText('Example')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Sentence credits' })).toBeNull();
   });
 
   it('teaches a grammar point with its pattern, meaning, formation table and two examples (Product Spec 6)', async () => {

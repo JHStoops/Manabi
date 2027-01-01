@@ -67,7 +67,27 @@ const detail: LibraryItemDetail = {
       text: '食べる',
       translation: 'I eat.',
       tokens: [{ surface: '食べる', base: '食べる', reading: 'たべる' }],
-      credit: null,
+      credit: {
+        source: 'tatoeba' as const,
+        attribution: {
+          sentence: {
+            sourceId: '1',
+            owner: 'yuki',
+            url: 'https://tatoeba.org/sentences/show/1',
+            licence: 'CC BY 2.0 FR',
+            datasetVersion: '2026-11-09',
+          },
+          translation: {
+            sourceId: '2',
+            owner: null,
+            url: 'https://tatoeba.org/sentences/show/2',
+            licence: 'CC BY 2.0 FR',
+            datasetVersion: '2026-11-09',
+          },
+        },
+        edited: false,
+        translationEdited: false,
+      },
     },
   ],
 };
@@ -149,6 +169,13 @@ describe('KanjiDetailPage', () => {
     expect(JSON.parse(screen.getByTestId('where').textContent!)).toEqual({
       back: { to: '/library/kanji/ja:kanji:食', label: '食' },
     });
+  });
+
+  // FR-239: an example's credit opens from its info button.
+  it('shows the credit of an example sentence', async () => {
+    mount(detail);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sentence credits' }));
+    screen.getByRole('link', { name: 'Tatoeba #1 by yuki' });
   });
 
   it('says the course could not be loaded when the courses failed (#263)', async () => {

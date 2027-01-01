@@ -1,4 +1,4 @@
-import { Actions, Chips, Header, ItemPage } from './layout';
+import { Actions, Chips, Header, ItemPage, TitleRow } from './layout';
 import { useContext } from 'react';
 import styled from '@emotion/styled';
 import { Link, useParams } from 'react-router-dom';
@@ -74,15 +74,22 @@ export default function WordPage() {
         <Header>
           <div>
             <PageTitle title={card.term} />
-            <h1>
-              {/* FR-093 (owner decision on #76): a headword is tappable as its item. */}
-              <AnnotatedText
-                plugin={plugin}
-                tiles={[
-                  { surface: card.term, base: card.term, reading: card.term, itemId: item.id },
-                ]}
+            <TitleRow>
+              <h1>
+                {/* FR-093 (owner decision on #76): a headword is tappable as its item. */}
+                <AnnotatedText
+                  plugin={plugin}
+                  tiles={[
+                    { surface: card.term, base: card.term, reading: card.term, itemId: item.id },
+                  ]}
+                />
+              </h1>
+              <SpeakerButtons
+                reading={card.spoken}
+                what="word"
+                owner={{ type: 'item', id: item.id }}
               />
-            </h1>
+            </TitleRow>
             {card.reading && <Reading lang={plugin.code}>{card.reading}</Reading>}
             <p>
               {item.stage !== null
@@ -90,7 +97,6 @@ export default function WordPage() {
                 : t('library.notStarted')}
             </p>
           </div>
-          <SpeakerButtons reading={card.spoken} what="word" owner={{ type: 'item', id: item.id }} />
         </Header>
         <Actions>
           {item.taught && <PracticeLink itemKey={item.key} />}
@@ -121,6 +127,7 @@ export default function WordPage() {
         )}
         {sentence && (
           <section aria-labelledby="word-example">
+            <SentenceCredit credit={sentence.credit} />
             <h2 id="word-example">{t('library.example')}</h2>
             <Example>
               <AnnotatedText plugin={plugin} tiles={sentence.tokens} text={sentence.text} />
@@ -130,9 +137,7 @@ export default function WordPage() {
               what="example"
               owner={{ type: 'sentence', id: sentence.id }}
             />
-            <SentenceCredit credit={sentence.credit} side="sentence" />
             <p>{sentence.translation}</p>
-            <SentenceCredit credit={sentence.credit} side="translation" />
           </section>
         )}
         {kanji.length > 0 && (

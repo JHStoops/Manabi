@@ -48,6 +48,14 @@ export const Split = styled.div`
   }
 `;
 
+/** The word and its speech buttons on one line, wrapping on a narrow screen. */
+export const TitleRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(3)};
+`;
+
 export const Header = styled.header`
   display: flex;
   align-items: center;

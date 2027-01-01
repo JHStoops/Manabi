@@ -134,6 +134,7 @@ function TeachingCard(props: {
       )}
       {props.card.examples.map((example, i) => (
         <div key={i}>
+          <SentenceCredit credit={example.credit} />
           <dl>
             <div>
               <dt>{t('player.example')}</dt>
@@ -143,12 +144,8 @@ function TeachingCard(props: {
                 ) : (
                   example.text
                 )}
-                <SentenceCredit credit={example.credit} side="sentence" />
               </dd>
-              <dd>
-                {example.translation}
-                <SentenceCredit credit={example.credit} side="translation" />
-              </dd>
+              <dd>{example.translation}</dd>
             </div>
           </dl>
           <Speakers>
