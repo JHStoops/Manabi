@@ -5,11 +5,7 @@
 // The comment before each entry gives its stroke order (for review).
 export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
   // А: left diagonal down; right diagonal down; crossbar left to right
-  'ru:letter:А': [
-    'M52,18.6 L27.6,91.8',
-    'M56.8,18.5 L81.5,91.8',
-    'M33.1,70.2 L75.9,70.2',
-  ],
+  'ru:letter:А': ['M52,18.6 L27.6,91.8', 'M56.8,18.5 L81.5,91.8', 'M33.1,70.2 L75.9,70.2'],
   // Б: stem down; top bar left to right; bowl from the stem round to the baseline
   'ru:letter:Б': [
     'M33.8,20.1 L33.8,91.3',
@@ -23,10 +19,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M31,53.1 C34.3,53.1 44.6,52.4 50.8,53.1 C57,53.8 63.9,54 68.3,57.3 C72.8,60.5 77.6,67.6 77.6,72.7 C77.6,77.8 72.8,84.9 68.2,88 C63.5,91.1 56,90.8 49.7,91.3 C43.5,91.8 33.7,91.1 30.5,91',
   ],
   // Г: stem down; top bar left to right
-  'ru:letter:Г': [
-    'M37.2,20.1 L37.2,91.3',
-    'M35.5,20.7 L74.1,20.8',
-  ],
+  'ru:letter:Г': ['M37.2,20.1 L37.2,91.3', 'M35.5,20.7 L74.1,20.8'],
   // Д: left leg down; top bar left to right; right stem down; base left to right with a foot down at each end
   'ru:letter:Д': [
     'M52.2,19.8 C51.4,23 49,32.5 47.4,38.7 C45.8,45 44.6,51.5 42.6,57.6 C40.7,63.7 38.3,69.7 35.8,75.4 C33.4,81.1 29.3,89 28,91.7',
@@ -63,11 +56,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M31.7,26.1 C33.9,25.1 39.4,21 44.7,20.2 C50,19.4 58.3,18.9 63.3,21.3 C68.3,23.6 74.7,30 74.9,34.6 C75.1,39.2 68.8,45.9 64.4,49 C60,52 51.1,52.1 48.5,52.8 C51.2,53.2 60.2,52.9 64.9,55.5 C69.7,58.1 75.9,63.3 77,68.2 C78.1,73.1 75.1,81 71.5,84.8 C68,88.7 61.5,90.5 55.9,91.4 C50.3,92.3 42.2,91.4 37.8,90 C33.5,88.7 31.1,84.4 29.7,83.3',
   ],
   // И: left stem down; right stem down; diagonal from top right down to bottom left
-  'ru:letter:И': [
-    'M28.8,20.1 L28.8,91.4',
-    'M80.3,19.9 L80.2,91.3',
-    'M80.5,19.6 L28.5,91.8',
-  ],
+  'ru:letter:И': ['M28.8,20.1 L28.8,91.4', 'M80.3,19.9 L80.2,91.3', 'M80.5,19.6 L28.5,91.8'],
   // Й: as И; then the breve above, left to right
   'ru:letter:Й': [
     'M28.8,31.1 L28.7,91.5',
@@ -76,11 +65,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M38.9,6.9 C41.4,8.4 48.9,15.8 53.8,15.8 C58.8,15.7 66.2,8.3 68.7,6.9',
   ],
   // К: stem down; upper arm from top right into the stem; leg from the stem down right
-  'ru:letter:К': [
-    'M31.9,20 L31.9,91.2',
-    'M76.3,17.4 L45.3,65.4',
-    'M52.9,46.6 L78.6,89.6',
-  ],
+  'ru:letter:К': ['M31.9,20 L31.9,91.2', 'M76.3,17.4 L45.3,65.4', 'M52.9,46.6 L78.6,89.6'],
   // Л: left leg down from the top, curving left; top bar left to right and right stem down
   'ru:letter:Л': [
     'M61.3,19.7 C59.6,21.5 52.9,25.7 50.8,30.4 C48.8,35.1 50,41.8 49.1,47.7 C48.2,53.7 47.3,60.4 45.4,66.1 C43.6,71.8 41.7,77.9 38.1,82 C34.4,86.1 26,89.1 23.6,90.5',
@@ -93,20 +78,13 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M86.8,20.1 L88.7,91.3',
   ],
   // Н: left stem down; right stem down; crossbar left to right
-  'ru:letter:Н': [
-    'M29.7,20.1 L29.7,91.2',
-    'M79.3,20.1 L79.3,91.2',
-    'M28.3,54.4 L80.7,54.4',
-  ],
+  'ru:letter:Н': ['M29.7,20.1 L29.7,91.2', 'M79.3,20.1 L79.3,91.2', 'M28.3,54.4 L80.7,54.4'],
   // О: one stroke: from the top, counterclockwise round
   'ru:letter:О': [
     'M54.6,19.7 C51.7,20.8 42,22.5 37.6,26.4 C33.1,30.2 29.7,37.1 27.8,42.8 C26,48.5 25.6,54.5 26.3,60.5 C27,66.5 28.8,73.9 32,78.8 C35.2,83.7 40.2,88.3 45.6,90.1 C51,91.9 59.3,91.6 64.6,89.5 C69.9,87.5 74.5,82.9 77.5,77.8 C80.5,72.8 82.1,65.3 82.7,59.3 C83.3,53.3 83.1,47.2 81.1,41.6 C79.1,36 75.3,29.1 70.9,25.5 C66.4,21.8 57.2,20.6 54.5,19.6',
   ],
   // П: left stem down; top bar left to right and right stem down
-  'ru:letter:П': [
-    'M30.3,20.1 L30.3,91.2',
-    'M28.6,20.7 L78.7,20.7 L78.7,91.2',
-  ],
+  'ru:letter:П': ['M30.3,20.1 L30.3,91.2', 'M28.6,20.7 L78.7,20.7 L78.7,91.2'],
   // Р: stem down; bowl from the top of the stem round back to the stem
   'ru:letter:Р': [
     'M34.4,20.1 L34.7,91.2',
@@ -117,10 +95,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M80.2,28.6 C78.5,27.3 75,22.4 70.3,21 C65.6,19.7 57.4,19.2 51.9,20.6 C46.5,22.1 41.2,25.4 37.6,29.6 C33.9,33.8 31.3,40.1 30.1,45.9 C28.8,51.6 28.7,58.4 29.8,64.3 C31,70.2 33.1,76.7 36.7,81.2 C40.4,85.6 46.6,89.2 51.9,90.8 C57.3,92.3 64,92 68.9,90.4 C73.9,88.8 79.5,82.8 81.6,81.3',
   ],
   // Т: top bar left to right; stem down
-  'ru:letter:Т': [
-    'M27.1,20.7 L81.9,20.7',
-    'M54.2,20.1 L54.3,91.2',
-  ],
+  'ru:letter:Т': ['M27.1,20.7 L81.9,20.7', 'M54.2,20.1 L54.3,91.2'],
   // У: left arm down right into the stem; right arm down left with a hook to the left at the bottom
   'ru:letter:У': [
     'M32.9,19.5 L54.1,67.1',
@@ -132,10 +107,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M54.5,25.5 C51.2,26.5 39.8,28.1 34.8,31.7 C29.8,35.3 25.4,41.3 24.4,47 C23.4,52.8 25.3,61 28.8,65.9 C32.2,70.9 39,75 45.1,76.7 C51.2,78.4 59.2,78.3 65.2,76.3 C71.1,74.4 77.8,70.1 80.9,65 C84.1,59.9 85.6,51.6 84.3,45.9 C83,40.2 78.2,34.4 73.2,31 C68.2,27.6 57.6,26.4 54.5,25.5',
   ],
   // Х: diagonal from top left down right; diagonal from top right down left
-  'ru:letter:Х': [
-    'M31.3,16.1 L79.3,93.1',
-    'M78.4,16.7 L28.8,92.6',
-  ],
+  'ru:letter:Х': ['M31.3,16.1 L79.3,93.1', 'M78.4,16.7 L28.8,92.6'],
   // Ц: left stem down; right stem down; base left to right with the tail down at the right
   'ru:letter:Ц': [
     'M25.6,20.1 L25.6,91.3',
@@ -210,10 +182,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M36,66.8 C39,66.8 48.3,65.9 54,66.8 C59.7,67.7 67.6,68.9 70.3,72.3 C72.9,75.7 72.8,83.9 69.9,87.2 C67,90.5 58.7,91.3 52.9,92.1 C47.2,92.9 38.4,92 35.4,91.9',
   ],
   // г: stem down; top bar left to right
-  'ru:letter:г': [
-    'M39.3,43.8 L39.3,91.2',
-    'M38,44.2 L71.5,44.2',
-  ],
+  'ru:letter:г': ['M39.3,43.8 L39.3,91.2', 'M38,44.2 L71.5,44.2'],
   // д: left leg down from the top, curving left; right leg down; base left to right with a foot down at each end
   'ru:letter:д': [
     'M51.4,43.5 L34.8,91.6',
@@ -243,11 +212,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M37.4,46.4 C39.8,45.9 46.7,43 51.8,43.2 C56.9,43.4 66,44.1 68.3,47.5 C70.6,50.8 68.4,60.1 65.5,63.2 C62.5,66.2 53,65.5 50.5,65.9 C53.5,66.8 65.3,67.7 68.3,71.3 C71.3,74.8 71.9,83.6 68.8,87.1 C65.7,90.6 55.2,91.9 49.7,92.1 C44.2,92.2 38.1,88.6 35.8,87.9',
   ],
   // и: left stem down; right stem down; diagonal from top right down to bottom left
-  'ru:letter:и': [
-    'M35.2,43.8 L35.3,91.5',
-    'M73.2,43.6 L74.1,91.2',
-    'M73.9,43.6 L35.2,91.6',
-  ],
+  'ru:letter:и': ['M35.2,43.8 L35.3,91.5', 'M73.2,43.6 L74.1,91.2', 'M73.9,43.6 L35.2,91.6'],
   // й: as и; then the breve above, left to right
   'ru:letter:й': [
     'M35.2,43.8 L35.3,91.5',
@@ -256,11 +221,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M41.5,19.4 C43.7,21.1 50.2,29.5 54.5,29.5 C58.8,29.5 65.2,21.1 67.4,19.4',
   ],
   // к: stem down; upper arm from top right into the stem; leg from the stem down right
-  'ru:letter:к': [
-    'M36.7,44 L36.8,91.3',
-    'M73,41.3 L45.3,75.5',
-    'M53.7,60.9 L72.7,89.6',
-  ],
+  'ru:letter:к': ['M36.7,44 L36.8,91.3', 'M73,41.3 L45.3,75.5', 'M53.7,60.9 L72.7,89.6'],
   // л: left leg down from the top, curving left; top bar left to right and right stem down
   'ru:letter:л': [
     'M53.2,43.3 C52.4,46.4 50.3,55.6 48.8,61.6 C47.3,67.6 46.8,74.4 43.9,79.3 C41,84.1 33.5,88.8 31.4,90.7',
@@ -273,20 +234,13 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M79.2,44 L81.1,91.3',
   ],
   // н: left stem down; right stem down; crossbar left to right
-  'ru:letter:н': [
-    'M36,43.8 L36,91.2',
-    'M73,43.8 L73,91.2',
-    'M34.8,65.4 L74.2,65.4',
-  ],
+  'ru:letter:н': ['M36,43.8 L36,91.2', 'M73,43.8 L73,91.2', 'M34.8,65.4 L74.2,65.4'],
   // о: one stroke: from the top, counterclockwise round
   'ru:letter:о': [
     'M54.5,43.3 C51.9,44.6 42,47.3 38.5,51.6 C35.1,55.8 33.7,63.1 33.8,68.7 C33.9,74.4 35.4,81.3 39.1,85.2 C42.8,89.1 50.7,92.2 55.9,92 C61.2,91.7 67.3,88 70.5,83.8 C73.7,79.6 75.3,72.2 75.1,66.6 C75,61 73.3,54 69.8,50.1 C66.4,46.3 57,44.4 54.5,43.2',
   ],
   // п: left stem down; top bar left to right and right stem down
-  'ru:letter:п': [
-    'M36.2,43.8 L36.2,91.2',
-    'M35,43.9 L71.8,43.9 L72.1,91.2',
-  ],
+  'ru:letter:п': ['M36.2,43.8 L36.2,91.2', 'M35,43.9 L71.8,43.9 L72.1,91.2'],
   // р: stem down through the descender; bowl from the top of the stem, clockwise round back to the stem
   'ru:letter:р': [
     'M36.4,44 L36.7,103.7',
@@ -297,10 +251,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M73,49.3 C71,48.3 65.8,43.4 60.9,43.5 C56.1,43.6 47.8,46.3 43.9,50.1 C39.9,54 37.6,60.8 37.3,66.6 C37.1,72.3 38.9,80.4 42.6,84.6 C46.2,88.8 54,91.6 59.2,91.9 C64.3,92.2 71,87.5 73.4,86.7',
   ],
   // т: top bar left to right; stem down
-  'ru:letter:т': [
-    'M33.1,43.9 L75.9,43.9',
-    'M54.4,43.8 L54.4,91.2',
-  ],
+  'ru:letter:т': ['M33.1,43.9 L75.9,43.9', 'M54.4,43.8 L54.4,91.2'],
   // у: left arm down right into the right arm; right arm down left through the descender with a hook to the left
   'ru:letter:у': [
     'M34.5,43.5 L52.6,86.5',
@@ -312,10 +263,7 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
     'M50.5,44.6 C48.4,45.2 42.1,45.6 38.1,48.5 C34.2,51.5 28,57 26.8,62.2 C25.5,67.5 27.4,75.3 30.6,79.9 C33.8,84.4 40.1,87.8 45.8,89.3 C51.4,90.9 58.9,90.7 64.4,89 C70,87.3 76.2,83.7 79.1,79 C82,74.4 83.5,66.4 82,61.2 C80.4,56 73.8,50.7 69.9,48 C66,45.2 60.4,45.1 58.5,44.6',
   ],
   // х: diagonal from top left down right; diagonal from top right down left
-  'ru:letter:х': [
-    'M35.9,40.8 L73.5,93.7',
-    'M74.2,41.3 L34.7,93.2',
-  ],
+  'ru:letter:х': ['M35.9,40.8 L73.5,93.7', 'M74.2,41.3 L34.7,93.2'],
   // ц: left stem down; right stem down; base left to right with the tail down at the right
   'ru:letter:ц': [
     'M33.7,43.8 L33.9,91.2',

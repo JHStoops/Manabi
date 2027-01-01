@@ -137,7 +137,7 @@ export const alphabetMode: PracticeMode = {
     exercises: drawWithoutRepeats(
       count,
       (i) => ASKS[i % ASKS.length]!(ALL[Math.floor(Math.random() * ALL.length)]!),
-      ({ payload }) => ((payload as ChoicePayload).prompt ?? (payload as StrokeTracePayload).itemKey),
+      ({ payload }) => (payload as ChoicePayload).prompt ?? (payload as StrokeTracePayload).itemKey,
     ),
     cards: GROUPS.map(groupCard),
   }),
