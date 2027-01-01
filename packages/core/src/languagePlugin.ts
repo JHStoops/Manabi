@@ -99,6 +99,8 @@ export interface LanguageFeatures {
   characterStudy: boolean;
   /** Stroke order drawing practice. */
   strokeDrawing: boolean;
+  /** FR-273: tracing of letters that are no items (no stroke data rows), which FR-074 can turn off. */
+  letterTracing?: boolean;
   /** Reading annotations such as furigana. */
   readingAnnotations: boolean;
   /** Converting typed input (e.g. romaji to kana). */
@@ -520,6 +522,12 @@ export interface LanguagePlugin {
   tileForms?(tile: Tile): string[];
   /** #290: the language's practice modes, in menu order. Absent: none. */
   practiceModes?: readonly PracticeMode[];
+  /**
+   * FR-273: centreline SVG paths (KanjiVG's 109 x 109 box), one per stroke in writing order, by
+   * stroke key (`ru:letter:К`), for characters that have no `stroke_data` row. Set on the server's
+   * plugin only, so the browser bundle does not ship them.
+   */
+  strokes?: Readonly<Record<string, readonly string[]>>;
   /** FR-252 (#316): the scripts the language offers character practice on, in menu order. Absent: none. */
   characterPractice?: readonly CharacterPracticeScript[];
   /**

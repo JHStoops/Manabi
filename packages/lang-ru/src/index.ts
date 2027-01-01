@@ -40,6 +40,7 @@ export const russian: LanguagePlugin = {
   features: {
     characterStudy: false,
     strokeDrawing: false,
+    letterTracing: true,
     readingAnnotations: true,
     inputConversion: false,
   },

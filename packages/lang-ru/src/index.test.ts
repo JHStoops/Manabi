@@ -8,6 +8,8 @@ import {
 import type { AnalyzerToken, AnswerText, GeneratorContext, Item, PracticeMode } from '@manabi/core';
 import { GROUPS } from './alphabet';
 import { russian } from './index';
+import { russian as onServer } from './server';
+import { PRINT_STROKES } from './strokes';
 import type { WordData } from './index';
 import { counted, readDate, readNumber, readPrice, readTime } from './numbers';
 import { READINGS } from './readings.fixture';
@@ -72,6 +74,7 @@ test('no character study; stress marks as annotations; the alphabet as keys (FR-
   expect(russian.features).toEqual({
     characterStudy: false,
     strokeDrawing: false,
+    letterTracing: true,
     readingAnnotations: true,
     inputConversion: false,
   });
@@ -497,11 +500,31 @@ test('the alphabet mode covers all 33 letters with one right option each', () =>
   for (let round = 0; round < 20; round++) {
     const { exercises, cards } = mode.generate(10);
     expect(cards).toHaveLength(4);
-    for (const { payload } of exercises) {
+    for (const { payload } of exercises.filter((e) => e.type === 'choice')) {
       const { options } = choicePayloadSchema.parse(payload);
       expect(new Set(options.map((o) => o.text)).size).toBe(4);
     }
   }
+});
+
+test('the alphabet mode asks to trace letters, each at most once a session (FR-273)', () => {
+  const mode = russian.practiceModes!.find((m) => m.id === 'alphabet')!;
+  for (let round = 0; round < 20; round++) {
+    const traces = mode.generate(40).exercises.filter((e) => e.type === 'stroke_trace');
+    expect(traces).toHaveLength(10);
+    for (const { payload } of traces) {
+      const { itemKey, character } = payload as { itemKey: string; character: string };
+      expect(itemKey).toBe(`ru:letter:${character}`);
+      expect(PRINT_STROKES).toHaveProperty([itemKey]);
+    }
+    const keys = traces.map((e) => (e.payload as { itemKey: string }).itemKey);
+    expect(new Set(keys).size).toBe(keys.length);
+  }
+});
+
+test("only the server plugin carries the letters' stroke paths (FR-273)", () => {
+  expect(russian.strokes).toBeUndefined();
+  expect(onServer.strokes).toBe(PRINT_STROKES);
 });
 
 describe('word emphasis (FR-266)', () => {

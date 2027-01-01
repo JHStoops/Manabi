@@ -1,4 +1,5 @@
 import {
+  GRAMMAR_EXERCISE_ORDER,
   KANJI_LESSON_FLOW,
   chooseRefreshers,
   isFlowCard,
@@ -157,5 +158,13 @@ describe('refresher cards (FR-041, FR-048, #256)', () => {
     expect(chooseRefreshers([], exercises, 5, undefined, [item(99), item(12)])).toEqual([
       { item: item(99), before: 0 },
     ]);
+  });
+});
+
+describe('grammar exercise order (FR-091, FR-273)', () => {
+  it('puts tracing after production and before the listening exercise', () => {
+    const at = (type: string) => GRAMMAR_EXERCISE_ORDER.indexOf(type);
+    expect(at('stroke_trace')).toBeGreaterThan(at('word_bank'));
+    expect(at('stroke_trace')).toBeLessThan(at('listen_choose'));
   });
 });

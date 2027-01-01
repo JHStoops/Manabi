@@ -37,26 +37,28 @@ jest.mock('../../plugins', () => {
     generate: (count: number) => ({
       exercises: Array.from({ length: count }, (_, n) =>
         // 'heard' asks about spoken values among other exercises, as Japanese numbers do (#394).
-        id === 'heard' && n < 8
-          ? {
-              type: 'dictation',
-              payload: {
-                prompt: `${id}-${n}`,
-                audio: { text: `¥${n}`, reading: n === 1 ? 'いちえん' : 'にえん' },
-                accept: [{ text: 'Water', tiles: [] }],
-              },
-            }
-          : // 'typed' has an accept list, which an answer report needs.
-            id === 'typed'
+        id === 'traced' && n < 4
+          ? { type: n % 2 ? 'draw_memory' : 'stroke_trace', payload: { character: '水' } }
+          : id === 'heard' && n < 8
             ? {
-                type: 'typed_answer',
+                type: 'dictation',
                 payload: {
                   prompt: `${id}-${n}`,
-                  answerLanguage: 'target',
-                  accept: [{ text: 'みず', tiles: [] }],
+                  audio: { text: `¥${n}`, reading: n === 1 ? 'いちえん' : 'にえん' },
+                  accept: [{ text: 'Water', tiles: [] }],
                 },
               }
-            : { type: 'test_echo', payload: { prompt: `${id}-${n}`, answer: 'Water' } },
+            : // 'typed' has an accept list, which an answer report needs.
+              id === 'typed'
+              ? {
+                  type: 'typed_answer',
+                  payload: {
+                    prompt: `${id}-${n}`,
+                    answerLanguage: 'target',
+                    accept: [{ text: 'みず', tiles: [] }],
+                  },
+                }
+              : { type: 'test_echo', payload: { prompt: `${id}-${n}`, answer: 'Water' } },
       ),
       cards: [{ term: id, reading: null, meaning: `Meaning ${id}`, spoken: id }],
     }),
@@ -72,6 +74,7 @@ jest.mock('../../plugins', () => {
       mode('past-end', 'N5', 9),
       mode('typed', 'N5', 1),
       mode('heard', 'N5', 1),
+      mode('traced', 'N5', 1),
     ],
   };
   const bare: LanguagePlugin = { ...test, code: 'bare', practiceModes: undefined };
@@ -198,6 +201,13 @@ describeWithDb('practice modes API', () => {
         },
         { id: 'typed', title: 'Mode typed', description: 'About typed', beyond: null, options: [] },
         { id: 'heard', title: 'Mode heard', description: 'About heard', beyond: null, options: [] },
+        {
+          id: 'traced',
+          title: 'Mode traced',
+          description: 'About traced',
+          beyond: null,
+          options: [],
+        },
       ],
     });
   });
@@ -269,6 +279,27 @@ describeWithDb('practice modes API', () => {
         userId,
       ]),
     ).toEqual([{ course_id: courseId, practice_mode: 'far' }]);
+  });
+
+  it('drops drawing exercises when the learner has drawing off, and keeps them when on (FR-074)', async () => {
+    const { courseId } = await seed();
+    const on = await learner('aiko', [courseId]);
+    const off = await learner('bento', [courseId]);
+    await sql(
+      `UPDATE users SET settings = settings || '{"drawingExercises": false}' WHERE id = $1`,
+      [off.userId],
+    );
+    const types = async (l: typeof on) =>
+      (await start(courseId, 'traced', l.session))
+        .json<PracticeModeSession>()
+        .exercises.map((e) => e.type);
+    expect((await types(on)).filter((t) => t !== 'test_echo')).toEqual([
+      'stroke_trace',
+      'draw_memory',
+      'stroke_trace',
+      'draw_memory',
+    ]);
+    expect(await types(off)).toEqual(Array(6).fill('test_echo'));
   });
 
   it('sends the plugin cards to teach first only when the mode is beyond the path (FR-041)', async () => {

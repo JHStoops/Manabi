@@ -94,6 +94,8 @@ export const en = {
     lucide:
       'Icons are from Lucide, under the ISC licence below. Some come from Feather, copyright (c) 2013-present Cole Bemis, under the MIT licence above.',
     hanziWriter: 'Stroke animations use Hanzi Writer by David Chanin, under the MIT licence:',
+    andika:
+      'Russian letter stroke paths are derived from Andika, Copyright SIL International, under the SIL Open Font License 1.1:',
     kokoro:
       'Generated audio uses the Kokoro-82M voice model by hexgrad, under the Apache 2.0 licence.',
     silero:

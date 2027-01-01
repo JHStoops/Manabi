@@ -48,6 +48,8 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.`;
 
 // Wraps on narrow screens instead of scrolling sideways.
+const OFL_URL = 'https://openfontlicense.org';
+
 const Licence = styled.pre`
   ${({ theme }) => well(theme)};
   padding: ${({ theme }) => theme.spacing(4)};
@@ -135,6 +137,12 @@ export default function AboutPage() {
         <p>{t('about.lucide')}</p>
         <Licence>{LUCIDE_LICENCE}</Licence>
         <p>{t('about.rubik')}</p>
+        <p>
+          {t('about.andika')}{' '}
+          <WebLink href={OFL_URL} rel="noreferrer">
+            {OFL_URL}
+          </WebLink>
+        </p>
         <p>{t('about.kokoro')}</p>
         <p>{t('about.silero')}</p>
       </section>

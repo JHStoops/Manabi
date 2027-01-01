@@ -64,6 +64,10 @@ it('lists every dataset with its version and licence, then Hanzi Writer, Kokoro 
   screen.getByText(/Copyright \(c\) 2014 David Chanin/);
   screen.getByText(/Hanzi Writer by David Chanin, under the MIT licence/);
   screen.getByText(/Kokoro-82M voice model by hexgrad/);
+  screen.getByText(
+    /Russian letter stroke paths are derived from Andika, Copyright SIL International/,
+  );
+  screen.getByRole('link', { name: 'https://openfontlicense.org' });
   screen.getByText(/Silero text-to-speech models by the Silero team, under the CC BY-NC 4.0/);
 });
 

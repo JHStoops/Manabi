@@ -115,6 +115,18 @@ describe('ProfilePage', () => {
     screen.getByLabelText('Theme');
   });
 
+  it('shows the drawing toggle for letter tracing, and hides it with neither feature (FR-273, FR-074)', async () => {
+    mount(jest.fn(), russian);
+    await screen.findByLabelText('Drawing exercises');
+    cleanup();
+    mount(jest.fn(), {
+      ...japanese,
+      features: { ...japanese.features, characterStudy: false, strokeDrawing: false },
+    });
+    await screen.findByRole('group', { name: 'Study' });
+    expect(screen.queryByLabelText('Drawing exercises')).toBeNull();
+  });
+
   it('takes the name of the marks from the plugin, and offers them always or never (#564)', async () => {
     mount(jest.fn(), russian);
     const marks = await screen.findByLabelText<HTMLSelectElement>('Stress marks');

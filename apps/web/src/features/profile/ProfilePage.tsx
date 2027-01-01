@@ -498,7 +498,7 @@ function SettingsForm({ user }: { user: User }) {
             onChange={(e) => set({ reviewCap: e.target.value && Number(e.target.value) })}
           />
           {reviewCap.message}
-          {features.characterStudy && features.strokeDrawing && (
+          {((features.characterStudy && features.strokeDrawing) || features.letterTracing) && (
             <Toggle
               label={t('profile.drawingExercises')}
               checked={s.drawingExercises}

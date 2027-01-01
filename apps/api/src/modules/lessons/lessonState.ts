@@ -75,11 +75,14 @@ async function lessonInputs(db: Queryable, lesson: q.LessonContextRow) {
     taughtItems.map((i) => i.id),
   );
   const context: GeneratorContext = { sectionLevel: lesson.level_code, taughtItems, sentences };
-  // FR-072: only characters with stroke data can be drawn or animated.
-  const strokeKeys = await q.listStrokeItemKeys(
-    db,
-    taughtItems.map((i) => i.id),
-  );
+  // FR-072: only characters with stroke data can be drawn or animated; FR-273: so can a plugin's own.
+  const strokeKeys = new Set([
+    ...(await q.listStrokeItemKeys(
+      db,
+      taughtItems.map((i) => i.id),
+    )),
+    ...Object.keys(plugin.strokes ?? {}),
+  ]);
   // Product Spec section 5: the taught items that contain each new item (a kanji's words).
   const containing = new Map<number, Item[]>();
   if (lessonFlows[lesson.type]) {

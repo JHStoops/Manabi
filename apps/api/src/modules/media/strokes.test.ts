@@ -72,6 +72,41 @@ describeWithDb('media API', () => {
     }
   });
 
+  it("serves a Russian letter's stroke data from the plugin, with no database row (FR-273)", async () => {
+    const cookies = await signedIn();
+    const response = await app.inject({ url: strokes('ru:letter:К'), cookies });
+    expect(response.statusCode).toBe(200);
+    const { strokes: paths, medians } = response.json();
+    expect(paths.length).toBeGreaterThan(0);
+    expect(medians).toHaveLength(paths.length);
+    // The converted data is cached: a second request gets the same.
+    const again = await app.inject({ url: strokes('ru:letter:К'), cookies });
+    expect(again.json()).toEqual(response.json());
+  });
+
+  it('answers 404 for a letter the plugin does not draw or a language it does not know', async () => {
+    const cookies = await signedIn();
+    for (const key of ['ru:letter:x', 'ru:word:мама', 'xx:letter:К']) {
+      expect((await app.inject({ url: strokes(key), cookies })).statusCode).toBe(404);
+    }
+  });
+
+  it('prefers a stored row over the plugin for the same key', async () => {
+    await query(
+      pool(),
+      `WITH c AS (
+         INSERT INTO courses (key, target_lang, base_lang, plugin, title, status)
+         VALUES ('ru-en', 'ru', 'en', 'ru', 'Russian', 'published') RETURNING id
+       ), i AS (
+         INSERT INTO items (course_id, key, type) SELECT id, 'ru:letter:К', 'letter' FROM c RETURNING id
+       )
+       INSERT INTO stroke_data (item_id, strokes) SELECT id, $1 FROM i`,
+      [WATER],
+    );
+    const response = await app.inject({ url: strokes('ru:letter:К'), cookies: await signedIn() });
+    expect(response.json()).toEqual(WATER);
+  });
+
   it('requires a signed-in user', async () => {
     const response = await app.inject({ url: strokes('ja:kanji:水') });
     expect(response.statusCode).toBe(401);
