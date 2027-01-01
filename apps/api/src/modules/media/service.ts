@@ -15,6 +15,7 @@ import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import { languagePlugins } from '../../plugins';
+import type { AttemptLimiter } from '../../rateLimit';
 import type { AudioOwnerType } from '../content/rows';
 import {
   AudioFileError,
@@ -71,6 +72,9 @@ interface ClipRequest {
   log: FastifyBaseLogger;
   ownerType: AudioOwnerType;
   ownerId: number;
+  /** FR-272: a new clip counts against this limiter, keyed by the account. */
+  limiter: AttemptLimiter;
+  userId: number;
   /** #384: admins may play clips of draft courses and archived owners. */
   drafts: boolean;
 }
@@ -113,6 +117,7 @@ export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
   const voice = voices[Math.floor(Math.random() * voices.length)];
   if (voice === undefined) throw noSpeech();
 
+  countNewClip(req);
   const path = `audio/${ownerType}/${ownerId}-${voice}.opus`;
   await generateOnce(
     req,
@@ -121,6 +126,16 @@ export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
     () => upsertGeneratedAudio(db, { ownerType, ownerId, voice, path, textHash }),
   );
   return clipFile(path, textHash);
+}
+
+/** FR-272: stored clips are never limited; only a request that reaches generation counts. */
+function countNewClip({ limiter, userId }: Pick<ClipRequest, 'limiter' | 'userId'>): void {
+  const allowed = limiter.attempt([`user:${userId}`]);
+  if (!allowed.allowed) {
+    throw new AppError('rate_limited', 'Too many new audio clips; try again later', {
+      retryAfterSeconds: allowed.retryAfterSeconds,
+    });
+  }
 }
 
 /** FR-131: speaks `request` into the clip file at `path`, unless that is already under way. */
@@ -157,7 +172,7 @@ async function generateOnce(
 // shortcut: nothing removes these files (a few KB each, generated again when missing); delete
 // audio/spoken/ if it ever grows too large.
 export async function spokenClip(
-  req: Pick<ClipRequest, 'tts' | 'mediaDir' | 'log'>,
+  req: Pick<ClipRequest, 'tts' | 'mediaDir' | 'log' | 'limiter' | 'userId'>,
   plugin: Pick<LanguagePlugin, 'ttsVoice'>,
   audio: Pick<ListeningAudio, 'text' | 'reading'>,
 ): Promise<Buffer> {
@@ -174,6 +189,7 @@ export async function spokenClip(
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
   }
+  countNewClip(req);
   await generateOnce(req, path, { text: audio.text, reading, provider, voice, language });
   return readClip(req.mediaDir, path);
 }

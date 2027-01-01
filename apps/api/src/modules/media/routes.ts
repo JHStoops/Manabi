@@ -51,7 +51,13 @@ export const mediaRoutes: FastifyPluginAsyncZod = async (app) => {
         params: audioParamsSchema,
         querystring: emptyQuerySchema,
         // The body is the Ogg file; Fastify sends a Buffer as is, unserialized.
-        response: { 200: z.unknown(), 304: z.unknown(), 404: apiErrorSchema, 503: apiErrorSchema },
+        response: {
+          200: z.unknown(),
+          304: z.unknown(),
+          404: apiErrorSchema,
+          429: apiErrorSchema,
+          503: apiErrorSchema,
+        },
       },
     },
     async (request, reply) => {
@@ -60,6 +66,8 @@ export const mediaRoutes: FastifyPluginAsyncZod = async (app) => {
         tts: app.tts,
         mediaDir: app.config.mediaDir,
         log: request.log,
+        limiter: app.ttsLimiter,
+        userId: requireAuth(request).user.id,
         drafts: requireAuth(request).user.role === 'admin',
         ...request.params,
       };
