@@ -1,9 +1,9 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
-  useReducer,
   useRef,
   useState,
 } from 'react';
@@ -19,18 +19,11 @@ import { SpeechContext, SpeechProvider } from '../audio/speech';
 
 // FR-093 (#76): the card a tapped word or phrase opens, next to the tapped word, kept on screen, with speech buttons (FR-135).
 
-/** The tapped word's box in document coordinates. */
-export interface Anchor {
-  left: number;
-  top: number;
-  bottom: number;
-}
-
 const GAP = 8;
 const MARGIN = 12;
 
 const Panel = styled.div`
-  position: absolute;
+  position: fixed;
   z-index: 20;
   ${({ theme }) => floating(theme)};
   width: min(480px, calc(100vw - ${MARGIN * 2}px));
@@ -107,7 +100,8 @@ export function WordCard({
   tiles: readonly Tile[];
   /** The tapped tile. */
   index: number;
-  anchor: Anchor;
+  /** The tapped word, which the card stays beside. */
+  anchor: HTMLElement;
   /** Undefined while loading. */
   defined: DefineResult | undefined;
   failed: boolean;
@@ -117,27 +111,44 @@ export function WordCard({
   const panelRef = useRef<HTMLDivElement>(null);
   // A word of the phrase, picked from the phrase's card.
   const [word, setWord] = useState<number | null>(null);
-  // Below the word, or above it when there is no room below.
+  // Below the word, or above it when there is no room below; decided when the card opens and when
+  // its content changes, not on scroll or resize, so the card does not jump.
   const [up, setUp] = useState(false);
-  const [resized, onResize] = useReducer((n: number) => n + 1, 0);
-  useEffect(() => {
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  // Absolute in document coordinates, so scrolling needs no work; placed again after each render
-  // (the card's height changes as it loads) and on resize.
-  useLayoutEffect(() => {
+  const above = useRef(false);
+  // Fixed in viewport coordinates from the word's box, so it follows scrolling (of the page or an
+  // inner container) and reflow; growing upward from the word's top, it never covers the word.
+  const place = useCallback(() => {
     const el = panelRef.current!;
-    const { scrollX, scrollY, innerHeight } = window;
-    const { offsetWidth: w, offsetHeight: h } = el;
-    const room = innerHeight - (anchor.bottom - scrollY) - GAP - h >= 0;
-    const fitsAbove = anchor.top - scrollY - GAP - h >= 0;
-    const above = !room && fitsAbove;
-    const wide = document.documentElement.clientWidth;
-    el.style.top = `${above ? anchor.top - h - GAP : anchor.bottom + GAP}px`;
-    el.style.left = `${Math.max(scrollX + MARGIN, Math.min(anchor.left, scrollX + wide - w - MARGIN))}px`;
-    setUp(above);
-  }, [anchor, resized, defined, failed, word]);
+    const rect = anchor.getBoundingClientRect();
+    const { innerHeight, innerWidth } = window;
+    const wide = document.documentElement.clientWidth || innerWidth;
+    el.style.left = `${Math.max(MARGIN, Math.min(rect.left, wide - el.offsetWidth - MARGIN))}px`;
+    el.style.top = above.current
+      ? ''
+      : `${Math.max(MARGIN, Math.min(rect.bottom + GAP, innerHeight - el.offsetHeight - MARGIN))}px`;
+    el.style.bottom = above.current ? `${innerHeight - rect.top + GAP}px` : '';
+  }, [anchor]);
+  useLayoutEffect(() => {
+    const { bottom, top } = anchor.getBoundingClientRect();
+    const h = panelRef.current!.offsetHeight;
+    const room = window.innerHeight - bottom - GAP - h >= 0;
+    above.current = !room && top - GAP - h >= 0;
+    setUp(above.current);
+    place();
+  }, [anchor, place, defined, failed, word]);
+  useEffect(() => {
+    // Capture, so a scrolling container inside the page counts too.
+    window.addEventListener('scroll', place, true);
+    window.addEventListener('resize', place);
+    // The card's height changes without a render (a message shown, voices loaded).
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(place);
+    observer?.observe(panelRef.current!);
+    return () => {
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
+      observer?.disconnect();
+    };
+  }, [place]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const links = useContext(LibraryLinksContext);
   // Escape closes the card wherever focus is (the card does not trap it).

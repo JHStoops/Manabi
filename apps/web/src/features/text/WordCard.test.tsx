@@ -35,7 +35,7 @@ const tiles: Tile[] = [{ surface: '水', base: '水', reading: 'みず', itemId:
 function mount(
   item: Item | null,
   put = jest.fn(() => Promise.resolve({})),
-  anchor = { left: 20, top: 100, bottom: 120 },
+  box = { left: 20, top: 100, bottom: 120 },
   provided = false,
 ) {
   const user = { id: 1, settings: learnerSettingsSchema.parse({ activeCourseId: 3 }) } as User;
@@ -47,6 +47,8 @@ function mount(
   };
   const onClose = jest.fn();
   const defined: DefineResult = { tiles: [item], phrases: [] };
+  const anchor = document.createElement('span');
+  anchor.getBoundingClientRect = () => box as DOMRect;
   const card = (
     <WordCard
       plugin={japanese}
@@ -69,7 +71,7 @@ function mount(
       </SessionProvider>
     </ApiContext.Provider>,
   );
-  return { api, onClose };
+  return { api, onClose, box };
 }
 
 describe('WordCard add to list', () => {
@@ -140,7 +142,8 @@ describe('WordCard placement and speech', () => {
 
   it('opens above the word when there is no room below, with the menu opening upward', async () => {
     mount(water, undefined, { left: 20, top: 450, bottom: 470 });
-    expect(panel().style.top).toBe('242px');
+    expect(panel().style.bottom).toBe('158px');
+    expect(panel().style.top).toBe('');
     fireEvent.click(await screen.findByRole('button', { name: 'Add to list: 水' }));
     const item = await screen.findByRole('menuitem', { name: 'Food' });
     const menu = item.parentElement!.parentElement!.classList[0];
@@ -149,25 +152,58 @@ describe('WordCard placement and speech', () => {
     ).toMatch(new RegExp(String.raw`\.${menu} \{[^}]*bottom: 100%`));
   });
 
-  it('stays below when it fits neither way', () => {
+  it('is pinned on screen when it fits neither way', () => {
     window.innerHeight = 150;
-    mount(water, undefined, { left: 20, top: 100, bottom: 120 });
-    expect(panel().style.top).toBe('128px');
+    mount(water);
+    expect(panel().style.top).toBe('12px');
   });
 
-  it('is kept on screen at the right edge and placed again on resize', () => {
+  it('is kept on screen at the edges', () => {
     mount(water, undefined, { left: 390, top: 100, bottom: 120 });
     expect(panel().style.left).toBe('88px');
-    width.mockReturnValue(200);
+    cleanup();
+    mount(water, undefined, { left: 2, top: 100, bottom: 120 });
+    expect(panel().style.left).toBe('12px');
+  });
+
+  it('follows the word on reflow and on scrolling of any container', () => {
+    const { box } = mount(water);
+    box.left = 50;
     act(() => {
       window.dispatchEvent(new Event('resize'));
     });
-    expect(panel().style.left).toBe('188px');
+    expect(panel().style.left).toBe('50px');
+    box.bottom = 140;
+    fireEvent.scroll(document.body);
+    expect(panel().style.top).toBe('148px');
   });
 
-  it('is kept on screen at the left edge, beside the scroll offset', () => {
-    mount(water, undefined, { left: 2, top: 100, bottom: 120 });
-    expect(panel().style.left).toBe('12px');
+  it('keeps above or below when the screen is resized', () => {
+    mount(water, undefined, { left: 20, top: 450, bottom: 470 });
+    window.innerHeight = 1000;
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+    expect(panel().style.bottom).toBe('558px');
+  });
+
+  it('is placed again when its own height changes', () => {
+    let changed = () => {};
+    const original = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(callback: () => void) {
+        changed = callback;
+      }
+      observe() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    window.innerHeight = 300;
+    mount(water);
+    expect(panel().style.top).toBe('88px');
+    height.mockReturnValue(100);
+    act(() => changed());
+    expect(panel().style.top).toBe('128px');
+    globalThis.ResizeObserver = original;
   });
 
   it('focuses the close button, and closes with it', () => {

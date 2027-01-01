@@ -245,11 +245,9 @@ describe('AnnotatedText word cards', () => {
     });
   });
 
-  it('places the card by the tapped word in document coordinates', async () => {
+  it('places the card by the tapped word, in the viewport', async () => {
     mountTappable(phraseTiles);
     await act(() => Promise.resolve());
-    window.scrollX = 0;
-    window.scrollY = 300;
     window.innerHeight = 800;
     Object.defineProperty(document.documentElement, 'clientWidth', {
       value: 1000,
@@ -261,12 +259,11 @@ describe('AnnotatedText word cards', () => {
     try {
       fireEvent.click(screen.getByText('水'));
       const shown = await card();
-      // bottom 120 + scroll 300 + gap 8
-      expect(shown.style.top).toBe('428px');
+      // bottom 120 + gap 8
+      expect(shown.style.top).toBe('128px');
       expect(shown.style.left).toBe('40px');
     } finally {
       jest.restoreAllMocks();
-      window.scrollY = 0;
     }
   });
 
