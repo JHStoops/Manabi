@@ -113,7 +113,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-090 | Provide a page per grammar point with pattern, formation table, explanation, examples with audio, and related points | PR-20 | M2 |
 | FR-091 | Deliver grammar lessons built from authored exercises of types EX-01, EX-03, EX-05, EX-06, EX-07 and EX-10; for a grammar point that names the particles it drills, also generated fill the blank (EX-05) and particle choice (EX-01) exercises over its course sentences, blanking only those particles and skipping sentences the author flags as ambiguous for the point | PR-21 | M2 |
 | FR-092 | Provide a grammar reference listing all points by level and theme, searchable by pattern and English meaning | PR-22 | M2 |
-| FR-093 | Open a word card with reading and meaning when any Japanese word or phrase shown with tiles, or text that is exactly one item, is tapped; the longest known phrase wins, and an unanswered exercise's answer is not tappable | PR-23 | v1.0 |
+| FR-093 | Open a word card with reading and meaning when any Japanese word or phrase shown with tiles, or text that is exactly one item, is tapped; the longest known phrase wins, and an unanswered exercise's answer is not tappable; the card opens next to the tapped word (below it, or above when there is no room), stays on screen, and has speech buttons (FR-135) | PR-23 | v1.0 |
 | FR-094 | Start a 10-exercise drill on any grammar point or other item from its page; an item not yet learned is not locked, but says where the path teaches it and starts with its teaching card; the drill earns drill XP, none when every exercise was skipped | PR-21 | v1.0 |
 | FR-246 | Offer the practice modes the active course's language plugin defines (Japanese counters, for example), each as a Library entry with the plugin's title and description, and none for a course whose plugin defines none; a mode starts a session of 10 exercises (or as many as the mode says) the plugin generates, is never locked, and a dismissible note says where the path recommends it when the learner has not reached that unit; the session earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
 | FR-247 | Offer Japanese a practice mode for numbers, prices, clock times and dates: reading numbers up to 99,999,999 grouped by 万, prices in yen, times with 午前/午後, 時, 半 and 分, months, days of the month and days of the week, with their sound changes and irregular readings; exercises read a written value in kana, say an English time, date or weekday in Japanese (kanji and numeral forms or kana), type a spoken value (kana, or numerals and kanji), and choose a reading against near-misses, with a teaching card per sub-skill | PR-21 | v1.0 |
@@ -164,6 +164,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-138 | Never print the reading of a word in an exercise prompt; when a generated prompt asks what a word or kanji means, mark that word with a dashed underline and open, on click or by keyboard, a popover with its reading (romaji in the kana section, FR-141), normal and slow playback, and its meaning hidden until the learner asks for it; Escape or a click outside closes it | PR-3, PR-50 | v1.0 |
 | FR-139 | Keep the wait for a clip's first playback short: load the TTS engine's voices when the server starts, without delaying or failing the start when the engine is down; in a session, fetch the clips of the next few cards and exercises ahead, one at a time; and show a speaker button as busy until its sound starts | PR-52, NFR-08 | v1.0 |
 | FR-269 | Give each language a list of TTS voices; a clip generated for the first time gets one of them at random and keeps it, and a stored clip in any of the list's voices is current | PR-52 | v1.0 |
+| FR-272 | Rate limit the generation of new clips per account (60 a minute); clips already stored play without limit; over the limit the server answers 429 and the client falls back to the device voice quietly (FR-135) | PR-52 | v1.0 |
 
 ### 3.9 Text display and input
 
@@ -393,7 +394,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-43 | Daily caps | FR-115 |
 | PR-50 | Audio everywhere | FR-130, FR-137, FR-138 |
 | PR-51 | Listening exercises | FR-045, FR-134, FR-254 |
-| PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, FR-139, FR-269, IF-09, NFR-08 |
+| PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, FR-139, FR-269, FR-272, IF-09, NFR-08 |
 | PR-53 | Slow playback | FR-133 |
 | PR-60 | XP, goal, levels | FR-055, FR-160, FR-161, FR-162, FR-257 |
 | PR-61 | Streak and freeze | FR-163, FR-164 |

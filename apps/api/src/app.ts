@@ -178,6 +178,8 @@ export async function buildApp({
   // NFR-12: 10 attempts per 15 minutes per IP and per account on the sign-in, invite and
   // password routes. In memory: the API is one process (SDD section 2).
   app.decorate('attemptLimiter', new AttemptLimiter({ limit: 10, windowMs: 15 * 60 * 1000 }));
+  // FR-272: 60 new TTS clips a minute per account.
+  app.decorate('ttsLimiter', new AttemptLimiter({ limit: 60, windowMs: 60_000 }));
   // FR-006, IF-06: every /api/v1 route is private unless marked public; see modules/auth/guard.ts.
   app.decorateRequest('auth', null);
   app.addHook('onRequest', authGuard(config));

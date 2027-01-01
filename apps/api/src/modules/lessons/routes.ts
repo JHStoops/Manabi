@@ -225,6 +225,7 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
           400: apiErrorSchema,
           401: apiErrorSchema,
           404: apiErrorSchema,
+          429: apiErrorSchema,
           503: apiErrorSchema,
         },
       },
@@ -235,6 +236,8 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         tts: app.tts,
         mediaDir: app.config.mediaDir,
         log: request.log,
+        limiter: app.ttsLimiter,
+        userId: scopedUserId(request),
       });
       // An exercise of a session never changes, so the browser need not ask again.
       return reply
