@@ -514,7 +514,6 @@ function Today() {
   const wide = useMediaQuery('(min-width: 768px)');
   const { courses, activeId, path, error } = useCoursePath();
   const summary = useReviewSummary();
-  const enrolled = courses?.filter((c) => c.enrolled) ?? [];
   const available = courses?.filter((c) => !c.enrolled && c.status === 'published') ?? [];
 
   // FR-023: enrolling enrolls in a new course; in an enrolled one it only makes it the active one.
@@ -553,7 +552,7 @@ function Today() {
       <Header>
         <PageTitle title={t('learn.today')} />
         <h1>{t('learn.today')}</h1>
-        {!wide && enrolled.length > 1 && <CourseSelector />}
+        {!wide && activeId !== null && <CourseSelector />}
       </Header>
       {error ? <p role="alert">{apiErrorMessage(t, error)}</p> : null}
       {!error && courses && activeId === null && <p>{t('learn.noCourse')}</p>}
@@ -567,7 +566,6 @@ function Today() {
         {path && <PathAhead stops={stops} at={at} />}
       </Board>
       {!error && !path && (courses === null || activeId !== null) && <p>{t('app.loading')}</p>}
-      {activeId !== null && offer}
     </>
   );
 }

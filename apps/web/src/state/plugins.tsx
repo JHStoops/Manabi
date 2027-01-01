@@ -52,6 +52,9 @@ export const ActivePluginStatusContext = createContext<ActivePluginStatus>('load
 /** FR-261: the learner's enrolled courses; empty while loading or with no active course. */
 export const EnrolledCoursesContext = createContext<readonly CourseListEntry[]>([]);
 
+/** FR-261 (#638): the published courses the learner is not enrolled in, for "Add a course". */
+export const AvailableCoursesContext = createContext<readonly CourseListEntry[]>([]);
+
 /** Looks up the active course's plugin from GET /courses whenever the active course changes. */
 export function ActivePluginProvider({ children }: { children: ReactNode }) {
   const api = useApi();
@@ -66,6 +69,8 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
   // Kept while a changed course is looked up, so the selector does not blink.
   const [enrolled, setEnrolled] = useState<readonly CourseListEntry[]>([]);
 
+  const [available, setAvailable] = useState<readonly CourseListEntry[]>([]);
+
   useEffect(() => {
     let current = true;
     if (activeCourseId === null) return;
@@ -74,9 +79,11 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
       .then(async ({ courses }) => {
         const code = courses.find((c) => c.id === activeCourseId)?.plugin;
         const own = courses.filter((c) => c.enrolled);
+        const offered = courses.filter((c) => !c.enrolled && c.status === 'published');
         await loadPlugins(code ? [code] : []);
         if (!current) return;
         setEnrolled(own);
+        setAvailable(offered);
         setLooked({
           courseId: activeCourseId,
           plugin: code && plugins.has(code) ? plugins.get(code) : null,
@@ -84,8 +91,11 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
         });
         // The other courses' plugins only give the selector their flags, so nothing waits for them;
         // it shows a course's title until then, and when one cannot be loaded.
-        await loadPlugins(own.map((c) => c.plugin)).catch(() => undefined);
-        if (current) setEnrolled([...own]);
+        await loadPlugins([...own, ...offered].map((c) => c.plugin)).catch(() => undefined);
+        if (current) {
+          setEnrolled([...own]);
+          setAvailable([...offered]);
+        }
       })
       .catch(
         // Features stay off when courses cannot be loaded; the Learn tab shows the error.
@@ -113,7 +123,9 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
     <ActivePluginStatusContext.Provider value={status}>
       <ActivePluginContext.Provider value={plugin}>
         <EnrolledCoursesContext.Provider value={enrolled}>
-          {children}
+          <AvailableCoursesContext.Provider value={available}>
+            {children}
+          </AvailableCoursesContext.Provider>
         </EnrolledCoursesContext.Provider>
       </ActivePluginContext.Provider>
     </ActivePluginStatusContext.Provider>
