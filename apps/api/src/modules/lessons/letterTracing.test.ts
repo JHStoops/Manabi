@@ -118,5 +118,6 @@ describeWithDb('Russian letter tracing in lessons', () => {
         new Set(traces.map((e) => (e.payload as { itemKey: string }).itemKey)),
       );
     },
+    30_000, // reads the whole ru-en pack, which takes over 5 s on CI runners
   );
 });
