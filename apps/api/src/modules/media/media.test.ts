@@ -175,12 +175,43 @@ describeWithDb('media audio API', () => {
     await query(pool(), `UPDATE items SET data = $1`, [JSON.stringify(data)]);
     expect((await get(`/api/v1/media/audio/item/${id}`)).statusCode).toBe(503);
     await expect(
-      spokenClip({ tts: tts.provider, mediaDir, log: current!.app.log }, ru, {
-        text: '1',
-        reading: 'оди\u0301н',
-      }),
+      spokenClip(
+        {
+          tts: tts.provider,
+          mediaDir,
+          log: current!.app.log,
+          limiter: current!.app.ttsLimiter,
+          userId: 1,
+        },
+        ru,
+        {
+          text: '1',
+          reading: 'оди\u0301н',
+        },
+      ),
     ).rejects.toMatchObject({ code: 'service_unavailable' });
     expect(tts.calls).toEqual([]);
+  });
+
+  it('limits new spoken clips per account, never stored ones (FR-272)', async () => {
+    const tts = fakeTts();
+    await start(tts.provider);
+    const ja = languagePlugins.get('ja');
+    const req = {
+      tts: tts.provider,
+      mediaDir,
+      log: current!.app.log,
+      limiter: new AttemptLimiter({ limit: 1, windowMs: 60_000 }),
+      userId: 1,
+    };
+    const first = await spokenClip(req, ja, { text: '一', reading: 'いち' });
+    await expect(spokenClip(req, ja, { text: '二', reading: 'に' })).rejects.toMatchObject({
+      code: 'rate_limited',
+    });
+    expect(tts.calls).toHaveLength(1);
+    // The limiter is spent, yet the stored clip is still served.
+    await expect(spokenClip(req, ja, { text: '一', reading: 'いち' })).resolves.toEqual(first);
+    expect(tts.calls).toHaveLength(1);
   });
 
   it('sends each provider to its own engine (#567)', async () => {
