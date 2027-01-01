@@ -538,6 +538,10 @@ test('the cursive mode only asks to trace cursive letters, each at most once a s
     const keys = exercises.map((e) => (e.payload as { itemKey: string }).itemKey);
     expect(new Set(keys).size).toBe(keys.length);
   }
+  // Past 66 a second shuffle starts, so every letter comes once before any comes twice.
+  const long = mode.generate(70).exercises.map((e) => (e.payload as { itemKey: string }).itemKey);
+  expect(long).toHaveLength(70);
+  expect(new Set(long.slice(0, 66)).size).toBe(66);
 });
 
 test("only the server plugin carries the letters' stroke paths (FR-273)", () => {

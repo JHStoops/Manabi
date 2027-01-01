@@ -110,7 +110,7 @@ export const CURSIVE_STROKES: Readonly<Record<string, readonly string[]>> = {
   // У: left arm down, round the bottom and up to the top right; right stem down through the descender, looping left and up to a flick
   'ru:cursive:У': [
     'M54,17 C51,26.3 46,40.8 45,45 S43.6,55 44,58 S46.1,64.6 48,66 S53,67.1 55,66 S66.2,58.1 70,54 S76.8,44.4 79,40 S83.5,28.6 84,26 S83.3,20.7 83,18',
-    'M81,18 C79.3,22 76.9,25.8 76,30 S69.3,71.4 68,76 S62.7,85.3 60,88 S53,93.7 50,94 S44.3,91.9 42,90 S36.1,83.8 35,82 S33.7,78 33,76',
+    'M81,18 C79.3,22 76.9,25.8 76,30 S69.3,71.4 68,76 S62.7,85.3 60,88 S53,95.7 50,96 S44.3,93.6 42,91.5 S36.1,84 35,82 S33.7,78 33,76',
   ],
   // Ф: stem down through the descender; oval from the top, counterclockwise
   'ru:cursive:Ф': [
@@ -124,8 +124,7 @@ export const CURSIVE_STROKES: Readonly<Record<string, readonly string[]>> = {
   ],
   // Ц: one stroke: left stem down, round the bottom and up to the top right, then down the right stem into the tail
   'ru:cursive:Ц': [
-    'M47,17 C46,23 45.4,29.1 44,35 S39.4,49.4 38,55 S35.3,66.7 35,72 S35.1,84.8 36,88 S39.4,95.2 42,96 S47.4,94.1 49,92 S56.3,78.7 60,72',
-    'M75,18 C69.3,39.3 59,77.8 58,82 S57.3,90.7 57,95 C61,94.2 66.4,92.4 69,92.5 S74.1,94.6 76,96 S79.8,99.5 81,101 S83,104.3 84,106',
+    'M47,17 C46,23 45.4,29.1 44,35 S39.4,49.4 38,55 S35.3,66.7 35,72 S35.1,84.8 36,88 S39.4,95.2 42,96 S47.4,94.1 49,92 S56.3,78.7 60,72 C64,58 69,36 75,18 C69.3,39.3 59,77.8 58,82 S57.3,90.7 57,95 C61,94.2 66.4,92.4 69,92.5 S74.1,94.6 76,96 S79.8,99.5 81,101 S83,104.3 84,106',
   ],
   // Ч: left arm down, curving right into the right stem; right stem down with a hook
   'ru:cursive:Ч': [
@@ -283,10 +282,10 @@ export const CURSIVE_STROKES: Readonly<Record<string, readonly string[]>> = {
   'ru:cursive:ц': [
     'M46.6,55.6 C44.4,65.1 40.4,81.4 40,84 S39.6,90.2 40.6,92 S43.9,95.2 46,95 S50.4,92.8 52,91 S57.1,83.5 59,80 S62.6,72.8 64,69 S66.7,60.1 68,55.6 C66,65.1 62.9,80.5 62,84 S59.3,90.7 58,94 L71,84 C71.3,88.7 72.5,95.8 72,98.1 S69,101.8 67,103.1 S62,105.9 60,106.2 S55.8,105.9 54,105 S49.3,101.2 47,99.4',
   ],
-  // ч: left arm down, curving right into the top of the right stem; right stem down with a hook
+  // ч: left arm down; bar from the top of the arm to the top right, then the right stem down with a hook
   'ru:cursive:ч': [
-    'M42.5,70 C42.3,68 41.8,66 42,64 S43.2,59.3 44,58 S46,54.5 47.5,55 S51.6,60.2 53,61 S56.5,61.7 58,61 S62.7,57 65,55',
-    'M66,56 C62.3,61.7 57.1,68 55,73 S52.1,87.5 52,89 S52.2,92.3 53,93.5 S55.2,96 56.7,96 S59.9,94.8 61,93.5 S64.8,87.2 66.7,84',
+    'M47.5,55 C46,54.5 44.7,57 44,58 S42.1,62 42,64 S42.3,68 42.5,70',
+    'M47.5,55 C49,56 51.6,60.2 53,61 S56.5,61.7 58,61 S62.7,57 65,55 L66,56 C62.3,61.7 57.1,68 55,73 S52.1,87.5 52,89 S52.2,92.3 53,93.5 S55.2,96 56.7,96 S59.9,94.8 61,93.5 S64.8,87.2 66.7,84',
   ],
   // ш: one stroke: left stem down and up to the middle top, middle stem down and up to the right top, right stem down with a hook
   'ru:cursive:ш': [
