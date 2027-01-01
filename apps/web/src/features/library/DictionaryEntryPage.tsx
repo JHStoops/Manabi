@@ -8,7 +8,7 @@ import { AnnotatedText } from '../text/AnnotatedText';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
 import { BackLink, useBackState } from './BackLink';
-import { Header, ItemPage } from './layout';
+import { Header, ItemPage, TitleRow } from './layout';
 import { SentenceCredit } from './SentenceCredit';
 import { useLoaded } from '../useLoaded';
 import { PageTitle } from '../../state/pageTitle';
@@ -77,7 +77,14 @@ export default function DictionaryEntryPage() {
         <Header>
           <div>
             <PageTitle title={entry.written} />
-            <h1 lang={plugin.code}>{entry.written}</h1>
+            <TitleRow>
+              <h1 lang={plugin.code}>{entry.written}</h1>
+              <SpeakerButtons
+                reading={entry.reading}
+                what="word"
+                owner={{ type: 'entry', id: entry.id }}
+              />
+            </TitleRow>
             {entry.reading !== entry.written && (
               <Reading lang={plugin.code}>{entry.reading}</Reading>
             )}
@@ -88,11 +95,6 @@ export default function DictionaryEntryPage() {
               </p>
             )}
           </div>
-          <SpeakerButtons
-            reading={entry.reading}
-            what="word"
-            owner={{ type: 'entry', id: entry.id }}
-          />
         </Header>
         <section aria-labelledby="word-meanings">
           <h2 id="word-meanings">{t('library.meanings')}</h2>
@@ -109,6 +111,7 @@ export default function DictionaryEntryPage() {
         </section>
         {sentence && (
           <section aria-labelledby="word-example">
+            <SentenceCredit credit={sentence.credit} />
             <h2 id="word-example">{t('library.example')}</h2>
             <Example>
               <AnnotatedText plugin={plugin} tiles={sentence.tokens} text={sentence.text} />
@@ -118,9 +121,7 @@ export default function DictionaryEntryPage() {
               what="example"
               owner={{ type: 'sentence', id: sentence.id }}
             />
-            <SentenceCredit credit={sentence.credit} side="sentence" />
             <p>{sentence.translation}</p>
-            <SentenceCredit credit={sentence.credit} side="translation" />
           </section>
         )}
       </ItemPage>

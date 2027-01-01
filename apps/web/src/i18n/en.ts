@@ -9,6 +9,7 @@ export const en = {
   },
   nav: {
     // FR-261
+    addCourse: 'Add a course',
     course: 'Course',
     courseFailed: 'Could not switch the course.',
     label: 'Main',
@@ -102,7 +103,10 @@ export const en = {
   },
   // FR-239: the source credit next to an imported sentence and its translation.
   credit: {
-    line: '{{source}} #{{id}} by {{owner}} ({{licence}})',
+    show: 'Sentence credits',
+    sentence: 'Sentence:',
+    translation: 'Translation:',
+    line: '{{source}} #{{id}} by {{owner}}',
     contributors: '{{source}} contributors',
     edited: ', edited by Manabi',
     sources: { tatoeba: 'Tatoeba' },
@@ -252,6 +256,7 @@ export const en = {
     newList: 'New list…',
     createAndAdd: 'Create and add',
     added: 'Added to {{name}}.',
+    dismiss: 'Close',
     taught: 'Taught in this lesson',
   },
   // FR-248: study kanji by component (Library), the component page and the session's intro.
