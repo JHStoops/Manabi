@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -6,23 +14,31 @@ import type { DefineResult, Item, LanguagePlugin, Tile } from '@manabi/core';
 import { X } from 'lucide-react';
 import { floating, tapTarget } from '../../theme';
 import { AddToList } from '../library/AddToList';
+import { SpeakerButtons } from '../audio/SpeakerButton';
+import { SpeechContext, SpeechProvider } from '../audio/speech';
 
-// FR-093 (#76): the card a tapped word or phrase opens, over the bottom of the screen.
+// FR-093 (#76): the card a tapped word or phrase opens, next to the tapped word, kept on screen, with speech buttons (FR-135).
+
+/** The tapped word's box in document coordinates. */
+export interface Anchor {
+  left: number;
+  top: number;
+  bottom: number;
+}
+
+const GAP = 8;
+const MARGIN = 12;
 
 const Panel = styled.div`
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  position: absolute;
   z-index: 20;
   ${({ theme }) => floating(theme)};
-  width: min(480px, calc(100% - ${({ theme }) => theme.spacing(6)}));
-  margin: 0 auto max(${({ theme }) => theme.spacing(4)}, env(safe-area-inset-bottom));
+  width: min(480px, calc(100vw - ${MARGIN * 2}px));
   padding: ${({ theme }) => theme.spacing(5)};
   border-radius: ${({ theme }) => theme.radii.large};
   /* WCAG 1.4.10: on a short or zoomed screen the card scrolls, its menu opening inside it. */
   @media (max-height: 480px) {
-    max-height: calc(100dvh - ${({ theme }) => theme.spacing(8)});
+    max-height: calc(100dvh - ${MARGIN * 2}px);
     overflow-y: auto;
   }
   h2 {
@@ -82,6 +98,7 @@ export function WordCard({
   plugin,
   tiles,
   index,
+  anchor,
   defined,
   failed,
   onClose,
@@ -90,12 +107,37 @@ export function WordCard({
   tiles: readonly Tile[];
   /** The tapped tile. */
   index: number;
+  anchor: Anchor;
   /** Undefined while loading. */
   defined: DefineResult | undefined;
   failed: boolean;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const panelRef = useRef<HTMLDivElement>(null);
+  // A word of the phrase, picked from the phrase's card.
+  const [word, setWord] = useState<number | null>(null);
+  // Below the word, or above it when there is no room below.
+  const [up, setUp] = useState(false);
+  const [resized, onResize] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  // Absolute in document coordinates, so scrolling needs no work; placed again after each render
+  // (the card's height changes as it loads) and on resize.
+  useLayoutEffect(() => {
+    const el = panelRef.current!;
+    const { scrollX, scrollY, innerHeight } = window;
+    const { offsetWidth: w, offsetHeight: h } = el;
+    const room = innerHeight - (anchor.bottom - scrollY) - GAP - h >= 0;
+    const fitsAbove = anchor.top - scrollY - GAP - h >= 0;
+    const above = !room && fitsAbove;
+    const wide = document.documentElement.clientWidth;
+    el.style.top = `${above ? anchor.top - h - GAP : anchor.bottom + GAP}px`;
+    el.style.left = `${Math.max(scrollX + MARGIN, Math.min(anchor.left, scrollX + wide - w - MARGIN))}px`;
+    setUp(above);
+  }, [anchor, resized, defined, failed, word]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const links = useContext(LibraryLinksContext);
   // Escape closes the card wherever focus is (the card does not trap it).
@@ -106,8 +148,6 @@ export function WordCard({
     document.addEventListener('keydown', escape);
     return () => document.removeEventListener('keydown', escape);
   }, []);
-  // A word of the phrase, picked from the phrase's card.
-  const [word, setWord] = useState<number | null>(null);
   useEffect(() => closeRef.current?.focus(), [word]);
   const phrase =
     word === null ? defined?.phrases.find((p) => p.start <= index && index < p.end) : undefined;
@@ -125,6 +165,13 @@ export function WordCard({
       <>
         <h2 lang={plugin.code}>{term}</h2>
         {reading && reading !== term && <p lang={plugin.code}>{reading}</p>}
+        {(fields || tile) && (
+          <SpeakerButtons
+            reading={fields?.spoken ?? tile!.reading}
+            what="word"
+            owner={item ? { type: 'item', id: item.id } : null}
+          />
+        )}
         <p>{fields?.meaning ?? t('wordCard.unknown')}</p>
         {item && (
           <Row>
@@ -133,8 +180,8 @@ export function WordCard({
                 {t('wordCard.open')}
               </Link>
             )}
-            {/* FR-250: the card sits at the bottom of the screen, so the menu opens upward. */}
-            <AddToList itemKey={item.key} label={term} up />
+            {/* FR-250: the menu opens upward only when the card sits above the word. */}
+            <AddToList itemKey={item.key} label={term} up={up} />
           </Row>
         )}
       </>
@@ -163,12 +210,18 @@ export function WordCard({
     body = show(defined.tiles[at] ?? null, tiles[at]);
   }
 
-  return (
-    <Panel role="dialog" aria-label={t('wordCard.label')}>
+  const panel = (
+    <Panel ref={panelRef} role="dialog" aria-label={t('wordCard.label')}>
       <Close ref={closeRef} type="button" aria-label={t('wordCard.close')} onClick={onClose}>
         <X size={22} aria-hidden="true" />
       </Close>
       {body}
     </Panel>
+  );
+  // Pages with speech already provide it; the rest get it here.
+  return useContext(SpeechContext) ? (
+    panel
+  ) : (
+    <SpeechProvider locale={plugin.ttsVoice.locale}>{panel}</SpeechProvider>
   );
 }

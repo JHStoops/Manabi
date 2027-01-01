@@ -245,6 +245,31 @@ describe('AnnotatedText word cards', () => {
     });
   });
 
+  it('places the card by the tapped word in document coordinates', async () => {
+    mountTappable(phraseTiles);
+    await act(() => Promise.resolve());
+    window.scrollX = 0;
+    window.scrollY = 300;
+    window.innerHeight = 800;
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      value: 1000,
+      configurable: true,
+    });
+    jest
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ left: 40, top: 100, bottom: 120 } as DOMRect);
+    try {
+      fireEvent.click(screen.getByText('水'));
+      const shown = await card();
+      // bottom 120 + scroll 300 + gap 8
+      expect(shown.style.top).toBe('428px');
+      expect(shown.style.left).toBe('40px');
+    } finally {
+      jest.restoreAllMocks();
+      window.scrollY = 0;
+    }
+  });
+
   it('opens with Enter or Space, and Escape closes it back to the word', async () => {
     mountTappable(phraseTiles.slice(0, 1).map((t) => ({ ...t, surface: '水', reading: '水' })));
     const tile = screen.getByRole('button', { name: '水' });

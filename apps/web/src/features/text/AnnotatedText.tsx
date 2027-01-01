@@ -7,6 +7,7 @@ import type { DefineResult, LanguagePlugin, Tile } from '@manabi/core';
 import type { ApiClient } from '@manabi/api-client';
 import { useApi, useSettings, useUserId } from '../../state/session';
 import { WordCard } from './WordCard';
+import type { Anchor } from './WordCard';
 
 const Text = styled.span<{ large: boolean }>`
   font-size: ${({ large }) => (large ? '1.25em' : '1em')};
@@ -107,7 +108,7 @@ export function AnnotatedText({
   const api = useApi();
   const key = JSON.stringify([plugin.code, tiles]);
   // Card state belongs to the text it was opened on, so a page showing new text starts closed.
-  const [open, setOpen] = useState<{ key: string; index: number } | null>(null);
+  const [open, setOpen] = useState<{ key: string; index: number; anchor: Anchor } | null>(null);
   const [defined, setDefined] = useState<{ key: string; result: DefineResult }>();
   const [failed, setFailed] = useState(false);
   const words = useRef<(HTMLSpanElement | null)[]>([]);
@@ -134,7 +135,17 @@ export function AnnotatedText({
   function tap(index: number) {
     closeOpenCard?.();
     closeOpenCard = () => setOpen(null);
-    setOpen({ key, index });
+    // Document coordinates, so the card stays with the word when the page scrolls.
+    const { left, top, bottom } = words.current[index]!.getBoundingClientRect();
+    setOpen({
+      key,
+      index,
+      anchor: {
+        left: left + window.scrollX,
+        top: top + window.scrollY,
+        bottom: bottom + window.scrollY,
+      },
+    });
     setFailed(false);
     lookUp(api, `${userId}:${key}`, plugin.code, tiles).then(
       (result) => setDefined({ key, result }),
@@ -198,20 +209,21 @@ export function AnnotatedText({
   });
   if (placed) parts.push(text!.slice(shown));
 
-  const card = open?.key === key ? open.index : null;
+  const card = open?.key === key ? open : null;
   return (
     <Text lang={plugin.code} large={targetTextSize === 'large'}>
       {parts}
       {card !== null &&
         createPortal(
           <WordCard
-            key={card}
+            key={card.index}
             plugin={plugin}
             tiles={tiles}
-            index={card}
+            index={card.index}
+            anchor={card.anchor}
             defined={defined?.key === key ? defined.result : undefined}
             failed={failed}
-            onClose={() => close(card)}
+            onClose={() => close(card.index)}
           />,
           document.body,
         )}
