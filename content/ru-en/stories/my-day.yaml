@@ -1,0 +1,91 @@
+key: ru-en:story:my-day
+title: My day
+icon: 🌅
+recommendedFrom: ru-en:a1:my-day
+credit:
+  source: Written for Manabi by the course owner
+  licence: MIT
+paragraphs:
+  - - text: Я встаю в семь часов.
+      translation: I get up at seven o'clock.
+      grammar: [ru:grammar:present-tense, ru:grammar:v-chas]
+      tiles:
+        - { surface: Я, base: я, reading: Я, item: ru:word:я }
+        - { surface: встаю, base: вставать, reading: вста́ю, item: ru:word:вставать }
+        - { surface: в, base: в, reading: в, item: ru:word:в }
+        - { surface: семь, base: семь, reading: семь, item: ru:word:семь }
+        - { surface: часов, base: час, reading: часо́в, item: ru:word:час }
+    - text: Потом я умываюсь и одеваюсь.
+      translation: Then I wash and get dressed.
+      grammar: [ru:grammar:reflexive-verbs, ru:grammar:present-tense]
+      tiles:
+        - { surface: Потом, base: потом, reading: Пото́м, item: ru:word:потом }
+        - { surface: я, base: я, reading: я, item: ru:word:я }
+        - { surface: умываюсь, base: умываться, reading: умыва́юсь, item: ru:word:умываться }
+        - { surface: и, base: и, reading: и, item: ru:word:и }
+        - { surface: одеваюсь, base: одеваться, reading: одева́юсь, item: ru:word:одеваться }
+  - - text: Я завтракаю дома.
+      translation: I have breakfast at home.
+      grammar: [ru:grammar:present-tense]
+      tiles:
+        - { surface: Я, base: я, reading: Я, item: ru:word:я }
+        - { surface: завтракаю, base: завтракать, reading: за́втракаю, item: ru:word:завтракать }
+        - { surface: дома, base: дома, reading: до́ма, item: ru:word:дома }
+    - text: Я ем бутерброд и пью чай.
+      translation: I eat a sandwich and drink tea.
+      grammar: [ru:grammar:est-pit, ru:grammar:accusative-singular]
+      tiles:
+        - { surface: Я, base: я, reading: Я, item: ru:word:я }
+        - { surface: ем, base: есть, reading: ем, item: ru:word:есть }
+        - { surface: бутерброд, base: бутерброд, reading: бутербро́д, item: ru:word:бутерброд }
+        - { surface: и, base: и, reading: и, item: ru:word:и }
+        - { surface: пью, base: пить, reading: пью, item: ru:word:пить }
+        - { surface: чай, base: чай, reading: чай, item: ru:word:чай }
+  - - text: Утром я учусь в университете.
+      translation: In the morning I study at the university.
+      grammar: [ru:grammar:present-tense, ru:grammar:prepositional-singular]
+      tiles:
+        - { surface: Утром, base: утром, reading: У́тром, item: ru:word:утром }
+        - { surface: я, base: я, reading: я, item: ru:word:я }
+        - { surface: учусь, base: учиться, reading: учу́сь, item: ru:word:учиться }
+        - { surface: в, base: в, reading: в, item: ru:word:в }
+        - {
+            surface: университете,
+            base: университет,
+            reading: университе́те,
+            item: ru:word:университет,
+          }
+    - text: Днём я обедаю дома.
+      translation: In the afternoon I have lunch at home.
+      grammar: [ru:grammar:present-tense]
+      tiles:
+        - { surface: Днём, base: днём, reading: Днём, item: ru:word:днём }
+        - { surface: я, base: я, reading: я, item: ru:word:я }
+        - { surface: обедаю, base: обедать, reading: обе́даю, item: ru:word:обедать }
+        - { surface: дома, base: дома, reading: до́ма, item: ru:word:дома }
+  - - text: Вечером я читаю книгу.
+      translation: In the evening I read a book.
+      grammar: [ru:grammar:present-tense, ru:grammar:accusative-singular]
+      tiles:
+        - { surface: Вечером, base: вечером, reading: Ве́чером, item: ru:word:вечером }
+        - { surface: я, base: я, reading: я, item: ru:word:я }
+        - { surface: читаю, base: читать, reading: чита́ю, item: ru:word:читать }
+        - { surface: книгу, base: книга, reading: кни́гу, item: ru:word:книга }
+    - text: Ночью я всегда сплю.
+      translation: At night I always sleep.
+      grammar: [ru:grammar:word-order-adverbs, ru:grammar:present-tense]
+      tiles:
+        - { surface: Ночью, base: ночью, reading: Но́чью, item: ru:word:ночью }
+        - { surface: я, base: я, reading: я, item: ru:word:я }
+        - { surface: всегда, base: всегда, reading: всегда́, item: ru:word:всегда }
+        - { surface: сплю, base: спать, reading: сплю, item: ru:word:спать }
+questions:
+  - prompt: What time does the narrator get up?
+    answer: At seven
+    wrong: [At six, At eight, At nine]
+  - prompt: Where does the narrator study?
+    answer: At the university
+    wrong: [At school, At the library, At the hospital]
+  - prompt: What does the narrator do in the evening?
+    answer: Reads a book
+    wrong: [Watches a film, Writes a letter, Listens to music]

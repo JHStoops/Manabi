@@ -1,6 +1,6 @@
 # Authoring the es-en content pack
 
-This course has no topics, stories or blocked words yet. Its example sentences come from Tatoeba, and
+This course has no blocked words yet. Topics and stories follow the Japanese guide. Its example sentences come from Tatoeba, and
 `sentences.yaml` adds one for each word that Tatoeba's import leaves without any (`manabi pack gaps
 es-en` lists them). They are `unreviewed` until a fluent speaker has read them.
 
