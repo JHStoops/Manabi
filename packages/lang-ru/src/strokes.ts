@@ -1,3 +1,5 @@
+// Copyright (c) 2004-2025 SIL Global  (https://www.sil.org/)
+// Licensed under the SIL Open Font License, Version 1.1, https://openfontlicense.org
 // Print-handwriting stroke data for the Russian alphabet (#645), traced along the middle of the glyph strokes of SIL Andika (SIL OFL 1.1).
 // Each entry is one letter: its strokes in writing order, each a single SVG centerline path drawn in writing
 // direction, in the KanjiVG 109x109 box (y down): capitals y 15..95, lowercase x-height y 39..95,
@@ -183,11 +185,12 @@ export const PRINT_STROKES: Readonly<Record<string, readonly string[]>> = {
   ],
   // г: stem down; top bar left to right
   'ru:letter:г': ['M39.3,43.8 L39.3,91.2', 'M38,44.2 L71.5,44.2'],
-  // д: left leg down from the top, curving left; right leg down; base left to right with a foot down at each end
+  // д: left leg down from the bar's left end, curving left; top bar left to right; right stem down; base from the left foot's bottom up, across to the right and down the right foot
   'ru:letter:д': [
-    'M51.4,43.5 L34.8,91.6',
-    'M73.1,43.2 L72.9,91.6',
-    'M25.7,102.1 L28.6,90.9 L80.4,91.1 L83.3,102.1',
+    'M49.5,44.2 C49,46.4 48.3,51.9 46.8,57.5 C45.3,63.1 42.2,72.2 40.3,77.8 C38.4,83.4 36.3,88.9 35.5,91.1',
+    'M49.5,44.2 L73.2,44.2',
+    'M73.2,44.2 L72.8,91.1',
+    'M26.8,102.1 L27.2,91.1 L81.6,91.1 L82.2,102.1',
   ],
   // е: bar left to right; then counterclockwise round up, over and down to the bottom right
   'ru:letter:е': [

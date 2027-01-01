@@ -74,6 +74,7 @@ test('no character study; stress marks as annotations; the alphabet as keys (FR-
   expect(russian.features).toEqual({
     characterStudy: false,
     strokeDrawing: false,
+    letterTracing: true,
     readingAnnotations: true,
     inputConversion: false,
   });

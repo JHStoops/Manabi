@@ -99,6 +99,8 @@ export interface LanguageFeatures {
   characterStudy: boolean;
   /** Stroke order drawing practice. */
   strokeDrawing: boolean;
+  /** FR-273: tracing of letters that are no items (no stroke data rows), which FR-074 can turn off. */
+  letterTracing?: boolean;
   /** Reading annotations such as furigana. */
   readingAnnotations: boolean;
   /** Converting typed input (e.g. romaji to kana). */

@@ -1,5 +1,10 @@
 import type { Pool } from 'pg';
-import { DRILL_EXERCISES, practiceModeSessionSchema, practiceModeStateSchema } from '@manabi/core';
+import {
+  DRAWING_EXERCISE_TYPES,
+  DRILL_EXERCISES,
+  practiceModeSessionSchema,
+  practiceModeStateSchema,
+} from '@manabi/core';
 import type {
   DrillState,
   PracticeMode,
@@ -18,7 +23,7 @@ import { getLessonPath } from '../courses/service';
 import type { LessonPath } from '../courses/service';
 import { finishPractice, practisedCourse } from './completion';
 import type { Finishing } from './completion';
-import { toItem, withSessionClips } from './exercises';
+import { drawingOn, toItem, withSessionClips } from './exercises';
 import * as q from './queries';
 
 // The practice modes a language plugin offers (FR-246, FR-249).
@@ -191,7 +196,13 @@ export async function startPracticeModeSession(
             ).map((r) => ({ item: toItem(r), learned: r.learned }))
           : [],
     };
-    const { exercises, cards } = mode.generate(mode.exercises ?? DRILL_EXERCISES, context);
+    const generated = mode.generate(mode.exercises ?? DRILL_EXERCISES, context);
+    const cards = generated.cards;
+    // FR-074: drawing exercises drop out when the learner has drawing off.
+    // shortcut: the session is then shorter by the dropped ones, not refilled; refill if it feels thin.
+    const exercises = (await drawingOn(client, userId))
+      ? generated.exercises
+      : generated.exercises.filter((e) => !DRAWING_EXERCISE_TYPES.includes(e.type));
     // FR-266: a mode on learned items has none to ask about yet.
     if (exercises.length === 0) {
       throw new AppError(
