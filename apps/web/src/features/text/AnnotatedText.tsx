@@ -198,20 +198,21 @@ export function AnnotatedText({
   });
   if (placed) parts.push(text!.slice(shown));
 
-  const card = open?.key === key ? open.index : null;
+  const card = open?.key === key ? open : null;
   return (
     <Text lang={plugin.code} large={targetTextSize === 'large'}>
       {parts}
       {card !== null &&
         createPortal(
           <WordCard
-            key={card}
+            key={card.index}
             plugin={plugin}
             tiles={tiles}
-            index={card}
+            index={card.index}
+            anchor={words.current[card.index]!}
             defined={defined?.key === key ? defined.result : undefined}
             failed={failed}
-            onClose={() => close(card)}
+            onClose={() => close(card.index)}
           />,
           document.body,
         )}
