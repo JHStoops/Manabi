@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SUPPLEMENTARY_PAGE_SIZE } from '@manabi/core';
 import type { BlockedWord, SupplementaryWord } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { Form, Section, scrollable } from './ui';
@@ -12,6 +13,9 @@ export function SupplementaryWordsPanel() {
   const { t } = useTranslation();
   const api = useApi();
   const [words, setWords] = useState<SupplementaryWord[]>([]);
+  const [levels, setLevels] = useState<string[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
   const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   const [filter, setFilter] = useState('');
@@ -24,13 +28,31 @@ export function SupplementaryWordsPanel() {
 
   const fail = useCallback((err: unknown) => setMessage(apiErrorMessage(t, err)), [t]);
   const load = useCallback(
-    () =>
+    (stale?: { current: boolean }) =>
       api
-        .GET('/api/v1/authoring/word-lists/supplementary-words')
-        .then((b) => setWords(b.words), fail),
-    [api, fail],
+        .GET('/api/v1/authoring/word-lists/supplementary-words', {
+          params: { query: { page, ...(filter ? { level: filter } : {}) } },
+        })
+        .then((b) => {
+          // An older page's answer that lands after a newer request is dropped.
+          if (stale?.current) return;
+          // The last word of the page was removed: step back (the page change reloads).
+          if (b.words.length === 0 && page > 1) return setPage(page - 1);
+          // #391: the filtered level has no words left: back to all levels.
+          if (filter && !b.levels.includes(filter)) return setFilter('');
+          setWords(b.words);
+          setTotal(b.total);
+          setLevels(b.levels);
+        }, fail),
+    [api, fail, page, filter],
   );
-  useEffect(() => void load(), [load]);
+  useEffect(() => {
+    const stale = { current: false };
+    void load(stale);
+    return () => {
+      stale.current = true;
+    };
+  }, [load]);
 
   // WCAG 2.4.3: Edit opens the form above the table, so the focus goes there.
   const firstField = useRef<HTMLInputElement>(null);
@@ -38,8 +60,7 @@ export function SupplementaryWordsPanel() {
     if (editing !== null) firstField.current?.focus();
   }, [editing]);
 
-  const levels = [...new Set(words.map((w) => w.level))].sort();
-  const shown = filter && levels.includes(filter) ? words.filter((w) => w.level === filter) : words;
+  const pages = Math.max(1, Math.ceil(total / SUPPLEMENTARY_PAGE_SIZE));
 
   function reset() {
     setEditing(null);
@@ -157,7 +178,10 @@ export function SupplementaryWordsPanel() {
         {t('admin.wordLists.level')}{' '}
         <select
           value={levels.includes(filter) ? filter : ''}
-          onChange={(e) => setFilter(e.target.value)}
+          onChange={(e) => {
+            setFilter(e.target.value);
+            setPage(1);
+          }}
         >
           <option value="">{t('admin.wordLists.allLevels')}</option>
           {levels.map((l) => (
@@ -167,7 +191,7 @@ export function SupplementaryWordsPanel() {
           ))}
         </select>
       </label>
-      {shown.length === 0 ? (
+      {words.length === 0 ? (
         <p>{t('admin.wordLists.noSupplementary')}</p>
       ) : (
         <Table>
@@ -182,7 +206,7 @@ export function SupplementaryWordsPanel() {
             </tr>
           </thead>
           <tbody>
-            {shown.map((w) => (
+            {words.map((w) => (
               <tr key={w.id}>
                 <td>{w.course}</td>
                 <td>{w.level}</td>
@@ -213,6 +237,25 @@ export function SupplementaryWordsPanel() {
             ))}
           </tbody>
         </Table>
+      )}
+      {pages > 1 && (
+        <nav aria-label={t('admin.wordLists.pages')}>
+          <Button
+            variant="secondary"
+            aria-disabled={page <= 1}
+            onClick={() => page > 1 && setPage(page - 1)}
+          >
+            {t('admin.wordLists.previous')}
+          </Button>{' '}
+          <span role="status">{t('admin.wordLists.pageOf', { page, pages })}</span>{' '}
+          <Button
+            variant="secondary"
+            aria-disabled={page >= pages}
+            onClick={() => page < pages && setPage(page + 1)}
+          >
+            {t('admin.wordLists.next')}
+          </Button>
+        </nav>
       )}
     </Section>
   );
