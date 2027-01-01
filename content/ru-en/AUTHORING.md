@@ -1,6 +1,6 @@
 # Authoring the ru-en content pack
 
-This course has no topics, stories or blocked words yet. Its example sentences come from Tatoeba, and
+This course has no blocked words yet. Its topics (A1 and A2 words) and two stories are hand-written. Its example sentences come from Tatoeba, and
 `sentences.yaml` adds one for each word that Tatoeba's import leaves without any (`manabi pack gaps
 ru-en` lists them). They are `unreviewed` until a fluent speaker has read them.
 
