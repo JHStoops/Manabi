@@ -14,11 +14,13 @@ const Text = styled.span<{ large: boolean }>`
 
 /**
  * FR-093: a tappable word, marked without color by a dotted underline (NFR-31). A text of one
- * word (an item in a list) is a 44 px tap target (IF-03); words in running text are exempt.
+ * word (an item in a list) is a 44 px tap target (IF-03); words in running text are exempt. A
+ * word right after another (no space in Japanese) gets a gap, so the two underlines stay apart.
  */
-const Word = styled.span<{ single: boolean }>`
+const Word = styled.span<{ single: boolean; adjacent: boolean }>`
   ${({ single, theme }) => single && tapTarget(theme)};
   ${({ single }) => single && 'display: inline-flex; align-items: center;'}
+  ${({ adjacent }) => adjacent && 'margin-inline-start: 0.2em;'}
   cursor: pointer;
   text-decoration: underline dotted;
   text-underline-offset: 0.25em;
@@ -147,6 +149,7 @@ export function AnnotatedText({
   let shown = 0; // how much of `text` is shown
   let offset = 0; // the tile's start in the tiles joined, where annotations count from
   tiles.forEach((tile, index) => {
+    const adjacent = index > 0 && (!placed || placed[index] === shown);
     if (placed) {
       if (placed[index]! > shown) parts.push(text!.slice(shown, placed[index]));
       shown = placed[index]! + tile.surface.length;
@@ -180,6 +183,7 @@ export function AnnotatedText({
           words.current[index] = el;
         }}
         single={tiles.length === 1}
+        adjacent={adjacent}
         role="button"
         aria-haspopup="dialog"
         tabIndex={0}

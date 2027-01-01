@@ -22,14 +22,19 @@ const tiles: Tile[] = [
 ];
 const learned = ['ja:kanji:水'];
 
-async function mount(settings: Partial<LearnerSettings>, plugin = japanese, shown = tiles) {
+async function mount(
+  settings: Partial<LearnerSettings>,
+  plugin = japanese,
+  shown = tiles,
+  text?: string,
+) {
   const user = { id: 1, settings: learnerSettingsSchema.parse(settings) } as User;
   const api = { GET: () => Promise.resolve(user) } as unknown as ApiClient;
   const { container } = render(
     <ApiContext.Provider value={api}>
       <ThemeProvider theme={sakuraLight}>
         <SessionProvider>
-          <AnnotatedText plugin={plugin} tiles={shown} learnedKeys={learned} />
+          <AnnotatedText plugin={plugin} tiles={shown} text={text} learnedKeys={learned} />
         </SessionProvider>
       </ThemeProvider>
     </ApiContext.Provider>,
@@ -77,6 +82,31 @@ describe('AnnotatedText', () => {
       'Всё',
       'города́',
     ]);
+  });
+
+  it('gaps adjacent words, not the first, without adding text (FR-093)', async () => {
+    const t = (surface: string): Tile => ({ surface, base: surface, reading: surface });
+    const ws = [t('どう'), t('した'), t('?')];
+    for (const text of [undefined, 'どうした?']) {
+      const el = await mount({ readingAnnotations: 'never' }, japanese, ws, text);
+      const words = [...el.querySelectorAll('[role="button"]')];
+      expect(words.map((w) => getComputedStyle(w).marginInlineStart)).toEqual([
+        '',
+        '0.2em',
+        '0.2em',
+      ]);
+      expect(el.textContent).toBe('どうした?');
+      expect(words[1]!.textContent).toBe('した');
+      cleanup();
+    }
+  });
+
+  it('puts no gap after a space in the text', async () => {
+    const t = (surface: string): Tile => ({ surface, base: surface, reading: surface });
+    const el = await mount({}, japanese, [t('hola'), t('amigo')], 'hola amigo');
+    const words = [...el.querySelectorAll('[role="button"]')];
+    expect(words.map((w) => getComputedStyle(w).marginInlineStart)).toEqual(['', '']);
+    expect(el.textContent).toBe('hola amigo');
   });
 
   it('applies the large text size', async () => {
