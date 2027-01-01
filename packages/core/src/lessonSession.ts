@@ -174,7 +174,7 @@ export const TEACHING_CARD_MAX_WORDS = 3;
 
 /**
  * FR-091, Product Spec section 6: a grammar lesson's authored exercises in this order:
- * recognition (EX-01), formation (EX-05, EX-10), production (EX-06, EX-03), tracing (EX-11, FR-272), then one listening
+ * recognition (EX-01), formation (EX-05, EX-10), production (EX-06, EX-03), tracing (EX-11, FR-273), then one listening
  * exercise (EX-07). Authored exercises of other types are left out.
  */
 export const GRAMMAR_EXERCISE_ORDER: readonly string[] = [

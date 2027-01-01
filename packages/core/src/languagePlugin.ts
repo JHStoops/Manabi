@@ -521,7 +521,7 @@ export interface LanguagePlugin {
   /** #290: the language's practice modes, in menu order. Absent: none. */
   practiceModes?: readonly PracticeMode[];
   /**
-   * FR-272: centreline SVG paths (KanjiVG's 109 x 109 box), one per stroke in writing order, by
+   * FR-273: centreline SVG paths (KanjiVG's 109 x 109 box), one per stroke in writing order, by
    * stroke key (`ru:letter:К`), for characters that have no `stroke_data` row. Set on the server's
    * plugin only, so the browser bundle does not ship them.
    */

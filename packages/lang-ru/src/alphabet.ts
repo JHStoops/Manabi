@@ -115,7 +115,7 @@ function choice(prompt: string, target: Letter, text: (letter: Letter) => string
   return { type: CHOICE_TYPE, payload };
 }
 
-/** FR-272: trace the letter, upper or lower case (print only; its strokes are the server plugin's). */
+/** FR-273: trace the letter, upper or lower case (print only; its strokes are the server plugin's). */
 function trace({ letter }: Letter): Exercise {
   const character = shuffle(letter.split(' '))[0]!;
   return { type: STROKE_TRACE_TYPE, payload: { itemKey: `ru:letter:${character}`, character } };

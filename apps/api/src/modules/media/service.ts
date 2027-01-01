@@ -209,7 +209,7 @@ export async function getStrokes(db: Queryable, itemKey: string): Promise<Stroke
 
 const converted = new Map<string, StrokeData>();
 
-/** FR-272: the stroke data of a character that only the language's plugin draws (no database row). */
+/** FR-273: the stroke data of a character that only the language's plugin draws (no database row). */
 function pluginStrokes(itemKey: string): StrokeData | undefined {
   const code = itemKey.split(':')[0]!;
   const paths = languagePlugins.has(code) ? languagePlugins.get(code).strokes?.[itemKey] : undefined;
