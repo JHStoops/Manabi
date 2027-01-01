@@ -33,11 +33,6 @@ const WordList = styled.ul`
   }
 `;
 
-/** The credit button sits in the top-right corner of an example (FR-239). */
-const ExampleBox = styled.div`
-  position: relative;
-`;
-
 /** Product Spec section 6, FR-090: a teaching card's formation table; nothing when it has none. */
 function Formation({ rows, lang }: { rows: TeachingCardFields['formation']; lang: string }) {
   const { t } = useTranslation();
@@ -138,7 +133,7 @@ function TeachingCard(props: {
         </Speakers>
       )}
       {props.card.examples.map((example, i) => (
-        <ExampleBox key={i}>
+        <div key={i}>
           <SentenceCredit credit={example.credit} />
           <dl>
             <div>
@@ -166,7 +161,7 @@ function TeachingCard(props: {
               slow
             />
           </Speakers>
-        </ExampleBox>
+        </div>
       ))}
     </Card>
   );

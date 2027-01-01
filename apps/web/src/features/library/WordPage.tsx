@@ -127,6 +127,7 @@ export default function WordPage() {
         )}
         {sentence && (
           <section aria-labelledby="word-example">
+            <SentenceCredit credit={sentence.credit} />
             <h2 id="word-example">{t('library.example')}</h2>
             <Example>
               <AnnotatedText plugin={plugin} tiles={sentence.tokens} text={sentence.text} />
@@ -136,7 +137,6 @@ export default function WordPage() {
               what="example"
               owner={{ type: 'sentence', id: sentence.id }}
             />
-            <SentenceCredit credit={sentence.credit} />
             <p>{sentence.translation}</p>
           </section>
         )}

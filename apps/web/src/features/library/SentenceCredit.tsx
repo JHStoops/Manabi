@@ -6,12 +6,12 @@ import type { SentenceCredit as Credit } from '@manabi/core';
 import { floating, tapTarget } from '../../theme';
 import { WebLink } from '../../ui';
 
-// Position the button in the top-right corner of the nearest positioned ancestor (the example card).
-const Wrap = styled.span`
-  position: absolute;
-  top: ${({ theme }) => theme.spacing(1)};
-  right: ${({ theme }) => theme.spacing(1)};
-  z-index: 10;
+// Floats in the top-right corner of the example card, so its content flows around it. Callers put
+// it first. Only the open one is raised, above the info buttons of the rows below.
+const Wrap = styled.span<{ raised: boolean }>`
+  position: relative;
+  float: right;
+  ${({ raised }) => (raised ? 'z-index: 10;' : '')}
 `;
 
 const InfoButton = styled.button`
@@ -87,6 +87,7 @@ export function SentenceCredit({ credit }: { credit: Credit | null }) {
   return (
     <Wrap
       ref={wrapRef}
+      raised={open}
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || !open) return;
         event.stopPropagation(); // A word card behind must stay open.

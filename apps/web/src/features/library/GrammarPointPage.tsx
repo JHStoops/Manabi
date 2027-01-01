@@ -151,6 +151,7 @@ function GrammarPoint() {
             {item.sentences.map((s) => (
               <WordLine key={s.id}>
                 <div>
+                  <SentenceCredit credit={s.credit} />
                   <Text>
                     {plugin ? (
                       <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} />
@@ -158,7 +159,6 @@ function GrammarPoint() {
                       s.text
                     )}
                   </Text>
-                  <SentenceCredit credit={s.credit} />
                   <div>{s.translation}</div>
                 </div>
                 {plugin && (

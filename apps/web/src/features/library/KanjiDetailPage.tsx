@@ -272,10 +272,10 @@ export default function KanjiDetailPage() {
               <Lines>
                 {item.sentences.map((s) => (
                   <li key={s.id}>
+                    <SentenceCredit credit={s.credit} />
                     <p>
                       <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} />
                     </p>
-                    <SentenceCredit credit={s.credit} />
                     <p>{s.translation}</p>
                   </li>
                 ))}

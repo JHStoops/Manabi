@@ -11,7 +11,6 @@ export const ItemPage = styled.article`
   /* NFR: no horizontal scroll at 360 px; long meanings and readings wrap. */
   overflow-wrap: anywhere;
   section {
-    position: relative; /* for the credit button of an example (FR-239) */
     ${({ theme }) => panel(theme)};
     margin-top: ${({ theme }) => theme.spacing(4)};
     padding: ${({ theme }) => theme.spacing(4)};
@@ -124,7 +123,6 @@ export const Chips = styled.ul`
 /** Rows in a section's panel, one per word or sentence, with a line between them. */
 export const Lines = styled.ul`
   > li {
-    position: relative; /* for the credit button of an example (FR-239) */
     padding: ${({ theme }) => theme.spacing(3)} 0;
     &:first-of-type {
       padding-top: 0;
