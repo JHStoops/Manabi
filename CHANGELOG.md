@@ -6,9 +6,39 @@ Add changes under "Unreleased" as they are made. [Releasing a version](README.md
 
 ## [Unreleased]
 
+## [0.10.0] - 2027-01-01
+
+### Added
+
+- **Word bank by default:** typed sentences open as a word bank at every screen width, with 2 to 4 wrong words from the lesson. "Type instead" switches to typing (#643).
+- **A word page for every dictionary word:** words outside the course get a view-only page with meanings, readings, examples and speech (#648).
+- **Russian handwriting:** print letter tracing in the early alphabet lessons and the Library, and an optional cursive module in the Library (#645). Strokes are traced from the Andika and Bad Script fonts (SIL Open Font License).
+- **Study by topic and Stories** for Spanish and Russian (#644).
+- **Add a course** at the end of the course selector (#638).
+- Speech buttons on every dictionary result, in the word card and beside the word on its page (#647, #649, #650).
+- Admin: supplementary words come 20 to a page, and the audio files count shows the storage used (#642).
+
+### Changed
+
+- The reviews due count, forecast and session cover only the selected course. Each course keeps its own open review session (#639).
+- Example credits sit behind an info button on each example card (#649).
+- Adding a word to a list shows a snackbar for 8 seconds (#649).
+- The word card opens next to the tapped word and follows it (#650).
+- Adjacent tappable words have separate underlines (#637).
+- The mobile course selector shows the flag and language, as on desktop (#641).
+- The dictionary no longer labels words "Not on the course's list", and the word page's back link returns to the search (#647).
+- The available-courses list at the bottom of the Learn page is gone (#638).
+
 ### Fixed
 
+- Each account can make at most 60 new speech clips a minute; stored clips are not limited (#658).
+- Space below "Export my progress" (#641).
 - The speech warm-up at start-up says a Russian word to Silero, which reads only Cyrillic, instead of logging a false warning.
+
+### Upgrading
+
+- Docker Compose: run `docker compose pull && docker compose build silero && docker compose up -d`. Three migrations run at start-up.
+- Re-import the es-en and ru-en packs (`pack import`) for their topics and stories. The import now covers about 300 more words per course and resets item editor edits to them, so export the packs first if you edited any.
 
 ## [0.9.1] - 2026-12-30
 
@@ -215,7 +245,8 @@ Tagged, but no image was published. Use 0.5.1.
 - The web app shell and the course path API.
 - Docker Compose deployment with a public image, nightly database backups and automatic migrations.
 
-[Unreleased]: https://github.com/JHStoops/Manabi/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/JHStoops/Manabi/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/JHStoops/Manabi/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/JHStoops/Manabi/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/JHStoops/Manabi/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/JHStoops/Manabi/compare/v0.7.0...v0.8.0
